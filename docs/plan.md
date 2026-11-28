@@ -1591,7 +1591,8 @@ Windows with Git Bash, by run W1 of that entry, the job hooks on every system
 under windows-latest of its pull request, #271, whose records were written at
 the merge. The fifth, on an installer's answer under Windows, stays Built,
 never walked until a measurement under Windows with the installers themselves at
-0.197.0, over a branch of its own with a workflow file of its own as the
+0.197.0 or at a later version that carries the lines of its fix unchanged, as
+the head of `scripts/devloop-stock-take` counts a run, over a branch of its own with a workflow file of its own as the
 measurement of 26 November 2026 was made, after the merge, decided on 26
 November 2026 without a question by the decision of 25 November 2026 above:
 that job runs stand-ins and no installer itself, and the should of the block
@@ -1670,22 +1671,31 @@ Four blocks of this milestone that order builds: three that stood, on the
 browser downloads under Windows with Git Bash, on the places a yes opens and
 on the folders `shared/backed-command.md` names; and one it wrote, on the
 folders of npm and yarn under Windows, the decision of 28 November 2026
-below. All four are Built, never walked: the first and the last until the job
-hooks on every system of its pull request has walked their cases under
-windows-latest and a record is written after the merge, the two on the texts
-until a session exercises them.
+below. Two of the four are walked, the first and the last, by run W1 of that
+entry, the job hooks on every system under windows-latest of its pull
+request, #273, whose records were written at the merge; the two on the texts
+stay Built, never walked until a session exercises them.
 Not built, though the decision of that day on the orders 3b and 3c gives it
 to 3b: the block on the folders for browsers read before and after every
 install. Its rule stands in `shared/install-alone.md`, and stood there when
 run 2 missed it, so that by decision (1) of 24 November 2026 below the text
-as it stands is no repair; which of the ways of that decision takes its
-place is put to the person by the report of that order.
-Three more blocks that order wrote and did not build, Fix none: on scoop,
-which the guard holds for a system package manager, the decision of 28
-November 2026 below, built after 3c; on a folder outside the user folder in
-the line for PowerShell, built by 3c; and one found by a counter-check of
-that order, on a home directory set before the command, which the guard does
-not read for a browser download, with no order named for it yet.
+as it stands is no repair; a hook takes the reading over, the decision of
+28 November 2026 at the merge below, and the order that builds it is named
+with the draft of 3c.
+Four more blocks with Fix none, three that order wrote and one its audit
+found: on scoop, which the guard holds for a system package manager, the
+decision of 28 November 2026 below, built after 3c; on a folder outside the
+user folder in the line for PowerShell, built by 3c; one found by a
+counter-check of that order, on a home directory set before the command,
+which the guard does not read for a browser download; and one the audit
+before the push found, on the folders of the browsers under Windows as
+`shared/backed-command.md` names them where `LOCALAPPDATA` names no folder
+and `USERPROFILE` another folder than the home directory; the last two built
+with the blocks of this milestone on the guard after 3c, decided at the
+merge. Until the merge of 28 November 2026 this paragraph said of the four
+blocks built that "All four are Built, never walked", of the block not built
+that the way "is put to the person by the report of that order", and of the
+block on a home directory "with no order named for it yet".
 
 Decided on 16 November 2026 by the person, the roadmap entry of that date on
 four blocks of `scripts/devloop-run-workflow` decided: the program is
@@ -2675,6 +2685,23 @@ put answering written; on the install of run 2 on main before the cut, for
 the half on the message on the default branch; and the two on
 `scripts/devloop-run-workflow`.
 
+Decided on 28 November 2026 by the person, at the merge of 3b, the roadmap
+entry of that date, its paragraph "The corrections of the merge": the block
+"run 2 read the folders for browsers only around the npm install and only
+~/.cache/puppeteer, none around brew install htmlq" is repaired by a hook,
+the first way of decision (1) of 24 November 2026 above: the install guard
+holds what stands in the folders for browsers of this system when it lets an
+install through under a yes, and the fact hook reads them after it and tells
+the run what came into them. Reason: that decision names the hook first, and
+a text a run has missed once gives the next run no new hold. Not chosen: the
+case of run 2a that stood in the text of `shared/install-alone.md` at
+`e9deec2` counted as the cause shown and the text sharpened, a reading
+decision (1) does not give, and a duty of the run again. The order that
+builds it is named with the draft of 3c. Decided at the same merge without a
+question: the block on a home directory set before the command and the block
+the audit of 3b found on `shared/backed-command.md` are built with the blocks
+of this milestone on the guard after 3c.
+
 Why here: milestone 3 ends on one machine so that it has one variable, and
 what it built — the guards, the record, the mode — is what has to run
 elsewhere before any later milestone measures there; milestones 4 to 11 are
@@ -3411,6 +3438,29 @@ under Windows alone measures, and leaves a closed pull request behind; the
 measurement for part 3a of order (5) of milestone 12 ran so, runs 45784957955
 and 45787008409.
 Not chosen: a pull request closed unmerged.
+
+Decided on 28 November 2026 by the person, the roadmap entry of that date,
+"Under Windows a yes opens the folders of browsers, npm and yarn", its
+paragraph "The corrections of the merge": the decisions of this set get a
+register of their own, `docs/decisions.md`, one record per decision with its
+number, its date, its subject, the decision, the reason, what was not chosen
+and where it takes effect; `docs/skill-conventions.md` carries a rule and the
+number of its record and no history; this file carries per milestone the
+aim, what done means, the order and the state, and the number of each record
+that bears on it; a roadmap entry carries its title, the lines the tool asks
+of it, the anchors of its runs, the proofs of its closings and the numbers of
+the records it decided, and nothing the report of the order, the blocks, the
+table or git carry. Reason: on 28 November 2026 a decision stood in up to
+three places, 88 dated paragraphs of this file, 45 of them with a reason, and
+48 in the entries since 4 November 2026, 61 reason lines among them, none of
+the places complete, and finding one took a search over 1.1 megabytes of
+entries and 3.4 of archive; the lines of documents changed since 4 November
+2026 count 124632 against 8465 of code, and 24 of 48 merges changed documents
+alone. Not chosen: the entry as the single home, found by a search alone;
+this file as the single home, which grew from 83 to 233 kilobytes in those
+weeks as a second roadmap. The order that builds it, documents and
+`scripts/devloop-handover-checks` alone, comes before 3c and moves the dated
+paragraphs of this file into the records.
 
 Conventions: "A count lives in one place"; "A figure taken from a command is
 copied out of that command's output"; "Never assert state — query it"; "A

@@ -16000,10 +16000,11 @@ and for the proofs of closings.
   under a `LOCALAPPDATA` of the step; and, as Git Bash itself and not behind
   a stand-in, the nineteen cases of the step and the eight of the self-test.
   The records of the two blocks whose should asks for Windows are written
-  after the merge, off the log of that job. The refresh of a project whose
+  off the log of that job at the merge, the paragraph "The corrections of
+  the merge" below. The refresh of a project whose
   record lacks the new places, and a run that reads the result of an install
   under Windows by `shared/backed-command.md`, have no run. The decision on
-  the block not built is the person's.
+  the block not built stands below.
 
   **The corrections of the audit**, of 28 November 2026, the day read off
   `date -u`, the fourth commit, made before the push by a session that did
@@ -16060,6 +16061,96 @@ and for the proofs of closings.
   `USERPROFILE` names, as the guard, `bin/devloop-tool-state` and
   `docs/rationale.md` have it, and the text names `~/AppData/Local` there.
   No block is written for it before the person has decided.
+
+  **The corrections of the merge**, of 28 November 2026, the fifth commit,
+  made outside this machine from the log of the checks of pull request #273
+  and applied in the person's terminal as the patch of the merge call. It
+  changes `docs/` alone: the records of the run under Windows, one block
+  written, three notes, the decisions at the merge, and the places these
+  make wrong. No session log was read; nothing was installed.
+
+  Run W1, the job hooks on every system of run 46171309645: the workflow
+  `stock-take.yml` on pull request #273 at its fourth commit, `43f30d3`, on
+  the merge ref `d3a2d87`, the merge of `43f30d3` into `63a7884`, whose tree
+  is that of `43f30d3`, main not having moved since the branch point. Green
+  in all five jobs at the first attempt; under windows-latest from 17:35:42
+  to 17:47:11 UTC on 28 November 2026, on the image windows-2025-vs2026,
+  `uname -s` answering MINGW64_NT-10.0-26100, GNU bash 5.3.15. Read off its
+  log: the step of the self-tests under `bin/` and the hooks in 7 minutes 40
+  seconds, "SELF-TEST PASSED: 144 cases" of `bin/devloop-tool-state` among
+  them, as Git Bash itself; the step on the folders the install guard reads
+  in 2 minutes 21 seconds, 99 lines ok and none RED, the 86 cases the Mac
+  ran as M1 and thirteen under Windows itself, the four new ones among them:
+  the three downloads with `LOCALAPPDATA`, `USERPROFILE` and the home
+  directory as the system gives them, let through under the places of the
+  template and the folder written with `~`, and `bin/devloop-tool-state`
+  finding a Cypress under a `LOCALAPPDATA` of the step in the form of
+  Windows; the last step in 1 minute 19 seconds.
+
+  What W1 walks: the two blocks whose shoulds ask for Windows, on the
+  browser downloads under Windows with Git Bash, by the three cases under
+  Windows itself and the cases as Git Bash on the three vendors, and on the
+  places npm and yarn put a global tool into under Windows, by the cases as
+  Git Bash with no route in the record, `npm prefix -g` answering
+  `AppData\Roaming\npm` and `yarn global bin` answering
+  `AppData\Local\Yarn\bin` under the home directory, let through under the
+  template and blocked under a record without the two places. Each gets a
+  record of W1 and the Status Walked, which the tool computes on the branch,
+  where `df54adb`, the commit that carries 0.199.0, carries the line of each
+  Fix, and so on main.
+
+  **Decided at the merge**, 28 November 2026. By the person: the block "run 2
+  read the folders for browsers only around the npm install and only
+  ~/.cache/puppeteer, none around brew install htmlq" is repaired by a hook,
+  the first way of decision (1) of 24 November 2026: the install guard holds
+  what stands in the folders for browsers of this system when it lets an
+  install through under a yes, and the fact hook reads them after it and
+  tells the run what came into them. Reason: that decision names the hook
+  first, and a text a run has missed once gives the next run no new hold.
+  Not chosen: the case of run 2a in the text at `e9deec2` counted as the
+  cause shown and the text of `shared/install-alone.md` sharpened, a reading
+  decision (1) does not give, and a duty of the run again. The order that
+  builds it is named with the draft of 3c. By the person too: the decisions
+  of this set get a register of their own, `docs/decisions.md`, the
+  paragraph of this date in `docs/plan.md` under milestone 15, where the
+  reason stands with what was not chosen. Without a question, from the
+  report of the audit: `shared/backed-command.md` names the folders of the
+  browsers under Windows wrong in one situation, the paragraph "The
+  corrections of the audit" above, a block below, Fix none, built with the
+  blocks of this milestone on the guard after 3c, as the block on a home
+  directory set before the command, whose note names that order now; a
+  repair under `shared/` before the push would raise the version and make
+  run M1, this entry and the audit again for a situation Windows itself
+  never makes.
+
+  One block, Fix none, under milestone 12: under Windows
+  `shared/backed-command.md` sends the run to `~/AppData/Local` for the
+  folders of Playwright and Cypress where `LOCALAPPDATA` names no folder and
+  `USERPROFILE` names another folder than the home directory, where the
+  vendors, the guard and `bin/devloop-tool-state` take `AppData/Local` under
+  the folder `USERPROFILE` names; its should is the sentence the audit
+  proposed.
+
+  Corrected where the text stood: the paragraph "Open" above, which said the
+  records of the two blocks "are written after the merge" and that the
+  decision on the block not built "is the person's"; the notes of the two
+  blocks, which said their record "is written after the merge"; the note of
+  the block on a home directory set before the command, which said "no
+  order is named for it yet"; `docs/plan.md`, the paragraph on 3b, which
+  said of its four blocks "All four are Built, never walked", of the block
+  not built that the way "is put to the person by the report of that
+  order", and "Three more blocks" where there are four; and the paragraph on
+  3a, which said the measurement with the installers themselves runs "at
+  0.197.0", where a run counts at every version that carries the lines of
+  the fix unchanged, the head of `scripts/devloop-stock-take`. Not changed,
+  seen: the paragraphs of `docs/plan.md` under milestone 12 from "Ends with
+  one run per system" to the paragraph on 3b stand without a blank line
+  between them, 643 lines, which the order on the register of decisions
+  takes up with that file.
+
+  The tool after the fifth commit: exit 0, broken records 0, the two blocks
+  Walked and the one block added, nothing else changed against the fourth
+  commit; `scripts/devloop-handover-checks` green.
 
 ## Decisions taken against
 
