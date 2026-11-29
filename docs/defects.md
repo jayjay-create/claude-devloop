@@ -6096,13 +6096,6 @@ their section.
 - Status: Recorded, not built
 - Note: written 24 November 2026 at the merge of the branch of the roadmap entry of that date on the audit put before the push, decided there; what an audit leaves on the branch for a program to read the rule does not say yet, and the order that builds this block decides it
 
-### the count of messages at the end of the stock-take tool's self-test leaves out three messages the tool rejects with
-- Wrong: `scripts/devloop-stock-take` ends its self-test with the count of "the messages this tool rejects, refuses or answers with, read off its own source", and `message_templates()` reads the strings appended to a list named `errors`, `broken`, `table_errors`, `archive_errors` or `done_errors`. Three messages the tool rejects with reach the report another way and stand in no count: "the block %r says %r, and the tool computes %s", appended to `res.defect_errors` at two places, and "cannot read %s: %s", which `read_table()` returns in a list. A case asserts each of the three today; with that case gone the last line would read "0 by none" all the same.
-- Should: `message_templates()` reads these three messages as it reads the others, so that one no case asserts is printed.
-- Found: #274
-- Fix: none
-- Status: Recorded, not built
-
 ## Without a milestone
 
 ### diagnose-bug opens with three routes in and names a fourth further down
