@@ -6144,6 +6144,13 @@ their section.
 - Status: Recorded, not built
 - Note: written 24 November 2026 at the merge of the branch of the roadmap entry of that date on the audit put before the push, decided there; what an audit leaves on the branch for a program to read the rule does not say yet, and the order that builds this block decides it
 
+### the stock-take tool defines CLOSED_WORD and Refused and uses neither
+- Wrong: `scripts/devloop-stock-take` defines the pattern `CLOSED_WORD` and the exception `Refused` and uses neither. Nothing searches with the pattern since the lines of the roadmap left the search set, and nothing raises or catches the exception: a refusal is a text in the result.
+- Should: the two definitions go.
+- Found: #274
+- Fix: none
+- Status: Recorded, not built
+
 ## Without a milestone
 
 ### diagnose-bug opens with three routes in and names a fourth further down
