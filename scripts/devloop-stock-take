@@ -957,6 +957,7 @@ LIMITS
 
 import ast
 import contextlib
+import datetime
 import io
 import os
 import re
@@ -974,7 +975,7 @@ COLUMNS = [
 TYPES = ("thing", "run", "not-a-thing")
 KINDS = (
     "skill branch", "shared text", "output style", "hook outcome",
-    "hook registration", "program outcome", "check command", "named skill",
+    "hook registration", "program outcome",
 )
 DEFECT = "defect"
 SOURCES = ("entry", "log", "none")
@@ -990,7 +991,6 @@ ROOT = "enters the unattended mode"
 NOBODY_NONE = "with nobody there: the mode does not reach this skill"
 STRAIGHT = "straight path"
 WHOLE_FILE = "whole file"
-NAMED_HEADING = "## Named, not built as skills"
 KNOWN_GAPS = "## Known gaps"
 DEFECTS = "docs/defects.md"
 ROADMAP = "docs/roadmap.md"
@@ -1027,15 +1027,6 @@ DONE_LINE = re.compile(r"^Done on \d")
 PROSE_WORDS = re.compile(
     r"\b(if|where|when|whenever|wherever|unless|otherwise|either|else|before)\b",
     re.IGNORECASE)
-SHELL_WORDS = re.compile(r"\b(if|elif|else|case|exit)\b")
-PYTHON_WORDS = re.compile(r"\b(if|elif|raise|exit|except)\b")
-WORKFLOW_WORDS = re.compile(
-    r"\b(if|elif|else|case|exit)\b|\b(run|branches|timeout-minutes|cancel-in-progress):")
-COMMENT = re.compile(r"^[ \t]*#")
-FUNCTION_DEF = re.compile(
-    r"^\s*(?:function\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*\)"
-    r"|^\s*function\s+([A-Za-z_][A-Za-z0-9_]*)\b")
-EXIT_WORD = re.compile(r"\bexit\b")
 HEADING = re.compile(r"^#{1,6}\s")
 NUMBERED = re.compile(r"^\s*\d+\.\s")
 BOLD_LIST_HEAD = re.compile(r"^\s*[-*]\s+\*\*")
@@ -1058,8 +1049,6 @@ FENCE = re.compile(r"^ {0,3}(```|~~~)")
 INSERT = re.compile(r"^!`\$\{CLAUDE_PLUGIN_ROOT\}/bin/devloop-text ([a-z0-9-]+)`$")
 CALLS = re.compile(r"^calls ([a-z0-9-]+)$")
 NOBODY = re.compile(r"^with nobody there: (reached|not reached|not stated) per (.+)$")
-DOES = re.compile(r"^does the work of ([a-z0-9-]+)$")
-NAMED_ROW = re.compile(r"^\|\s*`([a-z0-9-]+)`\s*\|")
 MILESTONE_SECTION = re.compile(r"^## Milestone (\d+)$")
 PLAN_MILESTONE = re.compile(r"^### (\d+)\. ")
 BLOCK_HEAD = re.compile(r"^### (.*)$")
@@ -1296,9 +1285,18 @@ def units_of(lines):
 UNIT_TOPS = ("skills", "shared", "output-styles")
 
 
+def under(rel, tops):
+    """Whether the path lies under one of the directories named."""
+    return any(rel.startswith(t + "/") for t in tops)
+
+
+def dirs_named(tops):
+    """'skills/, shared/ or output-styles/'."""
+    return "%s or %s/" % (", ".join(t + "/" for t in tops[:-1]), tops[-1])
+
+
 def is_unit_file(rel):
-    return any(rel.startswith(t + "/") for t in UNIT_TOPS) \
-        and rel.endswith(".md")
+    return under(rel, UNIT_TOPS) and rel.endswith(".md")
 
 
 class Files:
@@ -1375,6 +1373,16 @@ def anchorable(text, line):
 
 def absolute_path(field):
     return field.startswith("/") or "/Users/" in field or "/home/" in field
+
+
+def calendar_day(text):
+    """Whether a date in the form YYYY-MM-DD is a day of the calendar:
+    2026-02-30 and 2026-13-45 carry the form and are none."""
+    try:
+        datetime.date(int(text[:4]), int(text[5:7]), int(text[8:10]))
+    except ValueError:
+        return False
+    return True
 
 
 def closing_of(line):
@@ -1571,46 +1579,6 @@ def plan_milestones(files, got=None):
         elif current is not None and DONE_LINE.match(l):
             out[current] = True
     return out
-
-
-def roadmap_rows(files):
-    """The line numbers of the rows under "Named, not built as skills" in
-    docs/roadmap.md, header and separator left out: the one part of the
-    roadmap in a search set, section E."""
-    out = []
-    got = files.get(ROADMAP)
-    if got is None:
-        return out
-    lines = got[1]
-    inside = None
-    for i, l in enumerate(lines, 1):
-        if l.startswith("## "):
-            inside = l.rstrip()
-            continue
-        if inside == NAMED_HEADING and TABLE_ROW.match(l):
-            nxt = lines[i] if i < len(lines) else ""
-            if TABLE_SEPARATOR.match(l) or TABLE_SEPARATOR.match(nxt):
-                continue
-            out.append(i)
-    return out
-
-
-def named_skills(files):
-    """The names in the table under "Named, not built as skills"."""
-    got = files.get("docs/roadmap.md")
-    if got is None:
-        return set()
-    names = set()
-    inside = False
-    for l in got[1]:
-        if l.startswith("## "):
-            inside = l.rstrip() == NAMED_HEADING
-            continue
-        if inside:
-            m = NAMED_ROW.match(l)
-            if m:
-                names.add(m.group(1))
-    return names
 
 
 # ---------------------------------------------------------------- records
@@ -1969,9 +1937,6 @@ def validate(rec):
     if t == "thing":
         if f["kind"] not in KINDS:
             rec.errors.append("unknown kind %r" % f["kind"])
-        if f["kind"] in ("check command", "named skill") and f["note"] == "":
-            rec.errors.append("note is empty, which a %s may not leave"
-                              % f["kind"])
         parts = f["name"].split(" / ")
         if f["name"] != "" and (len(parts) != 3 or any(
                 p == "" or p != p.strip() for p in parts)):
@@ -1985,6 +1950,8 @@ def validate(rec):
     if t == "run":
         if not DATE.match(f["date"]):
             rec.errors.append("date is not YYYY-MM-DD")
+        elif not calendar_day(f["date"]):
+            rec.errors.append("date %s is no day of the calendar" % f["date"])
         if f["source"] not in SOURCES:
             rec.errors.append("source is not one of entry, log, none")
         has_v, has_c = f["version"] != "", f["commit"] != ""
@@ -2041,7 +2008,7 @@ class Result:
         self.unanchorable = []      # (file, lineno, text)
         self.unanchorable_units = []  # (file, lineno, heading)
         self.no_straight_path = []  # (file, lineno, heading)
-        self.uncovered = []         # (file, first, last, text)
+        self.uncovered = []         # (file, lineno, text)
         self.set_size = 0
         self.covered_lines = {}     # file -> set of linenos
         self.counts = {}            # (state, kind) -> n
@@ -2057,7 +2024,7 @@ class Result:
 
 
 TALLY_KEYS = ("things", "straight paths", "branches", "other kinds", "calls",
-              "does the work of", NOT_STATED, "not-a-thing")
+              NOT_STATED, "not-a-thing")
 
 
 def tally(res, rel, key, n=1):
@@ -2067,13 +2034,12 @@ def tally(res, rel, key, n=1):
 
 
 def note_forms(note):
-    """(calls, does the work of, outcome with nobody there not stated)
-    carried by a note that passed validation."""
+    """(calls, outcome with nobody there not stated) carried by a note that
+    passed validation."""
     segs = note.split("; ") if note != "" else []
     calls = sum(1 for s in segs if CALLS.match(s))
-    does = sum(1 for s in segs if DOES.match(s))
     not_stated = sum(1 for s in segs if s == NOT_STATED)
-    return calls, does, not_stated
+    return calls, not_stated
 
 
 def under_check_heading(files, rel, lineno):
@@ -2091,9 +2057,7 @@ def under_check_heading(files, rel, lineno):
     return False
 
 
-def classify_location(files, rel, lineno, kind):
-    if kind == "check command":
-        return "Built"
+def classify_location(files, rel, lineno):
     if under_check_heading(files, rel, lineno):
         return "Built"
     top = rel.split("/", 1)[0]
@@ -2190,141 +2154,12 @@ def lines_named(linenos):
                                 linenos[-1])
 
 
-def unquoted(line):
-    """The line with the text of its quoted strings blanked and a comment
-    behind the code cut off; a $( ... ) inside double quotes is code. A
-    name inside a string is not at the place of a command, and a brace
-    there opens no body."""
-    out, stack, i = [], [], 0
-    while i < len(line):
-        c = line[i]
-        state = stack[-1] if stack else "code"
-        if state == "'":
-            if c == "'":
-                stack.pop()
-                out.append(c)
-            else:
-                out.append(" ")
-        elif state == '"':
-            if c == "\\" and i + 1 < len(line):
-                out.append("  ")
-                i += 1
-            elif c == '"':
-                stack.pop()
-                out.append(c)
-            elif c == "$" and line[i + 1:i + 2] == "(":
-                stack.append("(")
-                out.append("$(")
-                i += 1
-            else:
-                out.append(" ")
-        else:
-            if c == "\\" and i + 1 < len(line):
-                out.append(line[i:i + 2])
-                i += 1
-            elif c in ("'", '"'):
-                stack.append(c)
-                out.append(c)
-            elif c == "#" and (i == 0 or line[i - 1] in " \t;(&|"):
-                break
-            elif c == "(" and state == "(":
-                stack.append("(")
-                out.append(c)
-            elif c == ")" and state == "(":
-                stack.pop()
-                out.append(c)
-            else:
-                out.append(c)
-        i += 1
-    return "".join(out)
-
-
-def shell_functions(lines):
-    """name -> (first line, last line) of every function a shell file
-    defines, the body running from the definition to the brace that closes
-    it, braces inside quotes and comments left out; a function whose closing
-    brace is not found runs to the end of the file."""
-    out = {}
-    for i, l in enumerate(lines, 1):
-        if COMMENT.match(l):
-            continue
-        m = FUNCTION_DEF.match(l)
-        if not m:
-            continue
-        depth, end = 0, len(lines)
-        for j in range(i, len(lines) + 1):
-            if COMMENT.match(lines[j - 1]):
-                continue
-            code = unquoted(lines[j - 1])
-            depth += code.count("{") - code.count("}")
-            if depth <= 0 and (j > i or "{" in code):
-                end = j
-                break
-        out[m.group(1) or m.group(2)] = (i, end)
-    return out
-
-
-def call_pattern(name):
-    """The name at the place of a command: at the start of the line, or after
-    ;, &&, ||, |, !, (, {, the parenthesis that closes a case pattern, then,
-    do or else."""
-    return re.compile(r"(?:^|[;|!({)]|&&|\bthen\b|\bdo\b|\belse\b)[ \t]*"
-                      + re.escape(name) + r"(?![A-Za-z0-9_])")
-
-
-def calls_in(line, names):
-    """Whether the line calls one of the named functions at the place of a
-    command. The line that defines a function is no call of that function;
-    what follows the definition on the line is read."""
-    code = unquoted(line)
-    m = FUNCTION_DEF.match(code)
-    if m:
-        code = code[m.end():]
-    return any(call_pattern(n).search(code) for n in names)
-
-
-def ending_functions(lines):
-    """The names of the functions that end the program: a line of the body
-    other than a comment line holds the word exit, or calls a function that
-    ends the program."""
-    funcs = shell_functions(lines)
-    ends = set()
-    changed = True
-    while changed:
-        changed = False
-        for name, (first, last) in funcs.items():
-            if name in ends:
-                continue
-            for j in range(first, last + 1):
-                l = lines[j - 1]
-                if COMMENT.match(l):
-                    continue
-                if EXIT_WORD.search(l) or (ends and calls_in(l, ends)):
-                    ends.add(name)
-                    changed = True
-                    break
-    return ends
-
-
-def python_strings(text):
-    """The lines of every string that stands as a statement of its own in a
-    python program, a docstring; none where the program does not parse."""
-    try:
-        tree = ast.parse(text)
-    except (SyntaxError, ValueError):
-        return set()
-    out = set()
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) \
-                and isinstance(node.value.value, str):
-            out.update(range(node.lineno, node.end_lineno + 1))
-    return out
-
-
 def search_set(files, root, only=None):
-    """Items of the search set: (file, first_line, last_line, text)."""
+    """Items of the search set: (file, line, text). The lines of the texts
+    the model loads, under skills/, shared/ and output-styles/, and no line
+    of anything else: for code under hooks/, bin/, scripts/ and .github/
+    the proof of a branch is a test case that runs on every push."""
     items = []
-    wanted = wanted_by(only)
     for rel in unit_files(files, root, only):
         lines = files.get(rel)[1]
         fenced = files.units(rel)[1]
@@ -2333,55 +2168,12 @@ def search_set(files, root, only=None):
                 nxt = lines[i] if i < len(lines) else ""
                 if TABLE_SEPARATOR.match(l) or TABLE_SEPARATOR.match(nxt):
                     continue
-                items.append((rel, i, i, l))
+                items.append((rel, i, l))
             elif (PROSE_WORDS.search(l)
                   or (HEADING.match(l) and i not in fenced)
                   or NUMBERED.match(l) or BOLD_LIST_HEAD.match(l)
                   or BOLD_PARA_HEAD.match(l)):
-                items.append((rel, i, i, l))
-    for top in ("hooks", "bin", "scripts", ".github"):
-        for rel in walk(root, top):
-            if not wanted(rel):
-                continue
-            if top == ".github" and not rel.startswith(".github/workflows/"):
-                continue
-            got = files.get(rel)
-            if got is None:
-                continue
-            text, lines = got
-            words, strings, ends = SHELL_WORDS, set(), set()
-            if top == ".github":
-                words = WORKFLOW_WORDS
-            elif top != "hooks" and lines and "python" in lines[0]:
-                words, strings = PYTHON_WORDS, python_strings(text)
-            else:
-                ends = ending_functions(lines)
-            for i, l in enumerate(lines, 1):
-                if COMMENT.match(l) or i in strings:
-                    continue
-                if words.search(l) or (ends and calls_in(l, ends)):
-                    items.append((rel, i, i, l))
-    rel = "docs/skill-conventions.md"
-    if wanted(rel) and files.get(rel) is not None:
-        lines = files.get(rel)[1]
-        inside = False
-        start = None
-        for i, l in enumerate(lines, 1):
-            if l.startswith("## "):
-                inside = l.rstrip() in CHECK_HEADINGS
-            if inside and l.startswith("    "):
-                if start is None:
-                    start = i
-            else:
-                if start is not None:
-                    items.append((rel, start, i - 1, lines[start - 1]))
-                    start = None
-        if start is not None:
-            items.append((rel, start, len(lines), lines[start - 1]))
-    if wanted(ROADMAP) and files.get(ROADMAP) is not None:
-        lines = files.get(ROADMAP)[1]
-        for i in roadmap_rows(files):
-            items.append((ROADMAP, i, i, lines[i - 1]))
+                items.append((rel, i, l))
     return items
 
 
@@ -2462,31 +2254,32 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                     "too-short": "shorter than 20 characters and not a whole line",
                     "whitespace": "carries leading or trailing whitespace",
                 }[status]))
-    # a not-a-thing record on a line of docs/roadmap.md that is in no search
-    # set, or on a line of an archive, is rejected, since 5 November 2026:
-    # such a line counts for no run and is read for no coverage, section C
-    in_set = set(roadmap_rows(files))
+    # where a record stands. A thing: in a file under one of the seven
+    # shipped directories. A not-a-thing record: on a line of a text the
+    # model loads, under skills/, shared/ or output-styles/, in the search
+    # set or not; for code under hooks/, bin/, scripts/ and .github/ the
+    # proof of a branch is a test case, so no line there is judged in the
+    # table, and a line of docs/, the roadmap and its archives among them,
+    # counts for no run and covers nothing
     for rec in records:
-        if rec["type"] != "not-a-thing":
+        if rec["file"] == "":
             continue
-        site = rec.site()
-        if site is None:
-            continue
-        if is_archive(rec["file"]):
-            rec.errors.append("a not-a-thing record on a line of %s, an "
-                              "archive of the roadmap, no line of which is "
-                              "in any search set" % rec["file"])
-        elif rec["file"] == ROADMAP and site[1] not in in_set:
-            rec.errors.append("a not-a-thing record on %s line %d, which is "
-                              "in no search set: a line of the roadmap "
-                              "counts for no run and covers nothing"
-                              % (ROADMAP, site[1]))
+        if rec["type"] == "thing" and not under(rec["file"], SHIPPED):
+            rec.errors.append("a thing stands only in a file under %s, and "
+                              "%s is under none of them"
+                              % (dirs_named(SHIPPED), rec["file"]))
+        elif rec["type"] == "not-a-thing" \
+                and not under(rec["file"], UNIT_TOPS):
+            rec.errors.append("a not-a-thing record stands only on a line of "
+                              "a file under %s, and %s is under none of "
+                              "them: no line outside them is in a search set"
+                              % (dirs_named(UNIT_TOPS), rec["file"]))
     things = [r for r in records if r["type"] == "thing"]
     thing_names = {r["name"] for r in things if r["name"] != ""}
     by_name = {}
     for r in things:
         by_name.setdefault(r["name"], r)
-    # names against sites; duplicates; named skills; straight paths per unit
+    # names against sites; duplicates; straight paths per unit
     seen_anchor, seen_name, sp_by_unit = {}, {}, {}
     for rec in things:
         site = rec.site()
@@ -2537,17 +2330,13 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                               % seen_name[rec["name"]])
         else:
             seen_name[rec["name"]] = rec.lineno
-        if rec["kind"] == "named skill" and rec.parts and os.path.isdir(
-                os.path.join(root, "skills", rec.parts[2])):
-            rec.errors.append("named skill, but skills/%s exists"
-                              % rec.parts[2])
     # evidence lies where a state can be read off it, or the record is
     # rejected; checked here, before coverage and before the runs, so that a
     # run on such a thing is rejected with it instead of vanishing
     for rec in things:
         ev = rec.anchors.get("evidence_anchor")
         if ev and ev[0] == "ok" and classify_location(
-                files, rec["evidence_file"], ev[1], rec["kind"]) is None:
+                files, rec["evidence_file"], ev[1]) is None:
             rec.errors.append("evidence under %s is neither a shipped "
                               "directory nor docs/ or README.md"
                               % rec["evidence_file"])
@@ -2594,7 +2383,8 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                                   "brings the block into the list" % found)
         elif found is not None and found.startswith(FOUND_RUN_PREFIX):
             # the run in which the defect showed: its date in the form of a
-            # run's date, its version held as the version of a run is
+            # run's date and a day of the calendar, its version held as the
+            # version of a run is
             in_form = FOUND_RUN.match(found)
             if in_form is None:
                 blk.errors.append("Found %r opens with %r and is not the form "
@@ -2602,6 +2392,9 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                                   "run in which the defect showed"
                                   % (found, FOUND_RUN_PREFIX))
             else:
+                if not calendar_day(in_form.group(1)):
+                    blk.errors.append("Found names a run of %s, which is no "
+                                      "day of the calendar" % in_form.group(1))
                 found_v = in_form.group(2)
                 found_vc = g.version_commit(found_v)
                 if found_vc is None:
@@ -2657,7 +2450,7 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                 blk.anchors[field] = (frel, lineno)
                 if field == "Fix":
                     blk.fix = (frel, lineno)
-                    if classify_location(files, frel, lineno, DEFECT) is None:
+                    if classify_location(files, frel, lineno) is None:
                         blk.errors.append("Fix under %s is neither a shipped "
                                           "directory nor docs/ or README.md"
                                           % frel)
@@ -2709,7 +2502,6 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
     # that is not the roadmap of the branch point under the next number
     hold_archives_to_branch_point(root, res)
     # notes of things: the forms
-    named = named_skills(files)
     roots = []    # things carrying ROOT
     calls = []    # (thing, skill called, mode, per); mode: reached, not
     #               reached, not stated, none (the third form), shared
@@ -2778,15 +2570,6 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
             elif s.startswith("enters the unattended"):
                 rec.errors.append("note %r does not carry the form %r exactly"
                                   % (s, ROOT))
-            elif s.startswith("does the work of"):
-                m = DOES.match(s)
-                if not m:
-                    rec.errors.append("note %r does not carry the form 'does "
-                                      "the work of <named skill>' exactly" % s)
-                elif m.group(1) not in named:
-                    rec.errors.append("does the work of %r, which the table "
-                                      "under %r in docs/roadmap.md does not "
-                                      "name" % (m.group(1), NAMED_HEADING))
             elif s.startswith("outcome with nobody there") and s != NOT_STATED:
                 rec.errors.append("note %r does not carry the form %r exactly"
                                   % (s, NOT_STATED))
@@ -2920,8 +2703,7 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
             t["evidence"] = (rec["evidence_file"],
                              rec.anchors["evidence_anchor"][1])
             t["state"] = classify_location(files, rec["evidence_file"],
-                                           rec.anchors["evidence_anchor"][1],
-                                           rec["kind"])
+                                           rec.anchors["evidence_anchor"][1])
         else:
             t["state"] = "Undetermined"
         t["closing"] = None
@@ -2947,8 +2729,7 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
             d["state"] = "Undetermined"
         else:
             d["evidence"] = blk.fix
-            d["state"] = classify_location(files, blk.fix[0], blk.fix[1],
-                                           DEFECT)
+            d["state"] = classify_location(files, blk.fix[0], blk.fix[1])
             d["range"] = {blk.fix: "fix"}
         if blk.closing is not None:
             d["state"] = "Closed"
@@ -3095,9 +2876,8 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
             tally(res, rel, "branches")
         else:
             tally(res, rel, "other kinds")
-        calls, does, not_stated = note_forms(t["rec"]["note"])
+        calls, not_stated = note_forms(t["rec"]["note"])
         tally(res, rel, "calls", calls)
-        tally(res, rel, "does the work of", does)
         tally(res, rel, NOT_STATED, not_stated)
     for rec in records:
         if rec.errors:
@@ -3116,16 +2896,13 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                        for n in range(u["start"], u["end"] + 1)):
                 res.unanchorable_units.append((rel, at, heading))
     # coverage
-    items = search_set(files, root, only)
-    for rel, first, last, text in items:
-        got = files.get(rel)
-        if first == last and not anchorable(got[0], text):
-            res.unanchorable.append((rel, first, text))
+    for rel, lineno, text in search_set(files, root, only):
+        if not anchorable(files.get(rel)[0], text):
+            res.unanchorable.append((rel, lineno, text))
             continue
         res.set_size += 1
-        covered = res.covered_lines.get(rel, set())
-        if not any(first <= n <= last for n in covered):
-            res.uncovered.append((rel, first, last, text))
+        if lineno not in res.covered_lines.get(rel, set()):
+            res.uncovered.append((rel, lineno, text))
     # a milestone this branch declares reached, held against the blocks,
     # and the states held against the branch point, section F
     hold_milestones_reached(root, files, res)
@@ -3292,9 +3069,8 @@ def render(res):
         out.append("    things %d: straight paths %d, branches %d, other "
                    "kinds %d" % (d["things"], d["straight paths"],
                                  d["branches"], d["other kinds"]))
-        out.append("    notes: calls %d, does the work of %d, %s %d"
-                   % (d["calls"], d["does the work of"], NOT_STATED,
-                      d[NOT_STATED]))
+        out.append("    notes: calls %d, %s %d"
+                   % (d["calls"], NOT_STATED, d[NOT_STATED]))
         out.append("    not-a-thing %d" % d["not-a-thing"])
     out.append("")
     out.append("NOT-A-THING RECORDS by reason: %d"
@@ -3318,9 +3094,8 @@ def render(res):
     out.append("")
     out.append("UNCOVERED LINES OF THE SEARCH SET: %d of %d"
                % (len(res.uncovered), res.set_size))
-    for rel, first, last, text in res.uncovered:
-        where = "%d" % first if first == last else "%d-%d" % (first, last)
-        out.append("  %s:%s: %s" % (rel, where, text.strip()[:70]))
+    for rel, lineno, text in res.uncovered:
+        out.append("  %s:%d: %s" % (rel, lineno, text.strip()[:70]))
     return "\n".join(out) + "\n"
 
 
@@ -3509,8 +3284,9 @@ def selftest():
         write(root, "skills/alpha/LOGIC.md",
               "# Alpha\n\nIf the extra file says so, do that too.\n\n" + fourth)
         # zeta: two units whose every line repeats, so none can carry an
-        # anchor; theta: lines for notes written wrongly; misc: a directory
-        # the tool classifies nowhere; two shared files for rejected records
+        # anchor; theta: lines for notes written wrongly and for the kinds
+        # that left the list; misc: a directory the tool classifies nowhere;
+        # two shared files for rejected records
         write(root, "skills/zeta/SKILL.md",
               "# Zeta\n\n## Same\n\nsame text\n\n## Same\n\nsame text\n")
         write(root, "skills/theta/SKILL.md", "# Theta\n\n" + "".join(
@@ -3542,7 +3318,6 @@ def selftest():
         write(root, "docs/skill-conventions.md",
               "# Conventions\n\n## Before a handover, run these\n\n"
               "One check, silent when green:\n\n"
-              "    ls skills/ | grep -c nothing-of-that-name\n\n"
               "## Something else\n\nText.\n")
         roadmap_c1 = (
               "# Roadmap\n\n## Known gaps\n\n"
@@ -3550,7 +3325,6 @@ def selftest():
               "  Recorded, not built.\n"
               "- **A run of alpha on 2026-01-11, on the second version.**\n"
               "- **A run of the check after its line changed, on the first version.**\n"
-              "- **A run of the check after its line changed, on the second version.**\n"
               "- **A run of alpha without a version.**\n"
               "- **A run on the shared note.**\n"
               "- **A run that names a commit of main.**\n"
@@ -3587,12 +3361,6 @@ def selftest():
               "- **A head that stands twice.**\n"
               "- **A head that\n  wraps.**\n"
               "- **A defect answered by the output style.**\n\n"
-              "## Named, not built as skills\n\n"
-              "| Skill | Description | Origin |\n|---|---|---|\n"
-              "| `implement-ticket` | Build one task | test |\n"
-              "| `beta` | A name whose directory exists | test |\n"
-              "| `delta` | A name whose directory does not exist | test |\n"
-              "| `omega-skill` | A row that no record covers | test |\n\n"
               "## Decisions\n\nNone.\n")
         write(root, "docs/roadmap.md", roadmap_c1)
         # the plan's milestones, which the sections of the defects file are
@@ -3601,54 +3369,11 @@ def selftest():
               "# Plan\n\n## The milestones, in this order\n\n"
               "### 1. First (build)\n\nText.\n\n### 2. Second (text)\n\n"
               "Text.\n\n## Open\n\n### 9. Not a milestone heading here\n")
-        # fixtures for the rules of 12 October 2026: comment lines and
-        # docstrings in no set, a code line with a comment behind it in it,
-        # an exit through a function in it, and a workflow's comment line
-        write(root, "hooks/commented.sh",
-              "#!/bin/sh\n"
-              "# A hook whose comment line holds if, and stands in no search set.\n"
-              "    # An indented comment line holding exit, in no search set either.\n"
-              "echo commented # a code line with a comment behind it holding exit, "
-              "which counts\n"
-              "exit 0\n")
-        write(root, "bin/ender",
-              "#!/bin/sh\n"
-              "# fail \"a call on a comment line, which is no call\"\n"
-              "fail() { echo \"FAIL: $1\" >&2; exit 1; }\n"
-              "need() { [ -n \"$1\" ] || fail \"nothing given for $2\"; }\n"
-              "check() {\n"
-              "  [ -e \"$1\" ] && fail \"$1 stands there already\"\n"
-              "  need \"$1\" \"the path to check\"\n"
-              "}\n"
-              "echo \"fail and need named in a string, at the place of no command\"\n"
-              "echo \"a string holding ; fail after a separator, no call either\"\n"
-              "fail \"called at the start of the line\"\n"
-              "cd /nowhere 2>/dev/null || fail \"called after the or\"\n"
-              "[ -d /nowhere ] && fail \"called after the and\"\n"
-              "check \"a call of the function that ends through two others\"\n"
-              "case \"$1\" in\n"
-              "  x) need \"$1\" \"called after the parenthesis that closes a case "
-              "pattern\" ;;\n"
-              "esac\n"
-              "for p in \"$@\"; do need \"$p\" \"called after do\"; done\n"
-              "echo done # a code line with a comment behind it holding exit, "
-              "which counts\n")
-        write(root, "bin/docstrung",
-              "#!/usr/bin/env python3\n"
-              "\"\"\"A program whose docstring holds exit and if, and stands in no "
-              "search set;\n"
-              "its second line holds raise, in no search set either.\"\"\"\n"
-              "import sys\n"
-              "# a comment line holding except, in no search set\n"
-              "if len(sys.argv) > 1:  # a code line with a comment behind it, which "
-              "counts\n"
-              "    raise SystemExit(2)\n")
-        write(root, ".github/workflows/w.yml",
-              "# A workflow whose comment line holds run: and stands in no search "
-              "set.\n"
-              "on: push\njobs:\n  w:\n    runs-on: ubuntu-latest\n    steps:\n"
-              "      - run: echo w # a code line with a comment behind it, which "
-              "counts\n")
+        # a program whose lines hold if and exit: no line of a hook or of a
+        # program is in the search set, and none needs a record
+        write(root, "bin/prog",
+              "#!/bin/sh\nif [ -z \"$1\" ]; then\n  echo usage >&2\n  exit 2\n"
+              "fi\necho \"$1\"\n")
         run_git(root, "add", "-A")
         run_git(root, "commit", "-q", "-m", "c1", date="2026-01-01T12:00:00+0100")
         c1 = run_git(root, "rev-parse", "HEAD")
@@ -3668,14 +3393,8 @@ def selftest():
         run_git(root, "add", "-A")
         run_git(root, "commit", "-q", "-m", "c2", date="2026-01-05T12:00:00+0100")
         c2 = run_git(root, "rev-parse", "HEAD")
-        # c3 raises the version, and changes the line the check stands on, so
-        # that a run of the check is held against its version and not its date
+        # c3 raises the version
         write(root, ".claude-plugin/plugin.json", plugin("0.2.0"))
-        write(root, "docs/skill-conventions.md",
-              "# Conventions\n\n## Before a handover, run these\n\n"
-              "One check, silent when green:\n\n"
-              "    ls skills/ | grep -c nothing-of-that-name  # widened in c3\n\n"
-              "## Something else\n\nText.\n")
         run_git(root, "add", "-A")
         run_git(root, "commit", "-q", "-m", "c3", date="2026-01-10T12:00:00+0100")
         c3 = run_git(root, "rev-parse", "HEAD")
@@ -3749,9 +3468,9 @@ def selftest():
             "- **A run on a closed defect.**\n",
         ])
         write(root, "docs/roadmap.md", roadmap_c1.replace(
-            "- **A defect answered by the output style.**\n\n## Named",
+            "- **A defect answered by the output style.**\n\n## Decisions",
             "- **A defect answered by the output style.**\n" + closings
-            + "\n## Named"))
+            + "\n## Decisions"))
         write(root, ".claude-plugin/plugin.json", plugin("0.3.0"))
         run_git(root, "add", "-A")
         run_git(root, "commit", "-q", "-m", "c5", date="2026-01-13T12:00:00+0100")
@@ -3773,8 +3492,7 @@ def selftest():
         NOBODY_T = "alpha / Alpha / nobody"
         SECOND, THIRD = "alpha / Second / straight path", "alpha / Third / straight path"
         GUARD = "hooks/guard.sh / whole file / block"
-        NAMED = "docs/roadmap.md / Named, not built as skills / "
-        CHECK = "docs/skill-conventions.md / Before a handover, run these / one check"
+        PROG = "bin/prog / whole file / usage where no argument stands"
         DEF_CHECK = "a defect answered by a check"
         DEF_FURTHER = "a defect answered a section further on"
         DEF_NOT_BUILT = "a defect"
@@ -3871,8 +3589,7 @@ def selftest():
             # things, green; alpha is the root of the unattended mode, beta is
             # reached through the claim on blue, epsilon through the call in
             # the shared text alpha inserts
-            thing(SP, A, "# Alpha", note="does the work of implement-ticket; "
-                  + ROOT),
+            thing(SP, A, "# Alpha", note=ROOT),
             thing(GREY, A, "Where the sky is grey, say that it is grey"),
             thing(BLUE, A, "If the sky is blue, say that it is blue",
                   note="calls beta; with nobody there: reached per " + NOBODY_T),
@@ -3930,10 +3647,24 @@ def selftest():
             thing("alpha / Alpha / third form where the mode reaches", A,
                   "it rains, carry on with the ordinary", ev=False,
                   note="calls beta; " + NOBODY_NONE),
-            thing(CHECK, "docs/skill-conventions.md",
-                  "ls skills/ | grep -c nothing-of-that-name",
-                  kind="check command", note="green prints nothing"),
+            # green: a thing in code, of a kind that stays, under hooks/ and
+            # under bin/; red: one of a kind that left the list, twice, and
+            # one whose site lies under none of the seven directories
             thing(GUARD, "hooks/guard.sh", "echo blocked >&2", kind="hook outcome"),
+            thing(PROG, "bin/prog", "echo usage >&2", kind="program outcome"),
+            thing("theta / Theta / a check command, a kind that left the list",
+                  T, "Theta line 5, a fixture", kind="check command", ev=False,
+                  note="green prints nothing"),
+            thing("theta / Theta / a named skill, a kind that left the list",
+                  T, "Theta line 7, a fixture", kind="named skill", ev=False,
+                  note="grep -rn delta skills/ came back empty"),
+            thing("misc/elsewhere.md / whole file / a thing under none of the "
+                  "seven directories", "misc/elsewhere.md",
+                  "A file the tool classifies nowhere.", ev=False),
+            # red: a not-a-thing record on a line of a hook, under none of
+            # the three directories of the texts
+            rec(type="not-a-thing", file="hooks/guard.sh",
+                anchor="[ -d docs/agents ] || exit 0", note="rationale"),
             # red: a unit part that is not "whole file" in a file without units
             thing("hooks/guard.sh / guard / unit part in a file without units",
                   "hooks/guard.sh", "[ -d docs/agents ] || exit 0",
@@ -3958,20 +3689,8 @@ def selftest():
                   "If the sky is blue, say that it is blue", ev=False),
             # red: two things with one name
             thing(GREY, A, "the sky is grey, say that", ev=False),
-            # red: named skill whose directory exists; green: one that does
-            # not; both sit on their rows of the named table, and the row of
-            # the name a thing does the work of is part of that thing
-            thing(NAMED + "beta", R, "`beta` | A name whose directory exists",
-                  kind="named skill", ev=False,
-                  note="grep -rn beta skills/ came back empty"),
-            thing(NAMED + "delta", R,
-                  "`delta` | A name whose directory does not exist",
-                  kind="named skill", ev=False,
-                  note="grep -rn delta skills/ came back empty"),
-            rec(type="not-a-thing", file=R,
-                anchor="`implement-ticket` | Build one task",
-                note="part of: " + SP),
-            # red: unknown type; unknown kind; a reason that left the list
+            # red: unknown type; unknown kind; a reason that left the list, on
+            # a line of the roadmap, under none of the three directories
             rec(type="thang", file=A, anchor="The third unit, stable", note="rationale"),
             rec(type="not-a-thing", file=R, anchor="A run of alpha without a version",
                 note="no defect"),
@@ -3990,7 +3709,7 @@ def selftest():
             # red: a second straight path of one unit
             thing(SP, A, "rains, carry on with the ordinary work", ev=False),
             # red: calls naming no directory; per naming no thing;
-            # not stated per a thing without the note; the work of nobody
+            # not stated per a thing without the note
             thing("alpha / Alpha / calls nowhere", A, "say that it is grey and stop",
                   ev=False,
                   note="calls delta; with nobody there: reached per " + BLUE),
@@ -4000,8 +3719,6 @@ def selftest():
             thing("alpha / Alpha / not stated wrongly", A,
                   "carry on with the ordinary work, whistling", ev=False,
                   note="calls beta; with nobody there: not stated per " + GREY),
-            thing("alpha / Alpha / does unknown work", A, "let the user decide how",
-                  ev=False, note="does the work of nothing-of-that-name"),
             # runs
             run(GREY, "2026-01-06", "A defect measured on 2026-01-06, on the first",
                 version="0.1.0"),
@@ -4012,12 +3729,6 @@ def selftest():
             run(BLUE, "2026-01-06", "A run of blue before the rain line changed",
                 version="0.1.0"),
             run(BLUE, "2026-01-12", "A run of blue after the rain line changed",
-                version="0.2.0"),
-            run(CHECK, "2026-01-11",
-                "A run of the check after its line changed, on the first version",
-                version="0.1.0"),
-            run(CHECK, "2026-01-12",
-                "A run of the check after its line changed, on the second version",
                 version="0.2.0"),
             run(NOTE_G, "2026-01-11", "A run on the shared note", version="0.2.0"),
             run(GUARD, "2026-01-11", "A run that names a commit of main",
@@ -4116,18 +3827,13 @@ def selftest():
             run(GUARD, "2026-01-11", "A run naming a commit with source log",
                 commit=c2[:7], source="log"),
             # red: an absolute path in a field; a file and anchor pair half
-            # empty; a check command with an empty note; a part of naming
-            # nothing
+            # empty; a part of naming nothing
             rec(type="not-a-thing", file=LINES,
                 anchor="Fixture line 02 for a record the tool rejects.",
                 note="rationale, read at /Users/nobody/repo"),
             thing("shared/lines.md / whole file / half a pair", LINES,
                   "Fixture line 03 for a record the tool rejects.",
                   kind="shared text", ev=False, evidence_file=LINES),
-            thing("docs/skill-conventions.md / Before a handover, run these / "
-                  "empty note", "docs/skill-conventions.md",
-                  "One check, silent when green:", kind="check command",
-                  ev=False),
             rec(type="not-a-thing", file=LINES,
                 anchor="Fixture line 04 for a record the tool rejects.",
                 note="part of: ; rationale"),
@@ -4166,9 +3872,6 @@ def selftest():
             thing("theta / Theta / the root note written wrongly", T,
                   "Theta line 4, a fixture", ev=False,
                   note="enters the unattended mode now"),
-            thing("theta / Theta / does the work written wrongly", T,
-                  "Theta line 5, a fixture", ev=False,
-                  note="does the work of Implement Ticket"),
             thing("theta / Theta / not stated written wrongly", T,
                   "Theta line 6, a fixture", ev=False,
                   note="outcome with nobody there not stated yet"),
@@ -4388,10 +4091,13 @@ def selftest():
         clean_defects = os.path.join(root, "docs", "clean-defects.md")
         res = collect(analyse(root, table))
         print(render(res))
-        # the same table with no root at all
+        # the same table with no root at all: the root note out of every
+        # note, where it follows another piece and where it stands alone
         no_root = os.path.join(root, "docs", "no-root.tsv")
         write(root, "docs/no-root.tsv",
-              "\n".join(r.replace("; " + ROOT, "") for r in rows) + "\n")
+              "\n".join(r.replace("; " + ROOT, "")
+                        .replace("\t" + ROOT + "\t", "\t\t") for r in rows)
+              + "\n")
         res_no_root = collect(analyse(root, no_root))
         # a table that cannot be read, and one whose header is wrong
         res_missing = collect(analyse(root, os.path.join(root, "docs",
@@ -4474,6 +4180,28 @@ def selftest():
                                     defects=os.path.join(root, "docs",
                                                          "found-defects.md"),
                                     compare=False))
+        # a date that carries the form YYYY-MM-DD and is no day of the
+        # calendar, in a run and in a Found that names a run, over a table
+        # and blocks of their own: two such dates, and one that is a day
+        DAYS_BAD, DAY_GOOD = ("2026-13-45", "2026-02-30"), "2026-02-28"
+        F_DAY = "a defect found in a run of %s"
+        DAYS = DAYS_BAD + (DAY_GOOD,)
+        write(root, "docs/days.tsv", "\n".join([
+            "\t".join(COLUMNS),
+            thing(SP, A, "# Alpha", note=ROOT),
+            thing(GREY, A, "Where the sky is grey, say that it is grey")] + [
+                run(GREY, day, "A run of alpha on 2026-01-11, on the second",
+                    version="0.2.0") for day in DAYS]) + "\n")
+        write(root, "docs/days-defects.md", "".join(
+            ["# Defects\n\n## Not yet sorted\n\n"] + [
+                block(F_DAY % day, "run of %s under 0.2.0" % day, FIX_NONE,
+                      "Recorded, not built") for day in DAYS]))
+        res_days = collect(analyse(root,
+                                   os.path.join(root, "docs", "days.tsv"),
+                                   only=[A],
+                                   defects=os.path.join(root, "docs",
+                                                        "days-defects.md"),
+                                   compare=False))
         # a directory that is no repository
         norepo = os.path.join(tmp, "norepo")
         os.makedirs(norepo)
@@ -4657,19 +4385,8 @@ def selftest():
         a_new_roadmap = ("# Roadmap\n\n## Known gaps\n\n- **A head of the "
                          "roadmap after the second archive.**\n")
 
-        # a not-a-thing record on a line of the archive, rejected since 5
-        # November 2026; the table stands in the working tree alone
-        a_red_table = os.path.join(arch, "docs", "red.tsv")
-        write(arch, "docs/red.tsv", "\n".join([
-            "\t".join(COLUMNS),
-            thing(ETA_SP, "skills/eta/SKILL.md", "# Eta", note=ROOT),
-            run(ETA_SP, "2026-03-02", AH_ARCHIVE, version="0.1.0",
-                run_file=ARCH1),
-            rec(type="not-a-thing", file=ARCH1,
-                anchor="Left as it is: %s" % A_DECIDED, note="quoted")]) + "\n")
-
         def arch_state(defects_text=a_green_blocks, archive1=a_archive,
-                       added=None, table=a_table):
+                       added=None):
             run_git(arch, "checkout", "-q", "--", ".")
             for rel in (ARCH2, ARCH3):
                 with contextlib.suppress(OSError):
@@ -4681,11 +4398,10 @@ def selftest():
                 write(arch, ARCH1, archive1)
             for rel, text in (added or {}).items():
                 write(arch, rel, text)
-            return collect(analyse(arch, table))
+            return collect(analyse(arch, a_table))
         res_a_green = arch_state()
-        res_a_changed = arch_state(a_red_blocks,
-                                   a_archive + "A line added to the archive.\n",
-                                   table=a_red_table)
+        res_a_changed = arch_state(
+            a_red_blocks, a_archive + "A line added to the archive.\n")
         res_a_removed = arch_state(archive1=None)
         res_a_renamed = arch_state(archive1=None, added={ARCH2: a_archive})
         res_a_added = arch_state(added={ARCH2: a_roadmap,
@@ -4712,6 +4428,9 @@ def selftest():
         write(walk, "skills/eta/SKILL.md", "# Eta\n")
         W_HEAD = "A head for the states held against the branch point."
         W_OLD, W_NEW = "[ -d docs ] || exit 0", "[ -d docs/agents ] || exit 0"
+        # the line stands in a script of the skill: under skills/, where a
+        # not-a-thing record may stand, and in no unit file
+        W_FILE = "skills/eta/w.sh"
         WD = "a block whose Fix the branch moves onto an older line"
         write(walk, "docs/roadmap.md", "# Roadmap\n\n## Known gaps\n\n- **%s**\n"
               % W_HEAD)
@@ -4725,18 +4444,18 @@ def selftest():
                     run(ETA_SP, "2026-04-01", W_HEAD, version="0.1.0"),
                     run(WD, "2026-04-01", W_HEAD, version="0.1.0")]
             if part_of:
-                rows.append(rec(type="not-a-thing", file="hooks/w.sh",
+                rows.append(rec(type="not-a-thing", file=W_FILE,
                                 anchor=part_of, note="part of: " + ETA_SP))
             return "\n".join(["\t".join(COLUMNS)] + rows + list(extra)) + "\n"
-        write(walk, "hooks/w.sh", "#!/bin/sh\n" + W_OLD + "\n")
+        write(walk, W_FILE, "#!/bin/sh\n" + W_OLD + "\n")
         write(walk, "docs/defects.md",
-              w_defects(anchor("hooks/w.sh", W_OLD), "Built, never walked"))
+              w_defects(anchor(W_FILE, W_OLD), "Built, never walked"))
         write(walk, "docs/stock-take.tsv", w_table(W_OLD))
         run_git(walk, "add", "-A")
         run_git(walk, "commit", "-q", "-m", "w1", date="2026-04-01T12:00:00+0100")
-        write(walk, "hooks/w.sh", "#!/bin/sh\n" + W_NEW + "\n")
+        write(walk, W_FILE, "#!/bin/sh\n" + W_NEW + "\n")
         write(walk, "docs/defects.md",
-              w_defects(anchor("hooks/w.sh", W_NEW), "Built, never walked"))
+              w_defects(anchor(W_FILE, W_NEW), "Built, never walked"))
         write(walk, "docs/stock-take.tsv", w_table(W_NEW))
         run_git(walk, "add", "-A")
         run_git(walk, "commit", "-q", "-m", "w2", date="2026-04-02T12:00:00+0100")
@@ -4766,8 +4485,9 @@ def selftest():
         assert len(runs) == len(res.runs), "two runs share a thing and a date"
         states = {t["name"]: t["state"] for t in res.things}
         states.update((d["name"], d["state"]) for d in res.defects)
-        uncovered = {(f, a) for f, a, b, _ in res.uncovered}
+        uncovered = {(f, n) for f, n, _ in res.uncovered}
         unanch = {(f, n) for f, n, _ in res.unanchorable}
+        in_set = {(f, n) for f, n, _ in search_set(Files(root), root)}
         no_sp = {(f, n) for f, n, _ in res.no_straight_path}
 
         def err(sub):
@@ -4804,34 +4524,22 @@ def selftest():
              not counts(BLUE, "2026-01-11")
              and "not recorded" in reason(BLUE, "2026-01-11"),
              counts(GREY, "2026-01-11"))
-        case("check-command run held against its version, not its date",
-             not counts(CHECK, "2026-01-11")
-             and "predates" in reason(CHECK, "2026-01-11")
-             and "skill-conventions.md:7 (site)" in reason(CHECK, "2026-01-11"),
-             counts(CHECK, "2026-01-12") and states[CHECK] == "Walked")
         case("uncommitted evidence line",
              not counts(NOTE_G, "2026-01-11")
              and "uncommitted" in reason(NOTE_G, "2026-01-11")
              and states[NOTE_G] == "Built, never walked",
              counts(GUARD, "2026-01-11"))
         case("a line of the set nobody covers",
-             (G, 7) in uncovered
-             and any(f == R and "`omega-skill`" in t
-                     for f, _, _, t in res.uncovered),
-             (A, 6) not in uncovered and (A, 3) not in uncovered
-             and not any(f == R and ("`delta`" in t or "`implement-ticket`" in t)
-                         for f, _, _, t in res.uncovered))
-        case("named skill whose directory exists",
-             err("named skill, but skills/beta exists"),
-             states.get(NAMED + "delta") == "Undetermined"
-             and not err("skills/delta exists"))
+             (G, 7) in uncovered,
+             (A, 6) not in uncovered and (A, 3) not in uncovered)
         case("record with a wrong number of fields",
              has(res, "19 fields instead of 20; the record is not read"),
              states.get(DEF_NOT_BUILT) == "Recorded, not built")
         case("a line of the set that can carry no unique anchor, listed",
-             ("hooks/guard.sh", 5) in unanch and ("hooks/guard.sh", 6) in unanch,
-             ("hooks/guard.sh", 4) not in unanch
-             and ("hooks/guard.sh", 2) not in unanch)
+             ("skills/zeta/SKILL.md", 3) in unanch
+             and ("skills/zeta/SKILL.md", 7) in unanch,
+             ("skills/zeta/SKILL.md", 1) not in unanch
+             and ("skills/zeta/SKILL.md", 1) in in_set)
         case("run whose commit is not an ancestor of origin/main",
              err("commit %s is not an ancestor of origin/main" % c4[:7]),
              counts(GUARD, "2026-01-11"))
@@ -4866,7 +4574,7 @@ def selftest():
              res.reason_counts.get("rationale", 0) == 1)
         case("a part of naming no thing",
              err("part of 'alpha / Alpha / nowhere', which names no thing"),
-             res.reason_counts.get("part of", 0) == 3)
+             res.reason_counts.get("part of", 0) == 2)
         case("a thing name without its three parts",
              err("name 'alpha-only' does not have the three parts"),
              states.get(BLUE) is not None)
@@ -4912,9 +4620,6 @@ def selftest():
              and not any(BLUE in e for e in errors))
         # the case "a finding without its should part" went on 2 November
         # 2026 with the type finding: a finding is a block of docs/defects.md
-        case("a does the work of naming no named skill",
-             err("does the work of 'nothing-of-that-name', which the table"),
-             not any(SP in e for e in errors))
         case("a name carrying the separator of the note forms",
              err("carries '; ', which the note forms use"),
              states.get(BLUE) is not None)
@@ -5092,12 +4797,9 @@ def selftest():
              err("evidence_file and evidence_anchor: one is empty and the "
                  "other not"),
              states.get(GREY) is not None)
-        case("a check command with an empty note",
-             err("note is empty, which a check command may not leave"),
-             states.get(CHECK) is not None)
         case("a part of naming nothing",
              err("part of: names nothing"),
-             res.reason_counts.get("part of", 0) == 3)
+             res.reason_counts.get("part of", 0) == 2)
         case("an anchor into a file that cannot be read",
              err("in skills/nowhere/SKILL.md: the file cannot be read"),
              states.get(BLUE) is not None)
@@ -5148,10 +4850,6 @@ def selftest():
              err("note 'enters the unattended mode now' does not carry the "
                  "form 'enters the unattended mode' exactly"),
              res.roots == [SP])
-        case("a does the work of segment not carrying the form exactly",
-             err("note 'does the work of Implement Ticket' does not carry the "
-                 "form 'does the work of <named skill>' exactly"),
-             not any(SP in e for e in errors))
         case("a segment starting like the not-stated note and not carrying it",
              err("note 'outcome with nobody there not stated yet' does not "
                  "carry the form"),
@@ -5220,67 +4918,8 @@ def selftest():
              exit_code(res_gaps) == 1 and not res_gaps.broken_count()
              and res_gaps.uncovered,
              exit_code(res_clean) == 0)
-        # the four changes of 12 October 2026: comment lines and docstrings
-        # in no set, an exit through a function in it, an anchor found more
-        # than once named with its lines, a status word broken over a line
-        # break listed and red. A line of the fixtures is in the set where
-        # it is listed as uncovered, since no record covers one; out of it
-        # where it is listed neither there nor among the unanchorable lines
-        H, EN, PY, W = ("hooks/commented.sh", "bin/ender", "bin/docstrung",
-                        ".github/workflows/w.yml")
-
-        def listed(f, n):
-            return (f, n) in uncovered or (f, n) in unanch
-
-        case("a comment line of a hook holding if or exit: in no search set",
-             (H, 4) in uncovered and (H, 5) in uncovered,
-             not listed(H, 2))
-        case("an indented comment line: in no search set",
-             (H, 4) in uncovered,
-             not listed(H, 3))
-        case("a docstring line of a python program holding exit, if or raise: "
-             "in no search set",
-             (PY, 6) in uncovered and (PY, 7) in uncovered,
-             not listed(PY, 2) and not listed(PY, 3) and not listed(PY, 5))
-        case("a comment line of a workflow holding a key: in no search set",
-             (W, 7) in uncovered,
-             not listed(W, 1))
-        case("a code line with a comment behind it holding a search word: in "
-             "the search set",
-             (H, 4) in uncovered and (PY, 6) in uncovered
-             and (EN, 19) in uncovered,
-             not listed(H, 2) and not listed(PY, 5))
-        case("an exit through a function: a call after ||, in the search set",
-             (EN, 12) in uncovered,
-             not listed(EN, 9))
-        case("an exit through a function: a call after &&, in the search set",
-             (EN, 13) in uncovered,
-             not listed(EN, 9))
-        case("an exit through a function: a call at the start of the line, in "
-             "the search set",
-             (EN, 11) in uncovered,
-             not listed(EN, 9))
-        case("an exit through a function: a call after the parenthesis that "
-             "closes a case pattern, and one after do",
-             (EN, 16) in uncovered and (EN, 18) in uncovered,
-             not listed(EN, 17))
-        case("an exit through a function: a call inside the body of another "
-             "function",
-             (EN, 6) in uncovered and (EN, 7) in uncovered,
-             not listed(EN, 5) and not listed(EN, 8))
-        case("a function that ends the program through another one",
-             (EN, 14) in uncovered and (EN, 4) in uncovered,
-             not listed(EN, 5))
-        case("a line defining a function: no call of it; a call of another "
-             "such function on the same line counts",
-             (EN, 4) in uncovered,
-             not listed(EN, 5))
-        case("a name not at the place of a command: no call",
-             (EN, 11) in uncovered,
-             not listed(EN, 9) and not listed(EN, 10))
-        case("a comment line calling a function that ends the program: no call",
-             (EN, 11) in uncovered,
-             not listed(EN, 2))
+        # an anchor found more than once is named with the lines it stands
+        # on, since 12 October 2026
         case("an anchor on two lines: both named",
              err("'same text' in skills/zeta/SKILL.md: found more than once, on "
                  "lines 5 and 9, so it is not an anchor"),
@@ -5487,6 +5126,25 @@ def selftest():
              f_states.get(F_RUN) == "Recorded, not built"
              and f_states.get(F_RUN_LAST) == "Recorded, not built"
              and not any(F_RUN in e for _, e in res_found.defect_errors))
+        # a date that carries the form and is no day of the calendar
+        day_runs = {r["rec"]["date"]: r for r in res_days.runs}
+        day_states = {d["name"]: d["state"] for d in res_days.defects}
+        case("a run's date in the form YYYY-MM-DD that is no day of the "
+             "calendar, 2026-13-45 or 2026-02-30: rejected; 2026-02-28: taken "
+             "and counted",
+             has(res_days, "date 2026-13-45 is no day of the calendar")
+             and has(res_days, "date 2026-02-30 is no day of the calendar")
+             and not any(day in day_runs for day in DAYS_BAD),
+             DAY_GOOD in day_runs and day_runs[DAY_GOOD]["counts"]
+             and not any(DAY_GOOD in m for m in messages_of(res_days)))
+        case("a Found naming a run of a date that is no day of the calendar, "
+             "2026-13-45 or 2026-02-30: rejected; of 2026-02-28: taken",
+             has(res_days, "Found names a run of 2026-13-45, which is no day "
+                 "of the calendar")
+             and has(res_days, "Found names a run of 2026-02-30, which is no "
+                     "day of the calendar")
+             and not any(F_DAY % day in day_states for day in DAYS_BAD),
+             day_states.get(F_DAY % DAY_GOOD) == "Recorded, not built")
         case("a block saying a state the tool does not compute",
              err("the block 'a block saying a state the tool does not "
                  "compute' says 'Walked', and the tool computes Built, never "
@@ -5559,21 +5217,49 @@ def selftest():
                  "docs/roadmap.md:%d)\n" % (DEF_FORCED, decided_at) in report
              and "  %s  (skills/zeta/SKILL.md:1; cannot be forced, decided in "
                  "docs/roadmap.md:%d)\n" % (DEF_FORCED, decided_at) in report)
-        # a not-a-thing record on a roadmap line in no search set, or on an
-        # archive line, since 5 November 2026
-        case("a not-a-thing record on a line of docs/roadmap.md in no search "
-             "set, or on a line of an archive: rejected; one on a row of the "
-             "table under 'Named, not built as skills': read",
-             err("a not-a-thing record on docs/roadmap.md line %d, which is in "
-                 "no search set: a line of the roadmap counts for no run and "
-                 "covers nothing" % rline("A run of alpha without a version"))
-             and has(res_a_changed, "a not-a-thing record on a line of "
-                     "docs/roadmap-archive-1.md, an archive of the roadmap, no "
-                     "line of which is in any search set"),
-             (R, rline("`implement-ticket`")) in covered
-             and sum(1 for e in errors if "which is in no search set" in e) == 1
-             and not has(res_a_green, "an archive of the roadmap, no line of "
-                         "which is in any search set"))
+        # where a record stands: the table carries the branches of the texts
+        # the model loads and, of the code, what a session alone shows; the
+        # search set is the lines of those texts and of nothing else
+        case("a thing of a kind that left the list, check command or named "
+             "skill: rejected; one of a kind that stays for code, under "
+             "hooks/ and under bin/: taken",
+             err("unknown kind 'check command'")
+             and err("unknown kind 'named skill'"),
+             states.get(GUARD) == "Walked"
+             and states.get(PROG) == "Built, never walked"
+             and not any(GUARD in e or PROG in e for e in errors))
+        case("a thing whose site lies under none of the seven directories: "
+             "rejected, the seven named; one under hooks/ or under bin/: "
+             "taken",
+             err("a thing stands only in a file under skills/, shared/, "
+                 "output-styles/, hooks/, bin/, scripts/ or .github/, and "
+                 "misc/elsewhere.md is under none of them")
+             and not any(name.startswith("misc/") for name in states),
+             states.get(GUARD) is not None and states.get(PROG) is not None)
+        case("a not-a-thing record on a line under none of skills/, shared/ "
+             "and output-styles/, a line of a hook or of the roadmap: "
+             "rejected, the three named; one under them on a line outside the "
+             "search set: read",
+             err("a not-a-thing record stands only on a line of a file under "
+                 "skills/, shared/ or output-styles/, and hooks/guard.sh is "
+                 "under none of them: no line outside them is in a search set")
+             and err("output-styles/, and docs/roadmap.md is under none of "
+                     "them")
+             and ("hooks/guard.sh", 2) not in covered,
+             (A, 5) in covered and (A, 5) not in in_set
+             and res.reason_counts.get("rationale", 0) == 1)
+        case("a line of a hook or of a program holding if or exit: in no "
+             "search set and listed nowhere, a thing of kind hook outcome "
+             "there taken with no record on the lines beside it; a line of a "
+             "skill holding a search word: in the set, and listed where no "
+             "record covers it",
+             (G, 7) in in_set and (G, 7) in uncovered,
+             all(under(f, UNIT_TOPS) for f, _ in in_set)
+             and not any(f in ("hooks/guard.sh", "bin/prog")
+                         for f, _ in uncovered | unanch)
+             and ("hooks/guard.sh", 4) not in covered
+             and ("bin/prog", 2) not in covered
+             and states.get(GUARD) == "Walked")
         # a milestone this branch declares reached, section F
         case("a milestone this branch declares reached: red for an open block "
              "and for 'not stated' in its section and for an open block outside "
