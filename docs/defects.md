@@ -5,8 +5,9 @@ read by `scripts/devloop-stock-take` on every run. `docs/roadmap.md` and its
 archives, `docs/roadmap-archive-<n>.md`, are the dated report of what was
 measured and decided and name a defect in the entry that found it, an
 archive holding the entries up to the order that made it, unchanged; `docs/stock-take.tsv` holds the things of the set and
-every run, a run on a defect naming the defect's title; this file holds the
-defects. Nothing here stores a state: the tool computes the state of every
+every run, at the thing it walked; a run that stood on a block has its copy
+there and goes with its block when the block leaves this file; this file
+holds the defects. Nothing here stores a state: the tool computes the state of every
 block from its `Fix` and from the git history, and a block whose `Status`
 names another state is a broken record.
 
@@ -15,7 +16,7 @@ A block is a heading of the third level and one field per line under it:
     ### <title>
     - Wrong: <what is wrong>
     - Should: <what should hold>
-    - Found: <the head of the entry of docs/roadmap.md or of an archive that found it>
+    - Found: #<number> of the pull request, or run of <YYYY-MM-DD> under <version>
     - Fix: `FILE` "TEXT", or none, or not determined
     - Status: <the state, or a closing with its proof>
     - Note: <free text>
@@ -25,7 +26,10 @@ A block is a heading of the third level and one field per line under it:
 
 The first five fields stand in every block; the last four where there is
 something to say. A field stands on one physical line, never wrapped. The
-title is unique in the file and carries no " / ". `Found` names a head under
+title is unique in the file and carries no " / ". `Found` of a new block
+names where the defect was found: `#<number>`, the pull request that brings
+the block into this file, or `run of <YYYY-MM-DD> under <version>`, the run
+in which it showed. A block that stood before keeps its `Found`, a head under
 "## Known gaps" of `docs/roadmap.md` or of an archive `docs/roadmap-archive-<n>.md`
 whole, read there across line breaks, and exactly one over all of them. `Fix` names the line where the repair stands, as a file
 from the repository root and a verbatim substring of one line of it, 20 to
@@ -34,7 +38,7 @@ says of anchors; it never points at `docs/roadmap.md`, at an archive of it or at
 this file.
 `none` says the repair stands nowhere yet; `not determined` says nobody has
 read whether anything is built. `Trigger`, `Bench` and `Cost` name how the
-defect could be walked, where an entry names them; they may point anywhere.
+defect could be walked; they may point anywhere.
 
 The states, in the words the tool prints: `Undetermined`, where `Fix` is
 `not determined`; `Recorded, not built`, where `Fix` is `none` or lies under
@@ -5719,22 +5723,6 @@ their section.
 - Fix: none
 - Status: Closed, lapsed: `scripts/devloop-stock-take` no longer carries "nowhere on it: order 10 of the stock-take moves each into the dated roadmap".
 - Note: finding of the stock-take, concerns scripts/devloop-stock-take at nowhere on it: order 9 of the stock-take moves each into the dated roadmap
-
-### a check command's thing hangs on its anchor line alone, so a change to another line of its block leaves an earlier run walked
-- Wrong: a check command's thing hangs on its anchor line alone, so a change to another line of the same command block on a later day leaves an earlier run standing as walked although it ran a different command
-- Should: every line of a command block counts as a line of the thing, the way every line of a unit counts for its straight path
-- Found: The check on names in the roadmap repaired, on 25 September 2026.
-- Fix: none
-- Status: Recorded, not built
-- Note: a finding of the table until 2 November 2026, at `scripts/devloop-stock-take` "rng[(rel, sline)] = "site""; the commit that wrote its row, 834b8d5, opened the entry under Found
-
-### the header says two session logs of the benches carry no version and names neither
-- Wrong: not stated
-- Should: not stated
-- Found: The control documents audited against the tree, and mended, on 26 September 2026.
-- Fix: not determined
-- Status: Undetermined
-- Note: finding of the audit of 25 September 2026, mended 26 September 2026, concerns scripts/devloop-stock-take at "Two of the session logs of the benches carry no version at all"; no command in the tree names them
 
 ### a check command's run was held against the commit date of its line, which a squash merge re-dates
 - Wrong: the branch that held the date takes every run, on the line that opens it. The self-test's case for the date, red on the day of the change, is the case for the version instead: the third commit of its temporary repository now changes the line the check stands on, a run dated after that change under the first version does not count, the version named as predating the change, and a run under the second version counts and reads walked. The message the date rule produced is gone, and the count of messages the self-test reads off its own source went from 73 to 72, every one asserted by a case. One convention entered `docs/skill-conventions.md` beside "A figure taken from a command is copied out of that command's output": a measurement nothing depends on never becomes a condition for the next step, written because two days of work waited on a run that changed one line of a table and nothing else.
