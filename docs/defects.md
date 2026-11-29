@@ -6176,6 +6176,20 @@ their section.
 - Status: Recorded, not built
 - Note: written 24 November 2026 at the merge of the branch of the roadmap entry of that date on the audit put before the push, decided there; what an audit leaves on the branch for a program to read the rule does not say yet, and the order that builds this block decides it
 
+### a date in a run or in a Found is held to its form alone, so a day no calendar carries passes
+- Wrong: `scripts/devloop-stock-take` holds the date of a record of type run against the form YYYY-MM-DD and nothing else, four digits, two and two with a hyphen between them, and since pull request #274 it holds the date in a Found of the form `run of <YYYY-MM-DD> under <version>` the same way: 2026-13-45 passes in both places.
+- Should: the tool rejects a date that is no day of the calendar, in a record of type run and in a Found that names a run.
+- Found: #274
+- Fix: none
+- Status: Recorded, not built
+
+### a record of type run that repeats another in every field is taken twice and named nowhere
+- Wrong: `scripts/devloop-stock-take` rejects a second thing of one name and a second thing on one anchor, and takes two records of type run alike in every field without a word. `docs/stock-take.tsv` carries nine records that repeat another byte for byte, in five groups, since pull request #274: runs that stood alike on two blocks and were copied onto the one thing both blocks' Fix lines belong to.
+- Should: the tool rejects a record of type run that repeats another in every field, so that the table carries each run once.
+- Found: #274
+- Fix: none
+- Status: Recorded, not built
+
 ## Without a milestone
 
 ### diagnose-bug opens with three routes in and names a fourth further down
