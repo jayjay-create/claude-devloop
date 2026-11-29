@@ -5720,14 +5720,6 @@ their section.
 - Status: Closed, lapsed: `scripts/devloop-stock-take` no longer carries "nowhere on it: order 10 of the stock-take moves each into the dated roadmap".
 - Note: finding of the stock-take, concerns scripts/devloop-stock-take at nowhere on it: order 9 of the stock-take moves each into the dated roadmap
 
-### the tool's header names orders 2 to 8 where order 9 ends the same way
-- Wrong: not stated
-- Should: not stated
-- Found: The stock-take of what is built, closed on 23 September 2026.
-- Fix: `scripts/devloop-stock-take` "Every order from 2 to 9 of the stock-take ends when the tool reports, for the"
-- Status: Built, never walked
-- Note: finding of the stock-take, concerns scripts/devloop-stock-take at Every order from 2 to 8 of the stock-take ends when the tool reports, for the
-
 ### a check command's thing hangs on its anchor line alone, so a change to another line of its block leaves an earlier run walked
 - Wrong: a check command's thing hangs on its anchor line alone, so a change to another line of the same command block on a later day leaves an earlier run standing as walked although it ran a different command
 - Should: every line of a command block counts as a line of the thing, the way every line of a unit counts for its straight path
@@ -5736,30 +5728,6 @@ their section.
 - Status: Recorded, not built
 - Note: a finding of the table until 2 November 2026, at `scripts/devloop-stock-take` "rng[(rel, sline)] = "site""; the commit that wrote its row, 834b8d5, opened the entry under Found
 
-### the header quotes "Never assert state" with a hyphen where the heading carries a dash
-- Wrong: the dash, as the heading has it.
-- Should: not stated
-- Found: The control documents audited against the tree, and mended, on 26 September 2026.
-- Fix: `scripts/devloop-stock-take` "asserted state ("Never assert state — query it", docs/skill-conventions.md);"
-- Status: Built, never walked
-- Note: finding of the audit of 25 September 2026, mended 26 September 2026, concerns scripts/devloop-stock-take at the quote in its opening
-
-### the header counts thirteen named things, nine notes and four side paths at A and at E
-- Wrong: the header carries no number there and points at the tool's output, which is where a count lives, and that retires the finding.
-- Should: not stated
-- Found: The control documents audited against the tree, and mended, on 26 September 2026.
-- Fix: `scripts/devloop-stock-take` "thing of kind named skill; how many is read off the tool's output, not off"
-- Status: Built, never walked
-- Note: finding of the audit of 25 September 2026, mended 26 September 2026, concerns scripts/devloop-stock-take at A and E, the finding the table carried since 25 September 2026
-
-### the header counts three defects and seven mechanisms against nine rows in that stretch of the Pocock entry
-- Wrong: the header says where that row stands.
-- Should: not stated
-- Found: The control documents audited against the tree, and mended, on 26 September 2026.
-- Fix: `scripts/devloop-stock-take` "measured first and the remaining points being two of the three defects."
-- Status: Built, never walked
-- Note: finding of the audit of 25 September 2026, mended 26 September 2026, concerns scripts/devloop-stock-take at the three defects and seven mechanisms
-
 ### the header says two session logs of the benches carry no version and names neither
 - Wrong: not stated
 - Should: not stated
@@ -5767,14 +5735,6 @@ their section.
 - Fix: not determined
 - Status: Undetermined
 - Note: finding of the audit of 25 September 2026, mended 26 September 2026, concerns scripts/devloop-stock-take at "Two of the session logs of the benches carry no version at all"; no command in the tree names them
-
-### the header dates the move into shared/ to 17 and 18 September where git has only the 18th
-- Wrong: 18 September 2026.
-- Should: not stated
-- Found: The control documents audited against the tree, and mended, on 26 September 2026.
-- Fix: `scripts/devloop-stock-take` "- Text that moved unchanged into shared/ on 18 September 2026 counts for no"
-- Status: Built, never walked
-- Note: finding of the audit of 25 September 2026, mended 26 September 2026, concerns scripts/devloop-stock-take at the limit on text that moved into shared/
 
 ### a check command's run was held against the commit date of its line, which a squash merge re-dates
 - Wrong: the branch that held the date takes every run, on the line that opens it. The self-test's case for the date, red on the day of the change, is the case for the version instead: the third commit of its temporary repository now changes the line the check stands on, a run dated after that change under the first version does not count, the version named as predating the change, and a run under the second version counts and reads walked. The message the date rule produced is gone, and the count of messages the self-test reads off its own source went from 73 to 72, every one asserted by a case. One convention entered `docs/skill-conventions.md` beside "A figure taken from a command is copied out of that command's output": a measurement nothing depends on never becomes a condition for the next step, written because two days of work waited on a run that changed one line of a table and nothing else.
@@ -5820,7 +5780,7 @@ their section.
 - Wrong: the header names the workflow and the required check since 30 September 2026, and the conventions and the README say the same under their headings.
 - Should: not stated
 - Found: The consistency audit before the handover, run on 30 September 2026 against `f4f4dc9`, the tree at 0.120.1, and its fourteen disagreements mended the same day, version 0.121.0.
-- Fix: `scripts/devloop-stock-take` "branch that fills the table. Since 29 September 2026 it also runs, with its"
+- Fix: `scripts/devloop-stock-take` "The tool runs with its self-test on every pull request into main, as two"
 - Status: Built, never walked
 - Note: finding of the audit of 30 September 2026, mended 30 September 2026, concerns scripts/devloop-stock-take at It runs where the table is used, docs/skill-conventions.md under Registering a skill, README.md under Working on devloop itself; the README says it there and nowhere else, the gate being a setting on this repository
 
@@ -6072,14 +6032,6 @@ their section.
 - Status: Walked
 - Note: found 4 November 2026 by the consistency audit of that day, from the last paragraph of the entry of 4 November 2026 on the archive; concerns scripts/devloop-stock-take, whose check against a run recorded too early, section C of its head, holds a run to the lines of its thing and no thing to its state at the branch point; the guard over the blocks and the archives, section F, holds titles, Shoulds and files and no state; decided 4 November 2026, the roadmap entry of that date on the rejection of a record on a roadmap line: the order that builds this block builds with it the first half of the Should of the block on four status lines as part of a thing and mends line 66 of the head of the tool; built 5 November 2026, version 0.176.0, the roadmap entry of 5 November 2026 on the sorting into the milestones, decision (15): the tool reads the branch point in a worktree of its own and lists every thing and every block Walked in the working tree, not Walked at the branch point and without a run among the run records the branch adds to the table, under WALKED ON THIS BRANCH WITHOUT A RUN THE BRANCH ADDS, a list and no red; the evidence on the line that lists them
 
-### the head of scripts/devloop-stock-take names docs/roadmap.md for the entry of 29 September 2026 on the merge gate, which stands in the archive
-- Wrong: `scripts/devloop-stock-take` line 66 says "docs/roadmap.md, the entry of 29 September 2026 on the merge gate, has both halves", where that entry stands in docs/roadmap-archive-1.md since 4 November 2026 and the rule "An archive of the roadmap never changes" in docs/skill-conventions.md has an explicit docs/roadmap.md that means an archived entry name the archive; .github/workflows/stock-take.yml line 5 and docs/skill-conventions.md line 1416 name the archive for the same entry
-- Should: the line names docs/roadmap-archive-1.md for that entry
-- Found: Three entries held, eleven places mended, two blocks added.
-- Fix: `scripts/devloop-stock-take` "docs/roadmap-archive-1.md, the entry of 29 September 2026 on the merge"
-- Status: Walked
-- Note: found 4 November 2026 by the consistency audit of that day, by grep -n 'docs/roadmap.md' over hooks/, bin/, scripts/ and .github/ against the archive rule; a comment in a program, left as it stands since the order of that day changes nothing outside docs/; decided 4 November 2026, the roadmap entry of that date on the rejection of a record on a roadmap line: mended by the order that builds the block on a thing Walked on the branch without a run the branch adds; mended 5 November 2026, version 0.176.0, the roadmap entry of 5 November 2026 on the sorting into the milestones, decision (15): line 66 of the head names docs/roadmap-archive-1.md; the evidence on that line
-
 ### skill-conventions says no reader under bin/ is built for the dependency record while the same file names bin/devloop-install-record --dependency as its one reading
 - Wrong: `docs/skill-conventions.md` says under the rule on the dependency file that the skills read the record "with `git show` off the main branch as last fetched; no reader under `bin/` and no line at the session start are built for it", while "The install guard reads a record" in the same file and the head of `bin/devloop-install-record` name `bin/devloop-install-record --dependency` as the one reading of the section `## Dependency permission`
 - Should: the sentence names the reader, `bin/devloop-install-record --dependency`, through which the guard on the mark reads the record by way of `bin/devloop-start-conditions`, and says that no line at the session start is built for it
@@ -6144,9 +6096,9 @@ their section.
 - Status: Recorded, not built
 - Note: written 24 November 2026 at the merge of the branch of the roadmap entry of that date on the audit put before the push, decided there; what an audit leaves on the branch for a program to read the rule does not say yet, and the order that builds this block decides it
 
-### the stock-take tool defines CLOSED_WORD and Refused and uses neither
-- Wrong: `scripts/devloop-stock-take` defines the pattern `CLOSED_WORD` and the exception `Refused` and uses neither. Nothing searches with the pattern since the lines of the roadmap left the search set, and nothing raises or catches the exception: a refusal is a text in the result.
-- Should: the two definitions go.
+### the count of messages at the end of the stock-take tool's self-test leaves out three messages the tool rejects with
+- Wrong: `scripts/devloop-stock-take` ends its self-test with the count of "the messages this tool rejects, refuses or answers with, read off its own source", and `message_templates()` reads the strings appended to a list named `errors`, `broken`, `table_errors`, `archive_errors` or `done_errors`. Three messages the tool rejects with reach the report another way and stand in no count: "the block %r says %r, and the tool computes %s", appended to `res.defect_errors` at two places, and "cannot read %s: %s", which `read_table()` returns in a list. A case asserts each of the three today; with that case gone the last line would read "0 by none" all the same.
+- Should: `message_templates()` reads these three messages as it reads the others, so that one no case asserts is printed.
 - Found: #274
 - Fix: none
 - Status: Recorded, not built
