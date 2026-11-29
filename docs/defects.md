@@ -4112,7 +4112,7 @@ their section.
 - Wrong: the identity guard's comment gives as its reason that a line routed through a function stands in no search set, which has not held since 12 October 2026.
 - Should: not stated
 - Found: The consistency audit of 14 October 2026 before the handover, read against the three entries since the audit of 12 October 2026, the five addenda of the third among them, and the code at `a03a720`: fifteen disagreements, seven mended in the documents, two rows of the table brought to the tool's rule and six recorded; the nine points of the order answered, two of them measured on the tool; the platform's run of pull request #171 read; 14 October 2026, the version stays 0.137.0.
-- Fix: `hooks/pre-tool-use-identity-guard.sh` "and the block's record in docs/stock-take.tsv stands on the one exit line"
+- Fix: `hooks/pre-tool-use-identity-guard.sh` "so that the message stands once, with what was read filled in"
 - Status: Built, never walked
 - Note: found 14 October 2026 by the consistency audit of that day; concerns hooks/pre-tool-use-identity-guard.sh lines 45 to 47 at a03a720, since a line routed through a function stands in no search set; a line calling a function that ends the program stands in the set since 12 October 2026, the entry of that day on the four changes to the tool, point 1; should: the comment says why the block leaves through the two lines without that reason, or drops it; outside docs/, not built; built 14 October 2026 by the catch-up of that day: the comment says why the two lines at the end are shared, the message standing once and the block's record on the one exit line, and no longer gives that reason; the site stays on the status line
 
@@ -5480,14 +5480,6 @@ their section.
 - Status: Built, never walked
 - Note: finding of the stock-take, concerns scripts/devloop-stock-take at if (f[a] == "") != (f[b] == ""):
 
-### no case of the self-test produces 'a check command or named skill with an empty note: rejected'
-- Wrong: not stated
-- Should: not stated
-- Found: The stock-take of what is built, closed on 23 September 2026.
-- Fix: `scripts/devloop-stock-take` "case("a check command with an empty note","
-- Status: Built, never walked
-- Note: finding of the stock-take, concerns scripts/devloop-stock-take at if f["kind"] in ("check command", "named skill") and f["note"] == "":
-
 ### no case of the self-test produces 'a run's date not YYYY-MM-DD: rejected'
 - Wrong: the outcome "a run's date not YYYY-MM-DD: rejected" is produced by no case of the self-test, so nothing can walk it on purpose
 - Should: a case in the self-test that produces it once, beside its green counterpart.
@@ -5631,14 +5623,6 @@ their section.
 - Fix: `scripts/devloop-stock-take` "case("a segment starting like the root note and not carrying it","
 - Status: Built, never walked
 - Note: finding of the stock-take, concerns scripts/devloop-stock-take at elif s.startswith("enters the unattended"):
-
-### no case of the self-test produces 'a does the work of segment not carrying the form exactly: rejected'
-- Wrong: not stated
-- Should: not stated
-- Found: The stock-take of what is built, closed on 23 September 2026.
-- Fix: `scripts/devloop-stock-take` "case("a does the work of segment not carrying the form exactly","
-- Status: Built, never walked
-- Note: finding of the stock-take, concerns scripts/devloop-stock-take at rec.errors.append("note %r does not carry the form 'does "
 
 ### no case of the self-test produces 'a segment starting like the not-stated note and not carrying it exactly: rejected'
 - Wrong: not stated
@@ -5912,22 +5896,6 @@ their section.
 - Status: Recorded, not built
 - Note: finding of the consistency audit of 7 October 2026, the fourth; repaired 7 October 2026, version 0.130.0, by the addendum of that day; the evidence of that thing on With nobody there of setup-checks the same day
 
-### an exit of a hook through a function stands in no search set of the stock-take
-- Wrong: an exit of a hook through a function, such as `|| pass` in `hooks/pre-tool-use-mark-guard.sh` lines 68, 69, 121 and 122, stands in no search set, which for hooks takes lines with `if`, `elif`, `else`, `case` or `exit` alone, `scripts/devloop-stock-take` lines 412 to 413 and 543
-- Should: such a line stands in the search set as an `exit` does. Decision 13 of the entry above: the tool changes with the command boundaries after the closing runs of milestone 3, each change with its cases in the self-test.
-- Found: Step 8 of `setup-checks`: a reading before the question, the question field by field, the rule for auto mode after its yes; a guard on the identity of a commit; milestone 12 in the plan; the findings of 9 October 2026; 9 October 2026, version 0.134.0.
-- Fix: `scripts/devloop-stock-take` "case("an exit through a function: a call after ||, in the search set","
-- Status: Built, never walked
-- Note: finding of the reports of 9 October 2026; concerns scripts/devloop-stock-take at the search set for hooks; should: such a line stands in the search set as an exit does; built with the command boundaries after the closing runs of milestone 3, decision 13 of the entry of 9 October 2026 on the open findings; built on 12 October 2026 in the search set of the tool, the rule in its head, section E, with its cases in the self-test, the entry of 12 October 2026 on the four changes to the tool
-
-### a comment line of a hook or a program holding a search word stands in the search set as code
-- Wrong: a comment line of a hook or a program holding one of the search words stands in the search set as code does, lines 1153 to 1169 of the tool
-- Should: comment lines of hooks and programs stand in no search set. Decision 13, as above.
-- Found: Step 8 of `setup-checks`: a reading before the question, the question field by field, the rule for auto mode after its yes; a guard on the identity of a commit; milestone 12 in the plan; the findings of 9 October 2026; 9 October 2026, version 0.134.0.
-- Fix: `scripts/devloop-stock-take` "case("a comment line of a hook holding if or exit: in no search set","
-- Status: Built, never walked
-- Note: finding of the reports of 9 October 2026; concerns scripts/devloop-stock-take at the search set; should: comment lines of hooks and programs stand in no search set; built with the command boundaries after the closing runs of milestone 3, decision 13; built on 12 October 2026 in the search set of the tool, docstrings of a python program included, the rule in its head, section E, with its cases in the self-test, the entry of 12 October 2026 on the four changes to the tool
-
 ### an anchor found more than once is reported without the lines it stands on
 - Wrong: an anchor found more than once is reported as "found more than once, so it is not an anchor", line 1270 of the tool, and not where
 - Should: the message names the lines. Decision 13, as above.
@@ -6060,8 +6028,8 @@ their section.
 - Wrong: four status lines of this file stand as part of a thing that carries runs, against section C of the tool's header, which the tool does not check
 - Should: the tool rejects such a record, or the header names where such a line goes and why, and the four rows go there.
 - Found: Six entries held against the code: lines corrected, defects recorded.
-- Fix: `scripts/devloop-stock-take` "elif rec["file"] == ROADMAP and site[1] not in in_set:"
-- Status: Walked
+- Fix: `scripts/devloop-stock-take` "and not under(rec["file"], UNIT_TOPS):"
+- Status: Built, never walked
 - Note: found 23 October 2026 by the consistency audit of that date; recorded for the order after the audit, nothing built; the should on the status line; built 23 October 2026, version 0.157.0, the roadmap entry of 23 October 2026 on the catch-up after the audit of that day, the evidence moved onto the line of the fix; decided 4 November 2026, the roadmap entry of that date on the rejection of a record on a roadmap line: the block stays, its Should met in its second half; its first half, the tool rejecting a not-a-thing record on a line of docs/roadmap.md in no search set or on a line of an archive, is built by the order that builds the block on a thing Walked on the branch without a run the branch adds; built 5 November 2026, version 0.176.0, the roadmap entry of 5 November 2026 on the sorting into the milestones, decision (15): the tool rejects a not-a-thing record on a line of docs/roadmap.md that is in no search set and on a line of an archive, the first half of the Should, with cases in the self-test; the evidence moved onto the line of the rejection
 
 ### the three defect rows of the entry on the run under a no carry the version 0.165.0 in their notes since 31 October 2026
@@ -6175,20 +6143,6 @@ their section.
 - Fix: none
 - Status: Recorded, not built
 - Note: written 24 November 2026 at the merge of the branch of the roadmap entry of that date on the audit put before the push, decided there; what an audit leaves on the branch for a program to read the rule does not say yet, and the order that builds this block decides it
-
-### a date in a run or in a Found is held to its form alone, so a day no calendar carries passes
-- Wrong: `scripts/devloop-stock-take` holds the date of a record of type run against the form YYYY-MM-DD and nothing else, four digits, two and two with a hyphen between them, and since pull request #274 it holds the date in a Found of the form `run of <YYYY-MM-DD> under <version>` the same way: 2026-13-45 passes in both places.
-- Should: the tool rejects a date that is no day of the calendar, in a record of type run and in a Found that names a run.
-- Found: #274
-- Fix: none
-- Status: Recorded, not built
-
-### a record of type run that repeats another in every field is taken twice and named nowhere
-- Wrong: `scripts/devloop-stock-take` rejects a second thing of one name and a second thing on one anchor, and takes two records of type run alike in every field without a word. `docs/stock-take.tsv` carries nine records that repeat another byte for byte, in five groups, since pull request #274: runs that stood alike on two blocks and were copied onto the one thing both blocks' Fix lines belong to.
-- Should: the tool rejects a record of type run that repeats another in every field, so that the table carries each run once.
-- Found: #274
-- Fix: none
-- Status: Recorded, not built
 
 ## Without a milestone
 
