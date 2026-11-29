@@ -1,958 +1,586 @@
 #!/usr/bin/env python3
-"""devloop-stock-take: the stock-take of milestone 1 in docs/plan.md.
+"""devloop-stock-take: holds the table of what the loaded texts decide, and
+the list of defects, against the repository.
 
-Reads docs/stock-take.tsv and docs/defects.md, and docs/roadmap.md with its
-archives docs/roadmap-archive-<n>.md for the heads, the run lines and the
-proofs; checks every anchor in them, computes the state of every thing and
-of every defect from the records, the blocks and the git history, and lists
-every line of the search set that no record covers. It stores nothing: the table and the blocks hold facts only,
-and every state is computed on every run, because a stored state is an
-asserted state ("Never assert state — query it", docs/skill-conventions.md);
-a block of docs/defects.md names its state, and the tool holds that against
+Reads docs/stock-take.tsv, the table, and docs/defects.md, the defects, and
+beside them what the two point at: the files their anchors name,
+docs/roadmap.md with its archives docs/roadmap-archive-<n>.md for the heads
+of entries, docs/plan.md for its milestones, docs/skill-conventions.md for
+two headings, .claude-plugin/plugin.json for the version, and the git
+history. It checks every anchor, computes the state of every thing and of
+every defect, and lists every line of the search set that no record covers.
+It stores nothing: the table and the blocks hold facts only, and every state
+is computed on every run, because a stored state is an asserted one. A block
+of docs/defects.md names its state, and the tool holds that name against
 what it computes.
 
 Usage
     scripts/devloop-stock-take                  the whole table
-    scripts/devloop-stock-take --only PATH ...  coverage limited to files under
-                                                the given paths
+    scripts/devloop-stock-take --only PATH ...  the search set and the units
+                                                read in the files under the
+                                                given paths alone; every
+                                                argument behind --only is a
+                                                path, and with none the tool
+                                                ends with 2
     scripts/devloop-stock-take --self-test      builds a temporary repository
                                                 and produces every red outcome
                                                 once, each beside its green
-                                                counterpart; then reads every
+                                                counterpart, one line per
+                                                case; then reads every
                                                 message the tool rejects,
                                                 refuses or answers with off
                                                 its own source and prints the
-                                                ones no case asserted. The
-                                                lines of the report are not
-                                                in that count
+                                                ones no case asserted
 
-Running the tool at all parses the file, so the self-test is the syntax check.
-python3 -m py_compile is not needed and not to be used: it leaves bytecode
-under scripts/__pycache__/, which the check over untracked files under bin/ and
-scripts/ then reports, and a note at that check alone has failed to prevent it
-twice, because the check is read only once it is red.
+Running the tool parses the file, so the self-test is the syntax check.
+python3 -m py_compile is not used on it, and whoever loads it as a module
+sets sys.dont_write_bytecode first: either leaves bytecode under
+scripts/__pycache__/, which the check of scripts/devloop-handover-checks
+that git tracks every file under bin/ and scripts/ then reports.
 
-The counts by site file - things as straight paths, branches and other kinds,
-the note forms under C and not-a-thing records - are printed so that a
-report copies them rather than counting by hand. So are the roots of the
-unattended mode and the skills it reaches, computed on every run, and the
-defects by section of docs/defects.md, the states counted per section.
+Exit codes
+    0  nothing broken, nothing uncovered.
+    1  a line of the search set is uncovered, or a unit has no straight
+       path.
+    2  something stands under BROKEN RECORDS - a rejected record or block,
+       a run that cannot stand, an archive of the roadmap changed or
+       wrongly added, a block that a milestone declared reached on this
+       branch does not allow -, or the repository is refused, or --only
+       names no path, or a case of the self-test failed.
 
-Exit code 0: nothing broken, nothing uncovered. 1: lines of the search set are
-uncovered, or a unit has no straight path. 2: a record is broken, an anchor
-does not stand where its record says, a run under the version this branch
-introduces was recorded before a later commit of the branch changed a line of
-its thing, a block of docs/defects.md is rejected or names a state the tool
-does not compute, a defect's closing names a proof that does not hold, a
-block that stood in docs/defects.md at the branch point is gone, renamed or
-carries another Should with no line of the fixed form added to
-docs/roadmap.md, or such a line names what the branch did not do, an archive
-of the roadmap that stood at the branch point is changed, renamed or removed,
-or an archive the branch adds is not docs/roadmap.md at the branch point byte
-for byte under the next free number (section F), a not-a-thing record stands
-on a line of docs/roadmap.md that is in no search set or on a line of an
-archive (section C), a block carries the form "Built, never walked, cannot be
-forced" where the tool computes another state or where its decision line does
-not stand once (section D), a milestone this branch declares reached in
-docs/plan.md has a block in its section that is open or carries "not stated",
-or an open block stands outside the section of a milestone not yet reached
-(section F), or the repository is one the tool refuses (a shallow clone).
+The tool refuses a repository in which nothing can be computed, and prints
+REFUSED with the reason and nothing else. A shallow clone is one, because
+git blame there reports every line as the boundary commit. A directory git
+does not answer for is the other: a git command the tool cannot go on
+without raises RuntimeError with "git <command>: <what git said>", and at
+the first of them, the question whether the clone is shallow, the tool
+turns that into the refusal.
 
-It needs python3 and git and nothing else, and no GNU tool: it runs on macOS.
+It needs python3 and git and nothing else.
 
-This tool is not one of the checks under "Before a handover, run these" in
-docs/skill-conventions.md. Nearly every change to a skill touches an anchored
-line, so it would answer in the ordinary case, and "Before you change
-anything, run this" says what becomes of such a check: read once, explained
-away, skipped. It runs where the table is used, and after every rebase of the
-branch that fills the table. Since 29 September 2026 it also runs, with its
-self-test, on every pull request into main, in .github/workflows/stock-take.yml
-against the merged state, and that run is the check main requires before a
-merge - a setting of the repository, read off the platform and standing in no
-file; docs/roadmap-archive-1.md, the entry of 29 September 2026 on the merge
-gate, has both halves, and the entry of 30 September 2026 on the audit records
-the first run.
+The tool runs with its self-test on every pull request into main, as two
+steps of .github/workflows/stock-take.yml, and that run is a check main
+requires before a merge: a setting of the repository, which stands in no
+file.
+
+The report prints its lists under headings in capitals, which the sections
+below name, and its counts - per state and kind, per site file, per reason
+of a not-a-thing record, per section of docs/defects.md - so that whoever
+reports them copies them and does not count by hand.
 
 
 A. WHAT GOES IN
 
 - Every branch of the skills, all files in each skill directory, and
-  the straight path of every unit of those files.
-- Every branch of the text under shared/, and the straight path of every unit.
+  the straight path of every unit of those files. The tool reads there the
+  files whose names end in .md.
+- Every branch of the text under shared/, and the straight path of every
+  unit.
 - Every branch of the output style under output-styles/, and the straight
-  path of every unit, since 15 October 2026: the one file there is text the
-  model reads in every session in which the plugin is enabled, a text no
-  skill inserts and none owns, of kind output style.
-- Every outcome of each hook, and hooks.json as one thing. A hook's outcomes
-  are what it produces (passes, each with the condition that produced it, or
-  blocks with a given message), not its exit statements.
-- Every outcome of every program under bin/ and scripts/, this tool included.
-  For hooks and programs alike, an outcome is what the program produces - a
-  pass, a block, an exit code, an output - never an internal condition. An
-  internal condition is "part of" the outcome it leads to. This tool's
-  outcomes are the cases of its self-test.
-- Every outcome of every workflow under .github/workflows/, each a thing of
-  kind program outcome: what the platform's run of it produces - the check
-  green or red, a refusal before the tool runs, a run cancelled or stopped -
-  never a step's internal condition. A workflow is a program the platform
-  runs on every pull request, as a hook is one the harness runs on every tool
-  call, so a fix standing in one is built; decided on 30 September 2026, in
-  the roadmap entry of that date on the audit.
-- Both outcomes of every command under "Before a handover, run these" and of
-  the command under "Before you change anything, run this": the answer its
-  section calls green, and any other. The green form is the record's note.
-  Where the section does not say what green looks like, the note says so;
-  whoever writes the record does not supply one. Since 23 November 2026 this
-  item holds for the commands the two headings keep: a check that
-  scripts/devloop-handover-checks holds is an outcome of that program, by
-  the item on the programs under bin/ and scripts/ above, and no thing of
-  this item.
-- The entries under "Named, not built as skills" in docs/roadmap.md that the
-  section does not record as done inside another skill or as a stage, each a
-  thing of kind named skill; how many is read off the tool's output, not off
-  this header. The others are not things of their own: each name stands as a
-  note on the row of the thing that does its work. The side paths under "What
-  is missing" in README.md are among the named things and get no second row.
-- Every defect, as a block of docs/defects.md, open or closed, section F:
-  since 2 November 2026, decided by the person on that day, the roadmap entry
-  of that date on the defects file. Until then a defect was a row of the
-  table, sited on the line of docs/roadmap.md that named it, every defect an
-  entry under "Known gaps" named, the three defects and seven mechanisms of
-  the Pocock comparison and the remaining points of "The order of work, and
-  why" included, the grilling standing as part of the defect an earlier entry
-  measured first and the remaining points being two of the three defects.
-  Whether a defect is still open is computed, never judged while writing.
-- Trigger, bench and cost belong to the thing or the defect, as how it could
-  be walked, not to a run. Each with its anchor, where the roadmap names
-  them.
-- Every finding made while reading: a line that is wrong, or a place where
-  something is missing. A finding is a defect and is written as a block of
-  docs/defects.md, with Fix none, since 2 November 2026; until then it was a
-  row of the table of type finding, which an order moved into a dated entry
-  and replaced by a defect thing. A finding in a document - docs/roadmap.md,
-  docs/plan.md, docs/skill-conventions.md, docs/rationale.md -, in a line of
-  docs/stock-take.tsv or in a field of a block of docs/defects.md that the
-  same branch corrects, puts right in its own entry or mends gets no block,
-  since such a finding would read as not built where nothing is left to do;
-  the entry names it with its place, the wrong text and the right one. The
-  line of the table and the field of a block since 3 November 2026, decided
-  by the person on that day, the roadmap entry of that date on the follow-up
-  to the audit, for the same reason. A finding in the code, the skills, the
-  shared texts, the hooks, the programs or the workflow gets a block in
-  every case.
+  path of every unit.
+- Behaviour of the code that only a session shows, as a thing of kind hook
+  outcome, hook registration or program outcome. No line of the code is in
+  the search set and the tool asks for no thing there: for code the proof
+  of a branch is a test case that runs on every push.
+- Every defect, open or closed, as a block of docs/defects.md (section F).
+  Whether a defect is open is computed, never read off a word in its block.
+- Trigger, bench and cost, how a thing or a defect could be walked: three
+  optional anchors on a thing and on a block, which the tool reads as
+  anchors and for nothing else.
 
 B. WHAT A BRANCH IS, AND WHAT A UNIT IS
 
-A branch: every outcome of a condition the run reads at run time and after
-which it does or says something different. Each outcome of each condition
-once, never each path through several conditions.
+A branch - one outcome of a condition a text states, each outcome of each
+condition once - cannot be read off a sentence by a program: the tool reads
+where a condition may stand, the search set of section E, asks for a record
+on every such line, and leaves to whoever writes the record whether the
+line is a branch.
 
-An offer is a condition. Its answers are outcomes wherever they lead to
-different action, even where the text says the run carries on either way:
-setup-checks offers to take the workflow file back out, and a yes deletes a
-file while a no leaves it in the repository. Where the text does not say what
-a declined offer leads to, the thing stands with an empty evidence, which
-shows the gap by itself; that silence alone is not a finding. The offers are
-found with the search the check for offers under "Before a handover, run
-these" uses, and every hit is walked against this rule.
+A unit is what a heading of any level opens, from that heading to the line
+before the next heading of any level. The first unit of a file starts at
+line 1, so the frontmatter belongs to it, and a file without a heading is
+one unit. A line inside a fenced code block is never a heading, neither for
+the search set nor for the boundaries of a unit, because a template a skill
+shows carries headings that open nothing.
 
-A unit: what a heading of any level opens, from that heading to the line
-before the next heading of any level. The first unit of a file starts at line
-1, so the frontmatter belongs to it: allowed-tools is what the insert lines
-run under. A file without a heading is one unit. A line inside a fenced code
-block is never a heading, neither for the search set nor for the boundaries of
-a unit: skills/untangle-idea/SKILL.md carries a template with headings inside
-a fence and, further down, a heading of the skill in the same words. An insert
-line (!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text NAME`) brings shared/NAME.md
-into the range of its unit, followed once per file.
+Every unit has exactly one thing for its straight path, what the unit says
+apart from its conditions: named <source> / <unit> / straight path, of kind
+skill branch under skills/, shared text under shared/ and output style
+under output-styles/. A unit without one is listed under UNITS WITHOUT A
+STRAIGHT PATH, a second one is a broken record, and so are a straight path
+of another kind and one outside these three directories. The site of a
+straight path is any line of its unit: the tool takes the thing for the
+unit its site lies in, so a unit whose heading can carry no anchor is
+anchored on another of its lines. A unit with no line that can carry an
+anchor is listed with the lines that cannot (section E).
 
-Every unit has one thing for its straight path - kind skill branch in a skill,
-shared text under shared/, output style under output-styles/ - named
-<source> / <unit> / straight path and anchored at the unit's heading. A
-sentence without a condition in the unit is "part of" it; every condition
-keeps its own things. A unit whose heading cannot carry an anchor anchors its
-straight path on the nearest anchorable line inside the unit; a unit with no
-anchorable line at all is listed with the unanchorable lines. Every unit of a
-file under skills/, shared/ or output-styles/ has exactly one straight path,
-and the tool checks it: a unit without one is listed and counts as uncovered,
-a second one is a broken record.
+An insert line, a line that is exactly
+!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text NAME`, brings every line of
+shared/NAME.md into the range of the straight path of its unit, and the
+insert lines of that file are followed in turn, each file once: what a
+skill inserts is part of what its unit says, so a change to the inserted
+file is a change to the unit (section D).
 
-Branches are read from the files on disk, never from the expanded text. A
-branch in inserted text is a row of its file under shared/, once. Where the
-shared text hands the decision to the skill (shared/how-to-ask.md does so for
-the case with nobody there), the branch stands only at the skill.
-
-Which skills the unattended mode reaches is computed, never read off a note.
-A root is a thing carrying the note "enters the unattended mode"; the tool
-takes every thing carrying it as a root, and with no root it says so and does
-not compute the set. From the roots it follows every call note claimed as
-reached, and every call in shared text, until nothing changes: a skill is
-reached when a call to it is claimed as reached and stands in a skill that is
-itself reached, and a call inside shared text counts for every skill that
-inserts that file. The roots and the reached set are printed on every run, so
-a missing or a wrong root is seen there and not only in its consequences. Two
-things carry the note since 22 September 2026: build-work / Unattended mode /
-straight path, where the direct route writes the mark, and plan-work / With
-nobody there / straight path, where planning runs alone from the end of Stage
-1. An order that finds another entry adds the note there.
-
-Reach is per skill, and the boundary is per skill too. plan-work is reached
-only from the end of Stage 1: its preamble and Stage 1 stay with the user,
-and the line "Whether it does is decided once, at the end of Stage 1" draws
-the boundary. In every skill the mode reaches, every point beyond that
-boundary where the skill hands the user something to do or asks something
-gets a row for the case with nobody there, even where the skill does not say
-what happens then; before the boundary nothing is added, since the mode never
-gets there. A reached skill with neither a section of its own for the case
-nor shared/how-to-ask.md inserted gets an empty evidence for that row. Where
-the skill does not say what happens then, the evidence stays empty and the
-note carries "outcome with nobody there not stated". Where two lines of a
-skill disagree about where the boundary runs, that is a finding, and the
-place counts as reached while it stands: an undetermined row that turns out
-to be unreachable is visible and can be dropped, a gap never written down is
-not. Where a reached skill draws no boundary at all - no line of its own
-saying from where it runs alone, and no inserted text saying it - the whole
-skill counts as reached, and the report of the order that inventories it says
-which search came back empty for that skill. build-work, setup-checks and
-plan-work each draw theirs under a "With nobody there" section of their own,
-so this rule asks for no retrofit.
-
-A line that says what a run does with nobody there is a condition like any
-other and gets its thing, whether or not the unattended mode reaches the
-skill. A thing with an empty evidence is added for a handover or a question
-the skill leaves unanswered only where the unattended mode reaches the skill.
-
-A call to another skill is not a thing of its own. It stands as a note, in one
-of the forms under C, on the thing whose outcome makes the call. Which form
-follows from the reached set: in a reached skill, "reached per" where the
-call stands on a path the mode takes, and "not reached per" where it stands
-before the skill's boundary or on a path the mode does not take, naming the
-thing that draws the boundary; in a skill nothing reaches, the third form,
-which says so. In shared text the call stands alone, without a claim, because
-the file stands in several skills and the tool derives the claim from the
-skills that insert it. Calls are
-looked for under shared/ as well as under skills/, because inserted text is
-the skill's text: a search over skills/ alone missed "call `setup-checks`" in
-shared/checks-owner.md, inserted into build-work and diagnose-bug, on 22
-September 2026. A call phrased without "run" or "call" before the name, such
-as "the next stage is `plan-work`", is a call all the same. A branch one
-skill describes and another decides stands once, where it is decided; the
-other place goes in the note.
+Which skills the unattended mode reaches is computed, never read off a
+note. A root is a thing under skills/ whose note carries "enters the
+unattended mode", and the skill of a root is reached. From there, until
+nothing changes: a skill is reached when a thing in a reached skill carries
+a call to it claimed as reached (the note forms of section C), and when a
+thing under shared/ carries a call to it and a reached skill inserts that
+file, directly or through another shared file. The roots and the reached
+skills, each with how it was reached, are printed on every run, under
+ROOTS OF THE UNATTENDED MODE and SKILLS THE UNATTENDED MODE REACHES, so
+that a missing or a wrong root is seen there and not only in what follows
+from it. With no root the set is not computed, and that is a
+broken record.
 
 C. RECORDS
 
-docs/stock-take.tsv: tab-separated, one record per line, the first line the
-header of the columns below. No tab in any field, no leading or trailing
-whitespace in an anchor, no absolute local path anywhere. Every record carries
-exactly the columns of the header; a tab that an editor turned into spaces
-makes the record one field short, and the record is rejected rather than read.
-Fields a record type does not use stay empty; a required field that is empty,
-an unknown type or kind, or a filled field the type does not use rejects the
-record. A rejected record covers nothing.
+docs/stock-take.tsv is tab-separated, one record per line, the first line
+the header of the columns below; an empty line is skipped. Where the header
+is not these columns, no record is read. A record carries exactly as many
+fields as the header: a tab that an editor turned into spaces makes it a
+field short, and it is not read. A carriage return at the end of a line is
+cut off, so that a checkout which converts line endings reads the same.
 
 Columns, in this order:
     type name kind file anchor evidence_file evidence_anchor note date
     version commit source run_file run_anchor trigger_file trigger_anchor
     bench_file bench_anchor cost_file cost_anchor
 
-An anchor is a file and a verbatim substring of one line of it, 20 to 80
-characters, occurring exactly once in that file. An anchor may be shorter than
-20 characters where it is a whole line, and it must still occur exactly once.
-One found more than once is rejected with the lines it stands on named, since
-12 October 2026; until then the message said only that it was found more than
-once.
-No line numbers anywhere: the opening of docs/plan.md records that line
-numbers drifted by the next pull request while the text did not.
+A record is rejected, with its line under BROKEN RECORDS, where its type is
+none of thing, run and not-a-thing; where a field its type requires is
+empty, or one its type does not use is filled; where one of a pair of file
+and anchor is empty and the other is not; and where a field carries an
+absolute local path - one that opens with "/" or holds "/Users/" or
+"/home/" -, because the table reads the same on every machine. A rejected
+record covers nothing, and no state is computed for it.
 
-Three record types, since 2 November 2026; until then a fourth, finding,
-and a ninth kind of thing, defect, both of which the blocks of docs/defects.md
-replaced, section F:
+An anchor is a file, as a path from the repository root, and a verbatim
+part of one line of it: at most 80 characters, at least 20 unless it is the
+whole line, no whitespace at either end, and found exactly once in the
+file. An anchor that fails is rejected with the reason - not found, the
+file cannot be read, longer than 80 characters, shorter than 20 characters
+and not a whole line, leading or trailing whitespace -, and one found more
+than once with the lines it stands on. No line numbers anywhere: a number
+drifts with the next change to a file, and the text does not.
 
-- thing: name (unique among things), kind, file + anchor (the site: where it
-  stands or is named), evidence_file + evidence_anchor (what carries its
-  state; may be empty), note, and optionally trigger, bench and cost, each a
-  file + anchor pair. Kinds: skill branch, shared text, output style, hook
-  outcome, hook registration, program outcome, check command, named skill.
-  For a branch on disk, site and evidence are usually the same line. For a
-  named skill, the note carries the search by what it does, not only by its
-  name, that came back empty. For a check command, the note carries the green
-  form.
-- run, keyed to a thing by its name or to a defect by its title: date
-  (YYYY-MM-DD), the version it ran or the commit it ran, source (entry: the
-  roadmap entry names it; log: read from the session log of that run; none:
-  not recorded), run_file + run_anchor (the line that records the run, in
-  docs/roadmap.md or in the archive docs/roadmap-archive-<n>.md that holds
-  the entry: the roadmap is the dated report in docs/roadmap.md and its
-  archives, section F). A run that stands on the row of a
-  shared text or a branch counts for no defect by itself, since the rule of
-  section D may undercount and never overcount: a run enters a defect's row
-  once the session log of that run has been read for whether it met exactly
-  the defect's case, with the version the run ran under, and whoever
-  evaluates a run enters it so on the row of every defect whose case it met;
-  decided by the person on 20 October 2026, the roadmap entry of that date.
-  A commit enters a run record only where
-  the entry says the run ran that commit; a commit named for another reason,
-  such as the one that built a fix, is not a run's version. A run's commit
-  must be an ancestor of origin/main, and the tool checks it: that rejects a
-  bench's commits, which do not resolve here, and a commit that exists only on
-  a branch, which a squash merge removes. A version, by contrast, is resolved
-  on the history of the checkout, so a run recorded on a branch under the
-  version its merge will introduce counts before the merge and after it; such
-  a run is recorded only at the branch's final state, and the tool holds it
-  to that since 14 October 2026, below. A version whose
-  introducing commit is not on origin/main is the branch's own, and a squash
-  merge lands only the version the branch ends on: a run under such a version
-  is a broken record unless the version is the one .claude-plugin/plugin.json
-  carries in the working tree, so that a branch which raised the version
-  twice is red before its merge, where the runs under its first version can
-  still be re-anchored to its last, and not only on main after it. Nineteen
-  runs of pull request #141 went that way on 29 September 2026: recorded
-  under 0.116.0 in the branch's first order, raised over to 0.116.1 in its
-  second, rejected on main as never introduced, and re-anchored to 0.116.1
-  the same day, since the shipped directories had not changed between the two
-  raises. Without origin/main the tool cannot tell a branch's version from
-  main's and does not check this.
-  The check against a run recorded too early, since 14 October 2026: where
-  the version .claude-plugin/plugin.json carries in the working tree was
-  introduced on this branch - its commit not on origin/main - every run under
-  it is held, for every line its thing stands on, against the commit that
-  brought its row into the table, read with git blame of the table. A row
-  whose commit does not contain the last change to such a line is a broken
-  record, the row's commit, the line and the change's commit named. The
-  check main requires goes red on the pull request, whose run reads the
-  branch with its full history on refs/pull/N/merge; on main after the squash
-  merge nothing of this can be seen, every line blaming to the one commit.
-  Twenty-four runs of pull request #171 went that way: recorded on 12 and 13
-  October 2026 on the branch, lines of their things changed by later commits
-  of it, counted on main against a03a720, and taken out of the table on 14
-  October 2026. Not seen: a row re-anchored after the change carries the
-  later commit and passes, whenever its run was made; a run made before a
-  change and recorded in the one commit with it passes, the row's commit
-  being the change's; and with origin/main not fetched the check runs on
-  main as well, where every row's commit is the squash commit and contains
-  everything, so nothing is reported there. The run's date is not held
-  against the day of the change, and was for a day: a run's date is the day
-  its session log opens, in the log's own timezone, and a commit's day is
-  read in its author's, so a session opened before midnight that commits
-  after it and runs after the commit carries the earlier day on the run and
-  the later on the change, and a test on the dates reports a run that was
-  not early.
-  A run whose thing is rejected is rejected with it, with a message naming
-  the thing's line, and covers nothing.
-- not-a-thing: file + anchor of a line from the search set judged not to be a
-  branch, and a note that starts with one reason from the list below. Such a
-  record on a line of docs/roadmap.md that is in no search set, or on a line
-  of an archive docs/roadmap-archive-<n>.md, is rejected since 5 November
-  2026, the decision of 4 November 2026 in the roadmap entry of that date on
-  the rejection of a record on a roadmap line: such a line counts for no run
-  and covers nothing, so the record could only hold a thing's runs back, as
-  the 34 records that went on 4 November 2026 had; the rows of the table
-  under "Named, not built as skills" are the one part of the roadmap in a
-  search set, and a record on one of them stands.
+Three record types.
 
-Thing names take the form <source> / <unit> / <outcome>, the parts separated
-by " / ". The source: the skill's name where the site is that skill's
-SKILL.md, and the file's path from the repository root everywhere else -
-skills/build-prototype/LOGIC.md, shared/how-to-ask.md, hooks/stop-checks.sh,
-bin/devloop-text - so one form covers everything that is not a SKILL.md. The
-unit: the heading of the unit the site lies in, without its # marks. Where
-the site lies in a file that has no units - a hook, hooks.json, a program
-under bin/ or scripts/, a markdown file without a heading - it is "whole
-file". Where the site lies in a file with headings that is not a unit file,
-it is the heading of the section the site stands under, written as the file
-writes it: "Before you change anything, run this" and "Before a handover, run
-these" in docs/skill-conventions.md, "Named, not built as skills" in
-docs/roadmap.md. Where that heading is not unique in its file, the unit part
-carries the headings enclosing it before it, joined by " > ", as many as it
-takes to be unique: two headings alike inside one file collide exactly as two
-files do. Where even the whole chain collides, the two units cannot be told
-apart by their text; that is recorded as a finding rather than a name
-invented, and the tool lists the unit among those without a straight path,
-since none can be named. The outcome - in English, and unique. The tool
-rejects a name without exactly those three parts, a source part that does not
-match the site of any thing, and a unit part that does not match the site's
-file: the tool derives the unit part for every site - "whole file" for a file
-that is not markdown, the heading or its chain for every markdown file, in
-docs/ as under skills/ - so an order that names a hook, a check command or a
-named skill cannot drift from the one that names them later. A name carries
-no "; ", because
-the note forms below use it as their separator and a "part of:" note names a
-thing up to it. For a named skill the third part is the skill's name, and
-that is what is held against skills/.
+- thing: name, kind, file and anchor - the site, where it stands -,
+  evidence_file and evidence_anchor - the line that carries its state,
+  which may be empty -, note, and optionally trigger, bench and cost, each
+  a file and an anchor. The kinds: skill branch, shared text, output style,
+  hook outcome, hook registration, program outcome; any other is rejected.
+  A thing stands in a file under skills/, shared/, output-styles/, hooks/,
+  bin/, scripts/ or .github/ and nowhere else: the texts and the code, and
+  no line of docs/ is a thing. Its name stands once among the things and
+  so does its site anchor; a second thing on either is rejected. Its
+  evidence lies where section D reads a state off it, or the record is
+  rejected.
+- run: name - the name of a thing or the title of a defect -, date, version
+  or commit, source, run_file and run_anchor, note. The date is YYYY-MM-DD
+  and a day of the calendar. The source says where the version is from:
+  entry, the report of the run names it; log, it was read off the session
+  log of the run; none, it is not recorded. With entry or log a version or
+  a commit stands, and never both; with none neither stands; and a commit
+  stands with entry alone, because a commit is a run's version only where
+  the report says the run ran that commit. run_file and run_anchor are the
+  line that records the run. A run without that line is of source log and
+  says in its note what the run showed, the note being then the only
+  record of it.
+  A run that names neither a thing nor a defect is rejected, and a run on
+  a rejected thing or block is rejected with it. A run on anything that is
+  not built - Undetermined, Recorded, not built, or a defect Closed - is a
+  broken record, because what is not built cannot be walked.
+  A run's commit resolves in this repository and is an ancestor of
+  origin/main, because a commit that stands on a branch alone is gone
+  after a squash merge; without origin/main it cannot be checked, and the
+  record is rejected.
+  A run's version is resolved on the history of the checkout, as the commit
+  that introduced the number into .claude-plugin/plugin.json, so that a run
+  recorded on a branch under the version its merge will introduce counts
+  before the merge and after it; a version never introduced on this
+  history is a broken record. A squash merge lands only the version a
+  branch ends on: a run under a version whose commit is not on origin/main
+  is a broken record unless that version is the one plugin.json carries in
+  the working tree, so that a branch which raised the version twice is red
+  before its merge, while its runs can still be moved to its last version,
+  and not only on main after it. Without origin/main the tool cannot tell
+  a branch's version from main's and does not check this.
+  A run under the version this branch introduces is recorded only at the
+  branch's final state. Where the version of the working tree was
+  introduced on the branch - its commit not on origin/main - every run
+  under it is held, for every line its thing stands on (section D),
+  against the commit that brought the run's row into the table, read with
+  git blame of the table: a row whose commit does not contain the last
+  change to such a line is a broken record, "recorded too early", because
+  that run walked a text the branch changed afterwards, and on main after
+  the squash merge, where every line blames to the one commit, nobody
+  could see it.
+- not-a-thing: file and anchor of a line judged not to be a branch, and a
+  note that opens with one reason from the list below. It stands on a line
+  of a file under skills/, shared/ or output-styles/ and nowhere else: no
+  line outside them is in the search set, so a record there could cover
+  nothing.
 
-A thing whose name no longer says what the thing says is renamed, where no
-run hangs on it; where runs hang on it, it keeps its name, since the name is
-what its runs are keyed by, and the note says what holds now, unless it is
-renamed with all its runs in the same commit, every run record keyed to it
-and every record that names it after "part of:" carrying the new name
-there. Two things were renamed on 9 October 2026, the registration in
-hooks.json and start condition 4 of build-work, both with no run; the note
-of a renamed thing names the old name. The renaming with the runs stands
-since 14 November 2026, the decision of 13 November 2026 in the roadmap
-entry of that date on the one entry held, built by the entry of 14 November
-2026 on gh under the bound: a thing whose name names a green and a red end
-at once is split in two, one thing for each outcome; one that carries runs
-is renamed to its green end with all of them, and its red end stands as a
-thing of its own, Built, never walked until a run brings it about on
-purpose; the entry of 14 November 2026 names the things split on that day.
+A thing's name has three parts, <source> / <unit> / <outcome>, separated by
+" / ", none of them empty, and carries no "; ", which separates the forms
+of a note. The tool derives the first two from the site and rejects a name
+that differs, so that two records cannot name one place in two ways. The
+source is the skill's name where the site is that skill's SKILL.md, and the
+file's path from the repository root everywhere else. The unit is the
+heading of the unit the site lies in, without its # marks, and "whole file"
+in a file that is not markdown or has no heading. Where a heading stands
+more than once in its file, the unit part carries the headings enclosing it
+before it, joined by " > ", as many as it takes to be the only one; where
+even the whole chain is shared, two units carry one name, and only one of
+them can have a straight path. The outcome is free.
 
-A thing's note carries each of these forms exactly, separated from anything
-else in the note by "; ":
-- calls <skill>; with nobody there: reached per <thing name> - only in a
-  skill the mode reaches
-- calls <skill>; with nobody there: not reached per <thing name> - only in a
-  skill the mode reaches, where the call stands before the boundary or on a
-  path the mode does not take
-- calls <skill>; with nobody there: not stated per <thing name> - only in a
-  skill the mode reaches, and only where the thing it names carries the
-  last form below
-- calls <skill>; with nobody there: the mode does not reach this skill -
-  only in a skill nothing reaches
-- calls <skill> - alone, only on a thing under shared/; a claim after it is
-  rejected there, since the tool derives it
-- enters the unattended mode - a root of the computed set; on a record that
-  is not a thing, or on a thing whose site is not under skills/, it is
-  rejected
-- does the work of <named skill> - a name from the table under "Named, not
-  built as skills" in docs/roadmap.md
-- outcome with nobody there not stated
-<skill> is a directory under skills/. The thing named after "per" is the one
-whose line shows whether the unattended mode takes the path the call stands
-on. Where a reached skill draws no boundary, a call inside it takes "reached
-per" naming the thing through which the reached set arrives at that skill -
-the tool prints that thing beside every reached skill. A segment of the note
-that starts like one of these forms and does not carry it exactly rejects the
-record, and so does a reach claim the computed set does not carry.
+A thing's note carries each of these forms exactly, apart from anything
+else in the note by "; ", and a part that opens like one of them and is not
+it rejects the record.
+- calls <skill> - <skill> is a directory under skills/. On a thing under
+  skills/ one of the four claims below follows it as the next part. On a
+  thing under shared/ it stands alone, and a claim behind it is rejected,
+  because the file stands in several skills and the tool derives the reach
+  from the skills that insert it. On a thing anywhere else it is rejected.
+- with nobody there: reached per <thing name> - the call stands on a path
+  the unattended mode takes.
+- with nobody there: not reached per <thing name> - the call stands before
+  the skill's boundary or on a path the mode does not take.
+- with nobody there: not stated per <thing name> - the thing named carries
+  the last form below, and the tool holds that it does.
+- with nobody there: the mode does not reach this skill.
+- enters the unattended mode - a root of the computed set (section B); on a
+  record that is no thing, or on a thing whose site is not under skills/,
+  it is rejected.
+- outcome with nobody there not stated.
+The name behind "per" is a thing's: the one whose line shows whether the
+mode takes the path the call stands on. The first three claims stand only
+in a skill the computed set reaches and the fourth only in a skill it does
+not reach; the other way round the record is rejected, and so is a claim
+without its "calls <skill>" before it.
 
-A not-a-thing record starts its note with one reason from this list, separated
-from anything else in the note by "; ", and the tool rejects any other:
+A not-a-thing record opens its note with one of four reasons, apart from
+anything else in the note by "; ", and any other opening is rejected:
 - part of: <thing name> - the line belongs to a thing anchored on another
-  line: the straight path of its unit, or a branch; the name must be a thing's
-- rationale - it explains why, or where a rule came from, and does not direct
-  the run
-- quoted - it quotes another file or an earlier wording
-- template - it is part of a template or an example the run writes or shows
-Until 2 November 2026 a fifth reason, no defect, marked an entry head under
-"Known gaps" whose entry named no defect; the heads left the search set with
-the status lines that day, section E.
-
-A status line of docs/roadmap.md that records something built and no defect
-- "Built: a hook for permission prompts" say - was recorded as "part of" the
-thing it records, runs or no runs, since 23 October 2026, and such a record
-stayed when the line left the search set on 2 November 2026, since taking it
-out changes what the thing's runs are held against. On 4 November 2026 the
-entries that carry such lines moved to docs/roadmap-archive-1.md, every line
-of which git blame attributes to the commit that created the file, so that a
-record re-pointed there would have held every run of its thing to the day of
-the archive: the 34 records of that form went instead, decided in the order
-of that day, the roadmap entry of that date on the archive, which names each
-and what it did to the state of its thing: none changed, the one whose runs
-failed on such a line alone held now by its evidence. Since that day a line
-of docs/roadmap.md or of an archive counts for no run, as it counts for no
-defect since 2 November 2026; no line of an archive is in any search set.
-Until 4 November 2026 such a line blamed to the commit of its own entry,
-appended and left as written, or to a correction in place, as an audit makes
-one, after which the thing's runs counted again from the first version that
-carries the correction: an undercount, which section D allows, never an
-overcount. Until 23 October 2026 this section said a status line was never
-recorded as part of a thing whose runs are to count, since a line of the
-roadmap was changed by every later entry, and named a defect as the thing
-whose runs are not kept; the entry of 9 October 2026 on the behaviour with
-nobody there moved its status line on the hook for permission prompts from
-that hook's deny onto the registration in hooks.json for that reason. Since
-20 October 2026 defects carry runs of benches, and the audit of 23 October
-2026 found four rows standing against the old rule, the status lines on the
-install guard's pass built in 4bad07e, on the hook for permission prompts,
-on the rule for the classifier and on the guard on the identity of a commit,
-each part of a thing with runs; they are rows of this form. Until 2 November
-2026 a status line that named a defect was covered by that defect, whose
-site it was.
+  line, the straight path of its unit or a branch. The name is a thing's,
+  and the line becomes one of the lines that thing stands on (section D).
+- rationale - it says why, or where a rule came from, and directs nothing.
+- quoted - it quotes another file or an earlier wording.
+- template - it is part of a template or an example a run writes or shows.
 
 D. HOW STATES ARE COMPUTED
 
-For a thing, off its evidence; for a defect, off the Fix of its block, which
+For a thing off its evidence; for a defect off the Fix of its block, which
 is its evidence, and off the closing its Status carries.
 
-- Undetermined: the evidence is empty, or a defect's Fix is "not determined".
-  A repair moves the evidence onto the line that carries it, in the change
-  that lands the repair - a case of the self-test, a line of a skill, a line
-  of the conventions - since a table or a block reading "Recorded, not built"
-  for something now built is the state this tool exists to end.
-- Recorded, not built: the evidence lies under docs/ or in README.md, and the
-  kind is not check command; or a defect's Fix is "none", which says that
-  nothing is built.
+- Undetermined: the evidence is empty, or a defect's Fix is "not
+  determined".
+- Recorded, not built: the evidence lies under docs/ or in README.md, or a
+  defect's Fix is "none".
 - Built: the evidence lies under skills/, shared/, output-styles/, hooks/,
-  bin/, scripts/ or .github/, or the kind is check command, or the evidence
-  lies under one of the two
-  check headings of docs/skill-conventions.md, "Before you change anything,
-  run this" and "Before a handover, run these". The line is drawn around
+  bin/, scripts/ or .github/, or under one of the two check headings of
+  docs/skill-conventions.md, "## Before you change anything, run this" and
+  "## Before a handover, run these". The line is drawn around
   those two sections and not around the whole file because of what is run
-  there. Under the first, the command that holds the installed copy against
-  the tree, which somebody runs before the first edit. Under the second,
-  since 23 November 2026, the one command of the run of the workflow's
-  steps, scripts/devloop-run-workflow, which somebody runs before a
-  handover; the paragraphs beside it say what the checks of
-  scripts/devloop-handover-checks hold, and nobody runs a paragraph: that
-  program runs the checks, on every pull request and by itself. Evidence on
-  such a paragraph counts as built all the same, and the line stays around
-  the whole section, because a fix of one of those checks lands in
-  scripts/devloop-handover-checks. The rest of that file is
-  a rule for whoever writes a skill, not a mechanism a run meets: a defect
-  answered only by a written convention stays recorded, and that is right.
-  The enclosing heading is derived from the evidence line, never claimed, so
-  an anchor a line away from a check reads the same as one on it.
+  there: under the first the command that holds the installed copy against
+  the tree, under the second the command of scripts/devloop-run-workflow.
+  The paragraphs under the second say what the checks of
+  scripts/devloop-handover-checks hold; nobody runs a paragraph, and
+  evidence on one counts as built all the same, the line staying around
+  the whole section, because a repair of one of those checks lands in that
+  program. The rest of the file is a rule for whoever writes a skill and
+  no mechanism a run meets, so a defect that a written rule alone answers
+  stays recorded. The heading is derived from the evidence line, as the
+  nearest heading of the second level above it, and never claimed.
+  Evidence anywhere else carries no state, and the record or the block is
+  rejected.
 - Walked: built, and at least one of its runs counts.
-- Built, never walked: built, and no run counts. Runs that do not count stay
-  in the output, each with the reason.
-- Closed: the Status of a defect's block carries its closing with one of
-  three reasons and the proof that reason asks for, and the tool has
-  confirmed the proof on this run with its own means for anchors; since 20
-  October 2026, decided by the person that day, the roadmap entry of that
-  date, when the closing stood on a line of docs/roadmap.md that was the
-  defect's evidence, and since 2 November 2026 in the block. The closing
-  takes one of these three forms, whole on one physical line, the file a path
-  from the repository root in backticks and the text in double quotes, 20 to
-  80 characters, no tab and no double quote in it:
+- Built, never walked: built, and no run counts. The runs that do not count
+  are listed under RUNS THAT DO NOT COUNT, each with the reason.
+- Closed: the Status of a defect's block carries a closing, and the tool
+  has confirmed its proof on this run. A closing stands whole on one line
+  in one of these forms, FILE a path from the repository root and TEXT
+  without a double quote:
     Closed, lapsed: `FILE` no longer carries "TEXT", removed at `COMMIT`.
     Closed, lapsed: `FILE` no longer carries "TEXT".
     Closed, corrected in the document: `FILE` carries "TEXT".
     Closed, left on purpose: decided in `FILE` at "TEXT".
-  Lapsed: what the defect describes is gone or works otherwise, so that its
-  should has no object; the proof is a file and a text that stood in it and
-  stands there no more, and where it can be found the commit that removed the
-  place. The tool reads that the text is not in the file now, that it stood in
-  the file at some commit of this history (git log -S), and where a commit is
-  named, that it resolves, that the file at that commit does not carry the
-  text and that the file at its first parent does. Corrected in the document:
-  the wrong sentence itself was the defect and has been corrected where it
-  stood; the proof is the file and the text of the corrected sentence, which
-  the tool reads as an anchor, found exactly once. This reason holds only
-  where the sentence itself was the defect: a defect that a written
-  convention answers is not closed by it and stays recorded, as the paragraph
-  on the two check headings above says. Left on purpose: the repository says,
-  with a reason, that it is not built; the proof is the line that decides it,
-  file and text, read as an anchor found exactly once. Where the file of the
-  proof is docs/roadmap.md, an archive docs/roadmap-archive-<n>.md of it or
-  docs/defects.md, the lines that carry a closing form quoting the text - the
-  closing line of the entry that closed the defect, the Status of its block -
-  are left out of the count. A Status that
-  opens with Closed and carries none of the three forms, or a proof the tool
-  cannot confirm, rejects the block as broken, the message naming what
-  failed, and the defect is not closed; a command standing in the text of
-  the roadmap or of a block is never run. A closed defect cannot be walked,
-  so a run on it is a broken record as on a thing that is not built. The
-  tool counts closed defects apart from every other state and lists them in
-  a list of their own, under CLOSED DEFECTS, and in no list of open things.
-- Built, never walked, cannot be forced: no sixth state but a mark on a
-  block in the state Built, never walked, since 5 November 2026, the form
-  docs/plan.md names under "Five sentences" by the decision of 2 November
-  2026. The Status carries it whole on one physical line:
+  Lapsed: what the defect describes is gone or works otherwise, and its
+  should has no object. The proof is a text of 20 to 80 characters that
+  stood in the file and stands there no more: the tool reads that the file
+  is there and does not carry it, that the file carried it at some commit
+  of this history, and, where a commit is named, that it resolves, that
+  the file at that commit does not carry the text and that the file at its
+  first parent does.
+  Corrected in the document: the wrong sentence itself was the defect and
+  has been put right where it stood. The proof is the corrected sentence,
+  read as an anchor found exactly once.
+  Left on purpose: the repository says, with a reason, that it is not
+  built. The proof is the line that decides it, read as an anchor found
+  exactly once.
+  Where the file of a proof is docs/roadmap.md, an archive of it or
+  docs/defects.md, the lines that carry a closing form quoting the same
+  text are left out of the count, because a Status quotes its own proof. A
+  path that leads out of the repository reads as no file. A Status that
+  opens with Closed and carries none of the forms, or a proof the tool
+  cannot confirm, rejects the block with what failed, and the defect is
+  not closed. A closed defect is Closed whatever its Fix says, is listed
+  under CLOSED DEFECTS and in no list of open ones, and cannot be walked:
+  a run on it is a broken record.
+- Built, never walked, cannot be forced: no further state but a mark on a
+  defect that is Built, never walked, for a case nobody can bring about.
+  The Status carries it whole on one line:
     Built, never walked, cannot be forced: decided in `FILE` at "TEXT".
-  FILE and TEXT name the line where the person decided that the defect's
-  case cannot be brought about, read as the proof of a closing left on
-  purpose is read: an anchor found exactly once in FILE, the lines of
-  docs/roadmap.md, of an archive and of docs/defects.md that quote the form
-  left out of the count. The tool takes the form only where it computes
-  Built, never walked, and rejects the block where it computes another state
-  or where the decision line does not stand once. A block with the form is
-  not open for the check of a reached milestone, section F; it is listed
-  under a heading of its own, DEFECTS BUILT WHOSE CASE CANNOT BE FORCED, and
-  beside its Fix in the list of its section. The form is given block by
-  block by the order of a milestone, where no run of that milestone can meet
-  the case, decision (10) of 5 November 2026, the roadmap entry of that date
-  on the sorting into the milestones.
+  FILE and TEXT name the line that decides so, read as the proof of a
+  closing left on purpose is read. The tool takes the form only where it
+  computes Built, never walked, and rejects the block where it computes
+  another state, where the Status opens like the form and is not it, and
+  where the decision line is not found exactly once. A block with the form
+  is not open for the check of a reached milestone (section F); it is
+  listed under DEFECTS BUILT WHOSE CASE CANNOT BE FORCED and beside its
+  Fix in the list of its section.
 
-A block names its state in its Status, in these words or as a closing, and
-the tool rejects a block whose Status names another state than the one it
-computes: the block is a record of a fact, the Fix, and the state is read
-off the fact, never off the block.
+A block names its state in its Status - one of the first four states in
+their words above, a closing, or the form - and the tool rejects a block
+whose Status names another state than it computes: the block records a
+fact, the Fix, and the state is read off the fact and never off the block.
 
-A run counts when the version it ran already contains the last change to
-every line the thing stands on. Those lines are: for a straight path, every
-line of its unit from its heading to the line before the next heading, and
-every line of every file its insert lines bring in; for a branch, its site
-line and its evidence line; for either, every line recorded as "part of" it;
-for a defect, the Fix line of its block and no other, since 2 November 2026
-- until then the line of the roadmap that named it and the lines recorded
-as part of it as well, so that a block can move between the sections of
-docs/defects.md and a later decision can change its Should without a run
-being lost, and so that a line of the roadmap, which a later entry never
-changes, decides nothing about a run.
-git blame names the commit of each line's last change, and the commit that
-introduced the version number into .claude-plugin/plugin.json must have every
-one of them as an ancestor, itself included. That commit and no later one,
-because a version's content is fixed only if every change to the shipped
-directories raised the number; where that does not hold, it is the one commit
-every copy of the version is certain to contain. Every line, because
-otherwise a change to a unit's content would go unseen and a run on the old
-content would count for the new: the rule can undercount and must never
-overcount. Where the run carries a commit instead, that commit must have every
-blamed commit as an ancestor, itself included.
+A run counts when what it ran already contains the last change to every
+line its thing stands on. Those lines are: for a straight path, every line
+of its unit and every line of every file its insert lines bring in; for any
+other thing, its site line; for either, its evidence line and every line
+recorded as "part of" it; for a defect, the Fix line of its block and no
+other, so that a block can move between sections, and its Should can
+change, without a run being lost. git blame names the commit of each
+line's last change. A run under a version counts when the commit that
+introduced the version into .claude-plugin/plugin.json has every one of
+those commits as an ancestor, itself included: that commit and no later
+one, because it is the one commit every copy of the version is certain to
+contain. A run under a commit counts when that commit has them. Every line,
+because a change to a unit would otherwise go unseen and a run on the old
+text count for the new: the rule may undercount and never overcounts. A run
+whose version is not recorded does not count, and no run counts on a thing
+with an uncommitted line.
 
 Blame is plain: a moved line counts as changed, because where a line stands
-is part of what it decides (a check moved to a place where its red means
-something else, a rule moved onto another route). What copy detection would
-attribute the line to (git blame -C -C) is printed as information beside a run
-that does not count, never as a state.
-
-A check command runs in this repository, not from the installed copy, and its
-run is held against a version all the same, the one .claude-plugin/plugin.json
-carried in the tree it ran in: recorded on a branch under the version that
-branch introduces, the run counts there and keeps counting after the squash,
-which a commit could not do. Until 26 September 2026 a check command's run was
-held against the commit date of its line instead, and a squash merge re-dates
-that line. A run whose version is not recorded does not count. An uncommitted
-line counts as changed after every run.
-
-On a shallow clone the tool refuses to work: git blame there reports every
-line as the boundary commit.
+is part of what it decides. A text that moves unchanged into shared/ counts
+for no run before the move, although those runs received the same words.
+What copy detection, git blame -C -C, would attribute the line to is
+printed as information beside a run that does not count, and changes no
+state.
 
 E. THE SEARCH SET, FOR COVERAGE
 
-- In every file under skills/, shared/ and output-styles/: every line
-  holding one of the words if, where, when, whenever, wherever, unless,
-  otherwise, either, else, before, as whole words in either case; every
-  heading outside a fenced code block; every numbered item; every bold list
-  head; every bold paragraph head; every table row except the header row and
-  the separator row.
-- In every file under hooks/: every line holding if, elif, else, case or exit
-  as whole words, and every line that calls, at the place of a command, a
-  function of the file that ends the program; the rule two items below.
-- Under bin/ and scripts/: in a shell program the same five words and the
-  same calls; in a python program if, elif, raise, exit, except - a caught
-  error is a branch, and this tool's own red outcomes sit there. Not else and
-  not return: an else line on its own is never anchorable and its branch is
-  anchored at its if, and a return is a function's straight path. The
-  language is read off the first line.
-- Under .github/workflows/: the five shell words, and every line holding
-  run:, branches:, timeout-minutes: or cancel-in-progress:, the keys that
-  decide what a workflow runs and when. A step's run: line that repeats
-  another's opening, as the tool's step does the self-test's, can carry no
-  unique anchor and leaves the set as any such line does.
-- In none of these files a comment line: a line whose first character other
-  than a space or a tab is #, and in a python program every line of a string
-  that stands as a statement of its own, a docstring. A code line with a
-  comment behind it stays a code line. Until 12 October 2026 such a line
-  stood in the set as code did, and each one holding a search word carried a
-  record saying so.
-- An exit through a function, in a shell file under hooks/, bin/ or scripts/.
-  A function ends the program when a line of its body other than a comment
-  line holds the word exit or calls a function that ends the program. Every
-  line that calls such a function at the place of a command - at the start of
-  the line, or after ;, &&, ||, |, !, (, {, the parenthesis that closes a
-  case pattern, then, do or else - stands in the set as an exit does, inside
-  the body of another function too: an exit stays visible where a function
-  decides it, decided on 12 October 2026, and the cases of the self-tests
-  under bin/ carry one record each for it. A line that defines a function is
-  no call of that function; where it calls another such function on the same
-  line, as within() { ... || fail ...; } in bin/devloop-bounded does, it
-  counts. A name that does not stand at the place of a command, inside a
-  string say, as selftest in gone "devloop-bounded-selftest-$$" ..., is no
-  call. The body of a function runs from its definition to the brace that
-  closes it, braces inside quotes left out. Until 12 October 2026 such a line
-  stood in no set; || pass in hooks/pre-tool-use-mark-guard.sh was the case
-  the entry of 9 October 2026 on step 8 of setup-checks recorded.
-- Under the two check headings in docs/skill-conventions.md ("Before you
-  change anything, run this" and "Before a handover, run these"): every
-  command block, as one item covered by an anchor on any of its lines.
-- In docs/roadmap.md under "Known gaps": no line, since 2 November 2026,
-  when the defects left the roadmap for docs/defects.md and the roadmap
-  became a report the tool reads for the heads a block's Found names, for
-  the lines a run's record points at and for the proofs of closings. Since
-  4 November 2026 the dated report is docs/roadmap.md and its archives
-  docs/roadmap-archive-<n>.md, section F: the entries up to that day stand
-  in docs/roadmap-archive-1.md, byte for byte the roadmap of d026802, and
-  the tool reads an archive for the same three things and for nothing else;
-  no line of an archive is in the set, and its table under "Named, not
-  built as skills" is read nowhere, neither for the names of the note form
-  nor for the set - the item below reads docs/roadmap.md alone. Until
-  then every entry head (a line starting with "- **") and every line holding
-  "Recorded, not built", "Built", "Half built" or "Should hold", or the word
-  "Closed", the word of a closing line under D since 20 October 2026, stood
-  in the set, each covered by the defect it named or by a not-a-thing record;
-  and from 12 October 2026 one of those status words with a line break
-  between two of its words was listed under a heading of its own and turned
-  the tool red, since it stood in no line of the set, a check that went with
-  the set.
-- In docs/roadmap.md under "Named, not built as skills": every row of the
-  table except the header row and the separator row. Those rows are the only
-  record of the names the stock-take accounts for, each as a thing of kind
-  named skill or as "part of" the thing that does its work, so a name added
-  to the table is seen as uncovered until an order takes it.
-  The table under "Built and exercised" stays out: what it claims about the
-  skills, the things of those skills carry themselves.
+The set is read in every markdown file under skills/, shared/ and
+output-styles/, the texts a session loads, and in no other file: no line
+of the code, for which a test case is the proof, and no line of docs/.
 
-A line is covered when an anchor of any record that is not rejected (thing,
-run or not-a-thing) or of any block that is not rejected (its Fix, Trigger,
-Bench or Cost) lies on it. A line of the set that can
-carry no unique anchor at all (too short and repeated, or repeated whole)
-leaves the set and is listed under a heading of its own, so it is seen rather
-than silently dropped; its branch is anchored on the nearest line that can
-carry an anchor, normally the condition itself. The exit lines of a hook are
-the case: pass and block are anchored where they are decided.
+- every line holding one of the words if, where, when, whenever, wherever,
+  unless, otherwise, either, else, before, as whole words in either case;
+- every heading outside a fenced code block;
+- every numbered item, every bold list head and every bold paragraph head;
+- every row of a table but the header row and the separator row, which
+  stay out whatever words they hold.
 
-Every order from 2 to 9 of the stock-take ends when the tool reports, for the
-files that order took, no uncovered line of the set, no unit without a
-straight path and no broken record.
+A line is covered when an anchor of a record that is not rejected - any
+anchor of a thing, a run or a not-a-thing record - or of a block that is
+not rejected - its Fix, Trigger, Bench or Cost - lies on it. An uncovered
+line is listed under UNCOVERED LINES OF THE SEARCH SET, beside the size of
+the set, and makes the exit code 1.
+
+A line of the set that can carry no unique anchor at all - too short and
+repeated, or repeated whole - leaves the set and is listed under a heading
+of its own, LINES OF THE SEARCH SET THAT CAN CARRY NO UNIQUE ANCHOR, so
+that it is seen and not silently dropped; its branch is anchored on the
+nearest line that can carry an anchor. The heading "## Out of scope" of
+skills/untangle-idea/SKILL.md is the case: a template inside a fence
+repeats it whole, and the straight path of its unit is anchored on the
+first line of text below it.
 
 F. THE DEFECTS, docs/defects.md
 
-Every defect of the set, open or closed, is one block of docs/defects.md,
-since 2 November 2026, decided by the person on that day, the roadmap entry
-of that date on the defects file: a heading "### <title>" and one field per
-physical line under it, "- Wrong: ", "- Should: ", "- Found: ", "- Fix: "
-and "- Status: " in every block, "- Note: ", "- Trigger: ", "- Bench: " and
-"- Cost: " where there is something to say. The file opens with an
-introduction, every line before the first heading of the second level, which
-the tool does not read; then the sections, "## Milestone <number>" for every
-milestone under "## The milestones, in this order" in docs/plan.md that
-takes defects, read off its headings "### <number>. ", and "## Without a
-milestone"; and, as a mark of the transition, "## Not yet sorted", which
-held every block no order had sorted into a milestone and stands empty
-since 5 November 2026, when the order of that day sorted every block, the
-roadmap entry of that date on the sorting; the tool still reads the heading.
-Until 5 November 2026 the plan's heading read "## Twelve milestones, in
-this order", a count at a second place against "A count lives in one place"
-in docs/skill-conventions.md; the tool reads the milestones under either
-heading, so that the plan at a branch point before that day gives its
-milestones and their Done lines. A closed defect stays under its milestone.
+Every defect, open or closed, is one block of docs/defects.md: a heading
+"### <title>" and under it one field per physical line, "- Wrong: ",
+"- Should: ", "- Found: ", "- Fix: " and "- Status: " in every block,
+"- Note: ", "- Trigger: ", "- Bench: " and "- Cost: " where there is
+something to say. The lines before the first heading of the second level
+are an introduction the tool does not read. A heading of the second level
+is "## Milestone <number>", the number one of the milestones of
+docs/plan.md, "## Without a milestone" or "## Not yet sorted". The
+milestones are the headings "### <number>. " under "## The milestones, in
+this order" in docs/plan.md, or under "## Twelve milestones, in this
+order", which the tool reads as well, so that a plan under that heading at
+a branch point gives its milestones too.
 
-The fields. The title is unique in the file, carries no " / " - the names
-of things are made of it, and a run names a thing by its name or a defect
-by its title, the two never alike - and does not change with the section.
-Wrong and Should carry the text; "not stated", the second mark of the
-transition, stands where no text of the roadmap filled them when the blocks
-were written. Found carries the head of the entry of docs/roadmap.md, or of
-an archive docs/roadmap-archive-<n>.md of it, that found the defect, whole -
-the text between "- **" and its closing "**", read across line breaks with
-its whitespace collapsed - and naming exactly one head under "Known gaps"
-over the roadmap and its archives together: a head standing in two of these
-files is not exactly one, and the message names the files. Fix carries the
-place of the repair as `FILE` "TEXT", an anchor by the rules of section C,
-found exactly once and never in docs/roadmap.md, an archive of it or
-docs/defects.md, where no repair stands; or "none", where
-nothing is built; or "not determined", where nobody has read whether anything
-is. Status carries the state in the words of section D, or the closing in
-one of its three forms. Trigger, Bench and Cost carry anchors, the roadmap
-allowed. Note is free text.
+The fields.
+- The title stands once in the file, carries no " / " and is no thing's
+  name: the names of things are made with " / ", and a run names a thing by
+  its name or a defect by its title, the two never alike.
+- Wrong and Should carry the text. "not stated" in either is a mark: the
+  block is listed under DEFECTS WITH 'not stated' IN Wrong OR Should, and
+  is red only for a milestone reached on this branch, below.
+- Found says where the defect came from, in one of three forms. "#<number>",
+  a number without a leading zero, is the pull request that brings the
+  block into the list; the form alone is held. "run of <YYYY-MM-DD> under
+  <version>" is the run in which the defect showed; the date is a day of
+  the calendar, and the version is held as a run's version is (section C),
+  introduced on this history and no version of the branch that a squash
+  merge would drop. Anything else is the head of an entry, whole: the text
+  between "- **" and its closing "**" on a line under "## Known gaps" in
+  docs/roadmap.md or in an archive of it, read across line breaks with its
+  whitespace collapsed, and standing exactly once over the roadmap and its
+  archives together.
+- Fix carries the place of the repair as `FILE` "TEXT", an anchor by the
+  rules of section C; or "none", where nothing is built; or "not
+  determined", where nobody has read whether anything is. It points at no
+  line of docs/roadmap.md, of an archive or of docs/defects.md, where no
+  repair stands, and at no file that section D reads no state off.
+- Status carries the state in the words of section D, a closing, or the
+  form for a case that cannot be forced.
+- Trigger, Bench and Cost carry anchors in the form of Fix, in any file.
+- Note is free text.
 
 The tool rejects, as a broken record with the line of docs/defects.md: a
-block missing a required field; a title standing twice, or carrying " / ",
-or being a thing's name; a field over a line break, or a line that is no
-field, or a field twice; a Fix in none of its forms, pointing at
-docs/roadmap.md, an archive of it or docs/defects.md, not found exactly
-once, or under a directory section D classifies nowhere; a Trigger, Bench or Cost that is no
-anchor; a Found naming no head whole and exactly once; a section "##
-Milestone <number>" whose number the plan does not carry, or a heading of
-the second level in none of the three forms; a Status in none of the forms;
-a closing whose proof does not hold; a non-empty line that belongs to no
-introduction, heading or block; and a block whose Status names another
-state than the tool computes. A run on a rejected block is rejected with
-it. The blocks under "## Not yet sorted" and the blocks with "not stated"
-are listed, each under a heading of its own, and turn nothing red by
-themselves; a "not stated" turns red where a Done line this branch adds
-names its section, below. The output shows the defects by section, the
-states counted per section, the form of section D beside a block's Fix.
+block without one of the five required fields; a field twice; a line under
+a block that is no field, which a field broken over two lines is; a
+non-empty line under a section heading before its first block; a heading
+of the second level in none of the three forms; a block under a milestone
+the plan does not carry; a title, a Found, a Fix, a Trigger, a Bench, a
+Cost or a Status that breaks its rule above; and a block whose Status
+names another state than the tool computes. Where docs/defects.md cannot
+be read at all, that is one broken record, because the defects stand
+nowhere else. A run on a rejected block is rejected with it.
 
-A reached milestone is checked, since 5 November 2026, by the rule of
-docs/plan.md under "Five sentences", decided on 2 November 2026: a
-milestone counts as reached only when no block in its section is open or
-carries "not stated", and no open block stands outside the section of a
-milestone not yet reached; open means neither Walked nor Closed nor marked
-with the form of section D. Reached is a milestone whose section under the
-heading of the milestones in docs/plan.md carries a line opening "Done on";
-the tool reads the plan in the working tree and at git merge-base HEAD
-origin/main, and where the working tree carries such a line for a milestone
-the branch point does not, the branch declares that milestone reached and
-the tool holds the blocks against it: red, with the block's line and title,
-for every block of the milestone's section that is open and for every one
-that carries "not stated", and for every open block that stands under the
-section of a reached milestone, under "## Without a milestone" or under
-"## Not yet sorted". A Done line that stood at the branch point already is
-checked by nobody, the milestone having been declared reached before.
-Without origin/main, or without a commit HEAD and origin/main share, the
-tool says in one line that no Done line is held against a branch point.
-The report names the milestones reached and those this branch reaches under
-a heading of its own.
+The report shows the blocks by section, under DEFECTS of docs/defects.md,
+the states counted per section and every block that is not closed with the
+Fix that decided its state, and the blocks under "## Not yet sorted" in a
+list of their own.
+
+A reached milestone is held against the blocks. A milestone is reached
+where its section of docs/plan.md carries a line that opens with "Done on"
+and a digit. The tool reads the plan in the working tree and at the branch
+point, git merge-base HEAD origin/main; a Done line the working tree
+carries and the branch point does not is a milestone this branch declares
+reached, and then the tool is red, with the block's line and title, for
+every block of that milestone's section that is open, for every block
+there that carries "not stated", and for every open block outside the
+section of a milestone not yet reached. Open means neither Walked nor
+Closed nor marked as a case that cannot be forced. A Done line that stood
+at the branch point is not held again. Without origin/main, or without a
+commit HEAD and origin/main share, the tool says in one line that no Done
+line is held against a branch point. The report names the milestones
+reached and those this branch reaches under MILESTONES OF docs/plan.md
+REACHED.
 
 A thing or a block Walked on the branch without a run the branch adds is
-named, since 5 November 2026, the block "a thing Walked on the branch that
-was not Walked at the branch point and has no run the branch adds goes
-unseen before the merge" of docs/defects.md: the tool reads the branch
-point, git merge-base HEAD origin/main, in a worktree of its own with the
-same rules, the table and the blocks as they stood there, and names every
-thing and every block that is Walked in the working tree, was not Walked
-there, or stood there under no record, and has no run among the run records
-git diff against the branch point adds to the table. It is a list under a
-heading of its own, WALKED ON THIS BRANCH WITHOUT A RUN THE BRANCH ADDS,
-not a red: such a change can be right, as it was on 4 November 2026, when a
-status line that had held three runs back left the range of its thing with
-the archive; it is to be read before the merge. Where HEAD is the branch
-point and the working tree is clean, nothing differs and the branch point
-is not read; without origin/main the tool says so in one line. The reading
-of the branch point costs a second analysis, which the version asked once
-per version pays for, section D.
+named, under WALKED ON THIS BRANCH WITHOUT A RUN THE BRANCH ADDS. The tool
+reads the branch point in a worktree of its own, with the same rules and
+with the table and the blocks as they stood there, and names everything
+that is Walked in the working tree, was not Walked there or stood there
+under no record, and has no run among the run records git diff against the
+branch point adds to the table. It is a list and no red: a change that
+makes an old run count can be right, and it is to be read before the
+merge. Where HEAD is the branch point and the working tree is clean,
+nothing differs and the branch point is not read. Where origin/main is not
+there or shares no commit with HEAD, the table does not stand at the
+branch point, the worktree cannot be made or the branch point is refused,
+the tool says so in one line.
 
-No block vanishes in silence, since 2 November 2026, decided by the person
-on that day, the roadmap entry of that date on the guard over the blocks.
-The tool holds the blocks of docs/defects.md at the commit this branch
-forked from, git merge-base HEAD origin/main, against the working tree. A
-title standing there and not here is a block removed or renamed; a title
-standing in both with another Should is a Should changed; and a renamed
-block whose new title carries in the working tree another Should than its
-old title carried at the branch point is a Should changed as well, named
-under its new title, since 2 November 2026, the addendum of that day to the
-entry on the guard, before which the line of the renaming alone passed such
-a block. Each such change is named by one physical line the branch adds to
-docs/roadmap.md, read off git diff of that file against the branch point, in
-one of three fixed forms, the title written whole after the prefix to the
-end of the line, whatever it carries - quotes, backticks, a colon -, the two
-titles of a renaming separated by " / ", which no title carries:
-
-    Block removed: TITLE
-    Block renamed: OLD TITLE / NEW TITLE
-    Should changed: TITLE
-
-None of them opens with "- **", the opening of an entry's head, which the
-step of the workflow on titles and the reading of Found take for a head. The
-tool is red where a change has no such line, and where a line names what the
-branch did not do: a title that stands in the working tree still or stood at
-the branch point in no block, a new title that stands nowhere or stood there
-already, a Should that is the branch point's, under the same title or, for a
-renamed block, under its old title. A block the branch adds needs no line.
-Without origin/main, or without a commit HEAD and origin/main share, the
-tool says in one line that the blocks are not held against a branch point,
-and is not red for it; where docs/defects.md does not stand at the branch
-point, that there is nothing to compare. On main after a squash merge HEAD
-is the branch point, and nothing differs. A branch behind main, whose main
-gained a block after the branch point, is held against the branch point and
-not against main's tip, so that block is no removal.
-
-An archive of the roadmap never changes, since 4 November 2026, decided by
-the person on that day, the roadmap entry of that date on the archive. The
-roadmap is the dated report in docs/roadmap.md and its archives
-docs/roadmap-archive-<n>.md; an archive is docs/roadmap.md as it stood at
-the branch point of the order that archived it, byte for byte, every line
-at its number, the four undated sections included, and a later order
-archives the roadmap again under the next number: docs/roadmap-archive-1.md
-is the roadmap of d026802, the entries up to the order of 4 November 2026.
-The tool reads an archive for three things and nothing else: the heads a
-Found names, the lines a run's record, a Trigger, a Bench, a Cost or a
-closing points at, and the proofs of closings, the closing lines that quote
-the text left out of the count as for docs/roadmap.md. A Fix points at no
-archive, as at no roadmap, since no repair stands there; the table under
-"Named, not built as skills" of an archive is read nowhere; and no line of
-an archive is in a search set. The tool holds the archives against git
-merge-base HEAD origin/main as it holds the blocks: an archive that stood at
-the branch point and is changed, renamed or removed in the working tree is
-red with its name; an archive the branch adds is red unless it is
-docs/roadmap.md as it stood at the branch point byte for byte - compared as
-git's blob of each, read with git hash-object, so that a checkout which
-converts line endings is no change - and carries the next free number, the
-highest number at the branch point plus one, so that a second new archive
-on one branch is red as well; where no docs/roadmap.md stood at the branch
-point, nothing could be archived, and a new archive is red. Without
-origin/main, or without a commit HEAD and origin/main share, the tool says
-in one line that the archives are not held against a branch point, and is
-not red for it; on main after a squash merge HEAD is the branch point and
-nothing differs. The report shows the result under a heading of its own. A
-wrong line number in an archived entry is not corrected there: the entry of
-the branch that finds it says what is right, and the correction in place
-that docs/skill-conventions.md allows a dated entry holds for docs/roadmap.md
-alone.
+An archive of the roadmap never changes. An archive is a file
+docs/roadmap-archive-<n>.md, docs/roadmap.md as it stood at the branch
+point of the branch that archived it. The tool reads an archive as it
+reads the roadmap: for the heads a Found names, for the lines an anchor of
+a record or of a block points at, and for the proofs of closings. A Fix
+points at none, and no line of one is in the search set. The archives are
+held against the branch point, git merge-base HEAD origin/main, each file
+compared as git's blob, read with git hash-object, so that a checkout
+which converts line endings is no change: an archive that stood at the
+branch point and is changed, renamed or removed in the working tree is red
+with its name; an archive the branch adds is red unless it is
+docs/roadmap.md of the branch point and carries the next free number, the
+highest at the branch point plus one, so that a second new archive on one
+branch is red as well; and where no docs/roadmap.md stood at the branch
+point, a new archive is red. Without origin/main, or without a commit HEAD
+and origin/main share, the tool says in one line that the archives are not
+held against a branch point, and is not red for it. The report shows the
+result under ARCHIVES OF THE ROADMAP HELD AGAINST THE BRANCH POINT.
 
 LIMITS
 
-- It proves that an anchor stands where a record says, not that it supports
-  the record; and that a Found names a head, not that the entry under that
-  head is the one that found the defect.
+- The tool proves that an anchor stands where a record says, not that it
+  supports the record; and that a Found names a head, not that the entry
+  under that head is the one that found the defect.
+- What a line is - a branch, part of a thing, rationale, a quote, a
+  template -, on which side of a skill's boundary a call stands, and
+  whether a run met a defect's case is read by whoever writes the record:
+  the tool holds the form of the record and nothing of that judgement.
 - A closing's proof shows that a text is absent from a file and once stood
-  in it, that a sentence stands in a file once, or that a line stands; it
-  does not show that the text was the defect's place, that the corrected
-  sentence is right, or that the line decides what the record says it does.
-- A condition phrased without any of the search words is caught only by the
-  headings, items, list heads and table rows, not with certainty.
-- The version rule sees the lines a thing stands on; a line of a branch that
-  no record names goes unseen.
-- Walked, for shared text, means walked in at least one skill that inserts it.
-- A version read from a session log is recorded with its source; nobody else
-  can read that log again. Two of the session logs of the benches carry no
-  version at all; that cannot be repaired.
-- Text that moved unchanged into shared/ on 18 September 2026 counts for no
-  run before it moved, although those runs received the same words.
-- Coverage counts lines, not branches. A line carrying two conditions is
+  in it, that a sentence stands in a file once, or that a line stands; not
+  that the text was the defect's place, that the corrected sentence is
+  right, or that the line decides what the block says it does.
+- A condition phrased without any of the search words is caught only by
+  the headings, the items, the list heads and the table rows, not with
+  certainty.
+- Coverage counts lines, not branches: a line carrying two conditions is
   covered by the first record on it.
-- A defect whose repair stands on disk while its block's Fix says "none"
-  reads "Recorded, not built"; the tool cannot see the repair. Only a named
-  skill whose directory exists is flagged.
-- The tool checks that a name's source and unit match the site, not that the
-  outcome part describes the outcome, and not that a "per" names the right
-  thing.
-- The count of messages at the end of the self-test is read off the places
-  the tool emits one - an append to a record's errors, to the broken or the
-  table-error list, an assignment to a run's reason or info or to the refusal,
-  a print to stderr, a RuntimeError raised - and each template is matched
-  against the messages the self-test's analyses produced and the text its
-  cases asserted. A message emitted another way is not counted, and neither
-  is any line of the report, what render() prints: a report line is walked
-  only where a case reads the rendered report, which three cases do - a
-  table with no root, a refused repository, a table where every run counts.
-  So "73 of 73" says nothing about the report. What the self-test never
-  reaches is measured with python3 -m trace --count --missing over it, with
-  --coverdir pointing outside the repository, since the check over untracked
-  files under scripts/ reports what it leaves behind; on 23 September 2026
-  that listed the three report lines above, since cased, and beside them
-  only lines of the self-test itself that a passing run cannot reach. A
-  message listed as asserted by no case is printed, not red.
-- Copy detection is staged with the extra file changed in the same commit,
-  because git blame -C -C looks only at the files that commit changed: a
-  copy from a file the commit left alone goes unseen, by git and so by the
-  information line.
-- The tool checks that a reach claim agrees with the computed set, not that
-  the call stands where the claim says: which side of a skill's boundary a
-  call stands on is read by whoever writes the record. A call in shared text
-  counts for every skill that inserts the file wherever the insert stands, so
-  a call inserted onto a path the mode does not take is derived as reached all
-  the same.
-- Whether a shell function ends the program is read off the word exit on the
-  lines of its body and off calls of such functions; a program that ends
-  another way - a trap, exec, set -e, a kill of its own process - is not
-  seen, and a function whose closing brace is not found is read to the end
-  of its file.
-- The squash check reads what stands when the tool runs: origin/main as last
-  fetched, and the version the working tree carries. A version raised after
-  the tool last ran on the branch is seen only by the next run, on the branch
-  or on main after the merge; the guard in scripts/devloop-version-guard sees
-  it at the edit.
-- The check against a run recorded too early reads the commit of the run's
-  row off git blame of the table, and only where the tree's version was
-  introduced on this branch; section C says what it does not see - a row
-  re-anchored after the change, a run recorded in the one commit with the
-  change, and main after the squash - and why the run's date is not read.
-- The blocks are held against the branch point by title and Should alone,
-  and against origin/main as last fetched: a block removed and written
-  again with the same title and Should is no change, a Should changed and
-  changed back none, a block that moved between sections or lost another
-  field none; a renaming named as a removal and an addition passes where a
-  line names the removal; and a line of the fixed form that the branch
-  added to the roadmap and took out again is not read, since the diff
-  against the branch point does not carry it.
+- The rule for a run sees the lines a thing stands on; a line of a branch
+  that no record names goes unseen.
+- The kind of a thing is held against its directory for a straight path
+  alone: a branch of any of the six kinds passes under any of the seven
+  directories.
+- A run is keyed to a thing by its name alone: a thing under shared/ is
+  Walked by a run in any one skill that inserts it.
+- A run's version is held against the history, not against the run: that
+  the run took place, and under that version, is read by whoever records
+  it.
+- A defect whose repair stands on disk while its Fix says "none" reads
+  Recorded, not built; the tool cannot see the repair.
+- A name's source and unit are held against the site, not its outcome part
+  against the outcome, and not that a "per" names the right thing.
+- A reach claim is held against the computed set, not against the place of
+  the call. A call in shared text counts for every skill that inserts the
+  file, wherever the insert line stands, so a call inserted onto a path
+  the mode does not take is derived as reached all the same.
+- The count of messages at the end of the self-test is read off the tool's
+  own source: the strings appended to a list named errors, broken,
+  table_errors, archive_errors or done_errors, assigned to a run's reason
+  or info or to the refusal, printed to stderr, or raised as RuntimeError,
+  in every function at the top level of the file but the self-test. A
+  message that reaches the report another way is not counted: the one for
+  a block whose Status names another state than the tool computes is one,
+  the one for a table that cannot be read another. Neither is any line of
+  the report: a report line is walked only where a case reads the rendered
+  report. A message no case asserted is printed, not red.
+- The information line of copy detection shows what git blame -C -C
+  attributes a line to; a copy git does not find goes unseen.
+- The squash rule reads what stands when the tool runs: origin/main as
+  last fetched, and the version the working tree carries. A version raised
+  after the last run is seen by the next run and no earlier.
+- The rule against a run recorded too early reads the commit of the run's
+  row off git blame of the table, and only where the version of the
+  working tree was introduced on this branch. It does not see a row moved
+  to another anchor after the change, which carries the later commit; a
+  run made before a change and recorded in the one commit with it; or
+  anything on main after the squash merge. The run's date is not held
+  against the day of the change: the two days are read in two timezones,
+  and a run that was not early would be reported.
 - The archives are held against origin/main as last fetched, by git's blob
-  of each file, and by name: an archive renamed is a removal and an addition,
-  both red; an archive at the branch point that a branch changes and changes
-  back is no change; and that an archive's text is the roadmap of the day it
-  names, beyond the branch that added it, is read by nobody after the merge.
-- The Done check reads a line opening "Done on" under a milestone heading
-  of docs/plan.md and nothing else of the plan's text: a Done line indented,
-  wrapped so that "Done on" opens no line, or standing in a paragraph that
-  does not open with it is no Done line to the tool, and a milestone whose
-  Done line stood at the branch point is checked by nobody.
-- The states against the branch point are compared by name: a thing or a
-  block renamed on the branch reads as not there at the branch point and is
-  named where it is Walked now; a run record the branch changes in any field
-  reads as a run the branch adds; and the branch point is read with the
-  tool of the working tree, not with the tool as it stood there, so a change
-  to the tool itself can move a state at the branch point too.
+  of each file and by name: an archive renamed is a removal and an
+  addition, both red, and an archive changed and changed back is no
+  change.
+- The check of a reached milestone reads a line that opens with "Done on"
+  and a digit under a milestone heading of docs/plan.md, and nothing else
+  of the plan's text: a Done line indented, or wrapped so that "Done on"
+  opens no line, is none to the tool.
+- The states at the branch point are compared by name: a thing or a block
+  renamed on the branch reads as not there at the branch point and is
+  named where it is Walked now; a run record the branch changes in any
+  field reads as a run the branch adds; and the branch point is read with
+  the tool of the working tree, so a change to the tool can move a state
+  at the branch point too.
 """
 
 import ast
@@ -1034,7 +662,6 @@ BOLD_PARA_HEAD = re.compile(r"^\*\*")
 TABLE_ROW = re.compile(r"^\s*\|")
 TABLE_SEPARATOR = re.compile(r"^\s*\|?\s*:?-{3,}")
 ENTRY_HEAD = re.compile(r"^- \*\*")
-CLOSED_WORD = re.compile(r"\bClosed\b")
 CLOSED_FORMS = (
     ("lapsed", re.compile(
         r'Closed, lapsed: `([^`]+)` no longer carries "([^"]+)"'
@@ -1067,10 +694,6 @@ CHECK_HEADINGS = (
 
 
 # ---------------------------------------------------------------- helpers
-
-class Refused(Exception):
-    """The repository is one the tool refuses to work on."""
-
 
 def git(root, *args, check=True):
     p = subprocess.run(["git", "-C", root] + list(args), capture_output=True,
