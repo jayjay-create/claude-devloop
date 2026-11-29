@@ -90,11 +90,25 @@ A. WHAT GOES IN
 
 B. WHAT A BRANCH IS, AND WHAT A UNIT IS
 
-A branch - one outcome of a condition a text states, each outcome of each
-condition once - cannot be read off a sentence by a program: the tool reads
-where a condition may stand, the search set of section E, asks for a record
-on every such line, and leaves to whoever writes the record whether the
-line is a branch.
+A branch cannot be read off a sentence by a program: the tool reads where a
+condition may stand, the search set of section E, asks for a record on
+every such line, and leaves to whoever writes the record whether the line
+is a branch. The rules below on branches, offers, a skill's boundary and
+calls, and those on renaming in section C and on moving evidence in
+section D, are the judgement of whoever writes a record: the tool holds the
+form of the record and nothing of that judgement (LIMITS).
+
+A branch is each outcome of a condition the run reads at run time and after
+which it does or says something different: each outcome of each condition
+once, never each path through several conditions. An offer is a condition,
+and its answers are outcomes wherever they lead to different action, the no
+included, even where the text says the run carries on either way; where the
+text does not say what a declined offer leads to, the thing stands with an
+empty evidence. The offers are found with the search of the check offers of
+scripts/devloop-handover-checks, every hit read against this rule; that
+search reads skills/*/SKILL.md and shared/*.md, so the other files of a
+skill directory are read for offers by hand, and an offer phrased without
+its words is found by reading alone.
 
 A unit is what a heading of any level opens, from that heading to the line
 before the next heading of any level. The first unit of a file starts at
@@ -121,6 +135,13 @@ insert lines of that file are followed in turn, each file once: what a
 skill inserts is part of what its unit says, so a change to the inserted
 file is a change to the unit (section D).
 
+A sentence without a condition is part of the straight path of its unit.
+Branches are read from the files, never from the text the insert lines
+expand into a skill: a branch in inserted text stands once, at its file
+under shared/; where the shared text hands the decision to the skill, it
+stands at the skill alone; and a branch one skill describes and another
+decides stands once, where it is decided, with the other place in its note.
+
 Which skills the unattended mode reaches is computed, never read off a
 note. A root is a thing under skills/ whose note carries "enters the
 unattended mode", and the skill of a root is reached. From there, until
@@ -133,6 +154,23 @@ ROOTS OF THE UNATTENDED MODE and SKILLS THE UNATTENDED MODE REACHES, so
 that a missing or a wrong root is seen there and not only in what follows
 from it. With no root the set is not computed, and that is a
 broken record.
+
+A skill's boundary is the line from which it runs with nobody there, and
+each skill draws its own. In every skill the mode reaches, every point
+beyond its boundary where the skill hands the user something to do or asks
+something gets a thing for the case with nobody there, even where the
+skill does not say what happens then; there the evidence stays empty and
+the note carries "outcome with nobody there not stated". Before the
+boundary nothing is added. Where two lines of a skill disagree about where
+its boundary runs, that is a defect, and the place counts as reached while
+it stands; a reached skill that draws no boundary counts as reached whole.
+A line that says what a run does with nobody there is a condition like any
+other.
+
+A call to another skill is no thing of its own but a note on the thing
+whose outcome makes it, in the forms of section C. Calls are looked for
+under shared/ as under skills/, and one phrased without "run" or "call"
+before the skill's name is a call all the same.
 
 C. RECORDS
 
@@ -236,6 +274,14 @@ more than once in its file, the unit part carries the headings enclosing it
 before it, joined by " > ", as many as it takes to be the only one; where
 even the whole chain is shared, two units carry one name, and only one of
 them can have a straight path. The outcome is free.
+
+A thing whose name no longer says what it says is renamed where no run
+hangs on it. Where runs hang on it, it keeps its name and its note says
+what holds now, or it is renamed in one commit with all its runs and every
+record that names it after "part of:". A thing whose name names two
+outcomes at once is split in two, one per outcome; where it carries runs,
+it keeps the outcome its runs show, and the other stands as a thing of its
+own.
 
 A thing's note carries each of these forms exactly, apart from anything
 else in the note by "; ", and a part that opens like one of them and is not
@@ -347,6 +393,9 @@ A block names its state in its Status - one of the first four states in
 their words above, a closing, or the form - and the tool rejects a block
 whose Status names another state than it computes: the block records a
 fact, the Fix, and the state is read off the fact and never off the block.
+
+A repair moves the evidence onto the line that carries it, in the change
+that brings the repair.
 
 A run counts when what it ran already contains the last change to every
 line its thing stands on. Those lines are: for a straight path, every line
@@ -546,14 +595,14 @@ LIMITS
   the mode does not take is derived as reached all the same.
 - The count of messages at the end of the self-test is read off the tool's
   own source: the strings appended to a list named errors, broken,
-  table_errors, archive_errors or done_errors, assigned to a run's reason
-  or info or to the refusal, printed to stderr, or raised as RuntimeError,
-  in every function at the top level of the file but the self-test. A
-  message that reaches the report another way is not counted: the one for
-  a block whose Status names another state than the tool computes is one,
-  the one for a table that cannot be read another. Neither is any line of
-  the report: a report line is walked only where a case reads the rendered
-  report. A message no case asserted is printed, not red.
+  table_errors, archive_errors, done_errors or defect_errors, assigned to a
+  run's reason or info or to the refusal, printed to stderr, raised as
+  RuntimeError, or standing in a list a function returns, alone or in a
+  tuple, in every function at the top level of the file but the self-test
+  and the function that reads them. A message that reaches the report
+  another way is not counted, and neither is any line of the report: a
+  report line is walked only where a case reads the rendered report. A
+  message no case asserted is printed, not red.
 - The information line of copy detection shows what git blame -C -C
   attributes a line to; a copy git does not find goes unseen.
 - The squash rule reads what stands when the tool runs: origin/main as
@@ -2735,12 +2784,14 @@ def exit_code(res):
 def message_templates(path):
     """(shape, line, template) for every message this tool can produce, read
     off its own source: the strings handed to rec.errors.append,
-    res.broken.append, res.table_errors.append,
-    res.archive_errors.append, res.done_errors.append and errors.append, assigned to
-    a run's reason or info or to res.refused, printed to stderr, or raised as
-    RuntimeError. The self-test's own printing is left out. A string inside a
-    dict that a message picks its ending from is a fragment, matched inside a
-    message; every other template is matched whole."""
+    res.broken.append, res.table_errors.append, res.archive_errors.append,
+    res.done_errors.append, res.defect_errors.append and errors.append,
+    assigned to a run's reason or info or to res.refused, printed to stderr,
+    raised as RuntimeError, or standing in a list a function returns, alone
+    or in a tuple, as read_table() returns the error of a table it cannot
+    read. The self-test and this function are left out. A string inside a
+    dict that a message picks its ending from is a fragment, matched inside
+    a message; every other template is matched whole."""
     with open(path, encoding="utf-8") as f:
         tree = ast.parse(f.read())
 
@@ -2767,7 +2818,8 @@ def message_templates(path):
 
     found = []
     for top in tree.body:
-        if not isinstance(top, ast.FunctionDef) or top.name == "selftest":
+        if not isinstance(top, ast.FunctionDef) \
+                or top.name in ("selftest", "message_templates"):
             continue
         for node in ast.walk(top):
             if isinstance(node, ast.Call) \
@@ -2777,9 +2829,17 @@ def message_templates(path):
                 name = owner.attr if isinstance(owner, ast.Attribute) \
                     else getattr(owner, "id", "")
                 if name in ("errors", "broken", "table_errors",
-                            "archive_errors", "done_errors"):
+                            "archive_errors", "done_errors",
+                            "defect_errors"):
                     for a in node.args:
                         found += strings(a)
+            elif isinstance(node, ast.Return) and node.value is not None:
+                parts = node.value.elts \
+                    if isinstance(node.value, ast.Tuple) else [node.value]
+                for part in parts:
+                    if isinstance(part, ast.List):
+                        for e in part.elts:
+                            found += strings(e)
             elif isinstance(node, ast.Assign):
                 target = node.targets[0]
                 key = None
