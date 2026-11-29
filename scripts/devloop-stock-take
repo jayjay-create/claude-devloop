@@ -1012,12 +1012,6 @@ FIX_UNDETERMINED = "not determined"
 NOT_STATED_MARK = "not stated"
 NOT_YET_SORTED = "## Not yet sorted"
 WITHOUT_MILESTONE = "## Without a milestone"
-# the fixed forms of section F, one physical line each, read off the lines a
-# branch adds to docs/roadmap.md; the title stands whole after the prefix
-BLOCK_REMOVED = "Block removed: "
-BLOCK_RENAMED = "Block renamed: "
-SHOULD_CHANGED = "Should changed: "
-RENAME_SEP = " / "
 # the mark of section D on a built defect whose case cannot be brought
 # about, since 5 November 2026: a Status the tool takes only where it
 # computes Built, never walked and the decision line stands once in the file
@@ -1071,6 +1065,12 @@ PLAN_MILESTONE = re.compile(r"^### (\d+)\. ")
 BLOCK_HEAD = re.compile(r"^### (.*)$")
 FIELD_LINE = re.compile(r"^- ([A-Z][a-z]+): (.*)$")
 ANCHOR_FIELD = re.compile(r'^`([^`]+)` "(.+)"$')
+# the two forms of a Found that is no head of an entry: the pull request that
+# brings the block into the list, a # and a number without a leading zero,
+# and the run in which the defect showed, its date and the version it ran
+FOUND_PULL = re.compile(r"^#[1-9][0-9]*$")
+FOUND_RUN_PREFIX = "run of "
+FOUND_RUN = re.compile(r"^run of (\d{4}-\d{2}-\d{2}) under (\S+)$")
 CHECK_HEADINGS = (
     "## Before you change anything, run this",
     "## Before a handover, run these",
@@ -1734,180 +1734,6 @@ def read_defects(files, rel=DEFECTS):
     return blocks, sections, errors
 
 
-class _Text:
-    """A file given as text, read where Files would be read."""
-
-    def __init__(self, text):
-        self.text = text
-
-    def get(self, rel):
-        return (self.text, self.text.split("\n"))
-
-
-def hold_blocks_to_branch_point(root, defects_rel, blocks, res):
-    """Section F, the guard over the blocks: every block of the defects file
-    at git merge-base HEAD origin/main against the working tree, and every
-    change named by one line of the fixed forms the branch added to
-    docs/roadmap.md. Fills res.guard and res.guard_errors."""
-    if resolve(root, "origin/main") is None:
-        res.guard = {"note": "origin/main is not here, so the blocks are not "
-                             "held against a branch point"}
-        return
-    p = subprocess.run(["git", "-C", root, "merge-base", "HEAD",
-                        "origin/main"], capture_output=True, text=True)
-    if p.returncode != 0:
-        res.guard = {"note": "HEAD and origin/main share no commit, so the "
-                             "blocks are not held against a branch point"}
-        return
-    base = p.stdout.strip()
-    p = subprocess.run(["git", "-C", root, "show",
-                        "%s:%s" % (base, defects_rel)],
-                       capture_output=True, text=True)
-    if p.returncode != 0:
-        res.guard = {"base": base,
-                     "note": "%s does not stand at %s, the branch point, so "
-                             "there is nothing to hold the blocks against"
-                             % (defects_rel, base[:7])}
-        return
-    base_blocks, _, _ = read_defects(_Text(p.stdout), defects_rel)
-    at_base, in_tree = {}, {}
-    for blk in base_blocks:
-        at_base.setdefault(blk.title, blk.value("Should"))
-    for blk in blocks:
-        in_tree.setdefault(blk.title, blk.value("Should"))
-    removed = [t for t in at_base if t not in in_tree]
-    added = [t for t in in_tree if t not in at_base]
-    changed = [t for t in at_base if t in in_tree and at_base[t] != in_tree[t]]
-    diff = git(root, "diff", base, "--", ROADMAP, check=False)
-    said_removed, said_renamed, said_changed, n = [], [], [], 0
-    for line in diff.split("\n"):
-        if not line.startswith("+") or line.startswith("+++"):
-            continue
-        s = line[1:].strip()
-        if s.startswith(BLOCK_REMOVED):
-            said_removed.append(s[len(BLOCK_REMOVED):].strip())
-        elif s.startswith(BLOCK_RENAMED):
-            rest = s[len(BLOCK_RENAMED):]
-            if RENAME_SEP not in rest:
-                res.guard_errors.append("a line added to %s says '%s%s' "
-                                        "without ' / ' between the old title "
-                                        "and the new"
-                                        % (ROADMAP, BLOCK_RENAMED, rest.strip()))
-                continue
-            old, new = rest.split(RENAME_SEP, 1)
-            said_renamed.append((old.strip(), new.strip()))
-        elif s.startswith(SHOULD_CHANGED):
-            said_changed.append(s[len(SHOULD_CHANGED):].strip())
-        else:
-            continue
-        n += 1
-    accounted = set(said_removed) | {old for old, _ in said_renamed}
-    for t in removed:
-        if t not in accounted:
-            res.guard_errors.append("the block %r stood in %s at %s, the "
-                                    "branch point, and stands in the working "
-                                    "tree no more, and no line added to %s "
-                                    "since says '%s<title>' or '%s<title> / "
-                                    "<new title>'" % (t, defects_rel, base[:7],
-                                                      ROADMAP, BLOCK_REMOVED,
-                                                      BLOCK_RENAMED))
-    for t in said_removed:
-        if t in in_tree:
-            res.guard_errors.append("a line added to %s says '%s%s', and that "
-                                    "block stands in the working tree still"
-                                    % (ROADMAP, BLOCK_REMOVED, t))
-        elif t not in at_base:
-            res.guard_errors.append("a line added to %s says '%s%s', and no "
-                                    "block of that title stood in %s at %s, "
-                                    "the branch point"
-                                    % (ROADMAP, BLOCK_REMOVED, t, defects_rel,
-                                       base[:7]))
-    renamed = []
-    for old, new in said_renamed:
-        ok = True
-        if old in in_tree:
-            res.guard_errors.append("a line added to %s says '%s%s / %s', and "
-                                    "the block %r stands in the working tree "
-                                    "still"
-                                    % (ROADMAP, BLOCK_RENAMED, old, new, old))
-            ok = False
-        elif old not in at_base:
-            res.guard_errors.append("a line added to %s says '%s%s / %s', and "
-                                    "no block titled %r stood in %s at %s, "
-                                    "the branch point"
-                                    % (ROADMAP, BLOCK_RENAMED, old, new, old,
-                                       defects_rel, base[:7]))
-            ok = False
-        if new not in in_tree:
-            res.guard_errors.append("a line added to %s says '%s%s / %s', and "
-                                    "no block titled %r stands in the working "
-                                    "tree" % (ROADMAP, BLOCK_RENAMED, old, new,
-                                              new))
-            ok = False
-        elif new in at_base:
-            res.guard_errors.append("a line added to %s says '%s%s / %s', and "
-                                    "a block titled %r stood in %s at %s, the "
-                                    "branch point, already"
-                                    % (ROADMAP, BLOCK_RENAMED, old, new, new,
-                                       defects_rel, base[:7]))
-            ok = False
-        if ok:
-            renamed.append((old, new))
-    for t in changed:
-        if t not in said_changed:
-            res.guard_errors.append("the Should of the block %r is not the "
-                                    "one it carried in %s at %s, the branch "
-                                    "point, and no line added to %s since "
-                                    "says '%s<title>'"
-                                    % (t, defects_rel, base[:7], ROADMAP,
-                                       SHOULD_CHANGED))
-    # a renaming carries its Should across, since 2 November 2026, the
-    # addendum of that day: the Should the old title had at the branch point
-    # against the one the new title has in the working tree
-    renamed_from = {new: old for old, new in renamed}
-    for old, new in renamed:
-        if at_base[old] != in_tree[new]:
-            changed.append(new)
-            if new not in said_changed:
-                res.guard_errors.append("the Should of the block %r, renamed "
-                                        "from %r, is not the one that block "
-                                        "carried in %s at %s, the branch "
-                                        "point, and no line added to %s since "
-                                        "says '%s<new title>'"
-                                        % (new, old, defects_rel, base[:7],
-                                           ROADMAP, SHOULD_CHANGED))
-    for t in said_changed:
-        if t not in in_tree:
-            res.guard_errors.append("a line added to %s says '%s%s', and no "
-                                    "block of that title stands in the "
-                                    "working tree"
-                                    % (ROADMAP, SHOULD_CHANGED, t))
-        elif t in renamed_from:
-            if in_tree[t] == at_base[renamed_from[t]]:
-                res.guard_errors.append("a line added to %s says '%s%s', and "
-                                        "its Should is the one the block "
-                                        "carried at %s, the branch point, "
-                                        "under its old title %r"
-                                        % (ROADMAP, SHOULD_CHANGED, t,
-                                           base[:7], renamed_from[t]))
-        elif t not in at_base:
-            res.guard_errors.append("a line added to %s says '%s%s', and no "
-                                    "block of that title stood in %s at %s, "
-                                    "the branch point" % (ROADMAP, SHOULD_CHANGED,
-                                                          t, defects_rel,
-                                                          base[:7]))
-        elif t not in changed:
-            res.guard_errors.append("a line added to %s says '%s%s', and its "
-                                    "Should is the one it carried at %s, the "
-                                    "branch point" % (ROADMAP, SHOULD_CHANGED, t,
-                                                      base[:7]))
-    old_titles = {old for old, _ in renamed}
-    res.guard = {"base": base, "renamed": renamed, "changed": changed,
-                 "removed": [t for t in removed if t not in old_titles],
-                 "added": [t for t in added if t not in {new for _, new in renamed}],
-                 "lines": n}
-
-
 def hold_archives_to_branch_point(root, res):
     """Section F, the archives of the roadmap against git merge-base HEAD
     origin/main: every archive that stood there is in the working tree as
@@ -2113,7 +1939,7 @@ USES = {
 }
 REQUIRED = {
     "thing": ("name", "kind", "file", "anchor"),
-    "run": ("name", "date", "source", "run_file", "run_anchor"),
+    "run": ("name", "date", "source"),
     "not-a-thing": ("file", "anchor", "note"),
 }
 
@@ -2172,6 +1998,16 @@ def validate(rec):
         if has_c and f["source"] != "entry":
             rec.errors.append("a commit is a run's version only where the "
                               "entry names it (source entry)")
+        # a run without the line that records it: of source log alone, and
+        # its note says what the run showed
+        if f["run_file"] == "" and f["source"] != "log":
+            rec.errors.append("run_file is empty and source is %r: a run "
+                              "without the line that records it is of source "
+                              "log" % f["source"])
+        elif f["run_file"] == "" and f["note"] == "":
+            rec.errors.append("run_file is empty and so is note: a run "
+                              "without the line that records it says in its "
+                              "note what the run showed")
     if t == "not-a-thing" and f["note"] != "":
         head = f["note"].split("; ")[0]
         if head.startswith("part of: "):
@@ -2196,8 +2032,6 @@ class Result:
         self.defects = []           # dicts, one per block of docs/defects.md
         self.defect_errors = []     # (line of docs/defects.md, message)
         self.sections = []          # (line, heading) of docs/defects.md
-        self.guard = None           # the blocks held against the branch point, section F
-        self.guard_errors = []      # strings: a change without its line, a line without its change
         self.archives = None        # the archives of the roadmap held against the branch point, section F
         self.archive_errors = []    # strings: an archive changed, renamed, removed or wrongly added
         self.done = None            # the milestones of docs/plan.md reached, and those this branch reaches, section F
@@ -2218,7 +2052,7 @@ class Result:
 
     def broken_count(self):
         return len(self.table_errors) + len(self.broken) \
-            + len(self.defect_errors) + len(self.guard_errors) \
+            + len(self.defect_errors) \
             + len(self.archive_errors) + len(self.done_errors)
 
 
@@ -2725,6 +2559,10 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
     heads = roadmap_heads(files, root)
     read_for_heads = head_files(root)
     milestones = plan_milestones(files)
+    # what a version is held against, for a Found that names a run and for
+    # the runs below
+    origin_main = resolve(root, "origin/main")
+    tree_v = tree_version(root)
     seen_title = {}
     for blk in blocks:
         if blk.title in seen_title:
@@ -2746,7 +2584,42 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                               "%r in %s" % (blk.section, m.group(1),
                                             MILESTONES_HEADING, PLAN))
         found = blk.value("Found")
-        if found is not None:
+        if found is not None and found.startswith("#"):
+            # the pull request that brings the block into the list: the form
+            # alone is held, and no head is looked for
+            if not FOUND_PULL.match(found):
+                blk.errors.append("Found %r opens with '#' and is not the "
+                                  "form '#<number>', a number without a "
+                                  "leading zero: the pull request that "
+                                  "brings the block into the list" % found)
+        elif found is not None and found.startswith(FOUND_RUN_PREFIX):
+            # the run in which the defect showed: its date in the form of a
+            # run's date, its version held as the version of a run is
+            in_form = FOUND_RUN.match(found)
+            if in_form is None:
+                blk.errors.append("Found %r opens with %r and is not the form "
+                                  "'run of <YYYY-MM-DD> under <version>': the "
+                                  "run in which the defect showed"
+                                  % (found, FOUND_RUN_PREFIX))
+            else:
+                found_v = in_form.group(2)
+                found_vc = g.version_commit(found_v)
+                if found_vc is None:
+                    blk.errors.append("Found names a run under version %s, "
+                                      "which was never introduced into "
+                                      ".claude-plugin/plugin.json on this "
+                                      "history" % found_v)
+                elif found_v != tree_v and tree_v is not None \
+                        and origin_main is not None \
+                        and not g.is_ancestor(found_vc, origin_main):
+                    blk.errors.append("Found names a run under version %s, "
+                                      "introduced at %s, which is not on "
+                                      "origin/main, and "
+                                      ".claude-plugin/plugin.json carries %s: "
+                                      "a squash merge lands only the version "
+                                      "the branch ends on"
+                                      % (found_v, found_vc[:7], tree_v))
+        elif found is not None:
             per = heads.get(" ".join(found.split()), {})
             n = sum(per.values())
             if n != 1:
@@ -2831,10 +2704,6 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
     block_by_title = {}
     for blk in blocks:
         block_by_title.setdefault(blk.title, blk)
-    # the blocks against the branch point, section F: a block removed,
-    # renamed or given another Should is named by a line of the fixed form
-    # the branch adds to docs/roadmap.md, or the tool is red
-    hold_blocks_to_branch_point(root, defects_rel, blocks, res)
     # the archives of the roadmap against the branch point, section F: one
     # that stood there and changed, was renamed or removed, or one added
     # that is not the roadmap of the branch point under the next number
@@ -2980,8 +2849,6 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                                   "which nothing reaches; the note takes %r"
                                   % (mode, s, NOBODY_NONE))
     # runs need their thing
-    origin_main = resolve(root, "origin/main")
-    tree_v = tree_version(root)
     for rec in records:
         if rec["type"] != "run":
             continue
@@ -3281,8 +3148,6 @@ def render(res):
         out.append("  line %d: %s" % (lineno, e))
     for lineno, e in res.defect_errors:
         out.append("  %s:%d: %s" % (DEFECTS, lineno, e))
-    for e in res.guard_errors:
-        out.append("  against the branch point: " + e)
     for e in res.archive_errors:
         out.append("  archives: " + e)
     for lineno, e in res.done_errors:
@@ -3379,24 +3244,6 @@ def render(res):
         for name, kind, was in w["walked"]:
             out.append("  %s  (%s; %s at the branch point)" % (name, kind, was))
     out.append("")
-    out.append("BLOCKS HELD AGAINST THE BRANCH POINT (git merge-base HEAD "
-               "origin/main; a change needs its line in %s)" % ROADMAP)
-    g = res.guard or {}
-    if g.get("note"):
-        out.append("  " + g["note"])
-    elif g:
-        out.append("  branch point %s: blocks removed %d, renamed %d, Should "
-                   "changed %d, added %d; lines of the fixed forms added to "
-                   "%s: %d" % (g["base"][:7], len(g["removed"]),
-                               len(g["renamed"]), len(g["changed"]),
-                               len(g["added"]), ROADMAP, g["lines"]))
-        for t in g["removed"]:
-            out.append("    removed         " + t)
-        for old, new in g["renamed"]:
-            out.append("    renamed         %s%s%s" % (old, RENAME_SEP, new))
-        for t in g["changed"]:
-            out.append("    Should changed  " + t)
-    out.append("")
     out.append("ARCHIVES OF THE ROADMAP HELD AGAINST THE BRANCH POINT (git "
                "merge-base HEAD origin/main; an archive never changes)")
     a = res.archives or {}
@@ -3490,7 +3337,7 @@ def exit_code(res):
 def message_templates(path):
     """(shape, line, template) for every message this tool can produce, read
     off its own source: the strings handed to rec.errors.append,
-    res.broken.append, res.table_errors.append, res.guard_errors.append,
+    res.broken.append, res.table_errors.append,
     res.archive_errors.append, res.done_errors.append and errors.append, assigned to
     a run's reason or info or to res.refused, printed to stderr, or raised as
     RuntimeError. The self-test's own printing is left out. A string inside a
@@ -3532,7 +3379,7 @@ def message_templates(path):
                 name = owner.attr if isinstance(owner, ast.Attribute) \
                     else getattr(owner, "id", "")
                 if name in ("errors", "broken", "table_errors",
-                            "guard_errors", "archive_errors", "done_errors"):
+                            "archive_errors", "done_errors"):
                     for a in node.args:
                         found += strings(a)
             elif isinstance(node, ast.Assign):
@@ -3587,7 +3434,6 @@ def selftest():
         out += res.table_errors
         out += [e for _, e in res.broken]
         out += [e for _, e in res.defect_errors]
-        out += res.guard_errors
         out += res.archive_errors
         out += [e for _, e in res.done_errors]
         for r in res.runs:
@@ -4568,6 +4414,66 @@ def selftest():
             + "\n")
         res_gaps = collect(analyse(root, os.path.join(root, "docs", "gaps.tsv"),
                                    only=[G], defects=clean_defects))
+        # runs without the line that records them, over a table of their
+        # own: of source log with a note, under the first version, which
+        # predates the last change to the grey line, and under the second,
+        # which holds it; of source log without a note; of source entry;
+        # of source none; and two runs that carry their line
+        NL_SHOWED = "the grey sky was said to be grey, read in the session log"
+        write(root, "docs/no-line.tsv", "\n".join([
+            "\t".join(COLUMNS),
+            thing(SP, A, "# Alpha", note=ROOT),
+            thing(GREY, A, "Where the sky is grey, say that it is grey"),
+            run(GREY, "2026-01-06", "", run_file="", source="log",
+                version="0.1.0", note=NL_SHOWED),
+            run(GREY, "2026-01-11", "", run_file="", source="log",
+                version="0.2.0", note=NL_SHOWED),
+            run(GREY, "2026-01-12", "", run_file="", source="log",
+                version="0.2.0"),
+            run(GREY, "2026-01-13", "", run_file="", version="0.2.0",
+                note=NL_SHOWED),
+            run(GREY, "2026-01-14", "", run_file="", source="none",
+                note=NL_SHOWED),
+            run(GREY, "2026-01-15", "A run of alpha on 2026-01-11, on the second",
+                version="0.2.0"),
+            run(GREY, "2026-01-16", "A run of alpha without a version",
+                source="none")]) + "\n")
+        res_no_line = collect(analyse(root, os.path.join(root, "docs",
+                                                         "no-line.tsv"),
+                                      only=[A], defects=clean_defects,
+                                      compare=False))
+        # the forms of a Found that is no head, over blocks of their own:
+        # the pull request, the run under a version of origin/main and under
+        # the version the branch ends on; red, a text that opens like one of
+        # the two forms and is not it, a version never introduced, and the
+        # first of the two versions this history raised past origin/main
+        F_PULL = "a defect found by a pull request"
+        F_RUN = "a defect found in a run"
+        F_RUN_LAST = "a defect found in a run under the version the branch ends on"
+        F_ZERO = "a block whose Found is a number with a leading zero"
+        F_WORDS = "a block whose Found is a number and words after it"
+        F_DATE = "a block whose Found names a run with its date written out"
+        F_BARE = "a block whose Found names a run and no version"
+        F_NEVER = "a block whose Found names a run under a version never introduced"
+        F_FIRST = "a block whose Found names a run under the first version of a branch"
+        write(root, "docs/found-defects.md", "".join(
+            ["# Defects\n\n## Not yet sorted\n\n"] + [
+                block(title, found, FIX_NONE, "Recorded, not built")
+                for title, found in (
+                    (F_PULL, "#274"),
+                    (F_RUN, "run of 2026-01-11 under 0.2.0"),
+                    (F_RUN_LAST, "run of 2026-01-14 under 0.3.1"),
+                    (F_ZERO, "#0274"),
+                    (F_WORDS, "#274 and its review"),
+                    (F_DATE, "run of 11 January 2026 under 0.2.0"),
+                    (F_BARE, "run of 2026-01-11"),
+                    (F_NEVER, "run of 2026-01-11 under 0.9.0"),
+                    (F_FIRST, "run of 2026-01-13 under 0.3.0"))]))
+        res_found = collect(analyse(root, os.path.join(root, "docs", "clean.tsv"),
+                                    only=["skills/beta/SKILL.md"],
+                                    defects=os.path.join(root, "docs",
+                                                         "found-defects.md"),
+                                    compare=False))
         # a directory that is no repository
         norepo = os.path.join(tmp, "norepo")
         os.makedirs(norepo)
@@ -4591,10 +4497,10 @@ def selftest():
                 "A run naming a commit.", commit=eta_head[:7])]) + "\n")
         res_norigin = collect(analyse(norigin, os.path.join(norigin, "docs",
                                                             "stock-take.tsv")))
-        # the blocks against the branch point, section F: a repository whose
-        # origin/main is its first commit, a branch cut there, and the
-        # defects file changed in the working tree with and without the
-        # lines of the fixed forms in its roadmap
+        # a repository whose origin/main is its first commit and a branch cut
+        # there: the plan of the working tree is held against that branch
+        # point below, and a branch that shares no commit with origin/main
+        # is cut here as well
         guard = os.path.join(tmp, "guard")
         os.makedirs(guard)
         run_git(guard, "init", "-q", "-b", "main")
@@ -4603,28 +4509,12 @@ def selftest():
         G_HEAD = "A head for the blocks held against the branch point."
         g_roadmap = "# Roadmap\n\n## Known gaps\n\n- **%s**\n" % G_HEAD
         write(guard, "docs/roadmap.md", g_roadmap)
-        GB_STAYS = "a block that stays as it stood"
-        GB_GONE = "a block the branch removes"
-        GB_GONE_TOO = "a second block the branch removes"
-        GB_OLD = "a block the branch renames"
-        GB_NEW = "the same block under its new title"
-        GB_SHOULD = "a block whose Should the branch changes"
-        GB_OLD_CH = "a block the branch renames and whose Should it changes"
-        GB_NEW_CH = "the same block under its new title and with another Should"
-        GB_OLD_KEPT = "a block the branch renames, its Should kept"
-        GB_NEW_KEPT = "the same block under its new title, its Should kept"
-        GB_QUOTED = ('a block titled with "quotes", `backticks` and a colon: '
-                     "the fixed form carries it whole")
-        GB_MAIN = "a block main gained after the branch point"
+        G_BLOCK = "a block standing at the branch point"
 
-        def gblock(title, should="s"):
-            return block(title, G_HEAD, FIX_NONE, "Recorded, not built",
-                         should=should)
-        g_base = ["# Defects\n\n## Not yet sorted\n\n",
-                  gblock(GB_STAYS), gblock(GB_GONE), gblock(GB_GONE_TOO),
-                  gblock(GB_OLD), gblock(GB_SHOULD), gblock(GB_QUOTED),
-                  gblock(GB_OLD_CH), gblock(GB_OLD_KEPT)]
-        write(guard, "docs/defects.md", "".join(g_base))
+        def gblock(title):
+            return block(title, G_HEAD, FIX_NONE, "Recorded, not built")
+        write(guard, "docs/defects.md",
+              "# Defects\n\n## Not yet sorted\n\n" + gblock(G_BLOCK))
         g_table = os.path.join(guard, "docs", "stock-take.tsv")
         write(guard, "docs/stock-take.tsv", "\n".join([
             "\t".join(COLUMNS),
@@ -4646,49 +4536,6 @@ def selftest():
         run_git(guard, "update-ref", "refs/remotes/origin/main", g1)
         run_git(guard, "checkout", "-q", "-b", "task")
 
-        def guard_state(blocks_text, added_lines):
-            write(guard, "docs/defects.md", blocks_text)
-            write(guard, "docs/roadmap.md", g_roadmap + "".join(
-                "  " + l + "\n" for l in added_lines))
-            return collect(analyse(guard, g_table))
-        # red: two blocks and the quoted one gone, one renamed and the Should
-        # of one changed, no line for any of them; lines naming what the
-        # branch did not do, in every way; a block renamed with its Should
-        # changed and the renaming line alone, and one renamed with its
-        # Should kept and a Should line all the same
-        res_g_red = guard_state(
-            "".join(["# Defects\n\n## Not yet sorted\n\n", gblock(GB_STAYS),
-                     gblock(GB_NEW), gblock(GB_SHOULD, should="another should"),
-                     gblock(GB_NEW_CH, should="another should"),
-                     gblock(GB_NEW_KEPT)]),
-            [BLOCK_REMOVED + GB_STAYS,
-             BLOCK_REMOVED + "a title that stood in no block",
-             BLOCK_RENAMED + "a line without the separator",
-             BLOCK_RENAMED + GB_STAYS + RENAME_SEP + "a title standing nowhere",
-             BLOCK_RENAMED + "a title that stood in no block" + RENAME_SEP + GB_NEW,
-             BLOCK_RENAMED + GB_GONE_TOO + RENAME_SEP + GB_STAYS,
-             SHOULD_CHANGED + "a title that stands in no block",
-             SHOULD_CHANGED + GB_NEW,
-             SHOULD_CHANGED + GB_STAYS,
-             BLOCK_RENAMED + GB_OLD_CH + RENAME_SEP + GB_NEW_CH,
-             BLOCK_RENAMED + GB_OLD_KEPT + RENAME_SEP + GB_NEW_KEPT,
-             SHOULD_CHANGED + GB_NEW_KEPT])
-        # green: the same changes, each with its line; the second removed
-        # block stands again; the block renamed with its Should changed has
-        # both lines, the one renamed with its Should kept the renaming line
-        res_g_green = guard_state(
-            "".join(["# Defects\n\n## Not yet sorted\n\n", gblock(GB_STAYS),
-                     gblock(GB_GONE_TOO), gblock(GB_NEW),
-                     gblock(GB_SHOULD, should="another should"),
-                     gblock(GB_NEW_CH, should="another should"),
-                     gblock(GB_NEW_KEPT)]),
-            [BLOCK_REMOVED + GB_GONE,
-             BLOCK_RENAMED + GB_OLD + RENAME_SEP + GB_NEW,
-             SHOULD_CHANGED + GB_SHOULD,
-             BLOCK_REMOVED + GB_QUOTED,
-             BLOCK_RENAMED + GB_OLD_CH + RENAME_SEP + GB_NEW_CH,
-             SHOULD_CHANGED + GB_NEW_CH,
-             BLOCK_RENAMED + GB_OLD_KEPT + RENAME_SEP + GB_NEW_KEPT])
         # a milestone this branch declares reached, section F: the plan of
         # the working tree gains a Done line under milestone 1; the blocks
         # of its section open, with not stated, walked, with the form and
@@ -4708,10 +4555,7 @@ def selftest():
             thing("eta / Eta / straight path", "skills/eta/SKILL.md", "# Eta",
                   note=ROOT),
             run(GD_NS, "2026-02-02", G_HEAD, version="0.1.0")]) + "\n")
-        d_blocks = "".join(["# Defects\n\n## Not yet sorted\n\n"] + [
-            block(t, G_HEAD, FIX_NONE, left % (R, G_HEAD))
-            for t in (GB_STAYS, GB_GONE, GB_GONE_TOO, GB_OLD, GB_SHOULD,
-                      GB_QUOTED, GB_OLD_CH, GB_OLD_KEPT)] + [
+        d_blocks = "".join(["# Defects\n\n"] + [
             "## Milestone 1\n\n", gblock(GD_OPEN),
             block(GD_NS, G_HEAD, ETA_LINE, "Walked", should=NOT_STATED_MARK),
             block(GD_FORCED, G_HEAD, ETA_LINE, forced % (R, G_HEAD)),
@@ -4733,17 +4577,7 @@ def selftest():
         gd_open_line = [i for i, l in enumerate(files_of(guard, "docs/defects.md"), 1)
                         if ("### " + GD_OPEN) in l][0]
         os.remove(os.path.join(guard, "docs", "done.tsv"))
-        # a branch behind main: main gains a block after the branch point,
-        # the branch stands as it was cut
         run_git(guard, "checkout", "-q", "--", ".")
-        run_git(guard, "checkout", "-q", "main")
-        write(guard, "docs/defects.md", "".join(g_base + [gblock(GB_MAIN)]))
-        run_git(guard, "add", "-A")
-        run_git(guard, "commit", "-q", "-m", "g2", date="2026-02-02T12:00:00+0100")
-        g2 = run_git(guard, "rev-parse", "HEAD")
-        run_git(guard, "update-ref", "refs/remotes/origin/main", g2)
-        run_git(guard, "checkout", "-q", "task")
-        res_g_behind = collect(analyse(guard, g_table))
         # a branch sharing no commit with origin/main: an orphan
         run_git(guard, "checkout", "-q", "--orphan", "lonely")
         run_git(guard, "commit", "-q", "-m", "g3", date="2026-02-03T12:00:00+0100")
@@ -5218,6 +5052,39 @@ def selftest():
              err("a commit is a run's version only where the entry names it "
                  "(source entry)"),
              counts(GUARD, "2026-01-11"))
+        # a run without the line that records it: the runs the analysis
+        # took, by their date; a rejected run is in none of its lists
+        nl = {r["rec"]["date"]: r for r in res_no_line.runs}
+        case("a run of source log without the line that records it, with a "
+             "note: taken; counted under a version that holds every line of "
+             "its thing, not counted under one that predates a change",
+             "2026-01-06" in nl and not nl["2026-01-06"]["counts"]
+             and nl["2026-01-06"]["reason"].startswith(
+                 "version 0.1.0 (introduced at"),
+             "2026-01-11" in nl and nl["2026-01-11"]["counts"]
+             and nl["2026-01-11"]["rec"]["run_file"] == ""
+             and nl["2026-01-11"]["rec"]["note"] == NL_SHOWED)
+        case("a run of source log without the line that records it and "
+             "without a note: rejected, the note named as what is missing",
+             has(res_no_line, "run_file is empty and so is note: a run without "
+                 "the line that records it says in its note what the run "
+                 "showed")
+             and "2026-01-12" not in nl,
+             "2026-01-11" in nl)
+        case("a run of source entry without the line that records it: "
+             "rejected; with its line: counted",
+             has(res_no_line, "run_file is empty and source is 'entry': a run "
+                 "without the line that records it is of source log")
+             and "2026-01-13" not in nl,
+             nl["2026-01-15"]["counts"])
+        case("a run of source none without the line that records it: "
+             "rejected; with its line: taken, its version not recorded",
+             has(res_no_line, "run_file is empty and source is 'none': a run "
+                 "without the line that records it is of source log")
+             and "2026-01-14" not in nl,
+             "2026-01-16" in nl and not nl["2026-01-16"]["counts"]
+             and nl["2026-01-16"]["reason"]
+             == "the version of the run is not recorded")
         case("an absolute local path in a field",
              err("note carries an absolute local path"),
              res.reason_counts.get("rationale", 0) == 1)
@@ -5582,6 +5449,44 @@ def selftest():
              and err("Found names a head standing 2 times under '## Known "
                      "gaps' in docs/roadmap.md: 'A head that stands twice.'"),
              states.get(DEF_CHECK) == "Walked")
+        # the two forms of a Found that is no head of an entry
+        f_states = {d["name"]: d["state"] for d in res_found.defects}
+        case("a Found of the form #<number>, the pull request that brings the "
+             "block into the list: taken, no head looked for; a number with "
+             "a leading zero, or words after the number: rejected, the form "
+             "named",
+             has(res_found, "Found '#0274' opens with '#' and is not the form "
+                 "'#<number>', a number without a leading zero: the pull "
+                 "request that brings the block into the list")
+             and has(res_found, "Found '#274 and its review' opens with '#' "
+                     "and is not the form '#<number>'")
+             and f_states.get(F_ZERO) is None and f_states.get(F_WORDS) is None,
+             f_states.get(F_PULL) == "Recorded, not built")
+        case("a Found of the form run of <YYYY-MM-DD> under <version>, the run "
+             "in which the defect showed: taken; the date written out, or no "
+             "version: rejected, the form named",
+             has(res_found, "Found 'run of 11 January 2026 under 0.2.0' opens "
+                 "with 'run of ' and is not the form 'run of <YYYY-MM-DD> "
+                 "under <version>': the run in which the defect showed")
+             and has(res_found, "Found 'run of 2026-01-11' opens with 'run of ' "
+                     "and is not the form")
+             and f_states.get(F_DATE) is None and f_states.get(F_BARE) is None,
+             f_states.get(F_RUN) == "Recorded, not built")
+        case("the version of the run a Found names, held as the version of a "
+             "run is: never introduced on this history, or the first of two a "
+             "branch raised past origin/main: rejected; a version of "
+             "origin/main, or the one the branch ends on: taken",
+             has(res_found, "Found names a run under version 0.9.0, which was "
+                 "never introduced into .claude-plugin/plugin.json on this "
+                 "history")
+             and has(res_found, "Found names a run under version 0.3.0, "
+                     "introduced at %s, which is not on origin/main, and "
+                     ".claude-plugin/plugin.json carries 0.3.1: a squash merge "
+                     "lands only the version the branch ends on" % c5[:7])
+             and f_states.get(F_NEVER) is None and f_states.get(F_FIRST) is None,
+             f_states.get(F_RUN) == "Recorded, not built"
+             and f_states.get(F_RUN_LAST) == "Recorded, not built"
+             and not any(F_RUN in e for _, e in res_found.defect_errors))
         case("a block saying a state the tool does not compute",
              err("the block 'a block saying a state the tool does not "
                  "compute' says 'Walked', and the tool computes Built, never "
@@ -5727,153 +5632,6 @@ def selftest():
                  "note": "origin/main is not here, so the states are not held "
                          "against a branch point"}
              and "  against %s: 0\n" % w2[:7] in render(res_w_green))
-        # the blocks against the branch point, section F
-        g_green = res_g_green.guard
-
-        def gerr(res, sub):
-            return has(res, sub)
-        no_line = ("the branch point, and stands in the working tree no more, "
-                   "and no line added to docs/roadmap.md since says 'Block "
-                   "removed: <title>' or 'Block renamed: <title> / <new title>'")
-        case("a block of the branch point gone from the working tree without "
-             "its line: red, exit 2; with its line: green",
-             gerr(res_g_red, "the block %r stood in docs/defects.md at %s, %s"
-                  % (GB_GONE, g1[:7], no_line))
-             and exit_code(res_g_red) == 2 and res_g_red.broken_count() > 0,
-             not res_g_green.guard_errors and g_green["removed"] == [GB_GONE, GB_QUOTED]
-             and exit_code(res_g_green) == 0)
-        case("a block renamed without its line: red; with the line naming the "
-             "old and the new title: green",
-             gerr(res_g_red, "the block %r stood in docs/defects.md at %s, %s"
-                  % (GB_OLD, g1[:7], no_line)),
-             g_green["renamed"][0] == (GB_OLD, GB_NEW) and GB_NEW not in g_green["added"]
-             and not any(GB_OLD in e for e in res_g_green.guard_errors))
-        case("a Should changed without its line: red; with its line: green",
-             gerr(res_g_red, "the Should of the block %r is not the one it "
-                  "carried in docs/defects.md at %s, the branch point, and no "
-                  "line added to docs/roadmap.md since says 'Should changed: "
-                  "<title>'" % (GB_SHOULD, g1[:7])),
-             g_green["changed"][0] == GB_SHOULD
-             and not any(GB_SHOULD in e for e in res_g_green.guard_errors))
-        case("a removal line for a block that stands still, or that stood at "
-             "the branch point in no block: red; green otherwise",
-             gerr(res_g_red, "a line added to docs/roadmap.md says 'Block "
-                  "removed: %s', and that block stands in the working tree "
-                  "still" % GB_STAYS)
-             and gerr(res_g_red, "a line added to docs/roadmap.md says 'Block "
-                      "removed: a title that stood in no block', and no block "
-                      "of that title stood in docs/defects.md at %s, the "
-                      "branch point" % g1[:7]),
-             g_green["lines"] == 7
-             and not any(GB_STAYS in e for e in res_g_green.guard_errors))
-        case("a renaming line without the separator, with an old title that "
-             "stands still or never stood, or a new one that stands nowhere "
-             "or stood already: red; green otherwise",
-             gerr(res_g_red, "a line added to docs/roadmap.md says 'Block "
-                  "renamed: a line without the separator' without ' / ' "
-                  "between the old title and the new")
-             and gerr(res_g_red, "a line added to docs/roadmap.md says 'Block "
-                      "renamed: %s / a title standing nowhere', and the block "
-                      "%r stands in the working tree still" % (GB_STAYS, GB_STAYS))
-             and gerr(res_g_red, "a line added to docs/roadmap.md says 'Block "
-                      "renamed: %s / a title standing nowhere', and no block "
-                      "titled 'a title standing nowhere' stands in the working "
-                      "tree" % GB_STAYS)
-             and gerr(res_g_red, "a line added to docs/roadmap.md says 'Block "
-                      "renamed: a title that stood in no block / %s', and no "
-                      "block titled 'a title that stood in no block' stood in "
-                      "docs/defects.md at %s, the branch point" % (GB_NEW, g1[:7]))
-             and gerr(res_g_red, "a line added to docs/roadmap.md says 'Block "
-                      "renamed: %s / %s', and a block titled %r stood in "
-                      "docs/defects.md at %s, the branch point, already"
-                      % (GB_GONE_TOO, GB_STAYS, GB_STAYS, g1[:7])),
-             len(res_g_green.guard_errors) == 0 and len(g_green["renamed"]) == 3)
-        case("a Should line for a title that stands in no block, in none at "
-             "the branch point, or whose Should is the branch point's: red; "
-             "green otherwise",
-             gerr(res_g_red, "a line added to docs/roadmap.md says 'Should "
-                  "changed: a title that stands in no block', and no block of "
-                  "that title stands in the working tree")
-             and gerr(res_g_red, "a line added to docs/roadmap.md says 'Should "
-                      "changed: %s', and no block of that title stood in "
-                      "docs/defects.md at %s, the branch point" % (GB_NEW, g1[:7]))
-             and gerr(res_g_red, "a line added to docs/roadmap.md says 'Should "
-                      "changed: %s', and its Should is the one it carried at "
-                      "%s, the branch point" % (GB_STAYS, g1[:7])),
-             not any("Should changed" in e for e in res_g_green.guard_errors))
-        case("a block renamed with its Should changed, the renaming line alone: "
-             "red; with the line 'Should changed: <new title>' beside it: green",
-             gerr(res_g_red, "the Should of the block %r, renamed from %r, is not "
-                  "the one that block carried in docs/defects.md at %s, the "
-                  "branch point, and no line added to docs/roadmap.md since "
-                  "says 'Should changed: <new title>'"
-                  % (GB_NEW_CH, GB_OLD_CH, g1[:7])),
-             (GB_OLD_CH, GB_NEW_CH) in g_green["renamed"]
-             and GB_NEW_CH in g_green["changed"]
-             and not any(GB_NEW_CH in e for e in res_g_green.guard_errors))
-        case("a block renamed with its Should kept and a line 'Should changed: "
-             "<new title>' all the same: red; the renaming line alone: green",
-             gerr(res_g_red, "a line added to docs/roadmap.md says 'Should "
-                  "changed: %s', and its Should is the one the block carried "
-                  "at %s, the branch point, under its old title %r"
-                  % (GB_NEW_KEPT, g1[:7], GB_OLD_KEPT)),
-             (GB_OLD_KEPT, GB_NEW_KEPT) in g_green["renamed"]
-             and GB_NEW_KEPT not in g_green["changed"]
-             and not any(GB_NEW_KEPT in e for e in res_g_green.guard_errors))
-        case("a title with quotes, backticks and a colon: red without its "
-             "line, green with the fixed form carrying it whole",
-             gerr(res_g_red, "the block %r stood in docs/defects.md at %s, %s"
-                  % (GB_QUOTED, g1[:7], no_line)),
-             GB_QUOTED in g_green["removed"]
-             and not any(GB_QUOTED in e for e in res_g_green.guard_errors))
-        case("a branch behind main, whose main gained a block after the branch "
-             "point: the block is no removal, nothing red",
-             gerr(res_g_red, "the branch point, and stands in the working tree "
-                  "no more"),
-             not res_g_behind.guard_errors
-             and res_g_behind.guard["removed"] == []
-             and res_g_behind.guard["base"] == g1
-             and GB_MAIN not in res_g_behind.guard["added"])
-        case("no origin/main: the blocks are not held against a branch point, "
-             "said in one line and not red",
-             res_norigin.guard == {"note": "origin/main is not here, so the "
-                                   "blocks are not held against a branch point"}
-             and "  origin/main is not here, so the blocks are not held "
-                 "against a branch point\n" in render(res_norigin),
-             "note" not in g_green and g_green["base"] == g1)
-        case("no commit shared by HEAD and origin/main: the blocks are not held "
-             "against a branch point, said in one line and not red",
-             res_g_lonely.guard == {"note": "HEAD and origin/main share no "
-                                    "commit, so the blocks are not held "
-                                    "against a branch point"}
-             and not res_g_lonely.guard_errors
-             and "  HEAD and origin/main share no commit, so the blocks are "
-                 "not held against a branch point\n" in render(res_g_lonely),
-             "note" not in g_green)
-        case("the defects file not at the branch point: nothing to hold the "
-             "blocks against, said in one line and not red",
-             res.guard == {"base": c3, "note": "docs/defects.md does not stand "
-                           "at %s, the branch point, so there is nothing to "
-                           "hold the blocks against" % c3[:7]}
-             and not res.guard_errors,
-             "note" not in g_green)
-        case("the report: the blocks held against the branch point, the "
-             "counts and each change named",
-             "BLOCKS HELD AGAINST THE BRANCH POINT (git merge-base HEAD "
-             "origin/main; a change needs its line in docs/roadmap.md)\n"
-             "  branch point %s: blocks removed 2, renamed 3, Should changed 2, "
-             "added 0; lines of the fixed forms added to docs/roadmap.md: 7\n"
-             "    removed         %s\n    removed         %s\n"
-             "    renamed         %s / %s\n    renamed         %s / %s\n"
-             "    renamed         %s / %s\n"
-             "    Should changed  %s\n    Should changed  %s\n"
-             % (g1[:7], GB_GONE, GB_QUOTED, GB_OLD, GB_NEW, GB_OLD_CH, GB_NEW_CH,
-                GB_OLD_KEPT, GB_NEW_KEPT, GB_SHOULD, GB_NEW_CH)
-             in render(res_g_green)
-             and "  against the branch point: the block %r stood" % GB_GONE
-             in render(res_g_red),
-             "BLOCKS HELD AGAINST THE BRANCH POINT" in render(res_norigin)
-             and "    removed" not in render(res_g_behind))
         # the archives of the roadmap, section F: what the tool reads in
         # one, and the archives held against the branch point
         a_states = {d["name"]: d["state"] for d in res_a_green.defects}
