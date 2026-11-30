@@ -2372,83 +2372,51 @@ default, or against a variable before the command that moves it —
 `XDG_CACHE_HOME` on Linux —, and reads no file of the vendor. `nix run`, `nix
 shell` and `nix env shell` are read as `uvx` is, by name alone.
 
-**A refusal of auto mode on an install is recorded by the install guard,
-since 22 October 2026, and asked about at the next start with `--auto`.**
-The guard stands in `hooks/hooks.json` under `PermissionDenied` for `Bash`
-as well, the event Claude Code fires when auto mode denies a tool call,
-and reads the command there with its one reading and no copy of it: where
-the command is an install by one of the ways the rule for the classifier
-names, in the spelling the rule writes — since 23 October 2026 the eleven
-routes whose place the guard asks on the machine, the names a record can
-carry under `install-route`, and the three browser installers: brew
-install, go install, npm install -g, pnpm add -g, yarn global add, bun add
--g, cargo install, gem install, pipx install, uv tool install, pip install
-in every form the guard reads as pip, playwright install, cypress install,
-puppeteer browsers install; until that day the five tools and three
-browsers of the rule's earlier wording, the verb `install` itself — nothing
-on it stays the person's under every answer, and the field `reason` names
-a verdict of the classifier, which a missing, empty or blank `reason` does
-not since that day either, it
-records the refusal through `bin/devloop-auto-mode-question record`, which
-owns the record: one file, `devloop-auto-mode-denials`, in the git
-directory the project's worktrees share, never in the tree and never in a
-commit, one line per refusal with the time, the way, the call's id and the
-command as the JSON carried it. The guard is silent at every other
-command, outside a devloop project and at a denial without a verdict, and
-asks for no retry; the reader prints the two fields it needs, `reason:`
-and `command:`, the latter the string literal as the JSON carries it. The
-question is decided by the same program and not by the run: at a start
-with `--auto`, with the person there, `build-work` on its direct route,
-`plan-work` at the end of Stage 1 and `setup-checks` step 8 after the yes
-to the mode run it once, and it ends with 0 where the rule does not stand
-in the person's settings, or they cannot be read for it, and an open
-issue labelled `raised-here` and `needs-human` carries a recorded command
-verbatim in its title or body — the match is mechanical, the skills having
-every such issue carry the command as it ran — naming each such issue,
-whether it holds a task, an open issue being blocked by it, or concerns a
-check class, and the command; with 1 nothing is asked, and with 2 `gh`
-did not answer and the run says so and concludes nothing. Nothing is
-stored on a no: the question comes at every such start while an issue is
-open and ends when it is closed, and nobody has to know of the record or
-delete it. The rule can stand in the person's settings alone, the page
-"Configure auto mode" of Claude Code saying the classifier reads no
-`autoMode` from a project's `.claude/settings.json` or
-`settings.local.json`, so a no cannot be stored per project either. The
-job `hooks on every system` runs the guard under `PermissionDenied` with
-a harmless input and with a counted refusal in the form measured on 22
-October 2026, reads the record afterwards and is red where the line is
-missing, since that event ignores a hook's exit code and output; and it
-runs the program's self-test, against a stand-in for `gh`, on all four
-systems, the program finding `gh` on `PATH` as a shell finds it, through
-`shutil.which`, so that on Windows the stand-in's `gh.cmd` is found as
-`gh.exe` is. Decided on 22 October 2026, the roadmap entry of that date on
-the question after a refusal and its addendum of the same day on every
-system.
+**A refusal of auto mode on an install is recorded by the install guard and
+asked about at the next start with `--auto`.** The guard stands in
+`hooks/hooks.json` under `PermissionDenied` for `Bash` as well, the event
+Claude Code fires when auto mode denies a tool call, and reads the command
+there with its one reading and no copy of it: where the command is an install
+by one of the ways the rule for the classifier names, in the spelling the rule
+writes — the eleven routes whose place the guard asks on the machine, the names
+a record can carry under `install-route`, and the three browser installers:
+brew install, go install, npm install -g, pnpm add -g, yarn global add, bun add
+-g, cargo install, gem install, pipx install, uv tool install, pip install in
+every form the guard reads as pip, playwright install, cypress install,
+puppeteer browsers install — nothing on it stays the person's under every
+answer, and the field `reason` names a verdict of the classifier, which a
+missing, empty or blank `reason` does not, it records the refusal through
+`bin/devloop-auto-mode-question record`, which owns the record: one file,
+`devloop-auto-mode-denials`, in the git directory the project's worktrees
+share, never in the tree and never in a commit. The guard is silent at every
+other command, outside a devloop project and at a denial without a verdict, and
+asks for no retry; the reader prints the two fields it needs, `reason:` and
+`command:`, the latter the string literal as the JSON carries it. The question
+is decided by the same program and not by the run: at a start with `--auto`,
+with the person there, `build-work` on its direct route, `plan-work` at the end
+of Stage 1 and `setup-checks` step 8 after the yes to the mode run it once; it
+ends with 0 where the question is to be put, with 1 where nothing is asked, and
+with 2 where `gh` did not answer, and the run then says so and concludes
+nothing. What it reads, how it matches an open issue and that nothing is stored
+on a no the head of the program says. The job `hooks on every system` runs the
+guard under `PermissionDenied` with a harmless input and with a counted refusal
+in the form measured on 22 October 2026, reads the record afterwards and is red
+where the line is missing, since that event ignores a hook's exit code and
+output; and it runs the program's self-test, against a stand-in for `gh`, on
+all four systems.
 
-**The ways of the rule, the routes of the guard and the ways it records are
-one set, held by a self-test, since 23 October 2026.** The rule for the
-classifier names its ways in its own wording, in `bin/devloop-auto-mode-rule`,
-in the spelling it writes: the eleven routes whose place the install guard
-asks on the machine — `place` in its source, the names a record can carry
-under `install-route` — and the three browser installers it reads a download
-of. The self-test of that program reads the ways off the wording of the
-rule, the routes and the browser installers off the code lines of the guard,
-and the ways the guard records a refusal by off the same lines, and then
-runs the guard under `PermissionDenied` once per way, in a throwaway
-project, and reads the way it recorded; a way added in one of the three
-places and missing in another makes it red, and the job `hooks on every
-system` runs it on its four systems. Where the earlier wording of the rule,
-text 4 of the roadmap entry of 9 October 2026, stands word for word under
-`autoMode.allow`, the rule counts as not standing, since the new one allows
-more, so that the question comes again; on its yes `write` puts the rule in
-the earlier wording's place, without a second entry beside it, and on its
-no the earlier wording stays. The system packages, the version managers and
-the other forms the guard reads as an install — another verb of the same
-routes, `gh extension install`, `deno install -g`, `dotnet tool install
--g`, `pkgx` and `pkgm`, `make install`, a copy into a bin directory, and the
-forms that fetch a tool and run it, `uvx` or `pnpm dlx` say — are no ways of
-the rule, and auto mode judges them by itself. Decided on 23 October 2026,
-the roadmap entry of that date on the catch-up after the audit.
+**The ways of the rule, the routes of the guard and the ways it records are one
+set, held by a self-test.** The rule for the classifier names its ways in its
+own wording, in `bin/devloop-auto-mode-rule`, in the spelling it writes: the
+eleven routes whose place the install guard asks on the machine — `place` in
+its source, the names a record can carry under `install-route` — and the three
+browser installers it reads a download of. The self-test of that program holds
+the ways of the rule, the routes and browser installers of the guard and the
+ways the guard records a refusal by together, as its head says: a way added in
+one of the three places and missing in another makes it red, and the job `hooks
+on every system` runs it on its four systems. What the other forms the guard
+reads as an install are to the rule, and what `write` does where an earlier
+wording of the rule stands under `autoMode.allow`, the head says as well.
 
 **What an install did is written by a hook, since 21 October 2026**, cluster
 18 of milestone 3 as the person decided it on 20 and 21 October 2026, the
