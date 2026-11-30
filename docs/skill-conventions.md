@@ -1933,78 +1933,63 @@ place because the cost of acting on it is nil, and the rule about behaviour
 outside this repository holds against it like anything else: run two build agents
 in one working directory, with a date, and this either gets its evidence or goes.
 
-**A file of the project is read with CRLF as with LF, at every place that
-takes one apart by machine.** Decided and measured by order (2) of milestone
-12, the roadmap entry of 17 November 2026 on a project's files read with CRLF
-as with LF. What arrives, after git's own documentation at `v2.56.0` as the
-entry of 15 October 2026 in `docs/roadmap-archive-1.md` quotes it: under
-`core.autocrlf=true`, which Git for Windows sets in its system configuration
-and the runner `windows-latest` carries, a text file git checks out stands in
-the working tree with CRLF, a file a program wrote stands as written, and a
-blob read with `git show` or `git log -p` arrives as it is stored, with LF
-where it was added under the setting and with CRLF where a file with CRLF was
-committed without conversion; devloop keeps its own files at LF by
-`.gitattributes`, and a project's files carry no such line. Measured on 17
+**A file of the project is read with CRLF as with LF, at every place that takes
+one apart by machine.** What arrives, after git's own documentation at
+`v2.56.0`: under `core.autocrlf=true`, which Git for Windows sets in its system
+configuration and the runner `windows-latest` carries, a text file git checks
+out stands in the working tree with CRLF, a file a program wrote stands as
+written, and a blob read with `git show` or `git log -p` arrives as it is
+stored, with LF where it was added under the setting and with CRLF where a file
+with CRLF was committed without conversion; devloop keeps its own files at LF
+by `.gitattributes`, and a project's files carry no such line. Measured on 17
 November 2026 on macOS 26.6.2 with bash 3.2.57, awk version 20200816 and git
-2.50.1, and in a container of alpine:3.22 with bash 5.2.37, BusyBox 1.37.0
-and git 2.49.1, over a project at LF, the same project checked out under
+2.50.1, and in a container of alpine:3.22 with bash 5.2.37, BusyBox 1.37.0 and
+git 2.49.1, over a project at LF, the same project checked out under
 `core.autocrlf=true` and one whose files were committed at CRLF under
 `core.autocrlf=false`: at `784dc38` four places read CRLF otherwise than LF,
-the install record off the main branch, the runner off the check table in
-both hooks, the line of an install written into the record's file, and the
-commands with `git show` and `git log -p` that two loaded texts prescribe,
-and every other place read it as LF. The rule: a place that takes a file of
-the project apart reads it with CRLF as the same file with LF, the carriage
-return at a line's end taken off before the line is compared or falling into
-a field that is read over, a carriage return elsewhere in a line left as it
-stands, except in a command a loaded text prescribes, where `tr -d '\r'`
-takes every carriage return off, which POSIX defines for `tr` and not for
-`sed`, and the step on line endings measures on all four systems, decided
-on 18 November 2026 after the consistency audit of that day; what devloop
-itself writes into the project and reads again is read as it was written.
-The places that stand on it, each with a block of
-milestone 12 in `docs/defects.md`, are named one by one in one place, so that
-they are kept there alone: the last step of the job hooks on every system in
-`.github/workflows/stock-take.yml`, where every line of a place carries its
-anchor, a line `` # reads: `FILE` "TEXT" `` over the call of hold of the case
-that reads it, and every line that reads a file of the project and is no
-place stands at the head of the step with its reason; a step of the job
-`stock-take` holds both, below. The last step of the job hooks on every
-system in `.github/workflows/stock-take.yml` reads each of them in the three
-forms on every pull request, on all four systems, and is red where one reads
-CRLF otherwise than LF; since 18 November 2026 it counts the carriage returns
-of every input over the file's bytes with Python in binary mode, after `grep
--c` with a carriage return as its pattern counted none in the four inputs on
-`windows-latest`, one of them a file the step writes itself with a carriage
-return before every line feed, and it shows before the first place that its
-way of comparing a reading tells CRLF from LF, red where an input carries
-none or the comparison does not tell them apart; a place added later is held
-to the rule by that step only where the step is given a case for it, and
-since 18 November 2026 a step of the job `stock-take`, the check `main`
-requires, finds a place without one: every line under `hooks/`, `bin/`,
-`skills/` and `shared/` that reads a blob of git, or reads with a command of
-the search, a redirection or an open() of Python a path of the project
-written on the line or held by a variable of the same file set from such a
-path, a blob or the project's root, is red unless it carries its anchor over
-the call of hold of a case or stands among the not places, every such line
-printed with its file, its number and its text, a line whose text stands in
-another line of its file too named by the nearest line above it that can
-carry an anchor. Measured over the 77 commits of the first parent from
-`919c9de` to `b77e3bc`: red at the four places that came in after the search
-of 15 October 2026 and at no other line, the roadmap entry of 18 November
-2026 on a place without a case found by the merge gate. It does not see a
-path of the project that reaches a program from another file, as an argument
-without a default or what a function returns, nor a reading that none of the
-words of the search names. Not places, read and decided on 17 November 2026:
-the record of the refusals of auto mode, which Python writes and reads in
-text mode and the step of the self-tests and the hooks reads through `tr
--d`; the stash message and
-the lists git forms itself, `git status --short` among them; the output of a
-tool a hook or a program starts; and a file under the home directory, the one
-under `CARGO_HOME` among them. Measured on `windows-latest` on 18 November
-2026, in the green run of that step: under Git Bash `grep -c` with a carriage
-return as its pattern counted 0 in a file whose bytes carry 4, and a reading
-taken up as the step takes up every reading kept its carriage return.
+the install record off the main branch, the runner off the check table in both
+hooks, the line of an install written into the record's file, and the commands
+with `git show` and `git log -p` that two loaded texts prescribe, and every
+other place read it as LF. The rule: a place that takes a file of the project
+apart reads it with CRLF as the same file with LF, the carriage return at a
+line's end taken off before the line is compared or falling into a field that
+is read over, a carriage return elsewhere in a line left as it stands, except
+in a command a loaded text prescribes, where `tr -d '\r'` takes every carriage
+return off, which POSIX defines for `tr` and not for `sed`, and the step on
+line endings measures on all four systems; what devloop itself writes into the
+project and reads again is read as it was written. The places that stand on it
+are named one by one in one place, so that they are kept there alone: the last
+step of the job hooks on every system in `.github/workflows/stock-take.yml`,
+where every line of a place carries its anchor, a line `` # reads: `FILE`
+"TEXT" `` over the call of hold of the case that reads it, and every line that
+reads a file of the project and is no place stands at the head of the step with
+its reason; a step of the job `stock-take` holds both, below. That last step
+reads each of them in the three forms on every pull request, on all four
+systems, and is red where one reads CRLF otherwise than LF; it counts the
+carriage returns of every input over the file's bytes with Python in binary
+mode, and it shows before the first place that its way of comparing a reading
+tells CRLF from LF, red where an input carries none or the comparison does not
+tell them apart. Measured on `windows-latest` on 18 November 2026, in the green
+run of that step: under Git Bash `grep -c` with a carriage return as its
+pattern counted 0 in a file whose bytes carry 4, and a reading taken up as the
+step takes up every reading kept its carriage return. A place added later is
+held to the rule by that step only where the step is given a case for it, and a
+step of the job `stock-take`, the check `main` requires, finds a place without
+one: every line under `hooks/`, `bin/`, `skills/` and `shared/` that reads a
+blob of git, or reads with a command of the search, a redirection or an open()
+of Python a path of the project written on the line or held by a variable of
+the same file set from such a path, a blob or the project's root, is red unless
+it carries its anchor over the call of hold of a case or stands among the not
+places. Measured over the 77 commits of the first parent from `919c9de` to
+`b77e3bc`: red at the four places that came in without a case, and at no other
+line. It does not see a path of the project that reaches a program from another
+file, as an argument without a default or what a function returns, nor a
+reading that none of the words of the search names. Not places: the record of
+the refusals of auto mode, which Python writes and reads in text mode and the
+step of the self-tests and the hooks reads through `tr -d`; the stash message
+and the lists git forms itself, `git status --short` among them; the output of
+a tool a hook or a program starts; and a file under the home directory, the one
+under `CARGO_HOME` among them.
 
 **A hook reads its input through one program, and the command as the shell
 runs it.** Since 12 October 2026, version 0.137.0, every hook under `hooks/`
