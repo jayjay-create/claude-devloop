@@ -367,12 +367,12 @@ decided and when — not whether the guard ended up matching.
 version of the rule above said a body goes into a file and the file is passed
 with `--body-file`, and said nothing about how the file is written — so a heredoc
 put the same text back through the shell and the guard blocked that instead.
-A rule that stops one route and
-leaves the next one open has narrowed nothing; it has moved where the block
-happens. So the channels get enumerated as the rule is written, and where one
-cannot be closed — a title that has to stay on the command line, because there is
-no flag to read it from a file — the rule is about what the text says rather than
-about how it travels.
+A rule that stops one route and leaves the next one open has narrowed
+nothing; it has moved where the block happens. So the channels get
+enumerated as the rule is written, and where one cannot be closed — a title
+that has to stay on the command line, because there is no flag to read it
+from a file — the rule is about what the text says rather than about how it
+travels.
 
 **Record what was decided against.** A rejected option that leaves no trace gets
 rediscovered and proposed again as new, and the reason it was rejected has to be
@@ -406,17 +406,16 @@ just answered — asking someone who opened with "I have no idea about any of th
 whether they have a direction in mind reads as not having listened. Both teach
 the user that their answers do not matter — which is how the real questions start getting waved
 through. Before asking, name what the other answer would actually change. If
-nothing, say what you are about to do and do it.
+nothing, say what you are about to do and do it. `shared/how-to-ask.md`
+carries the test into every skill that asks.
 
-**Not in the interview that sharpens an idea, since 18 October 2026.** There
-every decision about the idea is put to the person with the run's
-recommendation, one the run holds to have a single sensible answer among
-them, by the person's decision of that day, the roadmap entry of that date
-on what that interview asks; `shared/three-questions.md` says so where
-`plan-work` Stage 1 and `untangle-idea` insert it. What has a right answer
-to look up, follows from what they have said, is a convention of this
-workflow or is settled by the project's own rules, the run settles there as
-it does here.
+**Not in the interview that sharpens an idea.** There every decision about
+the idea is put to the person with the run's recommendation, one the run
+holds to have a single sensible answer among them;
+`shared/three-questions.md` says so where `plan-work` Stage 1 and
+`untangle-idea` insert it. What has a right answer to look up, follows from
+what they have said, is a convention of this workflow or is settled by the
+project's own rules, the run settles there as it does here.
 
 **A question whose answer is stored is put where the answer is needed,
 wherever the stored answer is missing.** The install question is answered
@@ -426,23 +425,16 @@ existed, or whose record never landed, carries no answer, and the guard
 blocks every install there naming that cause. So the question is put
 wherever its stored answer is missing and the place needs it: at a first
 setup; at a refresh of the setup where no record stands on the main branch,
-since 20 October 2026, `setup-project` under "Refreshing an existing setup";
-and a second time in `setup-checks` step 8 where the record does not say
-yes, since 5 October 2026. A question whose answer stands is not put again
-there, whatever it says: re-asking is how a working project gets talked into
-changing its mind. Put at a refresh, its question field says why it comes
-now, since 24 October 2026: that the setup is being refreshed and that no
-answer to it stands for the project on the main branch. A first setup's
-first question carries why the questions come, a refresh carries no such
-opening, and run 3b put the question there without a word of why, defect 34
-of the roadmap entry of that date on the six closing runs. The check setup
-needs nothing for this rule: it puts its
-question on the project's packages where no record stands and the person is
-there, in step 3, and both permissions a second time in step 8 where their
-record does not say yes; where the answer on work without them is missing,
-the mode is not set up, a valid state that `--auto` sets up. Decided by the
-person on 20 October 2026, the roadmap entry of that date on milestone 3,
-part 1.
+`setup-project` under "Refreshing an existing setup"; and a second time in
+`setup-checks` step 8 where the record does not say yes. A question whose
+answer stands is not put again there, whatever it says: re-asking is how a
+working project gets talked into changing its mind. Put at a refresh, its
+question field says why it comes now: that the setup is being refreshed and
+that no answer to it stands for the project on the main branch. A first
+setup's first question carries why the questions come, a refresh carries no
+such opening, and a run put the question there without a word of why. Where
+the answer on work without them is missing, the mode is not set up, a valid
+state that `--auto` sets up.
 
 ## Every question carries its own reason
 
@@ -454,14 +446,12 @@ put through the widget, in its fields, why it comes up now in the question
 field before the question line; put as text, in the message that puts it.
 Not in an announcement before it: text before the call that shows the
 widget can land in a collapsed note, as owed text did in every measured run.
-"A text is as long as what carries the
-decision" below reads the four so, and so do this section,
-`shared/how-to-ask.md` and the template of `untangle-idea`, since 16 October
-2026, point 25 of part B of the roadmap entry of 12 October 2026; since 17
-October 2026 a stage's opening that says a few questions come with it no
-longer stands for why the next one comes, the roadmap entry of that date.
-Never name a bare term the user may not know. Someone
-who has never heard of this workflow must be able to answer.
+"A text is as long as what carries the decision" below reads the four so,
+and so do this section, `shared/how-to-ask.md` and the template of
+`untangle-idea`; a stage's opening that says a few questions come with it
+does not stand for why the next one comes. Never name a bare term the user
+may not know. Someone who has never heard of this workflow must be able to
+answer.
 
 ## Refer to work by its name
 
@@ -469,19 +459,8 @@ Every spec, task and planning issue has a title. In everything the human reads,
 use it. A number is an index into a tracker they are not looking at: `#9, #10`
 after a week away says nothing, and a list of numbers says nothing several times
 over. The id and the link do not vanish — they ride inside the name, they never
-stand in for it.
-
-**One question names an issue by its number, since 24 October 2026**: the
-question on the rule for auto mode at a start with `--auto`, which names
-each install auto mode refused with its issue's number, as approved on 22
-October 2026. The reason of this rule does not meet it: the command before
-the number says what the question is about, and the issue's title names the
-problem, the same refused install again. `shared/refer-by-name.md` names
-the exception and step 8 of `setup-checks` gives the reason; decided by the
-person that day, decision (3) of the roadmap entry of that date on how an
-install is recorded, after run 3a named the issue by its title at both of
-its starts, defect 3 of the roadmap entry of that date on the six closing
-runs.
+stand in for it. `shared/refer-by-name.md` carries the rule into the skills
+that name work to the person, with its one exception.
 
 ## End by offering, not by naming
 
@@ -504,96 +483,44 @@ without a next move: if the only honest answer is to stop, say what would unbloc
 it and what to do once that is done.
 
 **A consequence that a later question decides is said at that question.**
-Since 5 October 2026 a no to the install question, or to the one on check
-tools in the dependency file, leaves the unattended mode unavailable, and
-neither question says so the first time it is put: with the person there the
-no costs nothing that is not said, the run handing the command over or asking
-each time, and under a first no the mode is not set up without the question
-being put a second time, in `setup-checks` step 8, where the line under its
-no says exactly that.
-The moment of asking is the moment the consequence can be chosen or avoided,
-and for this one that is the second asking.
+A no to the install question, or to the one on check tools in the dependency
+file, leaves the unattended mode unavailable, and neither question says so
+the first time it is put: with the person there the no costs nothing that is
+not said, the run handing the command over or asking each time, and under a
+first no the mode is not set up without the question being put a second
+time, in `setup-checks` step 8, where the line under its no says exactly
+that. The moment of asking is the moment the consequence can be chosen or
+avoided, and for this one that is the second asking.
 
 ## A command handed over is backed, and its result is read
 
 A command a run hands the user to run, where it fetches something from outside,
-is backed before it goes over: the vendor's own installation line, quoted from
-where it was read, or the path in the command resolving. **Name which of the two
-it hangs on** — "checked" names neither. Measured on 6 September 2026 in
-`devloop-test-o`, `github.com/gitleaks/gitleaks/v8@latest` was handed over as it
-stood; the organisation's name is not the module path, which is
-`github.com/zricethezav/gitleaks/v8`, and it failed first in the workflow on the
-main branch after the pull request carrying it had merged.
-
-**The same backing holds for an install the run makes itself under a yes**,
-and each kind has its form of it, since 24 October 2026, point 5 and defect 7
-of the roadmap entry of that date on the six closing runs, in
-`shared/backed-command.md`: `go list -m` for a Go module, `brew info` for a
-formula, `npm view` for an npm package, and for a browser for tests the
-vendor's installation line or, for Playwright, its dry run with `--dry-run`,
-which prints the version of each browser and the folder it lands in and
-downloads nothing. The handover and the report of an install say what the
-command is backed by. Until that day the text gave one example, Go's, and
-a run backed a browser download by the version of the package, which says
-nothing of the download, and another installed under a yes with a line it
-called the vendor's and had not read.
-
-**Backed before it is handed over covers every channel it travels on**, not the
-one that was measured — the message, and any issue that carries the command
-because the user declined. A command in the tracker outlives the session and gets
-typed by somebody who no longer knows the case.
-
-**Its success is read off the result, not off the user reporting that it ran.**
-Look at the path that installer writes to, read from the installer rather than
-assumed, and see the thing standing there. **`command -v` answers a different
-question**: it finds any copy anywhere on `PATH`, including an older one put
-there by something else, which is exactly why the broken line above looked like a
-success on the user's own machine. Reading the result is not distrust of the
-user — they answered the question they were asked, and it was the wrong question.
+is backed before it goes over, and so is an install the run makes itself
+under a yes: by the vendor's own installation line, quoted from where it was
+read, or by the path in the command resolving, and the text names which of
+the two it hangs on. Whether it worked is read off the result, in the folder
+the installer writes to, and not off the user reporting that it ran.
+`shared/backed-command.md` carries the rule into `build-work` and
+`setup-checks`, with the form of the backing for each kind of install. The
+case: `github.com/gitleaks/gitleaks/v8@latest` was handed over as it stood;
+the organisation's name is not the module path, which is
+`github.com/zricethezav/gitleaks/v8`, and it failed first in the workflow on
+the main branch after the pull request carrying it had merged, having looked
+like a success on the user's own machine, where `command -v` found an older
+copy on `PATH`.
 
 **Whether a tool stands on this machine is read by one program,
-`bin/devloop-tool-state`**, since 27 October 2026, decision (3) of the
-roadmap entry of that date on the program: two plannings of 26 October 2026
-said nothing of a tool that was missing, and one wrote that a tool was
-installed without having read the machine. It prints one line per tool and
-one on the install record, and a run says of a tool only what it printed.
-Two questions, two places, and the program keeps them apart. Whether a tool
-stands there for use is read on the search path, `command -v`: the run and
-the project's checks call a tool by its name through the path, so a tool
-the path finds is one the work can use, wherever it came from, and one it
-does not find is missing for the work whatever a folder holds. Whether a
-command installed is read in the folder the installer writes to, off the
-installer itself — `brew --prefix`, `npm prefix -g`, `go env` — as the
-paragraph above says and as the program's form `--installed` does, since on
-the search path an older copy from elsewhere answers the first question and
-looks like an answer to the second. A browser for tests is read in the
-vendor's folder, in the version the project's test tool needs, which
-Playwright's dry run names, and only a package in the project's own
-`node_modules` says which, since 28 October 2026: measured that day on
-Linux, `npx --no-install` answered for a project without Playwright from
-a global package on the search path, and node resolves a module from the
-directories above the project, `NODE_PATH` and its global folders as
-well, so the program runs the project's `node_modules/.bin/playwright`
-and asks node only where the project holds Puppeteer, refusing a module
-resolved outside its `node_modules`; where the project has no package of
-the vendor to name the version, or the folder for this system is not
-known, the line says not read, and a run says that it could not be read
-and why, in the person's language, and hands nothing over on a thing
-nobody read. The planning
-calls it before it says anything of a tool, `plan-work` Stage 1; the build
-calls it with `--build` before the build subagent starts, `build-work` step
-3, and after the signal of the handover's form on a handed-over command,
-under form A the first of two signs, the answered output or their word, and
-under form B their word, with `--installed`,
-which since 28 October 2026 prints the folder line and then the search-path
-line, since a command can have installed into a folder the search path does
-not reach; and at every start `bin/devloop-install-issues` reads, for every
-open issue that holds a task or concerns a check class on a missing install,
-whether the tool stands on this machine now, with `--build`, and closes the
-issue itself where it does — the search path and not the installer's folder,
-since the person may have installed by another way, and the first question
-is the one that frees the task; since 28 October 2026, the roadmap entry of
-that date on the hook on SubagentStart.
+`bin/devloop-tool-state`**, and a run says of a tool only what it printed:
+two plannings said nothing of a tool that was missing, and one wrote that a
+tool was installed without having read the machine. Two questions, two
+places, and the program keeps them apart. Whether a tool stands there for
+use is read on the search path: the run and the project's checks call a
+tool by its name through the path, so a tool the path finds is one the work
+can use, wherever it came from. Whether a command installed is read in the
+folder the installer writes to, off the installer itself, since on the
+search path an older copy from elsewhere answers the first question and
+looks like an answer to the second. The program's head says what it reads
+for each kind of tool and which skill calls it when.
 
 ## Describe what must be said; never dictate wording
 
