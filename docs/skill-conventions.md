@@ -529,42 +529,32 @@ gets a paraphrase. Listing what the paragraph must cover gets all of it.
 
 ## A text is as long as what carries the decision, and written for its form
 
-Two texts of this set grew the same way between 24 August and 29 September
-2026 and failed the same way. The install guard's block message was written at
-112 words and stood at 337 at the end, grown in five changes, each answering
-something a run had just got wrong; question 4 of `setup-project` — question 3
-since 1 October 2026 — grew to thirteen points the same way. Every addition was
-justified, and no addition read the text it went into as a whole. The message reached the run, and the
-person watching, verbatim and unreadable. The question did not reach the
-person at all: ten of its thirteen points were prose above two option lines,
-and prose above the widget does not arrive — the widget's own question field
-carries prose, and nothing in this set used it for that before 17 October
-2026. Both cuts are recorded in
-`docs/roadmap-archive-1.md` under `## Known gaps`: the entry of 29 September 2026 on the
-message's cut, the entry of 30 September 2026 on the question's; this is the
-rule drawn from them.
+A text a run delivers grows by additions that are each justified, and no
+addition reads the text it goes into as a whole. The case: the install guard's
+block message was written at 112 words and stood at 337 after five changes,
+each answering something a run had just got wrong, and reached the run, and the
+person watching, verbatim and unreadable; a question of `setup-project` grew to
+thirteen points the same way, ten of them prose above two option lines, and did
+not reach the person at all.
 
 **Nothing that carries the reader's decision comes out, and nothing that does
 not stays in.** A text is held to that part by part, and who reads it decides
 what carries. Where a run reads it — a hook's block message, what a program
-prints into a session — what carries is what the run does differently for it
-at that moment, with nothing else in front of it: the guard fires on any Bash
+prints into a session — what carries is what the run does differently for it at
+that moment, with nothing else in front of it: the guard fires on any Bash
 call, with no skill loaded none of `shared/` or `skills/` is there, so the
 message carries every duty itself and none of the reasons behind them. Where a
-person reads it — a question, an offer, a handover, a close, an issue or a
-pull request body a run writes — what carries is what they would answer or do
-differently knowing it. Three tests decide a part, in this order, and they are
-the tests the question was cut by: would the reader decide differently with
-it; do they meet it elsewhere before it matters, without going to look; is it
-true at the moment it arrives, for everyone it arrives in front of. A part
-that fails the first goes. One that fails the second goes to where it is met —
-what the project declares went to step 2's report, where the record stands to
-step 9 — or goes altogether where it is met already. One that fails the third
-is wrong rather than long, and the cuts found that kind most often: `$REF`
-stood in every cause that had resolved one and a stand-in phrase, untrue, in
-the causes that had not; the two costs of a decline assumed a caller with check
-classes and tasks. The standard is that nothing in the text implies something
-untrue, not that everything true is said.
+person reads it — a question, an offer, a handover, a close, an issue or a pull
+request body a run writes — what carries is what they would answer or do
+differently knowing it. Three tests decide a part, in this order: would the
+reader decide differently with it; do they meet it elsewhere before it matters,
+without going to look; is it true at the moment it arrives, for everyone it
+arrives in front of. A part that fails the first goes. One that fails the
+second goes to where it is met, or goes altogether where it is met already. One
+that fails the third is wrong rather than long, and the two cuts found that
+kind most often: the two costs of a decline in the guard's message assumed a
+caller with check classes and tasks. The standard is that nothing in the text
+implies something untrue, not that everything true is said.
 
 **A text is written for the form that carries it.** Ten sentences above two
 option lines are not too long — they do not arrive, whatever they say. The
@@ -581,77 +571,53 @@ note, as owed text did in every measured run, "The output style is forced"
 below. A hook's message arrives whole on
 stderr; a question a run puts as text arrives in the message that puts it.
 
-**The widget holds a bounded amount, and what does not fit goes as text.**
-The question field with its question line and the descriptions of all
-answers fill at most 14 lines together at 80 columns where there are two
-answers, and every further answer takes one line away; a line holds about
-76 characters in the question field and about 73 under an answer; every
-paragraph starts a new line and a blank line counts; the header is a name
-for what the question is about, as telling as it can be, of at most twelve
-characters. The twelve are the limit the question tool of Claude Code names
-for the header itself, the roadmap entry of 3 October 2026 on the install
-question's fields; the one word that stood beside them went on 19 October
-2026, decided by the person that day: within that limit it adds nothing, and
-the header is to name the subject as clearly as twelve characters allow.
-Every header approved before stays as it was approved, the two words of the
-mode question approved on 17 October 2026 among them. At 80×24 the widget
-hangs at the bottom of the window and is cut at the top; above "Type
-something.", on rows 20 to 22,
-19 rows remain, of which the header, two blank lines and the label of every
-answer take their part; what is cut at the top the fullscreen renderer never
-draws, and the classic one pushes the first frame whole into the terminal's
-scrollback, the bench report lines 289 to 315. The 76 come from the widest
-line of the question field there, 78 characters with its border "│ ", lines
-292 to 293; the 73 are an estimate, the description being indented by a
-width the report does not give. Where several questions share one call, as
-`setup-project` step 4 allows and as a round of the interview does since 19
-October 2026, up to four with its question on the assumptions, the picture
-is not measured. Where the text a
-decision needs does not fit, it is not cut to fit: the question is put as
-text at the end of the turn, the text before it in the same message — the
-choice of a design in `plan-work`, the landing question of `build-work` and
-the classes of `setup-checks` step 2 are put so, and so were the rounds of
-planning until 19 October 2026, when the person decided the form of their
-questions through the widget, the roadmap entry of that date on the
-questions of a round; a round goes as text where its question on the
-assumptions does not fit. What
-fails the three tests above goes whatever the form; what carries the
-decision does not go for the form's sake. Decided on 17 October 2026, the
-roadmap entry of that date.
+**The widget holds a bounded amount, and what does not fit goes as text.** How
+much the question field, the descriptions of the answers and the header hold
+stands in `output-styles/devloop.md`, which reaches every request, and a text
+for the widget is specified against those amounts. Where the text a decision
+needs does not fit, it is not cut to fit: the question is put as text at the
+end of the turn, the text before it in the same message — the choice of a
+design in `plan-work`, the landing question of `build-work` and the classes of
+`setup-checks` step 2 are put so, and a round of planning where its question on
+the assumptions does not fit. What fails the three tests above goes whatever
+the form; what carries the decision does not go for the form's sake. What the
+amounts are measured from, the bench report above, lines 289 to 315: at 80×24
+the widget hangs at the bottom of the window and is cut at the top; above "Type
+something.", on rows 20 to 22, 19 rows remain, of which the header, two blank
+lines and the label of every answer take their part; what is cut at the top the
+fullscreen renderer never draws, and the classic one pushes the first frame
+whole into the terminal's scrollback. The width of a line in the question field
+comes from the widest line of the question field there, 78 characters with its
+border "│ ", lines 292 to 293; the width under an answer is an estimate, the
+description being indented by a width the report does not give; the limit of
+the header is the one the question tool of Claude Code names for the header
+itself. Where several questions share one call, as `setup-project` step 4
+allows and as a round of the interview does, the picture is not measured.
 
-So the form is
-named where the text is specified — as `setup-project` step 4 does, naming
-since 3 October 2026 the field of the widget each point of question 3 goes
-in, after two named forms that put the points in prose had been met by a tab
-of a form in three runs, and since 17 October 2026 the question field for the
-recommendation of questions 1 and 5 and text for question 4, until 20
-October 2026, when the person decided that no question of that step carries
-one — and a text and a form that do not fit are one thing
-wrong, not two: the text goes into a form that holds it, and it is never made
-shorter in the hope that it gets through. Nothing in this set named
-the widget before 30 September 2026, and that is how a question approved twice
-arrived as four lines; nothing named its question field as a place for prose
-before 17 October 2026, and that is how the five parts of the mode question
-stood before it and went into a collapsed note.
+So the form is named where the text is specified, as `setup-project` step 4
+names the field of the widget each point of question 3 goes in, and a text and
+a form that do not fit are one thing wrong, not two: the text goes into a form
+that holds it, and it is never made shorter in the hope that it gets through.
+The case: nothing named the widget, and a question approved twice arrived as
+four lines; nothing named its question field as a place for prose, and the five
+parts of the mode question stood before it and went into a collapsed note.
 
 **What this covers, and what it leaves where it is.** It covers the texts a run
 delivers whole, at one moment, to a reader who has nothing else in front of
 them and does not go and look: what a hook or a program prints into a session,
 and what a run says or writes for a person. Those cannot point elsewhere, which
 is what makes their length the reader's problem. It does not cover the skills
-and the shared text: a run reads those at load, and they can point — the
-branch test under the entry of 14 September 2026 in `docs/roadmap-archive-1.md` is the
-remedy for a document too long, and the sprawl of `build-work` stands there as
-an open defect this rule does not answer. It does not cover a project's control
-documents; the exit under "A project's rules are written at the review's
-close" is the same principle for `standards.md`, with the evidence on what a
-line costs that the agent reads and does not need. And it does not cover this
-file, the header of `scripts/devloop-stock-take`, the dated entries, the points
-of `docs/rationale.md`, the blocks of `docs/defects.md` or the table: a record
-is as long as what it records,
-written once and read by somebody who went to look, and the case is what holds a
-rule up, by the opening of this file. A rule that covered everything written
-anywhere would be applied to nothing.
+and the shared text: a run reads those at load, and they can point, what every
+branch of a skill needs standing in it and what only some branches reach behind
+a pointer. It does not cover a project's control documents; the exit under "A
+project's rules are written at the review's close" is the same principle for
+`standards.md`, with the evidence on what a line costs that the agent reads and
+does not need. And it does not cover this file, the header of
+`scripts/devloop-stock-take`, the dated entries, the points of
+`docs/rationale.md`, the blocks of `docs/defects.md` or the table: a record is
+as long as what it records, written once and read by somebody who went to look,
+and the case is what holds a rule up, by the opening of this file. A rule that
+covered everything written anywhere would be applied to nothing.
 
 **What it does not replace.** Every duty this file puts on a text — where a no
 leads, the backing of a command, the cause of a block, what a question states
@@ -659,10 +625,10 @@ under "Every question carries its own reason" — carries the reader's decision
 and stays. What this decides is where each is said: once, where the reader
 meets it, and not again in every text after it. The four things a question
 states are what has reached the person by the time they answer, not four
-sentences in each question: what has reached them is not said again, and
-why the next question comes now stands in its question field, or in the
-message that puts it as text, and not in a setup's opening announcing that
-a few questions come, since 17 October 2026.
+sentences in each question: what has reached them is not said again, and why
+the next question comes now stands in its question field, or in the message
+that puts it as text, and not in a setup's opening announcing that a few
+questions come.
 
 **Nothing mechanical catches an overlong text; what holds is a duty at the
 moment of adding, and it is a thing done.** Each of the five changes that grew
@@ -671,14 +637,12 @@ to a delivered text does three more, and its report shows them. It names the
 reader and the form. It reads the whole text as that reader receives it after
 the addition — the hook is fed its JSON and its stderr is read; the expanded
 skill's question is read against the form's slots — and holds every part, the
-old ones with the new, to the three tests. And it lists what came out and
-where each part went, as the entry of 29 September 2026 does under "What came
-out" and "What stayed" and the entry of 30 September under "What the thirteen
-came down to". An order whose diff adds to such a text and whose report carries no
-such list has not done it, and that is what it can be shown to have broken. A
-guard that counts characters is not built: the message was not wrong for its
-length but for what the length was made of, and a count cannot tell the two
-apart. The one text whose form fixes a length is the description under
+old ones with the new, to the three tests. And it lists what came out and where
+each part went. An order whose diff adds to such a text and whose report
+carries no such list has not done it, and that is what it can be shown to have
+broken. A guard that counts characters is not built: the message was not wrong
+for its length but for what the length was made of, and a count cannot tell the
+two apart. The one text whose form fixes a length is the description under
 "Frontmatter", and its limit stands there.
 
 ## The output style is forced, and it replaces the person's
