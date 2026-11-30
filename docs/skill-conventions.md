@@ -124,43 +124,20 @@ skill is loaded by — typed, through the Skill tool, from a subagent — and is
 never fetched by the model. `bin/devloop-text` is a POSIX sh program in this
 plugin: it takes one name made of lower-case letters, digits and hyphens,
 prints `shared/<name>.md` found relative to its own location, with the two
-replacements the next two paragraphs name, and exits 2 on
+replacements its head names, and exits 2 on
 any other name and on a missing file, which aborts the load out loud rather
 than leaving a rule out quietly. The measurement this rests on is under
-"Environment constraints, measured", and with its runs in
-`docs/roadmap-archive-1.md` under `## Known gaps`, the entry of 17 September 2026.
-
-**The program replaces `${CLAUDE_PLUGIN_ROOT}` in what it prints**, since 7
-October 2026, by the plugin's directory, the one above its own `bin/`. Claude
-Code substitutes that variable in a skill's own text, read on 3 October 2026
-off `code.claude.com/docs/en/skills.md` and recorded in the entry of that day
-in `docs/roadmap-archive-1.md`; whether it does so in what an insert line printed is
-not measured, and need not be. A shared text that names a program of the
-plugin — `shared/fetch-three-times.md` names `bin/devloop-bounded` — writes
-`${CLAUDE_PLUGIN_ROOT}/bin/<program>` as a skill would, and the path reaches
-the model either way. `scripts/devloop-expand` prints the path as a session
-receives it; the check over copies under "Before a handover, run these" reads
-the files under `shared/` as they stand, so nothing there changes.
-
-**The program replaces `${DEVLOOP_SURFACE}` in what it prints** by the line
-of `bin/devloop-surface`, the program beside it, which reads the surface of
-Claude Code and the system the load runs on: since 20 November 2026, as its
-head has it, the roadmap entry of 21 November 2026 on the program that reads
-the surface and the system, by decision (5) of the roadmap entry of 20
-November 2026 on the handover by surface. One text carries the word,
-`shared/skill-name.md` in its rule on the two forms of a handover, and
-`bin/devloop-surface` is started for a text that carries it and for no
-other, so that every other text comes out as it did. Where that program
-prints no line, more than one, a line of another form or ends with an error,
-the line that stands there reads `surface: unknown | system: unknown |
-handover: unknown`, which the rule reads as form B in a terminal, and the
-load is not aborted for it. `scripts/devloop-expand` prints the line for the
-surface and the system it runs on.
+"Environment constraints, measured". What is shared is what `ls shared/`
+lists. A rule is inserted into every skill in which its situation arises;
+what a skill says beyond the shared text — the consequence that holds on its
+path alone — stays written in that skill, under the inserted line.
 
 **A shared file is a body, not a section.** Headings, and the `---` before the
 closing language block, stay in the skill; the file holds what stood under
 them. It carries no frontmatter and no heading of its own and ends in exactly
-one newline.
+one newline. Where it names a program of the plugin it writes
+`${CLAUDE_PLUGIN_ROOT}/bin/<program>` as a skill would, and `bin/devloop-text`
+replaces the variable in what it prints, so that the path reaches the model.
 
 **Adding one.** Write the file. Put the insert line on a line of its own, at
 the start of the line and outside any code block, wherever the text stood, and
@@ -184,62 +161,6 @@ check `notice` under "Before a handover, run these" holds the copies of that
 one paragraph together, one in every skill, because it is the one thing that
 cannot come from the shared source.
 
-**What is shared today** is of three kinds, and `ls shared/` is the list. The
-first is what stood byte-identical in more than one skill on 17 September 2026
-and was moved on 18 September without a word changed. The second came the same
-day in a second step: the places that said one thing in several wordings were
-settled on one wording each, and a rule whose situation arises in a skill that
-did not carry it was inserted there too. Each of those was a decision of its
-own, taken under "A field is not an answer to a question it was not asked",
-where the rule about copies hands off; what a skill says beyond the shared
-text — the consequence that holds on its path alone — stays written in that
-skill, under the inserted line. The third is a rule written once, on the day
-it is written, for the skills that share its situation, never a copy and never
-a settled wording: `shared/rule-not-written-down.md`, 27 September 2026,
-inserted into `review-changes` and `build-work`, and "A project's rules are
-written at the review's close" below says why it stands there; and
-`shared/fetch-failed.md`, 3 October 2026, inserted into the four skills that
-fetch the main branch through `bin/devloop-setup-state`, what to say where
-the fetch failed, which "The setup state is read off the default branch"
-below places; and five of 5 October 2026 — the sentence naming the four
-forms a status takes, which two hooks carry a copy of; the install question
-field by field and the form of its record, which stood in `setup-project`
-alone until a second skill came to put the question and to write the record;
-what makes the unattended mode set up in a repository, read at three places;
-and the third way a review finding can go, to the check setup; and
-`shared/fetch-three-times.md`, 6 October 2026, inserted into the four skills
-that fetch something they build on — a cut, a task's base, the state after a
-merge, the mark, a rebase — the three attempts and what the run says where
-the third fails, which "Say when something did not happen" below places; and
-`shared/fetch-and-run.md`, 8 October 2026, inserted into `build-work` step 3
-and `setup-checks` step 3, the rule that a command which fetches a tool and
-runs it without saying install counts as an install whether the guard sees
-it or not, which "A command that fetches a tool and runs it without saying
-install enters the guard by name" below places; and
-`shared/install-not-through.md`, 9 October 2026, inserted into `build-work`
-step 3 after that rule and into `setup-checks` step 4 after the backed
-command, the one rule for the four ways an install does not go through with
-nobody there, which "Say when something did not happen" below names as the
-four ways; and four of 16 October 2026, with part B of the roadmap entry of
-12 October 2026 at planning and building and the person's decisions of that
-day on the run with nobody there: `shared/mark-deletion.md`, how the mark
-of a run with nobody there is deleted and what the run brings back then,
-inserted at the endings of `build-work`, `plan-work` and `cut-into-tasks`,
-and since 17 October 2026 the two groups of that run's last message, which
-until then `build-work` alone described;
-`shared/set-aside-at-start.md`, the question at every start about a change
-a run without them set aside, inserted into the four skills that read the
-setup state at their start; `shared/set-aside-back.md`, how such a change
-comes back with the person there, inserted beside it in those four and
-beside `shared/fetch-three-times.md` in `build-work` and `setup-checks`; and
-`shared/editing-tool.md`, which files are written with the editing tool and
-never from the shell, inserted into `build-work` and `setup-checks` step 8;
-and `shared/install-alone.md`, 24 October 2026, inserted into `build-work`
-step 3 and `setup-checks` step 4 after the backed command, how an install the
-run makes itself stands in its call and how its report knows what the
-package manager did, which "What an install did is written by a hook" below
-places.
-
 ## Numbered steps where order matters
 
 A section reads as description; a numbered step reads as an instruction. Three
@@ -251,22 +172,11 @@ else" worked on the first try.
 ## Shared words are defined in one place
 
 A word two skills lean on has to be defined somewhere both of them read, or the
-one that did not get the definition guesses. Three carry real weight here.
-
-**A seam is a place where this work is checked** — a function boundary, a
-module edge, an entry point. The spec names them and places each one: the path
-and the symbol where it stands in the code, or the line of the chosen interface
-that creates it. Nothing is tested at a seam the spec has not placed, nobody's
-confirmation stands in for the placing, and a test at an unplaced seam is a
-review finding. Every skill that builds or reviews works to that list.
-
-**A condition is what a task promises will be true when it is done** — stated so
-that it can be false, and so that breaking it can be seen. The seam says where it
-is checked; the condition says what is checked there. A check guards a condition
-only where breaking that condition turns the check red, which is why the build
-produces that red rather than judging the check by reading it. The cut writes the
-conditions, the build proves them, the review reads the proofs, so all three
-carry the definition.
+one that did not get the definition guesses. Seam and condition are defined
+in `shared/seam-and-condition.md`, inserted into every skill that places,
+writes, proves or reads them: the spec places the seams, the cut writes the
+conditions, the build proves them, the review reads the proofs, so each
+carries the definition.
 
 **A class is one of the nine kinds of check** this workflow tracks: format, lint,
 types, unit, integration, end-to-end, secrets, dependencies, code-security. Nine
@@ -278,13 +188,10 @@ other lens.** The reviewer is inside the definition rather than a detail of how
 one is arranged, which is what makes the count mean anything: `review-changes`
 reports one section per lens, `build-work` names two of them by name, and
 `setup-checks` promises the user at setup that every angle a change touches gets
-read. Two reviewers carrying five lenses between them ran two. **This one was
-added after the fact, and why says something about the other three.** The rule
-that one reviewer carries one lens stood in four places, all agreeing, and was
-still gone round twice on 9 September 2026 — a run bundled five lenses onto two
-reviewers and announced it, having read four sentences about how to start
-reviewers and none about what the word counts. Where a word is what a report
-counts, the definition does work no procedure does.
+read. Where a word is what a report counts, the definition does work no
+procedure does: a run bundled five lenses onto two reviewers and announced
+it, having read four sentences about how to start reviewers and none about
+what the word counts.
 
 ## A rule holds only on the path it is written on
 
