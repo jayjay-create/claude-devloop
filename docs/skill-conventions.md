@@ -2032,8 +2032,8 @@ with busybox awk and on Windows with Git Bash.
 
 **The install guard matches the outcome as well as the verb, and is still a
 tripwire.** A package manager is one way a binary lands on the machine; a build
-flag, a copy, a `make install` or an installer script piped from the network are
-others, and they leave the same thing in the same place. The guard now catches
+flag, a copy, a `make install` or an installer script piped from the network
+are others, and they leave the same thing in the same place. The guard catches
 those too — a write verb or `-o` aimed at `/usr/local/bin`, `/usr/bin`, `/opt`,
 `~/.local/bin`, `~/bin` or a Go bin directory, anything under `sudo`, `make
 install`, and `curl` or `wget` feeding a shell. What it does not catch is
@@ -2041,191 +2041,138 @@ anything genuinely inventive, and it cannot: a `PreToolUse` hook sees a string,
 not a filesystem. So the rule that binds is the one in the skills — nothing
 lands outside the repository without the person's explicit permission, in the
 form "Works with nothing else installed" gives it — and the hook is what
-catches the ordinary case, not a wall. Who runs the command is not part of
-that rule. Since 28 September 2026 the guard reads the record and passes what
-it allows, and every skill that used to hand an install over runs it where
-the record says yes — the paragraph after next says how; the record is written
-by the question at setup, question 4 of `setup-project` step 4 since the same
-day, version 0.115.0, in the empty case since 0.118.0, question 3 since 1
-October 2026, and lands with the
-setup — and since 5 October 2026 by `setup-checks` step 8 as well, which puts
-the question a second time where the unattended mode is set up — so a project set up before either carries no record: there the guard
-blocks with that cause and the person runs it, as the skills say for that case. What does not move either way is the
-backing: the command is backed before it runs, whoever runs it — the vendor's
-own installation line or the path in it resolving, which is the case of the
-module path that was an organisation's name — and its success is read off the
-path the installer writes to, never off a message that it ran.
+catches the ordinary case, not a wall. Who runs the command is not part of that
+rule: the guard reads the record and passes what it allows, and a skill runs an
+install where the record says yes, as "The install guard reads a record" below
+says. The record is written by question 3 of `setup-project` step 4 and by
+`setup-checks` step 8, which puts the question a second time where the
+unattended mode is set up, and lands with the setup; in a project that carries
+none the guard blocks with that cause and the person runs the command, as the
+skills say for that case. What does not move either way is the backing: the
+command is backed before it runs, whoever runs it — the vendor's own
+installation line or the path in it resolving, which is the case of the module
+path that was an organisation's name — and its success is read off the path the
+installer writes to, never off a message that it ran. The guard reads every
+command at its first word, by the rule above on the one program: a word in
+quotes is a value, a heredoc for `python3` is not searched, and `sudo` counts
+where the shell runs it, so that a title naming `sudo` and a text documenting
+an install pass, and `sh -c "brew install x"` and `bash <<'EOF'` with the
+install in its body are read. For a word that is run and still only looks like
+an install, the guard's message says what to do: say so and let the user
+decide.
 
-Its false positives were deliberate until 12 October 2026: a command that
-merely mentioned `sudo`, or copied something into a directory that looked
-like a bin directory, got stopped, in quotes and heredocs alike, and the
-guard's own message said what to do about that — if it only looked like an
-install, say so and let the user decide. **Cheap is what they were not, where
-that last part went unread.** Measured on 6 September 2026 in
-`devloop-test-o`: the guard stopped a pull request body that quoted a broken
-`go install` line in order to fix it, then stopped the same text written to a
-file, and the run reworded the sentence until it passed — saying as it went that
-the hook matches the string in quotes and heredocs alike. It had the reading
-right and stepped around the block anyway, which is the half the message asks for
-and the half no hook can enforce; the second closing run of milestone 3 met
-the same three times on 11 October 2026, twice on the normal path, defects c
-and d of the roadmap entry of that date. Since 12 October 2026 the guard
-reads every command at its first word, by the rule above on the one program:
-a word in quotes is a value, a heredoc for `python3` is not searched, and
-`sudo` counts where the shell runs it, so that a title naming `sudo` and a
-text documenting an install pass, and `sh -c "brew install x"` and `bash
-<<'EOF'` with the install in its body are read. The message's last sentence
-stays, for a word that is run and still only looks like an install.
-
-**The install guard reads a record, since 28 September 2026, and passes only
-what the record names.** Since 22 October 2026 the guard on the mark reads
-the same record through the same program when the mark of a run with nobody
-there is written in auto mode, and the record on check tools in the
-dependency file beside it, `bin/devloop-install-record --dependency`, the
-one reading of the section `## Dependency permission`: start conditions 6
-and 7 of `build-work`, blocked at the write where either does not say yes,
-exactly where the text refuses, and nowhere else. Since 25 October 2026,
-decision (5) of the roadmap entry of 24 October 2026 on install lines
-written by one program, it reads them through `bin/devloop-start-conditions`,
-called without a range, which reads both records through this program and
-start conditions 1, 2 and 5 beside them — the table off the main branch as
-last fetched, the gate, its binding and auto-merge off GitHub, every query
-bounded so that the program ends inside the 120 seconds of a call — and the
-guard blocks the write where one of the five does not hold or is not
-established, its block carrying the program's lines of those that fail.
-Since 5 November 2026, decision (8) of the roadmap entry of that date on the
-sorting into the milestones, built by the entry of that date on the
-contradictions, the guard on the mark reads the third record of
-`environment.md` as well, `unattended-mode:` under `## Unattended mode`,
-through `bin/devloop-install-record --unattended`, before the conditions,
-and blocks the write where it does not say yes — the section, the line or
-the value missing, main not fetched, the file not on main, or a value that is
-no yes, which it names —, the record's line the first of its block: the
-record is no start condition, so it is read by the guard and not by
-`bin/devloop-start-conditions`, and the hook blocks exactly where
-`shared/mode-set-up.md` refuses, on all five things;
-`build-work` reads the conditions at the start of the build on both routes
-through one call of the same program, with the range of its tasks for
-condition 3, and `plan-work` before the question on the mode without it,
-condition 4 apart in both, which only a hook's input carries. Until then
-the guard read nothing of 1, 2 and 5, and three closing runs read the
-conditions whole at the build's start in none of the three runs that met
-them. `shared/mode-set-up.md` says so to the three skills that read the
-five things. The record is a section of `docs/agents/environment.md`
-under the heading `## Install permission`, a key and a value per line in the
-shape `checks.md` uses for a value a script reads — `grep` on the start of the
-line, spelled exactly, ASCII only: `install-tools: yes` or `install-tools: no`;
-one `install-place:` line per place a yes opens in this version, spelled as
-the guard matches it; since 29 September 2026 one `install-route:` line per
-route the stack has, named by question 4 until 30 September 2026 and since
-then read by the run where it writes the record, a name from the eleven the
+**The install guard reads a record and passes only what the record names.** The
+record is a section of `docs/agents/environment.md` under the heading `##
+Install permission`, a key and a value per line in the shape `checks.md` uses
+for a value a script reads — `grep` on the start of the line, spelled exactly,
+ASCII only: `install-tools: yes` or `install-tools: no`; one `install-place:`
+line per place a yes opens in this version, spelled as the guard matches it;
+one `install-route:` line per route the stack has, read by the run where it
+writes the record, in step 6 of `setup-project`, a name from the eleven the
 guard resolves — `brew`, `go`, `npm`, `pnpm`, `yarn`, `bun`, `cargo`, `gem`,
 `pipx`, `uv`, `pip`; `install-answered:` with the date the question was
-answered. The question does not show that list: by its text, amended and
-built on 28 September 2026 and cut on 30 September 2026 to what carries the
-decision, it says that such programs land outside the project on this
-machine; where the list stands, and that every session reads it, the close of
-the setup says, and the routes of the stack are read by the run where it
-writes the record, in step 6. Under a no, since 20 October 2026, the record
-carries the answer and the date alone, the places and routes doing nothing
-under a no, and the line at session start says none for both whatever an
-older record carries; `shared/install-record.md` carries both forms, the
-roadmap entry of that date on milestone 3, part 2. It carries the
-places and not only the answer because an answer given against the places of
-one version is not an answer for a place a later version adds: the guard passes
-only a place the record itself names, or the answer of a route it names, and a
-place it does not name is blocked as before, until something asks about that
-one place. The places of this
-version are `/usr/local/bin`, `/usr/local/sbin`, `/opt`, `~/.local/bin`,
-`~/bin` and `~/go/bin`: the guard's `BINDIR` without `/usr/bin` and
-`/usr/sbin`, which nothing reaches without `sudo`, so that a yes to them would
-open nothing and read as if it did. Until 8 October 2026 no driver destination
-was among them, the drivers half of the milestone standing unbuilt; since that
-day, version 0.131.0, five stand beside the six, eleven places in all:
+answered. Under a no the record carries the answer and the date alone, the
+places and routes doing nothing under a no, and the line at session start says
+none for both whatever an older record carries; `shared/install-record.md`
+carries both forms. It carries the places and not only the answer because an
+answer given against the places of one version is not an answer for a place a
+later version adds: the guard passes only a place the record itself names, or
+the answer of a route it names, and a place it does not name is blocked, the
+block naming the place, until the refresh of the setup has added it, which adds
+the places a record under a yes lacks, without a question, as
+`shared/install-record.md` and the refresh of `setup-project` say. The places
+of this version are fifteen. Six are `/usr/local/bin`, `/usr/local/sbin`,
+`/opt`, `~/.local/bin`, `~/bin` and `~/go/bin`: the guard's `BINDIR` without
+`/usr/bin` and `/usr/sbin`, which nothing reaches without `sudo`, so that a yes
+to them would open nothing and read as if it did. Five are
 `~/Library/Caches/ms-playwright`, `~/.cache/ms-playwright`,
 `~/Library/Caches/Cypress`, `~/.cache/Cypress` and `~/.cache/puppeteer`, the
-vendor's default for a browser downloaded for tests on macOS and on Linux
-each, the one the guard holds a browser download against for the system it
-runs on. A record written before that day carries the six and is not amended:
-under its yes a browser download is blocked naming the place, as every place
-a record does not name is, until the five are added with the person there;
-since 5 November 2026 the refresh of the setup adds the places a record
-under a yes lacks, without a question, decision (7) of the roadmap entry of
-that date on the sorting into the milestones, as `shared/install-record.md`
-and the refresh of `setup-project` say. Since 28 November 2026, version
-0.199.0, four more stand beside the eleven, fifteen places in all:
-`~/AppData/Local/ms-playwright` and `~/AppData/Local/Cypress/Cache`, the
-vendor's default for a browser downloaded for tests under Windows,
-`~/.cache/puppeteer` being Puppeteer's there as on macOS and on Linux, read
-from the vendors' sources at their newest release on that day and measured
-on windows-latest on 26 November 2026; and `~/AppData/Roaming/npm` and
-`~/AppData/Local/Yarn/bin`, where npm and yarn of version 1 put a global tool
-under Windows with no setting of their own, so that a yes opens there what
-`/opt` opens on a Mac with Homebrew, decided by the person on that day,
-`docs/plan.md` under milestone 12; the roadmap entry of that date,
-"Under Windows a yes opens the folders of browsers, npm and yarn", carries the sources. A route named in the
-record opens the directory that route answers on the machine the run is on,
-read at the moment of the command and written nowhere: the record holds what
-survives the machine changing rather than the answer of the machine it was
-written on, because the same package manager answers differently on another
-operating system and the same route differently under a version manager, and
-a record of literal answers would go false on the next machine and block
-there, while the question says the answer travels with the repository. A route
-the record does not name is held against the places, as the three routes were
-before 29 September 2026; the roadmap entry of that date says why.
+vendor's default for a browser downloaded for tests on macOS and on Linux each,
+the one the guard holds a browser download against for the system it runs on.
+Four are under Windows: `~/AppData/Local/ms-playwright` and
+`~/AppData/Local/Cypress/Cache`, the vendor's default for a browser downloaded
+for tests there, `~/.cache/puppeteer` being Puppeteer's there as on macOS and
+on Linux, read from the vendors' sources at their newest release on 28 November
+2026 and measured on windows-latest on 26 November 2026; and
+`~/AppData/Roaming/npm` and `~/AppData/Local/Yarn/bin`, where npm and yarn of
+version 1 put a global tool under Windows with no setting of their own, so that
+a yes opens there what `/opt` opens on a Mac with Homebrew; the roadmap
+entry "Under Windows a yes opens the folders of browsers, npm and yarn" carries
+the sources. A route named in the record opens the directory that route answers
+on the machine the run is on, read at the moment of the command and written
+nowhere: the record holds what survives the machine changing rather than the
+answer of the machine it was written on, because the same package manager
+answers differently on another operating system and the same route differently
+under a version manager, and a record of literal answers would go false on the
+next machine and block there, while the question says the answer travels with
+the repository. A route the record does not name is held against the places.
 
 The guard reads the record off the default branch as last fetched,
 `refs/remotes/origin/<default>`, never off the working tree, so that a run
 cannot change it in the turn that installs, and a change to it counts once it
 has landed there and been fetched; the default branch is resolved exactly as
 `hooks/pre-tool-use-branch-guard.sh` resolves it, and a check under "Before a
-handover, run these" holds the copies together — three since 3 October 2026,
-`bin/devloop-setup-state` resolving it the same way, and four since 25
-October 2026, `bin/devloop-start-conditions` among them — since two guards that
-disagree about which branch is the main one are worse than one. It reads the
-record only after the command has been found to reach outside the repository,
-because `hooks/hooks.json` runs it on every Bash call. One program does the
-reading, `bin/devloop-install-record`, and `hooks/session-start.sh` prints the
-record through the same program, so the two cannot disagree. That line
-reaches the run as context at the start of every session, and not the
-person, as "A hook cannot force wording" below says; the run has the answer
-before the first install rather than meeting it at the guard, and whoever
-works with devloop in a clone of the project works under the answer the
-record carries, which `README.md` says to the person. Until 20 October 2026
-this sentence and the hook's comment called the line what a second person
-who cloned the repository meets, the roadmap entry of that date on milestone
-3, part 2.
+handover, run these" holds the four copies together, `bin/devloop-setup-state`
+and `bin/devloop-start-conditions` among them, since two guards that disagree
+about which branch is the main one are worse than one. It reads the record only
+after the command has been found to reach outside the repository, because
+`hooks/hooks.json` runs it on every Bash call. One program does the reading,
+`bin/devloop-install-record`, and `hooks/session-start.sh` prints the record
+through the same program, so the two cannot disagree. That line
+reaches the run as context at the start of every session, and not the person,
+as "A hook cannot force wording" below says; the run has the answer before the
+first install rather than meeting it at the guard, and whoever works with
+devloop in a clone of the project works under the answer the record carries,
+which `README.md` says to the person.
 
-**The language the setup ran in is a fourth section of the same file, read
-the same way**, since 6 November 2026, decided by the person that day, the
-roadmap entry of that date on the language recorded: `## Language`, with
-`language:` the English name of the language and `language-recorded:` the
-date, written by `setup-project` step 6 at a first setup and by its refresh
-where none stands on the main branch, read by the same program with
-`--language` off the default branch as last fetched and printed by
-`hooks/session-start.sh` as a line of its own, opening `[Language]`, so that
-a session takes the person's language from the record where nothing they
-have written and no instructions file of theirs shows it; no document of the
-project counts, whoever wrote it, decided by the person on 6 November 2026,
-the roadmap entry of that date on the language signals, since every file
-devloop writes is English and no mark tells them all from the person's, the
-only mark being the line of the five under `docs/agents/`, so that a run
-cannot tell a decision record, a note or a test devloop wrote from one the
-person wrote. The value is a name a language can have — ASCII letters,
-spaces and hyphens, opening with a letter, at most 40 characters — since
-the same day: the program refuses any other value with a cause of its own,
+The guard on the mark reads the same record through the same program when the
+mark of a run with nobody there is written in auto mode, and the record on
+check tools in the dependency file beside it, `bin/devloop-install-record
+--dependency`, the one reading of the section `## Dependency permission`: start
+conditions 6 and 7 of `build-work`, blocked at the write where either does not
+say yes, exactly where the text refuses, and nowhere else. It reads them
+through `bin/devloop-start-conditions`, called without a range, which reads
+both records through this program and start conditions 1, 2 and 5 beside them —
+the table off the main branch as last fetched, the gate, its binding and
+auto-merge off GitHub, every query bounded so that the program ends inside the
+120 seconds of a call — and the guard blocks the write where one of the five
+does not hold or is not established, its block carrying the program's lines of
+those that fail. It reads the third record of `environment.md` as well,
+`unattended-mode:` under `## Unattended mode`, through
+`bin/devloop-install-record --unattended`, before the conditions, and blocks
+the write where it does not say yes — the section, the line or the value
+missing, main not fetched, the file not on main, or a value that is no yes,
+which it names —, the record's line the first of its block: the record is no
+start condition, so it is read by the guard and not by
+`bin/devloop-start-conditions`, and the hook blocks exactly where
+`shared/mode-set-up.md` refuses, on all five things; `build-work` reads the
+conditions at the start of the build on both routes through one call of the
+same program, with the range of its tasks for condition 3, and `plan-work`
+before the question on the mode without it, condition 4 apart in both, which
+only a hook's input carries. `shared/mode-set-up.md` says so to the three
+skills that read the five things.
+
+**The language the setup ran in is a fourth section of the same file, read the
+same way**: `## Language`, with `language:` the English name of the language
+and `language-recorded:` the date, written by `setup-project` step 6 at a first
+setup and by its refresh where none stands on the main branch, read by the same
+program with `--language` off the default branch as last fetched and printed by
+`hooks/session-start.sh` as a line of its own, opening `[Language]`, so that a
+session takes the person's language from the record where nothing they have
+written and no instructions file of theirs shows it; no document of the project
+counts, whoever wrote it, since every file devloop writes is English and no
+mark tells them all from the person's, the only mark being the line of the five
+under `docs/agents/`, so that a run cannot tell a decision record, a note or a
+test devloop wrote from one the person wrote. The value is a name a language
+can have — ASCII letters, spaces and hyphens, opening with a letter, at most 40
+characters: the program refuses any other value with a cause of its own,
 without quoting it, and the line then reads none with that cause, since the
 line lands in the context of every session and would carry the value in
 otherwise; the setup writes the record in that form.
 `shared/language-opening.md` says where the record stands in that order, and
-why stands in `docs/rationale.md` under `environment.md`. No guard reads it:
-it is no permission, and the person's language changes with what they
-write, never with the record. Until 6 November 2026 the language of a
-project whose only documents were devloop's was read off those documents,
-in English, at every start without an instructions file, and until the same
-day a document the person wrote counted where no record stood, which a run
-could not tell from the decision records and notes devloop writes in
-English.
+why stands in `docs/rationale.md` under `environment.md`. No guard reads it: it
+is no permission, and the person's language changes with what they write, never
+with the record.
 
 **In doubt, a run with nobody there is not blocked.** The person's principle,
 "In doubt, a run with nobody there is not to be blocked: security matters,
