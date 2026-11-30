@@ -342,7 +342,8 @@ the command reader carries the measurement.
 
 Ends with two runs on one fresh project, in this order, the second reusing
 the first's project because it builds on the no the first put on record,
-which the rule under "Open" allows since 6 October 2026. Both run on the
+which the rule in `docs/skill-conventions.md` under "Before you change
+anything, run this" allows since 6 October 2026. Both run on the
 person's Mac in the terminal, where this milestone closes as planned,
 decision 3 of the roadmap entry of 9 October 2026; every other system and
 every other surface is milestone 12, directly after this one. First the install
@@ -1496,9 +1497,9 @@ anew. Not chosen: the five built before the push. An order after the merge
 builds them, with the four above that no order is named for. And the audit
 found that `env -S "brew install yq"` passes without the record being read,
 at `1d63f2a` as on the branch: no block, decided on 26 November 2026 by the
-person, since `docs/skill-conventions.md` names the argument of `env -S`
-among what the command reader does not take apart, "which the vendor splits
-by rules of its own", and the guard does what that rule says.
+person, since the head of `bin/devloop-command-reader` names the argument of
+`env -S` among what it does not take apart, "which the vendor splits by rules
+of its own", and the guard does what that rule says.
 Three more the merge of 3a wrote on 27 November 2026, Fix none, the paragraph
 "The corrections of the merge" of that entry: on a `python -m pip` the guard
 lets through under a yes, which leaves the fact hook no note; on
@@ -2652,8 +2653,9 @@ mends all 30 before this milestone's run, decision (5), since some of them
 concern the installation, whose cases run here on every system, and most
 follow from earlier decisions and are one line; the four blocks of this
 section for which the person decided on 20 October 2026 that their case
-cannot be forced carry the form of the rule under "Five sentences" and do
-not hold this milestone up, decision (10); and the three small matters of
+cannot be forced carry the form of the rule in `docs/skill-conventions.md`
+under "A defect is a block in `docs/defects.md`, the list of the open work" and
+do not hold this milestone up, decision (10); and the three small matters of
 the three closing runs of 27 October 2026 — the start conditions read off
 `origin/main` beside the program, the folders for browsers read around every
 install, the install of a task on its branch after the cut — are built here,
@@ -2725,8 +2727,9 @@ step 8 the run meets, the run shows; a bench for
 each hook and program of the section; and the tool reporting every block of
 its section walked, closed or carrying the form "Built, never walked, cannot
 be forced". Every block of the section is checked against the code before
-the build, as the rule under "Five sentences" says of every milestone's
-order.
+the build, as the rule in `docs/skill-conventions.md` under "A defect is a
+block in `docs/defects.md`, the list of the open work" says of every
+milestone's order.
 
 Why here: directly after milestone 12 and before milestone 4, decision (3)
 of 5 November 2026. The runs of milestones 8, 9 and 11 build and merge; on a
@@ -3112,9 +3115,10 @@ Why here: last, after milestone 11, decision (3) of 5 November 2026. Nothing
 here gates a user or a run; placing it last brings the records in line once,
 after the texts they describe have stopped moving, as milestone 9 is "last of
 the rebuilds, over the final text" for the skills. An open block in its
-section holds no other milestone's Done, since the rule under "Five
-sentences" asks only that an open block stand in the section of a milestone
-not yet reached.
+section holds no other milestone's Done, since the rule in
+`docs/skill-conventions.md` under "A defect is a block in `docs/defects.md`,
+the list of the open work" asks only that an open block stand in the section
+of a milestone not yet reached.
 
 Decided on 22 November 2026 by the person, decision (s) of the roadmap entry
 of that date, "Every handover and the steps for the PATH follow surface and

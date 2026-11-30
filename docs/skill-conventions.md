@@ -87,6 +87,17 @@ last message of a planning read „allein mit `--auto`“, and nothing before it
 had named the command. A sentence that says what happens without the flag,
 „Ohne `--auto` …“, names no input and stays.
 
+**Where a text to the person says they have to do something at the computer,
+it says how, step by step.** Each step is one command or one input, as it is
+typed, in the order in which they can take them; where the run has no sure
+command for a step, it reads the command first in the maker's guide and gives
+it with the source, and what another program itself guides it does not
+describe after it. Nothing is assumed of the person between the steps, and a
+description of another program's flow stops being true as soon as its maker
+changes it. `shared/skill-name.md` carries the rule into every skill. The case:
+a proposed wording read „Nimm `~/go/bin` in deinen Suchpfad auf“, which says
+what is to be done and not how.
+
 **Where the person types a command devloop hands them while Claude Code
 runs, the text says, and which of two forms holds follows from the surface
 Claude Code runs on and from the system.** Form A, typed in Claude Code with
@@ -592,8 +603,10 @@ comes from the widest line of the question field there, 78 characters with its
 border "│ ", lines 292 to 293; the width under an answer is an estimate, the
 description being indented by a width the report does not give; the limit of
 the header is the one the question tool of Claude Code names for the header
-itself. Where several questions share one call, as `setup-project` step 4
-allows and as a round of the interview does, the picture is not measured.
+itself, the roadmap entry "The install question's points stand in the fields of
+the harness's choice widget …". Where several questions share one call, as
+`setup-project` step 4 allows and as a round of the interview does, the picture
+is not measured.
 
 So the form is named where the text is specified, as `setup-project` step 4
 names the field of the widget each point of question 3 goes in, and a text and
@@ -657,7 +670,9 @@ setting", and "If multiple enabled plugins set this, Claude Code uses the first
 one loaded"; `keep-coding-instructions` keeps Claude Code's
 software-engineering instructions beside the style; and "Claude Code sends the
 active style's instructions with every request". Measured the same day under
-Claude Code 2.1.299 with throwaway plugins: the style's text arrives in every
+Claude Code 2.1.299 with throwaway plugins, the roadmap entry "The output style
+of devloop, forced for the plugin, brings the text a skill …": the style's
+text arrives in every
 request of the conversation under the heading `# Output Style:
 <plugin>:<style>`, `devloop:devloop` for this one.
 
@@ -697,7 +712,8 @@ second plugin that forces a style of its own takes the place of devloop's where
 Claude Code loads it first: a session-only plugin, loaded with `--plugin-dir`,
 before every installed one; among installed ones in the order of their keys
 under `enabledPlugins`, the user's settings file before the project's; measured
-the same day.
+the same day, the roadmap entry "The output style of devloop, forced for the
+plugin, brings the text a skill …" carries the table.
 
 **Where it does not apply, the run says so.** Nothing in a hook's input names
 the style in effect; the transcript at `transcript_path` does, in the
@@ -1165,11 +1181,13 @@ measurement, no earlier or quoted old wording, and no reference to
 `docs/stock-take.tsv`, `docs/defects.md` or `scripts/devloop-stock-take` that
 is neither a rule nor a reason. What a run needs in order to act stays — where
 it writes, which file it reads, the table of `record-lessons` that says where a
-lesson goes. The reason and the case of a rule, and the wordings the person
-approved for texts a user sees, word for word in the language they were
-approved in, stand in `docs/rationale.md`, ordered by the loaded file and its
-headings, the state of today without history; where a rule of a loaded text is
-written or changed, its point there is written or changed with it. The
+lesson goes. The reason and the case of a rule, with exactly one reference to
+the roadmap entry that carries the case, or for a new point to the pull request
+that brings it, and the wordings the person approved for texts a user sees,
+word for word in the language they were approved in, stand in
+`docs/rationale.md`, ordered by the loaded file and its headings, the state of
+today without history; where a rule of a loaded text is written or changed, its
+point there is written or changed with it. The
 frontmatter of a skill sets the skill up and is no rule of its text, as the
 vendor's skills page says under "Frontmatter reference", read raw on 19
 November 2026: "Configure a skill with YAML" frontmatter "between `---` markers
@@ -1223,9 +1241,10 @@ code, the skills, the shared texts, the hooks, the programs or the workflow
 gets a block in every case; a finding in a document that the same branch
 corrects gets none, because such a block would read as not built where nothing
 is left to do. A milestone counts as reached only when no block in its section
-is open and no open block stands outside the section of a milestone not yet
-reached, which the tool holds where a branch adds the line "Done on" to a
-milestone of `docs/plan.md`. And the order that works on a milestone reads the
+is open or carries `not stated`, and no open block stands outside the section
+of a milestone not yet reached, which the tool holds where a branch adds the
+line "Done on" to a milestone of `docs/plan.md`. And the order that works on a
+milestone reads the
 blocks of its section against the code before it builds: read for every block
 at once, the reading would be done twice and be stale by the build.
 
@@ -1501,14 +1520,18 @@ in one working directory, with a date, and this either gets its evidence or goes
 
 **A file of the project is read with CRLF as with LF, at every place that takes
 one apart by machine.** What arrives, after git's own documentation at
-`v2.56.0`: under `core.autocrlf=true`, which Git for Windows sets in its system
+`v2.56.0` as the entry "The thinking part of the two closing runs of milestone
+3 measured on their session logs…" of `docs/roadmap-archive-1.md` quotes it:
+under `core.autocrlf=true`, which Git for Windows sets in its system
 configuration and the runner `windows-latest` carries, a text file git checks
 out stands in the working tree with CRLF, a file a program wrote stands as
 written, and a blob read with `git show` or `git log -p` arrives as it is
 stored, with LF where it was added under the setting and with CRLF where a file
 with CRLF was committed without conversion; devloop keeps its own files at LF
 by `.gitattributes`, and a project's files carry no such line. Measured on 17
-November 2026 on macOS 26.6.2 with bash 3.2.57, awk version 20200816 and git
+November 2026, the roadmap entry "A project's files read with CRLF as with LF,
+every place measured", on macOS 26.6.2 with bash 3.2.57, awk version 20200816
+and git
 2.50.1, and in a container of alpine:3.22 with bash 5.2.37, BusyBox 1.37.0 and
 git 2.49.1, over a project at LF, the same project checked out under
 `core.autocrlf=true` and one whose files were committed at CRLF under
@@ -1548,7 +1571,9 @@ the same file set from such a path, a blob or the project's root, is red unless
 it carries its anchor over the call of hold of a case or stands among the not
 places. Measured over the 77 commits of the first parent from `919c9de` to
 `b77e3bc`: red at the four places that came in without a case, and at no other
-line. It does not see a path of the project that reaches a program from another
+line, the roadmap entry "A place without a case found by the merge gate, every
+read anchored" of 18 November 2026. It does not see a path of the project that
+reaches a program from another
 file, as an argument without a default or what a function returns, nor a
 reading that none of the words of the search names. Not places: the record of
 the refusals of auto mode, which Python writes and reads in text mode and the
@@ -1582,8 +1607,9 @@ the reason for each, and how it reads a doubt stand in the head of
 wrappers by a reading of its vendor's source, fetched raw — the man page's
 source, the option parser or the README at the newest release, the manual on
 this machine for a program that comes with the system — with the release or
-commit named and the sentence the reading rests on quoted; a reading made from
-a summary and not from the source is no reading. What stands on no list goes
+commit named and the sentence the reading rests on quoted, in the head of
+`bin/devloop-command-reader`; a reading made from a summary and not from the
+source is no reading. What stands on no list goes
 through, and so does what the program cannot take apart, a quote not closed
 say, since the shell runs nothing of such a command either: the rule on doubt
 below. A step of `.github/workflows/stock-take.yml` holds every hook to the one
@@ -1654,8 +1680,10 @@ to them would open nothing and read as if it did. Five are
 `~/Library/Caches/ms-playwright`, `~/.cache/ms-playwright`,
 `~/Library/Caches/Cypress`, `~/.cache/Cypress` and `~/.cache/puppeteer`, the
 vendor's default for a browser downloaded for tests on macOS and on Linux each,
-the one the guard holds a browser download against for the system it runs on.
-Four are under Windows: `~/AppData/Local/ms-playwright` and
+the one the guard holds a browser download against for the system it runs on;
+the roadmap entry "The install guard reads the commands that fetch a tool and
+run it without saying install…" carries the vendors' pages and the
+measurement. Four are under Windows: `~/AppData/Local/ms-playwright` and
 `~/AppData/Local/Cypress/Cache`, the vendor's default for a browser downloaded
 for tests there, `~/.cache/puppeteer` being Puppeteer's there as on macOS and
 on Linux, read from the vendors' sources at their newest release on 28 November
@@ -1736,8 +1764,11 @@ through; a browser download moved by a setting in a file of the vendor,
 through; a permission prompt under a mark without a third line, no and on; no
 install record on the main branch, a block; a quote not closed, through; `sudo
 brew install` where it runs, a block, since there is no doubt. Every doubt of
-the command reader lets through, each named with its reading in the head of
-`bin/devloop-command-reader`; where the system the reader runs on decides which
+the command reader lets through, each named with its reading in the fourth
+addendum of the roadmap entry "The command reader: every hook reads its input
+through one program…", `rr` without a subcommand word and the name `ts` in the
+head of `bin/devloop-command-reader` as well; where the system the reader runs
+on decides which
 program is meant, the system decides and no doubt remains. A text typed into a
 terminal that ends a line is no doubt: in the ordinary case a shell receives
 it, so it is read as shell text.
@@ -1866,8 +1897,11 @@ Python it installs for is not in the command, `python -m pip` being the
 vendor's own form for saying it; a config file setting `install.root` for
 cargo; a `pip` or `gem` option that moves the destination, and `PIP_TARGET`,
 `PIP_PREFIX` and `PIP_ROOT` before the command, which move it as the options
-do; and a `make install` whose line names none. Read with their destination:
-`deno install -g`, "Executables are placed in the `bin` subdirectory of the
+do; and a `make install` whose line names none. Read with their destination,
+these and the four above from `volta` to `nix profile install` each read on 12
+October 2026 at the stand the roadmap entry "The command reader: every hook
+reads its input through one program…" names: `deno install -g`, "Executables
+are placed in the `bin` subdirectory of the
 installation root", `--root`, `DENO_INSTALL_ROOT` or `$HOME/.deno` in that
 order, denoland/docs, `runtime/reference/cli/install.md`; `dotnet tool install
 -g`, `$HOME/.dotnet/tools` on Linux and macOS, or `--tool-path` as written, and
@@ -1886,7 +1920,9 @@ ones, `--global`, `--location=global`, `-L global`, and `npm_config_global` or
 answers "Unknown cli config" and reads as nothing, measured on 12 October 2026
 with `npm prefix --glob`; and the abbreviations that at least one of npm
 10.9.4, 11.12.1 and 12.2.0 reads as global, measured with `npm prefix` on Linux
-on 21 October 2026 and on this Mac the same day under 11.12.1 — `--g`, `--gl`,
+on 21 October 2026 and on this Mac the same day under 11.12.1, the roadmap
+entry "Milestone 3, part 3, built as the person decided on 20 and 21 October
+2026…" — `--g`, `--gl`,
 `--g=true`, `--gl=true`, and `--locat`, `--locati`, `--locatio` with `=global`
 or `global` behind them — and not `--glo`, `--globa`, `--loc=global`,
 `--loca=global`, `--l=global` or `--g=false`, which none of the three reads as
@@ -2066,8 +2102,10 @@ microsoft/playwright `packages/playwright-core/src/server/registry/index.ts`,
 `computeDefaultCacheDirectory`; cypress-io/cypress `cli/lib/tasks/state.ts`
 through the package `cachedir`; puppeteer/puppeteer
 `docs/api/puppeteer.configuration.md`, "Can be overridden by
-`PUPPETEER_CACHE_DIR`", `os.homedir()` and no `XDG_CACHE_HOME` — a destination
-inside the project opening nothing under any answer,
+`PUPPETEER_CACHE_DIR`", `os.homedir()` and no `XDG_CACHE_HOME`, each read on 12
+October 2026 at the stand the roadmap entry "The command reader: every hook
+reads its input through one program…" names — a destination inside the
+project opening nothing under any answer,
 `PLAYWRIGHT_BROWSERS_PATH=0` among them, the vendor's `node_modules`, and every
 other held against the places of the record. A setting in a file of the vendor
 stays unread — `CYPRESS_CACHE_FOLDER` in `.npmrc` and `package.json`,
@@ -2306,8 +2344,9 @@ was unknown. Every pull request carries a `mergeStateStatus`; nothing coming
 back is a fact about the query. `bin/devloop-arm` reads it once more and, where
 that is empty too, does not arm at all: the rule is to read the state
 immediately before the mutation, and there is no state to have read. The case,
-a run of 31 August 2026: the refused command answered on its second attempt,
-and had it been refused again the run would have stood in front of a state with
+a run of 31 August 2026: a command the runtime's permission check had refused
+answered on its second attempt, and had it been refused again the run would
+have stood in front of a state with
 no value and an enumeration with nowhere to put it.
 
 **`allow_auto_merge` cannot say whether there is a gate.** It says whether
@@ -2435,14 +2474,14 @@ tool has written the table, and cannot refuse: read off
 "Shows stderr to Claude; the tool already ran".
 `hooks/pre-tool-use-table-guard.sh` refuses a `git commit` while the table in
 the working tree carries such a cell, on every branch, and reads the command
-for `git commit` itself, on every Bash call: the same page says of the `if`
-field that "Because the `if` filter is best-effort, use the permission system
-rather than a hook to enforce a hard allow or deny", and the permissions page
-says a Bash rule matches the command text after the vendor's own wrappers are
-stripped and not the same program behind `sh -c` or a runner such as
-`caffeinate`, and the `if` field matches everything before its `*` as written,
-so that `Bash(git commit*)` would not start a handler for a command with an
-option in between; read off `code.claude.com/docs/en/hooks.md` and
+for `git commit` itself, on every Bash call: the same page, read on 12 October
+2026, says of the `if` field that "Because the `if` filter is best-effort, use
+the permission system rather than a hook to enforce a hard allow or deny", and
+the permissions page says a Bash rule matches the command text after the
+vendor's own wrappers are stripped and not the same program behind `sh -c` or a
+runner such as `caffeinate`. The `if` field matches everything before its `*`
+as written, so that `Bash(git commit*)` would not start a handler for a command
+with an option in between, read off `code.claude.com/docs/en/hooks.md` and
 `code.claude.com/docs/en/permissions.md` on 6 October 2026. So the handlers of
 this guard, of the guard on the main branch and of the guard on merging carry
 no `if` field, since the prohibitions they hold are hard, and a step of
@@ -2489,7 +2528,9 @@ which the bug's thread does not name: `additionalContext` of
 `hooks/subagent-start-install.sh`, loaded as a plugin with `--plugin-dir`,
 reached the subagent, which quoted both of its lines whole, the install
 record's with a place nobody could guess and the rule's, and the same session
-without the registration got none of it. So every subagent gets the install
+without the registration got none of it; the roadmap entry "Every subagent gets
+the install record, the build reads its tools first." has the bench. So every
+subagent gets the install
 record and the rule on installing as context at its start, from that hook;
 what the rule says, the hook's comments say.
 
@@ -2606,8 +2647,9 @@ run", read raw on 18 November 2026 at Claude Code 2.1.327, which names no
 version from which the field holds, and the vendor's changelog to that version
 carries no entry on it. In a skill's own text Claude Code substitutes
 `${CLAUDE_PLUGIN_ROOT}` itself, read on 3 October 2026 off
-`code.claude.com/docs/en/skills.md`; whether it does so in what an insert line
-printed is not measured.
+`code.claude.com/docs/en/skills.md`, the roadmap entry "A program answers how
+far the setup of a project has got, …"; whether it does so in what an insert
+line printed is not measured.
 
 **A command the person types with `!` reaches no hook.** The page
 `code.claude.com/docs/en/interactive-mode`, section "Shell mode with `!`
@@ -2630,10 +2672,12 @@ the CLI and "No" for the extension — while with the setting "Use Terminal" of
 the extension, section "Switch to terminal mode" of that page, and with
 `claude` in the built-in terminal of VS Code the CLI's surface runs. In the
 desktop app under macOS and Linux a `!` command runs in the login shell and
-Claude answers its output, the desktop page under "Claude Code settings that
-behave differently in the Code tab"; in the desktop app under Windows a `!`
-command runs in PowerShell, and under Windows the setting `defaultShell` can
-have a `!` command run in PowerShell. The rule on the two forms of a handover
+Claude answers its output, and under Windows it runs in PowerShell, the desktop
+page under "Claude Code settings that behave differently in the Code tab";
+under Windows the setting `defaultShell` can have a `!` command run in
+PowerShell, the vendor's settings reference; both read on 19 and 20 November
+2026, the roadmap entry "Handover by surface decided, its wordings and blocks
+recorded". The rule on the two forms of a handover
 rests on these, "Where the person types a command devloop hands them" above.
 
 **Whether text was inserted at load is read off the session log, never off the
@@ -2652,7 +2696,9 @@ format it does not document.
 
 **`claude -p` with `--output-format stream-json` writes the task into no
 message of its output, and the session log carries it.** Measured on 9 October
-2026 under Claude Code 2.1.295: the output on stdout holds the system messages,
+2026 under Claude Code 2.1.295, the roadmap entry "Step 8 of `setup-checks`: a
+reading before the question, the question field by field…": the output on
+stdout holds the system messages,
 the assistant's messages, the tool results and the result, and no message
 carrying the prompt given on the command line; the log of the session under
 `~/.claude/projects/`, read by `session_id`, holds the prompt as its first user
@@ -2768,8 +2814,8 @@ prevent, in the place where it is hardest to notice, because a guard that fires
 looks the same whichever copy fired it. A skill reads its shared text out of
 the installed copy as well, through the program that inserts it, and Claude
 Code reads a plugin's style files at start out of the installed copy, the page
-"Output styles": a shared file, a program or a style edited in the working tree
-is as invisible to a run as an edited hook.
+"Output styles", read on 15 October 2026: a shared file, a program or a style
+edited in the working tree is as invisible to a run as an edited hook.
 
 **The version is read from the installed side, and that is the whole of the
 fix.** `.claude-plugin/plugin.json` in the working tree carries a number every
@@ -2874,8 +2920,9 @@ hand. During a change it runs by itself as well,
 seconds, and after any edit to a skill it is run so. The paragraphs below keep
 what the program cannot say: why a check is held, and what a line it prints
 means; a check the program says everything of has none. A check that runs only
-where somebody starts it is skipped, and a line gone from an output somebody
-reads says nothing. A run of one of these checks counts for the stock-take as
+where somebody starts it costs work at every handover, and a line gone from an
+output somebody reads says nothing. A run of one of these checks counts for the
+stock-take as
 every other run counts, by the rules the header of `scripts/devloop-stock-take`
 gives in its section C.
 
