@@ -910,63 +910,19 @@ file under `shared/` needs no entry anywhere — the program finds it by name at
 load — and the version goes up for it all the same, for the same reason. It
 goes up once per branch, not once per order: a squash merge lands only the
 number the branch ends on, and every run recorded under an earlier one names a
-version main never carried. `scripts/devloop-version-guard`, registered in
+version main never carried. The case: the squash merge of pull request #141
+landed 0.116.1 alone, and nineteen runs recorded under 0.116.0 had to be
+re-anchored. `scripts/devloop-version-guard`, registered in
 `.claude/settings.json` of this repository, blocks the second raise and names
-the three numbers; the entry of 29 September 2026 in `docs/roadmap-archive-1.md` has
-the case that taught it. And a pull request into main lands only once the
-check `stock-take` is green: `.github/workflows/stock-take.yml` runs
-`scripts/devloop-stock-take` and its self-test on the merged state, and the
-branch protection on main requires that check, for admins too, since 29
-September 2026, so `gh pr merge` is refused while it is pending or red; the
-entry of that date in `docs/roadmap-archive-1.md` on the merge gate carries the setting
-and the merge sequence. Since 14 October 2026 four checks more are required,
+the three numbers. And a pull request into main lands only once its required
+checks are green: `stock-take`, for which `.github/workflows/stock-take.yml`
+runs `scripts/devloop-stock-take` and its self-test on the merged state, and
 `hooks on every system (ubuntu-latest)`, `(macos-latest)`, `(windows-latest)`
-and `(alpine)`, the second job of the same workflow, which runs every
-self-test under `bin/` since 23 October 2026, under Windows without those of
-`bin/devloop-bounded` and `bin/devloop-setup-state` until 10 November 2026
-and with them since, the roadmap entry of that date on the bound on every
-system, until 23 October 2026 those of the
-reader, of `bin/devloop-arm` and of `bin/devloop-auto-mode-question`, since 31
-October 2026 the self-test of `scripts/devloop-run-workflow` as well, on
-ubuntu-latest, macos-latest and alpine and not under Windows, where the
-program runs no step without a shell and its self-test would be red by
-construction, the workflow's comment saying so, and every hook
-once on each system, and
-since the addendum of 22 October 2026 to the roadmap entry of that day on
-the question after a refusal feeds the install guard a counted refusal under
-`PermissionDenied` as well and is red where its record is missing, and since
-25 October 2026 feeds the guard on the mark a write of the mark in auto mode,
-`gh` a stand-in that refuses every call at once, and is red unless the guard
-blocks it naming conditions 1, 2, 5, 6 and 7, since 5 November 2026 the record
-of the answer to whether work may run there with nobody there before them,
-since 18 November 2026 feeds the guard on the PowerShell tool a call as well,
-the roadmap entry of that date on the guard for the PowerShell tool, and is
-red unless the guard turns it down where `docs/agents/` stands and lets it
-through where none stands, and since 21 November 2026 runs each of the four
-hooks that hand a command over on the path on which it hands over, twice,
-without `CLAUDE_CODE_ENTRYPOINT` and with it on `cli`, the roadmap entry of
-that date on the program that reads the surface and the system, and is red
-where one of the eight does not end with 2 or its message does not name the
-place its situation has, and since 22 November 2026 runs
-`bin/devloop-text skill-name` the same two ways, the roadmap entry of that
-date, "Every handover and the steps for the PATH follow surface and system",
-and is red where the program does not end with 0, leaves
-`${DEVLOOP_SURFACE}` in the text or does not carry the line of its situation
-on a line of its own; and since 17 November 2026 the job ends on a step of
-its own, the roadmap entry of that date on a project's files read with CRLF
-as with LF, which reads every place of the hooks, the programs and the loaded
-texts that takes a file of the project apart with the file at LF, with CRLF
-from a checkout under `core.autocrlf=true` and with CRLF committed, and
-reaches the three calls of awk the step of the self-tests and the hooks does
-not reach; and since 26 November 2026 a step stands between those two, the
-roadmap entry of that date, "The guard reads a folder of Windows and asks
-only the installer on PATH", which starts the install guard at the folders
-it reads, behind a stand-in for uname that answers as Git Bash and behind
-one that answers Linux, and under windows-latest at folders that stand, and
-is red where a case comes out otherwise. The
-fourth and fifth addenda of the entry on the command reader carry the
-command that requires the four checks, and the audit of 14 October 2026
-read that setting off the platform.
+and `(alpine)`, the second job of the same workflow, which runs every self-test
+under `bin/` and every hook once on each system; the branch protection on main
+requires them, for admins too, so `gh pr merge` is refused while one is pending
+or red. What each step of that job feeds, and where it is red, the step's name
+in the workflow says.
 
 ## Writing long files
 
@@ -983,12 +939,12 @@ does go through the shell, the count at the end of each block is still the
 one thing that reports a truncation.
 
 **No wrapped line begins with a number and a period.** A paragraph wrapped so
-that a line opens with `1.` and a space starts a list in Markdown — CommonMark
-0.31.2, section 5.2: an ordered list may interrupt a paragraph where it starts
-with 1 — and the stock-take tool reads every line opening with a number, a
-period and a space as a numbered item, in a skill, a shared file and this file
-alike, so the line lands in the search set as an item that is none. Rewrap
-such a line so that the number stands behind a word, found on 9 October 2026.
+that a line opens with `1.` and a space starts a list in Markdown —
+CommonMark 0.31.2, section 5.2: an ordered list may interrupt a paragraph where
+it starts with 1 — and the stock-take tool reads every line opening with a
+number, a period and a space as a numbered item, in a skill, a shared file and
+this file alike, so the line lands in the search set as an item that is none.
+Rewrap such a line so that the number stands behind a word.
 
 ## A finding that would have passed unsupervised gets written down
 
