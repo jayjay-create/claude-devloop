@@ -1934,31 +1934,15 @@ devloop in a clone of the project works under the answer the record carries,
 which `README.md` says to the person.
 
 The guard on the mark reads the same record through the same program when the
-mark of a run with nobody there is written in auto mode, and the record on
-check tools in the dependency file beside it, `bin/devloop-install-record
---dependency`, the one reading of the section `## Dependency permission`: start
-conditions 6 and 7 of `build-work`, blocked at the write where either does not
-say yes, exactly where the text refuses, and nowhere else. It reads them
-through `bin/devloop-start-conditions`, called without a range, which reads
-both records through this program and start conditions 1, 2 and 5 beside them —
-the table off the main branch as last fetched, the gate, its binding and
-auto-merge off GitHub, every query bounded so that the program ends inside the
-120 seconds of a call — and the guard blocks the write where one of the five
-does not hold or is not established, its block carrying the program's lines of
-those that fail. It reads the third record of `environment.md` as well,
-`unattended-mode:` under `## Unattended mode`, through
-`bin/devloop-install-record --unattended`, before the conditions, and blocks
-the write where it does not say yes — the section, the line or the value
-missing, main not fetched, the file not on main, or a value that is no yes,
-which it names —, the record's line the first of its block: the record is no
-start condition, so it is read by the guard and not by
-`bin/devloop-start-conditions`, and the hook blocks exactly where
-`shared/mode-set-up.md` refuses, on all five things; `build-work` reads the
-conditions at the start of the build on both routes through one call of the
-same program, with the range of its tasks for condition 3, and `plan-work`
-before the question on the mode without it, condition 4 apart in both, which
-only a hook's input carries. `shared/mode-set-up.md` says so to the three
-skills that read the five things.
+mark of a run with nobody there is written in auto mode, and with it the record
+on check tools in the dependency file and start conditions 1, 2 and 5, through
+one call of `bin/devloop-start-conditions`, and before them the record of the
+mode, through `bin/devloop-install-record --unattended`: the hook blocks the
+write exactly where `shared/mode-set-up.md` refuses, and nowhere else. Its
+block carries the line of the record of the mode first, where that does not say
+yes, and the program's lines of the conditions that fail. What each reading
+takes, and that the same call serves `build-work` and `plan-work`, the heads of
+the two programs say.
 
 **The language the setup ran in is a fourth section of the same file, read the
 same way**: `## Language`, with `language:` the English name of the language
@@ -2004,8 +1988,9 @@ it, so it is read as shell text.
 many people from here on, and what can come up comes up: a form the vendor
 documents is read when it is built, not when a closing run happens to hit it.
 The case: the spellings in which `npm` reads a global install, a variable
-before the command that moves the place, and `deno install -g`, each documented
-by its vendor and met by no run with `brew` and `npx`.
+before the command that moves the place, and eight ways to install that the
+guard did not know, `deno install -g` one of them, each documented by its
+vendor and met by no run with `brew` and `npx`.
 
 Every failure is a block and never a pass, and the block names which it was and
 that it read the last fetched state: no `environment.md` on the fetched ref, no
@@ -2185,47 +2170,31 @@ shell` and `nix env shell` are read as `uvx` is, by name alone.
 asked about at the next start with `--auto`.** The guard stands in
 `hooks/hooks.json` under `PermissionDenied` for `Bash` as well, the event
 Claude Code fires when auto mode denies a tool call, and reads the command
-there with its one reading and no copy of it: where the command is an install
-by one of the ways the rule for the classifier names, in the spelling the rule
-writes — the eleven routes whose place the guard asks on the machine, the names
-a record can carry under `install-route`, and the three browser installers:
-brew install, go install, npm install -g, pnpm add -g, yarn global add, bun add
--g, cargo install, gem install, pipx install, uv tool install, pip install in
-every form the guard reads as pip, playwright install, cypress install,
-puppeteer browsers install — nothing on it stays the person's under every
-answer, and the field `reason` names a verdict of the classifier, which a
-missing, empty or blank `reason` does not, it records the refusal through
-`bin/devloop-auto-mode-question record`, which owns the record: one file,
-`devloop-auto-mode-denials`, in the git directory the project's worktrees
-share, never in the tree and never in a commit. The guard is silent at every
-other command, outside a devloop project and at a denial without a verdict, and
-asks for no retry; the reader prints the two fields it needs, `reason:` and
-`command:`, the latter the string literal as the JSON carries it. The question
-is decided by the same program and not by the run: at a start with `--auto`,
-with the person there, `build-work` on its direct route, `plan-work` at the end
-of Stage 1 and `setup-checks` step 8 after the yes to the mode run it once; it
-ends with 0 where the question is to be put, with 1 where nothing is asked, and
-with 2 where `gh` did not answer, and the run then says so and concludes
-nothing. What it reads, how it matches an open issue and that nothing is stored
-on a no the head of the program says. The job `hooks on every system` runs the
-guard under `PermissionDenied` with a harmless input and with a counted refusal
-in the form measured on 22 October 2026, reads the record afterwards and is red
-where the line is missing, since that event ignores a hook's exit code and
-output; and it runs the program's self-test, against a stand-in for `gh`, on
-all four systems.
+there with its one reading and no copy of it; a refusal that counts it records
+through `bin/devloop-auto-mode-question record`, which owns the record. Which
+refusal counts, where the record stands and how the question is decided, the
+head of that program says. The guard is silent at every other command, outside
+a devloop project and at a denial without a verdict, and asks for no retry; the
+reader prints the two fields it needs, `reason:` and `command:`, the latter the
+string literal as the JSON carries it. The question is decided by the same
+program and not by the run: at a start with `--auto`, with the person there,
+`build-work` on its direct route, `plan-work` at the end of Stage 1 and
+`setup-checks` step 8 after the yes to the mode run it once, and where it could
+not decide, the run says so and concludes nothing. The job `hooks on every
+system` runs the guard under `PermissionDenied` with a harmless input and with
+a counted refusal in the form measured on 22 October 2026, reads the record
+afterwards and is red where the line is missing, since that event ignores a
+hook's exit code and output; and it runs the program's self-test, against a
+stand-in for `gh`, on all four systems.
 
 **The ways of the rule, the routes of the guard and the ways it records are one
-set, held by a self-test.** The rule for the classifier names its ways in its
-own wording, in `bin/devloop-auto-mode-rule`, in the spelling it writes: the
-eleven routes whose place the install guard asks on the machine — `place` in
-its source, the names a record can carry under `install-route` — and the three
-browser installers it reads a download of. The self-test of that program holds
-the ways of the rule, the routes and browser installers of the guard and the
-ways the guard records a refusal by together, as its head says: a way added in
-one of the three places and missing in another makes it red, and the job `hooks
-on every system` runs it on its four systems. What the other forms the guard
-reads as an install are to the rule, and what `write` does where an earlier
-wording of the rule stands under `autoMode.allow`, the head says as well.
+set, held by a self-test.** A way is added in all three places or in none: the
+self-test of `bin/devloop-auto-mode-rule` holds the ways in the wording of the
+rule, the routes and browser installers in the source of the guard and the ways
+the guard records a refusal by equal, and is red where a way of one is missing
+in another; what the three sets are, and what the other forms the guard reads
+as an install are to the rule, its head says. The job `hooks on every system`
+runs it on its four systems.
 
 **What an install did is written by a hook.** After every Bash call that the
 install guard let through under a record saying yes as an install outside the
