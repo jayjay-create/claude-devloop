@@ -197,29 +197,18 @@ what the word counts.
 
 The most expensive mistakes in this set were not wrong rules. They were right
 rules written at one point in a skill, which then did not hold when a run reached
-the same situation by another route. Four in one day:
-
-- The handover naming `/clear` sat with the one-ticket rule, so charting ended
-  without it and asked "shall I carry on?" instead — three times in one run.
-- Reporting what is in flight sat in step 2 of the entry point, so a run that
-  detoured through the document refresh came back and skipped it, greeting a map
-  with eleven open tickets by asking what the user would like to build.
-- The check table's format rules sat with the two skills that created the file
-  then — one does since 1 October 2026 — so the skill that edits it mid-build
-  wrote a status word that does not exist.
-- The rule that a question can need both reading and deciding sat with the ticket
-  types, so the step that creates tickets in bulk kept turning it into one
-  interview.
+the same situation by another route: the handover naming `/clear` sat with
+the one-ticket rule, so charting ended without it and asked "shall I carry
+on?" instead — three times in one run.
 
 Before writing a rule, ask which routes reach the situation it governs, and put
 it where all of them pass — or write it at each. Two copies that agree beat one
 copy that half the runs never read. And when a rule is written and the behaviour
-does not change, **rewrite the sentence rather than appending to it**: "offer to
-run X, without asking" was patched that way and kept producing the offer, and
-the entry point was patched that way again: a paragraph saying not to ask what
-the user wants to build was added below the sentence telling it to ask, which
-still stood, so runs did both. Whether a rewrite is the repair at all, the last
-paragraph of this section says: only where the old text shows the cause.
+does not change, **rewrite the sentence rather than appending to it**: a
+paragraph saying not to ask what the user wants to build was added below the
+sentence telling the entry point to ask, which still stood, so runs did both.
+Whether a rewrite is the repair at all, the last paragraph of this section
+says: only where the old text shows the cause.
 
 **So the first thing to look for is not a missing anchor but a competing
 sentence.** Where a rule is written well, at the right place, and the behaviour
@@ -233,36 +222,28 @@ rule goes into rather than on the set:
   earlier step's decision in three words has not summarised it; it has written a
   second rule that will win. `build-work` step 7 answered what to do with one
   ready task, several, or none, and two of its three answers were the opposite of
-  step 2's — "ask" against **Do not ask which**, "stop" against **Do not stop
-  without saying what comes next**. It stood that way through three
-  rewrites of step 2, and all three were rewrites of the losing copy.
+  step 2's.
 - **What vocabulary does the rule's exception live in?** A rule written as an
   exception to a query — "a loose issue is not one of these" — has to be spoken
   in that query's terms, and the query's terms are what the rest of the file
   reaches for. `build-work`'s unattended finish read "until nothing in scope is
   **ready**", where `ready` is the readiness query's own word for a thing the
-  same file says that query cannot see. A finish condition phrased in a
-  vocabulary that structurally excludes the exception is a licence to ignore it,
-  and no amount of prose at the exception's own anchor outranks it.
+  same file says that query cannot see.
 - **What does this sentence not replace?** A sentence that puts one thing in
   place of another — a mode for a mode, a gate for a gate, a summary for the step
   it summarises — names the limit of the replacement in the same sentence.
   Without it, a run already looking for the short way reads the replacement as
-  the whole permission. Two of these are on record and they have one shape.
-  `build-work` step 7 summarised step 2's decision and thereby replaced it,
-  saying nothing about what it left standing. And step 5's "in unattended mode
-  the check suite is this gate instead" replaces the user's answer at step 5 and
-  is silent about step 4, so a run reading it can take a green suite for the
-  whole of the permission and skip the review — which is what happened on 9
-  September 2026. Both said what they replace. Neither said what they do not.
+  the whole permission. `build-work` step 5's "in unattended mode the check
+  suite is this gate instead" replaced the user's answer at step 5 and was
+  silent about step 4, so a run took a green suite for the whole of the
+  permission and skipped the review.
 
-**These three are not nested, and it is worth saying which case each catches.**
-The third would have caught the first of the two failures already recorded here —
-step 7 replacing a decision — and it would not have caught the second. The
-unattended finish sentence replaces nothing; it defines a finish in the wrong
-vocabulary, which is the second question's case and only that one. A question
-broad enough to cover all three would be a question that says think about it.
-Ask all three.
+Ask all three: they are not nested, and a question broad enough to cover all
+three would be a question that says think about it. Applying them to the file
+being edited is part of writing a rule, not a review step afterwards: the
+loose-issue rule in `build-work` step 2 was written by appending, at one
+anchor, while two competing sentences elsewhere in the file were left
+standing.
 
 **And the third one does not become a check.** Whether a sentence has considered
 the other mode is a question of meaning, and a search for the other mode's name
@@ -270,16 +251,6 @@ would be keyed on wording and mostly noise — the same defect this file records
 under the handover checks. It belongs with the questions asked before writing,
 not in the list run before a handover. Nobody should build a check for it later
 and take the case for covered.
-
-**This is the fourth case of this convention and the count is the finding.** The
-loose-issue rule in `build-work` step 2 was itself written as the answer to the
-same step being broken three times and answered three different ways — and it was
-written by appending, at one anchor, while two competing sentences elsewhere in
-the file were left standing. The convention was on this page, with the two cases
-above it, the whole time. Measured on 9 September 2026, three further violations
-followed, and every one of them matched a competing sentence rather than a gap.
-Applying this page to the file being edited is part of writing a rule, not a
-review step afterwards.
 
 **A text that said the should already is no repair as it stands.** Where a run
 missed what a text said already, that text does not count as the repair of the
@@ -292,11 +263,6 @@ missing altogether. Where none of this takes hold, the block of the defect in
 `docs/defects.md` stays open and goes to the person as a question of its own.
 Not chosen: the text counts as it stands and the next runs hold it; the same
 text a run has failed on already gives the next run no new reason to hold.
-Decided by the person on 24 November 2026, (1) of the roadmap entry of that
-date,
-"A text a run did not hold is no repair, two blocks closed, three added";
-`docs/plan.md` carries it under milestone 12, and the fifth of its five
-sentences is rewritten to it.
 
 ## Never assert state — query it
 
@@ -309,9 +275,8 @@ changed it itself.
 
 **A statement about the repository or the platform rests on a command from this
 turn.** Not on how it was at the start, not on how it usually is. Where you have
-no such command, look, without announcing it, since 17 October 2026, as
-`build-work` says under "Never assert state — always query it"; until then
-the run said it was going to look, and looked. That is the rule for a run
+no such command, look, without announcing it, as `build-work` says under
+"Never assert state — always query it". That is the rule for a run
 in a session. The same claim written into a skill, where it stands in for every
 future run, is held to more than a command — see "A finding that would have
 passed unsupervised gets written down".
@@ -328,14 +293,9 @@ Where a rule decides something from evidence — what the diff contains, what th
 file says, what a command returned — a sentence explaining why the evidence need
 not be followed is not one of the ways it gets decided. It is a judgement
 standing in the place the evidence was supposed to occupy, and it looks like
-diligence, which is why it goes unchallenged. Two measurements, one shape:
-
-- On 6 and 7 September 2026 a review was cut from five angles to three, each
-  omission carrying a reason, while the triggers for both omitted angles stood in
-  the diffs the rule reads from.
-- The same run split every review finding into fixed and filed on the word
-  "mechanical", with the written criterion for that split standing in two files
-  the whole time.
+diligence, which is why it goes unchallenged. The case: a review was cut from
+five angles to three, each omission carrying a reason, while the triggers for
+both omitted angles stood in the diffs the rule reads from.
 
 **Attended and unattended part company here, and the rule is written for the
 harder half.** With the user there, a reason at least reaches somebody who can
@@ -348,38 +308,35 @@ a reason buys no exception to it.
 announces how it applied one, it says which of its written halves the case falls
 under and why. A word reached for at the moment of deciding — mechanical, small,
 routine — reads like a criterion and cannot be disagreed with, because nobody can
-tell where it came from.
+tell where it came from: a run split every review finding into fixed and
+filed on the word "mechanical", with the written criterion for that split
+standing in two files the whole time.
 
-**And a step is never exempted on a claim the step itself would check.** Measured
-on 9 September 2026: a run skipped the review entirely, on the ground that its
-own change was a comment-only diff and a full review disproportionate. The
-question of whether that description is true is one of the things a review reads
-for, so the exemption is decided by the party whose account is under review. This
-is not about whether the description was right — it may well have been. It is
-that no run can establish it from where it stands, so the exemption cannot be
-written at all: a change announced as comments that carries code is precisely
-what such a clause would let through. Where a step's own subject matter would
-settle whether it may be skipped, it may not be skipped.
+**And a step is never exempted on a claim the step itself would check.** A
+run skipped the review entirely, on the ground that its own change was a
+comment-only diff and a full review disproportionate. Whether that
+description is true is one of the things a review reads for, so the exemption
+is decided by the party whose account is under review, and no run can
+establish it from where it stands: a change announced as comments that
+carries code is precisely what such a clause would let through. Where a
+step's own subject matter would settle whether it may be skipped, it may not
+be skipped.
 
 ## A duty to say something needs a place where it is said
 
 A clause requiring that something be named at the close is not written until the
 close has a line for it. Otherwise it is a rule whose execution has no site, and
 the run satisfies it by intending to. Both closes count: the one where a person
-is handed the work, and the report an unattended run writes instead. This has
-been repaired twice in the last two rounds, and it is cheaper to check while the
-clause is being written — name the place, and go and look at it.
+is handed the work, and the report an unattended run writes instead. It is
+cheaper to check while the clause is being written — name the place, and go
+and look at it.
 
 **The place is one of two, and never between two tool calls.** Text a
-decision needs is said in the question: in the fields of the harness's
-choice widget, or before the question in the message that puts it as text.
-Everything else is said in the message with which the turn ends — before a
-question asked as text, with a handover, at a halt, in the last message of
-a run. Between two tool calls nothing is owed: a note written there is kept
-as a summary and shown collapsed, and five runs of five put text owed before
-a question into one, the roadmap entry of 17 October 2026. Since that day,
-by the output style under "The output style is forced, and it replaces the
-person's" below.
+decision needs is said in the question, and everything else in the message
+with which the turn ends; the output style carries the rule into every
+session, "The output style is forced, and it replaces the person's" below,
+and a clause in a skill names one of the two. Between two tool calls nothing
+is owed: a note written there is kept as a summary and shown collapsed.
 
 ## Say when something did not happen
 
