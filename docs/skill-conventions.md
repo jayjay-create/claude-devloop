@@ -647,113 +647,89 @@ two apart. The one text whose form fixes a length is the description under
 
 ## The output style is forced, and it replaces the person's
 
-Since 15 October 2026, version 0.139.0, the plugin ships one output style,
-`output-styles/devloop.md`, with `force-for-plugin: true` and
-`keep-coding-instructions: true`. The page "Output styles" of Claude Code's
-documentation, read that day: a style with `force-for-plugin` applies
-"automatically whenever the plugin is enabled, without requiring users to
-select it", "Overrides the user's `outputStyle` setting", and "If multiple
-enabled plugins set this, Claude Code uses the first one loaded";
-`keep-coding-instructions` keeps Claude Code's software-engineering
-instructions beside the style; and "Claude Code sends the active style's
-instructions with every request". Measured the same day under Claude Code
-2.1.299 with throwaway plugins, the roadmap entry of that date: the style's
-text arrives in every request of the conversation under the heading
-`# Output Style: <plugin>:<style>`, `devloop:devloop` for this one.
+The plugin ships one output style, `output-styles/devloop.md`, with
+`force-for-plugin: true` and `keep-coding-instructions: true`. The page "Output
+styles" of Claude Code's documentation, read on 15 October 2026: a style with
+`force-for-plugin` applies "automatically whenever the plugin is enabled,
+without requiring users to select it", "Overrides the user's `outputStyle`
+setting", and "If multiple enabled plugins set this, Claude Code uses the first
+one loaded"; `keep-coding-instructions` keeps Claude Code's
+software-engineering instructions beside the style; and "Claude Code sends the
+active style's instructions with every request". Measured the same day under
+Claude Code 2.1.299 with throwaway plugins: the style's text arrives in every
+request of the conversation under the heading `# Output Style:
+<plugin>:<style>`, `devloop:devloop` for this one.
 
-**What it says, and why it is a style.** It says where text a skill of devloop owes
-the person stands — what a line tells the run to say, state, report,
-present, name, confirm, announce or explain, or to put in its own message.
-Since 17 October 2026, decided by the person that day, the roadmap entry of
-that date: text a decision needs stands in the question, in the question
-field, the question line at its end, and in the descriptions of the answers
-where it is put through the widget, before the question in the message that
-puts it where it is put as text; why the question comes now stands there
-too, and is not announced before it; everything else stands in the message
-with which the turn ends, the last text before the run waits for the person,
-a turn not ending where one skill ends and the next begins in it; between
-two tool calls nothing is owed. A turn that ends on the widget carries in
-its question field what bears on that decision, and nothing as text before
-the call; the rest waits for the next turn that ends with text. The widget
-holds what the paragraph "The widget holds a bounded amount" above says, and
-what does not fit is put as text. A handover or a question a skill wants
-alone stands last in the message that ends the turn, before it what it needs
-and what else the turn owes, beside and after it nothing. A typed answer
-that matches an offered one counts as that answer; any other, and a chat
-about the question, is taken up and the question put again unless it was
-decided; no question said before what happens on "Type something." or "Chat
-about this", and this stands in the style because it has to reach every
-question of every skill — `start-work` puts questions through the widget by
-`shared/set-aside-at-start.md` and `shared/set-aside-back.md` and inserts no
-`shared/how-to-ask.md`. Until that day the style said that such text is a text block of
-the run's message before the tool call or the question it comes before; the
-progress-update bench of 16 October 2026,
-`~/devloop-report-2026-10-16-progress-update-bench.md` lines 836 to 843, put
-the five parts of the mode question under that style into a progress update
-and into no text block in five runs of five without a hook, six of six with
-an observing hook and one of one with a judge that could not fire, and after
-a denial of the question with the reason, in five of five again; so the
-place before the call is given up rather than held. The entry of 15
-October 2026 on the thinking part of the two closing runs measured such text
-at thirty-seven places in the model's progress updates, which the session
-keeps as a summary and shows collapsed. A style is sent with every request
-of a session in which the plugin is enabled, which no skill's text is, and it
-reaches the model before the first skill is loaded; a line in every skill
-would reach it as many times as there are skills, and after each load. It is
-forced because a
-style the person has to pick is a step they would have to know, against
-"The session start tells you where you are" in README.md. A session in which
-no skill of devloop is loaded changes nothing under it, the style saying so
-in its first lines, so that work without devloop is not touched.
+**What it says, and why it is a style.** It says where text a skill of devloop
+owes the person stands — what a line tells the run to say, state, report,
+present, name, confirm, announce or explain, or to put in its own message — and
+with it how much the widget holds, what stands last in a message and how a
+typed answer is taken up; the rule stands in the style and is not repeated
+here. It is a style because a style is sent with every request of a session in
+which the plugin is enabled, which no skill's text is, and it reaches the model
+before the first skill is loaded; a line in every skill would reach it as many
+times as there are skills, and after each load, and what happens on a typed
+answer has to reach every question of every skill, `start-work` putting
+questions through the widget by `shared/set-aside-at-start.md` and
+`shared/set-aside-back.md` and inserting no `shared/how-to-ask.md`. It is
+forced because a style the person has to pick is a step they would have to
+know, against "The session start tells you where you are" in README.md. A
+session in which no skill of devloop is loaded changes nothing under it, the
+style saying so in its first lines, so that work without devloop is not
+touched. Why the style gives up the place before a tool call rather than
+holding it: the progress-update bench of 16 October 2026,
+`~/devloop-report-2026-10-16-progress-update-bench.md` lines 836 to 843, under
+a style that put such text into a text block of the run's message before the
+call, found the five parts of the mode question in a progress update, which the
+session keeps as a summary and shows collapsed, and in no text block — in five
+runs of five without a hook, six of six with an observing hook, one of one with
+a judge that could not fire, and five of five again after a denial of the
+question with the reason.
 
-**What it costs.** While devloop is enabled, the person's own output style
-does not apply, in every session and every project, whether a skill of
-devloop runs in it or not: the style of devloop stands in its place, and
-`/output-style` does not show that — measured on 15 October 2026 under
-2.1.299, the listing names `default` as current while the forced style stands
-in every request. README.md says so to the person under "What it writes into
-your project". A second plugin that forces a style of its own takes the place
-of devloop's where Claude Code loads it first: a session-only plugin, loaded
-with `--plugin-dir`, before every installed one; among installed ones in the
-order of their keys under `enabledPlugins`, the user's settings file before
-the project's; measured the same day, the entry carries the table.
+**What it costs.** While devloop is enabled, the person's own output style does
+not apply, in every session and every project, whether a skill of devloop runs
+in it or not: the style of devloop stands in its place, and `/output-style`
+does not show that — measured on 15 October 2026 under 2.1.299, the listing
+names `default` as current while the forced style stands in every request.
+README.md says so to the person under "What it writes into your project". A
+second plugin that forces a style of its own takes the place of devloop's where
+Claude Code loads it first: a session-only plugin, loaded with `--plugin-dir`,
+before every installed one; among installed ones in the order of their keys
+under `enabledPlugins`, the user's settings file before the project's; measured
+the same day.
 
 **Where it does not apply, the run says so.** Nothing in a hook's input names
 the style in effect; the transcript at `transcript_path` does, in the
 attachment of type `output_style_instructions` written with the first prompt
 and again when a session is resumed, measured under 2.1.299 and 2.1.300 and
-documented on no page. `hooks/post-tool-use-output-style.sh`, on
-`PostToolUse` and on `PostToolUseFailure` without a matcher — the first fires
-only after a tool call that succeeded, and the first call of a session can
-fail, as the first walk met — reads it once a skill of devloop stands in
-the transcript, typed or called, and where the last such attachment is not
-`devloop:devloop` hands the run as context what to say and why — once per
-session and style, held by a mark under the system's temporary directory —
-and the run says it to the person in their language, in the next message
-with which it ends its turn with text, since 17 October 2026, and until
-then as text of its message at the start of the step: that the style does
-not apply, because of what; that what devloop owes them can then land in a
-collapsed note between the steps instead of in its question or in the
-message with which its turn ends; and what makes it apply again, disabling
-the other plugin from the next session on. The place where it is said is
-that message, by "A duty to say something needs a place where it is said". The
-hook blocks nothing, by "In doubt, a run with nobody there is not blocked",
-and it is the one handler after a tool call without a matcher rather than a
-PreToolUse one: every PreToolUse handler carries `"onFailure": "block"`, and
-a hook that cannot start would then block the call it fires on. A mod could
-read the system prompt as it is composed, `prompt.compose`, and is not built:
-a mod loads on one build of Claude Code, and one that does not load says
-nothing. The transcript reading is a record shape no page documents too;
-where it changes, the hook reads no attachment and says that none stands,
-which is loud and not silent.
+documented on no page. `hooks/post-tool-use-output-style.sh`, on `PostToolUse`
+and on `PostToolUseFailure` without a matcher — the first fires only after a
+tool call that succeeded, and the first call of a session can fail — reads it
+once a skill of devloop stands in the transcript, typed or called, and where
+the last such attachment is not `devloop:devloop` hands the run as context what
+to say and why — once per session and style, held by a mark under the system's
+temporary directory — and the run says it to the person in their language, in
+the next message with which it ends its turn with text: that the style does not
+apply, because of what; that what devloop owes them can then land in a
+collapsed note between the steps instead of in its question or in the message
+with which its turn ends; and what makes it apply again, disabling the other
+plugin from the next session on. The place where it is said is that message, by
+"A duty to say something needs a place where it is said". The hook blocks
+nothing, by "In doubt, a run with nobody there is not blocked", and it is the
+one handler after a tool call without a matcher rather than a PreToolUse one:
+every PreToolUse handler carries `"onFailure": "block"`, and a hook that cannot
+start would then block the call it fires on. A mod could read the system prompt
+as it is composed, `prompt.compose`, and is not built: a mod loads on one build
+of Claude Code, and one that does not load says nothing. The transcript reading
+is a record shape no page documents too; where it changes, the hook reads no
+attachment and says that none stands, which is loud and not silent.
 
 **The directory is a shipped one.** `scripts/devloop-stock-take` reads
 `output-styles/` into its search set as it reads `shared/`, with one straight
 path per unit of kind output style, and evidence under it reads built; the
 comparison of the installed copy under "Before you change anything, run this"
 covers it on disk, and what a session carries of it is read as that section
-says since 19 October 2026; a change to it raises the version as a change to
-a skill does.
+says; a change to it raises the version as a change to a skill does.
 
 ## Works with nothing else installed
 
