@@ -1112,17 +1112,15 @@ first pull request that arrives from outside it carries whatever its author
 chose. Reading identity out of a name works right up to the first case that did
 not come from here.
 
-**A count lives in one place, and everywhere else points at it.** The number of
-checks in the handover section stood here and again in `docs/roadmap.md`. A
-check was added to the section, the sentence above it was raised, and the copy
-one file over kept counting the old total — as did the sentence here, one short.
-Both were true when they were written and neither goes red, and a reader who
-meets the smaller number first has no way to tell which is current. So a figure
+**A count lives in one place, and everywhere else points at it.** A figure
 describing something this repository holds — how many checks, how many skills,
 how many hooks — is written once, where the thing itself is, and every other
-mention names that place instead of repeating the number. Where a second copy
-really is wanted, it carries the command that regenerates it, so the next reader
-can settle it in one line.
+mention names that place instead of repeating the number; where a second copy
+really is wanted, it carries the command that regenerates it. A copy goes stale
+without going red, and a reader who meets the smaller number first has no way
+to tell which is current. The number of the checks before a handover stood here
+and again in `docs/roadmap.md`; a check was added, and the copy one file over
+kept counting the old total.
 
 **A time reference names its date, not its neighbour.** "The same day", "the
 next day", "that morning" all resolve against the paragraph above, and the
@@ -1132,46 +1130,27 @@ changing a word of the sentence carrying it, and the paragraph under it still
 said "built the next day", which then pointed nowhere. Every word stayed
 correct; only what they referred to moved. Write the date.
 
-**`README.md` carries no date.** It says the state of today; how the set got
-there stands in the commits and in `docs/roadmap.md`. Decided by the person on
-20 October 2026, the roadmap entry of that date on milestone 3, part 2, which
-names the eight dates and the version pair the README carried until then, each
-before and after. A sentence that said since when something holds, or how it
-stood before, says in the README what holds; a reference to a dated entry of the
-roadmap names the entry without its date; the state alone, and no new content
-with it. The rule above holds as before for the documents that measure and
-record — this file, `docs/roadmap.md` with its archives and `docs/plan.md` — and neither the
-README nor the texts devloop loads into a session are among them: what holds for
-those stands under "The texts devloop loads carry no date and no history" below.
-A step of the job `stock-take` in `.github/workflows/stock-take.yml`, the check
-`main` requires, holds it: red where `README.md` carries a date in a form like
-`20 October 2026`, `October 2026` or `2026-10-20`, one broken over a line break
-included, the file read as one line for that, and every date found printed; so a
-date can enter the README on a branch and cannot land. And it is written for
-those who use devloop, and says nothing of how devloop is built: no reference to
-devloop's own documents — `docs/plan.md`, `docs/roadmap.md` and its archives
-`docs/roadmap-archive-<n>.md`, this file,
-`docs/stock-take.tsv`, `docs/rationale.md`, `docs/defects.md` — no file of
-devloop named as a
+**`README.md` carries no date.** It says the state of today and is written for
+those who use devloop, and it says nothing of how devloop is built: no sentence
+on since when something holds or how it stood before, no reference to devloop's
+own documents — `docs/plan.md`, `docs/roadmap.md` and its archives
+`docs/roadmap-archive-<n>.md`, this file, `docs/stock-take.tsv`,
+`docs/rationale.md`, `docs/defects.md` — no file of devloop named as a
 mechanism, under `bin/`, `scripts/`, `shared/`, `hooks/`, `skills/`, `.github/`
 or `.claude-plugin/`, no history of its tests and no section on the work on
 devloop; what a user needs is said by what it does.
-`skills/record-lessons/SKILL.md` says the same under its table of where a lesson
-goes — "It is written for people who install the plugin, not for whoever builds
-it, so a lesson about building belongs under `docs/`" — and that sentence is the
-one this rule rests on. Decided by the person on 21 October 2026, the same
-roadmap entry, which names each place the README carried until then, before and
-after. A second step of the same job holds this half since 21 October 2026, the
-roadmap entry of that date on milestone 3, part 3: red where `README.md` names
-one of the documents above — `docs/rationale.md` among them since 1 November
-2026, `docs/defects.md` since 2 November 2026 and the archives
-`docs/roadmap-archive-<n>.md` since 4 November 2026 — or a path into `bin/`,
-`scripts/`, `shared/`, `hooks/`, `skills/`,
-`.github/` or `.claude-plugin/`, the file read as one line as for the dates and
-every find printed; what the README says of the user's project, `docs/agents/`,
-`~/.claude/settings.json` or `.claude/` say, is no find. The red line of the
-first step says since the same day that the file must carry no date and what it
-carries.
+`skills/record-lessons/SKILL.md` says the same under its table of where a
+lesson goes — "It is written for people who install the plugin, not for whoever
+builds it, so a lesson about building belongs under `docs/`" — and that
+sentence is the one this rule rests on. The README carried eight dates, one of
+them broken over a line break, before a step read it. Two steps of the job
+`stock-take` in `.github/workflows/stock-take.yml`, the check `main` requires,
+hold the rule, the first the dates and the second the names, so that neither
+can enter the README on a branch and land; what each reads and what is no find,
+its comment says. The rule above, to write the date, holds for a measurement in
+this file; the README and the texts devloop loads into a session carry none,
+and what holds for those texts stands under "The texts devloop loads carry no
+date and no history" below.
 
 **The texts devloop loads carry no date and no history.** Every file under
 `skills/`, `shared/` and `output-styles/` is read into a session, and a run
@@ -1179,273 +1158,94 @@ takes what stands there for an instruction: a sentence on since when a rule
 holds, how it stood before, which run broke it or which entry of the roadmap
 decided it tells the run nothing it does, and is read at every load. So these
 files carry the rule and at most a short reason that says what the rule
-prevents, and nothing else of its story: no date, no "since" or "until then", no
-reference to an entry of `docs/roadmap.md`, no case with its run or its
+prevents, and nothing else of its story: no date, no "since" or "until then",
+no reference to an entry of `docs/roadmap.md`, no case with its run or its
 measurement, no earlier or quoted old wording, and no reference to
-`docs/roadmap.md` or an archive of it, this file, `docs/plan.md`, `docs/stock-take.tsv`,
-`docs/defects.md` or `scripts/devloop-stock-take` that is neither a rule nor a
-reason. What a run
-needs in order to act stays — where it writes, which file it reads, the table of
-`record-lessons` that says where a lesson goes. The reason and the case of a
-rule, with the head of the roadmap entry that carries the case, and the wordings
-the person approved for texts a user sees, word for word in the language they
-were approved in, stand in `docs/rationale.md`, ordered by the loaded file and
-its headings, the state of today without history; where a rule of a loaded text
-is written or changed, its point there is written or changed with it. The
+`docs/roadmap.md` or an archive of it, this file, `docs/plan.md`,
+`docs/stock-take.tsv`, `docs/defects.md` or `scripts/devloop-stock-take` that
+is neither a rule nor a reason. What a run needs in order to act stays — where
+it writes, which file it reads, the table of `record-lessons` that says where a
+lesson goes. The reason and the case of a rule, and the wordings the person
+approved for texts a user sees, word for word in the language they were
+approved in, stand in `docs/rationale.md`, ordered by the loaded file and its
+headings, the state of today without history; where a rule of a loaded text is
+written or changed, its point there is written or changed with it. The
 frontmatter of a skill sets the skill up and is no rule of its text, as the
 vendor's skills page says under "Frontmatter reference", read raw on 19
-November 2026: "Configure a skill with YAML" frontmatter "between `---`
-markers at the top of `SKILL.md`, and write the skill's instructions as
-Markdown after the closing `---`"; the reasons of its lines stand in this
-file under "## Frontmatter" and not in `docs/rationale.md`. Decided on 19
-November 2026, the roadmap entry of that date on the three entries held. The
-history stands in the commits and in `docs/roadmap.md`. Decided on 1 November
-2026, the roadmap entry of that date on the history in the loaded texts; until
-then the rule above, to write the date, held for the skills and the shared texts
-too. A step of the job `stock-take` in `.github/workflows/stock-take.yml`, the
-check `main` requires, holds the dates: red where a file under those three
-directories carries a date in a form the step on `README.md` reads, one broken
-over a line break included, every find printed with the file and the line it
-starts on. History written without a date — "until then", an entry named by its
-subject, a run described — it does not see; that half is held by reading, under
-the third rule of "A field is not an answer to a question it was not asked" for
-every change.
+November 2026: "Configure a skill with YAML" frontmatter "between `---` markers
+at the top of `SKILL.md`, and write the skill's instructions as Markdown after
+the closing `---`"; the reasons of its lines stand in this file under "##
+Frontmatter" and not in `docs/rationale.md`. The history stands in the commits.
+A step of the job `stock-take` in `.github/workflows/stock-take.yml`, the check
+`main` requires, holds the dates, in every form the step on `README.md` reads.
+History written without a date — "until then", an entry named by its subject, a
+run described — it does not see; that half is held by reading, under the third
+rule of "A field is not an answer to a question it was not asked" for every
+change.
 
 **The person approves a text to a user before the build, and no text to
 Claude.** Before a build the person approves only a text from which an action
-follows for a user, and a text that is shown to a user as the one it
-addresses. A text to Claude is not approved, a reason a hook or a program
-names to Claude among them, and what Claude reasons on its way is no text to
-the user. The wording of a text to Claude the order that builds it chooses, so
-that it works best. The rule holds for every order; where the approved
-wordings stand, the paragraph above says. Decided on 26 November 2026,
-`docs/plan.md` under milestone 15, where the reason stands with what was not
-chosen; until then the reasons in the install guard's message were approved
-as well, on 21 October 2026.
+follows for a user, and a text that is shown to a user as the one it addresses.
+A text to Claude is not approved, a reason a hook or a program names to Claude
+among them, and what Claude reasons on its way is no text to the user. The
+wording of a text to Claude the order that builds it chooses, so that it works
+best. The rule holds for every order; where the approved wordings stand, the
+paragraph above says. A text to Claude asks an action of no user, so the person
+has nothing to decide on it.
 
-**A title says what changed, and nothing else.** The title of a pull
-request, the first line of a commit message and the head of a new entry in
-`docs/roadmap.md` say in plain words what changed in substance: at most 72
-characters, no date, no version number, no "milestone 3, part 4", no "the
-person", no "as decided", written as the owner of the repository writes a
-title of their own. Where a new entry records a decision, it says "Decided
-on <date>" and not "Decided by the person on <date>"; the date and the
-version stand in the body of the entry, in its first lines, where the head
-carried them until 22 October 2026. Old entries and old titles stay as they
-stand. Decided on 22 October 2026, the roadmap entry of that date on the
-start conditions at the mark. A step of the job `stock-take` in
-`.github/workflows/stock-take.yml`, the check `main` requires, holds it:
-red where the title of the pull request, or the head of an entry the branch
-adds to `docs/roadmap.md` — a line starting with `- **` that the diff
-against `origin/main` lists as added, read to its closing `**`, the text
-between the markers measured — is longer than 72 characters or carries a
-date in a form like `20 October 2026`, `October 2026` or `2026-10-20`, a
-version number, three numbers joined by dots, or the words "the person",
-every find printed; the title comes out of the event through an environment
-variable and never stands in the step's own text. The event fires with the
-type `edited` too, so that a title changed on an open pull request is read
-before it can be merged, at the cost of one run of the workflow per edit of
-the title, the body or the base. A commit's first line is not held by the
-workflow: a squash merge takes the title of the pull request, so the one
-title that lands is the one read. The check is none of those
-under "Before a handover, run these", though the run of the workflow's steps
-there, since 31 October 2026, runs it here with the workflow's other steps.
-
-**An entry of the roadmap is short, and what stands elsewhere it points
-at.** A new entry in `docs/roadmap.md` says what changed, the decisions with
-their reasons, the runs with their anchors, and what stays open. What stands
-in the code, in a block of `docs/defects.md`, in `docs/stock-take.tsv` or in
-`docs/plan.md` the entry refers to and does not tell again: it carries no
-reading list and no copy of a list, and no list stands at two places. A
-decision that changes the should of a block is a decision in the sense of
-this rule: the new should stands in the entry that decides it, with the old
-one quoted there, as "A should a later decision changes is written where the
-decision is, and in the block" below asks, and that paragraph stands. Not
-chosen: the entries as they were until then, each readable by itself, since
-from 5 November 2026 on a good four lines of document came on one line of
-code, and every consistency audit holds an entry sentence by sentence.
-Decided by the person on 22 November 2026, the roadmap entry of that date,
-"Every handover and the steps for the PATH follow surface and system".
+**A title says what changed, and nothing else.** The title of a pull request
+and the first line of a commit message say in plain words what changed in
+substance: at most 72 characters, no date, no version number, no "milestone 3,
+part 4", no "the person", no "as decided", written as the owner of the
+repository writes a title of their own. A step of the job `stock-take` in
+`.github/workflows/stock-take.yml`, the check `main` requires, holds the title
+of the pull request; what it reads and when it runs, the comments of the
+workflow say. A commit's first line is not held by the workflow: a squash merge
+takes the title of the pull request, so the one title that lands is the one
+read.
 
 **A run's date is copied from the session log of that run, not from memory.**
-The stock-take of 23 September 2026 held two dated measurements in
-`docs/roadmap-archive-1.md` against the logs of the runs they record and found each on
-the wrong day: one run dated the day after its log begins, one the day before.
-The measurements stand as written, since a dated record is never edited; what
-is built is the rule. A run's date is the day its session log opens, read in
-the log's own timezone and written out; a date set down from recollection, or
-from the paragraph the entry was written under, is the neighbour's date and
-not the run's.
+A run's date is the day its session log opens, read in the log's own timezone
+and written out; a date set down from recollection, or from the paragraph the
+record was written under, is the neighbour's date and not the run's. Two dated
+measurements in `docs/roadmap-archive-1.md`, held against the logs of the runs
+they record, stood each on the wrong day: one run dated the day after its log
+begins, one the day before.
 
-**A defect is a block in `docs/defects.md`; the roadmap reports it.** Every
-defect of this set, open or closed, stands in `docs/defects.md` as one block:
-a heading `### <title>` and one field per physical line under it — `- Wrong:`,
-`- Should:`, `- Found:` with the head of the roadmap entry that found it,
-whole, `- Fix:` with the line where the repair stands as `` `FILE` "TEXT" ``
-in the anchor form of the tool's header, or `none` where nothing is built, or
-`not determined` where nobody has read whether anything is, `- Status:` with
-the state in the words `scripts/devloop-stock-take` prints or the closing in
-one of the three forms of its section D, and, where there is something to
-say, `- Note:`, `- Trigger:`, `- Bench:` and `- Cost:`. The title is unique
-in the file and carries no " / ". The blocks stand under `## Milestone
-<number>` for every milestone of `docs/plan.md` that takes defects and under
-`## Without a milestone`; a closed defect stays under its milestone. The
-roadmap is a report: a new entry writes no status line for a defect, and a
-defect the entry finds the same branch writes as a block. A run on a defect
-stands in `docs/stock-take.tsv` as before, naming the defect by its title,
-which does not change with the section, and pointing at the line of
-`docs/roadmap.md`, or of the archive `docs/roadmap-archive-<n>.md` that holds
-the entry, that reports the run. The tool reads the blocks, computes every state
-by its section D — "Never assert state — query it" above — and goes red where
-a block names another state, where a field is missing or wrapped, where a
-title stands twice, where `Fix` does not stand exactly once or points at
-`docs/roadmap.md`, an archive of it or `docs/defects.md`, where `Found` names
-no head whole and exactly once over the roadmap and its archives, where a milestone is none of the plan's, where `Status`
-is in none of the forms, where a closing's proof does not hold, where the
-form for a built defect whose case cannot be forced stands on a block the
-tool computes another state for or its decision line does not stand once,
-where a milestone a branch declares reached by a Done line in `docs/plan.md`
-has an open block or a `not stated` in its section or an open block stands
-outside the section of a milestone not yet reached, or where a
-line belongs to no introduction, heading or block. The form, since 5
-November 2026, the roadmap entry of that date on the sorting into the
-milestones: `Built, never walked, cannot be forced: decided in `FILE` at
-"TEXT".`, a `Status` the tool takes only where it computes `Built, never
-walked` and `FILE` carries "TEXT" once, read as the proof of a closing left
-on purpose is read; such a block is not open for the rule of `docs/plan.md`
-under "Five sentences", which the tool checks since that day where a branch
-adds the line "Done on" to a milestone, reading the plan at the branch point
-and in the working tree. Since the same day the tool names every thing and
-every block Walked in the working tree, not Walked at the branch point and
-without a run the branch adds to the table, read off a worktree of the branch
-point, so that such a change is read before the merge. A run on a defect counts
-when the version it ran contains the last change to the `Fix` line, and to
-no other line: so a block moves between sections without a run being lost,
-and a should a later decision changes touches no run. A finding in a document
-— `docs/roadmap.md`, an archive of it, `docs/plan.md`, this file,
-`docs/rationale.md` —, in a
-line of `docs/stock-take.tsv` or in a field of a block of `docs/defects.md`
-that the same branch corrects, puts right in its own entry or mends gets no
-block, since such a finding would read as not built where nothing is left to
-do: the entry names it with its place, the wrong text and the right one. The
-line of the table and the field of a block since 3 November 2026, decided by
-the person on that day, the roadmap entry of that date on the follow-up to
-the audit, for the same reason. A finding in
-the code, the skills, the shared texts, the hooks, the programs or the
-workflow gets a block in every case. Two marks of the transition stood in the
-file: the section `## Not yet sorted` held the blocks no order had sorted
-into a milestone, and stands empty since 5 November 2026, when the order of
-that day sorted every block, the roadmap entry of that date on the sorting
-into the milestones, so that the heading is gone from the file while the
-tool still reads it; and `not stated` stands in a `Wrong` or `Should` that no
-text of the roadmap filled when the blocks were written on 2 November 2026,
-under milestone 3 in no block since 5 November 2026, when the six whose
-entries carry no should took their Should from the text that says what holds,
-the blocks of the other sections until the order of their
-milestone fills it; the tool lists them and does not go red, except where a Done line
-the branch adds names their section. Decided on 2 November 2026, the
-roadmap entry of that date on the defects file. Until then a defect was a row
-of the table, sited on a line of the roadmap and evidenced on the line of its
-repair or on a status line of the roadmap saying nothing is built, and a
-finding of the reading was a row of the table until an order moved it into
-an entry. No block vanishes in silence, since 2 November 2026, decided by
-the person on that day, the roadmap entry of that date on the blocks held
-against the branch point: the tool holds the blocks of `docs/defects.md` at
-the commit the branch forked from, `git merge-base HEAD origin/main`,
-against the working tree, and is red where a block that stood there is
-gone, renamed or carries another `Should` without one physical line the
-branch adds to `docs/roadmap.md` naming it in one of three fixed forms, and
-where such a line names what the branch did not do. The forms, the title
-written whole after the prefix to the end of the line, whatever it carries,
-the two titles of a renaming separated by " / ", which no title carries:
-`Block removed: TITLE`, `Block renamed: OLD TITLE / NEW TITLE`,
-`Should changed: TITLE`. None of them opens with `- **`, which opens the
-head of an entry. A renaming whose new title carries another `Should` than
-the old title carried at the branch point needs both lines, the renaming's
-and `Should changed: NEW TITLE`, and such a line for a renamed block whose
-`Should` stayed is red, since 2 November 2026, the addendum of that day to
-that entry, before which the renaming line alone passed such a block. A
-block the branch adds needs no line; a block main gained
-after the branch point is no removal, the comparison going against the
-branch point and not against main's tip; without `origin/main` the tool
-says in one line that it holds the blocks against no branch point.
+**A defect is a block in `docs/defects.md`, the list of the open work.** Every
+open defect of this set stands there as one block, in the form the header of
+`scripts/devloop-stock-take` gives in its section F; the tool reads the blocks,
+computes every state itself — "Never assert state — query it" above — and goes
+red where a block breaks the form or names another state than it computes. A
+new block names in `Found` the pull request that brings it or the run in which
+the defect showed, and a block that is done leaves the list. A finding in the
+code, the skills, the shared texts, the hooks, the programs or the workflow
+gets a block in every case; a finding in a document that the same branch
+corrects gets none, because such a block would read as not built where nothing
+is left to do. A milestone counts as reached only when no block in its section
+is open and no open block stands outside the section of a milestone not yet
+reached, which the tool holds where a branch adds the line "Done on" to a
+milestone of `docs/plan.md`. And the order that works on a milestone reads the
+blocks of its section against the code before it builds: read for every block
+at once, the reading would be done twice and be stale by the build.
 
-**An archive of the roadmap never changes.** The roadmap is the dated report
-in `docs/roadmap.md` and its archives, `docs/roadmap-archive-<n>.md`. Decided
-on 4 November 2026, the roadmap entry of that date on the archive, part 3 of
-the decision of 1 November 2026 on the three tasks of the roadmap. (11) Every
-dated entry under `## Known gaps` that stood in `docs/roadmap.md` at `d026802`
-went into the archive, unchanged and at once; the four sections without a
-date — "Built and exercised", "Named, not built as skills" with "Where these
-would attach", "Decisions taken against" and "Names that were rejected" —
-stay in `docs/roadmap.md`. Since parts 1 and 2 the defects stand with their
-should in `docs/defects.md` and the reasons and the approved wordings in
-`docs/rationale.md`; only the should of a block with `not stated` stands in
-the entry its `Found` names, and it stays readable there, in the archive. Not
-chosen: moving only the entries no open block names in its `Found`, a measure
-that follows the state of the defects and not whether an entry still carries
-anything, and that asks for a new move after every milestone. (12) The archive
-is a file of the repository, `docs/roadmap-archive-1.md`: `docs/roadmap.md` of
-`d026802` byte for byte, every line at its number, the four sections included;
-a later archive is made the same way, as `docs/roadmap-archive-2.md`, with line
-numbers of its own. Not chosen: the archive as the state of a commit alone,
-read with `git show`, since every look into it would then go through git. (13)
-An archive never changes: `scripts/devloop-stock-take` is red where a branch
-changes, renames or removes an archive that stands at the commit it forked
-from, and where an archive the branch adds is not `docs/roadmap.md` at that
-commit byte for byte under the next free number. A wrong line number in an
-archived entry is said right by the entry of the branch that finds it; the
-correction in place below holds for `docs/roadmap.md` alone. Not chosen:
-correcting line numbers in the archive as well, since the tool cannot tell a
-line number from a measured value. The tool reads an archive for the heads a
-block's `Found` names, exactly one over `docs/roadmap.md` and the archives
-together, for the lines a run, a `Trigger`, a `Bench`, a `Cost`, a closing or
-the form for a case that cannot be forced
-points at, and for the proofs of closings and of that form, the lines that
-quote the text left out as for `docs/roadmap.md`; a `Fix` points at no archive; the
-table "Named, not built as skills" of an archive is read nowhere, and no line
-of an archive is in the search set. A reference that names a line of the
-roadmap names the file the line stands in; a reference to an entry by its
-date, its subject or its head, without a file name and without a line, stays
-as it is. `README.md` names no archive, as it names none of devloop's
-documents, and the texts devloop loads refer to none.
+**An archive of the roadmap never changes.** An archive,
+`docs/roadmap-archive-<n>.md`, is `docs/roadmap.md` as it stood when it was
+archived, byte for byte and every line at its number, so that a reference to a
+line of it holds for good, and `scripts/devloop-stock-take` is red where a
+branch changes, renames or removes one.
 
-**A should a later decision changes is written where the decision is, and in
-the block.** Where a later decision changes the should of a defect, the new
-should stands in the entry that decides it, with the old one quoted there,
-and under `Should` in the defect's block in `docs/defects.md`; the should in
-the dated entry, and its status line, stay as they stand. Until 2 November
-2026 the new should went into the note of the thing's row in
-`docs/stock-take.tsv` instead, and on that day the blocks took every should a
-note carried in that form. Written on 19 October 2026 after the
-consistency audit of 18 October 2026: on 17 October 2026 `b24542a` revised
-the shoulds of seven defects on the status lines of dated entries in place
-and `6793c5c` nine, each quoting the earlier should in its own entry, and
-three of that audit's findings went back to the revisions — line numbers
-the revisions moved in an entry below them, ranges written into an entry
-that hold at another commit than the entry's, and a revised should given to
-an entry that carries none. Those sixteen revisions stay as they stand. A
-dated entry of `docs/roadmap.md` is corrected in place where a line number in
-it is wrong, as the audits do, and nowhere else; an archived entry is not,
-since 4 November 2026: the entry of the branch that finds the wrong number says
-what is right.
-
-**A figure taken from a command is copied out of that command's output.** One
-sentence gave three numbers as the result of a named `grep`, and re-running that
-same `grep` at the very commit that recorded it returns different numbers for
-two of them; the sentence after it counted the hooks in this repository and got
-that wrong too, against `ls`. Nobody had run anything — the figures were
-estimated and set down beside a real command, which is what made them read as
-evidence and what makes this shape worth its own rule: printing the command is
-half of the proof, and pasting what it answered is the other half. This is the
-narrow, checkable case of a claim needing evidence, and it is the one where the
-evidence is one command away.
+**A figure taken from a command is copied out of that command's output.**
+Printing the command is half of the proof, and pasting what it answered is the
+other half: a figure estimated and set down beside a real command reads as
+evidence. One sentence gave three numbers as the result of a named `grep`, and
+re-running that same `grep` at the very commit that recorded it returned
+different numbers for two of them.
 
 **A measurement nothing depends on never becomes a condition for the next
 step.** Where a run cannot be recorded, it is not recorded and the work goes
-on; "never walked" is then the honest answer and not an obstacle. Written on 26
-September 2026, because two days of work waited on a run that changed one line
-of a table and nothing else.
+on; "never walked" is then the honest answer and not an obstacle. Two days of
+work once waited on a run that changed one line of a table and nothing else.
 
 **A file only its writer reads is not a safeguard, and it looks exactly like
 one.** The unattended mode kept its round count and its cap in
@@ -1480,13 +1280,13 @@ Two things follow, and the second is the one that costs something.
    name is the shape already measured being stepped around. Where no such
    mechanism is available, what remains is a rule, and it is said as a rule.
 
-   **A limit that reads like a safeguard and is not one is worse than no limit at
-   all.** Whoever reads it later takes the case for covered and stops looking for
-   the thing that would actually catch it. So an open case is recorded as open in
-   `docs/roadmap.md` rather than answered with a sentence that only looks like an
-   answer — which is the same move as **A file only its writer reads is not a
-   safeguard**, one level further out: there the machinery was missing, here the
-   machinery was never possible.
+   **A limit that reads like a safeguard and is not one is worse than no limit
+   at all.** Whoever reads it later takes the case for covered and stops
+   looking for the thing that would actually catch it. So an open case is
+   recorded as open in `docs/defects.md` rather than answered with a sentence
+   that only looks like an answer — which is the same move as **A file only its
+   writer reads is not a safeguard**, one level further out: there the
+   machinery was missing, here the machinery was never possible.
 
 ## A project's rules are written at the review's close
 
