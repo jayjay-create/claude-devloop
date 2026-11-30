@@ -2681,44 +2681,32 @@ lock costs is written here,
 because "costs nothing" was written for both and held for one.
 
 `start-work`, the entry point. No skill runs it: every line the check
-`locked-skills` under "Before a handover, run these", which holds locked
-skills against their callers, prints for it names it and tells no run to run
-it. One names it as what sends a run on: `build-work` step 6, to which
-`start-work` sends a pull request that is armed already. The others name it as
-what does something or has done it: `setup-project` and the two shared texts
-of the language block say that it asks the language, and
-`shared/install-issues-read.md` names its in-flight query and a start that
-followed it. Its lock costs nothing, and that is read off the check, not
-assumed: the lines stand in `docs/handover-checks/locked-skills.txt`, each
-read, and a line that file does not carry is red until somebody has read it.
+`locked-skills` under "Before a handover, run these", which holds locked skills
+against their callers, prints for it names it as what sends a run on, as what
+does something or as what has done it, and tells no run to run it. Its lock
+costs nothing, and that is read off the check, not assumed: the lines stand in
+`docs/handover-checks/locked-skills.txt`, each read, and a line that file does
+not carry is red until somebody has read it.
 
-`record-lessons`. Its lock stood on the same ground — no other skill runs it —
-and the ground did not survive the run of 11 to 13 September 2026 in
-`devloop-test-o`: the same failure picture came out of the review three times
-and was fixed three times separately, the threshold `record-lessons` itself
-names — "it happened a second time" — was cleared at the second occurrence,
-and the skill holding the destination could not be reached by the loop that
-had something to hand it. The run of 14 September 2026 found the standards
-file of the same project empty after two dozen pull requests, for the same
-reason: the one writer is the skill nothing calls. Both stand in
-`docs/roadmap-archive-1.md`, and the entry there on the comparison with Pocock's set
-says the rest: `record-lessons` has never run. The lock stays, and since 26
-September 2026 its price is met rather than paid: the one rule of this skill
-that a build loop has something to hand — a rule the project holds that nobody
-wrote down goes into `docs/agents/standards.md` — is said where the review
-closes, in `shared/rule-not-written-down.md`, inserted under "What happens to
-a finding" in `review-changes` and under step 4 of `build-work`. The lock was
-not lifted, for three reasons: lifted, the description sits in every session's
-context for the sake of one call; and the skill routes into four destinations
-where the close needs one; and, since 27 September 2026, the listing of skills
-has a budget, so one more entry can push another out.
-`record-lessons` stays the typed command for what a
-person notices, and the shared block names no skill, because the check
-`locked-skills` under "Before a handover, run these" prints every line of
-another file that names a locked skill in backticks, and a line its list does
-not carry is red. The entry of 14 September 2026 in
-`docs/roadmap-archive-1.md` records the
-build.
+`record-lessons`. Its lock has a price: no other skill can run it, and a build
+loop has something to hand it. In `devloop-test-o` the run of 11 to 13
+September 2026 fixed the same failure picture three times separately, the
+threshold the skill itself names, "it happened a second time", cleared at the
+second occurrence, and the run of 14 September 2026 found the standards file of
+that project empty after two dozen pull requests: the one writer is the skill
+nothing calls. The lock stays, and its price is met rather than paid: the one
+rule of this skill that a build loop has something to hand — a rule the project
+holds that nobody wrote down goes into `docs/agents/standards.md` — is said
+where the review closes, in `shared/rule-not-written-down.md`, inserted under
+"What happens to a finding" in `review-changes` and under step 4 of
+`build-work`. The lock is not lifted, for three reasons: lifted, the
+description sits in every session's context for the sake of one call; the skill
+routes into four destinations where the close needs one; and the listing of
+skills has a budget, so one more entry can push another out. `record-lessons`
+stays the typed command for what a person notices, and the shared block names
+no skill, because the check `locked-skills` prints every line of another file
+that names a locked skill in backticks, and a line its list does not carry is
+red.
 
 Everything else is model-invocable, because the chain reaches it from
 `start-work` or from another skill; which skills those are the same file
