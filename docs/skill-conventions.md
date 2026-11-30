@@ -1437,8 +1437,7 @@ that it works best. The rule holds for every order; where the approved
 wordings stand, the paragraph above says. Decided on 26 November 2026,
 `docs/plan.md` under milestone 15, where the reason stands with what was not
 chosen; until then the reasons in the install guard's message were approved
-as well, on 21 October 2026, the paragraph on that guard under "Environment
-constraints, measured".
+as well, on 21 October 2026.
 
 **A title says what changed, and nothing else.** The title of a pull
 request, the first line of a commit message and the head of a new entry in
@@ -2175,69 +2174,50 @@ is no permission, and the person's language changes with what they write, never
 with the record.
 
 **In doubt, a run with nobody there is not blocked.** The person's principle,
-"In doubt, a run with nobody there is not to be blocked: security matters,
-but not endangering the production run matters a little more", stood as a
-reason at four places since 8 October 2026 and is a rule since 12 October
-2026, part B point 5 of the roadmap entry of that date on the decisions:
-where a hook cannot say what a command does, the run does not stand still;
-where it reads the person's permission, every failure to read is a block, the
-paragraph below. Not standing still is not passing: the hook on permission
-prompts answers no, so that the run goes on. The rule held against six cases:
-`uv run` with an option not in the list, through; a browser download moved by
-a setting in a file of the vendor, through; a permission prompt under a mark
-without a third line, no and on; no install record on the main branch, a
-block; a quote not closed, through; `sudo brew install` where it runs, a
-block, since there is no doubt. On 14 October 2026 the person decided that
-every doubt the reader had read on the blocking side lets through, the
-fourth addendum of the roadmap entry on the command reader: the
-twenty-one points of the third addendum's check of its readings, `man -P`
-under man-db and the two names two vendors share, each named there with
-its reading; where the system the reader runs on decides which program is
-meant, the system decides and no doubt remains. The fourth addendum had
-counted a text typed into a terminal among the doubts; the person decided
-the same day, the fifth addendum, that it is none: in the ordinary case a
-shell receives it, so a typed text that ends a line is read as shell text
-again, as it was until the fourth.
+"In doubt, a run with nobody there is not to be blocked: security matters, but
+not endangering the production run matters a little more", is a rule: where a
+hook cannot say what a command does, the run does not stand still; where it
+reads the person's permission, every failure to read is a block, as "Every
+failure is a block and never a pass" below says. Not standing still is not
+passing: the hook on permission prompts answers no, so that the run goes on.
+The rule held against six cases: `uv run` with an option not in the list,
+through; a browser download moved by a setting in a file of the vendor,
+through; a permission prompt under a mark without a third line, no and on; no
+install record on the main branch, a block; a quote not closed, through; `sudo
+brew install` where it runs, a block, since there is no doubt. Every doubt of
+the command reader lets through, each named with its reading in the head of
+`bin/devloop-command-reader`; where the system the reader runs on decides which
+program is meant, the system decides and no doubt remains. A text typed into a
+terminal that ends a line is no doubt: in the ordinary case a shell receives
+it, so it is read as shell text.
 
-**That no run has met a form is no reason not to read it.** devloop is used
-by many people from here on, and what can come up comes up: a form the vendor
+**That no run has met a form is no reason not to read it.** devloop is used by
+many people from here on, and what can come up comes up: a form the vendor
 documents is read when it is built, not when a closing run happens to hit it.
-Decided on 12 October 2026 with the order on the command reader, revising
-part C point 1 of the roadmap entry of that date on the decisions, whose
-first reason for leaving findings 6 to 8 of the entry of 9 October 2026
-unbuilt — that no run with `brew` and `npx` met them — holds no longer.
+The case: the spellings in which `npm` reads a global install, a variable
+before the command that moves the place, and `deno install -g`, each documented
+by its vendor and met by no run with `brew` and `npx`.
 
-Every failure is a block and never a pass, and the block names which it was
-and that it read the last fetched state: no `environment.md` on the fetched
-ref, no section, an unknown value, a ref that cannot be read, a record saying
-no, and, under a yes, a place the record does not name. Since 21 October 2026
-every cause is one whole clause without a label and a colon of its own, and
-the message joins it behind "does not open it, because", in the wordings the
-person approved that day, the roadmap entry of that date on milestone 3,
-part 3: until then five causes of `bin/devloop-install-record` opened with
-a label and a colon of their own — `no record:`, `unknown value:` — behind
-the message's own colon, and the fallback for a reader that gave no cause
-quoted what the reader printed, the shell's error with its paths among it,
-where it says now that the reader gave no cause; the block for a place the
-record does not name names the places and the routes the record carries, or
-that it carries no route. Since 26 November 2026 a cause is not approved any
-more: it is a reason the hook names to Claude, and the order that builds it
-chooses its wording, the rule "The person approves a text to a user before
-the build, and no text to Claude" above; the wordings of 21 October 2026
-stand as they were approved, and the two causes of 26 November 2026, which
-open with "not asked:" in the brackets behind a route, are worded by the
-order that built them. Since 21 October 2026 the message says that the
-command is handed over so that it runs from wherever the person is, with the
-change into the project's directory in front of it where it needs one, the
-rule under "A command handed over runs as it stands" at the head of this
-file. A record never written
-and a record saying no are different blocks, because "A guard's block is not a
-decline" needs the run to tell them apart, and an unattended issue carrying the
-wrong cause is what a third unnamed case would produce. Under a yes the guard
-asks the machine where a route lands, since 29 September 2026 for eleven
-routes and until then for the three `shared/backed-command.md` names a path
-for, each with the command its vendor documents, read from the vendor's page
-on 29 September 2026 and quoted in the roadmap entry of that date: `brew
+Every failure is a block and never a pass, and the block names which it was and
+that it read the last fetched state: no `environment.md` on the fetched ref, no
+section, an unknown value, a ref that cannot be read, a record saying no, and,
+under a yes, a place the record does not name. Every cause is one whole clause
+without a label and a colon of its own, and the message joins it behind "does
+not open it, because"; where the reader gave no cause the message says so, and
+the block for a place the record does not name names the places and the routes
+the record carries, or that it carries no route. A cause is a reason the hook
+names to Claude, and the order that builds it chooses its wording, the rule
+"The person approves a text to a user before the build, and no text to Claude"
+above. The message says that the command is handed over so that it runs from
+wherever the person is, with the change into the project's directory in front
+of it where it needs one, the rule under "A command handed over runs as it
+stands" at the head of this file. A record never written and a record saying no
+are different blocks, because "A guard's block is not a decline" needs the run
+to tell them apart, and an unattended issue carrying the wrong cause is what a
+third unnamed case would produce. Under a yes the guard asks the machine where
+a route lands, for eleven routes, each with the command its vendor documents,
+read from the vendor's page on 29 September 2026 and quoted in the roadmap
+entry "The install guard resolves eleven routes instead of three…": `brew
 --prefix`; `go env GOBIN` or `GOPATH`; `npm prefix -g`; `pnpm bin -g`; `yarn
 global bin`; `bun pm bin -g`; `pipx environment --value PIPX_BIN_DIR`; `uv tool
 dir --bin`; `gem environment`, its executable directory, or its user
@@ -2249,168 +2229,148 @@ get` is nightly-only — the root read in the vendor's order, `--root`,
 `CARGO_INSTALL_ROOT`, a config file on its search path, `CARGO_HOME`,
 `~/.cargo`, plus `bin`. It takes a path written in the command as written,
 `make install` included where `PREFIX`, `DESTDIR` or `BINDIR` stands on its
-line, before or behind `install` since 12 October 2026, and passes only
-where every destination is a place the record names or the answer of a route
-it names — every command of the call read for itself and every destination
-on a line held, since that day, findings 1 to 5 of the roadmap entry of 9
-October 2026 built with the order on the command reader. Since the same day
-a variable before the command that the vendor documents as moving the place
-is handed to the asking, so that the route answers as it would for that
-command: `GOBIN` and `GOPATH` for `go` (`go help install`), `npm_config_prefix`
-for `npm` (npm/cli, `docs/lib/content/using-npm/config.md`, "Environment
-Variables"), `PNPM_HOME` for `pnpm` (pnpm/pnpm.io, `docs/cli/setup.md`),
-`GEM_HOME` for `gem` (rubygems/rubygems,
-`lib/rubygems/commands/environment_command.rb`), `PYTHONUSERBASE` and
-`PIP_USER` for `python -m pip` (docs.python.org, "Command line and
-environment"; pip, `docs/html/topics/configuration.md`); and where the
-variable is the bin directory itself it is taken as the place, as `--root`
-on `cargo` is: `BUN_INSTALL_BIN` for `bun` (oven-sh/bun,
+line, before or behind `install`, and passes only where every destination is a
+place the record names or the answer of a route it names — every command of the
+call read for itself and every destination on a line held. A variable before
+the command that the vendor documents as moving the place is handed to the
+asking, so that the route answers as it would for that command: `GOBIN` and
+`GOPATH` for `go` (`go help install`), `npm_config_prefix` for `npm` (npm/cli,
+`docs/lib/content/using-npm/config.md`, "Environment Variables"), `PNPM_HOME`
+for `pnpm` (pnpm/pnpm.io, `docs/cli/setup.md`), `GEM_HOME` for `gem`
+(rubygems/rubygems, `lib/rubygems/commands/environment_command.rb`),
+`PYTHONUSERBASE` and `PIP_USER` for `python -m pip` (docs.python.org, "Command
+line and environment"; pip, `docs/html/topics/configuration.md`); and where the
+variable is the bin directory itself it is taken as the place, as `--root` on
+`cargo` is: `BUN_INSTALL_BIN` for `bun` (oven-sh/bun,
 `docs/runtime/bunfig.mdx`), `PIPX_BIN_DIR` and, with `--global`,
 `PIPX_GLOBAL_BIN_DIR` or the vendor's default `/usr/local/bin` for `pipx`
 (pypa/pipx, `docs/reference/environment-variables.rst`) — `pipx environment
 --value` answers the value the user set and not the effective one for the
-global directory, and creates the directory a handed-over `PIPX_BIN_DIR`
-names, measured on 12 October 2026 with pipx 1.17.6 — `UV_TOOL_BIN_DIR` for
-`uv tool` (docs.astral.sh/uv/reference/environment), `CARGO_INSTALL_ROOT`
-and `CARGO_HOME` for `cargo` (the Cargo book, "Environment variables"), read
-before this hook's own environment; each read on 12 October 2026 at the
-stand the roadmap entry of that date names; `brew` documents none, `yarn`
-none for its prefix, and `--prefix` on `npm` and on `yarn global` and
-`--root` on `cargo` are taken as written, as `--root` was.
-A value inside the project opens nothing under any answer; a value this
-guard cannot read, another variable in it, is a destination it cannot read,
-a block. That is finding 7 of the roadmap entry of 9 October 2026 and
-decision 15 of that entry, decided on 12 October 2026. Every resolution
-runs in the hook's own
-process and on its PATH, which is the PATH of the process that started the
-harness and not the tool shell's — measured on 29 September 2026, the two
-differ on this machine by the plugin directories the harness appends to the
-shell and by nothing else, and a harness started from an editor rather than a
-terminal can carry `/usr/bin:/bin:/usr/sbin:/sbin` — so a route not found
-there, one answering nothing (`pnpm bin -g` prints nothing and exits 0 where
-`PNPM_HOME` is not in the environment, and `PNPM_HOME` is what `pnpm setup`
-writes into the shell's rc file, so a harness started before that, or from an
-editor, carries it in neither its own process nor the hook's; `bun pm bin -g`
-exits 1 with nothing on stdout until something has been installed globally,
-on bun 1.4.2) or one answering no absolute path is not read,
-and not read is a block, never a pass. Since 26 November 2026, the roadmap
-entry of that date, "The guard reads a folder of Windows and asks only the
-installer on PATH", three things of this paragraph read otherwise. A
-route whose command writes its program with a path is asked only where
-that path is, character for character, the one the hook's PATH finds for
-the program, a `~` or `$HOME` at its opening expanded, and then as the one
-written bare is; every other path is asked nothing, and so is every route
-where the command sets PATH before its program in one of the forms read, by
-an assignment before the command, behind `env` as well, with `export`
-earlier in the same string, or on a line that is `PATH=` alone, which is a
-block, decided that day, `docs/plan.md` under milestone 12; what is to be
-read beyond those forms the block of that milestone on PATH set in other
-forms says; the interpreter of a `python
--m pip` goes by the same rule, and `bin/devloop-tool-state` asks an
-installer by it. An answer is read without a carriage return
-at its end, which a command substitution leaves there, `gem environment`
-printing its lines with CRLF under Windows. And under Windows, where `uname
--s` opens with MINGW, MSYS or CYGWIN, a folder is read as the folder it
-names in whatever form it is written — `C:\x\y`, `C:/x/y`, `c:\x\y` and
-`/c/x/y` one folder, held in the last form, the one Git Bash gives a path
-in itself, by text alone and with no call of `cygpath` — in the answer of a
-route, in a variable before the command, in a place of the record, in a
-path written in the command and in the directories the hook is given, one
-path written in the command apart, the root of `deno install -g` behind
-`--root` written with backslashes, which is tested for `bin` at its end
-before it is in that form, the block of milestone 12 in `docs/defects.md`
-"under Windows the install guard tests the root of deno install -g for bin
-at its end before the path is in the one form, so that a root written with
-backslashes is read as bin under itself"; so
-an answer in the form of Windows is an absolute path there, a path that
-opens with a drive letter and a colon lies outside the project unless under
-its directory, the folder of a global `npm` is the prefix itself, and
-`GOPATH` gives its first folder by the semicolon. Measured that day on
-windows-latest with the installers themselves, by a workflow of its own,
-that entry. On macOS, Linux and Alpine a path stays as it is written, a
-drive letter and a colon opening a relative one. What stays blocked as not
-read under every answer: a system package manager, which owns no directory of its
-own since each package decides, and needs root anyway; a version manager, by
-**Runtimes are not a kind the permission may cover** above — `volta` and
-`fnm` among them since 12 October 2026, `volta install node@22` setting the
-default Node version under `$VOLTA_HOME`, docs.volta.sh, and `fnm` "a fast
-and simple Node.js version manager", its README; `conda install`, whose
-package lands in whichever environment is active, "into the currently-active
-environment", docs.conda.io, which is not in the command; `nix profile
-install`, an alias of `nix profile add`, whose profile under
-`$XDG_STATE_HOME/nix/profiles` reaches the PATH through a link this guard does
-not read, NixOS/nix, `src/nix/profile-add.md` and `profile.md`; a bare `pip`
-or `pip3`, which names no interpreter, so which Python it installs for is not
-in the command, `python -m pip` being the vendor's own form for saying it; a
-config file setting `install.root` for cargo; a `pip` or `gem` option that
-moves the destination, and since 12 October 2026 `PIP_TARGET`, `PIP_PREFIX`
-and `PIP_ROOT` before the command, which move it as the options do; and a
-`make install` whose line names none. Read with their destination since 12
-October 2026, finding 8 of the roadmap entry of 9 October 2026 built: `deno
-install -g`, "Executables are placed in the `bin` subdirectory of the
+global directory, and creates the directory a handed-over `PIPX_BIN_DIR` names,
+measured on 12 October 2026 with pipx 1.17.6 — `UV_TOOL_BIN_DIR` for `uv tool`
+(docs.astral.sh/uv/reference/environment), `CARGO_INSTALL_ROOT` and
+`CARGO_HOME` for `cargo` (the Cargo book, "Environment variables"), read before
+this hook's own environment; each read on 12 October 2026 at the stand the
+roadmap entry "The command reader: every hook reads its input through one
+program…" names; `brew` documents none, `yarn` none for its prefix, and
+`--prefix` on `npm` and on `yarn global` and `--root` on `cargo` are taken as
+written. A value inside the project opens nothing under any answer; a value
+this guard cannot read, another variable in it, is a destination it cannot
+read, a block. Every resolution runs in the hook's own process and on its PATH,
+which is the PATH of the process that started the harness and not the tool
+shell's — measured on 29 September 2026, the two differ on this machine by the
+plugin directories the harness appends to the shell and by nothing else, and a
+harness started from an editor rather than a terminal can carry
+`/usr/bin:/bin:/usr/sbin:/sbin` — so a route not found there, one answering
+nothing (`pnpm bin -g` prints nothing and exits 0 where `PNPM_HOME` is not in
+the environment, and `PNPM_HOME` is what `pnpm setup` writes into the shell's
+rc file, so a harness started before that, or from an editor, carries it in
+neither its own process nor the hook's; `bun pm bin -g` exits 1 with nothing on
+stdout until something has been installed globally, on bun 1.4.2) or one
+answering no absolute path is not read, and not read is a block, never a pass.
+A route whose command writes its program with a path is asked only where that
+path is, character for character, the one the hook's PATH finds for the
+program, a `~` or `$HOME` at its opening expanded, and then as the one written
+bare is; every other path is asked nothing, and so is every route where the
+command sets PATH before its program in one of the forms read, by an assignment
+before the command, behind `env` as well, with `export` earlier in the same
+string, or on a line that is `PATH=` alone, which is a block; what is to be
+read beyond those forms the block of milestone 12 in `docs/defects.md` on PATH
+set in other forms says; the interpreter of a `python -m pip` goes by the same
+rule, and `bin/devloop-tool-state` asks an installer by it. An answer is read
+without a carriage return at its end, which a command substitution leaves
+there, `gem environment` printing its lines with CRLF under Windows. And under
+Windows, where `uname -s` opens with MINGW, MSYS or CYGWIN, a folder is read as
+the folder it names in whatever form it is written — `C:\x\y`, `C:/x/y`,
+`c:\x\y` and `/c/x/y` one folder, held in the last form, the one Git Bash gives
+a path in itself, by text alone and with no call of `cygpath` — in the answer
+of a route, in a variable before the command, in a place of the record, in a
+path written in the command and in the directories the hook is given, one path
+written in the command apart, the root of `deno install -g` behind `--root`
+written with backslashes, which is tested for `bin` at its end before it is in
+that form, the block of milestone 12 in `docs/defects.md` "under Windows the
+install guard tests the root of deno install -g for bin at its end before the
+path is in the one form, so that a root written with backslashes is read as bin
+under itself"; so an answer in the form of Windows is an absolute path there, a
+path that opens with a drive letter and a colon lies outside the project unless
+under its directory, the folder of a global `npm` is the prefix itself, and
+`GOPATH` gives its first folder by the semicolon. Measured on 26 November 2026
+on windows-latest with the installers themselves, by a workflow of its own, the
+roadmap entry "The guard reads a folder of Windows and asks only the installer
+on PATH". On macOS, Linux and Alpine a path stays as it is written, a drive
+letter and a colon opening a relative one. What stays blocked as not read under
+every answer: a system package manager, which owns no directory of its own
+since each package decides, and needs root anyway; a version manager, by
+**Runtimes are not a kind the permission may cover** above — `volta` and `fnm`
+among them, `volta install node@22` setting the default Node version under
+`$VOLTA_HOME`, docs.volta.sh, and `fnm` "a fast and simple Node.js version
+manager", its README; `conda install`, whose package lands in whichever
+environment is active, "into the currently-active environment", docs.conda.io,
+which is not in the command; `nix profile install`, an alias of `nix profile
+add`, whose profile under `$XDG_STATE_HOME/nix/profiles` reaches the PATH
+through a link this guard does not read, NixOS/nix, `src/nix/profile-add.md`
+and `profile.md`; a bare `pip` or `pip3`, which names no interpreter, so which
+Python it installs for is not in the command, `python -m pip` being the
+vendor's own form for saying it; a config file setting `install.root` for
+cargo; a `pip` or `gem` option that moves the destination, and `PIP_TARGET`,
+`PIP_PREFIX` and `PIP_ROOT` before the command, which move it as the options
+do; and a `make install` whose line names none. Read with their destination:
+`deno install -g`, "Executables are placed in the `bin` subdirectory of the
 installation root", `--root`, `DENO_INSTALL_ROOT` or `$HOME/.deno` in that
-order, denoland/docs, `runtime/reference/cli/install.md`; `dotnet tool
-install -g`, `$HOME/.dotnet/tools` on Linux and macOS, or `--tool-path` as
-written, and a local tool without either not read, dotnet/docs,
-`docs/core/tools/dotnet-tool-install.md`; `gh extension install`, the
-directory `extensions` under gh's data directory, `$XDG_DATA_HOME/gh` or
+order, denoland/docs, `runtime/reference/cli/install.md`; `dotnet tool install
+-g`, `$HOME/.dotnet/tools` on Linux and macOS, or `--tool-path` as written, and
+a local tool without either not read, dotnet/docs,
+`docs/core/tools/dotnet-tool-install.md`; `gh extension install`, the directory
+`extensions` under gh's data directory, `$XDG_DATA_HOME/gh` or
 `~/.local/share/gh`, cli/cli `pkg/cmd/extension/manager.go` and cli/go-gh
-`pkg/config/config.go`; `pkgx install` and `pkgm install`, `/usr/local`,
-"fully installs pkgx packages to `/usr/local/`", pkgxdev/pkgx README — none
-of the four a route the record names, so each is held against the places;
-and `npm` in every spelling it reads as a global install, finding 6: the
-aliases `in`, `ins`, `inst`, `insta`, `instal`, `isnt`, `isnta`, `isntal`
-and `isntall` beside `install`, `i` and `add`, `-g` anywhere among the
-options or inside a cluster of short ones, `--global`, `--location=global`,
-`-L global`, and `npm_config_global` or `npm_config_location` before the
-command — not `--glob`, which npm 11.12.1 answers "Unknown cli config" and
-reads as nothing, measured on 12 October 2026 with `npm prefix --glob`; and
-since 21 October 2026 the abbreviations that at least one of npm 10.9.4,
-11.12.1 and 12.2.0 reads as global, measured with `npm prefix` on Linux on
-21 October 2026 and on this Mac the same day under 11.12.1, the roadmap entry
-of that date on milestone 3, part 3 — `--g`, `--gl`, `--g=true`, `--gl=true`,
-and `--locat`, `--locati`, `--locatio` with `=global` or `global` behind
-them — and not `--glo`, `--globa`, `--loc=global`, `--loca=global`,
-`--l=global` or `--g=false`, which none of the three reads as global, 12.2.0
-refusing `--glo`, `--glob` and `--globa` and 11.12.1 installing into the
-project under all seven. A pip
-inside the project passes without the record being read, as anything landing
-inside the repository does: a pip or an interpreter named by a path inside
-the project, a bare one after `source` or `.` on the project's own
-`bin/activate` earlier in the same command, and `uv pip` where a `.venv`
-stands inside the project from the directory the command runs in upward; what
-an earlier command activated, or the shell's own configuration put on PATH,
-is not in the string and stays blocked, and the block says so. `cargo add`,
-which writes the project's manifest, no longer fires. `sudo` and a script
-piped from the network into a shell stay blocked under every answer, and
-since 8 October 2026 so do a branded browser Playwright would install at the
+`pkg/config/config.go`; `pkgx install` and `pkgm install`, `/usr/local`, "fully
+installs pkgx packages to `/usr/local/`", pkgxdev/pkgx README — none of the
+four a route the record names, so each is held against the places; and `npm` in
+every spelling it reads as a global install: the aliases `in`, `ins`, `inst`,
+`insta`, `instal`, `isnt`, `isnta`, `isntal` and `isntall` beside `install`,
+`i` and `add`, `-g` anywhere among the options or inside a cluster of short
+ones, `--global`, `--location=global`, `-L global`, and `npm_config_global` or
+`npm_config_location` before the command — not `--glob`, which npm 11.12.1
+answers "Unknown cli config" and reads as nothing, measured on 12 October 2026
+with `npm prefix --glob`; and the abbreviations that at least one of npm
+10.9.4, 11.12.1 and 12.2.0 reads as global, measured with `npm prefix` on Linux
+on 21 October 2026 and on this Mac the same day under 11.12.1 — `--g`, `--gl`,
+`--g=true`, `--gl=true`, and `--locat`, `--locati`, `--locatio` with `=global`
+or `global` behind them — and not `--glo`, `--globa`, `--loc=global`,
+`--loca=global`, `--l=global` or `--g=false`, which none of the three reads as
+global, 12.2.0 refusing `--glo`, `--glob` and `--globa` and 11.12.1 installing
+into the project under all seven. A pip inside the project passes without the
+record being read, as anything landing inside the repository does: a pip or an
+interpreter named by a path inside the project, a bare one after `source` or
+`.` on the project's own `bin/activate` earlier in the same command, and `uv
+pip` where a `.venv` stands inside the project from the directory the command
+runs in upward; what an earlier command activated, or the shell's own
+configuration put on PATH, is not in the string and stays blocked, and the
+block says so. `cargo add`, which writes the project's manifest, does not fire.
+`sudo` and a script piped from the network into a shell stay blocked under
+every answer, and so do a branded browser Playwright would install at the
 system's own location — `chrome`, `msedge` and their channels, in any form of
 `playwright install` — and the system packages `install-deps`, `install
 --with-deps` and Puppeteer's `--install-deps` would install, each with its own
 cause, checked after `sudo` and the piped script and before the places. What a
-yes passes that the question does not mean: through a package
-manager the guard sees the verb and not what is installed, so `brew install
-node` passes as `brew install shellcheck` does, and that is a rule on the run,
-written in `build-work` step 3 point 7, and not a wall. Since 8 October 2026
-three more things, by the ruling below on the commands that fetch and run a
-tool and by the decision on a moved location: `brew exec`, `brew bundle` and
-`pn add -g` pass without their destination being held against the places,
-although each installs — `brew bundle` everything a `Brewfile` names, through
-`go`, `cargo`, `npm` and `uv` as well, by the extensions under
-`Library/Homebrew/bundle/extensions/` — because the guard reads those forms by
-name alone; `pnx node@22` and `uvx python@3.12` fetch a runtime, as `brew
-install node` does, and the rule on `brew install node` holds for them, said
-in `shared/fetch-and-run.md`; and, until 12 October 2026, a browser download
-moved by a setting of the vendor — `PLAYWRIGHT_BROWSERS_PATH`,
-`CYPRESS_CACHE_FOLDER`, `PUPPETEER_CACHE_DIR`, the vendors' configuration
-files, `XDG_CACHE_HOME` on Linux — to a place the record does not name
-passed under a yes, since the guard held the download against the vendor's
-default and read no such setting; since that day a variable before the
-command is read and held against the places, a setting in a file still not,
-the decision of 8 October 2026 below as revised. Since 12 October 2026 as
-well `nix run`, `nix shell` and `nix env shell` are read as `uvx` is, by
-name alone, defect 11 of the roadmap entry on the first closing run of
-milestone 3.
+yes passes that the question does not mean: through a package manager the guard
+sees the verb and not what is installed, so `brew install node` passes as `brew
+install shellcheck` does, and that is a rule on the run, written in
+`build-work` step 3 point 7, and not a wall. Three more things, by the ruling
+below on the commands that fetch and run a tool and by the decision on a moved
+location: `brew exec`, `brew bundle` and `pn add -g` pass without their
+destination being held against the places, although each installs — `brew
+bundle` everything a `Brewfile` names, through `go`, `cargo`, `npm` and `uv` as
+well, by the extensions under `Library/Homebrew/bundle/extensions/` — because
+the guard reads those forms by name alone; `pnx node@22` and `uvx python@3.12`
+fetch a runtime, as `brew install node` does, and the rule on `brew install
+node` holds for them, said in `shared/fetch-and-run.md`; and a browser download
+moved by a setting in a file of the vendor to a place the record does not name
+passes under a yes, since the guard holds the download against the vendor's
+default, or against a variable before the command that moves it —
+`PLAYWRIGHT_BROWSERS_PATH`, `CYPRESS_CACHE_FOLDER`, `PUPPETEER_CACHE_DIR`,
+`XDG_CACHE_HOME` on Linux —, and reads no file of the vendor. `nix run`, `nix
+shell` and `nix env shell` are read as `uvx` is, by name alone.
 
 **A refusal of auto mode on an install is recorded by the install guard,
 since 22 October 2026, and asked about at the next start with `--auto`.**
