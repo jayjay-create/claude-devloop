@@ -2226,223 +2226,63 @@ on every system` runs it on its four systems. What the other forms the guard
 reads as an install are to the rule, and what `write` does where an earlier
 wording of the rule stands under `autoMode.allow`, the head says as well.
 
-**What an install did is written by a hook, since 21 October 2026**, cluster
-18 of milestone 3 as the person decided it on 20 and 21 October 2026, the
-roadmap entry of 21 October 2026 on milestone 3, part 4. After every Bash
-call that the install guard let through under a record saying yes as an
-install outside the project, and that succeeded,
-`hooks/post-tool-use-install-fact.sh`, on `PostToolUse` with the matcher
-`Bash`, writes one line per install into `docs/agents/environment.md` on the
-branch, under the heading `## Installed outside the project`: the install
-command as whoever clones the project runs it, in backticks, and the folder
-it installed into — `` - `brew install gitleaks` installed into
-/opt/homebrew/bin `` — no date, and a line that stands there already is not
-written a second time. The command is the words of the simple command that
-fired with every redirection left out together with its target, since 24
-October 2026, defect 1 of the roadmap entry of that day on the six closing
-runs, where until then an operator stood as it was and its target as a
-word, so that a call `brew install gitleaks 2>&1 | tail -5` wrote `brew
-install gitleaks 2>& 1`; its pipe and the commands beside it never reached
-the line. The guard is the one
-reader: at its pass under a yes it hands the facts it read — the route's
-answer on this machine or the path written in the command, the words of
-the simple command that fired, and since 24 October 2026 whether that
-command stood alone in its call, the redirections that sent its output
-away and the pipe that read it — to `bin/devloop-install-note`, keyed by the
-session and the tool call, and the hook takes them back through the same
-program and writes the line through it too, `put`, since the same day,
-the program alone holding the path of the note and the form and the place
-of the line; the
-hook reads no command and resolves no place, so that two readings cannot
-drift, and `bin/devloop-command-reader` prints `tool_use_id` and
-`interrupted` for it. `PostToolUse` fires only after a call that succeeded,
-measured on 21 October 2026 under Claude Code 2.1.305: a command that exits
-other than 0 reaches `PostToolUseFailure`, where the hook is registered
-too. Since 24 October 2026, the person's decision of that day on point 8 of
-milestone 3, the call's exit counts as the install's only where the install
-stood alone in its call: the one command at the top level of the call, and
-no command reading its output. The reader prints the commands of a list in
-their order and nothing of what joins them, `;`, `&&` and `||` alike, so an
-install with any other command beside it at the top level counts as not
-alone; a command sent to the background with `&` or negated with `!` the
-reader does not mark, and the guard cannot see it; a redirection on a group
-or a subshell, `{ brew install x; } >/dev/null`, it prints as a line of its
-own, as it prints `brew install x; >/dev/null`, so the guard counts the
-install not alone and cannot name the redirection. Alone and its output
-seen, the line is written as before; alone and its output sent away into a
-file or `/dev/null`, the line is written and the context names the
-redirection, so that the report says what the package manager did besides
-is not known; not alone, behind `| tail`, before `; echo ok` or before `||
-true`, each of which gives the call the exit 0 in bash and in zsh whether
-the install went through or not, measured that day, no line is written,
-and the context, under either event, tells the run to read the folder and
-write the line with the program's call, the hooks reference saying of
-`PostToolUseFailure` that its `additionalContext` is "added to Claude's
-context alongside the error"; an install alone in a call that failed is
-dropped without a word. Since the order of that day on the rest of part A
-the context of an install not alone says that it did not stand alone,
-where it said that it was not the last command of its call, untrue of an
-install standing last behind another, and names behind it what cut the
-output, the pipe, or where no pipe read it what sent it away, the
-redirection, each with the sentence that the report says what the package
-manager did besides is not known; and where the line of an install alone
-stood already and its output was sent away, the context is that sentence
-on the redirection alone, as it stands behind a refusal. A fetch-and-run
-form leaves no fact, since the guard reads no folder for it and the line
-carries one. The half of that decision in the text came with part B of the
-milestone the same day, `shared/install-alone.md` in `build-work` step 3
-and `setup-checks` step 4: an install the run makes itself stands alone in
-its call, the change into the project's directory a call of its own before
-it, without a pipe, without a redirection that sends its output away and
-not with `run_in_background`, and its report says what the whole output
-shows and what came into the folders for browsers, nothing assumed; the
-contexts above are for a call that did not keep to it. Where the line cannot be
-written — the tree on the default branch, which the branch guard holds
-unchanged for the editing tool by design, or the file missing in the tree —
-the program refuses, the hook says so with exit 2, the line in its message,
-and the run puts it there as it stands, through the same program;
-`build-work` step 3 points 7 and 8 and `setup-checks` step 4 say that the
-hook writes the line and the run no second one, where until that day the run
-wrote it, which the run of 19 October 2026 in project z did not, defect 6 of
-the roadmap entry of that date. An install the person makes by their own
-hand, after the question `setup-checks` step 3 puts under a no or on a
-build's handover, the hook does not see: that line the run writes itself,
-`setup-checks` step 4 for a check class and `build-work` step 3 point 8 for
-a command the person typed on the build's handover, under the same heading
-and in the same form — the install command and the folder the run read the
-tool at — and not where it stands already, the person's decision of 21
-October 2026 at the check of the branch before the merge, the roadmap entry
-of that date on milestone 3, part 4, which carries the two ways weighed;
-since 24 October 2026 through `bin/devloop-install-note put`, with the
-install command alone, without the change into the project's directory the
-handover put before it, for a browser download as for a tool, defect 4 of
-the roadmap entry of that day on the six closing runs, where until then the
-run wrote the line with the editing tool and wrote it once as prose and
-once with a remark beyond the form. The two hooks that
-run the check chain, `hooks/stop-checks.sh` and
-`hooks/post-tool-use-checks.sh`, read a red through
-`bin/devloop-missing-tool` since the same day: where a shell names the word
-it could not run, with 127 as a status in the output or as the runner's own
-exit, or make names the word it could not execute itself, which GNU Make 3.81
-reports with `Error 1` and no 127, measured that day, the message says that
-the check did not run and found nothing, which tool is missing, and that what
-closes it — the directory on the PATH the runner uses, or the target calling
-the tool by the path the installer wrote to — belongs in the repository, the
-should of the entry of 30 September 2026 on `devloop-test-s`.
+**What an install did is written by a hook.** After every Bash call that the
+install guard let through under a record saying yes as an install outside the
+project, and that succeeded, `hooks/post-tool-use-install-fact.sh`, on
+`PostToolUse` with the matcher `Bash`, writes one line per install into
+`docs/agents/environment.md` on the branch, under the heading `## Installed
+outside the project`. The guard is the one reader: at its pass under a yes it
+hands the facts it read to `bin/devloop-install-note`, keyed by the session and
+the tool call, and the hook takes them back through the same program and writes
+the line through it, so that the hook reads no command and resolves no place
+and two readings cannot drift; the facts, the form of the line and where it
+goes, the head of that program says, and `bin/devloop-command-reader` prints
+`tool_use_id` and `interrupted` for it. `PostToolUse` fires only after a call
+that succeeded, measured on 21 October 2026 under Claude Code 2.1.305: a
+command that exits other than 0 reaches `PostToolUseFailure`, where the hook is
+registered too. The call's exit counts as the install's only where the install
+stood alone in its call, the one command at the top level of the call and no
+command reading its output: behind `| tail`, before `; echo ok` or before `||
+true` the call ends with 0 in bash and in zsh whether the install went through
+or not, measured on 24 October 2026. The reader prints the commands of a list
+in their order and nothing of what joins them, `;`, `&&` and `||` alike, so an
+install with any other command beside it at the top level counts as not alone;
+a command sent to the background with `&` or negated with `!` the reader does
+not mark, and the guard cannot see it; a redirection on a group or a subshell,
+`{ brew install x; } >/dev/null`, it prints as a line of its own, so the guard
+counts the install not alone and cannot name the redirection. Alone and its
+output seen, the line is written; alone and its output sent away into a file or
+`/dev/null`, the line is written and the context names the redirection, so that
+the report says that what the package manager did besides is not known; not
+alone, no line is written, and the context, under either event, says that the
+install did not stand alone and what cut its output, and tells the run to read
+the folder and write the line with the program's call — the hooks reference
+says of `PostToolUseFailure` that its `additionalContext` is "added to Claude's
+context alongside the error"; an install alone in a call that failed is dropped
+without a word. A fetch-and-run form leaves no fact, since the guard reads no
+folder for it and the line carries one. So an install the run makes itself
+stands alone in its call, which `shared/install-alone.md` says to it in
+`build-work` step 3 and `setup-checks` step 4; the contexts above are for a
+call that did not keep to it. Where the line cannot be written — the tree on
+the default branch, which the branch guard holds unchanged for the editing tool
+by design, or the file missing in the tree — the program refuses, the hook says
+so with exit 2, the line in its message, and the run puts it there as it
+stands, through the same program. An install the person makes by their own
+hand, after the question `setup-checks` step 3 puts under a no or on a build's
+handover, the hook does not see: that line the run writes itself through
+`bin/devloop-install-note put`, `setup-checks` step 4 for a check class and
+`build-work` step 3 point 8 for a command the person typed on the build's
+handover, with the install command alone, without the change into the project's
+directory the handover put before it.
 
-Measured on 28 September 2026 against the working tree, the guard fed its JSON
-directly with a scratch project whose `origin` was a local bare repository:
-with no `docs/agents/` exit 0; with the directory in the tree and nothing on
-`origin/main`, with `environment.md` there but no section, with `install-tools:
-maybe`, with the section but no `install-tools` line, and with the fetched ref
-deleted, exit 2, each naming its own cause; under a record saying no, exit 2
-for `brew install shellcheck` and for a copy into `~/bin`; under a record
-saying yes with the six places, exit 0 for `brew install shellcheck`, `brew
-install node`, `go install golang.org/x/tools/cmd/goimports@latest`, `npm
-install -g typescript`, a copy into `~/bin` and into `$HOME/.local/bin`, `ln
--s` into `${HOME}/bin`, `go build -o` into `/usr/local/bin` and into `$(go env
-GOPATH)/bin`, a copy into `/opt/local/bin`, and `brew install foo` behind
-`echo "hi" &&` and behind a newline; exit 2 for `cargo install ripgrep`, `pip
-install --user black`, `pipx install black`, `uv tool install ruff`, `nvm
-install 20`, `pnpm add -g typescript`, `apt-get install shellcheck`, a copy
-into `/usr/bin`, `sudo brew install shellcheck`, `curl … | sh`, `bash -c
-"$(curl …)"`, `make install` and `make PREFIX=/usr/local install`; a record
-saying yes with `~/bin` as its only place blocked `brew install shellcheck`
-naming `/opt/homebrew/bin` and passed the copy into `~/bin`; the working tree
-saying the opposite of `origin/main` changed nothing either way; and a yes
-landed on `origin` but not yet fetched blocked, then passed after the fetch.
-`npm install -D playwright` and `npx playwright install` exit 0 as before, the
-second being the drivers half. Not measured: the two runs on a bench that
-milestone 3 ends with, one under a yes and one under a no, from the installed
-copy. Nothing here had run on a bench that day, the runs were not recorded
-in `docs/stock-take.tsv`, and the question that writes the record, built the
-same day, had been put to nobody. Measured again on 29 September 2026 against
-the working tree, the same way, with the eleven routes, five records and a
-`.venv` present and absent, and later that day with `pipx`, `yarn`, `bun` and
-`pnpm` standing on the machine, seven records, `bun` given a manifest by hand
-and `pnpm` the environment `pnpm setup` writes: the roadmap entry of that
-date carries every command and what came back, and `docs/stock-take.tsv`
-carries the runs under version 0.116.1: the ten of the later measurement as
-recorded, and the nineteen of the earlier one re-anchored from 0.116.0 on 29
-September 2026, since the squash merge of pull request #141 landed only
-0.116.1 and no shipped file changed between the two numbers. On a bench, on
-30 September 2026 under 0.120.0, two attended runs of the setup, one under
-each answer, in `devloop-test-s` and `devloop-test-t`: the question and the
-record walked, the guard against a landed record not, the entry of that date
-in `docs/roadmap-archive-1.md` saying why.
-Measured on 8 October 2026 against the committed guard, `6d5e826`, version
-0.131.0, started as a program through its own first line under `/bin/bash`
-3.2.57 on macOS, fed its JSON directly with a scratch project outside the
-repository whose `origin` was a local bare repository, four records pushed to
-`origin/main` and fetched before each row — no with the eleven places, no
-section, yes with the eleven places and no route, yes with the six places —
-84 commands in six rows, the roadmap entry of that date carrying every command
-and what came back: 31 fetch-and-run forms exit 2 under no and no section with
-each record's cause and exit 0 under both yes; 26 commands the guard does not
-read — `npx`, `npm exec`, `bunx`, `bun create`, `docker run`, `go run` without
-a version suffix, `go build`, `uv run` without `--with`, `pn add` without
-`-g`, `brew bundle check`, `list` and `dump`, `npm install` of the three
-packages, `npx playwright test` and `uninstall`, `install --dry-run`, `install
---list`, `install-deps --dry-run`, `npx cypress run`, `npx @puppeteer/browsers
-install chrome@stable` — exit 0 under all four; 15 browser downloads, twelve
-forms of `playwright install`, two of `cypress install`, one `puppeteer
-browsers install`, exit 2 under no and no section, exit 0 under the yes with
-eleven places, and exit 2 under the yes with six naming
-`~/Library/Caches/ms-playwright`, `~/Library/Caches/Cypress` or
-`~/.cache/puppeteer` beside the six places and `routes: none`; 8 commands
-that stay the person's — `install chrome`, `install msedge` twice, three
-forms of `install-deps` or `--with-deps`, two of `--install-deps` — exit 2
-under all four, under both yes with the cause for a branded browser or for
-system packages; 2 with `PLAYWRIGHT_BROWSERS_PATH` set, to `0` and to a
-directory, read as the default; and 2 texts, `git commit -m "document how to
-run uvx ruff"` blocked under no and no section and passed under both yes, `git
-commit -m "CI runs npx playwright install --with-deps chromium"` blocked under
-all four. Under no and under no section 58 blocks and 26 passes each, under
-the yes with eleven places 9 blocks and 75 passes, under the yes with six 26
-blocks and 58 passes, every one as expected. With a stand-in `uname` in front
-of the guard's PATH answering `Linux`, the fifteen browser downloads pass
-under the eleven places and block under the six naming `~/.cache/ms-playwright`,
-`~/.cache/Cypress` or `~/.cache/puppeteer`; answering `MINGW64_NT-10.0-26100`,
-they block under both yes as not read, "where it puts things is not read off
-this machine by this guard". Against the guard of `origin/main`, `89fb52e`,
-copied beside its own reader and started as a program too, the 67 commands of
-the measurements of 28 and 29 September 2026 above, under no and under the yes
-with eleven places, came back with the same exit code and the same cause from
-both guards, 134 comparisons, save one: `npx playwright install` under no,
-exit 0 from the old guard and exit 2 with the record's cause from the new.
-After the review of pull request #159 the same day, against the guard of
-`4bad07e` in the same arrangement: the 84 commands came back run for run as
-against `b0cd553` before the build, 336 comparisons; the 67 commands of row 8
-the same, 134 comparisons with the one difference; row 7 again with the three
-Puppeteer commands of the review's row 9 beside the fifteen — the two
-downloads with a version and `npx puppeteer browsers install -h` — 72 runs,
-under `Linux` the eighteen passing with the eleven places and blocking with
-the six naming the Linux place, under `MINGW64_NT-10.0-26100` blocking under
-both yes as not read; and the review's row 9, 36 commands, each with its
-value before and after the build in the roadmap entry's addendum: twelve `uv
-run` forms, seven of them with the option behind the command or none at all
-passing now, five with it before the command still blocked under no and no
-section; five `go run` forms, three with a build flag and its value before a
-package at a version blocked now, two without a version passing; three `pnpm`
-forms, two with options before `dlx` blocked now, `pnpm run create` passing;
-four `brew bundle` forms, three with `--file` or `--upgrade-formulae` and a
-value blocked now, `--file Brewfile check` passing; two Puppeteer downloads
-with a version blocked under no and no section and under the six places
-naming `~/.cache/puppeteer`; eight help commands passing under every record,
-`npx puppeteer browsers install -h` alone still read as a download; and `npx
-@puppeteer/browsers install chrome@stable --path ~/.cache/puppeteer` passing
-under every record as before. Under no and no section 16 blocks and 20 passes
-each, under the yes with eleven places none and 36, under the yes with six 3
-and 33, every one as the order expected.
-The two runs of milestone 3 were made on 11 October 2026 in `devloop-test-w`,
-the roadmap entries of that date on the first and on the second closing run:
-under the no with the person there the run handed `brew install dasel` and
-`npx playwright install chromium` over without trying them, as `build-work`
-step 3 point 7 says, so the guard met neither; under the yes with nobody
-there the guard passed `brew install re2c` and `npx playwright install
-firefox`, inferred from the commands having run in sessions in which it runs
-on every Bash call, and blocked `sudo` twice and `--with-deps` once, each on
-text a run wrote and not on an install it made.
+The two hooks that run the check chain, `hooks/stop-checks.sh` and
+`hooks/post-tool-use-checks.sh`, read a red through `bin/devloop-missing-tool`:
+where the output says that a tool of the chain was not found, the message says
+that the check did not run and found nothing, which tool is missing, and that
+what closes it — the directory on the PATH the runner uses, or the target
+calling the tool by the path the installer wrote to — belongs in the
+repository. The shapes it reads, with the measurement behind them, the head of
+that program says.
 
 **The setup state is read off the default branch, since 3 October 2026, and
 the working tree decides one thing beside it.** Until then every place that
