@@ -70,8 +70,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # instance, in Git Bash, or in a terminal and nothing more, with the request
 # to say here once it is through; a line that does not come, or one of
 # another form, is read as unknown. Every block leaves through the lines at
-# the end, so that the message stands once, with what was read filled in,
-# and the block's record in docs/stock-take.tsv stands on the one exit line.
+# the end, so that the message stands once, with what was read filled in.
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 cd "$PROJECT_DIR" 2>/dev/null || exit 0
