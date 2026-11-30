@@ -2284,212 +2284,141 @@ calling the tool by the path the installer wrote to — belongs in the
 repository. The shapes it reads, with the measurement behind them, the head of
 that program says.
 
-**The setup state is read off the default branch, since 3 October 2026, and
-the working tree decides one thing beside it.** Until then every place that
-asked whether a project was set up read `docs/agents/` in the working tree,
-and that directory is what the setup writes before it lands: a setup broken
-off after the write and before the merge counted as set up in the next
-session while the main branch held nothing. One program answers now,
-`bin/devloop-setup-state`, in the form of the install record's reader: off
-`refs/remotes/origin/<default>`, the default branch resolved as the branch
-guard resolves it and held to it by the check under "Before a handover, run
-these", never off the tree, every call afresh, nothing written. It prints, per
-file the setup writes under a fixed name — the five of `setup-project` step 6
-— whether it stands there, and per present file the version its marker
-carries or `none`; the task runner, `CLAUDE.md`, `.gitignore` and the two
-places `domain.md` points at have no fixed name a branch can be asked for, so
-they are not read. Since 16 October 2026 it prints as well a `set-aside:`
-line per change a run of devloop set aside at a fetch and has not brought
-back, read off `git stash list`, the one thing it reads off the working
-tree's repository and not off the ref, as its head says. With `--fetch` it fetches first, and a fetch that fails or
-does not answer is said on its `fetch:` line while the state as last fetched
-is read; without the flag it says it reads that state, and the four skills
-that read with the flag say so to the person, in one text under
-`shared/fetch-failed.md` inserted at each, directly after the sentence that
-runs the program and before the one that acts on the answer, in the wording
-approved on 3 October 2026, so that the statement stands once and what
-follows from the state read stays each skill's own text. The places that act
-on the answer read with the flag — `start-work` step 1, `plan-work` and
-`untangle-idea` before their first write, `setup-project` before its refresh
-— and `hooks/session-start.sh` reads without it, so that no network is
-reached at the start of a session. The guards keep `[ -d "docs/agents" ] ||
-exit 0`: that test is what leaves the hooks of this plugin inert in a
-repository the workflow is not set up in, and a guard reading the branch
-instead would be silent through a first setup, where the run holds an
-unmerged pull request in step 8 of `setup-project` with "Never merge yourself"
-standing without a hook behind it. The status line has three states since
-the same day, and the directory in the tree is what tells the first two
-apart: every file on the branch, `set up`; some file there, or none and the
-directory in the tree, `set up in part` with the files by name; nothing there
-and no directory, `not set up here`. Where the branch cannot be read, the
-cause stands in place of the files and the directory alone decides. One
-thing stands recorded and not built, in the entry of 3 October 2026 in
-`docs/roadmap-archive-1.md`: a setup written and not landed, once the next run finds
-nothing on the branch, is `shared/cut-branch.md`'s third case, which
-switches to the branch and describes nothing further. The other thing that
-entry recorded — nothing in `setup-project` ordered a first setup to write
-the marker, the paragraph describing it standing under "Refreshing an
-existing setup", so that a project set up fresh read `none` until its first
-refresh, which `start-work` step 1 then made — is built since 16 October
-2026: step 6 of `setup-project` writes the marker, at a first setup and at
-a refresh alike, point 13 of part B of the roadmap entry of 12 October 2026.
+**The setup state is read off the default branch, and the working tree decides
+one thing beside it.** One program answers every place that asks whether a
+project is set up, `bin/devloop-setup-state`, off
+`refs/remotes/origin/<default>` and never off the tree, since the directory
+`docs/agents/` in the tree is what the setup writes before it lands; what it
+prints, which places read with `--fetch` and why the session start reads
+without it, its head says. The default branch is resolved as the branch guard
+resolves it and held to it by the check under "Before a handover, run these".
+The task runner, `CLAUDE.md`, `.gitignore` and the two places `domain.md`
+points at have no fixed name a branch can be asked for, so they are not read.
+The skills that read with `--fetch` say a fetch that failed to the person in
+one text, `shared/fetch-failed.md`, inserted at each directly after the
+sentence that runs the program and before the one that acts on the answer, so
+that the statement stands once and what follows from the state read stays each
+skill's own text. The guards keep `[ -d "docs/agents" ] || exit 0`: that test
+is what leaves the hooks of this plugin inert in a repository the workflow is
+not set up in, and a guard reading the branch instead would be silent through a
+first setup, where the run holds an unmerged pull request in step 8 of
+`setup-project` with "Never merge yourself" standing without a hook behind it.
+The status line of the session start has three states, and the directory in the
+tree is what tells a setup written and not landed from none: every file on the
+branch, `set up`; some file there, or none and the directory in the tree, `set
+up in part` with the files by name; nothing there and no directory, `not set up
+here`. Where the branch cannot be read, the cause stands in place of the files
+and the directory alone decides. A setup written and not landed, once the next
+run finds nothing on the branch, is `shared/cut-branch.md`'s third case, which
+switches to the branch and describes nothing further.
 
 **A named install command may enter the verb list, under two conditions, and
-only together with its destination.** Ruled on 28 September 2026, for how
-milestone 3 of `docs/plan.md` is built. The dated entry of 19 September 2026
-in `docs/roadmap-archive-1.md` measured `npx playwright install` passing this guard and
-filed it under the entry on a wrapper that downloads on first use, which
-refuses to catch the wrapper because that would mean guessing what a build
-command does. That refusal stands, and the entry stays as written: it holds
-for `./gradlew build`, for `mvnw`, and for `npm install puppeteer`, whose
+only together with its destination.** A wrapper that downloads on first use is
+not caught, because that would mean guessing what a build command does: that
+holds for `./gradlew build`, for `mvnw`, and for `npm install puppeteer`, whose
 named act is project-local and whose download is a side effect. It does not
-hold for a command that names the act itself. A name may enter the guard's
-verb list when both hold: the command names the act, an install subcommand —
-the shape of `brew install` and `nvm install`, and the verbs the list reads
-today, `install`, `add`, `use` and `tap`, stay what they are; and the vendor
-documents a destination outside the repository. `./gradlew build` fails the
-first, `npm install puppeteer` fails the first, `npx playwright install` and
-`npx cypress install` pass both. The difference holds in the command itself,
-which is what **A hook cannot see consent** below asks of any difference a
-guard leans on. And it is worth catching only together with that destination,
-read from the vendor and entered in the record's list of places, which is
-what the person's answer covers — the record carries the list, and the
-question, which named the kind of place a yes opens from 28 to 30 September
-2026, says since version 0.119.0 only that such programs land outside the
-project on this machine: the
-place list names bin directories and `/opt/`, and a browser is not a binary
-in one of them, so a catch without the destination produces a block under
-every answer, and the driver's destination never appears in what the person
-agreed to. Both or neither. This refines where one command is classified; the
-finding on wrappers is not overturned. Built on 8 October 2026, version
-0.131.0, the drivers half: `playwright install` in every form the vendor
-documents, `cypress install` and `puppeteer browsers install` stand in the
-guard, their destination the vendor's default for the system the guard runs
-on, and the five defaults stand in the record's list of places, eleven with
-the six; the roadmap entry of that date carries the vendors' pages and the
-measurement. Decided the same day, on where the vendor lets the download be
-moved: the guard looks for none of the vendor's settings — `PLAYWRIGHT_BROWSERS_PATH`,
-with `0` as well, `CYPRESS_CACHE_FOLDER` as a variable or in `.npmrc` and
-`package.json`, `PUPPETEER_CACHE_DIR` and Puppeteer's configuration files,
-`XDG_CACHE_HOME` on Linux, which Playwright and Cypress read — and always takes
-the default. Two of the vendors' own examples move the browsers into the
-project, `PLAYWRIGHT_BROWSERS_PATH=0` and the `cacheDirectory` example on
-pptr.dev under "Configuration", where a block is wrong; what the decision
-overlooks is a move to a place outside the project that the record does not
-name, which happens under a yes only, and that yes was given, by the
-question's words, for browsers landing outside the project on this machine
-without a place being promised; and the person's principle, written down in
-the roadmap entry of that date and a rule of this file since 12 October
-2026, "In doubt, a run with nobody there is not blocked" above. Revised on
-12 October 2026 for a variable in the command, point 4 of the order on the
-command reader: the guard reads `PLAYWRIGHT_BROWSERS_PATH`,
-`CYPRESS_CACHE_FOLDER` and `PUPPETEER_CACHE_DIR` before the command on every
-system, and `XDG_CACHE_HOME` on Linux alone for Playwright and Cypress, the
-system each vendor reads it on — microsoft/playwright
-`packages/playwright-core/src/server/registry/index.ts`,
+hold for a command that names the act itself. A name may enter the guard's verb
+list when both hold: the command names the act, an install subcommand — the
+shape of `brew install` and `nvm install`, and the verbs the list reads,
+`install`, `add`, `use` and `tap`, stay what they are; and the vendor documents
+a destination outside the repository. `./gradlew build` fails the first, `npm
+install puppeteer` fails the first, `npx playwright install` and `npx cypress
+install` pass both. The difference holds in the command itself, which is
+what **A hook cannot see consent** below asks of any difference a guard leans
+on. And it is worth catching only together with that destination, read from the
+vendor and entered in the record's list of places, which is what the person's
+answer covers: the place list names bin directories and `/opt/`, and a browser
+is not a binary in one of them, so a catch without the destination produces a
+block under every answer, and the driver's destination never appears in what
+the person agreed to. Both or neither.
+
+Where the vendor lets the download be moved, the guard reads
+`PLAYWRIGHT_BROWSERS_PATH`, `CYPRESS_CACHE_FOLDER` and `PUPPETEER_CACHE_DIR`
+before the command on every system, and `XDG_CACHE_HOME` on Linux alone for
+Playwright and Cypress, the system each vendor reads it on —
+microsoft/playwright `packages/playwright-core/src/server/registry/index.ts`,
 `computeDefaultCacheDirectory`; cypress-io/cypress `cli/lib/tasks/state.ts`
 through the package `cachedir`; puppeteer/puppeteer
 `docs/api/puppeteer.configuration.md`, "Can be overridden by
-`PUPPETEER_CACHE_DIR`", `os.homedir()` and no `XDG_CACHE_HOME` — a
-destination inside the project opening nothing under any answer,
-`PLAYWRIGHT_BROWSERS_PATH=0` among them, the vendor's `node_modules`, and
-every other held against the places of the record. A setting in a file of
-the vendor stays unread. One more move stood beside those, found in the
-review of pull request #159 the same day and not built until 21 October
-2026: `--path` on `@puppeteer/browsers install`, which moves the download
-from its default, the current directory, to the place written — `npx
-@puppeteer/browsers install chrome@stable --path ~/.cache/puppeteer`. Until
-that day the guard took the default here as it does with the settings above
-and read no `--path`, and the command passed under every answer, under a no
-too, because `@puppeteer/browsers install` was read for `--install-deps`
-alone and without it not at all; the roadmap entry of 8 October 2026 records
-it in its addendum. Since 21 October 2026, the roadmap entry of that date on
-milestone 3, part 3, by the decision of 20 October 2026 on cluster 14, the
-guard reads `--path`, attached with `=` or as the next word, as it reads a
-variable before the command: a place inside the project opens nothing under
-any answer, a place outside is held against the places of the record, under
-a no a block, and a place it cannot read — another variable in it, or a
-relative path where the command does not run inside the project — is a
-block as not read; without `--path` the command is read as before, its
-default unread. `puppeteer browsers install`, the `puppeteer` package's own
-form, defines no `--path`: its CLI is built with `allowCachePathOverride:
-false` (`packages/puppeteer/src/node/cli.ts` and `#definePathParameter` in
-`packages/browsers/src/CLI.ts`, read at `6fde1bd` on 21 October 2026), and
-its download lands in the cache directory the guard reads already. That
-last half does not hold as read on 23 October 2026: `#install` in
-`packages/browsers/src/CLI.ts` at `6fde1bd` takes `args.path ??
-this.#cachePath`, lines 643 and 667, whether or not the option is defined,
-no `.strict(` standing in the file, and yargs 17.7.3 puts a `--path` that no
-option defines into `args.path` and a repeated one into a list, measured
-that day with the copy in the cache of `npx`; the package asks for yargs 18,
-not measured. Until then the guard read no `--path` on that form, a defect
-the roadmap entry of 23 October 2026 on the audit records. Measured the same
-day under yargs 18.2.0, the one `@puppeteer/browsers` 3.2.6 brings, with
-`puppeteer` 25.16.0 and the vendor's `install()` replaced by one that prints
-what it is handed: a `--path` on `puppeteer browsers install` reaches the
-install as its directory, attached with `=` or as the next word, and several
-reach it as a list, under which the real install ends with a `TypeError`
-before it makes any directory. So since the second roadmap entry of that
-date the guard reads `--path` on that form as on `@puppeteer/browsers
-install`, the cache directory read only where none stands, and holds every
-`--path` of either form against the record, where until then it read the
-last one on `@puppeteer/browsers install` alone. What a
-false positive cost, after that decision and until 12
-October 2026: `PLAYWRIGHT_BROWSERS_PATH=0 npx playwright install` put the
-browsers inside `node_modules` and passed under a yes with the eleven
-places, the default being named; under a record of six places it was blocked
-naming `~/Library/Caches/ms-playwright`, which was wrong there; with the
-person there one handover, unattended the task, by "A guard's block, with
-nobody there" in `build-work`. And a text that quoted such a command, `git
-commit -m "CI runs npx playwright install --with-deps chromium"`, was blocked
-under every answer with the cause for system packages, a false positive on
-text of the kind measured on 6 September 2026 above, taken on knowingly as
-the guard's other forms were; with nobody there it cost the task. Since 12
-October 2026 both pass under every answer, the first landing inside the
-project and the second a quoted text, by the rule on the one program and the
-revision above. Places that
-changed when this was built, on 8 October 2026, and none of them on 28
-September 2026, when the tools half of milestone 3 was built and this, the
-drivers half, was not: the verb half and the place handling in
-`hooks/pre-tool-use-install-guard.sh`, the place list in
-`shared/install-record.md`, and the open item in `docs/plan.md`, "What `npx
-playwright install` lands outside the repository; not read from the vendor",
-which says since that day that it is closed.
+`PUPPETEER_CACHE_DIR`", `os.homedir()` and no `XDG_CACHE_HOME` — a destination
+inside the project opening nothing under any answer,
+`PLAYWRIGHT_BROWSERS_PATH=0` among them, the vendor's `node_modules`, and every
+other held against the places of the record. A setting in a file of the vendor
+stays unread — `CYPRESS_CACHE_FOLDER` in `.npmrc` and `package.json`,
+Puppeteer's configuration files — and the default is taken, by "In doubt, a run
+with nobody there is not blocked" above: two of the vendors' own examples move
+the browsers into the project, where a block is wrong, and what is overlooked
+is a move to a place outside the project that the record does not name, which
+happens under a yes only, and that yes was given, by the question's words, for
+browsers landing outside the project on this machine without a place being
+promised. The guard reads `--path` on `@puppeteer/browsers install`, which
+moves the download from its default, the current directory, to the place
+written, and on `puppeteer browsers install`, attached with `=` or as the next
+word, as it reads a variable before the command: a place inside the project
+opens nothing under any answer, a place outside is held against the places of
+the record, under a no a block, and a place it cannot read — another variable
+in it, or a relative path where the command does not run inside the project —
+is a block as not read; without `--path` the first form's default stays unread,
+and the second lands in the cache directory, which the guard reads only where
+no `--path` stands. Read at `6fde1bd` of puppeteer/puppeteer on 21 and 23
+October 2026: the CLI of the `puppeteer` package is built with
+`allowCachePathOverride: false` and defines no `--path`
+(`packages/puppeteer/src/node/cli.ts` and `#definePathParameter` in
+`packages/browsers/src/CLI.ts`), and `#install` in
+`packages/browsers/src/CLI.ts` takes `args.path ?? this.#cachePath`, lines 643
+and 667, whether or not the option is defined, no `.strict(` standing in the
+file. Measured on 23 October 2026 under yargs 18.2.0, the one
+`@puppeteer/browsers` 3.2.6 brings, with `puppeteer` 25.16.0 and the vendor's
+`install()` replaced by one that prints what it is handed: a `--path` on
+`puppeteer browsers install` reaches the install as its directory, attached
+with `=` or as the next word, and several reach it as a list, under which the
+real install ends with a `TypeError` before it makes any directory; so the
+guard holds every `--path` of either form against the record.
 
 **A command that fetches a tool and runs it without saying install enters the
-guard by name, and under a yes passes without its destination.** Ruled on 8
-October 2026, for how milestone 3 of `docs/plan.md` is finished. The ruling
+guard by name, and under a yes passes without its destination.** The ruling
 above admits a name under two conditions, the act named and the destination
-documented, and asks for both or neither, since a catch without the
-destination blocks under every answer. These forms name the act — they fetch,
-and each vendor says so — but most put the tool where no record names a
-place, so held against the places they would block under every answer, which
-"both or neither" rules out, and left out of the guard a no would not hold for
-them. So the guard reads them by name alone: under a record saying no or
-never written it blocks them with that record's cause, the one it names for
-that record today, and under a yes it passes them without reading where they
-land, the yes having been given for tools that land outside the project. The
-forms, each read from its vendor on 8 October 2026 at the commit the roadmap
-entry of that date names: `go run` whose package argument carries a version
-suffix — "If the package argument has a version suffix (like @latest or
-@v1.0.0), "go run" builds the program in module-aware mode, ignoring the
-go.mod file" (golang/go, `src/cmd/go/alldocs.go`); `uvx` and `uv tool run` —
-"Tools are installed into temporary, isolated environments when using uvx",
-"a virtual environment is stored in the uv cache directory" (astral-sh/uv,
-`docs/guides/tools.md`, `docs/concepts/tools.md`); `uv run` with `--with`,
-its short form `-w`, `--with-editable` or `--with-requirements` — "Run with
-the given packages installed" (`crates/uv-cli/src/lib.rs`, the options of
-`uv run`); `pipx run` — "downloads and runs a Python application in a
-one-time, temporary environment" (pypa/pipx,
-`docs/tutorial/run-applications.rst`); `pnpm dlx` with its aliases `pnpx` and
-`pnx`, and `pnpm create` — "Fetches a package from the registry without
-installing it as a dependency, hotloads it, and runs whatever default command
-binary it exposes" (pnpm/pnpm.io, `docs/cli/pnx.md`, `docs/cli/create.md`),
-and the same under `pn`, "a short alias for pnpm" (`docs/pnpm-cli.md`),
-together with `pn add`, `pn install` and `pn i` under `-g` or `--global`, the
-forms in which the guard reads a global install under `pnpm`; `yarn dlx` and
-`yarn create`, which runs `dlx` — "install a package within a temporary
-environment, and run its binary script" (yarnpkg/berry,
+documented, and asks for both or neither, since a catch without the destination
+blocks under every answer. These forms name the act — they fetch, and each
+vendor says so — but most put the tool where no record names a place, so held
+against the places they would block under every answer, which "both or neither"
+rules out, and left out of the guard a no would not hold for them. So the guard
+reads them by name alone: under a record saying no or never written it blocks
+them with that record's cause, and under a yes it passes them without reading
+where they land, the yes having been given for tools that land outside the
+project. For them the destination decides nothing: a no blocks them whatever it
+is, a yes passes them whatever it is, and the two forms that do install to a
+place the guard could read, `brew exec` and `pn add -g`, pass under a yes with
+the others and stand with the sentence "What a yes passes that the question
+does not mean" above, in this section. What the run does with such a form, and
+that a form the guard does not read counts all the same,
+`shared/fetch-and-run.md` says to it; under a yes the run is not asked to take
+an install command in the form's place, since an installed tool does not always
+stand on the PATH `make` runs its recipes in, "A tool can be installed and
+still not runnable" in the roadmap entry "The two runs milestone 3 ends with,
+both on 30 September 2026…".
+
+The forms, each read from its vendor on 8 October 2026 at the commit the
+roadmap entry "The install guard reads the commands that fetch a tool and run
+it without saying install…" names: `go run` whose package argument carries a
+version suffix — "If the package argument has a version suffix (like @latest or
+@v1.0.0), "go run" builds the program in module-aware mode, ignoring the go.mod
+file" (golang/go, `src/cmd/go/alldocs.go`); `uvx` and `uv tool run` — "Tools
+are installed into temporary, isolated environments when using uvx", "a virtual
+environment is stored in the uv cache directory" (astral-sh/uv,
+`docs/guides/tools.md`, `docs/concepts/tools.md`); `uv run` with `--with`, its
+short form `-w`, `--with-editable` or `--with-requirements` — "Run with the
+given packages installed" (`crates/uv-cli/src/lib.rs`, the options of `uv
+run`); `pipx run` — "downloads and runs a Python application in a one-time,
+temporary environment" (pypa/pipx, `docs/tutorial/run-applications.rst`); `pnpm
+dlx` with its aliases `pnpx` and `pnx`, and `pnpm create` — "Fetches a package
+from the registry without installing it as a dependency, hotloads it, and runs
+whatever default command binary it exposes" (pnpm/pnpm.io, `docs/cli/pnx.md`,
+`docs/cli/create.md`), and the same under `pn`, "a short alias for pnpm"
+(`docs/pnpm-cli.md`), together with `pn add`, `pn install` and `pn i` under
+`-g` or `--global`, the forms in which the guard reads a global install under
+`pnpm`; `yarn dlx` and `yarn create`, which runs `dlx` — "install a package
+within a temporary environment, and run its binary script" (yarnpkg/berry,
 `packages/plugin-dlx/sources/commands/dlx.ts`, `create.ts`); `gem exec` — "a
 shortcut to running `gem install` and then the executable", "not installed to
 the same gem path as user-installed gems" (rubygems/rubygems,
@@ -2498,87 +2427,51 @@ those comma-separated formulae if needed", "finds a formula that provides
 command, installs it if needed" (Homebrew/brew, `Library/Homebrew/cmd/exec.rb`,
 `exec.sh`); and `brew bundle` with no subcommand, `brew bundle install`, `brew
 bundle upgrade` — "Install and upgrade (by default) all dependencies from the
-`Brewfile`" (`Library/Homebrew/bundle/subcommand/install.rb`) — and every
-other subcommand of `brew bundle` with `--install` (`check.rb`, `exec.rb`,
-"Run `install` before"). How the options around these names are read, since
-the review of pull request #159 on the same day, each read from its vendor
-at the stand the roadmap entry's addendum names: `go run` may carry, before
-its package, options with a separate value where they are build flags that
-take one, or `-exec` — `-C`, `-p`, `-covermode`, `-coverpkg`, `-asmflags`,
-`-buildmode`, `-compiler`, `-gccgoflags`, `-gcflags`, `-installsuffix`,
-`-ldflags`, `-mod`, `-modfile`, `-overlay`, `-pgo`, `-pkgdir`, `-tags`,
-`-toolexec`, `-exec`, with one dash or two (golang/go, `src/flag/flag.go`,
-"-flag x // non-boolean flags only"; `src/cmd/go/alldocs.go`, "go run [build
-flags] [-exec xprog] package [arguments...]") — so that `go run -tags
-integration github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1 generate` is read,
-which until then passed; a value in quotes with spaces in it may end the
-reading, and the command then passes. `uv run` is read for `--with`, `-w`,
-`--with-editable` and `--with-requirements` among uv's own options before
-the command only, never behind it, where they belong to the command: `uv run
-gunicorn -w 4 app:app` passes, which until then was blocked. The command is
-the first word that is neither an option nor the value of one — uv's
-`ExternalCommand` with `external_subcommand`, the field `command` of
-`RunArgs` in `crates/uv-cli/src/lib.rs` — and before it may stand options
-without a separate value, an attached `=value` among them, and these with
-one: `-p` or `--python`, `--project`, `--directory`, `--package`, `--extra`,
-`--group`, `--only-group`, `--no-group`, `--env-file`, `--index`,
-`--default-index`, `-i` or `--index-url`, `--extra-index-url`, `-f` or
-`--find-links`, `--config-file`, `--cache-dir`, `--with`, `--with-editable`,
-`--with-requirements`, each a field of a type that is not `bool` in
-`RunArgs`, in `IndexArgs`, among the global options of `lib.rs` or in
-`crates/uv-cache/src/cli.rs`; `--` ends the options; an option with a
-separate value that is not in that list, or a short option with its value
-attached, `-whttpx`, ends the reading as well, and the command then passes,
-by the rule "In doubt, a run with nobody there is not blocked" above. `pnpm` and `pn` may carry options
-before `dlx` or `create`, `--package`, `--allow-build` and `-C` or `--dir`
-with a separate value (pnpm/pnpm.io, `versioned_docs/version-10.x/cli/dlx.md`,
-`pnpm-cli.md`) — so that `pnpm --package=@pnpm/meta-updater dlx meta-updater
---help` is read, which until then passed. `brew bundle` may carry `--file`,
-`--upgrade-formulae`, `--upgrade-formula` and `--jobs` with a separate value
-before and behind its subcommand (Homebrew/brew, `Library/Homebrew/cmd/bundle.rb`
-and `Library/Homebrew/bundle/subcommand/install.rb`, each a `flag` whose name
-ends on `=`, which `Library/Homebrew/cli/parser.rb` makes a required
-argument) — so that `brew bundle --file Brewfile` is read, which until then
-passed. Under a yes the run is not asked to take an install
-command in the form's place: an installed tool does not always stand on the
-PATH `make` runs its recipes in, measured on 4 October 2026, "A tool can be
-installed and still not runnable" in the roadmap entry of that date. Covered
-by the rule and not by the guard: `npx`, `npm exec`, `npm create` and `npm
-init` with a package, which "run a command from a local or remote npm
-package", the local one first (npm/cli, `docs/lib/content/commands/npm-exec.md`,
-`npm-init.md`), and `bunx`, `bun x` and `bun create`, which "checks for a
-locally installed package first, then falls back to auto-installing it"
-(oven-sh/bun, `docs/pm/bunx.mdx`, `docs/runtime/templating/create.mdx`) — the
-command does not say whether anything is fetched; `docker run`, which pulls
-an image into Docker's own store, "pulling the image if needed", and no place
-of a record (docker/cli, `docs/reference/commandline/container_run.md`); and
-every form standing in a file of the project — a `Makefile` target, a package
-script, the first line of a script — rather than in the command. Cargo and
-pip have no such form. The rule stands in `shared/fetch-and-run.md`, inserted
-into `build-work` step 3 after the backed-command text and into `setup-checks`
-step 3 after the paragraph on a tool landing outside: such a command counts
-as an install whether the guard sees it or not; where the record says no or
-was never written, the run hands over the command that installs the tool,
-backed as every handed-over install is, and asks no second permission for the
-form that fetches; under a yes it may run the form itself, backed as every
-command that fetches from outside; a runtime stays the person's under every
-answer, `pnx node@22` and `uvx python@3.12` fetching one. Where this stands
-to "both or neither": the ruling above is about a destination the vendor
-documents outside the repository, and these forms enter without one — not
-because the condition is dropped, but because for them the destination
-decides nothing: a no blocks them whatever it is, a yes passes them whatever
-it is, and the two forms that do install to a place the guard could read,
-`brew exec` and `pn add -g`, pass under a yes with the others and stand with
-the sentence "What a yes passes that the question does not mean" above, in
-this section. Defect 8 of the
-roadmap entry of 4 October 2026, `go run` of a module at a version in a
-`Makefile` target under a record saying no with a second question asked, is
-answered by this ruling otherwise than its should: no line enters the record
-and the question keeps its words, the guard reading the record's existing
-answer for these forms, and the shared text saying that they count as an
-install and that no second permission is asked; the `Makefile` case itself
-stays covered by the rule alone, the form standing in a file and not in the
-command.
+`Brewfile`" (`Library/Homebrew/bundle/subcommand/install.rb`) — and every other
+subcommand of `brew bundle` with `--install` (`check.rb`, `exec.rb`, "Run
+`install` before"). Covered by the rule and not by the guard: `npx`, `npm
+exec`, `npm create` and `npm init` with a package, which "run a command from a
+local or remote npm package", the local one first (npm/cli,
+`docs/lib/content/commands/npm-exec.md`, `npm-init.md`), and `bunx`, `bun x`
+and `bun create`, which "checks for a locally installed package first, then
+falls back to auto-installing it" (oven-sh/bun, `docs/pm/bunx.mdx`,
+`docs/runtime/templating/create.mdx`) — the command does not say whether
+anything is fetched; `docker run`, which pulls an image into Docker's own
+store, "pulling the image if needed", and no place of a record (docker/cli,
+`docs/reference/commandline/container_run.md`); and every form standing in a
+file of the project — a `Makefile` target, a package script, the first line of
+a script — rather than in the command. Cargo and pip have no such form.
+
+How the options around these names are read, each from its vendor at the stand
+the addendum of the same entry names: `go run` may carry, before its package,
+options with a separate value where they are build flags that take one, or
+`-exec` (golang/go, `src/flag/flag.go`, "-flag x // non-boolean flags only";
+`src/cmd/go/alldocs.go`, "go run [build flags] [-exec xprog] package
+[arguments...]"), so that `go run -tags integration
+github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1 generate` is read; a value in quotes
+with spaces in it may end the reading, and the command then passes. `uv run` is
+read for `--with`, `-w`, `--with-editable` and `--with-requirements` among uv's
+own options before the command only, never behind it, where they belong to the
+command: `uv run gunicorn -w 4 app:app` passes. The command is the first word
+that is neither an option nor the value of one — uv's `ExternalCommand` with
+`external_subcommand`, the field `command` of `RunArgs` in
+`crates/uv-cli/src/lib.rs` — and the options that take a separate value before
+it are the fields of a type that is not `bool` in `RunArgs`, in `IndexArgs`,
+among the global options of `lib.rs` or in `crates/uv-cache/src/cli.rs`; `--`
+ends the options; an option with a separate value that the guard does not list,
+or a short option with its value attached, `-whttpx`, ends the reading as well,
+and the command then passes, by the rule "In doubt, a run with nobody there is
+not blocked" above. `pnpm` and `pn` may carry options before `dlx` or `create`,
+`--package`, `--allow-build` and `-C` or `--dir` with a separate value
+(pnpm/pnpm.io, `versioned_docs/version-10.x/cli/dlx.md`, `pnpm-cli.md`), so
+that `pnpm --package=@pnpm/meta-updater dlx meta-updater --help` is read. `brew
+bundle` may carry `--file`, `--upgrade-formulae`, `--upgrade-formula` and
+`--jobs` with a separate value before and behind its subcommand (Homebrew/brew,
+`Library/Homebrew/cmd/bundle.rb` and
+`Library/Homebrew/bundle/subcommand/install.rb`, each a `flag` whose name ends
+on `=`, which `Library/Homebrew/cli/parser.rb` makes a required argument), so
+that `brew bundle --file Brewfile` is read. Which options the guard lists for
+each, its source says.
 
 **Arming auto-merge is allowed; merging is not — and `--auto` is not arming.**
 The guard blocks `gh pr merge` in every form. The one permitted path is the
