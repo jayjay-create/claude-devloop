@@ -76,8 +76,8 @@ whole: a `gh` command carries the repository, `--repo OWNER/REPO`, since `gh`
 resolves it from the directory it runs in, and a command that needs the
 project's directory carries the change into it before it, `cd <directory> &&
 <command>`. `shared/skill-name.md` carries the rule into every skill, with
-how the directory is written, and a hook that hands a command over builds
-its line by it.
+how the directory is written, and the message of a hook that has a command
+handed over holds to it.
 
 **An input typed into Claude Code is named whole as well.** Where a text to
 the person says how it goes on, it names what they type as they type it,
@@ -407,7 +407,7 @@ whether they have a direction in mind reads as not having listened. Both teach
 the user that their answers do not matter — which is how the real questions start getting waved
 through. Before asking, name what the other answer would actually change. If
 nothing, say what you are about to do and do it. `shared/how-to-ask.md`
-carries the test into every skill that asks.
+holds the test as the skills load it.
 
 **Not in the interview that sharpens an idea.** There every decision about
 the idea is put to the person with the run's recommendation, one the run
@@ -459,8 +459,8 @@ Every spec, task and planning issue has a title. In everything the human reads,
 use it. A number is an index into a tracker they are not looking at: `#9, #10`
 after a week away says nothing, and a list of numbers says nothing several times
 over. The id and the link do not vanish — they ride inside the name, they never
-stand in for it. `shared/refer-by-name.md` carries the rule into the skills
-that name work to the person, with its one exception.
+stand in for it. `shared/refer-by-name.md` holds the rule as the skills load
+it, with its one exception.
 
 ## End by offering, not by naming
 
