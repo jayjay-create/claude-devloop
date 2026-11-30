@@ -2476,12 +2476,10 @@ each, its source says.
 **Arming auto-merge is allowed; merging is not — and `--auto` is not arming.**
 The guard blocks `gh pr merge` in every form. The one permitted path is the
 mutation that can only arm, `enablePullRequestAutoMerge` with
-`mergeMethod:SQUASH`, run since 17 October 2026 by the program that reads the
-pull request's state and arms it in one call, in the pass that reads a value
-asking for it, after a run read `BLOCKED` in one call and armed in the next,
-the check having gone green in between, defect 5 of the roadmap entry of 16
-October 2026 on the runs of that day; `bin/devloop-arm` says in its head how
-it reads and what each of its last lines means:
+`mergeMethod:SQUASH`, run by the program that reads the pull request's state
+and arms it in one call, so that nothing lies between the reading and the
+arming; `bin/devloop-arm` says in its head how it reads and what each of its
+last lines means:
 
     ${CLAUDE_PLUGIN_ROOT}/bin/devloop-arm <number>
 
@@ -2492,26 +2490,23 @@ input`; the two-step form went through. `gh api --help` (gh 2.96.0, read the
 same day) says why: `-F` adds "a typed parameter" and reads the value from a
 file where it starts with `@`, `-f` adds "a string parameter".
 
-Read off gh's own source on 24 August 2026, because the earlier version of this
-paragraph asserted the opposite: `pkg/cmd/pr/merge/merge.go:588` sets the auto
-flag to `opts.AutoMergeEnable && !isImmediatelyMergeable(pr.MergeStateStatus)`,
-and `:821-828` counts `CLEAN`, `HAS_HOOKS` and `UNSTABLE` as immediately
-mergeable; `http.go:88-103` then picks `enablePullRequestAutoMerge` on that flag
-and `mergePullRequest` without it. So `gh pr merge --auto` performs a direct
-merge whenever nothing is holding the pull request — including where checks
-exist and are red, as long as none of them is required. Reported upstream as
-cli/cli#8792, open since March 2024. What the old paragraph claimed — that
-`--auto` is refused there and every merge comes from the user — was wrong on
-both halves: it was not refused, it merged, and the guard waved it through
-because the command text read as authorised.
+Read off gh's own source on 24 August 2026: `pkg/cmd/pr/merge/merge.go:588`
+sets the auto flag to
+`opts.AutoMergeEnable && !isImmediatelyMergeable(pr.MergeStateStatus)`, and
+`:821-828` counts `CLEAN`, `HAS_HOOKS` and `UNSTABLE` as immediately mergeable;
+`http.go:88-103` then picks `enablePullRequestAutoMerge` on that flag and
+`mergePullRequest` without it. So `gh pr merge --auto` performs a direct merge
+whenever nothing is holding the pull request — including where checks exist and
+are red, as long as none of them is required. Reported upstream as
+cli/cli#8792, open since March 2024.
 
 Auto-merge itself still has two conditions, and only the first is a setting:
 auto-merge has to be enabled on the repository, and the pull request has to be
-one that cannot already be merged — GitHub only offers it where a required check
-or review is still outstanding. A repository with no branch protection satisfies
-the first and never the second, so arming is refused there and every merge is
-performed by the user. The second condition is a state, not a property of the
-repository, and it moves within seconds. Measured on 25 August 2026 in
+one that cannot already be merged — GitHub only offers it where a required
+check or review is still outstanding. A repository with no branch protection
+satisfies the first and never the second, so arming is refused there and every
+merge is performed by the user. The second condition is a state, not a property
+of the repository, and it moves within seconds. Measured on 25 August 2026 in
 `devloop-test-l` on pull request 15, inside the same minute: directly after the
 push `mergeStateStatus` read `CLEAN`, and the mutation was refused with
 `UNPROCESSABLE` and the message "Pull request is in clean status"; five seconds
@@ -2520,36 +2515,36 @@ the pull request itself once the required check went green, with nobody
 involved. So a run that arms immediately after opening a pull request can fall
 into the window where the required check has not started yet, and is refused
 there in a repository that does have a gate. The window opens seconds after the
-push and closes again as soon as the required check is green, so the only useful
-reading of `mergeStateStatus` is the one taken immediately before the mutation,
-and since 17 October 2026 it is taken in the same pass as the mutation, by
-`bin/devloop-arm`, once a second.
+push and closes again as soon as the required check is green, so the only
+useful reading of `mergeStateStatus` is the one taken immediately before the
+mutation, and `bin/devloop-arm` takes it in the same pass as the mutation, once
+a second.
 
-**A mergeable reading inside that window is not a pull request past its gate, and
-the value cannot say that it is.** `CLEAN`, `HAS_HOOKS` and `UNSTABLE` all mean
-nothing is outstanding, which is either everything having run or nothing having
-started — and every run that builds and pushes goes through the second, where
-`UNKNOWN` and `BEHIND` only reach pull requests that have been lying around. What
-separates them is the branch, not the value: `gh pr view --json
+**A mergeable reading inside that window is not a pull request past its gate,
+and the value cannot say that it is.** `CLEAN`, `HAS_HOOKS` and `UNSTABLE` all
+mean nothing is outstanding, which is either everything having run or nothing
+having started — and every run that builds and pushes goes through the second,
+where `UNKNOWN` and `BEHIND` only reach pull requests that have been lying
+around. What separates them is the branch, not the value: `gh pr view --json
 statusCheckRollup` says whether the required check has run on this head commit.
 One query covers both kinds of gate, because `StatusCheckRollupContext` is a
 union of `CheckRun` and `StatusContext` — read off GitHub's live GraphQL schema
 on 31 August 2026 — so it sees Actions check runs and the older commit statuses
 alike, where `repos/OWNER/REPO/commits/SHA/check-runs` sees only the first. The
 required names come from the two gate queries that were needed anyway:
-`required_status_checks.contexts` in classic protection, measured the same day in
-`devloop-test-l` as `["checks"]` against a rollup entry of exactly that name, and
-`parameters.required_status_checks[].context` in a ruleset. A required name with
-no entry, an entry whose `status` is not `COMPLETED` — the six are `REQUESTED`,
-`QUEUED`, `IN_PROGRESS`, `COMPLETED`, `WAITING`, `PENDING` — or a status context
-still `PENDING` or `EXPECTED`, means the check has not started. That is not a
-refusal but a wait: read again — ten seconds apart until 17 October 2026, once
-a second since, inside the program — bounded at two minutes against a
-measured window of five, and a bound that runs out is reported as a gate whose
-check never registered rather than as a gate already passed. The three refusal
-cases stay three. This is what keeps the third of them from swallowing a pull
-request nothing has looked at yet, which is the same wrong sentence the three
-were split apart to stop, over the pull request every run has.
+`required_status_checks.contexts` in classic protection, measured the same day
+in `devloop-test-l` as `["checks"]` against a rollup entry of exactly that
+name, and `parameters.required_status_checks[].context` in a ruleset. A
+required name with no entry, an entry whose `status` is not `COMPLETED` — the
+six are `REQUESTED`, `QUEUED`, `IN_PROGRESS`, `COMPLETED`, `WAITING`, `PENDING`
+— or a status context still `PENDING` or `EXPECTED`, means the check has not
+started. That is not a refusal but a wait: `bin/devloop-arm` reads again, once
+a second and bounded as its head says, against a measured window of five
+seconds, and a bound that runs out is reported as a gate whose check never
+registered rather than as a gate already passed. The three refusal cases stay
+three. This is what keeps the third of them from swallowing a pull request
+nothing has looked at yet, which is the same wrong sentence the three were
+split apart to stop, over the pull request every run has.
 
 **`mergeStateStatus` carries more than the four values the skills used to name.**
 Measured on 30 August 2026 on a pull request seven days old: the first reading
@@ -2581,25 +2576,24 @@ read that way for a week.
 so a read that came back with nothing is outside it altogether — not `UNKNOWN`,
 which is an answer GitHub gave about a computation it had not finished, and not
 the unplaceable value above, where the pull request was read and only the name
-was unknown. Every pull request carries a `mergeStateStatus`; nothing coming back
-is a fact about the query. The three stages that arm read it once more and, where
-that is empty too, do not arm at all: the rule is to read the state immediately
-before the mutation, and there is no state to have read. This came out of the run
-of 31 August 2026 above — the refused command answered on its second attempt, and
-had it been refused again the run would have stood in front of a state with no
-value and an enumeration with nowhere to put it.
+was unknown. Every pull request carries a `mergeStateStatus`; nothing coming
+back is a fact about the query. `bin/devloop-arm` reads it once more and, where
+that is empty too, does not arm at all: the rule is to read the state
+immediately before the mutation, and there is no state to have read. The case,
+a run of 31 August 2026: the refused command answered on its second attempt,
+and had it been refused again the run would have stood in front of a state with
+no value and an enumeration with nowhere to put it.
 
 **`allow_auto_merge` cannot say whether there is a gate.** It says whether
-auto-merge is permitted on the repository and nothing else. Measured on 30 August
-2026: in a repository with a required check and in one without, the field read
-true alike. A refusal therefore separates into three cases, not two — the setting
-off, no gate at all, or a gate this pull request is already past — and only the
-first is that field's to answer. The third is read from `mergeStateStatus`; a
-mergeable status with a gate present is a pull request past its gate, not a
-repository without one. Since 18 October 2026 it is the third case only with
+auto-merge is permitted on the repository and nothing else. Measured on 30
+August 2026: in a repository with a required check and in one without, the
+field read true alike. A refusal therefore separates into three cases, not two
+— the setting off, no gate at all, or a gate this pull request is already past
+— and only the first is that field's to answer. The third is read from
+`mergeStateStatus`; a mergeable status with a gate present is a pull request
+past its gate, not a repository without one. It is the third case only with
 auto-merge on: with a gate present and the field false it is the first, as
-`build-work` step 6 says, the second addendum of the roadmap entry of that
-date on the merge handover.
+`build-work` step 6 says.
 
 **No single query sees every gate**, so the existence of one takes two.
 `repos/OWNER/REPO/branches/main/protection` sees classic branch protection, is
@@ -2613,18 +2607,14 @@ found by either is a gate; only both coming back negative means none; and where
 neither answered because the rights were missing, that is what gets said, rather
 than a case picked to have something to report.
 
-The measurement this rule was originally written from — that the permission
-classifier refused a bare `gh pr merge` as a shared-state action — is no longer
-something to lean on: Claude Code's auto mode has since become the default, and
-for `gh pr merge` in a project where this plugin is installed the classifier
-cannot be observed at all, because the guard fires first. The reason is the
-guard, not the classifier. Where it can be observed is the arming mutation,
-which the guard passes: on 25 August 2026 the classifier did not refuse it and
-it ran — with an explicit confirmation by the user immediately before it, so
-what happens without that confirmation is not decided. Since 17 October 2026
-the classifier reads the call of `bin/devloop-arm` instead of the mutation,
-and whether it lets that through with nobody there is not measured. The platform merges, not
-the agent.
+Why a run does not merge is the guard, not the permission classifier of auto
+mode: for `gh pr merge` in a project where this plugin is installed the
+classifier cannot be observed at all, because the guard fires first. Where it
+can be observed is the arming, which the guard passes: on 25 August 2026 the
+classifier did not refuse the arming mutation and it ran — with an explicit
+confirmation by the user immediately before it, so what happens without that
+confirmation is not decided — and whether it lets the call of `bin/devloop-arm`
+through with nobody there is not measured. The platform merges, not the agent.
 
 **A protected branch is only a gate for accounts that cannot bypass it.** With
 `enforce_admins` off, an account holding admin walks straight through, and this
