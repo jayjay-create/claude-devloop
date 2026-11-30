@@ -2736,30 +2736,29 @@ the first edit, while the working tree is still the main branch.
     for d in skills hooks shared bin scripts output-styles; do diff -r "$P/$d" "$d"; done
 
 Silence means the installed copy, the version `installed_plugins.json` names,
-is what you are about to change, in all six directories. It does not mean
-that this session carries that copy, since 19 October 2026: measured on 18
-October 2026, the session of that day's consistency audit carried under the
-heading `# Output Style: devloop:devloop` the style as it stood at `9b40c07`,
-the text of the cached 0.139.0 to 0.141.0, while 0.147.0 was installed, equal
-to the tree, and this check printed nothing. Anything
-printed is the installed copy being behind: say so before exercising a skill, and
-read what it printed rather than assuming which side is older.
+is what you are about to change, in all six directories. It does not mean that
+this session carries that copy: measured on 18 October 2026, a session carried
+under the heading `# Output Style: devloop:devloop` the style as it stood at
+`9b40c07`, the text of the cached 0.139.0 to 0.141.0, while 0.147.0 was
+installed, equal to the tree, and this check printed nothing. Anything printed
+is the installed copy being behind: say so before exercising a skill, and read
+what it printed rather than assuming which side is older. And a run that
+exercises a skill gets a fresh test project, so that it meets nothing an older
+version wrote there; a run may reuse a project an earlier run from 0.129.0 on
+created, where it builds on that project's content or checks more that way, and
+the milestone then names the project and the reason.
 
 **So the session's own style is read too, before a skill is exercised.** The
 text this session carries under that heading is held against
 `output-styles/devloop.md` in the installed copy; where the two differ, this
-session is not the one to exercise a skill in, and the run goes into a
-session of Claude Code started after the update. Measured on 19 October
-2026: a session started that day, its SessionStart hook run with the source
-`startup`, carried the text of the installed 0.147.0. `installed_plugins.json`,
-read the same day, dates the update to 0.147.0 at 20:52 UTC on 18 October
-2026, four minutes after `786b71f` was committed, and the cache holds no
-version between 0.141.0 and 0.147.0; when the audit's session was started
-against that update is not measured. Not measured either: when Claude Code
-reads the style — at the start of its process, at a new session inside it,
-at `/clear`, when a session is resumed — and whether a session carrying an
-older style reads its skills, shared texts and hooks out of an older copy as
-well, which this check would then not see either.
+session is not the one to exercise a skill in, and the run goes into a session
+of Claude Code started after the update. Measured on 19 October 2026: a session
+started that day, its SessionStart hook run with the source `startup`, carried
+the text of the installed 0.147.0. Not measured: when Claude Code reads the
+style — at the start of its process, at a new session inside it, at `/clear`,
+when a session is resumed — and whether a session carrying an older style reads
+its skills, shared texts and hooks out of an older copy as well, which this
+check would then not see either.
 
 **All six directories, and `hooks` is not an afterthought.** A hook runs from the
 installed path too, which this session can read off a block it received:
@@ -2767,39 +2766,32 @@ installed path too, which this session can read off a block it received:
 [/Users/…/.claude/plugins/cache/jayjay-create/devloop/0.97.0/hooks/pre-tool-use-install-guard.sh]`.
 So a guard edited in the working tree goes on firing in its old form until the
 plugin is updated, and a run that measures a guard's behaviour after editing it
-is measuring the previous version — the one failure this check exists to prevent,
-in the place where it is hardest to notice, because a guard that fires looks the
-same whichever copy fired it. The check was written over `skills` alone first;
-that is what it was widened from. `shared`, `bin` and `scripts` came with the
-inserted text: a skill reads its shared text out of the installed copy as well,
-so a shared file edited in the working tree is as invisible to a run as an
-edited hook. `output-styles` came on 15 October 2026 with the output style:
-Claude Code reads a plugin's style files at start out of the installed copy,
-the page "Output styles", so a style edited in the working tree is as
-invisible as the rest. At start: the copy a session read then is the half of
-the question this comparison cannot see, which the paragraph after the
-command says since 19 October 2026.
+is measuring the previous version — the one failure this check exists to
+prevent, in the place where it is hardest to notice, because a guard that fires
+looks the same whichever copy fired it. A skill reads its shared text out of
+the installed copy as well, through the program that inserts it, and Claude
+Code reads a plugin's style files at start out of the installed copy, the page
+"Output styles": a shared file, a program or a style edited in the working tree
+is as invisible to a run as an edited hook.
 
 **The version is read from the installed side, and that is the whole of the
-fix.** This check stood under the handover heading until 9 September 2026 and
-read the version out of `.claude-plugin/plugin.json` — the working tree's — then
-compared against the cache directory of exactly that version. Every change that
-lands raises that number, so from the bump until the plugin is updated after the
-merge, that directory does not exist and the check answers `No such file or
-directory` instead of a difference. It stood in the handover list, which is
-precisely when the bump has happened, so it was red every time it was read:
-measured on 9 September 2026, three times in one day, at 0.95.0, 0.96.0 and
-0.97.0, each time while the run was doing exactly what it was supposed to.
+fix.** `.claude-plugin/plugin.json` in the working tree carries a number every
+change that lands raises, so from the bump until the plugin is updated after
+the merge the cache directory of that version does not exist, and a check that
+reads the version there answers `No such file or directory` instead of a
+difference: measured on 9 September 2026, three times in one day, at 0.95.0,
+0.96.0 and 0.97.0, each time while the run was doing exactly what it was
+supposed to.
 
-**Comparing against the version before the bump does not repair it**, and that is
-worth writing down because it is the repair that suggests itself. Measured the
-same day: 0.96.0 was merged and released and never entered the cache at all — the
-install went from 0.95.0 straight to 0.97.0 — so the predecessor's directory need
-not exist either, and the check would go red for a second reason it cannot tell
-from the first. Underneath that sits the reason that decides it. At a handover
-the text being handed over is, by construction, not the installed text; no
-comparison made at that moment can be green about the change in hand. The check
-was in the wrong place, not in the wrong form.
+**Comparing against the version before the bump does not repair it**, and that
+is worth writing down because it is the repair that suggests itself. Measured
+on 9 September 2026: 0.96.0 was merged and released and never entered the cache
+at all — the install went from 0.95.0 straight to 0.97.0 — so the predecessor's
+directory need not exist either. Underneath that sits the reason that decides
+it: at a handover the text being handed over is, by construction, not the
+installed text, and no comparison made at that moment can be green about the
+change in hand. So the check stands before the first change and not among the
+checks before a handover.
 
 **The general form: a check that is red by construction at the moment it is read
 is not a check.** It is read once, explained away, and after that skipped — and
