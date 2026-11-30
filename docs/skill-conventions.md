@@ -2863,303 +2863,130 @@ GNU extension and does nothing on macOS but print an error, which is how a check
 comes to report a checksum of nothing and look like it passed. Keep them to what
 POSIX gives you.
 
-**One program holds them, on every pull request and by itself.** Since 23
-November 2026 `scripts/devloop-handover-checks` carries every check under this
-heading but one, the run of the workflow's steps, each under a name, and a
-paragraph below gives the name of its check in backticks. All but three of
-them are a command: the program runs it with `bash --noprofile --norc -c` in
-the environment `env -i PATH=/usr/bin:/bin` leaves and holds what it prints
-against the answer that is green. The three without a command, `entry-heads`,
-`entry-letters` and `plan-lines`, hold since 24 November 2026 the references
-between the documents under `docs/`: for them the program reads the documents
-itself, in the lines a branch adds or changes against `git merge-base HEAD
-origin/main`, each line with its paragraph, and with `--all` in every line,
-and each is green where what was read holds no break. For most commands green
-is a fixed answer: silence, a count, two empty
-lists, one line per skill. Some print lines somebody has to judge, and a
-program judges none — `invocability`, `locked-skills`, `offers`, `handovers`
-and `second-statement`: each of these has a file under
-`docs/handover-checks/`, named by the check, that carries the lines the check
-prints which were read and found right, one a line, as the command prints it
-with the line number taken out. A line the command prints that its list does
-not carry is red, and so is a line of the list that the command prints no
-more; the branch that changed it reads the line against the paragraph of its
-check here and brings the list in line. A line on stderr is red in every
-check: a command that printed an error has not answered, and silence behind an
-error is the checksum of nothing of the paragraph above. A find comes with the
-name of its check, the file and the line where the command names them, the
-text, and what makes it green; the last line opens with `green:` or with
-`red:` and counts the green checks and the red ones, and the program ends with
-0, with 1, or with 2 where it cannot run.
-
-The job `stock-take` of `.github/workflows/stock-take.yml` runs the program as
-a step on every pull request, and after it the program's self-test, which
-walks every check green and red and every list with a new line and with a line
-gone, so that no red case has to be made by hand. The run of the workflow's
-steps below therefore runs it here with the other steps, and the program has
-no command block of its own under this heading: by section A of the header of
-`scripts/devloop-stock-take` a command under this heading is a thing with two
-outcomes, the answer the section calls green and any other, and a block for
-the program would stand as a second pair beside the exits of the program,
-which are things by that section's item on the programs under `scripts/`.
-During a change it runs by itself as well, `scripts/devloop-handover-checks`
-from the root of the repository, in a few seconds, and after any edit to a
-skill it is run so. The paragraphs below keep what a command cannot say: what
-each check holds, why, and what a line it prints means. Decided on 23 November
-2026, `docs/plan.md` under milestone 15, where the reasons stand with what was
-not chosen. Until that day every check stood here as a command block and ran
-where somebody started it, the checks that print lines to judge were read at
-every handover, and a line gone from such an output said nothing.
-
-A run of any of these counts, for the stock-take in `docs/stock-take.tsv`, the
-way every other run counts: it is recorded under the version
-`.claude-plugin/plugin.json` carried in the tree it ran in, and it counts once
-the commit that introduced that version contains the last change to the lines
-the check stands on. A run made on a branch under the version the branch's
-merge will introduce, the one the branch ends on, counts there and after the
-squash merge alike; one made under a version the branch raised over is a
-broken record on the branch already, since the squash lands only the last
-number; the header of `scripts/devloop-stock-take` states both rules. Since
-14 October 2026 the tool holds a run under the branch's own version to the
-branch's final state as well: a run whose row came into the table in a commit
-that does not contain the last change to a line of its thing is a broken
-record on the branch, so that the check `main` requires goes red on the pull
-request; the header says in its section C what that check does not see, a row
-re-anchored after the change among it, and why the run's date is not held
-against the day of the change: a run's date is the day its session log opens,
-read in the log's own timezone, and a commit's day is read in its author's, so
-the two days can differ on a run made after the change. Until 26
-September 2026 such a run
-was held against the commit date of the check's line instead, which a squash
-merge re-dates, so that no run made before a merge survived it.
+**One program holds them, on every pull request and by itself.**
+`scripts/devloop-handover-checks` carries every check under this heading but
+one, the run of the workflow's steps, each under a name, and a paragraph below
+that speaks of a check gives that name in backticks. How a command runs, what
+is green, the lists under `docs/handover-checks/` for the checks whose lines
+somebody has to judge, what a find carries and how the program ends, its head
+says. The job `stock-take` of `.github/workflows/stock-take.yml` runs the
+program as a step on every pull request, and after it the program's self-test,
+which walks every check green and red, so that no red case has to be made by
+hand. During a change it runs by itself as well,
+`scripts/devloop-handover-checks` from the root of the repository, in a few
+seconds, and after any edit to a skill it is run so. The paragraphs below keep
+what the program cannot say: why a check is held, and what a line it prints
+means; a check the program says everything of has none. A check that runs only
+where somebody starts it is skipped, and a line gone from an output somebody
+reads says nothing. A run of one of these checks counts for the stock-take as
+every other run counts, by the rules the header of `scripts/devloop-stock-take`
+gives in its section C.
 
 **The checks are counted by the program, and by no sentence here.**
 `scripts/devloop-handover-checks` gives on its first line the count of the
 checks it holds; the run of the workflow's steps is the one check beside them,
-and its command block the one block under this heading. Until 23 November 2026
-this paragraph opened "Twenty checks, twenty command blocks" and asked to
-count them, or the number would drift again. It had drifted once already, and
-quietly: on 7 September 2026 one check was split into three blocks, one of
-them unreachable, so the checks went from eleven to twelve while this sentence
-stayed at eleven — and the change after it added two real checks and moved the
-number by two, carrying the error forward untouched. Measured on 9 September
-2026, the sentence read thirteen against fourteen checks. It read seventeen
-against seventeen from 18 September 2026, when the five checks that held
-byte-identical copies together — three of them by checksum — went with the
-copies, together with the block beside them that could not go red, and nine
-checks over the text now inserted at load took their place; eighteen against
-eighteen from 28 September 2026, when the check holding the install record's
-reader to the branch guard's resolution of the default branch came in;
-nineteen against nineteen from 5 October 2026, when the check holding the two
-table guards' copy of the four status forms to the shared file came in; and
-twenty against twenty from 31 October 2026, when the run of the workflow's
-steps on this machine came in.
+and its command block the one block under this heading. A count written into a
+sentence drifts without a sound: one check was split into three blocks while
+the sentence that counted them stayed where it was, the change after it carried
+the error forward, and on 9 September 2026 the sentence read thirteen against
+fourteen checks.
 
-Every skill on disk is registered, and every registered skill exists:
-`registered`. It prints two lists, the entries under "skills" in
-`.claude-plugin/plugin.json` that have no directory under `skills/` and the
-directories there that have no entry, and both are empty where it is green.
-
-No name in the roadmap resembles a real one without being one:
-`roadmap-names`. A skill name
-that does not exist is made from one that does, by a typo, a rename left
-behind or a plural, so it stays near the name it was meant to be. This prints
-every backticked word of lowercase letters, digits and hyphens that is no
-directory under `skills/`, stands in no row of the table "Named, not built as
-skills", and lies within an edit distance of two of one of those names, beside
-the name it resembles. Silence is green. It reads `docs/roadmap.md` alone and
-no archive of it, `docs/roadmap-archive-<n>.md`: a hit in an archive could
-never be mended, since an archive never changes, and the check would be red
-from the day the archive was made. A name invented out of nothing it does not catch, and no form of it
-could: the roadmap quotes flags, labels, tools, check classes and another
+No name in the roadmap resembles a real one without being one: `roadmap-names`.
+A skill name that does not exist is made from one that does, by a typo, a
+rename left behind or a plural, so it stays near the name it was meant to be,
+within an edit distance of two. The check reads `docs/roadmap.md` alone and no
+archive of it, `docs/roadmap-archive-<n>.md`: a hit in an archive could never
+be mended, an archive never changing, and the check would be red by
+construction. A name invented out of nothing it does not catch, and no form of
+it could: the roadmap quotes flags, labels, tools, check classes and another
 project's skill names, 138 words that are no name on 24 September 2026, the
-nearest of them four edits from any, and the check that printed all of them,
-130 lines that day, was read once and skipped, which is what "a check that is
-red by construction" above comes to. Two guards stand in it. Where the table
-yields no rows, or `skills/` no directory, it says so, and that line is red: a
-check with no knowledge would be silent for the wrong reason, since the names
-of the one half stand nowhere near the names of the other. And the distance of
-two holds only while the names are long. The shortest is eight characters
-today; a name of five would already print a word of the roadmap (`batch` would
-print `watch`, and `tdd` `sed`, measured the same day). So a name of fewer
-than six characters is compared for equality only, which for a word that is
-not one of the names prints nothing, and the day a skill gets such a name,
-this is the sentence that says it goes unwatched.
+nearest of them four edits from any, and a check that printed all of them was
+read once and skipped. The distance of two holds only while the names are long,
+so a name of fewer than six characters is compared for equality only, and the
+day a skill gets such a name, this is the sentence that says it goes unwatched.
 
-Invocability is set deliberately, not by omission: `invocability`. It counts,
-for every skill, the lines of its file that carry `disable-model-invocation`,
-`1` under a lock and `0` without one, and holds the counts against
-`docs/handover-checks/invocability.txt`, which carries for every skill what
-"## Who may invoke a skill" above decides. A skill whose count is not the one
-the list carries is red, and so is a skill the list does not carry: a new
-skill gets its line there when its invocability has been decided.
+Invocability is set deliberately, not by omission: `invocability`. The list
+`docs/handover-checks/invocability.txt` carries for every skill what "## Who
+may invoke a skill" above decides, and a skill the list does not carry is red:
+a new skill gets its line there when its invocability has been decided.
 
 No skill is told to run a skill that is locked against being run:
-`locked-skills`. A locked skill refuses the call and tells the model to ask
-the user to type the command, which no skill here may do. The shared files are
-searched too, because text inserted into a skill is that skill's text. It
-prints every line of another skill or of a shared file that names a locked
-skill in backticks, and every line it prints needs an eye on it: whether the
-line tells a run to run the locked skill, or names it as what does something
-or as where something comes from. The lines read so and found right are those
-of `docs/handover-checks/locked-skills.txt`. Since 23 November 2026 it prints
-a line for every place; until then it printed one for every file, "locked:
-<skill> referenced by <file>", which somebody read at each handover. Nobody
-reads the output now, so a second place in a file the list carries already has
-to come out as a line of its own, new and red.
+`locked-skills`. A locked skill refuses the call and tells the model to ask the
+user to type the command, which no skill here may do. The shared files are
+searched too, because text inserted into a skill is that skill's text. Every
+line the check prints needs an eye on it: whether the line tells a run to run
+the locked skill, or names it as what does something or as where something
+comes from. The lines read so and found right are those of
+`docs/handover-checks/locked-skills.txt`.
 
-No shared text still stands written out in a skill: `shared-copies`. Every
-line of forty characters or more from the files under `shared/` is looked for
-in every skill. A file it prints carries a copy of something that is inserted,
-and the copy goes.
-
-Every insert line has exactly the form the frontmatter grants, and names a
-file that exists: `insert-lines`. Its first command prints any line in a skill
-that starts with the insert marker or names `bin/devloop-text` and is neither
-an insert line nor the grant — a line that would run at load without being
-meant to, or abort the load; the second prints every name that does not
-resolve. Both silent means every insert is one.
+Every insert line has exactly the form the frontmatter grants, and names a file
+that exists: `insert-lines`. A line in a skill that starts with the insert
+marker or names `bin/devloop-text` and is neither an insert line nor the grant
+would run at load without being meant to, or abort the load.
 
 Every skill that inserts anything carries the grant that lets the program run
 at load without a prompt: `grant`. Without it the load aborts outside auto
 mode, and in auto mode the model is told to run the command itself — the case
-the measurement rules out. It prints every skill that inserts and carries no
-`allowed-tools` line for `bin/devloop-text`.
+the measurement rules out.
 
-The language block stands at its two places in every file: `language-block`.
-It is inserted once at the top — before any heading, and in `start-work`
-directly under "How to talk while doing all this", for the reason under
-"Numbered steps where order matters" — and once as the very last line. The
-line on skill names stands two lines under the opening, once per file. Green
-is one line for every skill saying where the opening stands, and nothing else;
-how many skills there are the program reads off the files `skills/*/SKILL.md`.
+The language block stands at its two places in every file: `language-block`. It
+is inserted once at the top — before any heading, and in `start-work` directly
+under "How to talk while doing all this", for the reason under "Numbered steps
+where order matters" — and once as the very last line, and the line on skill
+names stands two lines under the opening, once per file.
 
 The notice above the first insert line is the same paragraph in every skill:
 `notice`. It is the one paragraph that cannot come from the shared source,
 being what the run reads when nothing was inserted, so it is the one place in
-the skills where a checksum over copies remains. One line of checksum means
-all agree; the count
-of the files that carry the paragraph's opening line says none is missing,
-held against the number of the files `skills/*/SKILL.md`, which the program
-counts.
+the skills where a checksum over copies remains.
 
 Every skill expands without error — each insert line replaced by what the
 program prints for it, which is what a session receives: `expansion`, which
-runs `scripts/devloop-expand` over every skill. A name that does not resolve
-or a program that cannot run prints here. The expanded file is also how a
-change to a skill is read at all, since the file on disk is no longer the text
-a run gets.
+runs `scripts/devloop-expand` over every skill. The expanded file is also how a
+change to a skill is read at all, because the file on disk is not the text a
+run gets.
 
 The program under `bin/` and the tools under `scripts/` are executable, in the
 working tree and in what git records, and git tracks every file there:
 `executable`. A program that cannot start aborts every load that names it.
 
-Where this prints that `bin/` or `scripts/` has files git does not track, look
-for `scripts/__pycache__/` before anything else: bytecode left behind. This
-check has answered twice for that reason and for no other; what to run instead
-of the command that leaves it stands in the header of
-`scripts/devloop-stock-take`, beside its self-test.
-
 The arming command in the merge guard's message is the one in
 `shared/arming-command.md`: `arming-guard`. A hook cannot insert text, so it
-carries a copy, and this looks for the shared file's line in the hook, where
-it stands without the indentation the skills give it — `1` means it stands
-there unchanged, since 17 October 2026, when the two lines became the one call
-of `bin/devloop-arm`.
-
-The same for the copy in this file, under "Arming auto-merge is allowed;
-merging is not", indented as in the shared file: `arming-conventions` — `1`
-again.
+carries a copy, without the indentation the skills give it. The same holds for
+the copy in this file, under "Arming auto-merge is allowed; merging is not",
+indented as in the shared file: `arming-conventions`.
 
 The default branch is resolved in `bin/devloop-install-record`, in
-`bin/devloop-setup-state` and, since 25 October 2026, in
-`bin/devloop-start-conditions` exactly as `hooks/pre-tool-use-branch-guard.sh`
-resolves it, from `origin/HEAD` and then `main` or `master`, which
-`default-branch` holds: two guards that disagree about which branch is the
-main one are worse than one, the install guard reads its record off that
-branch, the setup state is read off it, and so are the start conditions of the
-mode with nobody there. The seven lines from `DEFAULT=$(git symbolic-ref` to
-the `fi` that closes the fallback are checksummed in all four files — one line
-means they agree — and since 23 November 2026 a second line counts the files
-that carry the opening line `DEFAULT=$(git symbolic-ref`: `1` and `4` is
-green. Until that day the checksums stood alone, and the check answered `1`
-where the opening line stood in none of the four files, four checksums of
-nothing being one line too; the count holds that the block stands in every one
-of them.
+`bin/devloop-setup-state` and in `bin/devloop-start-conditions` exactly as
+`hooks/pre-tool-use-branch-guard.sh` resolves it, from `origin/HEAD` and then
+`main` or `master`: `default-branch`. Two guards that disagree about which
+branch is the main one are worse than one: the install guard reads its record
+off that branch, the setup state is read off it, and so are the start
+conditions of the mode with nobody there.
 
-The sentence naming the four forms a status takes is, in both table guards,
-the one in `shared/status-forms.md`: `status-forms`. A hook cannot insert
-text, so each carries a copy in its message, and this looks for the shared
-file's one line standing whole in each hook — `1` twice means both carry it
-unchanged.
+The sentence naming the four forms a status takes is, in both table guards, the
+one in `shared/status-forms.md`: `status-forms`. A hook cannot insert text, so
+each carries a copy in its message.
 
-The steps of the workflow run here as GitHub runs them, since 31 October
-2026. `scripts/devloop-run-workflow` reads `.github/workflows/stock-take.yml`
-and runs every `run:` block of its two jobs with the shell the file gives the
-step — `bash -e {0}` where the step and its job name none, `bash --noprofile
---norc -eo pipefail {0}` under `shell: bash`, the commands of GitHub's page on
-the workflow syntax, quoted in the program's head with the sentences on
-`set -e` and `pipefail` — with `PR_TITLE` the head of the new entry the branch
-adds to `docs/roadmap.md`, and `GITHUB_WORKSPACE`, `RUNNER_OS` and
-`RUNNER_TEMP` as the runner sets them; it leaves out the two steps that
-describe the runner, "what the checkout holds" and the Alpine step, a step
-with `uses:` and no `run:`, and runs a step under an `if:` not at all and
-says so, red. So the tool, its self-test, the step that holds the hooks to
-reading their input through the reader and the handlers to blocking on
-failure and to carrying no `if` field, with the reader's
-self-test, the hooks step with every self-test
-under `bin/`, since 31 October 2026 the self-test of this program among
-them, and since 23 November 2026, under macOS, that of
-`scripts/devloop-handover-checks`,
-every handler once with a harmless input of its event, the install
-guard under `PermissionDenied` with a counted refusal, the guard on the mark
-blocking a write of the mark in auto mode, GitHub answered by a stand-in,
-since 18 November 2026 the guard on the PowerShell tool turning a call down
-where `docs/agents/` stands and letting it through where none stands, and
-since 21 November 2026 each of the four hooks that hand a command over on the
-path on which it hands over, without `CLAUDE_CODE_ENTRYPOINT` and with it on
-`cli`, and since 22 November 2026 `bin/devloop-text skill-name` the same two
-ways, holding the line the program puts into the rule on the two forms,
-since 26 November 2026 the step on the folders the install guard reads,
-since 17 November 2026 the step on line endings, the
-two README steps, since 1 November 2026 the step on the dates of the loaded
-texts, since 18 November 2026 the step that holds every line that reads a
-file of the project to a case of the step on line endings or to its not
-places, since 23 November 2026 the checks under this heading that
-`scripts/devloop-handover-checks` holds, with that program's self-test,
-and the title step run here before the pull
-request shows them, on this one system, a job with a matrix once; a step added
-to the file runs without a change to the program. Since 27 November 2026 the
-hooks step, found by the opening of its name, "every self-test under bin/",
-runs a second time right after its first run, with `RUNNER_OS` reading
-Windows and behind a stand-in for uname that answers `uname -s` as Git Bash
-answered on windows-latest, `MINGW64_NT-10.0-26100`, so that a branch a
-program takes for Windows off `uname -s` runs here before the push and not
-first in the job under windows-latest, the roadmap entry of that date, "The self-tests run again as Git Bash, and the job has thirty minutes";
-one line before that run says what it is and what the stand-in does not
-reach, `OSTYPE`, the forms of `pwd` and `HOME`, `os.name` in the programs in
-Python and the tools of Git Bash, which stay with that job; a case that
-holds the answer of uname against a second source of the system is left out
-in it with a line, today the last case of the self-test of
-`bin/devloop-surface`; the run counts in the last line as a step of its
-own; and where no step of the file opens so, the program says so and ends
-red. It ends with 0 where every
-step did, and its last line opens with `green:`, the count of the steps run and
-of those not run by design behind it; a red step, a step it could not run, or a
-job stopped at its `timeout-minutes` end it with 1 and a last line opening with
-`red:` that names them. It takes a few minutes, the stock-take and the
-self-tests among the steps:
+The steps of the workflow run here as GitHub runs them.
+`scripts/devloop-run-workflow` reads `.github/workflows/stock-take.yml` and
+runs every `run:` block of its two jobs with the shell the file gives the step,
+so that a step of the file runs on this machine before the pull request shows
+it, and a step added to the file runs without a change to the program. Which
+steps it leaves out, what it sets in the runner's place, the second run of the
+self-tests as under Git Bash and how it ends, its head says. It takes a few
+minutes, the stock-take and the self-tests among the steps:
 
     scripts/devloop-run-workflow .github/workflows/stock-take.yml
 
 **A change to one skill is a question about all of them.** How that is done is
 not written here — it is the third rule under "A field is not an answer to a
-question it was not asked", widened on 13 September 2026 to hold for any change
-to a rule or a command: the search by subject, the command named, and every
-place looked at listed. Three separate defects this month were a rule written
-into one file that belonged in six. Text inserted from `shared/` is the case
-where the places are known in advance and the question answers itself; text
-that says one thing in several wordings is the case the search is for.
+question it was not asked", which holds for any change to a rule or a command:
+the search by subject, the command named, and every place looked at listed.
+Three separate defects in one month were a rule written into one file that
+belonged in six. Text inserted from `shared/` is the case where the places are
+known in advance and the question answers itself; text that says one thing in
+several wordings is the case the search is for.
 
 The checks above find only what shows up as a difference between a skill and
 what it is meant to carry. Where the shared text itself carries a wrong
@@ -3190,106 +3017,61 @@ no is there too, and whether what it promises about carrying on is something
 this run can actually do. The lines read so are those of
 `docs/handover-checks/handovers.txt`.
 
-**`picks up once` was added on 7 September 2026, and why says something about
-this check.** The install handover in `build-work` step 3 used to read "picks up
-as soon as they say it has run", and that sentence was the defect: success came
-off the user's word rather than off the result. Rewriting it to "picks up once
-the tool is where that command puts it" fixed the defect and dropped the site out
-of this check, which is the one site the check was written for. A check keyed to
-wording loses what it watches every time the wording is improved, and until 23
-November 2026 it lost it silently — one fewer line, and nothing said a line
-went missing. So the phrasings
-get added as they are coined, and a line disappearing from this output is read as
-a question rather than as progress; since that day the program puts the
+**`picks up once` was added to the phrasings, and why says something about this
+check.** The install handover in `build-work` step 3 read "picks up as soon as
+they say it has run", and that sentence was the defect: success came off the
+user's word rather than off the result. Rewriting it to "picks up once the tool
+is where that command puts it" fixed the defect and dropped the site out of
+this check, which is the one site the check was written for. A check keyed to
+wording loses what it watches every time the wording is improved. So the
+phrasings get added as they are coined, and a line disappearing from this
+output is read as a question rather than as progress: the program puts the
 question, a line of the list that the check prints no more being red on the
 pull request that took it.
 
-**Two forms now come out of this check, and the boundary between them is what a
-reader has to see, or they will rewrite one into the other.** What releases
-the run is the signal of the handover's form: their word, and since 21 November
-2026, for a command typed with `!` under form A, the first of two signs, the
-answered output of the command or their word, as "Where the person types a
-command devloop hands them" above has it — so a line
-resuming on it is not by itself the defect. Until that day this sentence read
-that their word is always what releases the run, nothing else being able to say
-they are done. **What their word may not be is the
-evidence that the act succeeded.** Where the act has an outcome the run can read,
-the signal releases it and the outcome decides; where what is being waited for is a
-decision of theirs, there is no outcome to read, the word is the thing itself,
-and resuming on it is the only possible form rather than a defect. The lines
-of `docs/handover-checks/handovers.txt` fall out like this; the file holds
-them and with them their number, which this paragraph counted until 23
-November 2026 — seven lines over six sites from 28 October 2026,
-when `setup-checks` step 3 came to say, beside its handover, what the run
-reads once a form A command has run, and matches on two lines, counted again
-on 21 November 2026 after the second part of order (4) of milestone 12, the
-roadmap entry of that date on the program that reads the surface and the
-system, which left the count as it was, the line of `shared/merge-handover.md`
-reading since then that this picks up as soon as the form's signal comes, and
-counted anew on 22 November 2026 after the third part of that order, the
-roadmap entry of that date, "Every handover and the steps for the PATH follow
-surface and system", which wrote the wordings
-by the pattern at `setup-checks` step 3, at the way of the yes in
-`shared/install-tool.md` and in `shared/fetch-three-times.md` and left the
-count as it was too, the text of each of the seven lines unchanged; six over six
-from 16 to 28 October 2026, nine over eight until 16
-October 2026, when the three merge handovers became the one text of
-`shared/merge-handover.md`, which this check reads once, in the shared file,
-for the three skills that insert it, and until then `setup-checks` matched on
-two consecutive lines in its step 7; seven over six until 5 October 2026,
-when its step 3 came to hand a command over, and eight over seven until 6
-October 2026, when `shared/fetch-three-times.md` came to say what a run says
-where the main branch cannot be fetched or fast-forwarded:
+**Two forms come out of this check, and the boundary between them is what a
+reader has to see, or they will rewrite one into the other.** What releases the
+run is the signal of the handover's form — their word, and for a command typed
+with `!` under form A the first of two signs, the answered output of the
+command or their word, as "Where the person types a command devloop hands them"
+above has it — so a line resuming on it is not by itself the defect. **What
+their word may not be is the evidence that the act succeeded.** Where the act
+has an outcome the run can read, the signal releases it and the outcome
+decides; where what is being waited for is a decision of theirs, there is no
+outcome to read, the word is the thing itself, and resuming on it is the only
+possible form rather than a defect. The lines of
+`docs/handover-checks/handovers.txt` fall out like this, and the file holds
+them and with them their number:
 
 - **The outcome is read, by this sentence.** The install handover, the line
   `shared/install-tool.md` carries into `build-work` step 3 point 7: the tool
-  is at the path that installer writes to, or the command did
-  not do what it was handed over for — which the run says, since 21 November
-  2026, only where the conversation shows that the command ran to its end or
-  their word under form B says that it did; where a command typed with `!` did
-  not run to its end, it says what the conversation shows and that the tool is
-  not there yet. This is the only line phrased "picks up
-  once", and it is the one the rewrite was for.
+  is at the path that installer writes to, or the command did not do what it
+  was handed over for — which the run says only where the conversation shows
+  that the command ran to its end or their word under form B says that it did;
+  where a command typed with `!` did not run to its end, it says what the
+  conversation shows and that the tool is not there yet. This is the only line
+  phrased "picks up once".
 - **The outcome is read, elsewhere.** The merge handover, the one line
   `shared/merge-handover.md` carries into `build-work` step 6, `setup-checks`
-  step 7 and `setup-project` step 8 since 16 October 2026, and the
-  diverged-base handover in `build-work` step 1. The form's signal releases
-  the run — for the diverged base their word; for the merge, since 21 November
-  2026, under form A the first of two signs, the answered output or their
-  word, and under form B their word, where from 28 October 2026 the shared
-  text had the output in the conversation release it and this sentence read
-  "Their word releases the run" —;
-  whether the merge landed is then a query like any other under "Never assert
-  state — query it", which the shared text says outright — `MERGED` with a
-  time in it, read off the platform, never off the output alone and never off
-  their word — and
+  step 7 and `setup-project` step 8, and the diverged-base handover in
+  `build-work` step 1. The form's signal releases the run; whether the merge
+  landed is then a query like any other under "Never assert state — query it",
+  which the shared text says outright — `MERGED` with a time in it, read off
+  the platform, never off the output alone and never off their word — and
   `setup-checks` says in the clause before its insert line, "do not go on to
   the next step on top of an unmerged suite". **These stay exactly as they
   are.** Rewriting them into the install's form would put the reading in the
-  resumption sentence, where it is already done one step later and better.
-  The fourth line is of this kind too: the install command `setup-checks`
-  step 3 hands over under a record that says no or was never written — since
-  21 October 2026 on the first answer of the question it puts there, that
-  they install it themselves — whose
-  outcome its step 3 reads off the path the installer writes to after the
-  form's signal — their word, and since 21 November 2026 under form A the
-  first of two signs, the answered output or their word —, a tool standing
-  there taking the class into step 4 and one not
-  standing there putting the same question again, until the check is chosen
-  off or the tool stands there, since the check of the branch of 21 October
-  2026; until then the text of that day left the class `skipped (user)` on
-  a tool not standing there, and since 28 October 2026 on a second line of
-  the same step, the sentence on what the run reads once a form A command
-  has run. And so is the fifth, the one
-  line `shared/fetch-three-times.md` carries into the four skills that fetch
-  before a cut, a task's base, after a merge, at the mark or before a
-  rebase: the person clears what stood in the way — the connection or the
-  sign-in, since 16 October 2026; until then a changed file and commits of
-  their own as well, which the run now sets aside or puts on a branch of
-  their own itself, on their yes to a question of the third kind, and with
-  nobody there without a question since the same day — and says
-  so, and the fetch or the fast-forward is run again on their word and its
-  outcome decides.
+  resumption sentence, where it is already done one step later and better. Of
+  this kind too is the install command `setup-checks` step 3 hands over under a
+  record that says no or was never written: its step 3 reads the outcome off
+  the path the installer writes to after the form's signal, a tool standing
+  there taking the class into step 4 and one not standing there putting the
+  same question again, until the check is chosen off or the tool stands there.
+  And so is the one line `shared/fetch-three-times.md` carries into the four
+  skills that fetch before a cut, a task's base, after a merge, at the mark or
+  before a rebase: the person clears what stood in the way, the connection or
+  the sign-in, and says so, and the fetch or the fast-forward is run again on
+  their word and its outcome decides.
 - **There is no outcome, and there cannot be.** `build-work`'s lifted guard
   block: what is waited for is which of two ways they want it to go. A decision
   leaves nothing on disk to look at. The word is the whole of it.
@@ -3299,21 +3081,13 @@ is whether the act behind it leaves a result anywhere, and if it does, whether
 something reads that result before the run carries on.
 
 The unattended finish is not stated in the readiness query's vocabulary alone:
-`unattended-finish`.
-The place that states it names the loose issues too, and the label is what they
-are named by. Silence means it holds; a line means the place has lost its
-loose-issue clause, or the heading it is keyed to has been renamed — either way
-something needs reading. Until 9 October 2026, version 0.134.0, the loop of
-its command ran
-over two places, `setup-checks` step 8 beside `build-work`: step 8 stated the
-finish to the person before its question, and since that day it said there
-only that the run says so once everything is built, text 6 of the roadmap
-entry of 9 October 2026, and since 17 October 2026, in the question field,
-only that they see the result at the end, text 6 as the roadmap entry of
-that date has it; it states the finish nowhere, so the one place that
-states it, the section "## Unattended mode" of `skills/build-work/SKILL.md`,
-is the one read here; a second place that comes to state it goes
-back into the list of the places the command reads.
+`unattended-finish`. The place that states it names the loose issues too, and
+the label is what they are named by. Silence means it holds; a line means the
+place has lost its loose-issue clause, or the heading it is keyed to has been
+renamed — either way something needs reading. One place states the finish, the
+section "## Unattended mode" of `skills/build-work/SKILL.md`, and it is the one
+read here; a second place that comes to state it goes into the list of the
+places the command reads.
 
 **This one is keyed so it cannot drift, and it is worth saying how.** It stands on
 two things that are not prose: a section heading, and `raised-here`, which is a
@@ -3338,61 +3112,31 @@ decision being made a second time or a place that quotes or qualifies it; a
 line read so and found sound stands in
 `docs/handover-checks/second-statement.txt`.
 
-What it prints today that file holds. It fell silent on 1 November 2026. From
-9 October 2026, version 0.134.0, until then
-it printed one line, and it was sound: `build-work` quoted the old finish inside
-the paragraph that replaced it, which would read as a defect on the wording
-alone, which is the reason this check reports rather than judges; that quote was
-an old wording in a loaded text, and it went to `docs/rationale.md` with the
-rest of the history of the loaded texts, under "The texts devloop loads carry no
-date and no history" above — read as the question this section asks of a
-disappearing line, and answered: the phrasings stay, so that a second statement
-of the finish in those words still prints. Until 9 October 2026 it printed a
-second, `setup-checks` carrying the phrase with the loose-issue clause appended
-to it, in the explanation of the closing sentence that step 8 gave the person
-before its question; that explanation went with text 6 of the roadmap entry of 9
-October 2026, and the line went with it — read as the question this section asks
-of a disappearing line, and answered: the decision is stated once, in
-`build-work`, and step 8 states it no more.
+What it prints today that file holds; where it prints nothing, the phrasings
+stay, so that a second statement of the finish in those words still prints.
 
 The three checks that follow hold the references between the documents under
-`docs/`, since 24 November 2026. None has a command: the program reads the
-documents itself, as the paragraph on the one program above says. What each
+`docs/`. None has a command: the program reads the documents itself. What each
 reads and holds, form by form, and what it does not hold, the head of
 `scripts/devloop-handover-checks` says, and no paragraph here says it a second
-time; here stands why each is held. Decided on 22, 23 and 24 November 2026,
-`docs/plan.md` under milestone 15, where the reasons stand with what was not
-chosen. Without `--all` they answer for the lines of the branch alone, so that
-a break standing in a line no branch touched stays silent until a branch
-changes its paragraph; the breaks that stood on 24 November 2026 the run with
-`--all` found once, and they stand as blocks of `docs/defects.md`.
+time; here stands why each is held. Without `--all` they answer for the lines
+of the branch alone, so that a break standing in a line no branch touched stays
+silent until a branch changes its paragraph.
 
 An entry that a document names by its head stands exactly once, and a head the
 branch adds stands nowhere else: `entry-heads`. The head is the one name an
 entry has: the documents and the blocks of `docs/defects.md`, in their field
 Found, find an entry by it, so that a head quoted a word off finds none and a
-head standing twice finds two. Outside that field, which
-`scripts/devloop-stock-take` holds, no check held it until this one, and every
-audit held it by hand; the run with `--all` of 24 November 2026 found two
-places that quote a head without the period it ends on.
+head standing twice finds two; a run with `--all` found two places that quote a
+head without the period it ends on.
 
 A letter or a number of a decision that a document gives an entry named by its
-head stands in that entry: `entry-letters`. A document that gives a decision
-by its letter sends its reader into the entry for that letter; where the
-entry carries none, the reader cannot tell a slip of the letter from a slip of
-the entry. The orders of November 2026 held these letters with throwaway
-scripts of their own, each anew; the run with `--all` of 24 November 2026
-found none broken.
+head stands in that entry: `entry-letters`. A document that gives a decision by
+its letter sends its reader into the entry for that letter; where the entry
+carries none, the reader cannot tell a slip of the letter from a slip of the
+entry.
 
-`docs/plan.md` names no line of a file but of an archive of the roadmap, by
-the rule at its head: `plan-lines`. The rule stands at the head of the plan
-because its line numbers had drifted by the next pull request while its
-section names had not, and an archive is the one exception because it never
-changes. Until this check whoever wrote a reference held the rule; the run
-with `--all` of 24 November 2026 found one sentence naming a line of two files
-outside the repository.
-
-**The check that used to close this section is not here any more.** "The
-installed copy is the copy you changed" now stands under "Before you change
-anything, run this", because at a handover the answer is red by construction and
-a red-by-construction line stops being read. The reasoning is written out there.
+`docs/plan.md` names no line of a file but of an archive of the roadmap, by the
+rule at its head: `plan-lines`. The rule stands at the head of the plan because
+its line numbers had drifted by the next pull request while its section names
+had not, and an archive is the one exception because it never changes.
