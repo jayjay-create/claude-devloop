@@ -81,7 +81,7 @@ A. WHAT GOES IN
 - Behaviour of the code that only a session shows, as a thing of kind hook
   outcome, hook registration or program outcome. No line of the code is in
   the search set and the tool asks for no thing there: for code the proof
-  of a branch is a test case that runs on every push.
+  of a branch is a test case that runs on every pull request into main.
 - Every defect, open or closed, as a block of docs/defects.md (section F).
   Whether a defect is open is computed, never read off a word in its block.
 - Trigger, bench and cost, how a thing or a defect could be walked: three
@@ -175,11 +175,13 @@ before the skill's name is a call all the same.
 C. RECORDS
 
 docs/stock-take.tsv is tab-separated, one record per line, the first line
-the header of the columns below; an empty line is skipped. Where the header
-is not these columns, no record is read. A record carries exactly as many
-fields as the header: a tab that an editor turned into spaces makes it a
-field short, and it is not read. A carriage return at the end of a line is
-cut off, so that a checkout which converts line endings reads the same.
+the header of the columns below; an empty line is skipped. Where
+docs/stock-take.tsv cannot be read, that is one broken record and no record
+is read. Where the header is not these columns, no record is read. A record
+carries exactly as many fields as the header: a tab that an editor turned
+into spaces makes it a field short, and it is not read. A carriage return
+at the end of a line is cut off, so that a checkout which converts line
+endings reads the same.
 
 Columns, in this order:
     type name kind file anchor evidence_file evidence_anchor note date
@@ -278,10 +280,10 @@ them can have a straight path. The outcome is free.
 A thing whose name no longer says what it says is renamed where no run
 hangs on it. Where runs hang on it, it keeps its name and its note says
 what holds now, or it is renamed in one commit with all its runs and every
-record that names it after "part of:". A thing whose name names two
-outcomes at once is split in two, one per outcome; where it carries runs,
-it keeps the outcome its runs show, and the other stands as a thing of its
-own.
+record that names it after "part of:" or after "per". A thing whose name
+names two outcomes at once is split in two, one per outcome; where it
+carries runs, it keeps the outcome its runs show, and the other stands as
+a thing of its own.
 
 A thing's note carries each of these forms exactly, apart from anything
 else in the note by "; ", and a part that opens like one of them and is not
@@ -355,12 +357,12 @@ is its evidence, and off the closing its Status carries.
     Closed, corrected in the document: `FILE` carries "TEXT".
     Closed, left on purpose: decided in `FILE` at "TEXT".
   Lapsed: what the defect describes is gone or works otherwise, and its
-  should has no object. The proof is a text of 20 to 80 characters that
-  stood in the file and stands there no more: the tool reads that the file
-  is there and does not carry it, that the file carried it at some commit
-  of this history, and, where a commit is named, that it resolves, that
-  the file at that commit does not carry the text and that the file at its
-  first parent does.
+  should has no object. The proof is a text of 20 to 80 characters with no
+  whitespace at either end that stood in the file and stands there no
+  more: the tool reads that the file is there and does not carry it, that
+  the file carried it at some commit of this history, and, where a commit
+  is named, that it resolves, that the file at that commit does not carry
+  the text and that the file at its first parent does.
   Corrected in the document: the wrong sentence itself was the defect and
   has been put right where it stood. The proof is the corrected sentence,
   read as an anchor found exactly once.
@@ -585,6 +587,8 @@ LIMITS
 - A run's version is held against the history, not against the run: that
   the run took place, and under that version, is read by whoever records
   it.
+- A run that repeats another in every field is taken twice and named
+  nowhere, and no state moves by it.
 - A defect whose repair stands on disk while its Fix says "none" reads
   Recorded, not built; the tool cannot see the repair.
 - A name's source and unit are held against the site, not its outcome part
@@ -1830,7 +1834,8 @@ def search_set(files, root, only=None):
     """Items of the search set: (file, line, text). The lines of the texts
     the model loads, under skills/, shared/ and output-styles/, and no line
     of anything else: for code under hooks/, bin/, scripts/ and .github/
-    the proof of a branch is a test case that runs on every push."""
+    the proof of a branch is a test case that runs on every pull request
+    into main."""
     items = []
     for rel in unit_files(files, root, only):
         lines = files.get(rel)[1]
@@ -2659,8 +2664,8 @@ def render(res):
         out.append("  " + d["name"])
     out.append("")
     unstated = [d for d in res.defects if d["not_stated"]]
-    out.append("DEFECTS WITH %r IN Wrong OR Should (no text of the roadmap "
-               "filled it): %d" % (NOT_STATED_MARK, len(unstated)))
+    out.append("DEFECTS WITH %r IN Wrong OR Should: %d"
+               % (NOT_STATED_MARK, len(unstated)))
     for d in unstated:
         out.append("  " + d["name"])
     out.append("")
@@ -3831,6 +3836,19 @@ def selftest():
                                                          "no-line.tsv"),
                                       only=[A], defects=clean_defects,
                                       compare=False))
+        # a thing and a not-a-thing record that name no file, over a table
+        # of their own, on its lines 3 and 4: each is rejected for its empty
+        # fields, and nothing is said about where a record stands
+        write(root, "docs/no-file.tsv", "\n".join([
+            "\t".join(COLUMNS),
+            thing(SP, A, "# Alpha", note=ROOT),
+            thing("alpha / Alpha / a thing that names no file", "", "",
+                  ev=False),
+            rec(type="not-a-thing", note="rationale")]) + "\n")
+        res_no_file = collect(analyse(root, os.path.join(root, "docs",
+                                                         "no-file.tsv"),
+                                      only=[A], defects=clean_defects,
+                                      compare=False))
         # the forms of a Found that is no head, over blocks of their own:
         # the pull request, the run under a version of origin/main and under
         # the version the branch ends on; red, a text that opens like one of
@@ -3908,26 +3926,63 @@ def selftest():
                 "A run naming a commit.", commit=eta_head[:7])]) + "\n")
         res_norigin = collect(analyse(norigin, os.path.join(norigin, "docs",
                                                             "stock-take.tsv")))
+        # a Found that names a run under the first of the two versions a
+        # history raised past its first commit, the working tree carrying
+        # the second, in a repository of its own, read three times: without
+        # origin/main; with origin/main at the first commit; and with
+        # origin/main there and a plugin.json that names no version
+        squash = os.path.join(tmp, "squash")
+        os.makedirs(squash)
+        run_git(squash, "init", "-q", "-b", "main")
+        write(squash, ".claude-plugin/plugin.json", plugin("0.1.0"))
+        write(squash, "skills/eta/SKILL.md", "# Eta\n")
+        run_git(squash, "add", "-A")
+        run_git(squash, "commit", "-q", "-m", "s1", date="2026-05-01T12:00:00+0100")
+        s1 = run_git(squash, "rev-parse", "HEAD")
+        write(squash, ".claude-plugin/plugin.json", plugin("0.2.0"))
+        run_git(squash, "add", "-A")
+        run_git(squash, "commit", "-q", "-m", "s2", date="2026-05-02T12:00:00+0100")
+        s2 = run_git(squash, "rev-parse", "HEAD")
+        write(squash, ".claude-plugin/plugin.json", plugin("0.3.0"))
+        run_git(squash, "add", "-A")
+        run_git(squash, "commit", "-q", "-m", "s3", date="2026-05-03T12:00:00+0100")
+        F_SQUASH = "a block whose Found names a run under a version a squash merge drops"
+        write(squash, "docs/stock-take.tsv", "\n".join([
+            "\t".join(COLUMNS),
+            thing("eta / Eta / straight path", "skills/eta/SKILL.md", "# Eta",
+                  note=ROOT)]) + "\n")
+        write(squash, "docs/defects.md", "# Defects\n\n## Not yet sorted\n\n"
+              + block(F_SQUASH, "run of 2026-05-02 under 0.2.0", FIX_NONE,
+                      "Recorded, not built"))
+
+        def squash_state():
+            return collect(analyse(squash, os.path.join(
+                squash, "docs", "stock-take.tsv"), compare=False))
+        res_sq_no_main = squash_state()
+        run_git(squash, "update-ref", "refs/remotes/origin/main", s1)
+        res_sq_both = squash_state()
+        write(squash, ".claude-plugin/plugin.json", '{\n  "name": "t"\n}\n')
+        res_sq_no_version = squash_state()
         # a repository whose origin/main is its first commit and a branch cut
         # there: the plan of the working tree is held against that branch
         # point below, and a branch that shares no commit with origin/main
         # is cut here as well
-        guard = os.path.join(tmp, "guard")
-        os.makedirs(guard)
-        run_git(guard, "init", "-q", "-b", "main")
-        write(guard, ".claude-plugin/plugin.json", plugin("0.1.0"))
-        write(guard, "skills/eta/SKILL.md", "# Eta\n")
-        G_HEAD = "A head for the blocks held against the branch point."
+        branched = os.path.join(tmp, "branched")
+        os.makedirs(branched)
+        run_git(branched, "init", "-q", "-b", "main")
+        write(branched, ".claude-plugin/plugin.json", plugin("0.1.0"))
+        write(branched, "skills/eta/SKILL.md", "# Eta\n")
+        G_HEAD = "A head for the blocks a reached milestone is held against."
         g_roadmap = "# Roadmap\n\n## Known gaps\n\n- **%s**\n" % G_HEAD
-        write(guard, "docs/roadmap.md", g_roadmap)
+        write(branched, "docs/roadmap.md", g_roadmap)
         G_BLOCK = "a block standing at the branch point"
 
         def gblock(title):
             return block(title, G_HEAD, FIX_NONE, "Recorded, not built")
-        write(guard, "docs/defects.md",
+        write(branched, "docs/defects.md",
               "# Defects\n\n## Not yet sorted\n\n" + gblock(G_BLOCK))
-        g_table = os.path.join(guard, "docs", "stock-take.tsv")
-        write(guard, "docs/stock-take.tsv", "\n".join([
+        g_table = os.path.join(branched, "docs", "stock-take.tsv")
+        write(branched, "docs/stock-take.tsv", "\n".join([
             "\t".join(COLUMNS),
             thing("eta / Eta / straight path", "skills/eta/SKILL.md", "# Eta",
                   note=ROOT)]) + "\n")
@@ -3938,14 +3993,14 @@ def selftest():
                   "Text.\n\n### 3. Third (text)\n\nDone on 1 February 2026, "
                   "pull request #1.\n")
         # at the branch point under the heading of before 5 November 2026
-        write(guard, "docs/plan.md", g_plan.replace(
+        write(branched, "docs/plan.md", g_plan.replace(
             "## The milestones, in this order",
             "## Twelve milestones, in this order"))
-        run_git(guard, "add", "-A")
-        run_git(guard, "commit", "-q", "-m", "g1", date="2026-02-01T12:00:00+0100")
-        g1 = run_git(guard, "rev-parse", "HEAD")
-        run_git(guard, "update-ref", "refs/remotes/origin/main", g1)
-        run_git(guard, "checkout", "-q", "-b", "task")
+        run_git(branched, "add", "-A")
+        run_git(branched, "commit", "-q", "-m", "g1", date="2026-02-01T12:00:00+0100")
+        g1 = run_git(branched, "rev-parse", "HEAD")
+        run_git(branched, "update-ref", "refs/remotes/origin/main", g1)
+        run_git(branched, "checkout", "-q", "-b", "task")
 
         # a milestone this branch declares reached, section F: the plan of
         # the working tree gains a Done line under milestone 1; the blocks
@@ -3960,8 +4015,8 @@ def selftest():
         GD_THIRD = "a block closed under the milestone reached before"
         GD_OUTSIDE = "a block open under no milestone"
         ETA_LINE = anchor("skills/eta/SKILL.md", "# Eta")
-        d_table = os.path.join(guard, "docs", "done.tsv")
-        write(guard, "docs/done.tsv", "\n".join([
+        d_table = os.path.join(branched, "docs", "done.tsv")
+        write(branched, "docs/done.tsv", "\n".join([
             "\t".join(COLUMNS),
             thing("eta / Eta / straight path", "skills/eta/SKILL.md", "# Eta",
                   note=ROOT),
@@ -3977,23 +4032,23 @@ def selftest():
             "## Without a milestone\n\n", gblock(GD_OUTSIDE)])
 
         def done_state(plan_text):
-            write(guard, "docs/plan.md", plan_text)
-            write(guard, "docs/defects.md", d_blocks)
-            write(guard, "docs/roadmap.md", g_roadmap)
-            return collect(analyse(guard, d_table))
+            write(branched, "docs/plan.md", plan_text)
+            write(branched, "docs/defects.md", d_blocks)
+            write(branched, "docs/roadmap.md", g_roadmap)
+            return collect(analyse(branched, d_table))
         res_d_red = done_state(g_plan.replace(
             "### 1. First (build)\n\n",
             "### 1. First (build)\n\nDone on 2 February 2026, pull request #2.\n\n"))
         res_d_green = done_state(g_plan)
-        gd_open_line = [i for i, l in enumerate(files_of(guard, "docs/defects.md"), 1)
+        gd_open_line = [i for i, l in enumerate(files_of(branched, "docs/defects.md"), 1)
                         if ("### " + GD_OPEN) in l][0]
-        os.remove(os.path.join(guard, "docs", "done.tsv"))
-        run_git(guard, "checkout", "-q", "--", ".")
+        os.remove(os.path.join(branched, "docs", "done.tsv"))
+        run_git(branched, "checkout", "-q", "--", ".")
         # a branch sharing no commit with origin/main: an orphan
-        run_git(guard, "checkout", "-q", "--orphan", "lonely")
-        run_git(guard, "commit", "-q", "-m", "g3", date="2026-02-03T12:00:00+0100")
-        res_g_lonely = collect(analyse(guard, g_table))
-        run_git(guard, "checkout", "-q", "task")
+        run_git(branched, "checkout", "-q", "--orphan", "lonely")
+        run_git(branched, "commit", "-q", "-m", "g3", date="2026-02-03T12:00:00+0100")
+        res_g_lonely = collect(analyse(branched, g_table))
+        run_git(branched, "checkout", "-q", "task")
         # the archives of the roadmap, section F: a repository whose first
         # commit has no roadmap, whose second has the roadmap, an archive of
         # it, the blocks and a run pointing at a line of the archive,
@@ -4601,8 +4656,7 @@ def selftest():
              exit_code(res_gaps) == 1 and not res_gaps.broken_count()
              and res_gaps.uncovered,
              exit_code(res_clean) == 0)
-        # an anchor found more than once is named with the lines it stands
-        # on, since 12 October 2026
+        # an anchor found more than once is named with the lines it stands on
         case("an anchor on two lines: both named",
              err("'same text' in skills/zeta/SKILL.md: found more than once, on "
                  "lines 5 and 9, so it is not an anchor"),
@@ -4809,6 +4863,25 @@ def selftest():
              f_states.get(F_RUN) == "Recorded, not built"
              and f_states.get(F_RUN_LAST) == "Recorded, not built"
              and not any(F_RUN in e for _, e in res_found.defect_errors))
+
+        # the same rule where it has nothing to read, one block over one
+        # history: with origin/main and a version in plugin.json, without
+        # origin/main, and with a plugin.json that names no version
+        def sq_state(r):
+            return {d["name"]: d["state"] for d in r.defects}.get(F_SQUASH)
+        case("the version of the run a Found names where the squash rule "
+             "has nothing to read, origin/main not there or plugin.json "
+             "naming no version: taken; the same block with both there: "
+             "rejected",
+             has(res_sq_both, "Found names a run under version 0.2.0, "
+                 "introduced at %s, which is not on origin/main, and "
+                 ".claude-plugin/plugin.json carries 0.3.0: a squash merge "
+                 "lands only the version the branch ends on" % s2[:7])
+             and sq_state(res_sq_both) is None,
+             sq_state(res_sq_no_main) == "Recorded, not built"
+             and not res_sq_no_main.defect_errors
+             and sq_state(res_sq_no_version) == "Recorded, not built"
+             and not res_sq_no_version.defect_errors)
         # a date that carries the form and is no day of the calendar
         day_runs = {r["rec"]["date"]: r for r in res_days.runs}
         day_states = {d["name"]: d["state"] for d in res_days.defects}
@@ -4860,6 +4933,7 @@ def selftest():
                   "milestone): ") in report
              and "\n  " + DEF_NOT_BUILT + "\n" in report.split(
                  "DEFECTS UNDER", 1)[1].split("\n\n", 1)[0]
+             and "\nDEFECTS WITH 'not stated' IN Wrong OR Should: " in report
              and "\n  " + DEF_UNDET + "\n" in report.split(
                  "DEFECTS WITH 'not stated'", 1)[1].split("\n\n", 1)[0] + "\n",
              "\n  " + DEF_M1 + "\n" not in report.split(
@@ -4931,6 +5005,16 @@ def selftest():
              and ("hooks/guard.sh", 2) not in covered,
              (A, 5) in covered and (A, 5) not in in_set
              and res.reason_counts.get("rationale", 0) == 1)
+        no_file = {n: [e for m, e in res_no_file.broken if m == n]
+                   for n in (3, 4)}
+        case("a thing or a not-a-thing record that names no file: rejected "
+             "for its empty fields, and nothing said about where a record "
+             "stands; the thing beside them, in a file: taken",
+             has(res_no_file, "file is empty")
+             and no_file[3] == ["file is empty", "anchor is empty"]
+             and no_file[4] == ["file is empty", "anchor is empty"]
+             and not any("stands only" in m for m in messages_of(res_no_file)),
+             [t["name"] for t in res_no_file.things] == [SP])
         case("a line of a hook or of a program holding if or exit: in no "
              "search set and listed nowhere, a thing of kind hook outcome "
              "there taken with no record on the lines beside it; a line of a "
@@ -5104,8 +5188,40 @@ def selftest():
              and "    added" not in render(res_a_green)
              and "  branch point %s: archives standing there 0, added by this "
                  "branch 0\n" % c3[:7] in render(res))
-    # every message the tool can produce, against what the cases asserted
-    templates = message_templates(os.path.abspath(__file__))
+    # every message the tool can produce, against what the cases asserted;
+    # first what message_templates() reads and what it leaves out: the two
+    # functions it skips, the lists whose appends it reads, and the lists a
+    # function returns
+    source = os.path.abspath(__file__)
+    templates = message_templates(source)
+    read_off = {t for _, _, t in templates}
+    with open(source, encoding="utf-8") as f:
+        span = {top.name: (top.lineno, top.end_lineno)
+                for top in ast.parse(f.read()).body
+                if isinstance(top, ast.FunctionDef)}
+
+    def read_in(name):
+        first, last = span[name]
+        return [t for _, line, t in templates if first <= line <= last]
+    case("the messages read off the source: no string of the self-test and "
+         "none of the function that reads them is among them; the strings "
+         "of another function at the top level are",
+         not read_in("selftest") and not read_in("message_templates"),
+         "%s is empty" in read_in("validate"))
+    case("the messages read off the source: one appended to archive_errors, "
+         "one to done_errors and one to defect_errors are among them; a "
+         "line of the report, appended to a list of another name, is not",
+         "the archive %s is not what stood at %s, the branch point: an "
+         "archive never changes" in read_off
+         and "milestone %s is reached on this branch, and the block %r in "
+             "its section carries 'not stated'" in read_off
+         and "the block %r says %r, and the tool computes %s" in read_off,
+         "BROKEN RECORDS: %d" not in read_off)
+    case("the messages read off the source: the one read_table() returns "
+         "in a list beside its records is among them; a string a function "
+         "returns outside a list, the name of a state, is not",
+         "cannot read %s: %s" in read_off,
+         "Recorded, not built" not in read_off)
     without = []
     for shape, line, template in templates:
         rx = template_regex(template)
