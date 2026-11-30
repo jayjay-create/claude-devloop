@@ -154,12 +154,13 @@ no skill quotes the form to explain it. This file may; a skill may not.
 
 **The notice above the first insert line is not inserted, and that is its
 point.** With `disableSkillShellExecution` set, every insert line reads
-`[shell command execution disabled by policy]` and no shared text arrives —
-the language block among it. So every skill opens, in its own text, with the
-same paragraph telling the run what to say in that case and to stop, and the
-check `notice` under "Before a handover, run these" holds the copies of that
-one paragraph together, one in every skill, because it is the one thing that
-cannot come from the shared source.
+`[shell command execution disabled by policy]` and no shared text arrives — the
+language block among it; the vendor's page says so, quoted under "Environment
+constraints, measured", and it is not measured. So every skill opens, in its
+own text, with the same paragraph telling the run what to say in that case and
+to stop, and the check `notice` under "Before a handover, run these" holds the
+copies of that one paragraph together, one in every skill, because it is the
+one thing that cannot come from the shared source.
 
 ## Numbered steps where order matters
 
@@ -2847,40 +2848,42 @@ the message means — rests on a file rather than on memory.
 **A shared file read into a skill with `cat` is never inserted at load, and a
 program bundled in the plugin with its rule in `allowed-tools` is.** Measured
 on 17 September 2026 on Claude Code 2.1.274 with a throwaway plugin; the runs,
-the probe and the vendor pages are in `docs/roadmap-archive-1.md` under `## Known gaps`,
-the entry of that date on text inserted into a skill at load. The form
-measured is a line in the skill of the shape `` !`command` ``, which runs
-before the model sees the skill and whose output replaces the line — not the
-`!` a user types into the session, which `docs/roadmap-archive-1.md` records separately
-as a channel no hook sees. With
-`` !`cat ${CLAUDE_PLUGIN_ROOT}/shared/marker.md` `` and the matching
-`allowed-tools: Bash(cat ${CLAUDE_PLUGIN_ROOT}/shared/*)`, the load aborted
-outside auto mode, `cat` on a path outside the session's working directories
-being refused, and in auto mode the skill arrived with an instruction to run
-the command first standing where the output should be, which the model then
-did through Bash. With a POSIX sh program under the plugin's `bin/` and
-`allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/probe-text *)`, the output stood
-in the skill in both modes, typed, through the Skill tool and through a
-subagent, with no prompt; as a bare command, `Bash(probe-text *)`, the same
-typed in both modes, and not measured through Skill or a subagent.
+the probe and the vendor pages are in the roadmap entry "Text inserted into a
+skill at load, measured on 17 September 2026 in eight runs…". The form measured
+is a line in the skill of the shape `` !`command` ``, which runs before the
+model sees the skill and whose output replaces the line — not the `!` a person
+types into the session, "A command the person types with `!` reaches no hook"
+below. With `` !`cat ${CLAUDE_PLUGIN_ROOT}/shared/marker.md` `` and the
+matching `allowed-tools: Bash(cat ${CLAUDE_PLUGIN_ROOT}/shared/*)`, the load
+aborted outside auto mode, `cat` on a path outside the session's working
+directories being refused, and in auto mode the skill arrived with an
+instruction to run the command first standing where the output should be, which
+the model then did through Bash. With a POSIX sh program under the plugin's
+`bin/` and `allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/probe-text *)`, the
+output stood in the skill in both modes, typed, through the Skill tool and
+through a subagent, with no prompt; as a bare command, `Bash(probe-text *)`,
+the same typed in both modes, and not measured through Skill or a subagent.
 `${CLAUDE_PLUGIN_ROOT}` arrived substituted with the path in the cache, in the
-line and in the rule alike. `disableSkillShellExecution` is not measured. This
-is a second grant beside the tool classes pre-approved per project, above: it
-is written in the skill, per skill, and it held in manual mode without a
-prompt. Since 18 September 2026 the program is `bin/devloop-text`, under
-"Text shared between skills".
-With `shell: bash` in a skill's frontmatter the insert lines run through bash
-and through nothing else: on a system without bash the load fails before any
-command runs, with the vendor's message that names bash as what is missing,
-``Skill <name> requires bash (`shell: bash` in frontmatter) but Git Bash was
-not found``, where without the line the commands would go to the PowerShell
-tool and the load would fail on the program with PowerShell's own error; the
-skills page of the vendor, "How injected commands run", read raw on 18
-November 2026 at Claude Code 2.1.327, which names no version from which the
-field holds, and the vendor's changelog to that version carries no entry on
-it. In a skill's own text Claude Code substitutes `${CLAUDE_PLUGIN_ROOT}`
-itself, read on 3 October 2026 off `code.claude.com/docs/en/skills.md`;
-whether it does so in what an insert line printed is not measured.
+line and in the rule alike. With `disableSkillShellExecution` set, the page
+`code.claude.com/docs/en/skills`, "Inject dynamic context", read on 17
+September 2026, has the line read
+`[shell command execution disabled by policy]` in place of the output; that is
+read and not measured. This is a second grant beside the tool classes
+pre-approved per project, above: it is written in the skill, per skill, and it
+held in manual mode without a prompt. The program is `bin/devloop-text`, under
+"Text shared between skills". With `shell: bash` in a skill's frontmatter the
+insert lines run through bash and through nothing else: on a system without
+bash the load fails before any command runs, with the vendor's message that
+names bash as what is missing, ``Skill <name> requires bash (`shell: bash` in
+frontmatter) but Git Bash was not found``, where without the line the commands
+would go to the PowerShell tool and the load would fail on the program with
+PowerShell's own error; the skills page of the vendor, "How injected commands
+run", read raw on 18 November 2026 at Claude Code 2.1.327, which names no
+version from which the field holds, and the vendor's changelog to that version
+carries no entry on it. In a skill's own text Claude Code substitutes
+`${CLAUDE_PLUGIN_ROOT}` itself, read on 3 October 2026 off
+`code.claude.com/docs/en/skills.md`; whether it does so in what an insert line
+printed is not measured.
 
 **A command the person types with `!` reaches no hook.** The page
 `code.claude.com/docs/en/interactive-mode`, section "Shell mode with `!`
@@ -2923,20 +2926,14 @@ call. The vendor names the location, in the Agent SDK documentation under
 "Persist sessions to external storage", read on 17 September 2026; the line
 format it does not document.
 
-
 **`claude -p` with `--output-format stream-json` writes the task into no
 message of its output, and the session log carries it.** Measured on 9 October
-2026 under Claude Code 2.1.295, in the end-to-end run of the roadmap entry of
-that day on the identity of a commit: the output on stdout holds the system
-messages, the assistant's messages, the tool results and the result, and no
-message carrying the prompt given on the command line; the log of the session
-under `~/.claude/projects/`, read by `session_id`, holds the prompt as its
-first user message. The order of that day had it that the log carried no such
-message either; the log read that day says otherwise, and this paragraph says
-what was read. So an entry that records such a run records the command line it
-was started with, since the output alone, which is what a report quotes, does
-not show the task; a reader who wants it from the log reads the first user
-message there.
+2026 under Claude Code 2.1.295: the output on stdout holds the system messages,
+the assistant's messages, the tool results and the result, and no message
+carrying the prompt given on the command line; the log of the session under
+`~/.claude/projects/`, read by `session_id`, holds the prompt as its first user
+message. So the output alone, which is what a report quotes, does not show the
+task; a reader who wants it from the log reads the first user message there.
 
 ## Who may invoke a skill
 
