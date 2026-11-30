@@ -2811,13 +2811,15 @@ red answer has to be acted on, and only the diff says what differs.
 
 What only a runner of GitHub can show, an installer's answer under
 windows-latest or the form a variable takes there, is measured by a workflow
-file of its own on a branch of its own, which the person pushes, and not by
-a pull request. The workflow runs at the push of its branch; its log is read
+file of its own on a branch of its own, which the person pushes, and not by a
+pull request. The workflow runs at the push of its branch; its log is read
 outside the repository; the branch is deleted after the run, and the file
 stands in no commit of main. What the run measured enters the repository
-through the order it was made for, as a run with its number. Decided on 26
-November 2026, `docs/plan.md` under milestone 15, where the reason stands
-with what was not chosen. It is a rule for whoever writes an order and
+through the order it was made for, as a run with its number. A pull request
+would run all five checks `main` requires where the run under Windows alone
+measures, and would leave a closed pull request behind; the measurement for
+part 3a of order (5) of milestone 12 ran on a branch of its own, runs
+45784957955 and 45787008409. It is a rule for whoever writes an order and
 nothing a program runs, and so has a section of its own, outside the heading
 "Before a handover, run these".
 
@@ -2825,27 +2827,27 @@ nothing a program runs, and so has a section of its own, outside the heading
 
 Every branch of an order gets its audit before the push, as the last part of
 the order, in a session of Claude Code that did not build it. That session
-holds the entry of the branch sentence by sentence against the code, the tool,
-the table and the runs, and it searches the whole repository, with several
-patterns for each subject, for every place that a change or a decision of the
-branch makes wrong. What it finds in a document it mends in a commit that
-changes nothing but `docs/`, so that the runs recorded on the branch count; at
-an error in the code it stops and reports. Before a milestone gets its line
-"Done on", an audit holds the whole of what the milestone covers against the
-plan. No audit is an order of its own after a merge any more, and none is made
-at a handover of the chat; an order that is itself an audit is checked at the
-merge. Decided on 24 November 2026, `docs/plan.md` under milestone 15, where
-the reason stands with what was not chosen.
+reads the diff of the branch, its code and its texts, and it searches the whole
+repository, with several patterns for each subject, for every place that a
+change or a decision of the branch makes wrong. What it finds in a document it
+mends in a commit that changes nothing but `docs/`, so that the runs recorded
+on the branch count; at an error in the code it stops and reports. Before a
+milestone gets its line "Done on", an audit holds the whole of what the
+milestone covers against the plan. No audit is an order of its own after a
+merge, and none is made at a handover of the chat; an order that is itself an
+audit is checked at the merge. What an audit after the merge found, the branch
+it read had mostly caused itself, and after the merge every such finding costs
+a pull request of its own: ten of the 34 merges from #228 to #261 were such
+audits.
 
 Where the reading of an audit does not fit one session, the audit runs in
-parts, each in a session of its own. The parts that hold change nothing and
+parts, each in a session of its own. The parts that read change nothing and
 report into one file, an error in the code among their findings; the person
-decides on that report; the last part holds what is left, mends, writes the
-blocks, the dated sentences and the paragraph in the entry, and commits. And
-the reading list of an audit names, for every sentence the branch adds or
-changes in a document, the whole paragraph the sentence stands in. Decided on
-26 November 2026, `docs/plan.md` under milestone 15, where the reason stands
-with what was not chosen.
+decides on that report; the last part reads what is left, mends, writes the
+blocks and commits. And the reading list of an audit names, for every sentence
+the branch adds or changes in a document, the whole paragraph the sentence
+stands in: an audit that was given the changed sentences by their diff alone
+found three of its findings in the paragraphs around them.
 
 The rule has a section of its own and does not stand under the heading below:
 it is a rule for whoever writes an order and nothing a program runs, and
