@@ -188,8 +188,7 @@
 # here-string fed to one of those shells where it reads its commands from
 # stdin, or to at or batch. Text in quotes is a word of its command and no
 # command: a command standing inside is read only where the shell runs it,
-# in the forms above. Not taken apart, each with its reason in the head of
-# docs/skill-conventions.md under the rule named above: code in another
+# in the forms above. Not taken apart, each with its reason: code in another
 # language - a heredoc or a here-string fed to any other program, python3 or
 # cat say, the argument of python3 -c, node -e, ruby -e, perl -e, osascript
 # -e, cmd /c and powershell -Command, and the command line runas hands to
