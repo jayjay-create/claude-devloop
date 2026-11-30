@@ -109,51 +109,6 @@ the form the same file gives under "A finding that would have passed
 unsupervised gets written down": where it can happen again and cannot be
 prevented, that is the answer and it gets written down as one.
 
-Decided on 2 November 2026 by the person, the roadmap entry of that date on
-the blocks held against the branch point: a milestone counts as reached only
-when no block in its section of `docs/defects.md` is open or carries "not
-stated", and no open block stands outside the section of a milestone not yet
-reached. Open means neither walked nor closed nor marked with the form
-"Built, never walked, cannot be forced: decided in FILE at TEXT", which names
-a defect whose case cannot be brought about, as this file says under "Five
-sentences" of the first sentence and under milestone 3 of the defects that
-depend on what the model does. The tool checks this when a branch adds the
-line "Done on …" to a milestone here; that form and that check are built by
-the order that sorts the defects into the milestones, not before. And the
-blocks are not checked against the code all at once, as decision (7) of the
-roadmap entry on the defects file foresaw, but each by the order that works
-on its milestone, before it builds: the order checks the blocks of its
-section against the code first, since that check stands before the build in
-any case, and done for every defect now it would be done twice and be stale
-by the build. A reference here names a file and a section, never a line
-but one of an archive, as the opening of this file says.
-Decided on 5 November 2026 by the person, the roadmap entry of that date on
-the sorting into the milestones, which built the form and the check: every
-block under the section of a reached milestone carries no "not stated",
-its Wrong and Should filled from the entry its Found names with that entry's
-words, where the entry carries them, since to every defect belongs its
-should, done or not, and the rule above asks it of a reached milestone,
-decision (4); the form is given block by block by the order of a milestone,
-where no run of that milestone can meet the case, and the blocks for which a
-recorded decision of the person says so already carry it since that day,
-since that a case depends on what the model does does not mean it cannot be
-brought about, decision (10); and the 30 contradictions of the loaded texts
-stay open under "Without a milestone", so that the Done line of milestone
-12 would be red until an order directly after that one mends all 30,
-decision (5). Decided on 5 November 2026 by the person, the roadmap entry of
-that date on the contradictions mended: to decision (4), where the entry a
-block's Found names carries no should, the Should comes from the text that
-says what holds — the conventions, a program's head, an archived entry, the
-block's own note —, and where no text names one, the Should says what the
-repair would have been and the status stays; to decision (5), where a block
-of the 30 is mended, it stands afterwards where its state puts it: closed as
-corrected in the document under "Without a milestone" where the sentence
-itself was the error and a run does the same before and after, where it
-stands where it is walked, and in the section of the milestone whose run
-meets its case where it is built and never walked, the entry naming each
-with its milestone and its group; a block whose case no milestone's run can
-meet stays under "Without a milestone" for the person to decide on the form.
-
 ## The milestones, in this order
 
 Each carries its kind, what it covers, what ends it, why it stands where it
@@ -1167,28 +1122,6 @@ remaining time limits carry the fault of the two findings of 11 November
 2026, with measurements and readings in the blocks. Not chosen: both orders
 at the end of the milestone; the pull requests of (2) to (7) would then run
 with the self-test that goes red at random.
-Decided on 13 November 2026 by the person, the roadmap entry of that date
-on the one entry held: a thing of `docs/stock-take.tsv` whose name names a
-green and a red end at once is split in two, one for each outcome, as the
-self-test of `bin/devloop-bounded` stands in two things. Such a thing that
-carries runs is renamed to its green end, together with all its runs in the
-same commit, its note naming the old name, and the sentence of the head of
-`scripts/devloop-stock-take` on a thing whose name no longer says what the
-thing says then reads that a thing with runs keeps its name unless it is
-renamed with all its runs in the same commit; the red end stands as a new
-thing, Built, never walked, until a run brings it about on purpose. The
-records that name such a thing after "part of:" follow the name, the tool
-rejecting one that names no thing. Built by the second of the two orders
-before (2), which changes that sentence in a shipped directory and brings
-about on purpose the red end of the programs it changes; the audit of that
-day builds nothing of it. Reason: every outcome is a thing, the tool's rule
-may undercount and must never overcount, and every branch is walked once on
-purpose, the unwanted side included, the third of the five sentences above;
-ten green runs stand on six things that name both ends, four of them
-counting on that day, and no run has brought the red end of one of the six
-about. Not chosen: the old name kept with the note alone saying what it
-means; the green runs taken out; and one red run alone added to the thing
-that names both.
 A first piece stands since 14 October 2026, the fourth addendum of
 the roadmap entry on the command reader: the reader runs on the three
 systems, and a workflow job runs its self-test and every hook on
@@ -3580,18 +3513,6 @@ that answers it, or says that none does.
 - The cost per branch. Milestone 1 carries a cost only where the roadmap named
   one, on six things; no milestone names the rest, each building milestone
   names its own.
-- The state of the benches. Read on 19 September 2026 off the platform, every
-  bench carries an older version in `environment.md` than the one installed;
-  the roadmap entry of that date carries the figures. Until 5 October 2026
-  this item ended "Every bench is refreshed before a run on it". Since that
-  day the existing benches are neither used nor measured any more — their
-  check tables carry the one shape a skip had until then, and nothing is
-  carried over — and every further run gets a fresh project. The rule, since
-  6 October 2026: every run gets a fresh test project, with one exception —
-  a run may reuse a project an earlier run from 0.129.0 on created, where it
-  builds on that project's content or checks more that way, and the
-  milestone then names the project and the reason. The existing benches stay
-  out, their check tables carrying the old form.
 - Which stack the interface bench gets; the person picks (milestone 4).
 - How many skills and how many control documents there are at the end
   (milestones 7 and 9); both are counted in several places today.
