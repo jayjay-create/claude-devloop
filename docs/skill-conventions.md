@@ -1817,37 +1817,24 @@ Say instead that it picks up as soon as they say it has, and that nothing moves
 until they do. A backgrounded agent is the exception and really does come back
 by itself.
 
-Measured in the field on 30 August 2026 in `devloop-test-m`: handing over the
-merge command for a refresh pull request, a run said it would take the next task
-as soon as the user said the pull request was in, rather than that it would
-carry on once the command had run. That is half of it. The second half — that
-nothing moves until they say so — was left implied in the condition and never
-said, so what this confirms is the wording of the resumption, not that the user
-is told the run is standing still.
-
-**And the exception has a condition of its own: the machine has to be awake.** A
-backgrounded agent comes back by itself only while there is something running for
-it to come back to. Measured on 6 and 7 September 2026 in `devloop-test-o`,
+**And the exception has a condition of its own: the machine has to be awake.**
+A backgrounded agent comes back by itself only while there is something running
+for it to come back to. Measured on 6 and 7 September 2026 in `devloop-test-o`,
 inside the unattended run: at 21:00 UTC it merged one task, took the next by
 itself, said it was building it in the background, and stood still from there,
-because the machine went to idle sleep. The session's next message was one word
-from the user nine and a half hours later, and the two remaining tasks were built
-and merged within twenty minutes of it. Nothing was lost — the state sat in the
-tracker and in git, exactly as this file promises — and nothing resumed either.
-So an unattended run is bounded by the window being open and the machine being
-awake, which is a cost the person agreeing to that mode is owed while they are
-agreeing to it; it is in the question field of the question at `setup-checks`
-step 8 since 17 October 2026, and was in the cost list said before it until
-then, with what keeps a
-machine awake beside it. On macOS that is `caffeinate`, which holds an assertion
-against idle sleep for as long as the process runs (`caffeinate(8)` on this
-machine, read 7 September 2026). **What it does not reach is a closed lid**,
-which is a separate route into sleep, so a hint that stops at the command
-promises more than it can hold. Off macOS no command is named, since 9 October
-2026: the commands for Linux and Windows come with milestone 12 of
-`docs/plan.md`, text 6 of the roadmap entry of 9 October 2026 and its new
-version in the roadmap entry of 17 October 2026, and until then the sentence
-for every system stands alone there.
+because the machine went to idle sleep, until one word from the user nine and a
+half hours later; nothing was lost, the state sitting in the tracker and in
+git, and nothing resumed either. So an unattended run is bounded by the window
+being open and the machine being awake, which is a cost the person agreeing to
+that mode is owed while they are agreeing to it: it is in the question field of
+the question at `setup-checks` step 8, with what keeps a machine awake beside
+it. On macOS that is `caffeinate`, which holds an assertion against idle sleep
+for as long as the process runs (`caffeinate(8)` on this machine, read 7
+September 2026). **What it does not reach is a closed lid**, which is a
+separate route into sleep, so a hint that stops at the command promises more
+than it can hold. Off macOS no command is named and the sentence for every
+system stands alone there; the commands for Linux and Windows come with
+milestone 12 of `docs/plan.md`.
 
 **What cannot be waited for is a person, and a state on the platform is not
 one.** A check running on GitHub has a command that blocks on it and needs nobody
@@ -1899,39 +1886,23 @@ checks in `build-work` step 6, 100 seconds a call — the command runs under
 `bin/devloop-bounded`, which ends it after a fixed number of seconds, with
 everything it started, and says so in one line with exit 124, as GNU `timeout`
 would, and `timeout` is not on a stock macOS; the bound is chosen so that the
-whole call stays under the 120 seconds. Since 10 November 2026 the program
-ends the command with its process group, and since 11 November 2026 by
-SIGKILL a second after the SIGTERM where something of the group still
-stands, back at most two seconds after its seconds, the roadmap entries of
-those dates on the bound: three fetches of thirty with two waits of ten end
-by 116 seconds and the wait on the checks by 102. What the bound does not
-end the program's head says: a process that left the command's group on
-purpose, and under Windows with Git Bash a process the runtime's walk does
-not look for, the block of milestone 12 on it.
-For every other command that may run
-past the limit — a long test suite, an install — this set says since 9
-October 2026, decision 2 of the roadmap entry of that day: every install and
-every run of the check chain is called with ten minutes, 600000
-milliseconds, the most one foreground call may have (`sdk-tools.d.ts` of the
-Agent SDK 0.3.295, the Bash tool's `timeout`); what does not finish inside
-its call is neither waited for nor started a second time, and is reported
-with the command, the message and the path of its output file where one is
-named, `shared/command-does-not-answer.md`, which no longer allows the
-second attempt for that case. Measured on 9 October 2026 in a session of
-2.1.295 in the terminal, with a limit given on the call: `sleep 12; echo
-done` under 5000 milliseconds came back as exit code 143 with the message
-`Command timed out after 5s`, no output file named, and no process of it
-left running — ended, not moved, which is the first half of the sentence
-above; the same session's harness blocks a foreground `sleep` of two
-minutes, so what the default limit does to a command was not measured there,
-and the second half rests on the changelog alone. What a skill does with
-either answer is the same. Since the addendum of 9 October 2026 a check
-chain that does not finish inside its call ends the task with nobody there
-where a task is in hand, and stops the run in `build-work` step 1, where
-without the answer the state of the main branch is not known; that a moved
-chain would run on beside the next task's chain, the reason the stop rested
-on until then, holds for no call with a limit of its own, which is ended,
-and every run of the chain is called with one.
+whole call stays under the 120 seconds, the program being back at most two
+seconds after its seconds: three fetches of thirty with two waits of ten end by
+116 seconds and the wait on the checks by 102. How the program ends a command
+and what the bound does not end its head says. For every other command that may
+run past the limit — a long test suite, an install — every install and every
+run of the check chain is called with ten minutes, 600000 milliseconds, the
+most one foreground call may have (`sdk-tools.d.ts` of the Agent SDK 0.3.295,
+the Bash tool's `timeout`); what does not finish inside its call is neither
+waited for nor started a second time, and what a run does then
+`shared/command-does-not-answer.md` says. Measured on 9 October 2026 in a
+session of 2.1.295 in the terminal, with a limit given on the call: `sleep 12;
+echo done` under 5000 milliseconds came back as exit code 143 with the message
+`Command timed out after 5s`, no output file named, and no process of it left
+running — ended, not moved, which is the first half of the sentence above; the
+same session's harness blocks a foreground `sleep` of two minutes, so what the
+default limit does to a command was not measured there, and the second half
+rests on the changelog alone. What a skill does with either answer is the same.
 
 **A rule in the run's own memory can close a route the skills allow.** Measured
 on 25 August 2026: before arming auto-merge, a run stopped itself and cited a
@@ -1945,8 +1916,8 @@ finished — not what it found. `review-changes` runs one subagent per lens,
 `plan-work` drafts several designs at once and `untangle-idea` fires the research
 subagents, and every one of them waits for what came back; all three hang.
 **The evidence for this one is missing too.** "Anthropic's own docs say so" names
-no page, and it was recorded in the same commit of 19 August 2026 as the entry
-above. What would settle it is the vendor page that describes what a teammate
+no page, and it was recorded in the same commit as the rule on one build task
+below. What would settle it is the vendor page that describes what a teammate
 reports back, quoted with the date it was read; until that is here, treat the
 setting as off on a reading nobody has checked rather than on a source.
 
