@@ -1293,13 +1293,8 @@ Two things follow, and the second is the one that costs something.
 The rule a project holds and nobody wrote down goes into
 `docs/agents/standards.md` where the review closes:
 `shared/rule-not-written-down.md`, inserted under "What happens to a finding"
-in `review-changes` and under step 4 of `build-work`. The rulings behind that
-block stand here and not in `docs/roadmap.md`, whose dated entries are a day's
-measurements and may go stale, so that a ruling filed among them is read as
-one: the Should of the entry of 13 September 2026 there said the build would
-read the rule, the entry on Pocock's set a day later recorded the review as
-the carrier of the standards, and the block of 26 September took the first
-wording over unchecked.
+in `review-changes` and under step 4 of `build-work`. That text carries the
+rule; here stands why it is built so.
 
 **The lookup replaces the counting.** Nothing survives a task that a later run
 could count against: the state the turn-end hook keeps is deleted on green, a
@@ -1315,41 +1310,34 @@ hands the subagent the paths of the control documents and never tells it to
 read the rules; `review-changes` is told to read the file first and makes it
 the source of the standards lens. So a rule takes effect through the next
 review, which reads a breach of a written rule instead of judging the same
-thing again. Whether the build should read it is open, a defect in
-`docs/defects.md` found by the entry under "Known gaps" in `docs/roadmap-archive-1.md`
-on the four places that disagree.
+thing again. Whether the build should read it is open, a block of
+`docs/defects.md`.
 
 **`record-lessons` stays locked.** Lifted, its description would sit in every
 session's context for the sake of one call, and the listing of skills has a
 budget, so one more entry can push another out. "Who may invoke a skill" below
-carries the lock's history and its second reason.
+gives the reason beside these two.
 
 **An issue for a check is filed at a breach, not at a rule's first writing.**
-Filing at the first writing queues a build task behind every rule, through
-step 2 of `build-work`, before there is any evidence that reading was not
-enough; and a check built with no breach behind it has no red to prove itself
-against, which is what step 3 of `build-work` asks of every check. Each breach
-issue is one measurement of whether reading is enough. A rule written a second
-time after the third exit below removed it counts as a breach nobody saw, and
-files the check.
+Filing at the first writing queues a build task behind every rule, through step
+2 of `build-work`, before there is any evidence that reading was not enough;
+and a check built with no breach behind it has no red to prove itself against,
+which is what step 3 of `build-work` asks of every check. Each breach issue is
+one measurement of whether reading is enough. A rule written a second time
+after the third exit below removed it counts as a breach nobody saw, and files
+the check.
 
-**A rule leaves the file by three exits, and the third carries a number.**
-"Clear out as you go" in `record-lessons` names three: a rule a tool now
-enforces, a rule about code that no longer exists, a rule nothing has bumped
-into for a long time. Until 27 September 2026 the block carried the first two,
-and under two an obeyed rule never left, so the file could only grow. The third
-stands in the block in a form a run computes: a rule that has stood on the
-main branch for more than ten landed pull requests and that no `raised-here`
-issue cites comes out. The age is the merge commit that introduced the rule's
-line and the first-parent commits of the main branch since it; the citation is
-the tracker's own query, in the `issue-tracker.md` template of
-`setup-project`, and it works only because a rule occupies one line and a
-breach issue quotes it word for word. Landed pull requests measure reviews,
-not time: each passed the close at least once, and a project that lands
-nothing has read nothing. Ten is set on 27 September 2026 and is not measured.
-No project of this workflow has ever carried a written rule, so nothing could
-calibrate it, and the bench projects are no evidence for it: interrupted
-throwaway runs, none of which carried a rule. What the number rests on is the
+**A rule leaves the file by three exits, and the third carries a number.** The
+three, and how a run computes the third, stand in
+`shared/rule-not-written-down.md`: a rule a command now enforces, a rule about
+code that no longer exists, and a rule that has stood on the main branch for
+more than ten landed pull requests and that no `raised-here` issue cites.
+Without the third an obeyed rule never left, so the file could only grow. The
+computation works only because a rule occupies one line and a breach issue
+quotes it word for word. Landed pull requests measure reviews, not time: each
+passed the close at least once, and a project that lands nothing has read
+nothing. Ten is set and is not measured: no project of this workflow has
+carried a written rule that could calibrate it. What the number rests on is the
 evidence on what a growing context file costs an agent:
 
 - Gloaguen, Mündler, Müller, Raychev and Vechev, ETH Zurich, February 2026,
@@ -1384,11 +1372,6 @@ second writing then files the check, so the cost is one recurrence per rule.
 Too large: the file grows, every review reads what nothing has touched, and
 nothing shows it, since the exit never fires. The first cost leaves a trace in
 git and the second leaves none, which is why the number errs small.
-
-**Whether a removed line says the same as a rule about to be written is a
-judgement**, the one the exit does not remove. It is made over a list a
-command printed, and made wrong it costs a fresh rule without its check, which
-the next breach files.
 
 ## Environment constraints, measured
 
