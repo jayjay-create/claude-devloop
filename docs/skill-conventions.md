@@ -2660,35 +2660,26 @@ carry as a table. It has changed before, it varies by plan, and a private
 repository on one plan refused it while another allowed it in the same week. The
 API answers it for the repository in front of you.
 
-**Tool classes can be pre-approved per project**, and since 9 October 2026
-that is not what makes an unattended run possible: the run with nobody there
-begins only in auto mode, where the classifier answers in a person's place,
-and a permission prompt that comes anyway is answered no by
-`hooks/permission-request-unattended.sh` while the mark stands, the no going
-as every refusal goes, an issue against the task and the next task taken.
-Start condition 4 of the mode reads the mode alone, through
-`bin/devloop-permission-mode` and the statement `hooks/pre-tool-use-mark-guard.sh`
-puts beside its result off the field `permission_mode` of its input, the one
-place the mode stands; allow rules are not read, and `dontAsk` and
-`bypassPermissions` do not count. Until that day this paragraph said the
-classes — read commands, the language runner, file edits, `git push`, `gh pr
-*` — had to be granted before the run, which nothing in the tree could read.
-The install class, since 28 September 2026, is
-granted in the project rather than in the tool's settings — the record in
+**Tool classes can be pre-approved per project**, and that is not what makes an
+unattended run possible: the run with nobody there begins only in auto mode,
+where the classifier answers in a person's place, and a permission prompt that
+comes anyway is answered no by `hooks/permission-request-unattended.sh` while
+the mark stands, the no going as every refusal goes, an issue against the task
+and the next task taken. Start condition 4 of the mode reads the mode alone,
+through `bin/devloop-permission-mode` and the statement
+`hooks/pre-tool-use-mark-guard.sh` puts beside its result off the field
+`permission_mode` of its input, the one place the mode stands; allow rules are
+not read, and `dontAsk` and `bypassPermissions` do not count. The install class
+is granted in the project rather than in the tool's settings — the record in
 `environment.md` that **The install guard reads a record** above describes —
 and it opens the guard's pass, not the harness's: whether the classifier lets
 the same command through is its own question, measured once on 28 September
-2026 and recorded in `docs/roadmap-archive-1.md`. Since 5 October 2026 a yes in that
-record is a condition the unattended mode starts on, the sixth, and a yes on
-check tools in the dependency file the seventh: `build-work` numbers them
-under "Unattended mode", and a run that would stop at the first tool it may
-not install, or leave off a check the work made necessary, does not start.
-Since 25 October 2026 six of the seven, 4 apart, are read through one call
-of `bin/devloop-start-conditions`, and the guard on the mark reads 1, 2, 5,
-6 and 7 through it at the write, and since 5 November 2026 the record of the
-mode itself before them, through `bin/devloop-install-record --unattended`;
-**The install guard reads a record** above
-says how.
+2026 and recorded in `docs/roadmap-archive-1.md`. A yes in that record is a
+condition the unattended mode starts on, the sixth, and a yes on check tools in
+the dependency file the seventh: `build-work` numbers them under "Unattended
+mode", and a run that would stop at the first tool it may not install, or leave
+off a check the work made necessary, does not start. How the conditions are
+read, and by whom, the head of `bin/devloop-start-conditions` says.
 
 **The `checks.md` parsers are shell scripts.** Backticks and apostrophes in a
 table cell used to break them. Backticks are stripped, in both parsers, in every
@@ -2700,82 +2691,63 @@ split each row by position with `IFS='|'`, so a `|` inside a cell still shifts
 every column after it. The `Status` column takes four forms and no other —
 `filled`, `empty`, `skipped (state): <the state that keeps the class off>`
 and `skipped (user): <the user's reason>` — spelled exactly, ASCII only.
-Until 5 October 2026 a skip had one shape, `skipped: <reason>`, for a state
-the project grows out of and for a decision of the user's alike, so nothing
-could tell a reason a run may act on from one it may not; the entry of 4
-October 2026 in `docs/roadmap-archive-1.md` on the two runs has the case, a run
-rewriting a reason and taking away with it what the reading after a merge
-looked for.
+A skip has two forms so that a reason a run may act on, a state the project
+grows out of, is told from one it may not, a decision of the user's; the case
+is a run that rewrote a reason and took away with it what the reading after a
+merge looked for.
 
-**A third reader holds that column to its forms, since 5 October 2026, and
-it is strict where the two parsers are lenient.** `bin/devloop-check-table`
-names every status cell that carries none of the four, finding the column by
-position as the parsers do and taking off nothing but the padding: `filled`
-in backticks is named, and so is `Filled`. It does not check for ASCII,
-since the guards' message could not say that of a cell whose form is right;
-ASCII stays a rule on whoever writes the cell. Two hooks call it.
+**A third reader holds that column to its forms, and it is strict where the two
+parsers are lenient.** `bin/devloop-check-table` names every status cell that
+carries none of the four, as its head says, and two hooks call it.
 `hooks/post-tool-use-table-guard.sh` reports, with exit 2, once the editing
 tool has written the table, and cannot refuse: read off
-`code.claude.com/docs/en/hooks.md` on 5 October 2026, exit 2 on
-`PostToolUse` "Shows stderr to Claude; the tool already ran".
+`code.claude.com/docs/en/hooks.md` on 5 October 2026, exit 2 on `PostToolUse`
+"Shows stderr to Claude; the tool already ran".
 `hooks/pre-tool-use-table-guard.sh` refuses a `git commit` while the table in
 the working tree carries such a cell, on every branch, and reads the command
-for `git commit` itself, since 13 October 2026 on every Bash call: the same
-page says of the `if` field that "Because the `if` filter is best-effort,
-use the permission system rather than a hook to enforce a hard allow or
-deny", and the permissions page says a Bash rule matches the command text
-after the vendor's own wrappers are stripped and not the same program behind
-`sh -c` or a runner such as `caffeinate`, so that the three handlers that
-carried an `if` field — this guard, the guard on the main branch and the
-guard on merging — carry none since that day, decided by the person on 13
-October 2026, since the two prohibitions they hold are hard. Both stay inert
-where no `docs/agents/` stands, like the other
-guards. The sentence naming the four forms stands once, in
-`shared/status-forms.md`, inserted into `setup-checks` and `setup-project`;
-each hook carries a copy in its message, and a check under "Before a
-handover, run these" holds the copies to it. What answers the refusal is a
-rule and not a wall: the skill that wanted to commit calls `setup-checks` for
-the row and commits again, in both modes, and `build-work` says at both of
+for `git commit` itself, on every Bash call: the same page says of the `if`
+field that "Because the `if` filter is best-effort, use the permission system
+rather than a hook to enforce a hard allow or deny", and the permissions page
+says a Bash rule matches the command text after the vendor's own wrappers are
+stripped and not the same program behind `sh -c` or a runner such as
+`caffeinate`, and the `if` field matches everything before its `*` as written,
+so that `Bash(git commit*)` would not start a handler for a command with an
+option in between; read off `code.claude.com/docs/en/hooks.md` and
+`code.claude.com/docs/en/permissions.md` on 6 October 2026. So the handlers of
+this guard, of the guard on the main branch and of the guard on merging carry
+no `if` field, since the prohibitions they hold are hard, and a step of
+`.github/workflows/stock-take.yml` holds every handler under `PreToolUse` to
+carrying none. This guard and the guard on the main branch read git's own
+options between `git` and its command — `-C <path>`, `-c <name>=<value>`, the
+options that take a value of their own, any other `--option`, `-p` and `-P` —
+so that `git -C <directory> commit` is read. Both table guards stay inert where
+no `docs/agents/` stands, like the other guards. The sentence naming the four
+forms stands once, in `shared/status-forms.md`, inserted into `setup-checks`
+and `setup-project`; each hook carries a copy in its message, and a check under
+"Before a handover, run these" holds the copies to it. What answers the refusal
+is a rule and not a wall: the skill that wanted to commit calls `setup-checks`
+for the row and commits again, in both modes, and `build-work` says at both of
 its places that this is no block in the sense of its section on a guard's
-block. Three gaps stand, and the README names the first two: a shell
-command that writes the table and commits in one go is read before it runs,
-so that one commit goes through and the next is refused; a commit run
-through a git alias is not read, the command carrying no `commit`; and a
-commit made outside a session's Bash tool is read by no hook at all. A
-fourth stood until 6 October 2026, `git -C <directory> commit` passing
-unseen, as it did the guard on the main branch: since that day both guards
-read git's own options between `git` and its command — `-C <path>`, `-c
-<name>=<value>`, the options that take a value of their own, any other
-`--option`, `-p` and `-P` — and `hooks/hooks.json` started both on
-`Bash(git *)` until 13 October 2026, since the `if` field matches everything
-before its `*` as written, so that `Bash(git commit*)` would not have started
-them for a command with an option in between; read off
-`code.claude.com/docs/en/hooks.md` and `code.claude.com/docs/en/permissions.md`
-on 6 October 2026, and measured with the hooks fed their JSON, the entry of 5
-October 2026 in `docs/roadmap-archive-1.md` carrying the runs under its addendum of 6
-October; since 13 October 2026 both start on every Bash call, as above, and
-the step of `.github/workflows/stock-take.yml` holds every handler under
-`PreToolUse` to carrying no `if` field. The
-entry also says why the commit is refused
-rather than the write, and why no target in the project's own check chain
-was built beside it.
+block. Three gaps stand, and the README names the first two: a shell command
+that writes the table and commits in one go is read before it runs, so that one
+commit goes through and the next is refused; a commit run through a git alias
+is not read, the command carrying no `commit`; and a commit made outside a
+session's Bash tool is read by no hook at all.
 
-**A commit carries the identity git config gives, and devloop's own tests
-are the one exception, since 23 October 2026.** No commit sets an identity of
-its own — no `git -c` or `--config-env` on a key of the identity, no
-`--author`, no `GIT_AUTHOR_` or `GIT_COMMITTER_` variable — so that the
-person's address stays out of the repository and no commit goes under a
-wrong name; in a project set up with devloop the guard on the identity of a
-commit holds it, since 9 October 2026. devloop's own self-tests and the step "hooks on every
-system" of `.github/workflows/stock-take.yml` commit in throwaway
-repositories of their own with a fixed identity that is made up, and may;
-which one each uses, its code says, and none is a real address. A repository that the
-test removes itself and that never reaches GitHub touches neither half of
-the rule, and the runners carry no identity, so that the fixed one is what
-lets the step commit there at all. Every commit an order makes itself, in a
-throwaway repository too, keeps the rule unchanged. Decided on 23 October
-2026; the audit of that day had recorded it under "Looked at and not a
-defect", and until then each order forbade it on its own.
+**A commit carries the identity git config gives, and devloop's own tests are
+the one exception.** No commit sets an identity of its own — no `git -c` or
+`--config-env` on a key of the identity, no `--author`, no `GIT_AUTHOR_` or
+`GIT_COMMITTER_` variable — so that the person's address stays out of the
+repository and no commit goes under a wrong name; in a project set up with
+devloop the guard on the identity of a commit holds it. devloop's own
+self-tests and the step "hooks on every system" of
+`.github/workflows/stock-take.yml` commit in throwaway repositories of their
+own with a fixed identity that is made up, and may; which one each uses, its
+code says, and none is a real address. A repository that the test removes
+itself and that never reaches GitHub touches neither half of the rule, and the
+runners carry no identity, so that the fixed one is what lets the step commit
+there at all. Every commit an order makes itself, in a throwaway repository
+too, keeps the rule unchanged.
 
 **A hook cannot force wording.** `SessionStart` stdout arrives as context. There
 is an `initialUserMessage` field for seeding a turn, and an Anthropic bug
