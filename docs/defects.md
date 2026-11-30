@@ -5932,14 +5932,6 @@ their section.
 - Status: Recorded, not built
 - Note: found 18 October 2026 by the consistency audit of that day; concerns docs/stock-take.tsv, the row of the defect of 30 September 2026 on the block message of the merge guard; wc -w over the heredoc: 618 to 6793c5c, 375 at 275be3d, 382 at 4552dcc and 12d04b5, 549 at cafa256, 605 at d373314 and 786b71f; should: the note gives the counts by commit; the row changed 18 October 2026
 
-### two entries of 17 October 2026 revised shoulds on status lines of dated entries in place, which the conventions say are never edited
-- Wrong: two entries of 17 October 2026 revised shoulds in place in dated entries, which the conventions say are never edited.
-- Should: not stated
-- Found: The consistency audit of 18 October 2026 before the handover, read against the eleven entries since the catch-up of 14 October 2026 and the code at `786b71f`: thirty-three disagreements, nineteen mended — nine in the documents, three dated entries' line numbers corrected in place and seven said right here — three rows of the table brought to the tool's rule and eleven recorded; the two points of the order answered; 18 October 2026, the version stays 0.147.0.
-- Fix: `docs/skill-conventions.md` "**A should a later decision changes is written where the decision is, and in"
-- Status: Recorded, not built
-- Note: found 18 October 2026 by the consistency audit of that day; concerns docs/roadmap-archive-1.md, the hunks of b24542a at 17619 and 25942 to 26177 and of 6793c5c at 433, 454, 7890, 17253, 24493 and 25877 to 26123, against docs/skill-conventions.md line 1397 and the audit of 14 October 2026 at lines 23647 to 23650; should: one of two ways, the conventions naming the case or the deciding entry carrying the revised should alone; should, decided by the order of 19 October 2026: a later decision's should stands in the entry that decides, the old one quoted there, and in the note of the row, the dated entry as it stands, the revisions of 17 October 2026 staying; written 19 October 2026 into docs/skill-conventions.md by the catch-up of that day, a convention, so recorded and not built
-
 ### the session of the audit of 18 October 2026 ran an output style older than the installed copy while the check before any change printed nothing
 - Wrong: this session ran a style older than the installed copy while the check before any change printed nothing.
 - Should: not stated
