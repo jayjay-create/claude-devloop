@@ -753,211 +753,123 @@ the project's: it lands inside the repository, travels with it, and is not what
 this convention or the install guard are about — where the guard stops one all
 the same, that is the false positive its own message names. A tool that lands
 outside the repository — a linter, a driver, whatever a wrapper downloads on
-first use — is the person's, and it lands there under their explicit
-permission only: asked at setup, with them there — since 20 October 2026 at
-a refresh of the setup as well, where no record stands on the main branch,
-with them there — and since 5 October 2026 a
-second time, by the same question, only where the unattended mode is set up
-and the record does not say yes — and held as recorded
-state that a hook can read. Nothing else counts as that permission, and a
-compiler or an interpreter is not among the kinds it can name — the first
-ruling below says why.
-What the project declares in its dependency file does not: a guard that read a
-project's files per language and got one of them wrong would install with
-nobody asked, and an abort is loud only where somebody is reading: with nobody
-there, it is the first thing to go wrong. What the project declares
-stands at setup, in step 4 of `setup-project`, in the fields of the question
-it bears on, since 17 October 2026, when the report of step 2 went; it does
-not stand in for the question. Since 28 September 2026 the install guard reads that recorded
-state and the skills run the install where it says yes — **The install guard
-reads a record** below says how — and the question that writes it stands in
-`setup-project` step 4 since the same day, version 0.115.0, and in the empty
-case since 0.118.0, as question 4 until 1 October 2026 and as question 3
-since: a project set up before either carries no record, and
-there the guard blocks every such install with that cause and the person runs
-it themselves, as before.
+first use — is the person's, and it lands there under their explicit permission
+only: asked at setup, with them there, at a refresh of the setup as well where
+no record stands on the main branch, and a second time, by the same question,
+only where the unattended mode is set up and the record does not say yes — and
+held as recorded state that a hook can read. Nothing else counts as that
+permission, and a compiler or an interpreter is not among the kinds it can name
+— the first ruling below says why. What the project declares in its dependency
+file does not count as it: a guard that read a project's files per language and
+got one of them wrong would install with nobody asked, and an abort is loud
+only where somebody is reading: with nobody there, it is the first thing to go
+wrong. What the project declares stands at setup, in step 4 of `setup-project`,
+in the fields of the question it bears on; it does not stand in for the
+question. The install guard reads the recorded state and the skills run the
+install where it says yes — **The install guard reads a record** below says how
+— and where a project carries no record the guard blocks every such install
+with that cause and the person runs it themselves.
 
 **Entering a check tool in the project's dependency file is a second
-permission, since 5 October 2026, and no guard holds it.** A tool the project
-declares lands inside the repository, by the paragraph above; but the
-declaration is a line in their dependency file, and `setup-checks` step 2 has
-held all along that such a line is theirs to allow. Whether a run may enter
-one itself is asked in `setup-checks` step 3, with them there, wherever no
-record stands, a dependency file existing or not, and the answer is kept in
-`docs/agents/environment.md` under `## Dependency permission`, a key and a
-value per line in the shape of the install record, written by `setup-checks`.
-It covers the tools this workflow enters for its own checks; what a task
-enters for the thing it builds is that task's work. No hook can hold it:
-tasks change the dependency file all the time, and a guard on that file could
-not tell the two apart. So it is a rule on the run, said as a rule where it
-stands, which **A limit the limited party maintains is not a limit** below
-asks of it. The skills read the record with `git show` off the main branch as
-last fetched, and the guard on the mark through
+permission, and no guard holds it.** A tool the project declares lands inside
+the repository, by the paragraph above; but the declaration is a line in their
+dependency file, and such a line is theirs to allow, as `setup-checks` step 2
+holds. Whether a run may enter one itself is asked in `setup-checks` step 3,
+with them there, wherever no record stands, a dependency file existing or not,
+and the answer is kept in `docs/agents/environment.md` under `## Dependency
+permission`, a key and a value per line in the shape of the install record,
+written by `setup-checks`. It covers the tools this workflow enters for its own
+checks; what a task enters for the thing it builds is that task's work. No hook
+can hold it: tasks change the dependency file all the time, and a guard on that
+file could not tell the two apart. So it is a rule on the run, said as a rule
+where it stands, which **A limit the limited party maintains is not a limit**
+below asks of it. The skills read the record with `git show` off the main
+branch as last fetched, and the guard on the mark through
 `bin/devloop-install-record --dependency`, by way of
 `bin/devloop-start-conditions`; no line at the session start is built for it.
-Under a no the run asks about each tool, and after a no to one
-it installs that tool outside the project where the install record says yes,
-or hands the command over where it does not; the class is switched off, in
-the user's name, where no candidate is left, where the command handed over is
-not run, or where the question — three answers since 6 October 2026 where
-the tool has no way outside the project and another tool is left for the
-check, the other tool or the check off — was answered with the check off.
+What a run does under a no, tool by tool, `setup-checks` step 3 says.
 
-**Runtimes are not a kind the permission may cover.** Ruled on 28 September
-2026, for how milestone 3 of `docs/plan.md` is built; the plan carries the
-question under "Open" until that milestone lands. A yes to runtimes could not
-be honoured and a no could not be enforced. Through a version manager — `nvm`,
-`rustup`, `asdf`, `mise`, `sdk`, all in the guard's manager list — the
+**Runtimes are not a kind the permission may cover.** A yes to runtimes could
+not be honoured and a no could not be enforced. Through a version manager —
+`nvm`, `rustup`, `asdf`, `mise`, `sdk`, all in the guard's manager list — the
 destination stands in no place list, `~/.nvm`, `~/.rustup`, `~/.asdf`, and the
-change reaches shell profiles the guard never reads, so under the milestone's
-rule, a pass only for an allowed place, the command stays blocked whatever the
+change reaches shell profiles the guard never reads, so, a pass being given
+only for a place the record names, the command stays blocked whatever the
 record says. Through Homebrew, `brew install node` and `brew install
 shellcheck` are the same string, and the guard cannot tell a yes to one from a
-no to the other. A kind whose yes the guard cannot pass on one route and
-cannot tell apart on the other is asked for appearance's sake, and **A limit
-that reads like a safeguard and is not one is worse than no limit at all**
-below says what that costs. So a compiler or an interpreter stays the person's
-under every answer, as "Where the set ends" in `docs/plan.md` already says,
-and the question does not ask it: until 3 October 2026 it said so as a
-boundary; from then until 5 October 2026 it said only what a yes lets through
-— a runtime, through a package manager — because the two runs of 30 September
-2026 delivered the boundary as an assurance the guard does not hold; and
-since 5 October 2026 it says nothing about runtimes at all, the second of the
-two ways finding A of 30 September 2026 leaves open, since by the account of
-the entry of 4 October 2026 the assurance was delivered again with only the
-leak in the question; the rule
-stands here, on the run, and is not promised to the person. Where a runtime
-is genuinely needed, that moment has a person in it: the stack is chosen with
-them — in Stage 1 once milestone 8 puts it there; today nothing picks it, as
-the roadmap records under "How the stack gets chosen" — and a task that turns
-out to need a language the spec did not choose is a task not buildable as
-cut, the fifth case under "With nobody there" in `build-work`. What it
-costs: a check tool that needs a second runtime falls to the person, unless a
-route without one exists — `brew` where the tool has a formula — and
-`setup-checks` step 3 has to say so; and the stage where the person picks the
-stack has to confirm that the runtime stands, or an unattended run loses a
-round to an issue over it. Places that reach the same situation and change
-when milestone 3 is built: changed on 28 September 2026 with the tools half
-of that milestone — milestone 3 of `docs/plan.md`, "and whether a runtime is
-one of them", and the runtime item under its "Open"; "Where the set ends" in
-the same file, "unless that permission names runtimes as a kind, which is
-open below"; `build-work` step 3 point 7, "a compiler, a runtime, a tool from
-a package manager" — and, since the question was built the same day, version
-0.115.0, question 4 of `setup-project` step 4 — question 3 since 1 October
-2026 — which said the boundary as this ruling asks until 3 October 2026, the
-leak alone until 5 October 2026 and nothing about runtimes since, the roadmap
-entries of those two dates saying why.
+no to the other. A kind whose yes the guard cannot pass on one route and cannot
+tell apart on the other is asked for appearance's sake, and **A limit that
+reads like a safeguard and is not one is worse than no limit at all** below
+says what that costs. So a compiler or an interpreter stays the person's under
+every answer, as "Where the set ends" in `docs/plan.md` says, and the question
+does not ask it and says nothing about runtimes: the rule stands here, on the
+run, and is not promised to the person. The case: where the question named the
+boundary, two runs delivered it to the person as an assurance the guard does
+not hold. Where a runtime is genuinely needed, that moment has a person in it:
+the stack is chosen with them, in Stage 1 once milestone 8 puts it there and by
+nothing before that, and a task that turns out to need a language the spec did
+not choose is a task not buildable as cut, the fifth case under "With nobody
+there" in `build-work`. What it costs: a check tool that needs a second runtime
+falls to the person, unless a route without one exists — `brew` where the tool
+has a formula — and `setup-checks` step 3 has to say so; and the stage where
+the person picks the stack has to confirm that the runtime stands, or an
+unattended run loses a round to an issue over it.
 
-**The first kind is a tool, not a tool for a check class.** Ruled on 28
-September 2026, for the same build. Anything that runs and ends — a linter, a
-scanner, a code generator, a migration command. Drawn there because on the
-machine they are the same thing, a binary in a directory, and because the
-narrower line would make the run classify its own need under the pressure of
-finishing a task, with the guard open and the difference nowhere in the
-command: a generator the task needs can be read as something a check class
-runs, and "A reason is not the evidence the rule asked for". What differs
-between the two is only what a decline costs, and `build-work` step 3 carries
-both already: a check class goes `skipped` with the reason, the task becomes
-an issue carrying the exact command. Nothing outside the named kinds changes
-hands: it stays the person's, as today. Places that speak of tools for check
-classes today and change when milestone 3 is built, changed on 28 September
-2026 with the tools half of that milestone: `setup-checks` step 3, which read
-"Never install anything system-wide without asking" and now installs under a
-record saying yes, a decline still making the class `skipped`;
-`setup-project` step 4 question 3, "Ask separately whether missing tools
-should be installed", which said where a no leads from that day until 1
-October 2026, version 0.122.0, when the mapping of tools to classes and that
-question left `setup-project` for `setup-checks` steps 1 to 3 alone — the
-sentence on where a no leads standing in its step 3, and the setup filling no
-class and installing nothing since; the install guard's
-own message, which names the cause of the block since 28 September 2026 and
-named the two costs of a decline until 29 September 2026, when it was cut to
-the approved wording of that day, which says only that what a decline costs
-this work gets said — the roadmap entry of that date says why the shared
-blocks could not carry it, since the guard fires on any Bash call and with no
-skill loaded nothing of `shared/` or `skills/` is in front of the run; and
-`build-work` step 3 point 7, which names the kind as
-anything that runs and ends, with the two decline cases under it standing as
-the two costs. Milestone 3 of `docs/plan.md` keeps "tools for check classes"
-as written on 19 September 2026 and says beside it what this ruling made of
-it.
+**The first kind is a tool, not a tool for a check class.** Anything that runs
+and ends — a linter, a scanner, a code generator, a migration command. Drawn
+there because on the machine they are the same thing, a binary in a directory,
+and because the narrower line would make the run classify its own need under
+the pressure of finishing a task, with the guard open and the difference
+nowhere in the command: a generator the task needs can be read as something a
+check class runs, and "A reason is not the evidence the rule asked for". What
+differs between the two is only what a decline costs, and `build-work` step 3
+carries both: a check class goes `skipped` with the reason, the task becomes an
+issue carrying the exact command. Nothing outside the named kinds changes
+hands: it stays the person's.
 
 **The second kind is a browser for tests, the plan's "driver for an
-interface".** Ruled on 8 October 2026, when the drivers half of milestone 3
-was built. It covers the browsers Playwright, Cypress and Puppeteer download
+interface".** It covers the browsers Playwright, Cypress and Puppeteer download
 for tests through the commands that name the act — `playwright install` in
 every form the vendor documents, `cypress install`, `puppeteer browsers
 install` — into the vendor's default place for the system the guard runs on,
-read off `uname -s`, which the record names since that day among its eleven
-places, fifteen since 28 November 2026: `~/Library/Caches/ms-playwright`,
-`~/Library/Caches/Cypress` and
-`~/.cache/puppeteer` on macOS, `~/.cache/ms-playwright`, `~/.cache/Cypress`
-and `~/.cache/puppeteer` on Linux, read from the vendors on 8 October 2026
-and quoted in the roadmap entry of that date; on any other system the
-destination is not read, and not read is a block. Under Windows the guard
-reads it since 28 November 2026, version 0.199.0, the roadmap entry of that
-date, "Under Windows a yes opens the folders of browsers, npm and yarn": `ms-playwright` and `Cypress/Cache` in the folder `LOCALAPPDATA`
-names, read off the hook's own environment, or in `AppData/Local` under the
-home directory where it names none, and `.cache/puppeteer` in the home
-directory, the home directory there the one Node gives, `USERPROFILE` where
-the hook's environment carries it; `LOCALAPPDATA` before the command is read
-there as `XDG_CACHE_HOME` is on Linux. Since the review of pull
-request #159 the same day, `puppeteer browsers install` is read with a
-version behind `puppeteer` as without one, `npx puppeteer@latest browsers
-install chrome`, as `playwright install` and `cypress install` were read
-from the start (npm/cli, `docs/lib/content/commands/npx.md`, a package name
-with a specifier); and the help of these installers passes, since it
-installs nothing and sets nothing, as `--dry-run` and `--list` on
-`playwright install` did from the start: `--help` and `-h` on `playwright
-install`, `playwright install-deps` and `cypress install`, whose commands
-are read with commander and keep its help option — the one `helpOption(false)`
-of each package stands on another command, Playwright's `cli` and Cypress's
-`tap` — and `--help` alone on `puppeteer browsers install` and on
-`@puppeteer/browsers install`, read with yargs's `.help()` and no alias, so
-that `-h` there is no help and stays read as before. Measured on 8 October
+read off `uname -s`, which the record names among its places, as **The install
+guard reads a record** below lists them; those of macOS and Linux are read from
+the vendors on 8 October 2026 and quoted in the roadmap entry "The install
+guard reads the commands that fetch a tool and run it without saying install…".
+On a system the guard does not know the destination is not read, and not read
+is a block. Under Windows it reads `ms-playwright` and `Cypress/Cache` in the
+folder `LOCALAPPDATA` names, read off the hook's own environment, or in
+`AppData/Local` under the home directory where it names none, and
+`.cache/puppeteer` in the home directory, the home directory there the one Node
+gives, `USERPROFILE` where the hook's environment carries it; `LOCALAPPDATA`
+before the command is read there as `XDG_CACHE_HOME` is on Linux. `puppeteer
+browsers install` is read with a version behind `puppeteer` as without one,
+`npx puppeteer@latest browsers install chrome`, as `playwright install` and
+`cypress install` are (npm/cli, `docs/lib/content/commands/npx.md`, a package
+name with a specifier). The help of these installers passes, since it installs
+nothing and sets nothing, as `--dry-run` and `--list` on `playwright install`
+do: `--help` and `-h` on `playwright install`, `playwright install-deps` and
+`cypress install`, whose commands are read with commander and keep its help
+option — the one `helpOption(false)` of each package stands on another command,
+Playwright's `cli` and Cypress's `tap` — and `--help` alone on `puppeteer
+browsers install` and on `@puppeteer/browsers install`, read with yargs's
+`.help()` and no alias, so that `-h` there is no help. Measured on 8 October
 2026 with playwright 1.64.0, cypress 15.21.1 and puppeteer 25.13.0 under an
-empty `HOME`: the eight help commands exit 0 each, and nothing new lies
-under `HOME` or in the project afterwards, npm's own `.npm` aside. The
-question says it since the same day, "tools and browsers for tests", in its
-question line, its yes and its first no. What stays the person's under every answer, beside `sudo`
-— and every program of the first kind of the group the reader reads over,
-which runs the command as an administrator or as another user, `doas`,
-`su`, `run0` and `pkexec` since 13 October 2026, `runuser`, `gsudo`,
-`runas`, `login -f`, `machinectl shell` and `launchctl asuser` since the
-second addendum of that day, and since its third addendum `gosu` and
-`setpriv` where it sets another user, with `--ruid`, `--euid` or `--reuid`,
-and not otherwise, and every program of the
-first kind the searches of that addendum found, `sudo-rs`, `su-rs`,
-`su-exec`, `really`, `please`, `ksu`,
-`pbrun` and `dzdo` among them, as the head of `bin/devloop-command-reader`
-lists them, and those that run the command as another user only under an
-option, `chpst -u`, `start-stop-daemon -c`, `daemon -u`, `s6-applyuidgid -u`
-or `systemd-run --uid`, there and not otherwise; a program or an option that
-changes only the group or the supplementary groups, `sg`, `setpriv --regid`
-or `--init-groups`, `capsh --gid`, `s6-applyuidgid -g` or `systemd-run
---gid`, is no stop since the fourth addendum of 14 October 2026, by the
-person's decision of that day, the command behind it judged as any other,
-and an option that sets user and group together, `chpst -u user:group` or
-`capsh --user`, stays one — and the script piped from the network, and
-is checked after those and before the places: a branded browser — `chrome`, `msedge` and their six
-further channels — which Playwright installs at the system's own location
-over the browser already there, the vendor's own warning; and system
-packages, which `install-deps`, `install --with-deps` and Puppeteer's
-`--install-deps` install and which need root. A browser a package
-installation downloads as a side effect — `npm install cypress`, `npm
-install puppeteer`, a postinstall script — stays outside the guard, by the
-ruling below on a named install command, and is the finding the roadmap
-entry of 8 October 2026 records. What differs between the two kinds is
-nothing in the record: the same `install-tools` line answers for both, the
-browser's places standing beside the bin directories. Places changed on 8
-October 2026 with this kind: the guard; `shared/install-record.md` with the
-five places and "eleven"; `shared/install-question.md`;
-`shared/backed-command.md`, where the result of a browser download is read
-off the directory the vendor names for the system or the one a setting of
-the vendor names where the run finds one set; `build-work` step 3 point 7
-and `setup-checks` step 3, which name the browser beside the tool and the
-two user's-only cases beside `sudo`, and their sections for the case with
-nobody there, which name the two cases among what a yes does not open.
+empty `HOME`: the eight help commands exit 0 each, and nothing new lies under
+`HOME` or in the project afterwards, npm's own `.npm` aside. What stays the
+person's under every answer, beside `sudo`, every other program that runs the
+command as an administrator or as another user, as the head of
+`bin/devloop-command-reader` lists them, and the script piped from the network,
+and is checked after those and before the places: a branded browser — `chrome`,
+`msedge` and their six further channels — which Playwright installs at the
+system's own location over the browser already there, the vendor's own warning;
+and system packages, which `install-deps`, `install --with-deps` and
+Puppeteer's `--install-deps` install and which need root. A browser a package
+installation downloads as a side effect — `npm install cypress`, `npm install
+puppeteer`, a postinstall script — stays outside the guard, by the ruling below
+on a named install command. What differs between the two kinds is nothing in
+the record: the same `install-tools` line answers for both, the browser's
+places standing beside the bin directories.
 
 ## Adapting from Matt Pocock
 
@@ -2240,11 +2152,11 @@ roadmap entry "The guard reads a folder of Windows and asks only the installer
 on PATH". On macOS, Linux and Alpine a path stays as it is written, a drive
 letter and a colon opening a relative one. What stays blocked as not read under
 every answer: a system package manager, which owns no directory of its own
-since each package decides, and needs root anyway; a version manager, by
-**Runtimes are not a kind the permission may cover** above — `volta` and `fnm`
-among them, `volta install node@22` setting the default Node version under
-`$VOLTA_HOME`, docs.volta.sh, and `fnm` "a fast and simple Node.js version
-manager", its README; `conda install`, whose package lands in whichever
+since each package decides, and needs root anyway; a version manager,
+by **Runtimes are not a kind the permission may cover** above — `volta` and
+`fnm` among them, `volta install node@22` setting the default Node version
+under `$VOLTA_HOME`, docs.volta.sh, and `fnm` "a fast and simple Node.js
+version manager", its README; `conda install`, whose package lands in whichever
 environment is active, "into the currently-active environment", docs.conda.io,
 which is not in the command; `nix profile install`, an alias of `nix profile
 add`, whose profile under `$XDG_STATE_HOME/nix/profiles` reaches the PATH
