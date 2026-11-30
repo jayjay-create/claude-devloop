@@ -124,13 +124,13 @@ skill is loaded by — typed, through the Skill tool, from a subagent — and is
 never fetched by the model. `bin/devloop-text` is a POSIX sh program in this
 plugin: it takes one name made of lower-case letters, digits and hyphens,
 prints `shared/<name>.md` found relative to its own location, with the two
-replacements its head names, and exits 2 on
-any other name and on a missing file, which aborts the load out loud rather
-than leaving a rule out quietly. The measurement this rests on is under
-"Environment constraints, measured". What is shared is what `ls shared/`
-lists. A rule is inserted into every skill in which its situation arises;
-what a skill says beyond the shared text — the consequence that holds on its
-path alone — stays written in that skill, under the inserted line.
+replacements its head names, and exits 2 on any other name and on a missing
+file, which aborts the load out loud rather than leaving a rule out quietly.
+The measurement this rests on is under "Environment constraints, measured".
+What is shared is what `ls shared/` lists. A rule is inserted into every
+skill in which its situation arises; what a skill says beyond the shared
+text — the consequence that holds on its path alone — stays written in that
+skill, under the inserted line.
 
 **A shared file is a body, not a section.** Headings, and the `---` before the
 closing language block, stay in the skill; the file holds what stood under
