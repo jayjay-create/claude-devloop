@@ -958,10 +958,10 @@ is not the defect. The cost is that the defect is invisible as a pattern.
 
 What gets written down is the preventable form, not the incident. Four notes
 saying a particular field was misread are four incidents; one rule naming that
-kind of misreading is a prevention. The rule belongs in this file and the
-measurement backing it in `docs/roadmap.md` — the split those two already run on.
-`record-lessons` is this same move for a project's own work; this is it turned on
-the repository that ships it.
+kind of misreading is a prevention. The rule belongs in this file, with its
+reason, its case and, where it rests on a measurement, the source and the
+version measured. `record-lessons` is this same move for a project's own work;
+this is it turned on the repository that ships it.
 
 **A finding the check chain reports red does not fall under this**, repeatable or
 not. The chain is already the prevention: it goes red the next time too, and the
@@ -974,21 +974,15 @@ written down as one. A run that spends an hour establishing that something has n
 fix here has produced a result, and dropping it sells the next run the same hour.
 Only "this cannot happen again" needs nothing.
 
-**A field is not an answer to a question it was not asked.** This is the first
-answer the rule above produced, out of four defects in a row with a single shape:
-a field or a status code used as the answer to a question it does not answer.
-
-- `allow_auto_merge` says whether auto-merge is permitted on the repository. It
-  was used for "there is a gate".
-- `CLEAN` says nothing is outstanding. It was used for "the gate has been
-  through".
-- A 404 says the query returned nothing. It was used for "there is no
-  protection".
-- `enforce_admins` says whether classic protection binds admins. It was used for
-  "the protection binds at all".
-
-Each of the four stood identically in every file that carried it. Not one was a
-divergence between them. Three rules follow.
+**A field is not an answer to a question it was not asked.** A field or a
+status code decides only the question it answers, and a wrong reading of one
+stands identically in every file that carries it, so that no divergence between
+them shows it. `allow_auto_merge`, which says whether auto-merge is permitted
+on the repository, was used for "there is a gate"; `CLEAN`, which says nothing
+is outstanding, for "the gate has been through"; a 404, which says the query
+returned nothing, for "there is no protection"; and `enforce_admins`, which
+says whether classic protection binds admins, for "the protection binds at
+all". Three rules follow.
 
 1. **Write what the source says beside what the value is being used for** — what
    the field means, not what is concluded from it. Where the two come apart, that
@@ -1003,29 +997,26 @@ divergence between them. Three rules follow.
    question a file-against-file reading does answer.
 3. **Changing a rule or a command means finding every place standing on the
    same thing**, with the search command named in the report, and every place
-   looked at listed — including the ones where nothing needed changing. **This is
-   the widest of the three and the only one not confined to a claim about the
-   platform:** it holds for any change to a rule or a command in this set. Widened
-   on 13 September 2026, after being walked through four changes that had already
-   happened. The search runs over `skills/`, `hooks/`, `docs/`, `README.md`,
-   `shared/`, `bin/` and `scripts/` — everything here that states a rule or
-   carries a command, the text inserted into skills, the program that inserts
-   it and the tool that expands it included. What a command printed is taken
-   from its output in the same session, never from memory: on 5 October 2026
-   four notes of findings described what a search of the roadmap had returned,
-   written down from recollection, and two of them said something the command
-   had not printed.
+   looked at listed — including the ones where nothing needed changing. **This
+   is the widest of the three and the only one not confined to a claim about
+   the platform:** it holds for any change to a rule or a command in this set.
+   The search runs over `skills/`, `hooks/`, `docs/`, `README.md`, `shared/`,
+   `bin/` and `scripts/` — everything here that states a rule or carries a
+   command, the text inserted into skills, the program that inserts it and the
+   tool that expands it included. What a command printed is taken from its
+   output in the same session, never from memory: four notes of findings once
+   described what a search of the roadmap had returned, written down from
+   recollection, and two of them said something the command had not printed.
 
-   **The search goes by the subject the statement stands on, not by its wording.**
-   Four places can say one thing in four wordings, and then no search by wording
-   reaches them all. Measured the same day on what follows arming, which
-   `build-work` step 6, `setup-checks` step 7, `setup-project` step 8 and
-   `README.md` under "Merge and verify" all state: `do not block the session`
-   finds the first, `actually arrived` the middle two, `that it actually landed`
-   the last, and no one string finds more than two of the four. All four were
-   rewritten later the same day, when the wait after arming was built, so those
-   strings no longer find anything: what is recorded here is the measurement, not
-   a way to find the places today.
+   **The search goes by the subject the statement stands on, not by its
+   wording.** Four places can say one thing in four wordings, and then no
+   search by wording reaches them all. Measured on 13 September 2026 on what
+   follows arming, which `build-work` step 6, `setup-checks` step 7,
+   `setup-project` step 8 and `README.md` under "Merge and verify" all stated:
+   `do not block the session` found the first, `actually arrived` the middle
+   two, `that it actually landed` the last, and no one string found more than
+   two of the four. The four have been rewritten, and those strings find
+   nothing today.
 
    **The list is what is read; the search is not the proof.** A search that found
    half the places looks exactly like one that found all of them, so a report does
@@ -1036,36 +1027,21 @@ divergence between them. Three rules follow.
    **A dated measurement in `docs/roadmap.md` is not one of the places.** It
    records what was read on a day, and changing it falsifies the record. That
    covers measurements and not status: a line saying something is unbuilt is a
-   claim about now, and the round of 9 September 2026 found one that had been
-   built two days earlier.
+   claim about now, and one round of reading found such a line two days after
+   the thing had been built.
 
    **Where the same thing stands in several byte-identical copies, this rule is
    not the remedy.** It has to be performed again at every change, and nothing
-   notices when it is not. Until 18 September 2026 what held such copies
-   together was a checksum over them, three of which stood under "Before a
-   handover, run these"; since then the text stands once under `shared/` and is
+   notices when it is not. Such a text stands once under `shared/` and is
    inserted into every skill at load — see "Text shared between skills" — and
    there are no copies to hold. Where a copy has to stand outside the skills,
    as the arming command does in `hooks/pre-tool-use-merge-guard.sh` and in
-   this file, a check under the same heading compares it with the shared file.
-   **What this replaces is the search, not the copies.** "A rule holds only on
-   the path it is written on" says to write a rule at every route that reaches
-   it, and two copies that agree still beat one copy half the runs never read;
-   inserted text is that duplication with its cost taken away, not an argument
-   against it.
-
-   **The places that said one thing in several wordings**, found in the
-   reading of 17 September 2026 that prepared the move and left untouched by
-   it, were settled on 18 September in a second step, one wording each in
-   `shared/`, inserted wherever the situation arises: the line on skill names;
-   the language of the tracker and of the files a run creates; a body through
-   a file; a finding never left in the conversation; who owns `checks.md`;
-   restating what a subagent hands back; a target rendering a verdict; a
-   command backed before it is handed over; the reading of an empty answer;
-   the definition of the mode mark; referring to work by its name; and the
-   seam definition, now in `plan-work` and `diagnose-bug` as well. "If a tool
-   call fails, say so" went into the shared block on a command that does not
-   answer, as its last paragraph, and the copies beside it fell.
+   this file, a check under "Before a handover, run these" compares it with the
+   shared file. **What this replaces is the search, not the copies.** "A rule
+   holds only on the path it is written on" says to write a rule at every route
+   that reaches it, and two copies that agree still beat one copy half the runs
+   never read; inserted text is that duplication with its cost taken away, not
+   an argument against it.
 
    A run that skips the search because it already knows there is only one place
    is making exactly the assumption that put the same four defects into four
@@ -1093,13 +1069,12 @@ now, the vendor's own words, a measurement with a date on it. Never to the other
 copies of your own text.
 
 **A query is scoped to a type, and a stock-take built on it inherits that
-scope.** The second answer the rule above produced, and it is not a misread
-field: every field was read correctly and the answer was still wrong, because
-the thing being asked about was never in range of the question. GitHub's
-`Repository.issues` returns nodes of type `Issue`; `PullRequest` is a different
-type; so the query that asks a project what is open could not return a pull
-request however its filters were set. Read off the live GraphQL schema on 31
-August 2026, after two runs in a row started fresh work on an issue whose
+scope.** Every field can be read correctly and the answer still be wrong,
+because the thing being asked about was never in range of the question.
+GitHub's `Repository.issues` returns nodes of type `Issue`; `PullRequest` is a
+different type; so the query that asks a project what is open could not return
+a pull request however its filters were set. Read off the live GraphQL schema
+on 31 August 2026, after two runs in a row started fresh work on an issue whose
 finished work was sitting in an open pull request nobody had mentioned.
 
 What makes this kind invisible is that the query is not wrong and does not fail.
@@ -1112,10 +1087,10 @@ way. Three rules follow.
    altogether. Where the answer is "nothing", say so. Where something is, it
    needs its own query, and the stock-take is incomplete until it has one.
 2. **A neighbouring endpoint answering the question is a reason to check, not a
-   reason to assume.** REST `repos/OWNER/REPO/issues` returns pull requests among
-   the issues and the GraphQL field of the same name does not — measured the same
-   day on `cli/cli`, six of ten. Two endpoints wearing one name are two
-   questions.
+   reason to assume.** REST `repos/OWNER/REPO/issues` returns pull requests
+   among the issues and the GraphQL field of the same name does not — measured
+   on 31 August 2026 on `cli/cli`, six of ten. Two endpoints wearing one name
+   are two questions.
 3. **Where several stages read the same stock-take, the second query goes into
    the same command.** A command that has to be remembered is a command a run
    forgets, which is exactly what happened here, in two skills, inside one week.
