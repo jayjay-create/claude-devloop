@@ -2749,62 +2749,57 @@ runners carry no identity, so that the fixed one is what lets the step commit
 there at all. Every commit an order makes itself, in a throwaway repository
 too, keeps the rule unchanged.
 
-**A hook cannot force wording.** `SessionStart` stdout arrives as context. There
-is an `initialUserMessage` field for seeding a turn, and an Anthropic bug
-(#16538), closed unfixed on 11 May 2026, where `hookSpecificOutput.additionalContext`
-from a *plugin* hook does not reach Claude while the same hook in user settings
-does. Plain stdout works. Measured on 28 October 2026 under Claude Code
-2.1.312 on a Mac, for `SubagentStart`, which the bug's thread does not name:
-`additionalContext` of `hooks/subagent-start-install.sh`, loaded as a plugin
-with `--plugin-dir`, reached the subagent, which quoted both of its lines
-whole, the install record's with a place nobody could guess and the rule's,
-and the same session without the registration got none of it; the roadmap
-entry of that date on the hook on SubagentStart has the bench. So since that
-day every subagent gets the install record and the rule on installing as
-context at its start, from that hook; since 30 October 2026 the rule names
-the command that prints point 7 of `build-work` step 3, `shared/install-tool.md`,
-with the four texts under it, and the fifth rule of `build-work` step 3
-hands point 7 in the prompt no more, by the person's decision of that day.
+**A hook cannot force wording.** `SessionStart` stdout arrives as context.
+There is an `initialUserMessage` field for seeding a turn, and an Anthropic bug
+(#16538), closed unfixed on 11 May 2026, where
+`hookSpecificOutput.additionalContext` from a *plugin* hook does not reach
+Claude while the same hook in user settings does. Plain stdout works. Measured
+on 28 October 2026 under Claude Code 2.1.312 on a Mac, for `SubagentStart`,
+which the bug's thread does not name: `additionalContext` of
+`hooks/subagent-start-install.sh`, loaded as a plugin with `--plugin-dir`,
+reached the subagent, which quoted both of its lines whole, the install
+record's with a place nobody could guess and the rule's, and the same session
+without the registration got none of it. So every subagent gets the install
+record and the rule on installing as context at its start, from that hook, and
+the rule names the command that prints point 7 of `build-work` step 3,
+`shared/install-tool.md`, with the four texts under it.
 
-**The rule on the shell reaches the model the same two ways**, since 18
-November 2026, decided by the person that day, the roadmap entry of that
-date on the guard for the PowerShell tool: `hooks/session-start.sh` prints a
-line of its own, opening `[Shell]`, and `hooks/subagent-start-install.sh`
-gives the same line as the third line of its `additionalContext`, in the
-hooks' own words: every shell command in the project goes through the Bash
-tool, where devloop's guards read it, a call of the PowerShell tool is
-turned down there, and the same command then runs unchanged through the Bash
-tool, no block to report. Both print it only where `docs/agents/` stands in
-the working tree, the condition on which the guard turns that tool down, so
-that a project set up on the default branch alone gets the status and the
-record and not this line, which would say there what does not hold. It is
-there so that the model seldom tries the PowerShell tool at all; the guard
-turns the tool down whether or not the model read the line, and whether the
-model tries it despite the line is not measured, the closing run under
-Windows in order (7) of milestone 12 counting it.
+**The rule on the shell reaches the model the same two ways**:
+`hooks/session-start.sh` prints a line of its own, opening `[Shell]`, and
+`hooks/subagent-start-install.sh` gives the same line as the third line of its
+`additionalContext`, in the hooks' own words: every shell command in the
+project goes through the Bash tool, where devloop's guards read it, a call of
+the PowerShell tool is turned down there, and the same command then runs
+unchanged through the Bash tool, no block to report. Both print it only where
+`docs/agents/` stands in the working tree, the condition on which the guard
+turns that tool down, so that a project set up on the default branch alone gets
+the status and the record and not this line, which would say there what does
+not hold. It is there so that the model seldom tries the PowerShell tool at
+all; the guard turns the tool down whether or not the model read the line, and
+whether the model tries it despite the line is not measured, the closing run
+under Windows in order (7) of milestone 12 counting it.
 
 **A hook cannot see consent.** It gets the command and the branch, never the
 conversation, so "the user just said yes" and "the agent decided this itself"
 look identical to it. That rules out enforcing anything the user is allowed to
-authorise — unless the authorised and unauthorised forms are different commands.
-Merging is, but not where it first looked. A flag whose meaning depends on
-server state is not a different command: `gh pr merge --auto` and `gh pr merge`
-do the same thing whenever the pull request is already mergeable, so the guard
-could not tell an armed merge from a performed one by reading the flag, and
-waved through exactly what it existed to stop. The two commands that really
-differ are the arming mutation, which is incapable of merging, and `gh pr
-merge`, which is not. A hook can tell those apart, so that one is enforced while
-a merge the user asked for still goes through. The general form, paid for once:
-where a guard leans on a difference between commands, the difference has to hold
-in the command itself, not in what a server happens to answer at that moment.
-Measured in the field on 25 August 2026: the guard let the arming mutation
-through while it blocks `gh pr merge` — the first proof of that since the guards
-decode the tool's JSON before matching. The install guard since 28 September
-2026 is the same rule from the other side: consent it cannot see in the
-conversation it reads where the person recorded it once, in the section of
-`environment.md` on the default branch as fetched, and the difference it leans
-on then holds in the record and in the command's destination, not in what
-anybody said in the session — **The install guard reads a record** above.
+authorise — unless the authorised and unauthorised forms are different
+commands. Merging is, but not where it first looked. A flag whose meaning
+depends on server state is not a different command: `gh pr merge --auto` and
+`gh pr merge` do the same thing whenever the pull request is already mergeable,
+so the guard could not tell an armed merge from a performed one by reading the
+flag, and waved through exactly what it existed to stop. The two commands that
+really differ are the arming mutation, which is incapable of merging, and `gh
+pr merge`, which is not. A hook can tell those apart, so that one is enforced
+while a merge the user asked for still goes through. The general form, paid for
+once: where a guard leans on a difference between commands, the difference has
+to hold in the command itself, not in what a server happens to answer at that
+moment. Measured in the field on 25 August 2026: the guard let the arming
+mutation through while it blocks `gh pr merge`. The install guard is the same
+rule from the other side: consent it cannot see in the conversation it reads
+where the person recorded it once, in the section of `environment.md` on the
+default branch as fetched, and the difference it leans on then holds in the
+record and in the command's destination, not in what anybody said in the
+session — **The install guard reads a record** above.
 
 **A blocking hook must exit 2.** On `PreToolUse` that blocks the tool call and
 feeds stderr to the model as the reason. Exit 1 does not block — the action runs
@@ -2831,29 +2826,23 @@ which is a standstill and not a stop with a reason. The general form is the one
 the merge guard already needed — **a hook cannot see consent** — turned around:
 it cannot see absence either.
 
-**Since 14 September 2026 the run lays down a mark for itself**,
-`.claude/unattended.local`, written where it steps out of the flow — the end of
-the sharpening in `plan-work`, or the start of an unattended build — and read at
-every place a skill reads the mode off a file: the forks in `plan-work`,
-`cut-into-tasks`, `build-work`, `setup-checks`, `review-changes` and
-`start-work` name it, and since 18 September 2026 those six carry the file's
-name and meaning from `shared/mark.md`, inserted at load, with what follows on
-each path still written in the skill. The block under "When a command does not answer",
-inserted into every skill from `shared/command-does-not-answer.md`, forks on
-whether somebody is there and reads nothing — it was not changed for the mark —
-and five of the skills' files never name the mark at all. So where a skill does
-fork on the file, it no longer
-carries the mode as a word from the start of the session. Since 9 October 2026
-two hooks read it: `hooks/permission-request-unattended.sh` answers no to every
-permission prompt while the mark stands, unless its third line names another session,
-and `hooks/pre-tool-use-mark-guard.sh` blocks the mark being written in any
-mode but auto, and in auto since 25 October 2026 where start condition 1,
-2, 5, 6 or 7 does not hold or is not established, and since 5 November 2026
-where the record of the mode on the main branch does not say yes; `stop-checks.sh` still does not read it, and whether it should
-is recorded as open in `docs/roadmap.md`. The sentence above therefore still
-holds for that hook, and the
-skills' half of it — every skill on such a path says what the message means —
-now rests on a file rather than on memory.
+**The run lays down a mark for itself**, `.claude/unattended.local`, written
+where it steps out of the flow — the end of the sharpening in `plan-work`, or
+the start of an unattended build — and read at every place a skill reads the
+mode off a file; the skills that fork on it carry the file's name and meaning
+from `shared/mark.md`, inserted at load, with what follows on each path written
+in the skill, so that a skill that forks on the file does not carry the mode as
+a word from the start of the session. The block under "When a command does not
+answer", inserted into every skill from `shared/command-does-not-answer.md`,
+forks on whether somebody is there and reads nothing. Two hooks read the mark:
+`hooks/permission-request-unattended.sh` answers no to every permission prompt
+while the mark stands, unless its third line names another session, and
+`hooks/pre-tool-use-mark-guard.sh` blocks the mark being written in any mode
+but auto, and in auto where start condition 1, 2, 5, 6 or 7 does not hold or is
+not established, or where the record of the mode on the main branch does not
+say yes. `stop-checks.sh` does not read it, so the sentence above holds for
+that hook, and the skills' half of it — every skill on such a path says what
+the message means — rests on a file rather than on memory.
 
 **A shared file read into a skill with `cat` is never inserted at load, and a
 program bundled in the plugin with its rule in `allowed-tools` is.** Measured
