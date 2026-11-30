@@ -2031,14 +2031,12 @@ is what leaves the hooks of this plugin inert in a repository the workflow is
 not set up in, and a guard reading the branch instead would be silent through a
 first setup, where the run holds an unmerged pull request in step 8 of
 `setup-project` with "Never merge yourself" standing without a hook behind it.
-The status line of the session start has three states, and the directory in the
-tree is what tells a setup written and not landed from none: every file on the
-branch, `set up`; some file there, or none and the directory in the tree, `set
-up in part` with the files by name; nothing there and no directory, `not set up
-here`. Where the branch cannot be read, the cause stands in place of the files
-and the directory alone decides. A setup written and not landed, once the next
-run finds nothing on the branch, is `shared/cut-branch.md`'s third case, which
-switches to the branch and describes nothing further.
+The status line of the session start reads the directory in the tree beside the
+branch, because the branch alone cannot tell a setup written and not landed
+from none; its three states the comments of `hooks/session-start.sh` give. A
+setup written and not landed, once the next run finds nothing on the branch, is
+`shared/cut-branch.md`'s third case, which switches to the branch and describes
+nothing further.
 
 **A named install command may enter the verb list, under two conditions, and
 only together with its destination.** A wrapper that downloads on first use is
@@ -2401,8 +2399,12 @@ not read, and `dontAsk` and `bypassPermissions` do not count. The install class
 is granted in the project rather than in the tool's settings — the record in
 `environment.md` that **The install guard reads a record** above describes —
 and it opens the guard's pass, not the harness's: whether the classifier lets
-the same command through is its own question, measured once on 28 September
-2026 and recorded in `docs/roadmap-archive-1.md`. A yes in that record is a
+the same command through is its own question, measured once. In the entry "An
+install command passed the auto-mode classifier with nobody answering,
+measured on 28 September 2026." of `docs/roadmap-archive-1.md`, `brew install
+shellcheck`, given to a session in auto mode in a directory without
+`docs/agents/`, ran with no confirmation asked and no refusal; the entry names
+no version of Claude Code. A yes in the install record is a
 condition the unattended mode starts on, the sixth, and a yes on check tools in
 the dependency file the seventh: `build-work` numbers them under "Unattended
 mode", and a run that would stop at the first tool it may not install, or leave
@@ -2488,22 +2490,17 @@ which the bug's thread does not name: `additionalContext` of
 reached the subagent, which quoted both of its lines whole, the install
 record's with a place nobody could guess and the rule's, and the same session
 without the registration got none of it. So every subagent gets the install
-record and the rule on installing as context at its start, from that hook, and
-the rule names the command that prints point 7 of `build-work` step 3,
-`shared/install-tool.md`, with the four texts under it.
+record and the rule on installing as context at its start, from that hook;
+what the rule says, the hook's comments say.
 
 **The rule on the shell reaches the model the same two ways**:
 `hooks/session-start.sh` prints a line of its own, opening `[Shell]`, and
 `hooks/subagent-start-install.sh` gives the same line as the third line of its
-`additionalContext`, in the hooks' own words: every shell command in the
-project goes through the Bash tool, where devloop's guards read it, a call of
-the PowerShell tool is turned down there, and the same command then runs
-unchanged through the Bash tool, no block to report. Both print it only where
-`docs/agents/` stands in the working tree, the condition on which the guard
-turns that tool down, so that a project set up on the default branch alone gets
-the status and the record and not this line, which would say there what does
-not hold. It is there so that the model seldom tries the PowerShell tool at
-all; the guard turns the tool down whether or not the model read the line, and
+`additionalContext`. Both give it on the condition on which the guard turns the
+PowerShell tool down, `docs/agents/` in the working tree, so that the line
+never says what does not hold; what it says, the comments of the two hooks
+give. It is there so that the model seldom tries the PowerShell tool at all;
+the guard turns the tool down whether or not the model read the line, and
 whether the model tries it despite the line is not measured, the closing run
 under Windows in order (7) of milestone 12 counting it.
 
