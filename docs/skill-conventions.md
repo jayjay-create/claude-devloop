@@ -28,17 +28,14 @@ while the skill loads, without a prompt; every skill carries it, because every
 skill inserts text that way — see "Text shared between skills".
 
 The line `shell: bash` has those insert lines run through bash and through
-nothing else: on a system without bash the load fails before any command runs,
-with the vendor's message that names bash as what is missing, ``Skill <name>
-requires bash (`shell: bash` in frontmatter) but Git Bash was not found``,
-where without the line the commands would go to the PowerShell tool and the
-load would fail on the program with PowerShell's own error. Every skill
-carries it since 18 November 2026, order (3) of milestone 12, by the
-person's decision of 9 November 2026 in `docs/plan.md` under that milestone
-that Windows without Git Bash is no system devloop runs on; the skills page
-of the vendor, "How injected commands run", read raw on 18 November 2026 at
-Claude Code 2.1.327, which names no version from which the field holds, and
-the vendor's changelog to that version carries no entry on it.
+nothing else, and every skill carries it: on a system without bash the load
+then fails before any command runs, with the vendor's message that names
+bash as what is missing, where without the line the commands would go to
+the PowerShell tool and the load would fail on the program with
+PowerShell's own error. Windows without Git Bash is no system devloop runs
+on. The vendor's page and the version it was read at stand under
+"Environment constraints, measured", in the paragraph on a shared file
+read into a skill.
 
 The description is what a person reads while browsing commands, so it reads like
 a menu entry: "Cut a spec into single tasks". Not the long "Use this when the
@@ -48,291 +45,70 @@ which it loads anyway once it reaches for the skill.
 
 ## Every skill carries these two
 
+Neither is written into the skills themselves. Both are inserted when a skill
+loads, as the next section describes, so that each stands in every skill in
+one wording.
+
 **Answer in the language the user writes in, not the language of this document.**
-Without it, a long English body drowns out a two-word German message.
+The language block is inserted at the top of every skill from
+`shared/language-opening.md`, and again at the very bottom from
+`shared/closing.md`. Without it, a long English body drowns out a two-word
+German message.
 
-**A skill's name is not said to the user.** The names are how the skills call
-each other and how a run is typed; to the person being helped the stages are
-what happens next, and a name in a reply is a step handed to them to learn.
-What reaches them is what is being done, what was done and what comes next, in
-the words that describe it.
-
-**That holds where the run cannot go on.** Where this skill cannot work — the
-project is not set up, a file it needs is missing, a stage it would hand to is
-not there — say what is missing and what could be done instead, each by what
-it does and not by which skill it is.
-
-**A name the user typed themselves is not repeated back either.** What that
-command does is not announced in the reply, since 17 October 2026, the
-roadmap entry of that date on the reports of what was done: it shows in what
-the run does. Until then the reply said what that command does.
-
-**One skill calling another is not saying a name.** The call carries it.
+**A skill's name is not said to the user.** The rule and those that follow
+from it are inserted directly under the opening block from
+`shared/skill-name.md`. To the person being helped the stages are what
+happens next, and a name in a reply is a step handed to them to learn. The
+case: three times in a directory with nothing in it, a run that could not
+build named the build, and named the setup as the thing to run instead, a
+name nobody had typed.
 
 **A call names the skill as the harness lists it where a skill Claude Code
 ships carries the same word.** `build-work` step 4 calls
-`devloop:review-changes`, prefix included, since 16 October 2026, point 23 of
-part B of the roadmap entry of 12 October 2026: the harness lists
+`devloop:review-changes`, prefix included: the harness lists
 `code-review:code-review` beside it, that one carries the word the step's
-heading uses, and a run loaded it first twice, on 13 and 14 September 2026,
-the entry of 14 September 2026 on the first planning run alone. Every other
-call names the skill bare, as before; whether every call takes the prefix
-is not decided, that entry having left it to its list of call sites.
-
-**A command the person is told to type is given as it is typed only where the
-run cannot do the thing itself** — a `/clear` only they can trigger. Where the
-run could call the stage itself, it asks in ordinary words and hands over no
-command.
+heading uses, and a run loaded it first twice. Every other call names the
+skill bare; whether every call takes the prefix is not decided.
 
 **A command handed over runs as it stands, from wherever the person is.** No
-knowledge of commands in a terminal is assumed of them: the line is given
-whole, so it carries everything it needs, wherever it is typed. A
-`gh` command carries the repository, `--repo OWNER/REPO`, since `gh` resolves
-it from the directory it runs in. A command that needs the project's
-directory — an install into the project's packages, a browser download a
-dependency of the project makes, a check command — carries the change into
-it before it, `cd <directory> && <command>`, the directory written as their
-shell takes it: `~` for their home directory, and the rest in double quotes
-where it carries a space, `cd ~/"my project" && …`. A command that needs
-nothing of the kind is given bare. Decided on 12
-October 2026, point 18 of part B of the roadmap entry of that date, with the
-example `cd ~/devloop-test-w && npx playwright install chromium`; its
-sentence that the line is copied whole into whatever terminal is open, and
-its example of `gh auth login` given bare, are replaced since 28 October
-2026 by the rule after the next, on where the person types a command, which
-keeps what a command carries under either of its forms.
+knowledge of commands in a terminal is assumed of them, so the line is given
+whole: a `gh` command carries the repository, `--repo OWNER/REPO`, since `gh`
+resolves it from the directory it runs in, and a command that needs the
+project's directory carries the change into it before it, `cd <directory> &&
+<command>`. `shared/skill-name.md` carries the rule into every skill, with
+how the directory is written, and a hook that hands a command over builds
+its line by it.
 
 **An input typed into Claude Code is named whole as well.** Where a text to
 the person says how it goes on, it names what they type as they type it,
 `/devloop:start-work --auto` for the run without them and
 `/devloop:start-work` for the run with them, and never the flag alone: the
-last message of a planning on 27 October 2026 read „allein mit `--auto`“,
-and nothing before it had named the command. The rule stands here, beside
-the one on a command handed over, because it is that rule for the other
-thing the person types: a command handed over, given whole and with where
-it is typed, and an input into Claude Code, named whole, with nothing
-assumed of them in either. A
-sentence that says what happens without the flag, „Ohne `--auto` …“, names
-no input and stays. Decided on 27 October 2026, defect 2 of the roadmap
-entry of that date on the three closing runs, built the same day, the
-roadmap entry of that date on the three visible texts.
-
-**Where a text to the person says they have to do something at the
-computer, it says how, step by step.** A command in the terminal, an input
-into Claude Code, ending Claude Code and starting it again, a change to a
-file of their configuration: each step is one command or one input, as it
-is typed, and the steps stand in the order in which they can take them — a
-command in the terminal after Claude Code is ended where it has to be,
-the start of Claude Code after that, the input into Claude Code last. As
-far as the steps are fixed and the run knows them: where the run does not
-know a step's command for the case for certain — the command that puts a
-folder on the search path in a shell it has no sure form for, say — it
-reads it first at the maker, in the guide of the program or of the shell,
-with its tools for the web, and gives it as it stands there, with the
-source; a command the guide itself warns against it does not give. Only
-where that yields no command — the run cannot read the page, or the page
-does not name the system — it says for that step what is needed, names no
-command it does not know, and names the other steps. Decided by the person
-on 28 October 2026, at their question why devloop refers to
-`cli.github.com` for `gh` instead of reading the command there itself;
-until then the step named no command wherever the run had no sure form,
-the roadmap entry of 28 October 2026 on the handover steps, its decisions
-after the push. What the run can do itself it does, by the rule above, and
-hands over no step for it. The person's rule of 28 October 2026: „alles
-was der Nutzer an befehlen oder schritten tun muss am computer sollte
-beschrieben sein bzw. in gesagt werde wie er vorzugehen hat, solange die
-Schritte dazu klar sind und das LLM weiß.“ — said of a proposed wording
-that read „Nimm `~/go/bin` in deinen Suchpfad auf“, which says what is to
-be done and not how; the wording built in its place that day, five steps
-from `/exit` to `/devloop:start-work`, stands in the roadmap entry of that
-date on the hook on SubagentStart, (4), and since 22 November 2026 the steps
-follow the surface and the system and stand in `shared/path-steps.md`, five
-of them in a terminal that is not VS Code's under macOS and Linux, their
-wordings in the roadmap entry of 20 November 2026 on the handover by
-surface, (11) and (13), and those of 22 November 2026 in
-`docs/rationale.md`, the roadmap entry of that date, "Every handover and
-the steps for the PATH follow surface and system", naming the decisions.
-The rule
-stands here, after the two on a
-command handed over and on an input typed into Claude Code, because it is
-those two over a sequence: each step is given as they say, whole and as
-typed, and the sequence in the order the person can take it, with nothing
-assumed of them between the steps. Its addition, given by the person the
-same day: what another program itself guides — the questions of `gh auth
-login`, the sign-in in the browser — devloop does not describe after it;
-it says that the person follows that program's instructions. The reason:
-a description of another's flow stops being true as soon as its maker
-changes it. Built on 28 October 2026 in the roadmap entry of that date on
-the handover steps, where the wordings stand.
+last message of a planning read „allein mit `--auto`“, and nothing before it
+had named the command. A sentence that says what happens without the flag,
+„Ohne `--auto` …“, names no input and stays.
 
 **Where the person types a command devloop hands them while Claude Code
-runs, the text says, and which of two forms holds follows from what the
-command does, since 9 November 2026 from the surface it runs on and,
-since 19 November 2026, from the system.**
-Decided by the person on 28 October 2026. Form A, a
-command that asks nothing — `brew install`, `git config`, the merge: it
-is typed in Claude Code with `!` in front, the text
-says so and gives the line with the `!`, `! brew install yq`. Claude Code
-runs it and puts the command and its output into the conversation, and the
-run answers that output; as decided that day the person said nothing and
-the output in the conversation was the one signal the run went on from,
-and since 21 November 2026 the run goes on from the first of two signs,
-below; what the run then
-reads — the folder the installer writes to and the search path, the pull
-request's state — it reads as before, never off the output alone. Form B,
-a command that asks something — a sign-in, a password for `sudo`: it is
-typed in a terminal and not in Claude Code — as decided that day in a
-second terminal window, the text saying expressly that it is not the
-window in which Claude Code runs, which since 21 November 2026 is the
-place in the terminal under macOS and Linux alone, below —, the text
-names what the command asks, and
-asks them to say here once it is through; their word is the signal, and
-what the run reads after it, it reads as before. Where the run does not
-know for certain whether a command asks, B holds, and the text names what
-it may ask, decided by the person on 1 November 2026. A command that does
-not end by itself — a server a prototype needs — would hold Claude Code
-under A and goes as B, to the second window until 21 November 2026 and
-since then to the place form B names, the reason named being that it
-runs until they end it. Under either form the command carries everything
-it needs, `--repo OWNER/REPO` and `cd <directory> &&`, by the rule on a
-command handed over, since the vendor's page says nothing of the folder a
-`!` command runs in. That page, `code.claude.com/docs/en/interactive-mode`,
-section "Shell mode with `!` prefix", read on 28 October 2026: shell mode
-"Adds the command and its output to the conversation context", and
-"Claude responds to the command output automatically once it lands in the
-transcript"; the table of inputs has for `!` "Run a command directly, add
-its output to the session, and have Claude respond to it"; whether a
-command that asks something goes there, the page does not say. Measured
-on 28 October 2026 on the person's Mac, Claude Code 2.1.312, in
-`devloop-test-aa` with devloop 0.164.0: `! git -c
-user.email=probe@example.invalid status` ran and showed git's state, a
-command `hooks/pre-tool-use-identity-guard.sh` blocks when the run calls
-it; so the hooks of devloop do not fire on a `!` command, and Claude
-answered the output by itself. A hook that is to see a command of the
-person sees it under A as little as in their own terminal. Two limits,
-recorded in the roadmap entry of 28 October 2026 on the handover steps and
-not built until 21 November 2026, when the rule came to answer the first
-with the sentence on „fertig“ and the second with form B in the panel,
-below: with `respondToBashCommands` set to `false` in `settings.json`
-the run does not answer by itself under A, the same page; and in the
-graphical chat panel the extension for VS Code opens with, `!` is not
-there — the page `code.claude.com/docs/en/vs-code`, table "VS Code
-extension vs. Claude Code CLI", row "`!` Bash shortcut", "Yes" for the
-CLI and "No" for the extension — while with the setting "Use Terminal" of
-the extension, section "Switch to terminal mode" of that page, and with
-`claude` in the built-in terminal of VS Code the CLI's surface runs, and
-the person works one of these two ways; milestone 12. Decided by the
-person on 9 November 2026, the roadmap entries of that date on the install
-blocks and on the two entries held and the desktop handover: the graphical
-panel of the extension for VS Code and the local sessions of the desktop
-app count as surfaces beside the CLI, and cloud sessions do not; in the
-panel, where `!` is not there, and in the desktop app under Windows, where
-a `!` command runs in PowerShell, form B holds for every command; in the
-desktop app under macOS and Linux both forms hold as in the terminal,
-since a `!` command runs there in the login shell and Claude answers its
-output, the desktop page under "Claude Code settings that behave
-differently in the Code tab". Until 21 November 2026 the texts said form A
-on every surface, and the blocks of milestone 12 in `docs/defects.md` held
-them to the decision; `docs/plan.md` carries the decisions under milestone 12.
-Decided by the person on 19 and 20 November 2026, the roadmap entry of 20
-November 2026 on the handover by surface: devloop reads no setting of Claude
-Code to choose the form. Form A in the terminal under macOS and Linux
-carries a sentence that has the person type „fertig“ right after the
-command, so that their word arrives once the command is through, also where
-the run does not answer the output by itself; of the two signs, the answered
-output and their word, the first counts, and what the run then reads it
-reads as before; in the desktop app under macOS and Linux form A stays
-without that sentence. Under Windows form B holds for every command on every
-surface, typed in Git Bash, since the setting `defaultShell` can have a `!`
-command run in PowerShell there. The place form B names follows the surface
-and the system: a second terminal window that is not the one Claude Code
-runs in, in the terminal under macOS and Linux; a terminal, for instance
-that of VS Code, in the panel; a terminal, for instance that of the app, in
-the desktop app; Git Bash under Windows; and a terminal and nothing more
-where the surface or the system is unknown. One program reads the surface
-off `CLAUDE_CODE_ENTRYPOINT` and the system off `uname -s`;
-`bin/devloop-text` puts its line into this rule when a skill loads, the four
-hooks that hand a command over call it, and the run runs it once more before
-a handover. Every approved wording changes by the pattern of those
-decisions: it keeps what it says, and the sentence that says where the
-command is typed is exchanged by the situation. Built since 21 November
-2026, the roadmap entry of that date on the program that reads the surface
-and the system, the second of the three parts of order (4) of milestone 12
-in `docs/plan.md`: the program is `bin/devloop-surface`, and it prints one
-line, `surface: SURFACE | system: SYSTEM | handover: HANDOVER`, whose third
-field names the situation the forms go by, the system before the surface —
-`windows`, `unknown`, `terminal`, `desktop` or `panel`; the rule in
-`shared/skill-name.md` carries that line from the load of the skill, has
-the run run the program once more before every handover, and says the two
-forms and the place of form B by the situation, the sentence on „fertig“
-under `terminal`, the word as their language has it, decided without a
-question on that day, the two signs, and what the run says where the
-command did not run to its end: that the command did not do what it was
-handed over for only where the conversation shows that it ran to its end,
-and else what it sees, the command still in the background, interrupted,
-or nowhere in the conversation; `shared/merge-handover.md` hands the merge
-over by the same line, in form B under `panel`, `windows` and `unknown`;
-the six places that named the output as the one signal of form A name the
-two signs, `shared/skill-name.md`, `shared/install-tool.md` at three
-places, `skills/setup-checks/SKILL.md` and `skills/setup-project/SKILL.md`;
-and the four hooks that hand a command over, the install guard, the merge
-guard, the identity guard and the Stop hook, call the program on the path
-on which they hand over and name the form, the place and the signs of the
-situation in their messages, a line that does not come or has another form
-read as `unknown`. Built since 22 November 2026, the roadmap entry of that
-date, "Every handover and the steps for the PATH follow surface and system",
-the third part of that order:
-the wordings by the pattern at every other place that hands a command over
-— the way of the yes in `shared/install-tool.md` and its sentences after a
-no, `skills/build-work/SKILL.md` step 3, `skills/setup-checks/SKILL.md`
-steps 3 and 8 and its section "A guard's block is not a decline",
-`skills/setup-project/SKILL.md` step 1,
-`skills/diagnose-bug/SKILL.md`, `skills/build-prototype/SKILL.md` with its
-`LOGIC.md`, `shared/fetch-three-times.md`, `shared/install-issue.md` and
-`shared/install-issues-read.md` —, each by the line `bin/devloop-surface`
-prints; the steps for the PATH, which go by the fields
-`surface:` and `system:` of that line and stand once, in
-`shared/path-steps.md`, inserted into `build-work`, `setup-checks`,
-`start-work` and `plan-work`; the issue, which names a terminal, under
-Windows Git Bash, and never `!`; step 4 of `setup-checks`, which names both
-ways an install the person made was typed; and, decided on 21 November 2026
-by the person, the
-roadmap entry of 22 November 2026 on the one entry held, a case of the job
-hooks on every system that runs `bin/devloop-text skill-name` on all four
-systems and holds the line the program puts into the text.
-Between the two parts, from 21 to 22 November 2026, those places said what
-the
-sentences above say of form A and of form B as decided on 28 October 2026,
-with `!` where the command asks nothing and in a second terminal window
-where it asks, on every surface and every system, the rule standing over
-them in every skill; the blocks of milestone 12 in `docs/defects.md`
-hold them to these decisions, and `docs/plan.md` carries the decisions under
-milestone 12, (1) to (18) and those of 22 November 2026. Until 21 November
-2026 this paragraph said that none of this was built, and until 22 November
-2026 that the third part was not. The wordings
-the person approved for the handovers stand in the roadmap entry of 28
-October 2026 on the handover steps, those of 19 and 20 November 2026 in
-the entry of 20 November 2026 on the handover by surface, and those of 22
-November 2026 in `docs/rationale.md`, the entry of that date named above
-naming the decisions; a skill says what is said, not the words. Until 28
-October 2026 the rule on a command handed over read
-that the line is copied whole into whatever terminal is open, point 18 of
-part B of 12 October 2026, whose rest stands.
-
-**A file is named by its path where the work is about the file.**
-
-Measured on 18 September 2026, three times in a directory with nothing in it: a
-run that could not build named the build, and named the setup as the thing to
-run instead, a name nobody had typed.
-
-Neither is written into the skills any more. The language block is inserted at
-the top of every skill from `shared/language-opening.md` when the skill loads,
-and again at the very bottom from `shared/closing.md`; the line on skill names
-is inserted directly under the opening block from `shared/skill-name.md`, in
-one wording since 18 September 2026, where it stood in three before; the
-wording above is the third of that day, written for the situation measured
-under `## Known gaps` in `docs/roadmap-archive-1.md`, its sentence on a name the user
-typed as it stands since 17 October 2026. The next section describes how.
+runs, the text says, and which of two forms holds follows from the surface
+Claude Code runs on and from the system.** Form A, typed in Claude Code with
+`!` in front, holds for a command that asks nothing, and the run goes on from
+the first of two signs, the answered output or their word. Form B, typed in a
+terminal and not in Claude Code, holds for a command that asks something, and
+for every command in the panel of the extension for VS Code, under Windows
+and where the surface or the system is unknown; their word is the signal.
+One program reads the surface and the system, `bin/devloop-surface`, and no
+text and no hook derives the form itself: `bin/devloop-text` puts the
+program's line into the rule in `shared/skill-name.md` when a skill loads,
+the run runs the program once more before a handover, and a hook that hands
+a command over calls it on the path on which it hands over and names the
+form, the place and the signs of the situation in its message, a line that
+does not come or has another form read as `unknown`. Every wording approved
+for a handover keeps what it says, and the sentence that says where the
+command is typed is exchanged by the situation. What works differs by where
+Claude Code runs: in the panel `!` is not there, and under Windows a setting
+can have a `!` command run in PowerShell. The measurements stand under
+"Environment constraints, measured", in the paragraph on a command the
+person types with `!`, and the reasons in `docs/rationale.md` under
+`shared/skill-name.md`.
 
 ## Text shared between skills
 
@@ -4228,6 +4004,45 @@ is a second grant beside the tool classes pre-approved per project, above: it
 is written in the skill, per skill, and it held in manual mode without a
 prompt. Since 18 September 2026 the program is `bin/devloop-text`, under
 "Text shared between skills".
+With `shell: bash` in a skill's frontmatter the insert lines run through bash
+and through nothing else: on a system without bash the load fails before any
+command runs, with the vendor's message that names bash as what is missing,
+``Skill <name> requires bash (`shell: bash` in frontmatter) but Git Bash was
+not found``, where without the line the commands would go to the PowerShell
+tool and the load would fail on the program with PowerShell's own error; the
+skills page of the vendor, "How injected commands run", read raw on 18
+November 2026 at Claude Code 2.1.327, which names no version from which the
+field holds, and the vendor's changelog to that version carries no entry on
+it. In a skill's own text Claude Code substitutes `${CLAUDE_PLUGIN_ROOT}`
+itself, read on 3 October 2026 off `code.claude.com/docs/en/skills.md`;
+whether it does so in what an insert line printed is not measured.
+
+**A command the person types with `!` reaches no hook.** The page
+`code.claude.com/docs/en/interactive-mode`, section "Shell mode with `!`
+prefix", read on 28 October 2026: shell mode "Adds the command and its output
+to the conversation context", and "Claude responds to the command output
+automatically once it lands in the transcript"; the table of inputs has for
+`!` "Run a command directly, add its output to the session, and have Claude
+respond to it"; whether a command that asks something goes there, the page
+does not say, and it says nothing of the folder a `!` command runs in; with
+`respondToBashCommands` set to `false` in `settings.json` the run does not
+answer by itself, the same page. Measured on 28 October 2026 on the person's
+Mac, Claude Code 2.1.312, in `devloop-test-aa` with devloop 0.164.0: `! git
+-c user.email=probe@example.invalid status` ran and showed git's state, a
+command `hooks/pre-tool-use-identity-guard.sh` blocks when the run calls it;
+so the hooks of devloop do not fire on a `!` command, and Claude answered the
+output by itself. In the graphical chat panel the extension for VS Code opens
+with, `!` is not there — the page `code.claude.com/docs/en/vs-code`, table
+"VS Code extension vs. Claude Code CLI", row "`!` Bash shortcut", "Yes" for
+the CLI and "No" for the extension — while with the setting "Use Terminal" of
+the extension, section "Switch to terminal mode" of that page, and with
+`claude` in the built-in terminal of VS Code the CLI's surface runs. In the
+desktop app under macOS and Linux a `!` command runs in the login shell and
+Claude answers its output, the desktop page under "Claude Code settings that
+behave differently in the Code tab"; in the desktop app under Windows a `!`
+command runs in PowerShell, and under Windows the setting `defaultShell` can
+have a `!` command run in PowerShell. The rule on the two forms of a handover
+rests on these, "Where the person types a command devloop hands them" above.
 
 **Whether text was inserted at load is read off the session log, never off the
 window.** In auto mode the fallback looks like an ordinary read: the window
