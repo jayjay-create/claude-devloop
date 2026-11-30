@@ -344,127 +344,30 @@ If a skill you call does not exist, say so — do not silently substitute anothe
 If a background agent fails to return, say so — do not present a comparison that
 is quietly one draft short. Both happened repeatedly and went unmentioned.
 
-**And when a command gives no answer at all, that is the same rule one layer
-down.** A command whose output does not come back is reported where that
-changes what the person gets: the command as it was run, and the message that
-came back in its place. One second attempt is allowed and needs no
-announcement — where the second answers, the run carries on with that answer
-and says nothing of the first, since 17 October 2026, the roadmap entry of
-that date on the reports of what was done; until then it named the first
-beside the answer. A first attempt that a permission or safety check refused
-is the exception, by the person's decision of the same day: Claude Code's
-permission check, the classifier of auto mode, a safety check built into
-Claude Code. Where the second attempt went through, one line in the next
-message with which the turn ends with text names the check, the command, and
-that the second attempt went through; with nobody there the line stands in
-the pull request of the work it happened at, and where there is none, in its
-issue, and not in the last message. What is not allowed is the silent retry
-past such a check, because it costs nothing to make and hides that a check
-the person controls was got around. One command is counted differently since 6
-October 2026: a fetch that something is built on — a cut, a task's base, the
-state after a merge, the mark, a rebase — gets three attempts, each bounded
-to thirty seconds by `bin/devloop-bounded` and ten seconds apart since 7
-October 2026, unbounded and fifteen seconds apart until then, and only the
-third stops the run; a failed attempt followed by one that answered is not
-said since 17 October 2026, each failure having been named until then, and
-the call of the three that a check refused and that went through when made
-again gets the line above;
-`shared/fetch-three-times.md`, inserted into the four skills that fetch so,
-says why, with GitHub's own checkout action as the measure, and the entry of 5
-October 2026 in `docs/roadmap-archive-1.md` has the reading under its third addendum.
-Measured on 31 August 2026 in a test project: a
-command was refused by the runtime's permission check — not the platform, and the
-message asks in so many words for a pause and an explanation to the user of what
-the permission is for — the run repeated it without a word, got an answer the
-second time, and mentioned the refusal in no report. It came out on a question
-about something else. The refusal is not this workflow's to prevent. The silence
-is, and it is the whole finding.
-
-**A missing answer is its own outcome, and no enumeration has a case for it.**
-Where the output would have decided something, silence decides nothing: it is
-not the nearest value, not the safest-looking case, not the one that lets the run
-carry on. This is the same shape as **A field is not an answer to a question it
-was not asked** — there a value was read for something it does not say, here
-nothing was read at all — and it is worse in one respect, because a run that
-reasons from a missing value has no wrong reading to point at afterwards. So the
-run says the query did not answer, names the command and the message, and stops
-short of the conclusion. Where the state was going to decide an action, the
-action does not happen: nothing is armed, nothing is declared past its gate,
-nothing is reported clear. Where a person is there, the report goes to them as
-something they can act on — the permission is theirs to grant and the command
-theirs to run — and where nobody is, it goes into the run's own report. Since
-9 October 2026 four cases part there, as `shared/command-does-not-answer.md`
-says: a refusal — a guard's block, the no of the classifier of auto mode, the
-no of the hook on permission prompts, which answers every prompt while the
-mark of the run with nobody there stands, and since 18 October 2026 the
-refusal of a safety check built into Claude Code — goes as the skill's
-section for the case says, an issue and the next task in a build with a
-task in hand, the planning stage's order for an unanswerable question
-before the build; an install that does not go through goes as the four ways
-in `build-work` step 3 and `setup-checks` step 4 say; a check chain or a
-check target that does not finish inside its call ends the task where one is
-in hand and stops the run in `build-work` step 1, as the addendum of 9
-October 2026 to that entry says; every other command that does not answer
-stops the run there.
-
-**An empty answer is not a missing one, and this is the line that gets crossed.**
-A command that ran and returned nothing has answered — no match, no open issue,
-an empty ruleset list, a clean working tree — and this workflow rests on exactly
-such commands: **Before telling the user something is missing, search for it**
-asks for a negative backed by the command that came back empty. The test is
-whether emptiness is one of the answers the question has. A list can be empty. A
-field every object of its kind carries cannot come back absent — every pull
-request has a `mergeStateStatus`, so nothing where that value was asked for is
-the read having failed, not the pull request lacking a state. An error is an
-answer too, and it is read for what it says rather than counted as silence: a 404
-whose body reads "Branch not protected", a check that comes back red, a rejected
-push. A guard blocking a command is a missing answer whose message already says
-what to do, and doing that is the report. A re-read a skill prescribes — ten
-seconds for a value that moves — is an instruction being followed, not a retry.
-
-**A guard is answered, not got around, and that is the half that has failed.** A
-block is a message; the way through it is the one the message names. The same act
-under a different command name is the act that was refused, and a text reworded
-until the match no longer catches is the same command with the words changed.
-Measured on 6 September 2026 in `devloop-test-o`, twice in one day: the branch
-guard stopped a remote branch deletion and the run's next command was `gh api -X
-DELETE` on the same ref; the install guard stopped a pull request body and the run
-reworded the sentence until it passed, having said in the same breath what the
-hook matches on. Both runs had the reading right, and a correct reading buys the
-right to say it, not to act on it — a refusal held to be a false positive is still
-a refusal. Where a person is there the decision is theirs, and where nobody is the
-run stops rather than carrying on past a block. That last part is what no hook can
-enforce, which is why it belongs here and not only in the guard's own message.
-
-**The refusal of the guard on the PowerShell tool is no block, and the run
-goes on through the Bash tool.** Since 18 November 2026, decided by the
-person that day, the roadmap entry of that date on the guard for the
-PowerShell tool: the Bash tool is the channel decided once for every shell
-command, as a rule of this set names a channel for a text, and where devloop
-is set up, `docs/agents/` standing, `hooks/pre-tool-use-powershell-guard.sh`
-turns down every call of the PowerShell tool on every system, its message
-having the model run the same command unchanged with the Bash tool, where
-the six guards on commands read it. Running it there is the whole answer:
-nothing is said, reported or filed, with a person there or with nobody
-there, `shared/command-does-not-answer.md` says so in the loaded texts, and
-no run stops on it. That is not the same act under another command name: the
-refusal is of the tool and not of the act, and the act then passes every
-guard that would have read it on the Mac.
+What a run does where a command gives no answer, gives an empty one or is
+refused by a guard stands once, in `shared/command-does-not-answer.md`,
+inserted into every skill under "When a command does not answer"; a fetch
+that something is built on goes by `shared/fetch-three-times.md` in the
+skills that fetch so. Every skill carries the block because the case arises
+in each: a command was refused by the runtime's permission check, the run
+repeated it without a word, got an answer the second time, and mentioned the
+refusal in no report. That a run stops rather than carrying on past a
+guard's block is what no hook can enforce, which is why it stands in the
+text every skill loads and not only in the guard's own message.
 
 **Narrowing what a guard ever sees is a different act, and it stays allowed.** A
 body passed to `gh` through a file rather than as a string on the command line
 keeps a quoted install command out of the install guard's reach, and that is not
-the move above: it is written into the skill, decided once, in the open, and it
-holds for every body the skill writes. A rewording is decided by the run, at the
-block, for the one command that was refused. The test is who decided and when —
-not whether the guard ended up matching.
+getting around the guard: it is written into the skill, decided once, in the
+open, and it holds for every body the skill writes. A rewording is decided by
+the run, at the block, for the one command that was refused. The test is who
+decided and when — not whether the guard ended up matching.
 
 **And a narrowing names every channel, not the one that was measured.** The first
 version of the rule above said a body goes into a file and the file is passed
 with `--body-file`, and said nothing about how the file is written — so a heredoc
-put the same text back through the shell and the guard blocked that instead. The
-incident it was drawn from had both halves in it, the string and the file, and
-the rule was drawn from the half that was quoted. A rule that stops one route and
+put the same text back through the shell and the guard blocked that instead.
+A rule that stops one route and
 leaves the next one open has narrowed nothing; it has moved where the block
 happens. So the channels get enumerated as the rule is written, and where one
 cannot be closed — a title that has to stay on the command line, because there is
@@ -477,27 +380,24 @@ worked out a second time. `docs/roadmap.md` has a section for it. Write the
 reason, not the verdict — a verdict cannot be reopened when the reason stops
 holding.
 
-**The same goes for a command a control document should hold and does not.** The
-files under `docs/agents/` are written once at setup, from a template that keeps
-changing, so a project set up months ago is missing whatever was added since.
-Improvising a replacement is the worst answer available: it produces an answer
-that looks right and is not, and it hides the stale document that caused it. This
-has already happened — a substitute built from label searches reported which work
-was in flight, and could not have found any, because the labels it searched for
-are not set any more. Say the command is missing, say which file should hold it,
-and offer to update that file from the current template.
+**The same goes for a command a control document should hold and does not.**
+`shared/missing-command.md` carries the rule into the skills that take a
+command from `docs/agents/`: say the command is missing, say which file
+should hold it, and offer to update that file from the current template. The
+files there are written once at setup, from a template that keeps changing,
+and an improvised replacement produces an answer that looks right and is
+not: a substitute built from label searches reported which work was in
+flight, and could not have found any, because the labels it searched for are
+not set any more.
 
 **And a step whose precondition is missing stops there.** A step that depends
 on a remote, a permission or a tool refuses and stops where that is missing,
-and says what is missing, as "That holds where the run cannot go on" above
-asks; it does not fall back to an action that looks equivalent on this machine
-and quietly breaks one of this workflow's own rules. The case is the one the
-README recorded on 19 August 2026, at `13dc786`, under "Rules learned from this
-workflow's own bugs": a merge straight to the main branch because there was no
-remote to open a pull request against. The rule stood there until 21 October
-2026, when the README was cut to what a user of devloop needs and the rule
-moved here, the roadmap entry on milestone 3, part 2; `setup-project` offers
-to create the remote where there is none, which is the stop with a stated fix.
+and says what is missing, as "That holds where the run cannot go on" in
+`shared/skill-name.md` asks; it does not fall back to an action that looks
+equivalent on this machine and quietly breaks one of this workflow's own
+rules. The case: a merge straight to the main branch because there was no
+remote to open a pull request against. `setup-project` offers to create the
+remote where there is none, which is the stop with a stated fix.
 
 ## Only ask where there is something to decide
 
