@@ -627,11 +627,12 @@ a pointer. It does not cover a project's control documents; the exit under "A
 project's rules are written at the review's close" is the same principle for
 `standards.md`, with the evidence on what a line costs that the agent reads and
 does not need. And it does not cover this file, the header of
-`scripts/devloop-stock-take`, the dated entries, the points of
-`docs/rationale.md`, the blocks of `docs/defects.md` or the table: a record is
-as long as what it records, written once and read by somebody who went to look,
-and the case is what holds a rule up, by the opening of this file. A rule that
-covered everything written anywhere would be applied to nothing.
+`scripts/devloop-stock-take`, the dated entries, the blocks of
+`docs/defects.md` or the table: a record is as long as what it records, written
+once and read by somebody who went to look, and the case is what holds a rule
+up, by the opening of this file; a point of `docs/rationale.md` has the form the
+paragraph "The texts devloop loads carry no date and no history" gives it. A
+rule that covered everything written anywhere would be applied to nothing.
 
 **What it does not replace.** Every duty this file puts on a text — where a no
 leads, the backing of a command, the cause of a block, what a question states
@@ -694,6 +695,7 @@ session in which no skill of devloop is loaded changes nothing under it, the
 style saying so in its first lines, so that work without devloop is not
 touched. Why the style gives up the place before a tool call rather than
 holding it: the progress-update bench of 16 October 2026,
+with `claude-sonnet-5-5` at medium,
 `~/devloop-report-2026-10-16-progress-update-bench.md` lines 836 to 843, under
 a style that put such text into a text block of the run's message before the
 call, found the five parts of the mode question in a progress update, which the
@@ -1187,7 +1189,18 @@ that brings it, and the wordings the person approved for texts a user sees,
 word for word in the language they were approved in, stand in
 `docs/rationale.md`, ordered by the loaded file and its headings, the state of
 today without history; where a rule of a loaded text is written or changed, its
-point there is written or changed with it. The
+point there is written or changed with it. A point there is the rule, its reason
+in one or two sentences, its case in one sentence, exactly one reference and
+every approved wording with the situation it holds for: the reference names by
+its head the entry of `docs/roadmap.md` or of an archive that carries the case,
+by which the entry is found, without a case the entry that decided the rule or
+approved a wording, and where no entry carries it the commit by its subject and
+short form; a point carries no number or letter of a decision, no version, no
+date, no further reference and no sentence on an earlier wording, and what
+several points explain stands at length at one of them, which the others name.
+The measurement of a case — what a program, Claude Code or a platform did, with
+what ran and what came out, or a place read at a vendor — stands in this file
+under "Environment constraints, measured" and not in the point. The
 frontmatter of a skill sets the skill up and is no rule of its text, as the
 vendor's skills page says under "Frontmatter reference", read raw on 19
 November 2026: "Configure a skill with YAML" frontmatter "between `---` markers
@@ -2680,6 +2693,52 @@ PowerShell, the vendor's settings reference; both read on 19 and 20 November
 recorded". The rule on the two forms of a handover
 rests on these, "Where the person types a command devloop hands them" above.
 
+**The output of a `!` command is not answered on every machine, and a word typed
+while the command runs arrives in the terminal when the command is through and
+in the desktop app at once.** Measured by the person on 19 November 2026 on
+their Mac in the terminal, the version of the two not noted and `claude
+--version` giving 2.1.328 on that Mac that day, the roadmap entry "Handover by
+surface decided, its wordings and blocks recorded": under `claude --settings
+'{"respondToBashCommands": false}'`, after `! sleep 2; echo probe` nothing more
+appeared; and in the same situation, with `! sleep 20; echo probe` and „fertig“
+typed while the command ran, Claude Code showed „fertig“ as queued and sent it
+when the command was through, and Claude answered and named the output. Measured
+by the person that day in a local session of the desktop app, Claude Code
+2.1.326, the same entry: a „fertig“ typed while `! sleep 20; echo probe` ran
+went to Claude at once, Claude read the output file, still empty, and answered
+„Noch nicht“, and when the command was through Claude spoke a second time by
+itself, with the output; the desktop page says under "Claude Code settings that
+behave differently in the Code tab" that Claude responds to the output of such a
+command "whatever the value".
+
+**Claude Code asks the run to answer a `!` command only where the command ran to
+its end.** Read in the program of Claude Code 2.1.328 on 19 November 2026, the
+roadmap entry "Handover by surface decided, its wordings and blocks recorded":
+Claude is asked to answer only where the setting allows it and the command was
+neither interrupted nor sent to the background. Read at 2.1.329 on 20 November
+2026, the roadmap entry "A handover follows the surface and the system, read by
+one program": the program has five texts for a command in the background, and
+which of them a `!` command carries after Ctrl+B is not measured. A `!` command
+that Claude Code does not start at all has never come up.
+
+**In the graphical panel of the extension for VS Code Claude Code runs in no
+terminal.** Measured by the person on 19 November 2026 in the graphical panel,
+opened with "Claude Code: Open in New Tab", the roadmap entry "Handover by
+surface decided, its wordings and blocks recorded": the chain of parent
+processes of a command run there read claude, Code Helper (Plugin), Code,
+launchd, no shell standing between the panel's Claude Code and the extension
+host, so that there is no terminal to go back to.
+
+**A conversation can change its surface, and a setting of Claude Code can come
+from a source no program reads.** `claude --resume` continues in the terminal a
+conversation of the panel, the vendor's VS Code page. `respondToBashCommands`
+holds in any settings file, and of those that stand over the user's file a
+program can read neither `--settings` nor the settings from the server nor the
+policies of the system. Under macOS and Linux a `!` command runs in PowerShell
+only where somebody set the PowerShell tool on and `defaultShell` to
+"powershell". The roadmap entry "Handover by surface decided, its wordings and
+blocks recorded".
+
 **Whether text was inserted at load is read off the session log, never off the
 window.** In auto mode the fallback looks like an ordinary read: the window
 showed "Read 1 file" while the model fetched the text itself, which is exactly
@@ -2704,6 +2763,138 @@ carrying the prompt given on the command line; the log of the session under
 `~/.claude/projects/`, read by `session_id`, holds the prompt as its first user
 message. So the output alone, which is what a report quotes, does not show the
 task; a reader who wants it from the log reads the first user message there.
+
+**Whether a branch still stands on the remote, `git ls-remote --heads origin
+<branch>` says without an error.** Measured on 16 October 2026 with git 2.50.1,
+the roadmap entry "Part B of the decisions of 12 October 2026 at the setup,
+points 7 to 19…": on a name that is not there the command prints nothing, exit
+0. The deletion of a branch that is gone already answers `error: failed to push
+some refs`, which the first closing run of milestone 3 met after every one of
+its five merges, the roadmap entry "The first closing run of milestone 3, made
+on 11 October 2026 in `devloop-test-w` under a record saying no…".
+
+**Playwright's own dry run says what a browser download fetches and where it
+lands, and downloads nothing.** Measured on 24 October 2026 with Playwright
+1.64.1, the roadmap entry "Install rules reach the build subagent, backed by
+kind, run alone.": `npx --no-install playwright install --dry-run webkit`
+printed `WebKit 27.2 (playwright webkit v2370)` with the install location
+`~/Library/Caches/ms-playwright/webkit-2370` and FFmpeg beside it.
+
+**On Windows with Git Bash the PowerShell tool is on by default, and a hook on
+the matcher `Bash` never fires for it.** The vendor's tools reference under
+"PowerShell tool": there the PowerShell tool is on by default for claude.ai and
+Console accounts, and Claude treats PowerShell as the primary shell; the hooks
+reference under the PowerShell input of PreToolUse: a hook on the matcher `Bash`
+never fires for that tool. So a command sent there would pass none of the six
+guards of devloop on commands; the roadmap entry "A guard turns down the
+PowerShell tool, every skill declares shell bash".
+
+**A fast-forward of the main branch says nothing of commits the local branch has
+alone, as long as the remote has nothing new.** Measured on 6 October 2026 with
+git 2.50.1 in fresh clones of a bare remote, the third addendum of the roadmap
+entry "The status of a check class takes four forms and a guard holds the table
+to them…": a commit of its own and nothing new on the remote, `Already up to
+date.`, exit 0; with a new commit on the remote, `fatal: Not possible to
+fast-forward, aborting.`, exit 128; a changed file the fast-forward also
+changes, `error: Your local changes to the following files would be overwritten
+by merge: README.md`, exit 1; a changed and a new file it does not touch,
+fast-forwarded and kept.
+
+**After a squash merge the ancestry test reads a landed branch as not landed.**
+Measured on 5 October 2026 with git 2.50.1, the roadmap entry "The status of a
+check class takes four forms and a guard holds the table to them…": `git
+merge-base --is-ancestor devloop-checks main` exits 1 after the squash while
+`git status --short` prints nothing.
+
+**GitHub's own checkout action tries every fetch up to three times.**
+`actions/checkout`, `src/retry-helper.ts` lines 3–5 and 25–43, used by its fetch
+in `src/git-command-manager.ts` lines 277–318, read on 6 October 2026 at
+`f548e57`, the roadmap entry "The status of a check class takes four forms and a
+guard holds the table to them…": up to three attempts with a pause of ten to
+twenty seconds. The three attempts of `shared/fetch-three-times.md` follow it;
+what they cost in one call is measured in the paragraph on the time limit of a
+call above.
+
+**`gh auth login` asks for the git protocol unless `--git-protocol` names it,
+and signs in through the browser by default.** The manual
+`cli.github.com/manual/gh_auth_login`, read on 28 October 2026, the roadmap
+entry "Handovers say where the command is typed, sign-in and identity in
+steps.": "The git protocol to use for git operations on this host can be set
+with --git-protocol, or during the interactive prompting." and "The default
+authentication mode is a web-based browser flow."
+
+**`git reset --keep` moves the branch and refuses where a changed file stands in
+its way.** Measured on 6 October 2026 with git 2.50.1 in throwaway clones, the
+roadmap entry "The status of a check class takes four forms and a guard holds
+the table to them…": clean tree, exit 0, the main branch at the remote's commit
+and the own commit on the new branch; a changed file the reset would touch,
+`error: Entry 'README.md' not uptodate. Cannot merge.`, exit 128, nothing
+changed; a changed file it would not touch, exit 0 and the change kept.
+
+**`git stash pop` keeps the stash where it meets a conflict, and every pop or
+drop renumbers the entries under it.** Measured on 6 October 2026 with git
+2.50.1, the roadmap entry "The status of a check class takes four forms and a
+guard holds the table to them…", and again on 16 October 2026, the roadmap entry
+"Part B of the decisions of 12 October 2026 at the setup, points 7 to 19…": the
+pop merges the change back where the remote changed another line; where it
+changed the same line, it reports a conflict, keeps the stash, exits 1 and
+leaves both versions between conflict markers; once the file has left the index
+and the stash is dropped, `git status --short` reads ` M`. Measured on 16
+October 2026 with git 2.50.1, the roadmap entry "Part B of the decisions of 12
+October 2026 at planning and building, points 20 to 26, built…": after a
+conflicted pop `git checkout HEAD -- <file>` puts the file back as the branch
+holds it and leaves the stash standing. Measured on 18 October 2026, the roadmap
+entry "The consistency audit of 18 October 2026 before the handover…": with an
+entry of the person's own under two of a run and the entries read once, the
+second pop took the person's own and left one of the run's set aside. Measured
+on 19 October 2026 with git 2.50.1, the roadmap entry "The catch-up of 19
+October 2026 after the consistency audit of 18 October 2026…": a read before
+each pop brought both of the run's back and left the person's own where it was,
+and with the entries read once a drop took the person's own entry, gone for
+good, and left the run's set aside.
+
+**`gh` resolves the repository from the directory it runs in, unless `--repo`
+names it.** Measured on 11 October 2026 with gh 2.96.0, the roadmap entry "The
+second closing run of milestone 3, made on 11 October 2026 in `devloop-test-w`
+under a record saying yes…": `gh pr view 13` in an empty directory answered
+"failed to run git: fatal: not a git repository", and `gh pr merge --help` names
+`-R, --repo [HOST/]OWNER/REPO`.
+
+**`git log -p --ignore-cr-at-eol` shows no line of a commit that changed the
+line endings alone.** Without the option a history with CRLF lists every line it
+lost with a carriage return at its end, and such a commit lists every line of
+the file as lost and as added; the option needs git 2.16 or later. The roadmap
+entry "A project's files read with CRLF as with LF, every place measured".
+
+**What takes a new `PATH` differs by where Claude Code runs, and that is read
+and not measured.** Read at the code of the extension for VS Code 2.1.327 and of
+VS Code 1.145.2 and at the vendor's desktop page, the roadmap entry "Handover by
+surface decided, its wordings and blocks recorded": a terminal reads the file of
+its shell when it opens; under Use Terminal the extension closes its terminal
+when Claude Code ends with `/exit`; the graphical panel keeps the `PATH` of a
+shell the extension starts once, a login shell, for as long as its extension
+host lives, so that a `source` in a terminal changes nothing for it; the desktop
+app reads what the login shell exports and keeps those values until it is quit;
+and Windows gives the new `PATH` only to programs that start after the change,
+the desktop page under "Windows-specific issues", "PATH updates only apply to
+new terminal sessions". Measured on 9 November 2026: Use Terminal and a `claude`
+the person typed in the terminal of VS Code both carry `cli` and
+`TERM_PROGRAM=vscode`, so that devloop cannot tell the two apart, and the vendor
+promises the variable `NoDefaultCurrentDirectoryInExePath` nowhere. Which file a
+login shell and an interactive shell of zsh and of bash read is measured in the
+roadmap entry "Every handover and the steps for the PATH follow surface and
+system". Not measured: the line of the Windows step in `shared/path-steps.md`,
+of which only this is checked, that bash hands the text between the single
+quotes to `powershell.exe` unchanged; how the desktop app is ended entirely
+under Windows and whether the steps under Windows bring the new `PATH`, which
+order (7) of milestone 12 in `docs/plan.md` measures; and that Ctrl+Q ends the
+desktop app under Linux, which is neither read nor measured.
+
+**A package can download a browser inside its own install call.** Seen in a
+closing run of 23 October 2026, the roadmap entry "Six closing runs read off
+their logs, each on the defects it met.": `npm install -g
+@mermaid-js/mermaid-cli` downloaded Chrome into `~/.cache/puppeteer` inside the
+install call, and the run's report named it as a download on first use.
 
 ## Who may invoke a skill
 
