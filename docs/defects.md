@@ -5724,14 +5724,6 @@ their section.
 - Status: Closed, lapsed: `scripts/devloop-stock-take` no longer carries "nowhere on it: order 10 of the stock-take moves each into the dated roadmap".
 - Note: finding of the stock-take, concerns scripts/devloop-stock-take at nowhere on it: order 9 of the stock-take moves each into the dated roadmap
 
-### a check command's run was held against the commit date of its line, which a squash merge re-dates
-- Wrong: the branch that held the date takes every run, on the line that opens it. The self-test's case for the date, red on the day of the change, is the case for the version instead: the third commit of its temporary repository now changes the line the check stands on, a run dated after that change under the first version does not count, the version named as predating the change, and a run under the second version counts and reads walked. The message the date rule produced is gone, and the count of messages the self-test reads off its own source went from 73 to 72, every one asserted by a case. One convention entered `docs/skill-conventions.md` beside "A figure taken from a command is copied out of that command's output": a measurement nothing depends on never becomes a condition for the next step, written because two days of work waited on a run that changed one line of a table and nothing else.
-- Should: not stated
-- Found: The control documents audited against the tree, and mended, on 26 September 2026.
-- Fix: `scripts/devloop-stock-take` "if rec["commit"] != "":"
-- Status: Walked
-- Note: finding of the audit of 25 September 2026, mended 26 September 2026, concerns scripts/devloop-stock-take at the two lines that held the date rule, the finding the table carried since 25 September 2026
-
 ### the nineteen runs of the first measurement of 29 September 2026 stand under version 0.116.0, which the squash merge of pull request #141 never introduced into plugin.json on the main history, so the tool rejects them as broken records
 - Wrong: not stated
 - Should: not stated
@@ -5859,14 +5851,6 @@ their section.
 - Fix: none
 - Status: Closed, corrected in the document: `docs/plan.md` carries "hands the command over without trying it, as `build-work` step 3 point 7".
 - Note: found 11 October 2026 by the order recording the first closing run of milestone 3, in the session log of that run in devloop-test-w, record 691, the handover without a call, and the whole log, which holds no block of the guard; concerns docs/plan.md at record says no and the person is there: a build needs a tool, the guard, line 270, and at no, a task needs a browser for tests, the guard blocks the download, and the, line 301, against skills/build-work/SKILL.md at runtime under it. Where the record says no, or was never written, the, line 460; should: the plan says that the run hands the command over without trying it, and where the guard's block under a no stands walked; built on 11 October 2026 by the entry on the second closing run: both sentences of docs/plan.md corrected, lines 270 to 271 and 301 to 302 at c2c8bd5, the evidence moved onto the corrected line and the site staying on the status line of the entry on the first run; closed 20 October 2026 as corrected in the document, the evidence on the closing line of the roadmap entry of 20 October 2026 on the person's answers and the closed state
-
-### the table held no thing for the two defects the entry of 9 October 2026 on step 8 names as findings of its reports
-- Wrong: the two defects the entry of 9 October 2026 on step 8 names as report findings stand in the table.
-- Should: not stated
-- Found: The consistency audit of 12 October 2026 before the handover, read against the nine entries since the audit of 7 October 2026 and the code at `704cd1d`: fourteen disagreements, ten mended in the documents and four recorded; the two lists of what the closing runs still measure answered item by item; a status word broken over a line break; two changes to this machine; 12 October 2026, the version stays 0.135.0.
-- Fix: none
-- Status: Recorded, not built
-- Note: found 12 October 2026 by the consistency audit of that day against section A of the header of scripts/devloop-stock-take; mended 12 October 2026 by two defect things in the table, sited on the lines of the entry of 9 October 2026 on step 8 that name the two report findings
 
 ### whether milestone 3 landed with the two closing runs has more than one answer and the plan says both halves
 - Wrong: whether milestone 3 landed with the two closing runs is the person's to decide, and the plan says both halves.
@@ -6083,6 +6067,13 @@ their section.
 - Fix: none
 - Status: Recorded, not built
 - Note: written 24 November 2026 at the merge of the branch of the roadmap entry of that date on the audit put before the push, decided there; what an audit leaves on the branch for a program to read the rule does not say yet, and the order that builds this block decides it
+
+### the handover checks that read the texts of the skills read each skill's SKILL.md alone, not the other files ending in .md of its directory
+- Wrong: eleven checks of `scripts/devloop-handover-checks` read the skills through the files `skills/*/SKILL.md` alone, named at 25 places of the program, the scope and the command lines of each. Six of them read the text for what it tells a run, at 14 of those places: locked-skills, shared-copies, insert-lines, offers, handovers and second-statement. Five read what a SKILL.md alone carries, its frontmatter, its language block, its notice and its expansion, at the other 11: invocability, grant, language-block, notice and expansion. `scripts/devloop-stock-take` reads every file ending in .md of a skill directory as text of the skill, and the files that lie outside all eleven checks today are `skills/build-prototype/LOGIC.md` and `skills/build-prototype/UI.md`: a sentence there that offers the next stage, hands the user something to do, states the decision on the unattended finish a second time, names a locked skill, copies a shared text or carries an insert line is read by no check
+- Should: every check of `scripts/devloop-handover-checks` that reads the texts of the skills reads every file ending in .md of a skill directory
+- Found: #274
+- Fix: none
+- Status: Recorded, not built
 
 ## Without a milestone
 
