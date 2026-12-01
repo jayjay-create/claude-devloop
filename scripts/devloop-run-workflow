@@ -55,8 +55,7 @@ takes for Windows off uname -s, and what the step itself expects where
 RUNNER_OS reads Windows, runs on the machine before the push. Until that day
 such a branch ran first in the job under windows-latest of the pull request,
 as the self-test of bin/devloop-install-note did on 26 November 2026, red
-there after this program had ended green on macOS, the block of milestone 12
-in docs/defects.md on the machine's own uname. The second run is a step of
+there after this program had ended green on macOS. The second run is a step of
 its own in the plan, in the output and in the last line: listed behind its
 step, announced with the step's name and the words ", a second time, as
 under Git Bash", run with the step's shell under the job's timeout-minutes,
@@ -245,9 +244,9 @@ of them; the kernel leaves the environment out unless the process read is
 the reader itself, is not restricted by its code signature, System
 Integrity Protection is off or the reader carries an entitlement of
 Apple's, bsd/kern/kern_sysctl.c lines 1480 to 1499 of xnu-12377.121.6, and
-both programs of the system carried CS_RESTRICT. The block of milestone 12
-in docs/defects.md on the process that left the step's session holds that
-limit, and nothing is built for it. Where ps does not answer, the holder's
+both programs of the system carried CS_RESTRICT. That limit is left on
+purpose, decided on 16 November 2026 by the person, docs/plan.md under
+milestone 12, and nothing is built for it. Where ps does not answer, the holder's
 process group alone is ended, and where something still stands after the
 five seconds, the line of the step says so behind "as GitHub stops the job"
 at the timeout, as it does where something still holds the step's output
@@ -275,12 +274,8 @@ Under Windows none of this is built and a step runs as before: no holder,
 at the timeout its one process is ended and nothing it started, the program
 then waits for the step's output to close, a step that has ended is counted
 once its output has closed, and nothing a step left behind is looked for;
-two blocks of milestone 12 in docs/defects.md hold that, the block on a step
-past the job's timeout under Windows the one process ended at the timeout
-and the wait for the step's output, and the block on a step that ended in
-time under Windows the count once its output has closed and what a step
-left behind, both closed as left on purpose. Until 17 November 2026 this
-sentence named one block on Windows where the two hold what it says.
+that is left on purpose, decided on 16 November 2026 by the person,
+docs/plan.md under milestone 12.
 
 The file is read by this program's own reader of the YAML the workflows of
 this repository are written in: mappings and sequences by indentation, a
@@ -1447,7 +1442,7 @@ def selftest():
                  "pgrep is not on PATH or did not answer" if left is None else "exit %s; still found: %s; %s" % (p.returncode, left, p.stdout))
         else:
             print("left out under Windows: that this program, ended by a signal while a step runs, ends the step and what the steps before it left behind, and that a step past the timeout which runs this program one level down is ended with the step of that one, since it starts a step in no session of its own there and takes no signal in hand")
-            print("left out under Windows: that a step which ends in time counts with its own exit code after five seconds at most where a process it left holds its output, that what the steps of a job left behind is ended at the job's end, what is said where ps does not answer then, a shell that cannot be started and a step that ends its holder, since this program runs a step there as before, with no holder, and looks for nothing a step left behind; docs/defects.md, the block \"under Windows scripts/devloop-run-workflow ends at a time limit one process alone, the shell of a step past the job's timeout and a run of the program in its self-test, and waits for the step's output to close\"")
+            print("left out under Windows: that a step which ends in time counts with its own exit code after five seconds at most where a process it left holds its output, that what the steps of a job left behind is ended at the job's end, what is said where ps does not answer then, a shell that cannot be started and a step that ends its holder, since this program runs a step there as before, with no holder, and looks for nothing a step left behind; left so on purpose, docs/plan.md under milestone 12, the decision of 16 November 2026 on the program under Windows")
         # the second run, since 27 November 2026: the step whose name opens with SECOND_RUN run once more behind a stand-in for uname. First in the plan, where the system is a word handed in, Windows among them; then run, in the file the program takes by default under its root, here the throwaway repository, its block asking uname and running the self-test of bin/devloop-surface, whose last case holds the answer of uname against bash's OSTYPE
         named = SECOND_RUN + ", in the self-test"
         second = "jobs:\n  g:\n    runs-on: ubuntu-latest\n    defaults:\n      run:\n        shell: bash\n    steps:\n      - name: %s\n        run: |\n          echo \"os=$RUNNER_OS uname=$(uname -s) machine=$(uname -m) ostype=$OSTYPE\"\n          \"$SELFTEST_SURFACE\" --self-test\n      - name: the step after it\n        run: echo after-it\n" % named
