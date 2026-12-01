@@ -2976,6 +2976,45 @@ a `git reset` failed without saying so and left the file in the index as
 intent-to-add. What stands in the index is therefore read afterwards, with `git
 status --short` and `git ls-files --stage`.
 
+**Claude Code carries a safety check of its own that can deny a command, beside
+every hook and beside the classifier of auto mode.** Measured on 16 October 2026
+in project 1 of the two runs of that day, under the installed 0.141.0, the
+roadmap entry "The two runs of 16 October 2026 in `devloop-test-x` and
+`devloop-test-y`…": a planning subagent's command that changed directory and ran
+`rm -rf * .git*` came back with "Permission for this command was denied by a
+built-in Claude Code safety check, not by the user … What was flagged: Dangerous
+rm operation detected", with no hook of devloop and no classifier in it; the
+subagent went on without that test run and said so in its report, and the main
+run recorded the refusal nowhere.
+
+**A required check can be through before the arming that follows a reading, and
+GitHub then refuses the arming.** Measured on 16 October 2026 on #16 of
+`devloop-test-x`, the roadmap entry "The two runs of 16 October 2026 in
+`devloop-test-x` and `devloop-test-y`…": a run without the person read
+`BLOCKED` in one call and armed in the next, 25 seconds later; the required
+check had gone green in between, in 13 seconds, GitHub refused the arming, and
+the run ended there. At #12 the same run had read and armed in one call.
+
+**A run restarted whole takes a pull request that is past its gate back before
+it.** Measured by the person on 17 October 2026 on #16 of `devloop-test-x`, the
+roadmap entry "Arming past the gate, built after the decisions of the person of
+17 October 2026…": `CLEAN` before, with one run on the head commit; `BLOCKED`
+one second after `gh run rerun`, with an empty rollup; armed in the same pass
+two seconds after it; merged 42 seconds after it.
+
+**`gh pr checks` has no timeout of its own.** `gh pr checks --help` of gh
+2.96.0, read on 13 September 2026, the roadmap entry "A run stopped four times
+after arming auto-merge, each time on a sentence it wrote itself…"; `command -v
+timeout` came back empty on this machine the same day.
+
+**GitHub does not always close the issue a merged pull request claims.**
+Measured on 13 September 2026 in `devloop-test-o`, the roadmap entry "A run
+stopped four times after arming auto-merge, each time on a sentence it wrote
+itself…": over five merges four issues closed within seconds — 47 by pull
+request 50, 48 by 53, 49 by 54, 52 by 57 — and one did not: pull request 55
+merged at 09:21:34 carrying a correct `Closes #51`, issue 51 was still open four
+minutes later and was closed by hand at 09:25:57.
+
 ## Who may invoke a skill
 
 Two states, no third.
