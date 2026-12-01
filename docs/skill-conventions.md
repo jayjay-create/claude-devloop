@@ -2896,6 +2896,86 @@ their logs, each on the defects it met.": `npm install -g
 @mermaid-js/mermaid-cli` downloaded Chrome into `~/.cache/puppeteer` inside the
 install call, and the run's report named it as a download on first use.
 
+**The classifier of auto mode can refuse a `gh issue close` a run sends with a
+comment of its own.** Seen in the second session of the short run of 30 October
+2026, the roadmap entry "Short run read off its two logs, the ! after a no and
+the next start.": `start-work` read an install issue at its start, read the tool
+itself with `command -v` and sent `gh issue close` with a comment of its own,
+and Claude Code's classifier refused the command.
+
+**In auto mode no permission prompt comes, and the terminal starts in auto mode
+since Claude Code 2.1.283.** The roadmap entry "The decisions of 12 October
+2026: milestone 3 has not landed with the two closing runs and no run with Go
+follows…" carries it: the decision on a command falls in Claude Code's own
+prompt where one comes, so a text that says ahead of time what to do at a prompt
+meets none in that mode.
+
+**The choice widget returns every chosen answer with its question, and only a
+typed answer holds for the whole call.** Claude Code 2.1.304, the roadmap entry
+"Milestone 3, part 1, the install question, built as the person decided on 20
+October 2026…": two decisions in one submit do not come back as one answer.
+
+**What does not fit a field of the choice widget arrives cut, and what stands
+only in prose before the widget does not arrive.** At the first asking of the
+install question on 29 September 2026 its points arrived cut to their field, the
+roadmap entry "The install question put through the harness's choice widget on
+its first asking…"; the points of question 3 of `setup-project` step 4 that
+stood only in prose arrived in none of three runs, the roadmap entry "The
+install question's points stand in the fields of the harness's choice widget…".
+Measured again for the question field in the roadmap entry "Where the text
+devloop owes the person stands, decided by the person on 17 October 2026…",
+which also says that how a shared call shows at 80 columns is not measured.
+
+**The answer of the PATCH that switches auto-merge on is not the state.**
+Measured on 8 October 2026, the roadmap entry "The open findings on the install
+guard, eight, measured on this machine…": a PATCH with `allow_auto_merge=true`
+on a private repository of an organization on the plan Free answered `false`
+with exit 0. Sent with `-F` and read back, the field read `true` in the second
+closing run of milestone 3, the roadmap entry "The second closing run of
+milestone 3, made on 11 October 2026 in `devloop-test-w` under a record saying
+yes…".
+
+**Where GitHub offers no protection for a branch, the answer of
+`rules/branches/<main branch>` says so, and its status alone does not.**
+Measured on 8 and 9 October 2026 with gh 2.96.0, the roadmap entry "The open
+findings on the install guard, eight, measured on this machine…": `[]` with exit
+0 on a private repository of a personal account, and HTTP 403 "Upgrade to GitHub
+Pro or make this repository public to enable this feature." with exit 1 on a
+private repository of an organization on the plan Free. A 403 also comes from a
+GitHub CLI locked out of an organization.
+
+**An issue and a pull request are different types in GitHub's GraphQL schema,
+and the REST endpoint for issues returns both.** Measured on 31 August 2026, the
+roadmap entry "The stock-take could not see a pull request at all, and that was
+measured on 31 August 2026.": GitHub's live GraphQL schema has `Issue` and
+`PullRequest` as different types, while the REST endpoint mixed them, six of ten
+open entries on `cli/cli` carrying a `pull_request` key; `cli/cli` had 64 open
+pull requests, 25 of them `isDraft: true`; `viewerDidAuthor` read true on an own
+pull request and false on one from `cli/cli`; `cli/cli` 10783 and 11388 returned
+no closing references, 11388's title carrying a bare "#326"; the tasks under
+spec 2 of `devloop-test-l` returned pull requests 7, 11 and 13, all `MERGED`.
+
+**A tool's install can bring a runtime along.** Read off
+`formulae.brew.sh/api/formula/pmd.json` on 5 October 2026, the roadmap entry
+"The status of a check class takes four forms and a guard holds the table to
+them…": `brew install pmd` brings `openjdk`.
+
+**A check on GitHub's standard machines is free of charge on a public repository
+and counts against the account's free minutes on a private one.** GitHub Docs,
+"About billing for GitHub Actions", read on 17 October 2026, the roadmap entry
+"Where the text devloop owes the person stands, decided by the person on 17
+October 2026…". `gh repo view --json visibility`, measured that day with gh
+2.96.0, says which it is: `PUBLIC` on a public repository and `PRIVATE` on a
+private one, exit 0, and exit 1 with the GraphQL message on a name that resolves
+to no repository.
+
+**A `git reset` can fail without saying so and leave a file in the index.** Seen
+on 4 October 2026 in `devloop-test-v`, the roadmap entry "The two runs of
+milestone 3 on 3 and 4 October 2026 under 0.126.0, both with the person there…":
+a `git reset` failed without saying so and left the file in the index as
+intent-to-add. What stands in the index is therefore read afterwards, with `git
+status --short` and `git ls-files --stage`.
+
 ## Who may invoke a skill
 
 Two states, no third.

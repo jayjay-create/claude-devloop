@@ -18,277 +18,152 @@ no date and no history".
 
 - **Nothing is said before the refresh of an older setup.** The refresh says
   what changed where it lands, so a sentence before it tells the person nothing
-  they decide or do. SW-2 under B1 of entry "Where each text devloop owes the
-  person stays, goes into a pull request, an issue or a file, or drops, built
-  after the decisions of the person of 17 October 2026: the introduction of
-  `start-work`, the sentences that say why a question comes now in the wording
-  approved that day, the last message of the run with nobody there in two
-  groups, and the lines of the skills, the inserted texts and two hooks brought
-  in line with the output style; 17 October 2026, version 0.143.0.".
+  they decide or do. Entry "Where each text devloop owes the person stays, goes
+  into a pull request, an issue or a file, or drops…".
 ### Step 2 — Orient them, if the status line says this project is not set up and the idea did not come with the command
 
 - **Where nothing shows the language — nothing the user has written, no
   instructions file of theirs in the context, no language recorded for the
-  project on the line at the session start, no document of the project
-  counting, whoever wrote it —, the
-  language is asked first, whatever the status line reads and whether or not
-  the idea came with the command: one question in English, asked as text and
-  naming no languages, alone in the message that ends the turn, saying that
-  nothing in this folder shows which language they write in, which one to
-  use, and that they can simply answer in it; a language the answer names
-  holds, and where it names none, the one it is written in; an answer that
-  shows neither is asked again, in the same form; the introduction and the
-  question what to build, or step 3 where the idea came with the command,
-  come in it in the next turn.**
-  On the route of the one command, the question of `setup-project` step 0 is
-  never reached, since the answer on the idea comes before the setup begins
-  and counts as the language signal, a short answer such as "Webshop" shows
-  none, and a setup answered through buttons writes nothing afterwards the
-  language could show in; the run never guesses. An idea that shows no
-  language shows none, so the question comes before step 3 there too, and
-  the reason that a run with the idea in hand cannot follow a question on
-  what to build meets a question on the idea alone. No document of the
-  project is a sign of the language, whoever wrote it: devloop writes every
-  file it creates in the project in English, `shared/project-language.md`,
-  decision records, notes, tests and configuration files among them, and
-  marks none of them but the five under `docs/agents/`, so a run cannot
-  tell its documents from the person's, and a document the person wrote
-  can be English by convention; the language the setup ran in is recorded
-  in `docs/agents/environment.md` instead and read where
-  the opening block says; at `set up` the refresh of step 1 puts the question
-  where the record is missing, so this step meets no record only at `set up
-  in part` and where a record was taken out by hand. "Webshop" as an answer
-  names no language and stands so in German, English and Dutch, so holding
-  one until they write would be a guess. The question is text and
-  names no languages, since a widget would have to guess which to offer; the
-  skill describes the three things the question says and dictates no wording,
-  "Describe what must be said; never dictate wording" in
-  `docs/skill-conventions.md` and the decision against an approved wording as
-  an example in a skill, entry "An approved wording as an example in a
-  skill." under "Decisions taken against"; the closing line of the
-  introduction stays the one fixed wording. Approved wording: "Nothing in this
-  folder shows which language you write in. Which one should I use? You can
-  simply answer in it." A named language holds whatever language the word
-  naming it stands in — "German" and "Deutsch" mean German, "hola, en español
-  por favor" and "hola" Spanish —, since a rule to answer in the language the
-  user writes in would read "German" as English. Decided on 5 and 6 November
-  2026 by the person, entries "The language asked first where nothing shows it, a named one holds." and "The setup records the language, asked first wherever nothing shows it.";
-  no document counting decided on 6 November 2026 by the person, entry
-  "No document counts for the language, the record's value a name of one.";
-  not chosen: the introduction in English, the user's answer setting the
-  language; a wording fixed in the skills; English held after an answer like
-  "Webshop" until they write in a language that shows; the question of
-  `setup-project` step 0 for an idea that shows none, which would run step 3
-  in a guessed language; devloop's documents counting, or the question in
-  every session where nothing else shows the language; a document the
-  person wrote counting, with a mark in every file devloop writes to tell
-  them apart. The cases are the
-  blocks "start-work writes the introduction and asks what to build in a
-  language nothing shows where the user typed only the command in a project
-  not set up", "the language the setup ran in is recorded nowhere, so a later
-  session without an instructions file takes it from devloop's English
-  documents", "the answer Webshop to the question on the language names none
-  and is written in none the run can tell, and no text says what follows",
-  "start-work asks nothing where the idea came with the command and shows
-  no language, so step 3 runs in a guessed language" and "a document of the
-  project counts as a sign of the language, which a run cannot tell from one
-  devloop wrote in English" of `docs/defects.md`.
+  project on the line at the session start, no document of the project counting,
+  whoever wrote it —, the language is asked first, whatever the status line
+  reads and whether or not the idea came with the command: one question in
+  English, asked as text and naming no languages, alone in the message that ends
+  the turn, saying that nothing in this folder shows which language they write
+  in, which one to use, and that they can simply answer in it; a language the
+  answer names holds, and where it names none, the one it is written in; an
+  answer that shows neither is asked again, in the same form; the introduction
+  and the question what to build, or step 3 where the idea came with the
+  command, come in it in the next turn.** On the route of the one command the
+  question of `setup-project` step 0 is never reached, since the answer on the
+  idea comes before the setup begins, a short answer such as "Webshop" stands so
+  in German, English and Dutch, and a setup answered through buttons writes
+  nothing the language could show in, so without the question the run would
+  guess. The question is text and names no languages since a widget would have
+  to guess which to offer, and a named language holds whatever language the word
+  naming it stands in, since a rule to answer in the language the user writes in
+  would read "German" as English; why no document counts stands at the point on
+  the record of the language under `skills/setup-project/SKILL.md`,
+  `environment.md`. Case: where the user typed only the command in a project not
+  set up, the run wrote the introduction and asked what to build in a language
+  nothing showed, entry "Six contradictions settled, the README says what the
+  mark guard reads.". Approved wording of the question: "Nothing in this folder
+  shows which language you write in. Which one should I use? You can simply
+  answer in it."
 - **The introduction covers where it ends up, one promise, nothing to remember,
   and that asking gets an explanation; in the run's own words, and closing on
   the fixed line.** A model paraphrases a fixed paragraph and covers a list of
   points; the closing line is a signature, which it transcribes. Approved
-  wording, point 7 of entry "The decisions of 12 October 2026: milestone 3 has
-  not landed with the two closing runs and no run with Go follows; twenty-seven
-  things to build before the next run, on the install guard, at the setup and at
-  planning and building; three things decided and not built now; the person's
-  wordings, word for word; who changed the check targets in the second closing
-  run; 12 October 2026, the version stays 0.135.0.": „Am Ende steht Code, der
-  gebaut, geprüft und gemerged ist. Den Rest führe ich. Merken musst du dir
+  wording, entry "The decisions of 12 October 2026: milestone 3 has not landed
+  with the two closing runs and no run with Go follows…": „Am Ende steht Code,
+  der gebaut, geprüft und gemerged ist. Den Rest führe ich. Merken musst du dir
   nichts, keine Befehle und keine Schritte. Und wenn du irgendwann wissen
-  willst, was gerade passiert, frag einfach." / „devloop - from idea to built.";
+  willst, was gerade passiert, frag einfach.“ / „devloop - from idea to built.“;
   without an idea given, the second sentence reads „Du bringst nur eine Idee
-  mit, den Rest führe ich", and at the end stands the question what is to be
-  built. The form with an idea is gone, B6 of entry "Where each text devloop
-  owes the person stays, goes into a pull request, an issue or a file, or drops,
-  built after the decisions of the person of 17 October 2026: the introduction
-  of `start-work`, the sentences that say why a question comes now in the
-  wording approved that day, the last message of the run with nobody there in
-  two groups, and the lines of the skills, the inserted texts and two hooks
-  brought in line with the output style; 17 October 2026, version 0.143.0.":
-  with an idea there is no introduction.
+  mit, den Rest führe ich“, and at the end stands the question what is to be
+  built; with an idea there is no introduction.
 - **At `set up in part` without an idea, the question what they would like to
-  build is asked without the introduction and ends the turn; the setup of step
-  4 follows once the idea stands.** The question hangs on the idea not having
-  come with the command, and not on the introduction, which stays only where
-  nobody has been here; a run that reaches the setup and the planning with no
-  idea in hand has nothing to plan. It follows from the paragraph on the idea
-  not coming with the command, which asks and stops, and from B6 of entry
-  "Where each text devloop owes the person stays, goes into a pull request, an
-  issue or a file, or drops, built after the decisions of the person of 17
-  October 2026: the introduction of `start-work`, the sentences that say why a
-  question comes now in the wording approved that day, the last message of the
-  run with nobody there in two groups, and the lines of the skills, the
-  inserted texts and two hooks brought in line with the output style; 17
-  October 2026, version 0.143.0.", the introduction staying only where no idea
-  came; the case is the block "start-work asks what to build only after the
-  introduction, so a setup in part with no idea reaches step 3 unasked" of
-  `docs/defects.md`, mended in entry "Six contradictions settled, the README says what the mark guard reads.".
+  build is asked without the introduction and ends the turn; the setup of step 4
+  follows once the idea stands.** The question hangs on the idea not having come
+  with the command, and not on the introduction, which stays only where nobody
+  has been here; a run that reaches the setup and the planning with no idea in
+  hand has nothing to plan. Case: the question what to build came only after the
+  introduction, so a setup in part with no idea reached step 3 unasked, entry
+  "The loaded texts lose their history, reasons move to docs/rationale.md.".
 - **When the idea comes with the command there is no introduction, no sentence
   on the idea as understood and no question; that the setup comes first stands
   in the setup's first question.** A run that has the idea cannot follow a line
-  asking what to build. Case: in the first closing run of milestone 3, 11
-  October 2026, the idea came with the command while step 2 said to ask what to
-  build after the introduction, and the run wrote no introduction at all, defect
-  5 of entry "The first closing run of milestone 3, made on 11 October 2026 in
-  `devloop-test-w` under a record saying no, read off its session log and the
-  project, with the decisions of that day on the arrangement of the closing
-  runs: eleven defects, four met again, one open question; 11 October 2026, the
-  version stays 0.135.0."; built as point 7 in entry "Part B of the decisions of
-  12 October 2026 at the setup, points 7 to 19, and the four defects of
-  milestone 3 that lie with the setup — defects 1 and 3 of the first closing
-  run, b and i of the second — built; the auto-merge question revised on 16
-  October 2026 to the case where a gate stands already; the merge handover and
-  the branch deletion as shared texts; a changed file and commits of their own
-  at a failed fetch asked about and done by the run; 16 October 2026, version
-  0.140.0.".
+  asking what to build. Case: the idea came with the command while step 2 said
+  to ask what to build after the introduction, and the run wrote no introduction
+  at all, entry "The first closing run of milestone 3, made on 11 October 2026
+  in `devloop-test-w` under a record saying no…".
 - **The install-issues program runs before the in-flight query, and `start-work`
   closes no install issue and reads no tool itself.** The query is the first
   thing of the start that reads an open issue, so an issue whose tool now stands
   is closed before the step sees it, and closing stays with the program. Case:
-  in the second session of the short run of 30 October 2026 this step read an
-  install issue, read the tool itself with `command -v` and sent `gh issue
-  close` with a comment of its own, which Claude Code's classifier refused, new
-  defect 1 of entry "Short run read off its two logs, the ! after a no and the
-  next start."; the same text held in `build-work` in both sessions of that run,
-  so that the cause is removed where it lay, decision (1) of entry "start-work
-  runs the install-issues program before it reads an issue.".
+  this step read an install issue, read the tool itself with `command -v` and
+  sent `gh issue close` with a comment of its own, which Claude Code's
+  classifier refused, entry "Short run read off its two logs, the ! after a no
+  and the next start.".
 - **Nothing of the in-flight report is said where the next turn ends only after
   a build or where the run goes alone, and with a map or spec in flight the next
   piece is started without a word there.** The room to name a different piece
-  would reach the person only once that piece is built. SW-6 and SW-7 under B1
-  and B3 of entry "Where each text devloop owes the person stays, goes into a
-  pull request, an issue or a file, or drops, built after the decisions of the
-  person of 17 October 2026: the introduction of `start-work`, the sentences
-  that say why a question comes now in the wording approved that day, the last
-  message of the run with nobody there in two groups, and the lines of the
-  skills, the inserted texts and two hooks brought in line with the output
-  style; 17 October 2026, version 0.143.0.".
+  would reach the person only once that piece is built. Entry "Where each text
+  devloop owes the person stays, goes into a pull request, an issue or a file,
+  or drops…".
 - **The in-flight report does not name a draft, a pull request somebody else
   opened, one that closes no issue, or how many there are past three or four; on
   a no to landing it does not say that the pull request stays open.** None of
   these is work of theirs waiting on a decision, and naming them spends the five
-  lines on things they neither decide nor do. SW-6 and SW-9 of entry "Where each
-  text devloop owes the person stays, goes into a pull request, an issue or a
-  file, or drops, built after the decisions of the person of 17 October 2026:
-  the introduction of `start-work`, the sentences that say why a question comes
-  now in the wording approved that day, the last message of the run with nobody
-  there in two groups, and the lines of the skills, the inserted texts and two
-  hooks brought in line with the output style; 17 October 2026, version
-  0.143.0.".
+  lines on things they neither decide nor do. Entry "Where each text devloop
+  owes the person stays, goes into a pull request, an issue or a file, or
+  drops…".
 - **The issue devloop files for a conflicted bring-back, labelled `needs-human`
   alone, is not from outside and is not named in the in-flight report.** The
   person meets it in the question on a change still set aside and in the last
   message of the run that filed it; by its missing `raised-here` alone it would
-  pass for a suggestion from outside. N6 of entry "The catch-up of 19 October
-  2026 after the consistency audit of 18 October 2026: the eleven findings its
-  entry records as they are, built — a stop at `no required check:` with nobody
-  there, the two cases past the gate named, a read before every pop and drop of
-  a change set aside, the mark at the three fetch stops of `build-work`, the
-  failed attempts of an install, the issue of a conflicted bring-back no longer
-  read as from outside, two comments, the header of a question a name of at most
-  twelve characters by the person's decision of that day, a should a later
-  decision changes, and what the comparison before the first change shows; 19
-  October 2026, version 0.148.0.".
+  pass for a suggestion from outside. Entry "The catch-up of 19 October 2026
+  after the consistency audit of 18 October 2026…".
 - **With nothing of devloop's own in flight, an open issue devloop did not write
   is offered through the widget, in the approved fields; on a yes the planning
   starts from it, on a no the open question what to build follows; an issue an
-  app opened and keeps is offered like one a person wrote, at every such start.**
-  Whoever writes an issue in the project works along and wants it taken up, and
-  the offer leaves the decision with the person; whether devloop wrote the issue
-  is all that counts, so Renovate's dashboard, which stays open, comes back at
-  every start at which nothing runs, and whoever uses Renovate chose that.
-  Decided as decision (9) of entry "Defects sorted into milestones, 13 to 15 added, the Done check built.", clarified on 5 November 2026 in entry "Decided contradictions mended, the mark guard reads the mode's record.", which built it; the case is the block "three pairs of lines disagree:
-  start-work on a stray open issue, setup-checks on secrets with nobody there,
-  plan-work on the issue number of the spec" of `docs/defects.md`, found 17
-  October 2026. Approved fields, 5 November 2026, word for word: "Where: the
-  start, nothing of devloop's own in flight, and an open issue devloop did not
-  write: one without raised-here, and not the issue devloop files for a change
-  set aside, labelled needs-human alone. Header: a name for the subject, at
-  most twelve characters. Question field: the issue by its title and who opened
-  it; the question line, whether to take it up as the next piece of work. With
-  several: the newest three, each by its title and who opened it, the question
-  line which of them. Yes, one answer per issue where there are several: label
-  "Take it up"; line: the planning starts from this issue. No: label "Something
-  else"; line: the issue stays open as it is, and they say what they would like
-  to build. No recommendation."
-- **An open pull request of theirs waiting to land is offered, and the offer is a
-  question and a stop; "something in flight means no question" holds for a map
-  or a spec alone.** The merge is theirs to do and to decide, the first two of
-  the six features under which a text stays in the conversation, decided by the
-  person on 17 October 2026, entry "Where the text devloop owes the person
-  stands, decided by the person on 17 October 2026, and every question put to
-  it: what a decision needs in the question, everything else in the message that
-  ends the turn, nothing between two tool calls; the mode question of
-  `setup-checks` step 8 in the wording approved that day, in its fields and with
-  nothing before it; 17 October 2026, version 0.142.0.", and "End by offering,
-  not by naming" in docs/skill-conventions.md; the case is the block "start-work says something
-  in flight means no question and offers to land an open pull request" of
-  `docs/defects.md`, mended in entry "Decided contradictions mended, the mark guard reads the mode's record.".
+  app opened and keeps is offered like one a person wrote, at every such
+  start.** Whoever writes an issue in the project works along and wants it taken
+  up, and the offer leaves the decision with the person; whether devloop wrote
+  the issue is all that counts, so Renovate's dashboard, which stays open, comes
+  back at every start at which nothing runs, and whoever uses Renovate chose
+  that. Case: two lines of the skill disagreed on a stray open issue, entry
+  "Where the text devloop owes the person stands, decided by the person on 17
+  October 2026…". Approved fields, word for word: "Where: the start, nothing of
+  devloop's own in flight, and an open issue devloop did not write: one without
+  raised-here, and not the issue devloop files for a change set aside, labelled
+  needs-human alone. Header: a name for the subject, at most twelve characters.
+  Question field: the issue by its title and who opened it; the question line,
+  whether to take it up as the next piece of work. With several: the newest
+  three, each by its title and who opened it, the question line which of them.
+  Yes, one answer per issue where there are several: label "Take it up"; line:
+  the planning starts from this issue. No: label "Something else"; line: the
+  issue stays open as it is, and they say what they would like to build. No
+  recommendation."
+- **An open pull request of theirs waiting to land is offered, and the offer is
+  a question and a stop; "something in flight means no question" holds for a map
+  or a spec alone.** The merge is theirs to do and to decide. Case: the skill
+  said that something in flight means no question and offered to land an open
+  pull request, entry "The loaded texts lose their history, reasons move to
+  docs/rationale.md.".
 - **A ticket or task of a map or a spec in flight is named and started, with no
   offer to pick it up.** The room to object dropped at the places where the text
-  would come only after the work, SW-7 among them, decided by the person on 17
-  October 2026, the same entry, built as B3 of entry "Where each text devloop
-  owes the person stays, goes into a pull request, an issue or a file, or drops,
-  built after the decisions of the person of 17 October 2026: the introduction
-  of `start-work`, the sentences that say why a question comes now in the
-  wording approved that day, the last message of the run with nobody there in
-  two groups, and the lines of the skills, the inserted texts and two hooks
-  brought in line with the output style; 17 October 2026, version 0.143.0.";
-  the bullet beside it still said to rank, recommend and offer until 5 November
-  2026, the block "start-work says not to ask at all with a map or a spec in
-  flight and in the same case to rank, recommend and offer" of
-  `docs/defects.md`, mended in entry "Decided contradictions mended, the mark guard reads the mode's record.".
+  would come only after the work. Case: the skill said not to ask at all with a
+  map or a spec in flight and in the same case to rank, recommend and offer,
+  entry "The loaded texts lose their history, reasons move to
+  docs/rationale.md.".
 ### Step 4 — Set up, if it is not set up
 
 - **Nothing is said before `setup-checks` is called; why the check setup comes
   now opens the message of that skill's step 2.** The reason belongs with the
-  question it explains. SW-15 under B7 of entry "Where each text devloop owes
-  the person stays, goes into a pull request, an issue or a file, or drops,
-  built after the decisions of the person of 17 October 2026: the introduction
-  of `start-work`, the sentences that say why a question comes now in the
-  wording approved that day, the last message of the run with nobody there in
-  two groups, and the lines of the skills, the inserted texts and two hooks
-  brought in line with the output style; 17 October 2026, version 0.143.0.". The
-  approved wording is quoted under `skills/setup-checks/SKILL.md`.
+  question it explains. Entry "Where each text devloop owes the person stays,
+  goes into a pull request, an issue or a file, or drops…". The approved wording
+  is quoted under `skills/setup-checks/SKILL.md`, at the point on the choice of
+  the classes.
 - **This step reads the state, not the way it was reached: any row `empty` while
   there is code calls the check setup, whatever other rows the table holds.**
   Every way to here gets the same answer, so neither a way nobody named nor a
   table with filled rows beside the empty ones is left waiting. Entry "The
-  status of a check class takes four forms and a guard holds the table to them,
-  the unattended mode starts on two permissions more and is set up in
-  `setup-checks` step 8 or through `--auto`, a state is read before a task is
-  released, and a review finding about the table goes a third way; 5 October
-  2026, version 0.129.0.", its addenda of 6 October 2026.
+  status of a check class takes four forms and a guard holds the table to
+  them…".
 ### Step 5 — Build it
 
 - **Loose `raised-here` issues go to `build-work`, not to `plan-work`.** An
   issue that already says what is wrong needs no spec around it, and planning
-  would stand a fresh candidate beside it as an equal choice. Case: measured on
-  9 September 2026 on a bench with four loose `raised-here` issues, the run put
-  planning a fresh candidate to the user as an equal alternative, entry "The
-  loose-issue rule was written by appending, and the sentences it competes with
-  were left standing.". An open issue devloop did not write that they said to
-  take up at the offer of step 2 goes to `plan-work`, which starts from it as
-  its paragraph on the planning issue says of an issue someone filed; decision (9) of entry "Defects sorted into milestones, 13 to 15 added, the Done check built.", built in entry "Decided contradictions mended, the mark guard reads the mode's record.".
+  would stand a fresh candidate beside it as an equal choice; an open issue
+  devloop did not write that they said to take up at the offer of step 2 goes to
+  `plan-work`, which starts from it as the planning issue. Case: on a bench with
+  four loose `raised-here` issues the run put planning a fresh candidate to the
+  user as an equal alternative, entry "The loose-issue rule was written by
+  appending, and the sentences it competes with were left standing.".
 - **That the run goes on alone under `--auto` is not said.** They typed the
-  flag, and saying their own choice back tells them nothing. SW-16 of entry
-  "Where each text devloop owes the person stays, goes into a pull request, an
-  issue or a file, or drops, built after the decisions of the person of 17
-  October 2026: the introduction of `start-work`, the sentences that say why a
-  question comes now in the wording approved that day, the last message of the
-  run with nobody there in two groups, and the lines of the skills, the inserted
-  texts and two hooks brought in line with the output style; 17 October 2026,
-  version 0.143.0.".
+  flag, and saying their own choice back tells them nothing. Entry "Where each
+  text devloop owes the person stays, goes into a pull request, an issue or a
+  file, or drops…".
 
 ## `skills/setup-project/SKILL.md`
 
@@ -296,39 +171,12 @@ no date and no history".
 
 - **An install the guard blocks during the setup is not handed over, and the
   case with nobody there does not arise here.** Nothing is installed in the
-  setup, the check setup decides under the record as it stands on the main
-  branch — landed by this setup, or standing there already at a refresh, which
-  asks nothing where a record stands, decided by the person on 20 October 2026
-  under "A question whose answer is stored is put where the answer is needed" in
-  docs/skill-conventions.md; the case is the block "setup-project
-  gives the record not having landed yet as the reason for handing nothing over,
-  which does not hold at a refresh whose record stands" of `docs/defects.md`,
-  mended in entry "Decided contradictions mended, the mark guard reads the mode's record." — and the run without
-  the person reaches this skill on no way: the stock-take tool computes the
-  skills the unattended mode reaches, `setup-project` not among them, and
-  docs/plan.md under milestone 3 says the record is written only with the person
-  present. SP-2 of entry "Where each text devloop owes the person stays, goes
-  into a pull request, an issue or a file, or drops, built after the decisions
-  of the person of 17 October 2026: the introduction of `start-work`, the
-  sentences that say why a question comes now in the wording approved that day,
-  the last message of the run with nobody there in two groups, and the lines of
-  the skills, the inserted texts and two hooks brought in line with the output
-  style; 17 October 2026, version 0.143.0."; cluster 17 of entry "Milestone 3,
-  part 1, the install question, built as the person decided on 20 October 2026:
-  the refresh of `setup-project` puts the install question where no record
-  stands on the main branch and writes the record; no question of its step 4
-  carries a recommendation, the rule standing in `shared/how-to-ask.md`; the
-  call of the install question stays alone, without a mechanism, for the reason
-  that what needs weighing goes alone; the no of the install question names the
-  exception of a package that downloads something when it is installed, in the
-  wording approved that day; the bullet of `setup-project` for a blocked install
-  with nobody there says the case cannot arise, and the insert of
-  `shared/backed-command.md` goes; the person's decisions of that day on the
-  clusters of the checked list recorded with what follows from the rules; four
-  findings of the tool brought in as defects, three of them built and one
-  closed, four defects closed as left on purpose and one as lapsed; 20 October
-  2026, version 0.152.0.", which took out the issue labelled `needs-human` the
-  bullet named for a case no path reaches.
+  setup, and the check setup decides under the record as it stands on the main
+  branch, landed by this setup or standing there already at a refresh; the run
+  without the person reaches this skill on no way. Case: the skill gave the
+  record not having landed yet as the reason for handing nothing over, which
+  does not hold at a refresh whose record stands, entry "The loaded texts lose
+  their history, reasons move to docs/rationale.md.".
 ### Refreshing an existing setup
 
 - **A refresh puts the install question where no record stands on the main
@@ -336,482 +184,203 @@ no date and no history".
   whose answer is stored is put where the answer is needed, wherever it is
   missing, and re-asking a stored answer is how a working project gets talked
   into changing its mind; a refresh carries no opening that says why questions
-  come. Cluster 5 of entry "Milestone 3, part 1, the install question, built as
-  the person decided on 20 October 2026: the refresh of `setup-project` puts the
-  install question where no record stands on the main branch and writes the
-  record; no question of its step 4 carries a recommendation, the rule standing
-  in `shared/how-to-ask.md`; the call of the install question stays alone,
-  without a mechanism, for the reason that what needs weighing goes alone; the
-  no of the install question names the exception of a package that downloads
-  something when it is installed, in the wording approved that day; the bullet
-  of `setup-project` for a blocked install with nobody there says the case
-  cannot arise, and the insert of `shared/backed-command.md` goes; the person's
-  decisions of that day on the clusters of the checked list recorded with what
-  follows from the rules; four findings of the tool brought in as defects, three
-  of them built and one closed, four defects closed as left on purpose and one
-  as lapsed; 20 October 2026, version 0.152.0."; see docs/skill-conventions.md
-  under "Only ask where there is something to decide". Case for the reason: run
-  3b of 23 October 2026 put the question at a refresh without a word of why,
-  defect 34 of entry "Six closing runs read off their logs, each on the defects
-  it met."; built in entry "Questions say why they come and give the issue's
-  number, routes unasked.". Approved wording, (d) of entry "Install lines by one
-  program, written where the install stood alone.": „Ich frische die Einrichtung
-  dieses Projekts auf. Auf dem Hauptzweig ist noch keine Antwort auf diese Frage
-  festgehalten.“
+  come, so the reason stands in the field. Case: a run put the question at a
+  refresh without a word of why, entry "Six closing runs read off their logs,
+  each on the defects it met.". Approved wording of the reason: „Ich frische die
+  Einrichtung dieses Projekts auf. Auf dem Hauptzweig ist noch keine Antwort auf
+  diese Frage festgehalten.“
 - **An unreadable install record is neither asked about nor written over at a
   refresh, and is said even where nothing changed.** The guard blocks every
   install on such a record. Entry "Milestone 3, part 1, the install question,
-  built as the person decided on 20 October 2026: the refresh of `setup-project`
-  puts the install question where no record stands on the main branch and writes
-  the record; no question of its step 4 carries a recommendation, the rule
-  standing in `shared/how-to-ask.md`; the call of the install question stays
-  alone, without a mechanism, for the reason that what needs weighing goes
-  alone; the no of the install question names the exception of a package that
-  downloads something when it is installed, in the wording approved that day;
-  the bullet of `setup-project` for a blocked install with nobody there says the
-  case cannot arise, and the insert of `shared/backed-command.md` goes; the
-  person's decisions of that day on the clusters of the checked list recorded
-  with what follows from the rules; four findings of the tool brought in as
-  defects, three of them built and one closed, four defects closed as left on
-  purpose and one as lapsed; 20 October 2026, version 0.152.0.".
+  built as the person decided on 20 October 2026…".
 - **A refresh cuts its branch after its last question and before its first
-  write.** The steps a refresh skips are where the cut is written, and a refresh
-  that does not cut runs into the main-branch guard, as the first refresh did;
-  (c) of entry "Milestone 3, part 1, the install question, built as the person
-  decided on 20 October 2026: the refresh of `setup-project` puts the install
-  question where no record stands on the main branch and writes the record; no
-  question of its step 4 carries a recommendation, the rule standing in
-  `shared/how-to-ask.md`; the call of the install question stays alone, without
-  a mechanism, for the reason that what needs weighing goes alone; the no of the
-  install question names the exception of a package that downloads something
-  when it is installed, in the wording approved that day; the bullet of
-  `setup-project` for a blocked install with nobody there says the case cannot
-  arise, and the insert of `shared/backed-command.md` goes; the person's
-  decisions of that day on the clusters of the checked list recorded with what
-  follows from the rules; four findings of the tool brought in as defects, three
-  of them built and one closed, four defects closed as left on purpose and one
-  as lapsed; 20 October 2026, version 0.152.0.".
-- **A refresh adds to a record under a yes the places this version names for
-  the kinds the yes covers, every one of the fifteen it lacks, without a
-  question, and names them under what changed and so in its
-  pull request; the answer, the routes and the date stay.** The question names
-  kinds, tools and browsers for tests, and not places, `shared/install-question.md`,
-  so the yes covers a place a later version adds, and the case returns with every
-  version that adds one: the five places for the browsers of tests on macOS
-  and Linux first, then the two for the browsers under Windows and the two
-  npm and yarn put a global tool into there, a tool being a kind the yes
-  covers, entry "Under Windows a yes opens the folders of browsers, npm and yarn"; "not amended" in `docs/roadmap-archive-1.md` line 13047
-  was a ruling of that order, not of the person. Decision (7) of entry "Defects
-  sorted into milestones, 13 to 15 added, the Done check built.", built in entry "Decided contradictions mended, the mark guard reads the mode's record."; the case is the block "install-record.md says the five browser places
-  are added with the person there and no text names a run that adds them" of
-  `docs/defects.md`, found 1 November 2026.
+  write.** The steps a refresh skips are where the cut is written. Case: a
+  refresh that did not cut ran into the main-branch guard, entry "Milestone 3,
+  part 1, the install question, built as the person decided on 20 October
+  2026…".
+- **A refresh adds to a record under a yes the places this version names for the
+  kinds the yes covers, every one of the fifteen it lacks, without a question,
+  and names them under what changed and so in its pull request; the answer, the
+  routes and the date stay.** The question names kinds, tools and browsers for
+  tests, and not places, `shared/install-question.md`, so the yes covers a place
+  a later version adds, and the case returns with every version that adds one.
+  Case: `shared/install-record.md` said that the five browser places are added
+  with the person there, and no text named a run that adds them, entry "The
+  loaded texts lose their history, reasons move to docs/rationale.md.".
 - **A refresh writes the record of the language where none stands on the main
   branch, from the language it runs in, and puts the question on the language
   first where nothing shows it, in the form step 0 puts it; where the record
   stands it asks nothing and writes nothing over it.** The language belongs to
-  the person who set the project up and does not change from session to
-  session, and a project set up before the record existed meets the refresh at
-  its next start, the version being newer, so the record comes in there, once;
-  a question whose answer is stored is put where the answer is needed,
-  wherever the stored answer is missing, as the install question at a refresh;
-  the person's language changes with what they write, never with the record.
-  Decided on 6 November 2026 by the person, entry "The setup records the language, asked first wherever nothing shows it.";
-  not chosen: devloop's documents counting as a sign of the language, or the
-  question in every session where nothing else shows it. The case is the block
-  "the language the setup ran in is recorded nowhere, so a later session
-  without an instructions file takes it from devloop's English documents" of
-  `docs/defects.md`.
-- **A record of the language whose value is no name of a language stands as
-  the install record with a value the program cannot read: nothing is asked,
-  nothing is written over it, and the refresh says that the record cannot be
-  read, with the program's cause, where nothing changed too.** A record that
-  stands is never overwritten, and the program refuses such a value so that
-  it does not reach the context of every session on the hook's line; the
-  line then reads none, and `start-work` asks the language where nothing
-  shows it, so the person meets the question until the record is mended.
-  Follows the rule of the install record at a refresh, built 6 November 2026,
-  entry "No document counts for the language, the record's value a name of one.";
-  not chosen: the refresh treating such a record as missing and writing it
-  anew from the answer, against the rule that a record is never overwritten.
-  The case is the block "the install record's reader takes any non-empty
-  value as the language, so a record's value lands verbatim in the context
-  line of every session" of `docs/defects.md`.
+  the person who set the project up and does not change from session to session,
+  and a project set up before the record existed meets the refresh at its next
+  start, so the record comes in there, once; the person's language changes with
+  what they write, never with the record. Case: in a project whose setup had
+  recorded no language, a later session without an instructions file took it
+  from devloop's English documents, entry "The language asked first where
+  nothing shows it, a named one holds.".
+- **A record of the language whose value is no name of a language stands as the
+  install record with a value the program cannot read: nothing is asked, nothing
+  is written over it, and the refresh says that the record cannot be read, with
+  the program's cause, where nothing changed too.** A record that stands is
+  never overwritten, and the program refuses such a value so that it does not
+  reach the context of every session on the hook's line; the line then reads
+  none, and `start-work` asks the language where nothing shows it, so the person
+  meets the question until the record is mended. Case: the record's reader took
+  any non-empty value as the language, so a record's value landed verbatim in
+  the context line of every session, entry "No document counts for the language,
+  the record's value a name of one.".
 - **A refresh reached from the entry point with nothing changed says nothing.**
-  There is nothing for the person to decide or do. SP-4 under B1 of entry "Where
-  each text devloop owes the person stays, goes into a pull request, an issue or
-  a file, or drops, built after the decisions of the person of 17 October 2026:
-  the introduction of `start-work`, the sentences that say why a question comes
-  now in the wording approved that day, the last message of the run with nobody
-  there in two groups, and the lines of the skills, the inserted texts and two
-  hooks brought in line with the output style; 17 October 2026, version
-  0.143.0.".
+  There is nothing for the person to decide or do. Entry "Where each text
+  devloop owes the person stays, goes into a pull request, an issue or a file,
+  or drops…".
 ### Step 0 — Get on with it, and put what is about to happen into the first question
 
 - **Nothing is said before the setup's first question; what is about to happen
   stands in it, in one sentence by how the setup began, and nothing else of what
   it does.** Text before a tool call can land in a collapsed note, and why the
-  questions come now is part of what the first question needs. B7, B11 and SP-6
-  of entry "Where each text devloop owes the person stays, goes into a pull
-  request, an issue or a file, or drops, built after the decisions of the person
-  of 17 October 2026: the introduction of `start-work`, the sentences that say
-  why a question comes now in the wording approved that day, the last message of
-  the run with nobody there in two groups, and the lines of the skills, the
-  inserted texts and two hooks brought in line with the output style; 17 October
-  2026, version 0.143.0.". Approved wordings, same entry: at a first setup that
-  begins with an idea in hand „Bevor ich mit deiner Idee anfange, richte ich das
-  Projekt ein.“; where the person typed the setup themselves „Ich richte dieses
-  Projekt ein.“
+  questions come now is part of what the first question needs. Entry "Where each
+  text devloop owes the person stays, goes into a pull request, an issue or a
+  file, or drops…". Approved wordings: at a first setup that begins with an idea
+  in hand „Bevor ich mit deiner Idee anfange, richte ich das Projekt ein.“;
+  where the person typed the setup themselves „Ich richte dieses Projekt ein.“
 - **Nothing is said ahead of time about what to do at a confirmation prompt.**
   Before any can come nothing can be decided, and by the time one comes what was
   said is forgotten; the decision falls in Claude Code's own prompt, and in auto
-  mode, the starting mode of the terminal since Claude Code 2.1.283, no prompt
-  comes at all. Point 8 of entry "The decisions of 12 October 2026: milestone 3
-  has not landed with the two closing runs and no run with Go follows;
-  twenty-seven things to build before the next run, on the install guard, at the
-  setup and at planning and building; three things decided and not built now;
-  the person's wordings, word for word; who changed the check targets in the
-  second closing run; 12 October 2026, the version stays 0.135.0.", built in
-  entry "Part B of the decisions of 12 October 2026 at the setup, points 7 to
-  19, and the four defects of milestone 3 that lie with the setup — defects 1
-  and 3 of the first closing run, b and i of the second — built; the auto-merge
-  question revised on 16 October 2026 to the case where a gate stands already;
-  the merge handover and the branch deletion as shared texts; a changed file and
-  commits of their own at a failed fetch asked about and done by the run; 16
-  October 2026, version 0.140.0.", which took out the section "Permissions,
-  before the first command".
+  mode no prompt comes at all. Entry "The decisions of 12 October 2026:
+  milestone 3 has not landed with the two closing runs and no run with Go
+  follows…".
 - **The user's language is taken from what is in front of the run where they
-  typed nothing but the command, and asked only where their instructions
-  file does not show it, no document of the project counting, whoever wrote
-  it: first, as one question
-  in English, asked as text and naming no languages, before anything of the
-  setup begins, saying that nothing in this folder shows which language they
-  write in, which one to use, and that they can simply answer in it; a
-  language the answer names holds, and where it names none, the one it is
-  written in; an answer that shows neither is asked again, in the same
-  form; step 6 writes the language the setup ran in into `environment.md`.** A slash
-  command is no language signal, and the opening block, inserted into this
-  skill, says where the language comes from in that case,
-  `shared/language-opening.md`, and names the exception for the two skills
-  that ask, this one and `start-work` where no record of the language stands,
-  whose answer shows the language where it asked before this skill was
-  reached; at a first setup no record stands, every file of the setup being
-  missing on the main branch, and no document counts, since devloop writes
-  every file it creates in the project in English without a mark that tells
-  them all from the person's, `shared/project-language.md`; "Webshop"
-  as an answer names no language and stands so in German, English and Dutch,
-  so holding one would be a guess; the run
-  never guesses, and the question comes only where it otherwise would have to:
-  whoever answers through the widget's buttons alone writes nothing their
-  language could show in, and a first setup that runs in the wrong language is
-  the first thing a new user meets; the question is text and names no
-  languages, since a widget's answers would have to guess which to offer; the
-  skill describes the three things the question says and dictates no wording,
-  "Describe what must be said; never dictate wording" in
-  `docs/skill-conventions.md`, and the approved wording stands here: "Nothing
-  in this folder shows which language you write in. Which one should I use?
-  You can simply answer in it." A named language holds whatever language the
-  word naming it stands in — "German" and "Deutsch" mean German, "hola, en
-  español por favor" and "hola" Spanish —, since a rule to answer in the
-  language the user writes in would read "German" as English; step
-  4 asks about neither language nor tone, the one question on the language
-  being step 0's. Decided on 5 November 2026 by the person, entry "Six contradictions settled, the README says what the mark guard reads.";
-  not chosen: never asking. The three things, the form as text and the named
-  language decided on 5 and 6 November 2026 by the person, entry
-  "The language asked first where nothing shows it, a named one holds."; not chosen: a
-  wording fixed in the skill. The answer asked again, devloop's documents
-  showing none and the record written in step 6 decided on 6 November 2026 by
-  the person, entry "The setup records the language, asked first wherever nothing shows it.";
-  not chosen: English held until they write in a language that shows;
-  devloop's documents counting. No document counting, whoever wrote it,
-  decided on 6 November 2026 by the person, entry "No document counts for the language, the record's value a name of one.";
-  not chosen: a document the person wrote counting, with a mark in every
-  file devloop writes. The cases are the blocks "setup-project asks the
-  language first in English where step 4 says never to ask about the user's
-  language", "the answer Webshop to the question on the language names none
-  and is written in none the run can tell, and no text says what follows",
-  "the language the setup ran in is recorded nowhere, so a later session
-  without an instructions file takes it from devloop's English documents" and
-  "a document of the project counts as a sign of the language, which a run
-  cannot tell from one devloop wrote in English" of `docs/defects.md`.
+  typed nothing but the command, and asked only where their instructions file
+  does not show it, no document of the project counting, whoever wrote it:
+  first, as one question in English, asked as text and naming no languages,
+  before anything of the setup begins, saying that nothing in this folder shows
+  which language they write in, which one to use, and that they can simply
+  answer in it; a language the answer names holds, and where it names none, the
+  one it is written in; an answer that shows neither is asked again, in the same
+  form; step 6 writes the language the setup ran in into `environment.md`.** A
+  slash command is no language signal, at a first setup no record of the
+  language stands, and a first setup that runs in the wrong language is the
+  first thing a new user meets; step 4 asks about neither language nor tone, the
+  one question on the language being step 0's. Why the question has this form,
+  and its approved wording, stand at the point on the language asked first under
+  `skills/start-work/SKILL.md`, Step 2, and why no document counts at the point
+  on the record of the language under `environment.md`. Case: step 0 asked the
+  language first in English where step 4 said never to ask about the user's
+  language, entry "The loaded texts lose their history, reasons move to
+  docs/rationale.md.".
 ### Step 1 — Explore, change nothing
 
 - **`gh` not signed in: the run says how they sign in, step by step, the sign-in
   in the terminal form B names for the situation, a second terminal window under
   `terminal` alone.** The sign-in asks, and its questions go only to the
-  terminal it runs in. Which terminal the first step names follows the line of
-  `bin/devloop-surface`, as the point on form B under `shared/skill-name.md` has
-  it: a second terminal window that is not the one Claude Code runs in meets
-  nothing in the graphical panel and in the desktop app, where Claude Code runs
-  in no terminal window, and under Windows the terminal is Git Bash. Finding D1
-  of entry "Handovers say where the command is typed, sign-in and identity in
-  steps.", where until then the step named `gh auth login` and stopped; for the
-  place by the situation the case is the block "the wording of form B, a second
-  terminal window that is not the one Claude Code runs in, stands where Claude
-  Code runs in no terminal too" of `docs/defects.md`, decisions (4) and (8) of
-  entry "Handover by surface decided, its wordings and blocks recorded", built
-  in entry "Every handover and the steps for the PATH follow surface and
-  system". Approved wording, (3) of entry "Handovers say where the command is
-  typed, sign-in and identity in steps.", its first step as it reads under
-  `terminal`: „Für die Arbeit
-  mit GitHub braucht devloop dein GitHub-Konto, und auf diesem Rechner ist es
-  noch nicht angemeldet. Hast du noch kein Konto, legst du es zuerst auf
-  github.com an. So meldest du dich an:“, then „1. Öffne ein zweites
-  Terminalfenster, nicht das, in dem Claude Code läuft. Die Anmeldung stellt dir
-  Fragen, und die gehen nur dort.“ — „2. Gib dort ein: `gh auth login --web
-  --git-protocol https`“ — „3. Folge den Anweisungen im Terminal und im
-  Browser.“ — „4. Sag mir hier Bescheid, sobald das erledigt ist. Dann richte
-  ich das Projekt ein.“ See docs/skill-conventions.md under "Every skill carries
-  these two", the paragraph "Where a text to the person says they have to do
-  something at the computer, it says how, step by step".
+  terminal it runs in; which terminal the first step names follows the
+  situation, as the point on form B under `shared/skill-name.md` has it. Case:
+  the step named `gh auth login` and stopped, entry "Handovers say where the
+  command is typed, sign-in and identity in steps.". Approved wording, its first
+  step as it reads under `terminal`: „Für die Arbeit mit GitHub braucht devloop
+  dein GitHub-Konto, und auf diesem Rechner ist es noch nicht angemeldet. Hast
+  du noch kein Konto, legst du es zuerst auf github.com an. So meldest du dich
+  an:“, then „1. Öffne ein zweites Terminalfenster, nicht das, in dem Claude
+  Code läuft. Die Anmeldung stellt dir Fragen, und die gehen nur dort.“ — „2.
+  Gib dort ein: `gh auth login --web --git-protocol https`“ — „3. Folge den
+  Anweisungen im Terminal und im Browser.“ — „4. Sag mir hier Bescheid, sobald
+  das erledigt ist. Dann richte ich das Projekt ein.“
 - **`gh` not installed: the run reads GitHub's guide for the system and hands
   the command over as it stands there, in the form and at the place the
   situation has, backed, the backing said in the skill's own words.** A command
-  the run does not know for
-  certain is read at the maker, not guessed and not left out; the skill does not
-  insert `shared/backed-command.md`, whose insert went on 20 October 2026 by
-  the person's decision, so step 1 names no text it does not read — "Shared
-  words are defined in one place" — where it named the head of that text until
-  5 November 2026, the block "setup-project step 1 names the head of
-  backed-command.md as a rule above, and the skill does not insert that text" of
-  `docs/defects.md`, mended in entry "Decided contradictions mended, the mark guard reads the mode's record.". Decided on 28
-  October 2026 after the push, at the person's question why devloop referred to
-  `cli.github.com` instead of reading the command there, entry "Handovers say
-  where the command is typed, sign-in and identity in steps.". Approved
-  wordings, same entry: on a Mac with Homebrew, where the command asks nothing,
-  form A, which holds under `terminal` and under `desktop`, „Für die Arbeit mit
-  GitHub braucht devloop das Programm `gh` von GitHub, und auf diesem Rechner
-  ist es noch nicht installiert. Gib den Befehl dafür hier in Claude Code ein,
-  mit `!` davor:“ — „`! brew install gh`“ — „Geprüft mit `brew info gh`:
-  Homebrew bietet gh 2.96.0 an, es landet in `/opt/homebrew/bin`.“ — „Sobald er
-  durchgelaufen ist, prüfe ich, dass `gh` da ist, und sage dir, wie du dich bei
-  GitHub anmeldest.“, under `terminal` with „Gib gleich nach dem Befehl „fertig“
-  ein.“ directly before that last sentence, and under `panel` and `unknown` the
-  same command in form B, typed in the terminal the rule names, without the `!`;
-  under Debian or Ubuntu, form B, the place as it reads under `terminal`, „Für
-  die Arbeit mit GitHub
-  braucht devloop das Programm `gh` von GitHub, und auf diesem Rechner ist es
-  noch nicht installiert. Der Befehl dafür fragt nach deinem Passwort, darum gib
-  ihn in einem zweiten Terminalfenster ein, nicht in dem, in dem Claude Code
-  läuft:“ — the block of the page — „Geprüft an cli.github.com: Das ist die
-  Anleitung von GitHub für Debian und Ubuntu.“ — „Sag mir hier Bescheid, sobald
-  er durchgelaufen ist. Dann prüfe ich, dass `gh` da ist, und sage dir, wie du
-  dich bei GitHub anmeldest.“; where the page gives nothing: „Für die Arbeit mit
+  the run does not know for certain is read at the maker, not guessed and not
+  left out; the skill does not insert `shared/backed-command.md`, so it says the
+  backing itself and names no text it does not read. The forms, their places and
+  their signs are those of the points on form A and on form B under
+  `shared/skill-name.md`. Case: the step referred the person to `cli.github.com`
+  instead of reading the command there, entry "Handovers say where the command
+  is typed, sign-in and identity in steps.". Approved wordings: on a Mac with
+  Homebrew, where the command asks nothing, form A, which holds under `terminal`
+  and under `desktop`, „Für die Arbeit mit GitHub braucht devloop das Programm
+  `gh` von GitHub, und auf diesem Rechner ist es noch nicht installiert. Gib den
+  Befehl dafür hier in Claude Code ein, mit `!` davor:“ — „`! brew install gh`“
+  — „Geprüft mit `brew info gh`: Homebrew bietet gh 2.96.0 an, es landet in
+  `/opt/homebrew/bin`.“ — „Sobald er durchgelaufen ist, prüfe ich, dass `gh` da
+  ist, und sage dir, wie du dich bei GitHub anmeldest.“, under `terminal` with
+  „Gib gleich nach dem Befehl „fertig“ ein.“ directly before that last sentence,
+  and under `panel` and `unknown` the same command in form B, typed in the
+  terminal the rule names, without the `!`; under Debian or Ubuntu, form B, the
+  place as it reads under `terminal`, „Für die Arbeit mit GitHub braucht devloop
+  das Programm `gh` von GitHub, und auf diesem Rechner ist es noch nicht
+  installiert. Der Befehl dafür fragt nach deinem Passwort, darum gib ihn in
+  einem zweiten Terminalfenster ein, nicht in dem, in dem Claude Code läuft:“ —
+  the block of the page — „Geprüft an cli.github.com: Das ist die Anleitung von
+  GitHub für Debian und Ubuntu.“ — „Sag mir hier Bescheid, sobald er
+  durchgelaufen ist. Dann prüfe ich, dass `gh` da ist, und sage dir, wie du dich
+  bei GitHub anmeldest.“; where the page gives nothing: „Für die Arbeit mit
   GitHub braucht devloop das Programm `gh` von GitHub, und auf diesem Rechner
   ist es noch nicht installiert. Installiere es, wie cli.github.com es für dein
   System beschreibt, und sag mir hier Bescheid, sobald das erledigt ist. Dann
   sage ich dir, wie du dich bei GitHub anmeldest.“ Under `windows` the command
-  goes in form B in Git Bash whatever it asks. The form and the place by the
-  situation and the sentence on „fertig“ are decision (3) and points 1 and 2 of
-  the pattern, (8), of entry "Handover by surface decided, its wordings and
-  blocks recorded", whose wordings of the place are quoted at the point on form
-  B under `shared/skill-name.md`; built in entry "Every handover and the steps
-  for the PATH follow surface and system". That `gh` is there the run
-  reads at the form's signal, under form A the first of two signs, the answered
-  output or their word, and under form B their word, as the point on form A
-  under `shared/skill-name.md` has it; built in entry "A handover follows the
-  surface and the system, read by one program". See docs/skill-conventions.md
-  under "Every skill carries these two", the paragraph "Where the person types a
-  command devloop hands them while Claude Code runs", and, for a command the
-  guide itself warns against, the paragraph "Where a text to the person says
-  they have to do something at the computer, it says how, step by step".
+  goes in form B in Git Bash whatever it asks.
 - **The setup does not read the tracker's labels.** This workflow creates its
-  seven in every setup and reads only its own; the question about labels of
-  overlapping meaning went as point 9 of entry "The decisions of 12 October
-  2026: milestone 3 has not landed with the two closing runs and no run with Go
-  follows; twenty-seven things to build before the next run, on the install
-  guard, at the setup and at planning and building; three things decided and not
-  built now; the person's wordings, word for word; who changed the check targets
-  in the second closing run; 12 October 2026, the version stays 0.135.0.", built
-  in entry "Part B of the decisions of 12 October 2026 at the setup, points 7 to
-  19, and the four defects of milestone 3 that lie with the setup — defects 1
-  and 3 of the first closing run, b and i of the second — built; the auto-merge
-  question revised on 16 October 2026 to the case where a gate stands already;
-  the merge handover and the branch deletion as shared texts; a changed file and
-  commits of their own at a failed fetch asked about and done by the run; 16
-  October 2026, version 0.140.0.".
+  seven in every setup and reads only its own. Entry "The decisions of 12
+  October 2026: milestone 3 has not landed with the two closing runs and no run
+  with Go follows…".
 ### Step 2 — Nothing of what you found is said
 
 - **Nothing of what step 1 found is said.** It decides nothing and is no result.
-  SP-9 under B10 of entry "Where each text devloop owes the person stays, goes
-  into a pull request, an issue or a file, or drops, built after the decisions
-  of the person of 17 October 2026: the introduction of `start-work`, the
-  sentences that say why a question comes now in the wording approved that day,
-  the last message of the run with nobody there in two groups, and the lines of
-  the skills, the inserted texts and two hooks brought in line with the output
-  style; 17 October 2026, version 0.143.0.".
+  Entry "Where each text devloop owes the person stays, goes into a pull
+  request, an issue or a file, or drops…".
 ### Step 4 — Questions
 
 - **No question of the setup's step 4 carries a recommendation; what the run
   read for question 4 stands before it as what was found.** None decides about
-  the product being built. Cluster 2 of entry "Milestone 3, part 1, the install
-  question, built as the person decided on 20 October 2026: the refresh of
-  `setup-project` puts the install question where no record stands on the main
-  branch and writes the record; no question of its step 4 carries a
-  recommendation, the rule standing in `shared/how-to-ask.md`; the call of the
-  install question stays alone, without a mechanism, for the reason that what
-  needs weighing goes alone; the no of the install question names the exception
-  of a package that downloads something when it is installed, in the wording
-  approved that day; the bullet of `setup-project` for a blocked install with
-  nobody there says the case cannot arise, and the insert of
-  `shared/backed-command.md` goes; the person's decisions of that day on the
-  clusters of the checked list recorded with what follows from the rules; four
-  findings of the tool brought in as defects, three of them built and one
-  closed, four defects closed as left on purpose and one as lapsed; 20 October
-  2026, version 0.152.0.".
+  the product being built. Entry "Milestone 3, part 1, the install question,
+  built as the person decided on 20 October 2026…".
 - **What carries the decision stands in the widget's fields within the output
   style's bound, and nothing stands in the message before the widget.** What
-  does not fit arrives cut; a paragraph above the options does not get read;
-  text before the call can land in a collapsed note. Cases: at the first asking
-  of the install question on 29 September 2026 the points arrived cut to their
-  field, entry "The install question put through the harness's choice widget on
-  its first asking, none of its thirteen points arriving whole; the question cut
-  to the four that carry the decision and the form named; 30 September 2026,
-  version 0.119.0."; the points of question 3 that stood only in prose arrived
-  in none of three runs, entry "The install question's points stand in the
-  fields of the harness's choice widget — the question line carrying the
-  subject, its scope and the leak, the yes and the no each a label and a line —
-  the form rule rewritten so that prose before the widget carries only a point
-  no field can carry, and the boundary on runtimes and the unattended half of
-  the no out of the question as rules on the run; 3 October 2026, version
-  0.126.0."; measured again for the question field, decision (4) of entry "Where
-  the text devloop owes the person stands, decided by the person on 17 October
-  2026, and every question put to it: what a decision needs in the question,
-  everything else in the message that ends the turn, nothing between two tool
-  calls; the mode question of `setup-checks` step 8 in the wording approved that
-  day, in its fields and with nothing before it; 17 October 2026, version
-  0.142.0.", which also says how a shared call shows at 80 columns is not
-  measured.
+  does not fit arrives cut, a paragraph above the options does not get read, and
+  text before the call can land in a collapsed note. Case: at the first asking
+  of the install question its points arrived cut to their field, entry "The
+  install question put through the harness's choice widget on its first
+  asking…".
 - **The install question stands alone in its call, its points in fields.** What
   needs weighing stands alone so that it is not waved through beside other
-  questions; the skill says so in its own words and does not name `shared/three-questions.md`, which it does not insert — "Shared
-  words are defined in one place", and that text asks a recommendation on every
-  question, against the rule above —; the case is the block
-  "setup-project points at three-questions.md and the text on the mark's
-  deletion, neither of which it inserts" of `docs/defects.md`, mended in entry "Decided contradictions mended, the mark guard reads the mode's record.". Cases: two forms stood before — a message of its own, then prose
-  above a widget — and in three runs the question came as one tab of a form
-  beside another question, entries "The install question put through the
-  harness's choice widget on its first asking, none of its thirteen points
-  arriving whole; the question cut to the four that carry the decision and the
-  form named; 30 September 2026, version 0.119.0." and "The install question's
-  points stand in the fields of the harness's choice widget — the question line
-  carrying the subject, its scope and the leak, the yes and the no each a label
-  and a line — the form rule rewritten so that prose before the widget carries
-  only a point no field can carry, and the boundary on runtimes and the
-  unattended half of the no out of the question as rules on the run; 3 October
-  2026, version 0.126.0.". The earlier reason, that two decisions in one submit
-  come back as one answer, does not hold: Claude Code 2.1.304 returns every
-  chosen answer with its question, and only a typed answer holds for the whole
-  call, cluster 1 of entry "Milestone 3, part 1, the install question, built as
-  the person decided on 20 October 2026: the refresh of `setup-project` puts the
-  install question where no record stands on the main branch and writes the
-  record; no question of its step 4 carries a recommendation, the rule standing
-  in `shared/how-to-ask.md`; the call of the install question stays alone,
-  without a mechanism, for the reason that what needs weighing goes alone; the
-  no of the install question names the exception of a package that downloads
-  something when it is installed, in the wording approved that day; the bullet
-  of `setup-project` for a blocked install with nobody there says the case
-  cannot arise, and the insert of `shared/backed-command.md` goes; the person's
-  decisions of that day on the clusters of the checked list recorded with what
-  follows from the rules; four findings of the tool brought in as defects, three
-  of them built and one closed, four defects closed as left on purpose and one
-  as lapsed; 20 October 2026, version 0.152.0.".
+  questions; the skill says so in its own words and does not name
+  `shared/three-questions.md`, which it does not insert and which asks a
+  recommendation on every question. Case: in three runs the question came as one
+  tab of a form beside another question, entry "The install question's points
+  stand in the fields of the harness's choice widget…".
 - **A ruleset's binding is read off `current_user_can_bypass`, never
   `bypass_actors`, and the value is named nowhere; neither ruleset reading needs
   admin.** `bypass_actors` can read `null` and would be taken for nobody; a
-  protection written down goes stale. Measured on 31 August 2026 on
-  `github/docs`, without admin there: `bypass_actors` read `null` on a reply
-  that answered everything else, rules from two rulesets came back, one
-  `Repository`- and one `Organization`-sourced, both replies
-  `current_user_can_bypass: never`, entry "Not everything is exercised yet.";
-  named nowhere since SP-16 and entry "The merge handover: every text a run
-  reads at it held to it, three places made to follow it; and the section of
-  `environment.md` on what checks a merge gone, decided by the person on 18
-  October 2026; defect 4 of the entry of 16 October 2026 on the runs of that day
-  and the finding of the same entry on that section with it; 18 October 2026,
-  version 0.146.0.".
+  protection written down goes stale. Case: on a ruleset that answered
+  everything else `bypass_actors` read `null`, entry "Not everything is
+  exercised yet.".
 - **A gate binds where a side answered with a gate that binds, whatever the
   other did; a binding that could not be determined is neither said nor written
   into `environment.md`.** A ruleset that binds with the classic query
   unanswered, as for an account without admin rights, is a binding gate. Entry
-  "Binding side decides in the setup skills, run-workflow tested on GitHub.";
-  SP-18 of entry "Where each text devloop owes the person stays, goes into a
-  pull request, an issue or a file, or drops, built after the decisions of the
-  person of 17 October 2026: the introduction of `start-work`, the sentences
-  that say why a question comes now in the wording approved that day, the last
-  message of the run with nobody there in two groups, and the lines of the
-  skills, the inserted texts and two hooks brought in line with the output
-  style; 17 October 2026, version 0.143.0."; entry "The merge handover: every
-  text a run reads at it held to it, three places made to follow it; and the
-  section of `environment.md` on what checks a merge gone, decided by the person
-  on 18 October 2026; defect 4 of the entry of 16 October 2026 on the runs of
-  that day and the finding of the same entry on that section with it; 18 October
-  2026, version 0.146.0.".
+  "Binding side decides in the setup skills, run-workflow tested on GitHub.".
 - **The auto-merge question is put only where a gate stands already.** Without a
   gate GitHub accepts no auto-merge, so every merge goes to the person whatever
-  they answered. Point 10 of entry "The decisions of 12 October 2026: milestone
-  3 has not landed with the two closing runs and no run with Go follows;
-  twenty-seven things to build before the next run, on the install guard, at the
-  setup and at planning and building; three things decided and not built now;
-  the person's wordings, word for word; who changed the check targets in the
-  second closing run; 12 October 2026, the version stays 0.135.0.", revised in
-  entry "Part B of the decisions of 12 October 2026 at the setup, points 7 to
-  19, and the four defects of milestone 3 that lie with the setup — defects 1
-  and 3 of the first closing run, b and i of the second — built; the auto-merge
-  question revised on 16 October 2026 to the case where a gate stands already;
-  the merge handover and the branch deletion as shared texts; a changed file and
-  commits of their own at a failed fetch asked about and done by the run; 16
-  October 2026, version 0.140.0.". Approved wording, same entry: the question
-  „Auto-Merge ist ausgeschaltet. Soll ich es einschalten?"; the first answer
-  „Ja, einschalten" with the line „GitHub mergt dann selbst, sobald alle
-  Pflichtprüfungen grün sind."; the second answer „Nein, aus lassen" with the
-  line „Jeden Merge machst du von Hand."; where the protection requires a review
-  by another person instead of a check, the yes line names that review.
+  they answered. Entry "Part B of the decisions of 12 October 2026 at the setup,
+  points 7 to 19…". Approved wording: the question „Auto-Merge ist
+  ausgeschaltet. Soll ich es einschalten?“; the first answer „Ja, einschalten“
+  with the line „GitHub mergt dann selbst, sobald alle Pflichtprüfungen grün
+  sind.“; the second answer „Nein, aus lassen“ with the line „Jeden Merge machst
+  du von Hand.“; where the protection requires a review by another person
+  instead of a check, the yes line names that review.
 - **Auto-merge is switched on with `-F` and read back.** The answer of the PATCH
-  is not the state; `-F` sends a typed value where `-f` sends a string. Case: on
-  8 October 2026 a PATCH answered `false` with exit 0, entry "The open findings
-  on the install guard, eight, measured on this machine; four questions never
-  examined; the decisions for the next orders of milestone 3 and the texts the
-  person approved, word for word; three corrections; 9 October 2026, version
-  0.132.0.", step 8 of entry "Step 8 of `setup-checks`: a reading before the
-  question, the question field by field, the rule for auto mode after its yes; a
-  guard on the identity of a commit; milestone 12 in the plan; the findings of 9
-  October 2026; 9 October 2026, version 0.134.0."; `gh api --help` of gh 2.96.0,
-  entry "Part B of the decisions of 12 October 2026 at the setup, points 7 to
-  19, and the four defects of milestone 3 that lie with the setup — defects 1
-  and 3 of the first closing run, b and i of the second — built; the auto-merge
-  question revised on 16 October 2026 to the case where a gate stands already;
-  the merge handover and the branch deletion as shared texts; a changed file and
-  commits of their own at a failed fetch asked about and done by the run; 16
-  October 2026, version 0.140.0."; the second closing run of milestone 3 read
-  `true` back after `-F`, entry "The second closing run of milestone 3, made on
-  11 October 2026 in `devloop-test-w` under a record saying yes, set up through
-  `--auto`, read off its session log and the project, with the runs of both
-  closing runs on the things of the table and the context the two runs used:
-  nine defects, two met again, the open question met again; 11 October 2026, the
-  version stays 0.135.0.".
+  is not the state; `-F` sends a typed value where `-f` sends a string. Case: a
+  PATCH that switched auto-merge on answered `false` with exit 0, entry "The
+  open findings on the install guard, eight, measured on this machine…".
 - **Of the gate only the one case sentence of the merge handover is said, and
   none of it goes into a file.** What the person needs in each case the handover
-  tells them. SP-16 of entry "Where each text devloop owes the person stays,
-  goes into a pull request, an issue or a file, or drops, built after the
-  decisions of the person of 17 October 2026: the introduction of `start-work`,
-  the sentences that say why a question comes now in the wording approved that
-  day, the last message of the run with nobody there in two groups, and the
-  lines of the skills, the inserted texts and two hooks brought in line with the
-  output style; 17 October 2026, version 0.143.0."; entry "The merge handover:
-  every text a run reads at it held to it, three places made to follow it; and
-  the section of `environment.md` on what checks a merge gone, decided by the
-  person on 18 October 2026; defect 4 of the entry of 16 October 2026 on the
-  runs of that day and the finding of the same entry on that section with it; 18
-  October 2026, version 0.146.0.".
+  tells them. Entry "The merge handover: every text a run reads at it held to
+  it, three places made to follow it…".
 ### Step 5 — The task runner and its fixed targets
 
 - **The hook on permission prompts holds the mark's third line against the
   prompt's session.** A mark a broken-off session left standing touches no later
   session with a person in it. Entry "The behaviour with nobody there: a
-  refusal, a command that does not finish inside its call, an install that does
-  not go through, the two halts of `setup-checks`, a hook for permission
-  prompts, and start condition 4 off the permission mode; 9 October 2026,
-  version 0.133.0.".
+  refusal, a command that does not finish inside its call…".
 ### Step 6 — The five files under `docs/agents/`
 
 - **The version marker is written at a first setup and at a refresh alike.** A
@@ -819,198 +388,104 @@ no date and no history".
   it. Case: the paragraph stood under "Refreshing an existing setup", whose
   steps a refresh does not run, and no step of a first setup wrote the line,
   entry "A program answers how far the setup of a project has got,
-  `bin/devloop-setup-state`, read off the default branch as last fetched and
-  never off the working tree; the places that read it off the tree read through
-  it, the status line has three states, and the guards keep their directory
-  test; 3 October 2026, version 0.125.0."; point 13 of entry "The decisions of
-  12 October 2026: milestone 3 has not landed with the two closing runs and no
-  run with Go follows; twenty-seven things to build before the next run, on the
-  install guard, at the setup and at planning and building; three things decided
-  and not built now; the person's wordings, word for word; who changed the check
-  targets in the second closing run; 12 October 2026, the version stays
-  0.135.0.", built in entry "Part B of the decisions of 12 October 2026 at the
-  setup, points 7 to 19, and the four defects of milestone 3 that lie with the
-  setup — defects 1 and 3 of the first closing run, b and i of the second —
-  built; the auto-merge question revised on 16 October 2026 to the case where a
-  gate stands already; the merge handover and the branch deletion as shared
-  texts; a changed file and commits of their own at a failed fetch asked about
-  and done by the run; 16 October 2026, version 0.140.0.".
+  `bin/devloop-setup-state`…".
 ### `issue-tracker.md`
 
 - **That seven labels were created, with `needs-human` named as the example, is
   said in one sentence in the message that ends the setup's turn, before the
   merge handover.** Something created that the person did not initiate is said,
-  at the end of the turn. Case: the sentence was said in neither run of 16
-  October 2026, defect 2 of entry "The two runs of 16 October 2026 in
-  `devloop-test-x` and `devloop-test-y` under the installed 0.141.0, read off
-  their session logs and the projects, the bench for defects d and 11 and for
-  the install guard of defect c, and where milestone 3 stands after part A of
-  the entry of 12 October 2026: defects 1, 3, b, c and i held, a did not hold at
-  four places, d and 11 held on the bench and met no run; fifteen new defects,
-  nine met again; the milestone has not landed; 16 October 2026, the version
-  stays 0.141.0."; entry "Where each text devloop owes the person stays, goes
-  into a pull request, an issue or a file, or drops, built after the decisions
-  of the person of 17 October 2026: the introduction of `start-work`, the
-  sentences that say why a question comes now in the wording approved that day,
-  the last message of the run with nobody there in two groups, and the lines of
-  the skills, the inserted texts and two hooks brought in line with the output
-  style; 17 October 2026, version 0.143.0.". Approved wording, point 9 of entry
-  "The decisions of 12 October 2026: milestone 3 has not landed with the two
-  closing runs and no run with Go follows; twenty-seven things to build before
-  the next run, on the install guard, at the setup and at planning and building;
-  three things decided and not built now; the person's wordings, word for word;
-  who changed the check targets in the second closing run; 12 October 2026, the
-  version stays 0.135.0.": „Im Tracker habe ich sieben Labels angelegt, mit
-  denen der Stand der Arbeit markiert wird, zum Beispiel `needs-human`, wenn du
-  entscheiden musst."
+  at the end of the turn. Case: the sentence was said in neither of two runs,
+  entry "The two runs of 16 October 2026 in `devloop-test-x` and
+  `devloop-test-y` under the installed 0.141.0…". Approved wording: „Im Tracker
+  habe ich sieben Labels angelegt, mit denen der Stand der Arbeit markiert wird,
+  zum Beispiel `needs-human`, wenn du entscheiden musst.“
 - **The issue of a conflicted bring-back carries no `raised-here` and is not
   from outside.** It is labelled `needs-human` alone so that no build takes it
-  up as work; the skill does not name the text on the mark's deletion for it, which it does not insert, the case being the same block as the point on the install question alone above. Found by the audit of 18 October 2026, entry "The consistency
-  audit of 18 October 2026 before the handover, read against the eleven entries
-  since the catch-up of 14 October 2026 and the code at `786b71f`: thirty-three
-  disagreements, nineteen mended — nine in the documents, three dated entries'
-  line numbers corrected in place and seven said right here — three rows of the
-  table brought to the tool's rule and eleven recorded; the two points of the
-  order answered; 18 October 2026, the version stays 0.147.0."; N6 of entry "The
-  catch-up of 19 October 2026 after the consistency audit of 18 October 2026:
-  the eleven findings its entry records as they are, built — a stop at `no
-  required check:` with nobody there, the two cases past the gate named, a read
-  before every pop and drop of a change set aside, the mark at the three fetch
-  stops of `build-work`, the failed attempts of an install, the issue of a
-  conflicted bring-back no longer read as from outside, two comments, the header
-  of a question a name of at most twelve characters by the person's decision of
-  that day, a should a later decision changes, and what the comparison before
-  the first change shows; 19 October 2026, version 0.148.0.".
+  up as work; the skill does not name the text on the mark's deletion for it,
+  which it does not insert. Case: an audit found the issue of a conflicted
+  bring-back read as from outside, entry "The consistency audit of 18 October
+  2026 before the handover…".
 - **What the in-flight query's fields return and what each is read for, written
-  into the project's `docs/agents/issue-tracker.md`.** Measured on 31 August
-  2026: GitHub's live GraphQL schema has `Issue` and `PullRequest` as different
-  types, while the REST endpoint mixed them, six of ten open entries on
-  `cli/cli` carrying a `pull_request` key; `cli/cli` had 64 open pull requests,
-  25 of them `isDraft: true`; `viewerDidAuthor` read true on an own pull request
-  and false on one from `cli/cli`; `cli/cli` 10783 and 11388 returned no closing
-  references, 11388's title carrying a bare "#326"; the tasks under spec 2 of
-  `devloop-test-l` returned pull requests 7, 11 and 13, all `MERGED`; entry "The
-  stock-take could not see a pull request at all, and that was measured on 31
-  August 2026.". The issue half carries `author{login}`,
-  the `by:` column, so that the start can name who opened an issue devloop did
-  not write where it offers it; it does not tell devloop's issues from others,
-  since devloop writes as the account this runs as: what tells them apart is what each is, a finding by `raised-here`, a map by `untangle:map`, a spec by its children, the tickets and tasks under them by their parent, an unfinished planning by `being-planned`, the issue of a change set aside by `needs-human` alone;
-  decision (9) of entry "Defects sorted into milestones, 13 to 15 added, the Done check built.", built in entry "Decided contradictions mended, the mark guard reads the mode's record.".
+  into the project's `docs/agents/issue-tracker.md`.** The query asks issues and
+  pull requests apart, and each field answers one thing the start reads: whether
+  a pull request is a draft, whether the account opened it, what it closes. The
+  issue half carries `author{login}`, the `by:` column, so that the start can
+  name who opened an issue devloop did not write where it offers it; it does not
+  tell devloop's issues from others, since devloop writes as the account this
+  runs as, and what tells them apart is what each is: a finding by
+  `raised-here`, a map by `untangle:map`, a spec by its children, the tickets
+  and tasks under them by their parent, an unfinished planning by
+  `being-planned`, the issue of a change set aside by `needs-human` alone. Case:
+  read over the REST endpoint, pull requests came back among the open issues,
+  entry "The stock-take could not see a pull request at all, and that was
+  measured on 31 August 2026.".
 ### `environment.md`
 
-- **The language the setup ran in with the person stands in `environment.md`
-  as a section of its own, `## Language`, in the shape of the three records,
-  the English name of the language under `language:` and the date under
+- **The language the setup ran in with the person stands in `environment.md` as
+  a section of its own, `## Language`, in the shape of the three records, the
+  English name of the language under `language:` and the date under
   `language-recorded:`, written in step 6 at a first setup and by the refresh
-  where none stands on the main branch; every later session takes it from
-  there where nothing the person has written and no instructions file of
-  theirs shows the language, through the line the session-start hook gives
-  the run, read by `bin/devloop-install-record --language` off the main branch
-  as last fetched; the value is the English name in ASCII letters, spaces
-  and hyphens, a letter first, at most 40 characters, and the program
-  refuses any other value with a cause of its own, the line then reading
-  none with that cause.** Every file devloop writes in the project is English,
-  `shared/project-language.md`, so in a project whose only documents are the
-  five devloop wrote the documents show devloop's English and not the
-  person's language, and without a record the question what to build, the
-  open question or the offer of an issue came in English where no
-  instructions file stood in the context; the language belongs to the person
-  who set the project up and does not change from session to session, so a
-  question in every session would be the error the question on the language
-  prevents, in another form; the record is read the way the install record
-  is read, through the one program and the hook, so that the run has the
-  language before its first word and no skill reads a file for it, and it is
-  no permission, so no guard reads it. Decided on 6 November 2026 by the
-  person, entry "The setup records the language, asked first wherever nothing shows it.";
-  not chosen: devloop's documents counting as no sign and the question first
-  in every session without an instructions file, until the person writes a
-  document. The case is the block "the language the setup ran in is recorded
-  nowhere, so a later session without an instructions file takes it from
-  devloop's English documents" of `docs/defects.md`, situation (c) under
-  "Not built, named" of entry "The language asked first where nothing shows it, a named one holds.".
-  The value checked: the line lands in the context of every session, so a
-  value that is no name of a language — a sentence, a value with a bar or a
-  sign outside ASCII — would reach every session as the language; the form
-  is the shape of the three records, ASCII only, since a script reads the
-  start of each line, `shared/install-record.md`, and the English name the
-  template names; 40 holds every multi-word English name of a language and
-  bounds the line; the cause does not quote the value, since the hook's line
-  would carry it into the context otherwise. Follows from the shape of the
-  records and the template, built 6 November 2026, entry "No document counts for the language, the record's value a name of one.";
-  not chosen: any non-empty value, as before. The case is the block "the
-  install record's reader takes any non-empty value as the language, so a
-  record's value lands verbatim in the context line of every session" of
-  `docs/defects.md`. No document counting, this file among them, decided
-  the same day by the same entry, the reason under `shared/closing.md`.
+  where none stands on the main branch; every later session takes it from there
+  where nothing the person has written and no instructions file of theirs shows
+  the language, through the line the session-start hook gives the run, read by
+  `bin/devloop-install-record --language` off the main branch as last fetched;
+  the value is the English name in ASCII letters, spaces and hyphens, a letter
+  first, at most 40 characters, and the program refuses any other value with a
+  cause of its own, the line then reading none with that cause.** Every file
+  devloop writes in the project is English, `shared/project-language.md`,
+  decision records, notes, tests and configuration files among them, and it
+  marks none of them but the five under `docs/agents/`, so a run cannot tell its
+  documents from the person's and no document of the project is a sign of the
+  person's language; the language belongs to the person who set the project up
+  and does not change from session to session, so a question in every session
+  would be the error the question on the language prevents, in another form. The
+  record is read the way the install record is read, through the one program and
+  the hook, so that the run has the language before its first word and no skill
+  reads a file for it, and it is no permission, so no guard reads it; the value
+  is held to a name since the line lands in the context of every session, where
+  any other value would reach every session as the language, to ASCII since a
+  script reads the start of each line, and to 40 characters since that holds
+  every multi-word English name of a language and bounds the line, and the cause
+  does not quote the value, since the hook's line would carry it into the
+  context otherwise. Case: the language the setup ran in was recorded nowhere,
+  so a later session without an instructions file took it from devloop's English
+  documents, entry "The language asked first where nothing shows it, a named one
+  holds.".
 - **`environment.md` carries no section on what checks a merge, and who.** No
   part of devloop read it, and a protection written down goes stale at its next
   change; every place that needs it reads it off the platform. Case: the section
-  was written from 22 August 2026 from question 2 of step 4; decided by the
-  person on 18 October 2026, entry "The merge handover: every text a run reads
-  at it held to it, three places made to follow it; and the section of
-  `environment.md` on what checks a merge gone, decided by the person on 18
-  October 2026; defect 4 of the entry of 16 October 2026 on the runs of that day
-  and the finding of the same entry on that section with it; 18 October 2026,
-  version 0.146.0.".
+  was written from question 2 of step 4 and read by no part of devloop, entry
+  "The merge handover: every text a run reads at it held to it, three places
+  made to follow it…".
 ### Step 8 — Land the setup on the main branch
 
 - **Once the merge is proven, fetch, fast-forward and switch before anything
   follows.** The install guard reads the record off the main branch as last
-  fetched. Case: on 28 September 2026 a yes landed and not yet fetched blocked,
-  then passed after the fetch, entry "The check classes get one owner:
+  fetched. Case: a yes that had landed and was not yet fetched blocked, and
+  passed after the fetch, entry "The check classes get one owner:
   `setup-project` fills none and calls `setup-checks` in every project with
-  code, the nine canonical target names stand in `shared/canonical-targets.md`,
-  the answer "none" leaves `setup-checks` step 2, the step after a merge brings
-  a project set up without code to the whole check setup, and `start-work` sends
-  a set-up project with no class filled there first; 1 October 2026, version
-  0.122.0.".
+  code…".
 - **`allow_auto_merge` answers only whether auto-merge is switched off, and that
   is the refusal case only where a gate stands.** It reads true with a required
-  check and without one alike. Measured on 30 August 2026, entry "Not everything
-  is exercised yet."; defect 4 of entry "The two runs of 16 October 2026 in
-  `devloop-test-x` and `devloop-test-y` under the installed 0.141.0, read off
-  their session logs and the projects, the bench for defects d and 11 and for
-  the install guard of defect c, and where milestone 3 stands after part A of
-  the entry of 12 October 2026: defects 1, 3, b, c and i held, a did not hold at
-  four places, d and 11 held on the bench and met no run; fifteen new defects,
-  nine met again; the milestone has not landed; 16 October 2026, the version
-  stays 0.141.0.", built in entry "The merge handover: every text a run reads at
-  it held to it, three places made to follow it; and the section of
-  `environment.md` on what checks a merge gone, decided by the person on 18
-  October 2026; defect 4 of the entry of 16 October 2026 on the runs of that day
-  and the finding of the same entry on that section with it; 18 October 2026,
-  version 0.146.0.".
+  check and without one alike. Case: in a repository with a required check and
+  in one without, the field read true alike, entry "Not everything is exercised
+  yet.".
 - **The program arms in the pass that reads `BLOCKED`.** A reading in one call
-  and the arming in the next leave room for the state to move. Case: on 16
-  October 2026 the state was read in one call and armed in the next, and GitHub
-  refused it as past its gate, defect 5 of entry "The two runs of 16 October
-  2026 in `devloop-test-x` and `devloop-test-y` under the installed 0.141.0,
-  read off their session logs and the projects, the bench for defects d and 11
-  and for the install guard of defect c, and where milestone 3 stands after part
-  A of the entry of 12 October 2026: defects 1, 3, b, c and i held, a did not
-  hold at four places, d and 11 held on the bench and met no run; fifteen new
-  defects, nine met again; the milestone has not landed; 16 October 2026, the
-  version stays 0.141.0."; built in entry "Arming past the gate, built after the
-  decisions of the person of 17 October 2026: the reading of a pull request's
-  state and the arming in one call, by a program of the plugin, and with nobody
-  there one restart of the runs that carry a required check where that check was
-  through before GitHub could accept the arming; defect 5 of the entry of 16
-  October 2026 on the runs of that day with it; 17 October 2026, version
-  0.144.0.".
+  and the arming in the next leave room for the state to move. Case: the state
+  was read in one call and armed in the next, and GitHub refused it as past its
+  gate, entry "The two runs of 16 October 2026 in `devloop-test-x` and
+  `devloop-test-y` under the installed 0.141.0…".
 - **The head commit's `statusCheckRollup` tells a check not yet started from one
-  completed; `UNKNOWN` is read once more and `BEHIND` answered by a rebase.**
-  `StatusCheckRollupContext` is a union of `CheckRun` and `StatusContext` in
-  GitHub's live GraphQL schema, read 31 August 2026; measured on 30 August 2026
-  on a pull request seven days old, `UNKNOWN` first and `BEHIND` on the second
-  reading; entry "Not everything is exercised yet.".
+  completed; `UNKNOWN` is read once more and `BEHIND` answered by a rebase.** A
+  mergeable state right after a push means that every check ran or that none has
+  started, and the state cannot say which; `UNKNOWN` is a computation not yet
+  done, and `BEHIND` a branch that trails its base. Case: on a pull request
+  seven days old the first reading was `UNKNOWN` and the second `BEHIND`, entry
+  "Not everything is exercised yet.".
 - **With a gate and auto-merge off, `past its gate:` is the first case too; the
   gate is read off the program's `gate:` lines or asked here, not off step 4's
-  reading.** Step 4's reading can be a turn old. Second addendum of entry "The
-  merge handover: every text a run reads at it held to it, three places made to
-  follow it; and the section of `environment.md` on what checks a merge gone,
-  decided by the person on 18 October 2026; defect 4 of the entry of 16 October
-  2026 on the runs of that day and the finding of the same entry on that section
-  with it; 18 October 2026, version 0.146.0.".
+  reading.** Step 4's reading can be a turn old. Entry "The merge handover:
+  every text a run reads at it held to it, three places made to follow it…".
 
 ## `skills/setup-checks/SKILL.md`
 
@@ -1019,279 +494,149 @@ no date and no history".
 - **A check class whose tool the run may not install goes from a build to this
   skill, on the build's branch.** The decision on the class is put to the person
   as a question at once, instead of a command handed over and a decline taken.
-  Case: on 19 October 2026 the run in `devloop-test-z` handed `brew install
-  gitleaks` over, left `secrets` `empty` across a merge and named the mode's
-  loss in a subordinate clause, defect 4 of entry "The two runs of 19 October
-  2026 in `devloop-test-z` and `devloop-test-y` under the installed 0.148.0,
-  read off their session logs and the projects, and where milestone 3 stands
-  under the criterion the person decided that day, in place of the one of 12
-  October 2026: every defect that concerns the milestone listed in three groups,
-  and the milestone not reached; defects 1, 3, b, c and i held, defect a held at
-  every place under one reading and not under another, 13 held but for one
-  point, 14 held at one place and not at the other, 5 and 9 of the entry of 16
-  October 2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15
-  October 2026 on the loose issues met again; of the six rows of the check table
-  of `devloop-test-y` four went as their case says and two were decided without
-  the question; nineteen new defects, three of them the person's wordings of
-  that day, one with a should the person has still to decide; 19 October 2026,
-  the version stays 0.148.0."; decision (c) of entry "Conditions 6 and 7 at the
-  mark, the rule asked after a refusal, titles.".
+  Case: a run handed `brew install gitleaks` over, left `secrets` `empty` across
+  a merge and named the mode's loss in a subordinate clause, entry "The two runs
+  of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the
+  installed 0.148.0…".
 ### A guard's block is not a decline
 
 - **With nobody there every way an install does not go through ends as a guard's
   block does, the class `skipped (state)`; a refusal of auto mode on a counted
   way leaves an issue beside the cell for every class.** Nobody can be asked;
   the issue brings the question on the rule for the classifier to the next start
-  with `--auto`. Decision 4 of entry "The open findings on the install guard,
-  eight, measured on this machine; four questions never examined; the decisions
-  for the next orders of milestone 3 and the texts the person approved, word for
-  word; three corrections; 9 October 2026, version 0.132.0."; (b) of entry
-  "Conditions 6 and 7 at the mark, the rule asked after a refusal, titles.".
+  with `--auto`. Entry "Conditions 6 and 7 at the mark, the rule asked after a
+  refusal, titles.".
 - **With nobody there, a `secrets` check that cannot be set up ends the task and
   not the run.** In doubt a run with nobody there is not to be blocked: security
   matters, but not endangering the production run matters a little more, the
-  person's principle in decision 14 of entry "The open findings on the install
-  guard, eight, measured on this machine; four questions never examined; the
-  decisions for the next orders of milestone 3 and the texts the person
-  approved, word for word; three corrections; 9 October 2026, version 0.132.0.";
-  decision 5 there. Approved wording, text 1 of that entry, its first sentences:
-  „Die Prüfung, ob versehentlich Zugangsdaten committet wurden, lässt sich ohne
-  dich nicht einrichten. <in einfachen Worten, was im Weg ist> Diese Prüfung
-  schalte ich nie von mir aus ab, deshalb schreibe ich ein Issue mit dem Grund
-  und mache mit den anderen Aufgaben weiter.“, with the example „Das Werkzeug
-  `<Name>` bräuchte Java, und eine Laufzeitumgebung installiere ich nie
-  selbst.“; its end follows the situation, form A under `terminal` and under
-  `desktop` where the command asks nothing, form B where it asks, in doubt, and
-  for every command under `panel`, `windows` and `unknown`, and carries neither
-  the sentence on „fertig“ nor the request to say here, nobody being there,
-  points 1 and 6 of the pattern, (8) of entry "Handover by surface decided, its
-  wordings and blocks recorded", built in entry "Every handover and the steps
-  for the PATH follow surface and system"; under form A, (8) of entry "Handovers
-  say where the command is typed, sign-in and identity in steps.": „So
-  installierst du das Werkzeug
-  selbst, hier in Claude Code:“ — „1. `! brew install gitleaks`“ — „2.
-  `/devloop:start-work`“ — „Dann schließe ich das Issue, richte die Prüfung ein
-  und mache mit der Aufgabe weiter. Der Befehl steht auch im Issue.“; under form
-  B, (2) of the decisions after the push in that entry, the first step as it
-  reads under `terminal`, elsewhere with the place form B names for the
-  situation and with the reason only where the command asks: „So installierst du
-  das Werkzeug selbst:“ — „1. Öffne ein zweites Terminalfenster, nicht das, in
-  dem
-  Claude Code läuft, denn der Befehl fragt nach deinem Passwort.“ — „2. Gib dort
-  ein: `sudo apt install gitleaks`“ — „3. Gib hier in Claude Code
+  person's principle. Entry "Handover by surface decided, its wordings and
+  blocks recorded". Approved wording, its first sentences: „Die Prüfung, ob
+  versehentlich Zugangsdaten committet wurden, lässt sich ohne dich nicht
+  einrichten. <in einfachen Worten, was im Weg ist> Diese Prüfung schalte ich
+  nie von mir aus ab, deshalb schreibe ich ein Issue mit dem Grund und mache mit
+  den anderen Aufgaben weiter.“, with the example „Das Werkzeug `<Name>`
+  bräuchte Java, und eine Laufzeitumgebung installiere ich nie selbst.“; its end
+  follows the situation, as the points on form A and on form B under
+  `shared/skill-name.md` have it, and carries neither the sentence on „fertig“
+  nor the request to say here, nobody being there; under form A: „So
+  installierst du das Werkzeug selbst, hier in Claude Code:“ — „1. `! brew
+  install gitleaks`“ — „2. `/devloop:start-work`“ — „Dann schließe ich das
+  Issue, richte die Prüfung ein und mache mit der Aufgabe weiter. Der Befehl
+  steht auch im Issue.“; under form B, the first step as it reads under
+  `terminal`, elsewhere with the place form B names for the situation and with
+  the reason only where the command asks: „So installierst du das Werkzeug
+  selbst:“ — „1. Öffne ein zweites Terminalfenster, nicht das, in dem Claude
+  Code läuft, denn der Befehl fragt nach deinem Passwort.“ — „2. Gib dort ein:
+  `sudo apt install gitleaks`“ — „3. Gib hier in Claude Code
   `/devloop:start-work` ein.“ — „Dann schließe ich das Issue, richte die Prüfung
   ein und mache mit der Aufgabe weiter. Der Befehl steht auch im Issue.“ In
-  doubt whether the command asks, „kann etwas von dir abfragen, etwa dein
-  Passwort“ stands in place of „fragt nach deinem Passwort“, decided by the
-  person on 1 November 2026, entry "The loaded texts lose their history, reasons
-  move to docs/rationale.md." See docs/skill-conventions.md under "Every skill
-  carries these two", the paragraph "Where the person types a command devloop
-  hands them while Claude Code runs", form A, and the paragraph "Where a text to
-  the person says they have to do something at the computer, it says how, step
-  by step".
+  doubt whether the command asks, the reason reads as the point on form B under
+  `shared/skill-name.md` has it.
 ### With nobody there
 
 - **A refusal of anything else here ends the task, the safety check of Claude
   Code among the refusals; "Ask anyway where filling it changes their project"
   never meets nobody to ask.** A refusal is answered and not got around; a state
   is read before the task's release on its branch, and the two records have
-  answered what a fill may add, where a reading after a merge had run with
-  nobody there as well. The safety check: defect 12 of entry "The two runs of 16
-  October 2026 in `devloop-test-x` and `devloop-test-y` under the installed
-  0.141.0, read off their session logs and the projects, the bench for defects d
-  and 11 and for the install guard of defect c, and where milestone 3 stands
-  after part A of the entry of 12 October 2026: defects 1, 3, b, c and i held, a
-  did not hold at four places, d and 11 held on the bench and met no run;
-  fifteen new defects, nine met again; the milestone has not landed; 16 October
-  2026, the version stays 0.141.0.", built in entry "Where step 8 of
-  `setup-checks` puts the tool of a class off for an install not run, and the
-  refusal of a safety check built into Claude Code among the refusals devloop
-  names, a refusal a subagent names in its report the main run's own; defects 9
-  and 12 of the entry of 16 October 2026 on the runs of that day; 18 October
-  2026, version 0.147.0."; the reading after a merge: entry "The status of a
-  check class takes four forms and a guard holds the table to them, the
-  unattended mode starts on two permissions more and is set up in `setup-checks`
-  step 8 or through `--auto`, a state is read before a task is released, and a
-  review finding about the table goes a third way; 5 October 2026, version
-  0.129.0.".
+  answered what a fill may add. Case: Claude Code's own safety check denied a
+  command of a subagent, and that refusal went nowhere, entry "The two runs of
+  16 October 2026 in `devloop-test-x` and `devloop-test-y` under the installed
+  0.141.0…".
 ### Step 1 — Read the current state
 
 - **A row in none of the four status forms is decided again, its old text read
   as a hint, and a row whose text does not say whose decision it was is put to
   the person.** One shape, `skipped: <reason>`, for both kinds of skip let a run
-  rewrite a reason and take away what the later reading looked for. Case: in the
-  runs of 3 and 4 October 2026 a run in `devloop-test-u` rewrote the
-  `dependencies` reason from a state with its expiry to a permanent one naming
-  an issue, defect 11 of entry "The two runs of milestone 3 on 3 and 4 October
-  2026 under 0.126.0, both with the person there: the record saying yes in
-  `devloop-test-u`, the record saying no in `devloop-test-v`; the guard read
-  against a landed record under both answers, the install with nobody there not
-  reached, and fifteen defects read off them; 4 October 2026, version 0.127.0.";
-  the four forms in entry "The status of a check class takes four forms and a
-  guard holds the table to them, the unattended mode starts on two permissions
-  more and is set up in `setup-checks` step 8 or through `--auto`, a state is
-  read before a task is released, and a review finding about the table goes a
-  third way; 5 October 2026, version 0.129.0.". Approved wording, same entry:
-  header "Prüfung"; question "Die Prüfung <Prüfung in Worten> ist abgeschaltet.
-  In der Tabelle steht als Grund: ‚<alter Text>'. Hast du das so entschieden?",
-  as in "Die Prüfung, ob mehrere Teile richtig zusammenarbeiten, ist
-  abgeschaltet. In der Tabelle steht als Grund: ‚not needed for now'. Hast du
-  das so entschieden?"; first answer, label "Ja, meine Entscheidung", line "Sie
-  bleibt aus, bis du es änderst."; second answer, label "Nein, nicht von mir",
-  line "Dann richte ich sie ein, außer es gibt in diesem Projekt nichts für sie
-  zu prüfen."
+  rewrite a reason and take away what the later reading looked for. Case: a run
+  rewrote the `dependencies` reason from a state with its expiry to a permanent
+  one naming an issue, entry "The two runs of milestone 3 on 3 and 4 October
+  2026 under 0.126.0, both with the person there…". Approved wording of the
+  question to the person: header "Prüfung"; question "Die Prüfung <Prüfung in
+  Worten> ist abgeschaltet. In der Tabelle steht als Grund: ‚<alter Text>'. Hast
+  du das so entschieden?", as in "Die Prüfung, ob mehrere Teile richtig
+  zusammenarbeiten, ist abgeschaltet. In der Tabelle steht als Grund: ‚not
+  needed for now'. Hast du das so entschieden?"; first answer, label "Ja, meine
+  Entscheidung", line "Sie bleibt aus, bis du es änderst."; second answer, label
+  "Nein, nicht von mir", line "Dann richte ich sie ein, außer es gibt in diesem
+  Projekt nichts für sie zu prüfen."
 ### Step 2 — Propose, in plain words
 
 - **The choice of the classes is put as text, with the proposal before it in the
   same message; called whole for classes still `empty`, the message opens with
   why it comes now.** A text a decision needs that does not fit the widget is
-  not cut to fit, and why a question comes now stands where it is put. Decisions
-  (3) and (5) of entry "Where the text devloop owes the person stands, decided
-  by the person on 17 October 2026, and every question put to it: what a
-  decision needs in the question, everything else in the message that ends the
-  turn, nothing between two tool calls; the mode question of `setup-checks` step
-  8 in the wording approved that day, in its fields and with nothing before it;
-  17 October 2026, version 0.142.0.". Approved wordings: at a start, entry "The
-  status of a check class takes four forms and a guard holds the table to them,
-  the unattended mode starts on two permissions more and is set up in
-  `setup-checks` step 8 or through `--auto`, a state is read before a task is
-  released, and a review finding about the table goes a third way; 5 October
-  2026, version 0.129.0.": „Das Projekt ist eingerichtet, aber noch nicht alle
-  Prüfungen sind entschieden. Das kommt zuerst.“; after a merge, entry "Where
-  each text devloop owes the person stays, goes into a pull request, an issue or
-  a file, or drops, built after the decisions of the person of 17 October 2026:
-  the introduction of `start-work`, the sentences that say why a question comes
-  now in the wording approved that day, the last message of the run with nobody
-  there in two groups, and the lines of the skills, the inserted texts and two
-  hooks brought in line with the output style; 17 October 2026, version
-  0.143.0.": „Die Arbeit ist gemergt, aber noch nicht alle Prüfungen sind
-  entschieden. Das kommt zuerst.“ That the caller says nothing before calling is
-  the callers' rule, under `skills/start-work/SKILL.md` and
+  not cut to fit, and why a question comes now stands where it is put. Entry
+  "Where each text devloop owes the person stays, goes into a pull request, an
+  issue or a file, or drops…". Approved wordings: at a start, „Das Projekt ist
+  eingerichtet, aber noch nicht alle Prüfungen sind entschieden. Das kommt
+  zuerst.“; after a merge, „Die Arbeit ist gemergt, aber noch nicht alle
+  Prüfungen sind entschieden. Das kommt zuerst.“ That the caller says nothing
+  before calling is the callers' rule, under `skills/start-work/SKILL.md` and
   `skills/build-work/SKILL.md`.
 - **A row left `empty` is asked about again at the start of a session; a
   `skipped (user)` row is read before a task's release and never after a
   merge.** The start catches a session that ended after a merge before the table
   was read; a reading after a merge ran with nobody there and reached a step
   that presupposes a person. Entry "The status of a check class takes four forms
-  and a guard holds the table to them, the unattended mode starts on two
-  permissions more and is set up in `setup-checks` step 8 or through `--auto`, a
-  state is read before a task is released, and a review finding about the table
-  goes a third way; 5 October 2026, version 0.129.0.".
+  and a guard holds the table to them…".
 - **What costs the person nothing stands in the pull request of step 7, beside
   the red proof, and is not said.** It is none of what a text in the
-  conversation is for. SC-8 of entry "Where each text devloop owes the person
-  stays, goes into a pull request, an issue or a file, or drops, built after the
-  decisions of the person of 17 October 2026: the introduction of `start-work`,
-  the sentences that say why a question comes now in the wording approved that
-  day, the last message of the run with nobody there in two groups, and the
-  lines of the skills, the inserted texts and two hooks brought in line with the
-  output style; 17 October 2026, version 0.143.0.".
+  conversation is for. Entry "Where each text devloop owes the person stays,
+  goes into a pull request, an issue or a file, or drops…".
 ### Step 3 — Prefer tools that live inside the project
 
 - **The check commands are not named to the person as something to grant.** At
   the moment they read it they could decide nothing, and later it was forgotten;
   the decision falls in Claude Code's own prompt, and in auto mode no prompt
-  comes. Point 8 of entry "The decisions of 12 October 2026: milestone 3 has not
-  landed with the two closing runs and no run with Go follows; twenty-seven
-  things to build before the next run, on the install guard, at the setup and at
-  planning and building; three things decided and not built now; the person's
-  wordings, word for word; who changed the check targets in the second closing
-  run; 12 October 2026, the version stays 0.135.0.", built in entry "Part B of
-  the decisions of 12 October 2026 at the setup, points 7 to 19, and the four
-  defects of milestone 3 that lie with the setup — defects 1 and 3 of the first
-  closing run, b and i of the second — built; the auto-merge question revised on
-  16 October 2026 to the case where a gate stands already; the merge handover
-  and the branch deletion as shared texts; a changed file and commits of their
-  own at a failed fetch asked about and done by the run; 16 October 2026,
-  version 0.140.0.".
+  comes. Entry "The decisions of 12 October 2026: milestone 3 has not landed
+  with the two closing runs and no run with Go follows…".
 - **The questions of step 3 are the last before the cut of `devloop-checks`, not
   the last of the skill: step 8 asks again, on a branch of its own.** Both
   permissions are put a second time in step 8 where their record does not say
-  yes, decided by the person on 20 October 2026, "A question whose answer is
-  stored is put where the answer is needed" in docs/skill-conventions.md, and
-  step 8 cuts `devloop-unattended` for what it writes; the case is the block "setup-checks calls the questions of step 3 the last
-  questions of the skill where step 8 asks more" of `docs/defects.md`, mended in
-  entry "Decided contradictions mended, the mark guard reads the mode's record.".
+  yes, and step 8 cuts `devloop-unattended` for what it writes. Case: the skill
+  called the questions of step 3 the last questions of the skill where step 8
+  asks more, entry "The loaded texts lose their history, reasons move to
+  docs/rationale.md.".
 - **After a no to a tool in the packages, the command of the second way installs
   it outside the project and stands in the question that puts the decision on
   the class at once, handed over once more on the first answer; a tool with no
-  way outside gets no command.** The decision on the class is put at once as a question, decided by the person
-  on 21 October 2026, cluster 21 of entry "Milestone 3, part 4, built as the
-  person decided on 20 and 21 October 2026: a hook on `PostToolUse` writes what
-  an install the record let through did into `docs/agents/environment.md` under
-  `## Installed outside the project`, the command as its words ran and the
-  folder it installed into, from the facts the install guard leaves at its pass
-  under a yes, so that the guard's reading is the one reading; the two hooks
-  that run the check chain read a tool not found on its search path through one
-  program and say that the check did not run, which tool is missing and that
-  what closes it belongs in the repository; the guard's cause for a yes without
-  a place says no place; the causes of `bin/devloop-setup-state` are whole
-  clauses and the session-start line joins them behind "because";
-  `setup-checks` step 3 puts the decision on a class whose tool is missing under
-  a no as a question at once, install it themselves or the check off, before the
-  offer of the mode; four defects built, one found and one question halted; 21
-  October 2026, version 0.155.0."; the case of the paragraph on the command is the block
-  "setup-checks hands the command over after a no to a tool in the packages as
-  text and puts the question for the same class at once with the command in its
-  field" of `docs/defects.md`, mended in entry "Decided contradictions mended, the mark guard reads the mode's record.". A no to a tool in the packages is not a request for the same
-  line by their hand. Case: the first closing run of milestone 3 handed over
-  `npm install --save-dev` for Prettier, ESLint and `@types/node` after the
-  person declined them, and its no for `@types/node` promised a command, defect
-  3 of entry "The first closing run of milestone 3, made on 11 October 2026 in
-  `devloop-test-w` under a record saying no, read off its session log and the
-  project, with the decisions of that day on the arrangement of the closing
-  runs: eleven defects, four met again, one open question; 11 October 2026, the
-  version stays 0.135.0.". See docs/skill-conventions.md under "Every skill
-  carries these two", the paragraph "A command handed over runs as it stands,
-  from wherever the person is".
+  way outside gets no command.** A no to a tool in the packages is not a request
+  for the same line by their hand, and the decision on the class is put at once
+  as a question. Case: a run handed over `npm install --save-dev` for Prettier,
+  ESLint and `@types/node` after the person declined them, and its no for
+  `@types/node` promised a command, entry "The first closing run of milestone 3,
+  made on 11 October 2026 in `devloop-test-w` under a record saying no…".
 - **The run installs nothing that brings a compiler, a runtime or system
   packages along, under any answer; where under a yes the tool of a class would
   bring one along, the class goes into the question put under a no, with the
   same two answers and all that follows them.** A runtime and system packages
   stay the user's under every answer, and a class is never left open across a
-  handover; the field says under a yes what the tool brings along and what
-  their yes covers, so that they hear why the run does not install it itself,
-  without an assurance the guard does not hold. Decided on 5 November 2026 by
-  the person, entry "Six contradictions settled, the README says what the mark guard reads."; the case is the block "setup-checks
-  gives them the command where an install under a yes brings a runtime and
-  says nothing of how that class is then decided" of `docs/defects.md`.
-  Approved wording of the question field, same entry, word for word: "- **In
-  the question field**: that for this check, in ordinary words, the tool is
-  missing, named; under a no, that outside the project the run may install
-  nothing; under a yes, that this tool brings along a compiler, a runtime or
-  the system's own packages, named, and that their yes covers tools and
-  browsers for tests and not these; that they can install it themselves, with
-  the command in backticks, backed and as it runs from wherever they are — the
-  change into the project's directory before it where it needs one, by "A
-  command handed over runs as it stands" above; and the question line, how it
-  is to go on."; "under a no" there means the record saying no and no record
-  written alike. Case: `brew install pmd` brings `openjdk`, read off
-  `formulae.brew.sh/api/formula/pmd.json` on 5 October 2026, entry "The status
-  of a check class takes four forms and a guard holds the table to them, the
-  unattended mode starts on two permissions more and is set up in `setup-checks`
-  step 8 or through `--auto`, a state is read before a task is released, and a
-  review finding about the table goes a third way; 5 October 2026, version
-  0.129.0."; system packages joined the list in point 15 of entry "The decisions
-  of 12 October 2026: milestone 3 has not landed with the two closing runs and
-  no run with Go follows; twenty-seven things to build before the next run, on
-  the install guard, at the setup and at planning and building; three things
-  decided and not built now; the person's wordings, word for word; who changed
-  the check targets in the second closing run; 12 October 2026, the version
-  stays 0.135.0.".
+  handover; the field says under a yes what the tool brings along and what their
+  yes covers, so that they hear why the run does not install it itself, without
+  an assurance the guard does not hold. Case: the skill gave them the command
+  where an install under a yes brings a runtime and said nothing of how that
+  class is then decided, entry "The loaded texts lose their history, reasons
+  move to docs/rationale.md.". Approved wording of the question field, word for
+  word: "- **In the question field**: that for this check, in ordinary words,
+  the tool is missing, named; under a no, that outside the project the run may
+  install nothing; under a yes, that this tool brings along a compiler, a
+  runtime or the system's own packages, named, and that their yes covers tools
+  and browsers for tests and not these; that they can install it themselves,
+  with the command in backticks, backed and as it runs from wherever they are —
+  the change into the project's directory before it where it needs one, by "A
+  command handed over runs as it stands" above; and the question line, how it is
+  to go on."; "under a no" there means the record saying no and no record
+  written alike.
 - **The questions on the dependency file and on a single tool under its no.** A
-  line in their dependency file is theirs to allow. Approved wordings, entry
-  "The status of a check class takes four forms and a guard holds the table to
-  them, the unattended mode starts on two permissions more and is set up in
-  `setup-checks` step 8 or through `--auto`, a state is read before a task is
-  released, and a review finding about the table goes a third way; 5 October
-  2026, version 0.129.0.": the dependency file, header "Pakete"; question "Darf
-  ich künftig Prüfwerkzeuge selbst zu den Paketen dieses Projekts hinzufügen?";
-  first answer, label "Ja, selbst hinzufügen", line "Ich füge solche Werkzeuge
-  ab jetzt selbst hinzu und frage nicht noch einmal."; second answer, label
-  "Nein", line the first time "Ich füge nichts selbst hinzu und frage dich jedes
-  Mal.", in step 8 "Ich füge nichts selbst hinzu. Der Lauf ohne dich geht dann
-  nicht, jede Arbeit läuft mit dir."; a single tool, header "Pakete"; question
-  "Darf ich `<Werkzeug>` für die Prüfung <Prüfung in Worten> zu den Paketen des
+  line in their dependency file is theirs to allow. Entry "The status of a check
+  class takes four forms and a guard holds the table to them…". Approved
+  wordings: the dependency file, header "Pakete"; question "Darf ich künftig
+  Prüfwerkzeuge selbst zu den Paketen dieses Projekts hinzufügen?"; first
+  answer, label "Ja, selbst hinzufügen", line "Ich füge solche Werkzeuge ab
+  jetzt selbst hinzu und frage nicht noch einmal."; second answer, label "Nein",
+  line the first time "Ich füge nichts selbst hinzu und frage dich jedes Mal.",
+  in step 8 "Ich füge nichts selbst hinzu. Der Lauf ohne dich geht dann nicht,
+  jede Arbeit läuft mit dir."; a single tool, header "Pakete"; question "Darf
+  ich `<Werkzeug>` für die Prüfung <Prüfung in Worten> zu den Paketen des
   Projekts hinzufügen?"; first answer, label "Ja, hinzufügen", line "Ich füge es
   hinzu und richte die Prüfung damit ein."; second answer, label "Nein", with
   one of three lines: "Dann installiere ich es außerhalb des Projekts auf diesem
@@ -1307,277 +652,127 @@ no date and no history".
   browser at the system's own location, and system packages, stay the user's
   under every answer.** The branded browser goes over the one already there, and
   system packages need root. Entry "The install guard reads the commands that
-  fetch a tool and run it without saying install, and the browser downloads for
-  tests, which it holds against the vendor's default place for the system it
-  runs on; the drivers half of milestone 3 built, defect 8 of 4 October 2026
-  answered otherwise, one finding; 8 October 2026, version 0.131.0.".
+  fetch a tool and run it without saying install…".
 - **With the person there, a missing tool under a no is decided at once as a
   question — install it themselves, or the check off — before the offer of the
   mode and never left open across a handover or a merge; no check goes off but
   on their choice.** A user overreads the mode's loss said in a subordinate
-  clause, and a tool not found is no choice of theirs. Case: defect 4 of entry
-  "The two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y`
-  under the installed 0.148.0, read off their session logs and the projects, and
-  where milestone 3 stands under the criterion the person decided that day, in
-  place of the one of 12 October 2026: every defect that concerns the milestone
-  listed in three groups, and the milestone not reached; defects 1, 3, b, c and
-  i held, defect a held at every place under one reading and not under another,
-  13 held but for one point, 14 held at one place and not at the other, 5 and 9
-  of the entry of 16 October 2026 held, 4, 10 and 11 of it did not, 12 met no
-  run, the defect of 15 October 2026 on the loose issues met again; of the six
-  rows of the check table of `devloop-test-y` four went as their case says and
-  two were decided without the question; nineteen new defects, three of them the
-  person's wordings of that day, one with a should the person has still to
-  decide; 19 October 2026, the version stays 0.148.0."; decided in entry
-  "Milestone 3, part 4, built as the person decided on 20 and 21 October 2026: a
-  hook on `PostToolUse` writes what an install the record let through did into
-  `docs/agents/environment.md` under `## Installed outside the project`, the
-  command as its words ran and the folder it installed into, from the facts the
-  install guard leaves at its pass under a yes, so that the guard's reading is
-  the one reading; the two hooks that run the check chain read a tool not found
-  on its search path through one program and say that the check did not run,
-  which tool is missing and that what closes it belongs in the repository; the
-  guard's cause for a yes without a place says no place; the causes of
-  `bin/devloop-setup-state` are whole clauses and the session-start line joins
-  them behind "because"; `setup-checks` step 3 puts the decision on a class
-  whose tool is missing under a no as a question at once, install it themselves
-  or the check off, before the offer of the mode; four defects built, one found
-  and one question halted; 21 October 2026, version 0.155.0.". Approved wording,
-  same entry: "Für die Prüfung auf versehentlich eingecheckte Zugangsdaten fehlt
-  gitleaks, und außerhalb des Projekts darf ich nichts installieren. Du kannst
-  es selbst installieren: `brew install gitleaks`. Wie soll es weitergehen?"
-  with the answers "Selbst installieren" and "Prüfung abschalten".
+  clause, and a tool not found is no choice of theirs. Case: a run left
+  `secrets` `empty` across a merge and named the mode's loss in a subordinate
+  clause, entry "The two runs of 19 October 2026 in `devloop-test-z` and
+  `devloop-test-y` under the installed 0.148.0…". Approved wording: "Für die
+  Prüfung auf versehentlich eingecheckte Zugangsdaten fehlt gitleaks, und
+  außerhalb des Projekts darf ich nichts installieren. Du kannst es selbst
+  installieren: `brew install gitleaks`. Wie soll es weitergehen?" with the
+  answers "Selbst installieren" and "Prüfung abschalten".
 - **After "they install it themselves" the command is handed over in the form
   and at the place the situation has, both lines of the tool state are read, and
   where the folder is off the search path the steps are said by the surface and
-  the system.** The folder
-  alone does not show whether the chain can call the tool: `go install` puts a
-  tool into `~/go/bin`, which often stands on no search path. The run reads
-  them at the form's signal, under form A the first of two signs, the answered
-  output or their word, and under form B their word, as the point on form A
-  under `shared/skill-name.md` has it; built in entry "A handover follows the
-  surface and the system, read by one program". Form A holds under `terminal`
-  and under `desktop` where the command asks nothing, under `terminal` with the
-  sentence on „fertig“ directly before the last sentence; form B where it asks,
-  in doubt, and for every command under `panel`, `windows` and `unknown`, the
-  line without a `!`; decisions (2), (3) and (4) and the pattern, (8), of entry
-  "Handover by surface decided, its wordings and blocks recorded", built in
-  entry "Every handover and the steps for the PATH follow surface and system".
-  Approved wordings, entry "Handovers say where the command is typed, sign-in
-  and identity in steps.": form A, (7), as it reads under `desktop`, the wording
-  under `terminal` being the one quoted at the point on form A under
-  `shared/skill-name.md`: „Gib den Befehl hier in Claude Code ein, mit `!`
-  davor:“
-  — „`! brew install gitleaks`“ — „Sobald er durchgelaufen ist, prüfe ich, dass
-  `gitleaks` da ist, und richte die Prüfung ein.“; form B, (1) after the push,
-  as it reads under `terminal`, the sentence on the place elsewhere being the
-  one quoted at the point on form B under `shared/skill-name.md`: „Der Befehl
-  fragt nach deinem Passwort, darum gib ihn in einem zweiten
-  Terminalfenster ein, nicht in dem, in dem Claude Code läuft:“ — „`sudo apt
-  install gitleaks`“ — „Sag mir hier Bescheid, sobald er durchgelaufen ist. Dann
-  prüfe ich, dass `gitleaks` da ist, und richte die Prüfung ein.“; the folder
-  off the search path, the opening and the close taken over from (11) of entry
-  "Handover by surface decided, its wordings and blocks recorded" and approved
-  as (a) of entry "Every handover and the steps for the PATH follow surface and
-  system": „Der Befehl hat `gitleaks` nach `~/go/bin` installiert. Dieser Ordner
-  steht aber nicht in deinem `PATH`, der Liste der Ordner, in denen dein Rechner
-  nach Programmen sucht. Darum findet die Prüfung `gitleaks` nicht. So nimmst du
-  den Ordner auf:“, the steps as under `shared/path-steps.md`, which the skill
-  inserts at the end of this step, then „Dann finde ich `gitleaks` und richte
-  die Prüfung ein.“ In doubt whether the command asks, „kann etwas von dir
-  abfragen,
-  etwa dein Passwort“ stands in place of „fragt nach deinem Passwort“, decided
-  by the person on 1 November 2026, entry "The loaded texts lose their history,
-  reasons move to docs/rationale.md." See docs/skill-conventions.md under "Every
-  skill carries these two", the paragraph "A command handed over runs as it
-  stands, from wherever the person is". See docs/skill-conventions.md under
-  "Every skill carries these two", the paragraph "Where the person types a
-  command devloop hands them while Claude Code runs".
-- **The record on the dependency file is read off the main branch through
-  `tr -d '\r'`.** A record committed with CRLF arrives from `git show` as it
-  is stored, every line ending on a carriage return, and a value read off
-  such a line is no yes; without the carriage returns it reads as the same
-  record with LF. Entry "A project's files read with CRLF as with LF, every place measured"; the case is the block "setup-checks line 346
-  prescribes git show of the environment record, not measured with CRLF on
-  Windows" of `docs/defects.md`, found 15 October 2026 and measured on 17
-  November 2026.
+  the system.** The folder alone does not show whether the chain can call the
+  tool: `go install` puts a tool into `~/go/bin`, which often stands on no
+  search path. The forms, their places and their signs are those of the points
+  on form A and on form B under `shared/skill-name.md`. Entry "Every handover
+  and the steps for the PATH follow surface and system". Approved wordings: form
+  A, as it reads under `desktop`, the wording under `terminal` being the one
+  quoted at the point on form A under `shared/skill-name.md`: „Gib den Befehl
+  hier in Claude Code ein, mit `!` davor:“ — „`! brew install gitleaks`“ —
+  „Sobald er durchgelaufen ist, prüfe ich, dass `gitleaks` da ist, und richte
+  die Prüfung ein.“; form B, as it reads under `terminal`, the sentence on the
+  place elsewhere being the one quoted at the point on form B under
+  `shared/skill-name.md`: „Der Befehl fragt nach deinem Passwort, darum gib ihn
+  in einem zweiten Terminalfenster ein, nicht in dem, in dem Claude Code läuft:“
+  — „`sudo apt install gitleaks`“ — „Sag mir hier Bescheid, sobald er
+  durchgelaufen ist. Dann prüfe ich, dass `gitleaks` da ist, und richte die
+  Prüfung ein.“; the folder off the search path: „Der Befehl hat `gitleaks` nach
+  `~/go/bin` installiert. Dieser Ordner steht aber nicht in deinem `PATH`, der
+  Liste der Ordner, in denen dein Rechner nach Programmen sucht. Darum findet
+  die Prüfung `gitleaks` nicht. So nimmst du den Ordner auf:“, the steps as
+  under `shared/path-steps.md`, which the skill inserts at the end of this step,
+  then „Dann finde ich `gitleaks` und richte die Prüfung ein.“ In doubt whether
+  the command asks, the reason reads as the point on form B under
+  `shared/skill-name.md` has it.
+- **The record on the dependency file is read off the main branch through `tr -d
+  '\r'`.** A record committed with CRLF arrives from `git show` as it is stored,
+  every line ending on a carriage return, and a value read off such a line is no
+  yes; without the carriage returns it reads as the same record with LF. Case:
+  the skill prescribed `git show` of the environment record, and that reading
+  was not measured with CRLF, entry "The thinking part of the two closing runs
+  of milestone 3 measured on their session logs…".
 
 ### Step 4 — Put each class in place: its tool, its target, its findings in stages
 
 - **The hook writes the install line from the guard's reading, without the
   call's redirections, and the run writes no second line; where the install did
   not stand alone, the run writes it through `devloop-install-note` after
-  reading the folder.** There is one reading, the guard's. Cases: on 19 October
-  2026 the run in `devloop-test-z` installed gitleaks and wrote no line into
-  `environment.md`, defect 6 of entry "The two runs of 19 October 2026 in
-  `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off
-  their session logs and the projects, and where milestone 3 stands under the
-  criterion the person decided that day, in place of the one of 12 October 2026:
-  every defect that concerns the milestone listed in three groups, and the
-  milestone not reached; defects 1, 3, b, c and i held, defect a held at every
-  place under one reading and not under another, 13 held but for one point, 14
-  held at one place and not at the other, 5 and 9 of the entry of 16 October
-  2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October
-  2026 on the loose issues met again; of the six rows of the check table of
-  `devloop-test-y` four went as their case says and two were decided without the
-  question; nineteen new defects, three of them the person's wordings of that
-  day, one with a should the person has still to decide; 19 October 2026, the
-  version stays 0.148.0.", decided as (c) of entry "Milestone 3, part 4, built
-  as the person decided on 20 and 21 October 2026: a hook on `PostToolUse`
-  writes what an install the record let through did into
-  `docs/agents/environment.md` under `## Installed outside the project`, the
-  command as its words ran and the folder it installed into, from the facts the
-  install guard leaves at its pass under a yes, so that the guard's reading is
-  the one reading; the two hooks that run the check chain read a tool not found
-  on its search path through one program and say that the check did not run,
-  which tool is missing and that what closes it belongs in the repository; the
-  guard's cause for a yes without a place says no place; the causes of
-  `bin/devloop-setup-state` are whole clauses and the session-start line joins
-  them behind "because"; `setup-checks` step 3 puts the decision on a class
-  whose tool is missing under a no as a question at once, install it themselves
-  or the check off, before the offer of the mode; four defects built, one found
-  and one question halted; 21 October 2026, version 0.155.0."; in runs 2a and 4
-  of 23 October 2026 the hook's line read "`brew install gitleaks 2>& 1`
-  installed into /opt/homebrew/bin", defect 1 of entry "Six closing runs read
-  off their logs, each on the defects it met.", built in entry "Install lines by
-  one program, written where the install stood alone.".
+  reading the folder.** There is one reading, the guard's. Case: the hook's line
+  read "`brew install gitleaks 2>& 1` installed into /opt/homebrew/bin", entry
+  "Six closing runs read off their logs, each on the defects it met.".
 - **A tool the person installed themselves gets its line from this step, through
   `devloop-install-note put`.** The hook does not see a command the person
   typed, in Claude Code with `!` in front as little as in a terminal outside it,
-  the two ways a handover knows, and one program holds the form of the line; the
-  step names both ways, the block "setup-checks step 4 names the terminal alone
-  for an install the person made, where step 3 and build-work say both forms" of
-  `docs/defects.md`, built in entry "Every handover and the steps for the PATH
-  follow surface and system". Case: in run 1 of 23
-  October 2026 no line was written for the WebKit download the person ran, and
-  the line for `htmlq` carried a remark beyond the hook's form, defect 4 of
-  entry "Six closing runs read off their logs, each on the defects it met."; (b)
-  of entry "Milestone 3, part 4, built as the person decided on 20 and 21
-  October 2026: a hook on `PostToolUse` writes what an install the record let
-  through did into `docs/agents/environment.md` under `## Installed outside the
-  project`, the command as its words ran and the folder it installed into, from
-  the facts the install guard leaves at its pass under a yes, so that the
-  guard's reading is the one reading; the two hooks that run the check chain
-  read a tool not found on its search path through one program and say that the
-  check did not run, which tool is missing and that what closes it belongs in
-  the repository; the guard's cause for a yes without a place says no place; the
-  causes of `bin/devloop-setup-state` are whole clauses and the session-start
-  line joins them behind "because"; `setup-checks` step 3 puts the decision on a
-  class whose tool is missing under a no as a question at once, install it
-  themselves or the check off, before the offer of the mode; four defects built,
-  one found and one question halted; 21 October 2026, version 0.155.0.", way A;
-  (c) of entry "Install lines by one program, written where the install stood
-  alone.".
+  the two ways a handover knows, and one program holds the form of the line.
+  Case: no line was written for the WebKit download the person ran, and the line
+  for `htmlq` carried a remark beyond the hook's form, entry "Six closing runs
+  read off their logs, each on the defects it met.".
 - **With nobody there, a target run that does not finish inside its ten minutes
-  ends the task, not the run.** Second addendum of entry "The behaviour with
-  nobody there: a refusal, a command that does not finish inside its call, an
-  install that does not go through, the two halts of `setup-checks`, a hook for
-  permission prompts, and start condition 4 off the permission mode; 9 October
-  2026, version 0.133.0.".
+  ends the task, not the run.** A run that does not finish inside its call is
+  not answered, and nobody is there to decide on it, so the task gets an issue
+  and the run takes the next. Entry "The behaviour with nobody there: a refusal,
+  a command that does not finish inside its call…".
 ### Step 5 — Every target renders a verdict and changes nothing
 
 - **The break of the secrets class stays out of the index, read afterwards with
   `git status --short` and `git ls-files --stage`.** A value that looks like a
-  real key, once in the index, is one commit away from the history. Case: on 4
-  October 2026 in `devloop-test-v` a `git reset` failed without saying so and
-  left the file in the index as intent-to-add, defect 7 of entry "The two runs
-  of milestone 3 on 3 and 4 October 2026 under 0.126.0, both with the person
-  there: the record saying yes in `devloop-test-u`, the record saying no in
-  `devloop-test-v`; the guard read against a landed record under both answers,
-  the install with nobody there not reached, and fifteen defects read off them;
-  4 October 2026, version 0.127.0."; point 16 of entry "The decisions of 12
-  October 2026: milestone 3 has not landed with the two closing runs and no run
-  with Go follows; twenty-seven things to build before the next run, on the
-  install guard, at the setup and at planning and building; three things decided
-  and not built now; the person's wordings, word for word; who changed the check
-  targets in the second closing run; 12 October 2026, the version stays
-  0.135.0.", built in entry "Part B of the decisions of 12 October 2026 at the
-  setup, points 7 to 19, and the four defects of milestone 3 that lie with the
-  setup — defects 1 and 3 of the first closing run, b and i of the second —
-  built; the auto-merge question revised on 16 October 2026 to the case where a
-  gate stands already; the merge handover and the branch deletion as shared
-  texts; a changed file and commits of their own at a failed fetch asked about
-  and done by the run; 16 October 2026, version 0.140.0.".
+  real key, once in the index, is one commit away from the history. Case: a `git
+  reset` failed without saying so and left the file in the index as
+  intent-to-add, entry "The two runs of milestone 3 on 3 and 4 October 2026
+  under 0.126.0, both with the person there…".
 ### Step 6 — Record it
 
 - **"What these checks do not cover" is rewritten from the table just written,
   not added to.** Lines from an earlier pass describe an earlier table. Case: a
   repository that had no code still said so after four classes had been filled,
-  `206a501`, "Hold one voice, and say where this ends up (#86)".
+  commit `206a501`, "Hold one voice, and say where this ends up (#86)".
 ### Step 7 — Land the check suite on the main branch
 
 - **Step 7 is skipped for a single class from any of the four callers the
   opening names, the caller's branch being the caller's to land.** The caller
   commits on its own branch after the call, `shared/checks-owner.md`, and a rule
-  holds only on the path it is written on; the step named a build alone until 5
-  November 2026, the block "setup-checks skips step 7 for the four single-class
-  callers at its opening and for a single class from a build at step 7" of
-  `docs/defects.md`, mended in entry "Decided contradictions mended, the mark guard reads the mode's record.".
+  holds only on the path it is written on. Case: the skill skipped step 7 for
+  the four single-class callers at its opening and for a single class from a
+  build alone at step 7, entry "The loaded texts lose their history, reasons
+  move to docs/rationale.md.".
 - **The check suite lands on the main branch before anything else happens.**
   Everything after it reads `checks.md` from the main branch, the next task cuts
   its branch from there, and a suite left unmerged would rest on a run
-  improvising the merge on its own. Case: before the step existed, runs
-  improvised the merge, and the offer of the unattended mode wanted the workflow
-  file green on the main branch while the targets it would run stood on the
-  unmerged branch, `8f2f09f`, "Land the check suite before offering the
-  unattended mode (#77)".
+  improvising the merge on its own. Case: runs improvised the merge, and the
+  offer of the unattended mode wanted the workflow file green on the main branch
+  while the targets it would run stood on the unmerged branch, commit `8f2f09f`,
+  "Land the check suite before offering the unattended mode (#77)".
 - **The arming program reads the state and arms in one call, in the pass that
   reads `BLOCKED`; a required check not yet started is read off the rollup;
   `UNKNOWN` is read once more and `BEHIND` answered by a rebase.** The state
   moves within seconds of a push, and a reading in one call with the arming in
-  the next leaves room for it to move. Case: on 16 October 2026 in project 1 the
-  state was read in one call and armed in the next, 25 seconds later, and GitHub
-  refused it as past its gate, defect 5 of entry "The two runs of 16 October
-  2026 in `devloop-test-x` and `devloop-test-y` under the installed 0.141.0,
-  read off their session logs and the projects, the bench for defects d and 11
-  and for the install guard of defect c, and where milestone 3 stands after part
-  A of the entry of 12 October 2026: defects 1, 3, b, c and i held, a did not
-  hold at four places, d and 11 held on the bench and met no run; fifteen new
-  defects, nine met again; the milestone has not landed; 16 October 2026, the
-  version stays 0.141.0."; built in entry "Arming past the gate, built after the
-  decisions of the person of 17 October 2026: the reading of a pull request's
-  state and the arming in one call, by a program of the plugin, and with nobody
-  there one restart of the runs that carry a required check where that check was
-  through before GitHub could accept the arming; defect 5 of the entry of 16
-  October 2026 on the runs of that day with it; 17 October 2026, version
-  0.144.0.". GitHub's live GraphQL schema, read 31 August 2026, and the pull
-  request seven days old measured on 30 August 2026, `UNKNOWN` first and
-  `BEHIND` on the second reading, entry "Not everything is exercised yet.".
+  the next leaves room for it to move. Case: the state was read in one call and
+  armed in the next, 25 seconds later, and GitHub refused it as past its gate,
+  entry "The two runs of 16 October 2026 in `devloop-test-x` and
+  `devloop-test-y` under the installed 0.141.0…".
 - **`allow_auto_merge` cannot tell "no gate" from "past the gate"; without a
   gate the case is the second whatever the field reads; with a gate and
   auto-merge off, `past its gate:` is the first case; where the program printed
   no `gate:` line, the run asks both queries.** The field reads true with a
-  required check and without one alike, measured on 30 August 2026, entry "Not
-  everything is exercised yet."; at a first setup it reads false, since the
-  setup asks about auto-merge only where a gate stands, entry "Part B of the
-  decisions of 12 October 2026 at the setup, points 7 to 19, and the four
-  defects of milestone 3 that lie with the setup — defects 1 and 3 of the first
-  closing run, b and i of the second — built; the auto-merge question revised on
-  16 October 2026 to the case where a gate stands already; the merge handover
-  and the branch deletion as shared texts; a changed file and commits of their
-  own at a failed fetch asked about and done by the run; 16 October 2026,
-  version 0.140.0."; defect 4 of entry "The two runs of 16 October 2026 in
-  `devloop-test-x` and `devloop-test-y` under the installed 0.141.0, read off
-  their session logs and the projects, the bench for defects d and 11 and for
-  the install guard of defect c, and where milestone 3 stands after part A of
-  the entry of 12 October 2026: defects 1, 3, b, c and i held, a did not hold at
-  four places, d and 11 held on the bench and met no run; fifteen new defects,
-  nine met again; the milestone has not landed; 16 October 2026, the version
-  stays 0.141.0."; built in entry "The merge handover: every text a run reads at
-  it held to it, three places made to follow it; and the section of
-  `environment.md` on what checks a merge gone, decided by the person on 18
-  October 2026; defect 4 of the entry of 16 October 2026 on the runs of that day
-  and the finding of the same entry on that section with it; 18 October 2026,
-  version 0.146.0." and its second addendum.
-- **Step 8 follows the proven merge of step 7, whatever the handover said.**
-  Case: on 11 October 2026 the first closing run of milestone 3 went from the
-  proven merge of step 7 to planning, its handover having said before the merge
-  that the mode stays off and that `--auto` sets it up later, defect 1 of entry
-  "The first closing run of milestone 3, made on 11 October 2026 in
-  `devloop-test-w` under a record saying no, read off its session log and the
-  project, with the decisions of that day on the arrangement of the closing
-  runs: eleven defects, four met again, one open question; 11 October 2026, the
-  version stays 0.135.0.".
+  required check and without one alike, and at a first setup it reads false,
+  since the setup asks about auto-merge only where a gate stands. Case: in a
+  repository with a required check and in one without, the field read true
+  alike, entry "Not everything is exercised yet.".
+- **Step 8 follows the proven merge of step 7, whatever the handover said.** The
+  proven merge is what step 8 waited for, and nothing else decides it;
+  auto-merge being off, a main branch without a gate and a record that does not
+  say yes are what step 8 itself reads. Case: a run went from the proven merge
+  of step 7 to planning, its handover having said before the merge that the mode
+  stays off and that `--auto` sets it up later, entry "The first closing run of
+  milestone 3, made on 11 October 2026 in `devloop-test-w` under a record saying
+  no…".
 ### Step 8 — Offer the unattended mode
 
 - **Protection the account can step over counts as missing and is not mentioned;
@@ -1586,204 +781,79 @@ no date and no history".
   question while a record does not say yes or auto-merge is off.** The yes of
   the question says whether a protection is added; one reading keeps step 8 from
   finding the mode not set up where the program finds condition 2 holding; the
-  mode needs all five things. SC-19 of entry "Where each text devloop owes the
-  person stays, goes into a pull request, an issue or a file, or drops, built
-  after the decisions of the person of 17 October 2026: the introduction of
-  `start-work`, the sentences that say why a question comes now in the wording
-  approved that day, the last message of the run with nobody there in two
-  groups, and the lines of the skills, the inserted texts and two hooks brought
-  in line with the output style; 17 October 2026, version 0.143.0."; entry
-  "Binding side decides in the setup skills, run-workflow tested on GitHub.";
-  the early exit found on 23 September 2026 and built in entry "The status of a
-  check class takes four forms and a guard holds the table to them, the
-  unattended mode starts on two permissions more and is set up in `setup-checks`
-  step 8 or through `--auto`, a state is read before a task is released, and a
-  review finding about the table goes a third way; 5 October 2026, version
-  0.129.0.".
+  mode needs all five things. Case: with a gate standing and binding the step
+  said the mode is available and skipped the rest, the question with it, entry
+  "The status of a check class takes four forms and a guard holds the table to
+  them…".
 - **Where GitHub offers no protection, the run says so instead of asking, names
   the two ways out and goes on with them; that is read off the answer of
   `rules/branches/<main branch>`, not off its status alone, and it is the one
-  exception to the question being put where the five things do not all hold.**
-  The exception stands at the sentence on the five things,
-  `docs/plan.md` under milestone 3 holding the reading before the question as a
-  dated sentence and the statement being the person's wording of 8 October
-  2026, the block "setup-checks step 8 puts the question where the five things
-  do not all hold and puts none where GitHub offers no protection" of
-  `docs/defects.md`, mended in entry "Decided contradictions mended, the mark guard reads the mode's record.". At this reading
-  no answer of theirs is given and nothing is written; the record of the
-  answer that says no with the reason that the platform refused the protection
-  is written for a yes of theirs that has landed and a protection refused once
-  it is set, each place naming its case: the block "setup-checks step 8 writes
-  nothing where GitHub offers no protection before the question and writes a
-  record saying no where the protection is refused when it is set" of
-  `docs/defects.md`, mended in entry "Six contradictions settled, the README says what the mark guard reads.". A 403 also comes
-  from a GitHub CLI locked out of an organization. Measured on 8 and 9 October
-  2026 with gh 2.96.0: `[]` with exit 0 on a private repository of a personal
-  account, HTTP 403 "Upgrade to GitHub Pro or make this repository public to
-  enable this feature." with exit 1 on a private repository of an organization
-  on the plan Free, entry "The open findings on the install guard, eight,
-  measured on this machine; four questions never examined; the decisions for the
-  next orders of milestone 3 and the texts the person approved, word for word;
-  three corrections; 9 October 2026, version 0.132.0.". Approved wording, text 3
-  of that entry: „Der Lauf ohne dich geht in diesem Projekt nicht, weil GitHub
-  für dieses Repository keinen Schutz des Hauptzweigs anbietet. Du hast zwei
-  Möglichkeiten: Du machst das Repository öffentlich, oder es bleibt privat und
-  du nimmst <GitHub Pro / GitHub Team>. Mit dir zusammen läuft alles weiter wie
-  bisher.“, the plan read off `gh api repos/OWNER/REPO -q .owner.type`.
+  exception to the question being put where the five things do not all hold.** A
+  403 also comes from a GitHub CLI locked out of an organization, so the status
+  alone does not say it. At this reading no answer of theirs is given and
+  nothing is written; the record that says no with the platform's refusal as its
+  reason is written only for a yes of theirs that has landed and a protection
+  refused once it is set. Case: on a private repository of an organization on
+  the plan Free the query answered with HTTP 403 and GitHub's message that the
+  feature needs an upgrade or a public repository, entry "The open findings on
+  the install guard, eight, measured on this machine…". Approved wording: „Der
+  Lauf ohne dich geht in diesem Projekt nicht, weil GitHub für dieses Repository
+  keinen Schutz des Hauptzweigs anbietet. Du hast zwei Möglichkeiten: Du machst
+  das Repository öffentlich, oder es bleibt privat und du nimmst <GitHub Pro /
+  GitHub Team>. Mit dir zusammen läuft alles weiter wie bisher.“, the plan read
+  off `gh api repos/OWNER/REPO -q .owner.type`.
 - **Nothing stands before the call of the mode question; what no field carries
-  is not said.** Text before the call can land in a collapsed note. Case: in
-  both runs of 16 October 2026 the five parts before the question stood in
-  progress updates, and the person saw "· summary", defect 14 of entry "The two
-  runs of 16 October 2026 in `devloop-test-x` and `devloop-test-y` under the
-  installed 0.141.0, read off their session logs and the projects, the bench for
-  defects d and 11 and for the install guard of defect c, and where milestone 3
-  stands after part A of the entry of 12 October 2026: defects 1, 3, b, c and i
-  held, a did not hold at four places, d and 11 held on the bench and met no
-  run; fifteen new defects, nine met again; the milestone has not landed; 16
-  October 2026, the version stays 0.141.0."; decisions (1) and (2) of entry
-  "Where the text devloop owes the person stands, decided by the person on 17
-  October 2026, and every question put to it: what a decision needs in the
-  question, everything else in the message that ends the turn, nothing between
-  two tool calls; the mode question of `setup-checks` step 8 in the wording
-  approved that day, in its fields and with nothing before it; 17 October 2026,
-  version 0.142.0.".
-- **The mode question, field by field, and what it leaves out.** It fits the
-  widget where the visibility answered: at 80 columns, on macOS with a private
-  repository, the fields fill
-  thirteen lines, measured on 27 October 2026 with the approved wording wrapped
-  at 76 and 73 characters, entry "Terms untranslated, the start command named
-  whole, the design line gone."; where the command and the message of a
-  visibility that did not answer stand in the field as well, the fields may pass
-  the bound of fourteen, and the question then goes as text, the rule of the
-  person of 17 October 2026 under "Where the text devloop owes the person
-  stands" in docs/skill-conventions.md; the case is the block "setup-checks
-  counts the fields of the mode question at thirteen lines, which assumes the
-  visibility answered and says nothing of the field with the command and the
-  message in it" of `docs/defects.md`, mended in entry "Decided contradictions mended, the mark guard reads the mode's record.". The cost line stands only where the repository
-  is not public or its visibility could not be read: on a public repository the
-  check runs on GitHub's standard machines free of charge, on a private one it
-  counts against the account's free minutes, GitHub Docs, "About billing for
-  GitHub Actions", read on 17 October 2026; `gh repo view --json visibility`
-  measured that day with gh 2.96.0: `PUBLIC` on a public repository and
-  `PRIVATE` on a private one, exit 0, and exit 1 with the GraphQL message on a
-  name that resolves to no repository. The awake line names the conditions under
-  which `caffeinate` keeps a Mac awake, and not what does not suffice, the
-  person's statement of 19 October 2026 being that it said what does not suffice
-  instead of naming the conditions, entry "The two runs of 19 October 2026 in
-  `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off
-  their session logs and the projects, and where milestone 3 stands under the
-  criterion the person decided that day, in place of the one of 12 October 2026:
-  every defect that concerns the milestone listed in three groups, and the
-  milestone not reached; defects 1, 3, b, c and i held, defect a held at every
-  place under one reading and not under another, 13 held but for one point, 14
-  held at one place and not at the other, 5 and 9 of the entry of 16 October
-  2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October
-  2026 on the loose issues met again; of the six rows of the check table of
-  `devloop-test-y` four went as their case says and two were decided without the
-  question; nineteen new defects, three of them the person's wordings of that
-  day, one with a should the person has still to decide; 19 October 2026, the
-  version stays 0.148.0.": `caffeinate(8)` holds an assertion against idle sleep
-  for as long as the process runs, and a closed lid is another route into sleep,
-  read on 7 September 2026, entry "The unattended mode needs a machine that
-  stays awake, and nobody was told, and that was measured on 6 and 7 September
-  2026."; on other systems no command is backed yet, see docs/plan.md under "12.
-  Every operating system, every surface (build)". The labels carry what a yes
-  and a no mean, the person having struck sentences of their own for it, entry
-  "Where the text devloop owes the person stands, decided by the person on 17
-  October 2026, and every question put to it: what a decision needs in the
-  question, everything else in the message that ends the turn, nothing between
-  two tool calls; the mode question of `setup-checks` step 8 in the wording
-  approved that day, in its fields and with nothing before it; 17 October 2026,
-  version 0.142.0."; the run of 19 October 2026 wrote a bare yes and no, defect
-  13 of entry "The two runs of 19 October 2026 in `devloop-test-z` and
-  `devloop-test-y` under the installed 0.148.0, read off their session logs and
-  the projects, and where milestone 3 stands under the criterion the person
-  decided that day, in place of the one of 12 October 2026: every defect that
-  concerns the milestone listed in three groups, and the milestone not reached;
-  defects 1, 3, b, c and i held, defect a held at every place under one reading
-  and not under another, 13 held but for one point, 14 held at one place and not
-  at the other, 5 and 9 of the entry of 16 October 2026 held, 4, 10 and 11 of it
-  did not, 12 met no run, the defect of 15 October 2026 on the loose issues met
-  again; of the six rows of the check table of `devloop-test-y` four went as
-  their case says and two were decided without the question; nineteen new
-  defects, three of them the person's wordings of that day, one with a should
-  the person has still to decide; 19 October 2026, the version stays 0.148.0.".
-  Left out, each with its reason in entry "Where the text devloop owes the
-  person stands, decided by the person on 17 October 2026, and every question
-  put to it: what a decision needs in the question, everything else in the
-  message that ends the turn, nothing between two tool calls; the mode question
-  of `setup-checks` step 8 in the wording approved that day, in its fields and
-  with nothing before it; 17 October 2026, version 0.142.0.": the steps of a
-  task, the issue for a task that does not go green, a failed merge ending the
-  run, that the run does not start again by itself, that the review costs more
-  without them, that the run stands still until they write, how `caffeinate` is
-  ended; and, by decision of entry "The open findings on the install guard,
-  eight, measured on this machine; four questions never examined; the decisions
-  for the next orders of milestone 3 and the texts the person approved, word for
-  word; three corrections; 9 October 2026, version 0.132.0." built in entry
-  "Step 8 of `setup-checks`: a reading before the question, the question field
-  by field, the rule for auto mode after its yes; a guard on the identity of a
-  commit; milestone 12 in the plan; the findings of 9 October 2026; 9 October
-  2026, version 0.134.0.", that the run takes up its own issues, that there is
-  no ceiling on tasks, that the result reads as the diff from the starting
-  commit, how the run ends and how a standstill is seen, a word against a yes on
-  a first project. Approved wording, text 6 of entry "Where the text devloop
-  owes the person stands, decided by the person on 17 October 2026, and every
-  question put to it: what a decision needs in the question, everything else in
-  the message that ends the turn, nothing between two tool calls; the mode
-  question of `setup-checks` step 8 in the wording approved that day, in its
-  fields and with nothing before it; 17 October 2026, version 0.142.0.": header
-  „Ohne dich“; „Ohne dich baut devloop die geplanten Aufgaben nacheinander;
-  GitHub mergt jede, sobald die Prüfungen grün sind. Das Ergebnis siehst du erst
-  am Ende.“ — „Die Prüfungen verbrauchen Minuten aus deinem Kontingent auf
-  GitHub.“ — „Solange devloop arbeitet, muss der Rechner wach bleiben.“; the
-  question line „Darf devloop in diesem Projekt ohne dich arbeiten?“; yes, label
-  „Ja, ohne mich erlauben“, description „devloop richtet auf GitHub eine Prüfung
-  ein und schützt den Hauptzweig, auch gegen deine eigenen direkten Pushes. Ein
-  Lauf arbeitet dann, solange dieses Fenster offen ist.“, the first sentence
-  gone where the protection stands and binds; no, label „Nein, alles mit mir“.
-  The macOS line, defect 13 of entry "The two runs of 19 October 2026 in
-  `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off
-  their session logs and the projects, and where milestone 3 stands under the
-  criterion the person decided that day, in place of the one of 12 October 2026:
-  every defect that concerns the milestone listed in three groups, and the
-  milestone not reached; defects 1, 3, b, c and i held, defect a held at every
-  place under one reading and not under another, 13 held but for one point, 14
-  held at one place and not at the other, 5 and 9 of the entry of 16 October
-  2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October
-  2026 on the loose issues met again; of the six rows of the check table of
-  `devloop-test-y` four went as their case says and two were decided without the
-  question; nineteen new defects, three of them the person's wordings of that
-  day, one with a should the person has still to decide; 19 October 2026, the
-  version stays 0.148.0.": „Auf dem Mac hält ihn `caffeinate` wach, solange es
-  in einem eigenen Terminal läuft und der Laptop aufgeklappt bleibt.“ The no's
-  description, (5) of entry "Terms untranslated, the start command named whole,
-  the design line gone.": „Alles bleibt wie jetzt. Mit `/devloop:start-work
-  --auto` kannst du es später einrichten.“
+  is not said.** Text before the call can land in a collapsed note. Case: in two
+  runs the five parts before the question stood in progress updates, and the
+  person saw "· summary", entry "The two runs of 16 October 2026 in
+  `devloop-test-x` and `devloop-test-y` under the installed 0.141.0…".
+- **The mode question, field by field, and what it leaves out.** The cost line
+  stands only where the repository is not public or its visibility could not be
+  read, since on a public repository the check runs on GitHub's standard
+  machines free of charge and on a private one it counts against the account's
+  free minutes; the awake line names the conditions under which `caffeinate`
+  keeps a Mac awake, and not what does not suffice, no command being backed yet
+  on other systems; and the labels carry what a yes and a no mean. The fields
+  fit the widget where the visibility answered, thirteen lines at 80 columns on
+  macOS with a private repository; where the command and the message of a
+  visibility that did not answer stand in the field as well, they may pass the
+  bound of fourteen, and the question then goes as text. Left out are the steps
+  of a task, the issue for a task that does not go green, a failed merge ending
+  the run, that the run does not start again by itself, that the review costs
+  more without them, that the run stands still until they write, how
+  `caffeinate` is ended, that the run takes up its own issues, that there is no
+  ceiling on tasks, that the result reads as the diff from the starting commit,
+  how the run ends and how a standstill is seen, and a word against a yes on a
+  first project. Case: a run wrote a bare yes and no as the labels, entry "The
+  two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the
+  installed 0.148.0…". Approved wording: header „Ohne dich“; „Ohne dich baut
+  devloop die geplanten Aufgaben nacheinander; GitHub mergt jede, sobald die
+  Prüfungen grün sind. Das Ergebnis siehst du erst am Ende.“ — „Die Prüfungen
+  verbrauchen Minuten aus deinem Kontingent auf GitHub.“ — „Solange devloop
+  arbeitet, muss der Rechner wach bleiben.“; the question line „Darf devloop in
+  diesem Projekt ohne dich arbeiten?“; yes, label „Ja, ohne mich erlauben“,
+  description „devloop richtet auf GitHub eine Prüfung ein und schützt den
+  Hauptzweig, auch gegen deine eigenen direkten Pushes. Ein Lauf arbeitet dann,
+  solange dieses Fenster offen ist.“, the first sentence gone where the
+  protection stands and binds; no, label „Nein, alles mit mir“. The macOS line:
+  „Auf dem Mac hält ihn `caffeinate` wach, solange es in einem eigenen Terminal
+  läuft und der Laptop aufgeklappt bleibt.“ The no's description: „Alles bleibt
+  wie jetzt. Mit `/devloop:start-work --auto` kannst du es später einrichten.“
 - **devloop enters one rule under `autoMode.allow` in the person's settings,
   naming every way the install guard reads as an install; an earlier wording
   counts as not standing, is replaced in place on a yes and stays on a no.**
   With nobody there a refusal of the classifier goes as a guard's block goes;
   the rule lets the classifier pass the installs the guard already holds to the
-  record, and it can stand only in the person's settings. Decision 1 of entry
-  "The open findings on the install guard, eight, measured on this machine; four
-  questions never examined; the decisions for the next orders of milestone 3 and
-  the texts the person approved, word for word; three corrections; 9 October
-  2026, version 0.132.0."; the wording replaced in entry "The rule for auto mode
-  names the guard's routes; audit defects built.", quoted under
-  `shared/install-not-through.md`. Approved wording at the setup, text 4 of
-  entry "The open findings on the install guard, eight, measured on this
-  machine; four questions never examined; the decisions for the next orders of
-  milestone 3 and the texts the person approved, word for word; three
-  corrections; 9 October 2026, version 0.132.0.": the question „Darf ich in
-  deiner Datei `~/.claude/settings.json` eine Regel eintragen, damit der
-  Auto-Modus Installationen in devloop-Projekten nicht von sich aus blockiert?“;
-  yes „Ja, eintragen“ with „Ich trage die Regel ein. Sie erlaubt nur
-  Installationen in Projekten, die mit devloop eingerichtet sind.“; no „Nein,
-  nicht eintragen“ with „Dann kann der Auto-Modus eine Installation ablehnen.
-  Ohne dich schreibt der Lauf dann ein Issue mit dem Grund und macht mit der
-  nächsten Aufgabe weiter.“ and, entry "Every subagent gets the install record,
-  the build reads its tools first.", „Beim nächsten Start mit
+  record, and it can stand only in the person's settings. Entry "Every subagent
+  gets the install record, the build reads its tools first.". The wording of the
+  rule is quoted under `shared/install-not-through.md`. Approved wording at the
+  setup: the question „Darf ich in deiner Datei `~/.claude/settings.json` eine
+  Regel eintragen, damit der Auto-Modus Installationen in devloop-Projekten
+  nicht von sich aus blockiert?“; yes „Ja, eintragen“ with „Ich trage die Regel
+  ein. Sie erlaubt nur Installationen in Projekten, die mit devloop eingerichtet
+  sind.“; no „Nein, nicht eintragen“ with „Dann kann der Auto-Modus eine
+  Installation ablehnen. Ohne dich schreibt der Lauf dann ein Issue mit dem
+  Grund und macht mit der nächsten Aufgabe weiter.“ and „Beim nächsten Start mit
   `/devloop:start-work --auto` frage ich dich dann noch einmal.“; the entry
   refused „Ich konnte die Regel nicht eintragen: <Meldung>. Der Lauf ohne dich
   geht trotzdem. Lehnt der Auto-Modus eine Installation ab, schreibt der Lauf
@@ -1792,155 +862,76 @@ no date and no history".
   issue's number and nothing else; on the no the issue stays open, nothing is
   stored, and the line says where they type the command themselves.** The
   command before the number says what it is about; whoever changed their mind
-  would have to know of a file nothing in devloop shows. Cases: run 3a named the
-  issue by its title at both starts, with the task it held, and added a line of
-  its own at the second, defect 3 of entry "Six closing runs read off their
-  logs, each on the defects it met.", decided as (3) of entry "Install lines by
-  one program, written where the install stood alone."; a stored no was built
-  and taken out the same day, the three other ways weighed in entry "Conditions
-  6 and 7 at the mark, the rule asked after a refusal, titles.". Measured
-  against the output style on 28 October 2026, with the yes above: with one
-  issue the no line takes six lines and the fields fourteen of fourteen, at the
-  bound; with two issues whose commands ask the no line takes seven and the
-  fields fifteen, past it, entry "Handovers say where the command is typed,
-  sign-in and identity in steps."; two issues in form B whose commands may ask
-  pass it as well, the reason in doubt being the longer, entry "Four entries
-  held, rationale points completed, two questions answered.". The line with the
-  `!` holds under `terminal` and under `desktop` alone; under `panel`, `windows`
-  and `unknown` the line says form B for every command, in the terminal the rule
-  on the two forms names for the situation, which under `terminal` alone is a
-  second terminal window; and no line under this no carries the sentence on
-  „fertig“ or the request to say here; points 1 and 6 of the pattern, (8) of
-  entry "Handover by surface decided, its wordings and blocks recorded". Counted
-  anew by the situation with the build, entry "Every handover and the steps for
-  the PATH follow surface and system": with one issue the fields fit in every
-  situation; with two issues in form B whose commands ask they pass the bound
-  under `terminal` and stand at it in the other situations, so the text says
-  that they can pass it and has two such issues asked as text everywhere. The
-  commands of several issues stay named one by one and are not joined by `&&`,
-  decided without a question and confirmed by the person, (h) of that entry: the
-  approved wording has every command named, and point 5 of the pattern holds for
-  the commands of one handover. Approved wording,
-  entry "Conditions 6 and 7 at the mark, the rule asked after a refusal,
-  titles.": „Der Auto-Modus hat in einem Lauf ohne dich `<Befehl>` abgelehnt
-  (Issue #<Nummer>). Darf ich in deiner Datei `~/.claude/settings.json` eine
-  Regel eintragen, damit der Auto-Modus Installationen in devloop-Projekten
-  nicht von sich aus blockiert?“; yes „Ja, eintragen“ with, where the issue
-  holds a task, „Ich trage die Regel ein, schließe das Issue und nehme die
-  Aufgabe wieder auf. Die Regel erlaubt nur Installationen in Projekten, die mit
-  devloop eingerichtet sind.“, for a check class „Ich trage die Regel ein,
-  schließe das Issue und richte die Prüfung wieder ein. Die Regel erlaubt nur
-  Installationen in Projekten, die mit devloop eingerichtet sind.“, for both
-  „Ich trage die Regel ein, schließe die Issues, nehme die Aufgabe wieder auf
-  und richte die Prüfung wieder ein. Die Regel erlaubt nur Installationen in
-  Projekten, die mit devloop eingerichtet sind.“; no „Nein, nicht eintragen“
-  with, (9) of entry "Handovers say where the command is typed, sign-in and
-  identity in steps.", the line with the `!`, „Dann bleibt das Issue offen.
-  Gibst du hier selbst
-  `! brew install yq` ein und danach `/devloop:start-work`, schließe ich das
-  Issue und nehme die Aufgabe wieder auf. Bis dahin frage ich bei jedem Start
-  mit `/devloop:start-work --auto` wieder.“, and where the command asks, (3)
-  after the push there, as it reads under `terminal`: „Dann bleibt das Issue
-  offen. Der Befehl
-  `sudo apt install yq` fragt nach deinem Passwort, darum gib ihn in einem
-  zweiten Terminalfenster ein, nicht in dem, in dem Claude Code läuft. Gibst du
-  danach hier `/devloop:start-work` ein, schließe ich das Issue und nehme die
+  would have to know of a file nothing in devloop shows. The line under the no
+  follows the situation as the points on form A and on form B under
+  `shared/skill-name.md` have it and carries neither the sentence on „fertig“
+  nor the request to say here; the commands of several issues stay named one by
+  one and are not joined by `&&`, and two issues whose commands ask can pass the
+  bound of the fields and are asked as text. Case: a run named the issue by its
+  title at both starts, with the task it held, and added a line of its own at
+  the second, entry "Six closing runs read off their logs, each on the defects
+  it met.". Approved wording: the question as quoted at the point under
+  `shared/refer-by-name.md`; yes „Ja, eintragen“ with, where the issue holds a
+  task, „Ich trage die Regel ein, schließe das Issue und nehme die Aufgabe
+  wieder auf. Die Regel erlaubt nur Installationen in Projekten, die mit devloop
+  eingerichtet sind.“, for a check class „Ich trage die Regel ein, schließe das
+  Issue und richte die Prüfung wieder ein. Die Regel erlaubt nur Installationen
+  in Projekten, die mit devloop eingerichtet sind.“, for both „Ich trage die
+  Regel ein, schließe die Issues, nehme die Aufgabe wieder auf und richte die
+  Prüfung wieder ein. Die Regel erlaubt nur Installationen in Projekten, die mit
+  devloop eingerichtet sind.“; no „Nein, nicht eintragen“ with the line with the
+  `!`, „Dann bleibt das Issue offen. Gibst du hier selbst `! brew install yq`
+  ein und danach `/devloop:start-work`, schließe ich das Issue und nehme die
   Aufgabe wieder auf. Bis dahin frage ich bei jedem Start mit
-  `/devloop:start-work --auto` wieder.“ In doubt whether the command asks, „kann
-  etwas von dir abfragen, etwa dein Passwort“ stands in place of „fragt nach
-  deinem Passwort“, decided by the person on 1 November 2026, entry "The loaded
-  texts lose their history, reasons move to docs/rationale.md." Approved the
-  same day as the example of the no in doubt: „Dann bleibt das Issue offen. Der
-  Befehl `curl -fsSL https://example.com/install.sh | sh` kann etwas von dir
-  abfragen, etwa dein Passwort, darum gib ihn in einem zweiten Terminalfenster
+  `/devloop:start-work --auto` wieder.“, and where the command asks, as it reads
+  under `terminal`: „Dann bleibt das Issue offen. Der Befehl `sudo apt install
+  yq` fragt nach deinem Passwort, darum gib ihn in einem zweiten Terminalfenster
   ein, nicht in dem, in dem Claude Code läuft. Gibst du danach hier
   `/devloop:start-work` ein, schließe ich das Issue und nehme die Aufgabe wieder
   auf. Bis dahin frage ich bei jedem Start mit `/devloop:start-work --auto`
-  wieder.“ See docs/skill-conventions.md under "Every skill carries these two",
-  the paragraph "Where the person types a command devloop hands them while
-  Claude Code runs", form A, and for a command that asks, or in doubt, form B.
+  wieder.“ In doubt whether the command asks, the reason reads as the point on
+  form B under `shared/skill-name.md` has it; approved as the example of the no
+  in doubt: „Dann bleibt das Issue offen. Der Befehl `curl -fsSL
+  https://example.com/install.sh | sh` kann etwas von dir abfragen, etwa dein
+  Passwort, darum gib ihn in einem zweiten Terminalfenster ein, nicht in dem, in
+  dem Claude Code läuft. Gibst du danach hier `/devloop:start-work` ein,
+  schließe ich das Issue und nehme die Aufgabe wieder auf. Bis dahin frage ich
+  bei jedem Start mit `/devloop:start-work --auto` wieder.“
 - **At its second asking the line naming the permission and the earlier no
   stands in the question field; after the two yes the classes they open are said
   in one line with their tools; a class off for an install goes into the
   packages where that record now says yes.** Text before the call can land in a
-  collapsed note, and tools live inside the project where they can. Cases: in
-  the runs of 16 October 2026 that line stood in progress updates and once came
-  without the sentence on the no, defect 14; the classes stood in a thinking
-  block, defect 8; biome went outside the project under both yes and was entered
-  nowhere, defect 9; all of entry "The two runs of 16 October 2026 in
-  `devloop-test-x` and `devloop-test-y` under the installed 0.141.0, read off
-  their session logs and the projects, the bench for defects d and 11 and for
-  the install guard of defect c, and where milestone 3 stands after part A of
-  the entry of 12 October 2026: defects 1, 3, b, c and i held, a did not hold at
-  four places, d and 11 held on the bench and met no run; fifteen new defects,
-  nine met again; the milestone has not landed; 16 October 2026, the version
-  stays 0.141.0."; built in entries "Where each text devloop owes the person
-  stays, goes into a pull request, an issue or a file, or drops, built after the
-  decisions of the person of 17 October 2026: the introduction of `start-work`,
-  the sentences that say why a question comes now in the wording approved that
-  day, the last message of the run with nobody there in two groups, and the
-  lines of the skills, the inserted texts and two hooks brought in line with the
-  output style; 17 October 2026, version 0.143.0." and "Where step 8 of
-  `setup-checks` puts the tool of a class off for an install not run, and the
-  refusal of a safety check built into Claude Code among the refusals devloop
-  names, a refusal a subagent names in its report the main run's own; defects 9
-  and 12 of the entry of 16 October 2026 on the runs of that day; 18 October
-  2026, version 0.147.0.". Approved example, entry "Part B of the decisions of
-  12 October 2026 at the setup, points 7 to 19, and the four defects of
-  milestone 3 that lie with the setup — defects 1 and 3 of the first closing
-  run, b and i of the second — built; the auto-merge question revised on 16
-  October 2026 to the case where a gate stands already; the merge handover and
-  the branch deletion as shared texts; a changed file and commits of their own
-  at a failed fetch asked about and done by the run; 16 October 2026, version
-  0.140.0.": „Mit deinen beiden Ja richte ich jetzt Formatierung mit Prettier,
-  Lint mit ESLint und Secrets mit gitleaks ein.“
+  collapsed note, and tools live inside the project where they can. Case: in two
+  runs that line stood in progress updates and once came without the sentence on
+  the no, the classes stood in a thinking block, and a tool went outside the
+  project under both yes and was entered nowhere, entry "The two runs of 16
+  October 2026 in `devloop-test-x` and `devloop-test-y` under the installed
+  0.141.0…". Approved example: „Mit deinen beiden Ja richte ich jetzt
+  Formatierung mit Prettier, Lint mit ESLint und Secrets mit gitleaks ein.“
 - **After the two yes, points 2 and 3 run before the gate, and where nothing is
   installed under the records, the records and the workflow file land in one
   pull request; the mode section and the workflow file are written with the
-  editing tool.** Cases: on 11 October 2026 the second closing run of milestone
-  3 entered no tool, filled no class and landed the workflow file in a pull
-  request of its own, two merges where one was owed, defects b and i; it wrote
-  `environment.md` from the shell twice in this step, defect c; entry "The
+  editing tool.** Where nothing is installed one merge is owed and not two, and
+  a file whose content is text about commands is written with the editing tool,
+  as the point under `shared/editing-tool.md` has it. Case: a run entered no
+  tool, filled no class, landed the workflow file in a pull request of its own
+  and wrote `environment.md` from the shell twice in this step, entry "The
   second closing run of milestone 3, made on 11 October 2026 in `devloop-test-w`
-  under a record saying yes, set up through `--auto`, read off its session log
-  and the project, with the runs of both closing runs on the things of the table
-  and the context the two runs used: nine defects, two met again, the open
-  question met again; 11 October 2026, the version stays 0.135.0."; point 26 of
-  entry "The decisions of 12 October 2026: milestone 3 has not landed with the
-  two closing runs and no run with Go follows; twenty-seven things to build
-  before the next run, on the install guard, at the setup and at planning and
-  building; three things decided and not built now; the person's wordings, word
-  for word; who changed the check targets in the second closing run; 12 October
-  2026, the version stays 0.135.0.", built in entry "Part B of the decisions of
-  12 October 2026 at planning and building, points 20 to 26, built; the run with
-  nobody there at a changed file in the way of the main branch and at commits of
-  its own on it, decided by the person on 16 October 2026 and built — the change
-  set aside under a name devloop knows and brought back where the mark goes, the
-  commits onto a branch of their own, the question at the next start; the
-  branch's name revised to `my-commits`; four shared texts; 16 October 2026,
-  version 0.141.0.".
+  under a record saying yes…".
 - **Step 8 writes the install record as `setup-project` does, only with the
   person there, and an answer about the mode that still stands as a sentence
   goes with the first writing of the section; a fresh cut fetches, switches and
   fast-forwards first.** A record that opens a guard is written only with the
   person there, and a later run reads the start of a line, not a sentence every
   run words differently. Entry "The status of a check class takes four forms and
-  a guard holds the table to them, the unattended mode starts on two permissions
-  more and is set up in `setup-checks` step 8 or through `--auto`, a state is
-  read before a task is released, and a review finding about the table goes a
-  third way; 5 October 2026, version 0.129.0." and its second addendum.
+  a guard holds the table to them…".
 - **After a red from the code on the platform the run says what failed and that
   `/devloop:start-work --auto` sets the mode up once the checks pass; auto-merge
   is read back after it is switched on.** The answer of the PATCH is not the
-  state: on 8 October 2026 a PATCH with `allow_auto_merge=true` on a private
-  repository of an organization on the plan Free answered `false` with exit 0,
+  state. Case: a PATCH that switched auto-merge on answered `false` with exit 0,
   entry "The open findings on the install guard, eight, measured on this
-  machine; four questions never examined; the decisions for the next orders of
-  milestone 3 and the texts the person approved, word for word; three
-  corrections; 9 October 2026, version 0.132.0.". Approved wording, (2) of entry
-  "Terms untranslated, the start command named whole, the design line gone.":
-  „Sobald die Prüfungen auf GitHub durchlaufen, kannst du den Lauf ohne dich mit
-  `/devloop:start-work --auto` einrichten.“
+  machine…". Approved wording: „Sobald die Prüfungen auf GitHub durchlaufen,
+  kannst du den Lauf ohne dich mit `/devloop:start-work --auto` einrichten.“
 
 ## `skills/untangle-idea/SKILL.md`
 
@@ -4254,8 +3245,9 @@ The rules of this file carry their own reasons.
   sets it up later, and the run went from the proven merge to planning, past
   step 8 of `setup-checks` it owed, entry "The first closing run of milestone 3,
   made on 11 October 2026 in `devloop-test-w` under a record saying no…".
-- **Why GitHub does not merge it itself is said in the words that fit the case,
-  naming neither auto-merge nor any term of GitHub's a user need not know.** A
+- **Why GitHub does not merge it itself is said in the words that fit the case;
+  where no gate stands on the main branch, what is said names neither auto-merge
+  nor whether it is on and uses no term of GitHub's a user need not know.** A
   user hears of auto-merge there for the first time and does not understand it.
   Case: a run said „Auto-Merge geht nicht, weil auf `main` noch kein Required
   Check steht, auf den GitHub warten könnte.“, and the person stated that the
