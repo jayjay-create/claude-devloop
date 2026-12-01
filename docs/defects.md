@@ -2093,6 +2093,14 @@ their section.
 - Status: Recorded, not built
 - Note: found 28 November 2026 by the audit of part 3b of order (5) of milestone 12 before its push, put to the person by its report, and written at the merge of that part, the roadmap entry of that date, "Under Windows a yes opens the folders of browsers, npm and yarn", its paragraph "The corrections of the merge"; a block by the rule of docs/skill-conventions.md that a finding in the shared texts gets one in every case; nothing built, the merge changing `docs/` alone, a repair under `shared/` before the push raising the version and making run M1, the entry and the audit again for a situation Windows itself never makes; built with the blocks of this milestone on the guard after 3c, decided at the merge without a question
 
+### the rule of a handover has the run read after it as before, and nothing above it in the text says what it read before
+- Wrong: `shared/skill-name.md` says under form A, in lines 76 to 79, "What the run then reads — the installer's folder and the search path, the pull request's state — it reads as before, never off the output alone and never off their word", and under form B, in lines 102 to 103, "what the run reads after it, it reads as before"; above neither of the two sentences does the text say what the run read before, and the bold rule of the point under `shared/skill-name.md` in `docs/rationale.md` carries the same words.
+- Should: both sentences say what the run reads after a handover and off what, without a word that points at an earlier state, and the bold rule of the point follows.
+- Found: #276
+- Fix: none
+- Status: Recorded, not built
+- Note: found by the audit of the branch before its push, which held the bold rule against the loaded text; the entry that built the rule writes "and what it then reads it reads as before" for the state before the two characters, `docs/roadmap.md` line 11536 under the head in 11434.
+
 ## Milestone 13
 
 ### a rule in the run's own memory closes the arming route the skills allow

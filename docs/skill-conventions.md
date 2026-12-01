@@ -627,11 +627,12 @@ a pointer. It does not cover a project's control documents; the exit under "A
 project's rules are written at the review's close" is the same principle for
 `standards.md`, with the evidence on what a line costs that the agent reads and
 does not need. And it does not cover this file, the header of
-`scripts/devloop-stock-take`, the dated entries, the points of
-`docs/rationale.md`, the blocks of `docs/defects.md` or the table: a record is
-as long as what it records, written once and read by somebody who went to look,
-and the case is what holds a rule up, by the opening of this file. A rule that
-covered everything written anywhere would be applied to nothing.
+`scripts/devloop-stock-take`, the dated entries, the blocks of
+`docs/defects.md` or the table: a record is as long as what it records, written
+once and read by somebody who went to look, and the case is what holds a rule
+up, by the opening of this file; a point of `docs/rationale.md` has the form the
+paragraph "The texts devloop loads carry no date and no history" gives it. A
+rule that covered everything written anywhere would be applied to nothing.
 
 **What it does not replace.** Every duty this file puts on a text — where a no
 leads, the backing of a command, the cause of a block, what a question states
@@ -694,6 +695,7 @@ session in which no skill of devloop is loaded changes nothing under it, the
 style saying so in its first lines, so that work without devloop is not
 touched. Why the style gives up the place before a tool call rather than
 holding it: the progress-update bench of 16 October 2026,
+with `claude-sonnet-5-5` at medium,
 `~/devloop-report-2026-10-16-progress-update-bench.md` lines 836 to 843, under
 a style that put such text into a text block of the run's message before the
 call, found the five parts of the mode question in a progress update, which the
@@ -1181,13 +1183,32 @@ measurement, no earlier or quoted old wording, and no reference to
 `docs/stock-take.tsv`, `docs/defects.md` or `scripts/devloop-stock-take` that
 is neither a rule nor a reason. What a run needs in order to act stays — where
 it writes, which file it reads, the table of `record-lessons` that says where a
-lesson goes. The reason and the case of a rule, with exactly one reference to
-the roadmap entry that carries the case, or for a new point to the pull request
-that brings it, and the wordings the person approved for texts a user sees,
-word for word in the language they were approved in, stand in
-`docs/rationale.md`, ordered by the loaded file and its headings, the state of
-today without history; where a rule of a loaded text is written or changed, its
-point there is written or changed with it. The
+lesson goes. The reason and the case of a rule, with exactly one reference, and
+the wordings the person approved for texts a user sees, word for word in the
+language they were approved in, stand in `docs/rationale.md`, ordered by the
+loaded file and its headings, the state of today without history; where a rule
+of a loaded text is written or changed, its point there is written or changed
+with it. A point there is the rule, its reason in one or two sentences where the
+loaded text or this file carries one, its case in one sentence, exactly one
+reference and every approved wording with the situation it holds for. The case
+sentence may carry what a measurement gave and the circumstance the case
+happened under; a case that a reading of the texts found says what the text had
+a run do, and not that a run did it. The reference names by its head the entry
+of `docs/roadmap.md` or of an archive that carries the case, by which the entry
+is found; where the case is a block of `docs/defects.md` and the entry its Found
+names does not carry it, the entry that mended the block, and of several that
+mended it one after another the one after which the rule stands as it reads;
+without a case the entry that carries the rule as it reads or approved a
+wording; where no entry carries it, the commit whose message does, as commit
+"<subject>", `<short form>`; and for a new point the pull request that brings
+it. A point carries no number or letter of a decision, no version, no date, no
+further reference and no sentence on an earlier wording, and what several points
+explain stands at length at one of them, which the others name. The measurement
+of a case — what a program outside devloop, Claude Code or a platform did, with
+the day, what ran and what came out, or a place read at a vendor with the day it
+was read — stands in this file under "Environment constraints, measured" and not
+in the point; what devloop's own code, a hook or a run of devloop did is a case
+of its point and no measurement. The
 frontmatter of a skill sets the skill up and is no rule of its text, as the
 vendor's skills page says under "Frontmatter reference", read raw on 19
 November 2026: "Configure a skill with YAML" frontmatter "between `---` markers
@@ -1880,8 +1901,14 @@ under its directory, the folder of a global `npm` is the prefix itself, and
 `GOPATH` gives its first folder by the semicolon. Measured on 26 November 2026
 on windows-latest with the installers themselves, by a workflow of its own, the
 roadmap entry "The guard reads a folder of Windows and asks only the installer
-on PATH". On macOS, Linux and Alpine a path stays as it is written, a drive
-letter and a colon opening a relative one. What stays blocked as not read under
+on PATH": a global `semver` stood as `semver`, `semver.cmd` and `semver.ps1` in
+the folder `npm prefix -g` names, with no `bin` under it. That `GOPATH` is a
+list, parted by a semicolon on Windows and by a colon elsewhere, into whose
+first folder installs go, is read in `go help gopath` on 26 November 2026 at go
+1.27.0 on macOS: "On Unix, the value is a colon-separated string." and "On
+Windows, the value is a semicolon-separated string." On macOS, Linux and Alpine
+a path stays as it is written, a drive letter and a colon opening a relative
+one. What stays blocked as not read under
 every answer: a system package manager, which owns no directory of its own
 since each package decides, and needs root anyway; a version manager,
 by **Runtimes are not a kind the permission may cover** above — `volta` and
@@ -2442,8 +2469,9 @@ the same command through is its own question, measured once. In the entry "An
 install command passed the auto-mode classifier with nobody answering,
 measured on 28 September 2026." of `docs/roadmap-archive-1.md`, `brew install
 shellcheck`, given to a session in auto mode in a directory without
-`docs/agents/`, ran with no confirmation asked and no refusal; the entry names
-no version of Claude Code. A yes in the install record is a
+`docs/agents/`, ran with no confirmation asked and no refusal, and Homebrew
+updated itself, fetched a portable Ruby, updated two taps and ran a cleanup; the
+entry names no version of Claude Code. A yes in the install record is a
 condition the unattended mode starts on, the sixth, and a yes on check tools in
 the dependency file the seventh: `build-work` numbers them under "Unattended
 mode", and a run that would stop at the first tool it may not install, or leave
@@ -2680,6 +2708,54 @@ PowerShell, the vendor's settings reference; both read on 19 and 20 November
 recorded". The rule on the two forms of a handover
 rests on these, "Where the person types a command devloop hands them" above.
 
+**The output of a `!` command is not answered on every machine, and a word typed
+while the command runs arrives in the terminal when the command is through and
+in the desktop app at once.** Measured by the person on 19 November 2026 on
+their Mac in the terminal, the version of the two not noted and `claude
+--version` giving 2.1.328 on that Mac that day, the roadmap entry "Handover by
+surface decided, its wordings and blocks recorded": under `claude --settings
+'{"respondToBashCommands": false}'`, after `! sleep 2; echo probe` nothing more
+appeared; and in the same situation, with `! sleep 20; echo probe` and „fertig“
+typed while the command ran, Claude Code showed „fertig“ as queued and sent it
+when the command was through, and Claude answered and named the output. Measured
+by the person that day in a local session of the desktop app, Claude Code
+2.1.326, the same entry: a „fertig“ typed while `! sleep 20; echo probe` ran
+went to Claude at once, Claude read the output file, still empty, and answered
+„Noch nicht“, and when the command was through Claude spoke a second time by
+itself, with the output; the desktop page says under "Claude Code settings that
+behave differently in the Code tab" that Claude responds to the output of such a
+command "whatever the value".
+
+**Claude Code asks the run to answer a `!` command only where the command ran to
+its end.** Read in the program of Claude Code 2.1.328 on 19 November 2026, the
+roadmap entry "Handover by surface decided, its wordings and blocks recorded":
+Claude is asked to answer only where the setting allows it and the command was
+neither interrupted nor sent to the background. Read at 2.1.329 on 20 November
+2026, the roadmap entry "A handover follows the surface and the system, read by
+one program": the program has five texts for a command in the background, and
+which of them a `!` command carries after Ctrl+B is not measured, so the rule
+quotes none and has the run tell the background by what stands in the place of
+the output. A `!` command that Claude Code does not start at all has never come
+up and falls under the run saying what it sees.
+
+**In the graphical panel of the extension for VS Code Claude Code runs in no
+terminal.** Measured by the person on 19 November 2026 in the graphical panel,
+opened with "Claude Code: Open in New Tab", the roadmap entry "Handover by
+surface decided, its wordings and blocks recorded": the chain of parent
+processes of a command run there read claude, Code Helper (Plugin), Code,
+launchd, no shell standing between the panel's Claude Code and the extension
+host, so that there is no terminal to go back to.
+
+**A conversation can change its surface, and a setting of Claude Code can come
+from a source no program reads.** `claude --resume` continues in the terminal a
+conversation of the panel, the vendor's VS Code page. `respondToBashCommands`
+holds in any settings file, and of those that stand over the user's file a
+program can read neither `--settings` nor the settings from the server nor the
+policies of the system. Under macOS and Linux a `!` command runs in PowerShell
+only where somebody set the PowerShell tool on and `defaultShell` to
+"powershell". The roadmap entry "Handover by surface decided, its wordings and
+blocks recorded".
+
 **Whether text was inserted at load is read off the session log, never off the
 window.** In auto mode the fallback looks like an ordinary read: the window
 showed "Read 1 file" while the model fetched the text itself, which is exactly
@@ -2704,6 +2780,299 @@ carrying the prompt given on the command line; the log of the session under
 `~/.claude/projects/`, read by `session_id`, holds the prompt as its first user
 message. So the output alone, which is what a report quotes, does not show the
 task; a reader who wants it from the log reads the first user message there.
+
+**Whether a branch still stands on the remote, `git ls-remote --heads origin
+<branch>` says without an error.** Measured on 16 October 2026 with git 2.50.1,
+the roadmap entry "Part B of the decisions of 12 October 2026 at the setup,
+points 7 to 19…": on a name that is not there the command prints nothing, exit
+0. The deletion of a branch that is gone already answers `error: failed to push
+some refs`, which the first closing run of milestone 3 met after every one of
+its five merges, the roadmap entry "The first closing run of milestone 3, made
+on 11 October 2026 in `devloop-test-w` under a record saying no…".
+
+**Playwright's own dry run says what a browser download fetches and where it
+lands, and downloads nothing.** Measured on 24 October 2026 with Playwright
+1.64.1, the roadmap entry "Install rules reach the build subagent, backed by
+kind, run alone.": `npx --no-install playwright install --dry-run webkit`
+printed `WebKit 27.2 (playwright webkit v2370)` with the install location
+`~/Library/Caches/ms-playwright/webkit-2370` and FFmpeg beside it.
+
+**On Windows with Git Bash the PowerShell tool is on by default, and a hook on
+the matcher `Bash` never fires for it.** The vendor's tools reference under
+"PowerShell tool", read on 9 November 2026, the roadmap entry "Blocks on systems
+and surfaces held to the code, eight Shoulds filled.": with Git Bash installed
+the tool is on by default for claude.ai and Console accounts, Claude treats
+PowerShell as the primary shell, and the Bash tool remains available; the hooks
+reference under the PowerShell input of PreToolUse, read the same day, the same
+entry: wherever the tool is enabled, Claude routes shell commands through it,
+and where Git Bash is not installed the Bash tool is not registered at all, "A
+hook that matches only `Bash` never fires there". The reference says the last
+for Windows without Git Bash; with Git Bash it follows, since a command Claude
+routes through the PowerShell tool is no call of the Bash tool. So a command
+sent there would pass none of the six guards of devloop on commands, which the
+roadmap entry "A guard turns down the PowerShell tool, every skill declares
+shell bash" decided on.
+
+**A fast-forward of the main branch says nothing of commits the local branch has
+alone, as long as the remote has nothing new.** Measured on 6 October 2026 with
+git 2.50.1 in fresh clones of a bare remote, the third addendum of the roadmap
+entry "The status of a check class takes four forms and a guard holds the table
+to them…": a commit of its own and nothing new on the remote, `Already up to
+date.`, exit 0; with a new commit on the remote, `fatal: Not possible to
+fast-forward, aborting.`, exit 128; a changed file the fast-forward also
+changes, `error: Your local changes to the following files would be overwritten
+by merge: README.md`, exit 1; a changed and a new file it does not touch,
+fast-forwarded and kept.
+
+**After a squash merge the ancestry test reads a landed branch as not landed.**
+Measured on 5 October 2026 with git 2.50.1, the roadmap entry "The status of a
+check class takes four forms and a guard holds the table to them…": `git
+merge-base --is-ancestor devloop-checks main` exits 1 after the squash while
+`git status --short` prints nothing.
+
+**GitHub's own checkout action tries every fetch up to three times.**
+`actions/checkout`, `src/retry-helper.ts` lines 3–5 and 25–43, used by its fetch
+in `src/git-command-manager.ts` lines 277–318, read on 6 October 2026 at
+`f548e57`, the roadmap entry "The status of a check class takes four forms and a
+guard holds the table to them…": up to three attempts with a pause of ten to
+twenty seconds. The three attempts of `shared/fetch-three-times.md` follow it;
+what they cost in one call is measured in the paragraph on the time limit of a
+call above.
+
+**`gh auth login` asks for the git protocol unless `--git-protocol` names it,
+and signs in through the browser by default.** The manual
+`cli.github.com/manual/gh_auth_login`, read on 28 October 2026, the roadmap
+entry "Handovers say where the command is typed, sign-in and identity in
+steps.": "The git protocol to use for git operations on this host can be set
+with --git-protocol, or during the interactive prompting." and "The default
+authentication mode is a web-based browser flow."
+
+**`git reset --keep` moves the branch and refuses where a changed file stands in
+its way.** Measured on 6 October 2026 with git 2.50.1 in throwaway clones, the
+roadmap entry "The status of a check class takes four forms and a guard holds
+the table to them…": clean tree, exit 0, the main branch at the remote's commit
+and the own commit on the new branch; a changed file the reset would touch,
+`error: Entry 'README.md' not uptodate. Cannot merge.`, exit 128, nothing
+changed; a changed file it would not touch, exit 0 and the change kept. Measured
+again on 16 October 2026 with git 2.50.1 in a scratch repository, the roadmap
+entry "Part B of the decisions of 12 October 2026 at the setup, points 7 to
+19…": `git branch meine-commits` and `git reset --keep origin/main`, with the
+question on a changed file first where the reset refuses.
+
+**`git stash pop` keeps the stash where it meets a conflict, and every pop or
+drop renumbers the entries under it.** Measured on 6 October 2026 with git
+2.50.1, the roadmap entry "The status of a check class takes four forms and a
+guard holds the table to them…", and again on 16 October 2026, the roadmap entry
+"Part B of the decisions of 12 October 2026 at the setup, points 7 to 19…": the
+pop merges the change back where the remote changed another line; where it
+changed the same line, it reports a conflict, keeps the stash, exits 1 and
+leaves both versions between conflict markers. Measured on 16 October 2026, the
+same entry: once the file has left the index and the stash is dropped, `git
+status --short` reads ` M`. Measured on 16 October 2026 with git 2.50.1, the
+roadmap entry "Part B of the decisions of 12 October 2026 at planning and
+building, points 20 to 26, built…": after a conflicted pop `git checkout HEAD --
+<file>` puts the file back as the branch holds it and leaves the stash standing.
+Measured on 18 October 2026, the roadmap entry "The consistency audit of 18
+October 2026 before the handover…": with an entry of the person's own under two
+of a run and the entries read once, the second pop took the person's own and
+left one of the run's set aside. Measured on 19 October 2026 with git 2.50.1,
+the roadmap entry "The catch-up of 19 October 2026 after the consistency audit
+of 18 October 2026…": a read before each pop brought both of the run's back and
+left the person's own where it was, and with the entries read once a drop took
+the person's own entry, gone for good, and left the run's set aside.
+
+**`gh` resolves the repository from the directory it runs in, unless `--repo`
+names it.** Measured on 11 October 2026 with gh 2.96.0, the roadmap entry "The
+second closing run of milestone 3, made on 11 October 2026 in `devloop-test-w`
+under a record saying yes…": `gh pr view 13` in an empty directory answered
+"failed to run git: fatal: not a git repository", and `gh pr merge --help` names
+`-R, --repo [HOST/]OWNER/REPO`.
+
+**`git log -p --ignore-cr-at-eol` shows no line of a commit that changed the
+line endings alone.** Without the option a history with CRLF lists every line it
+lost with a carriage return at its end, and such a commit lists every line of
+the file as lost and as added; the option needs git 2.16 or later. The roadmap
+entry "A project's files read with CRLF as with LF, every place measured".
+
+**What takes a new `PATH` differs by where Claude Code runs, and that is read
+and not measured.** Read at the code of the extension for VS Code 2.1.327 and of
+VS Code 1.145.2 and at the vendor's desktop page, the roadmap entry "Handover by
+surface decided, its wordings and blocks recorded": a terminal reads the file of
+its shell when it opens; under Use Terminal the extension closes its terminal
+when Claude Code ends with `/exit`; the graphical panel keeps the `PATH` of a
+shell the extension starts once, a login shell, for as long as its extension
+host lives, so that a `source` in a terminal changes nothing for it; the desktop
+app reads what the login shell exports and keeps those values until it is quit;
+and Windows gives the new `PATH` only to programs that start after the change,
+the desktop page under "Windows-specific issues", "PATH updates only apply to
+new terminal sessions". Measured on 9 November 2026: Use Terminal and a `claude`
+the person typed in the terminal of VS Code both carry `cli` and
+`TERM_PROGRAM=vscode`, so that devloop cannot tell the two apart, and the vendor
+promises the variable `NoDefaultCurrentDirectoryInExePath` nowhere. Which file a
+login shell and an interactive shell of zsh and of bash read is measured by
+hand, the roadmap entry "Every handover and the steps for the PATH follow
+surface and system" of 22 November 2026, each shell started under `env -i` with
+a home of its own, on the person's Mac with zsh 5.9 and bash 3.2.57 and in a
+container of alpine 3.22.8 with zsh 5.9 and bash 5.2.37, line for line alike:
+`zsh -lc` reads `~/.zprofile` and not `~/.zshrc`, `zsh -lic` both, `zsh -ic`
+`~/.zshrc` alone; `bash -lic` reads `~/.bashrc` only where `~/.profile` reads it
+in, `bash -lc` not even then where `~/.bashrc` returns at its start when it is
+not interactive, and `bash -lc` reads the first of `~/.bash_profile`,
+`~/.bash_login` and `~/.profile` that is there. Not measured: the line of the
+Windows step in `shared/path-steps.md`, of which only this is checked, that bash
+hands the text between the single quotes to `powershell.exe` unchanged; how the
+desktop app is ended entirely under Windows and whether the steps under Windows
+bring the new `PATH`, which order (7) of milestone 12 in `docs/plan.md`
+measures; and that Ctrl+Q ends the desktop app under Linux, which is neither
+read nor measured.
+
+**A package can download a browser inside its own install call.** Seen in a
+closing run of 23 October 2026, the roadmap entry "Six closing runs read off
+their logs, each on the defects it met.": `npm install -g
+@mermaid-js/mermaid-cli` downloaded Chrome into `~/.cache/puppeteer` inside the
+install call, and the run's report named it as a download on first use.
+
+**The classifier of auto mode can refuse a `gh issue close` a run sends with a
+comment of its own.** Seen in the second session of the short run of 30 October
+2026, the roadmap entry "Short run read off its two logs, the ! after a no and
+the next start.": `start-work` read an install issue at its start, read the tool
+itself with `command -v` and sent `gh issue close` with a comment of its own,
+and Claude Code's classifier refused the command.
+
+**In auto mode no permission prompt comes, and the terminal starts in auto mode
+since Claude Code 2.1.283.** The vendor's page
+code.claude.com/docs/en/best-practices under "Configure permissions", read on 12
+October 2026, the roadmap entry "The decisions of 12 October 2026: milestone 3
+has not landed with the two closing runs and no run with Go follows…": "With
+Claude Code v2.1.283 or later, auto mode is the built-in starting permission
+mode for interactive terminal and VS Code sessions". The decision on a command
+falls in Claude Code's own prompt where one comes, so a text that says ahead of
+time what to do at a prompt meets none in that mode.
+
+**The choice widget returns every chosen answer with its question, and only a
+typed answer holds for the whole call.** Read on 20 October 2026 in the function
+`mapToolResultToToolResultBlockParam` of the tool `AskUserQuestion` in the
+binary of the package `@anthropic-ai/claude-code-linux-x64@2.1.304` and in
+`sdk-tools.d.ts` of the package `@anthropic-ai/claude-agent-sdk@0.3.304`, lines
+3956 to 3965, the roadmap entry "Milestone 3, part 1, the install question,
+built as the person decided on 20 October 2026…": Claude Code 2.1.304 returns
+every chosen answer with its question, as `"<question>"="<answer>"`, `answers` a
+map of question text to answer and `response` the typed text, so two decisions
+in one submit do not come back as one answer.
+
+**What does not fit a field of the choice widget arrives cut, and what stands
+only in prose before the widget does not arrive.** At the first asking of the
+install question on 29 September 2026 its points arrived cut to their field, the
+roadmap entry "The install question put through the harness's choice widget on
+its first asking…"; the points of question 3 of `setup-project` step 4 that
+stood only in prose arrived in none of three runs, the roadmap entry "The
+install question's points stand in the fields of the harness's choice widget…".
+Measured again for the question field in the roadmap entry "Where the text
+devloop owes the person stands, decided by the person on 17 October 2026…",
+which also says that how a shared call shows at 80 columns is not measured.
+
+**The answer of the PATCH that switches auto-merge on is not the state.**
+Measured on 8 October 2026, the roadmap entry "The open findings on the install
+guard, eight, measured on this machine…": a PATCH with `allow_auto_merge=true`
+on a private repository of an organization on the plan Free answered `false`
+with exit 0. Sent with `-F` and read back, the field read `true` in the second
+closing run of milestone 3, the roadmap entry "The second closing run of
+milestone 3, made on 11 October 2026 in `devloop-test-w` under a record saying
+yes…".
+
+**Where GitHub offers no protection for a branch, the answer of
+`rules/branches/<main branch>` says so, and its status alone does not.**
+Measured on 8 and 9 October 2026 with gh 2.96.0, the roadmap entry "The open
+findings on the install guard, eight, measured on this machine…": `[]` with exit
+0 on a private repository of a personal account, and HTTP 403 "Upgrade to GitHub
+Pro or make this repository public to enable this feature." with exit 1 on a
+private repository of an organization on the plan Free. A 403 also comes from a
+GitHub CLI locked out of an organization.
+
+**An issue and a pull request are different types in GitHub's GraphQL schema,
+and the REST endpoint for issues returns both.** Measured on 31 August 2026, the
+roadmap entry "The stock-take could not see a pull request at all, and that was
+measured on 31 August 2026.": GitHub's live GraphQL schema has `Issue` and
+`PullRequest` as different types, while the REST endpoint mixed them, six of ten
+open entries on `cli/cli` carrying a `pull_request` key; `cli/cli` had 64 open
+pull requests, 25 of them `isDraft: true`; `viewerDidAuthor` read true on an own
+pull request and false on one from `cli/cli`; `cli/cli` 10783 and 11388 returned
+no closing references, 11388's title carrying a bare "#326"; the tasks under
+spec 2 of `devloop-test-l` returned pull requests 7, 11 and 13, all `MERGED`.
+
+**A tool's install can bring a runtime along.** Read off
+`formulae.brew.sh/api/formula/pmd.json` on 5 October 2026, the roadmap entry
+"The status of a check class takes four forms and a guard holds the table to
+them…": `brew install pmd` brings `openjdk`.
+
+**A check on GitHub's standard machines is free of charge on a public repository
+and counts against the account's free minutes on a private one.** GitHub Docs,
+"About billing for GitHub Actions", read on 17 October 2026, the roadmap entry
+"Where the text devloop owes the person stands, decided by the person on 17
+October 2026…". `gh repo view --json visibility`, measured that day with gh
+2.96.0, says which it is: `PUBLIC` on a public repository and `PRIVATE` on a
+private one, exit 0, and exit 1 with the GraphQL message on a name that resolves
+to no repository.
+
+**A `git reset` can fail without saying so and leave a file in the index.** Seen
+on 4 October 2026 in `devloop-test-v`, the roadmap entry "The two runs of
+milestone 3 on 3 and 4 October 2026 under 0.126.0, both with the person there…":
+a `git reset` failed without saying so and left the file in the index as
+intent-to-add. What stands in the index is therefore read afterwards, with `git
+status --short` and `git ls-files --stage`.
+
+**Claude Code carries a safety check of its own that can deny a command, beside
+every hook and beside the classifier of auto mode.** Measured on 16 October 2026
+in project 1 of the two runs of that day, under the installed 0.141.0, the
+roadmap entry "The two runs of 16 October 2026 in `devloop-test-x` and
+`devloop-test-y`…": a planning subagent's command that changed directory and ran
+`rm -rf * .git*` came back with "Permission for this command was denied by a
+built-in Claude Code safety check, not by the user … What was flagged: Dangerous
+rm operation detected", with no hook of devloop and no classifier in it; the
+subagent went on without that test run and said so in its report, and the main
+run recorded the refusal nowhere.
+
+**A required check can be through before the arming that follows a reading, and
+GitHub then refuses the arming.** Measured on 16 October 2026 on #16 of
+`devloop-test-x`, the roadmap entry "The two runs of 16 October 2026 in
+`devloop-test-x` and `devloop-test-y`…": a run without the person read
+`BLOCKED` in one call and armed in the next, 25 seconds later; the required
+check had gone green in between, in 13 seconds, GitHub refused the arming, and
+the run ended there. At #12 the same run had read and armed in one call.
+
+**A run restarted whole takes a pull request that is past its gate back before
+it.** Measured by the person on 17 October 2026 on #16 of `devloop-test-x`, the
+roadmap entry "Arming past the gate, built after the decisions of the person of
+17 October 2026…": `CLEAN` before, with one run on the head commit; `BLOCKED`
+one second after `gh run rerun`, with an empty rollup; armed in the same pass
+two seconds after it; merged 42 seconds after it.
+
+**`gh pr checks` has no timeout of its own.** `gh pr checks --help` of gh
+2.96.0, read on 13 September 2026, the roadmap entry "A run stopped four times
+after arming auto-merge, each time on a sentence it wrote itself…"; `command -v
+timeout` came back empty on this machine the same day; so nothing in the shell
+holds the bound of the wait, and the run holds it, giving the call a limit of
+its own and repeating it while time is left.
+
+**GitHub does not always close the issue a merged pull request claims.**
+Measured in `devloop-test-o` over the five merges of one run between 11 and 13
+September 2026, the roadmap entry "A run stopped four times after arming
+auto-merge, each time on a sentence it wrote itself…": four issues closed within
+seconds — 47 by pull request 50, 48 by 53, 49 by 54, 52 by 57 — and one did not:
+pull request 55 merged on 13 September 2026 at 09:21:34 carrying a correct
+`Closes #51`, issue 51 was still open four minutes later and was closed by hand
+at 09:25:57.
+
+**The classifier of auto mode reads `autoMode` from the person's own settings
+and not from a project's.** The page "Configure auto mode" of Claude Code, read
+on 9 October 2026, names `~/.claude/settings.json` under "Where the classifier
+reads configuration" as the scope of one developer, the roadmap entry "The open
+findings on the install guard, eight, measured on this machine…"; the roadmap
+entry "Conditions 6 and 7 at the mark, the rule asked after a refusal, titles."
+of 22 October 2026 gives the same page as saying that the classifier reads no
+`autoMode` from a project's `.claude/settings.json` or
+`.claude/settings.local.json`. So the rule devloop enters for auto mode stands
+in `~/.claude/settings.json`, and it can stand there alone.
 
 ## Who may invoke a skill
 
