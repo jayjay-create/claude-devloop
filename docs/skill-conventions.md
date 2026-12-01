@@ -1904,9 +1904,11 @@ roadmap entry "The guard reads a folder of Windows and asks only the installer
 on PATH": a global `semver` stood as `semver`, `semver.cmd` and `semver.ps1` in
 the folder `npm prefix -g` names, with no `bin` under it. That `GOPATH` is a
 list, parted by a semicolon on Windows and by a colon elsewhere, into whose
-first folder installs go, is read in `go help gopath`. On macOS, Linux and
-Alpine a path stays as it is written, a drive
-letter and a colon opening a relative one. What stays blocked as not read under
+first folder installs go, is read in `go help gopath` on 26 November 2026 at go
+1.27.0 on macOS: "On Unix, the value is a colon-separated string." and "On
+Windows, the value is a semicolon-separated string." On macOS, Linux and Alpine
+a path stays as it is written, a drive letter and a colon opening a relative
+one. What stays blocked as not read under
 every answer: a system package manager, which owns no directory of its own
 since each package decides, and needs root anyway; a version manager,
 by **Runtimes are not a kind the permission may cover** above — `volta` and
@@ -2798,13 +2800,18 @@ printed `WebKit 27.2 (playwright webkit v2370)` with the install location
 **On Windows with Git Bash the PowerShell tool is on by default, and a hook on
 the matcher `Bash` never fires for it.** The vendor's tools reference under
 "PowerShell tool", read on 9 November 2026, the roadmap entry "Blocks on systems
-and surfaces held to the code, eight Shoulds filled.": there the PowerShell tool
-is on by default for claude.ai and Console accounts, and Claude treats
-PowerShell as the primary shell; the hooks reference under the PowerShell input
-of PreToolUse, read the same day, the same entry: a hook on the matcher `Bash`
-never fires for that tool. So a command sent there would pass none of the six
-guards of devloop on commands, which the roadmap entry "A guard turns down the
-PowerShell tool, every skill declares shell bash" decided on.
+and surfaces held to the code, eight Shoulds filled.": with Git Bash installed
+the tool is on by default for claude.ai and Console accounts, Claude treats
+PowerShell as the primary shell, and the Bash tool remains available; the hooks
+reference under the PowerShell input of PreToolUse, read the same day, the same
+entry: wherever the tool is enabled, Claude routes shell commands through it,
+and where Git Bash is not installed the Bash tool is not registered at all, "A
+hook that matches only `Bash` never fires there". The reference says the last
+for Windows without Git Bash; with Git Bash it follows, since a command Claude
+routes through the PowerShell tool is no call of the Bash tool. So a command
+sent there would pass none of the six guards of devloop on commands, which the
+roadmap entry "A guard turns down the PowerShell tool, every skill declares
+shell bash" decided on.
 
 **A fast-forward of the main branch says nothing of commits the local branch has
 alone, as long as the remote has nothing new.** Measured on 6 October 2026 with
