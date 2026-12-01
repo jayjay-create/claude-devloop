@@ -38,17 +38,19 @@ no date and no history".
   idea comes before the setup begins, a short answer such as "Webshop" stands so
   in German, English and Dutch, and a setup answered through buttons writes
   nothing the language could show in, so without the question the run would
-  guess. The question is text and names no languages since a widget would have
-  to guess which to offer, and a named language holds whatever language the word
-  naming it stands in, since a rule to answer in the language the user writes in
-  would read "German" as English; why no document counts stands at the point on
-  the record of the language under `skills/setup-project/SKILL.md`,
-  `environment.md`. Case: where the user typed only the command in a project not
-  set up, the run wrote the introduction and asked what to build in a language
-  nothing showed, entry "Six contradictions settled, the README says what the
-  mark guard reads.". Approved wording of the question: "Nothing in this folder
-  shows which language you write in. Which one should I use? You can simply
-  answer in it."
+  guess; an idea that shows no language shows none, and the reason that a run
+  with the idea in hand cannot follow a question on what to build meets a
+  question on the idea alone. The question is text and names no languages since
+  a widget would have to guess which to offer, and a named language holds
+  whatever language the word naming it stands in, since a rule to answer in the
+  language the user writes in would read "German" as English; why no document
+  counts stands at the point on the record of the language under
+  `skills/setup-project/SKILL.md`, `environment.md`. Case: where the user typed
+  only the command in a project not set up, the text had the run write the
+  introduction and ask what to build in a language nothing shows, entry "Six
+  contradictions settled, the README says what the mark guard reads.". Approved
+  wording of the question: "Nothing in this folder shows which language you
+  write in. Which one should I use? You can simply answer in it."
 - **The introduction covers where it ends up, one promise, nothing to remember,
   and that asking gets an explanation; in the run's own words, and closing on
   the fixed line.** A model paraphrases a fixed paragraph and covers a list of
@@ -66,9 +68,10 @@ no date and no history".
   follows once the idea stands.** The question hangs on the idea not having come
   with the command, and not on the introduction, which stays only where nobody
   has been here; a run that reaches the setup and the planning with no idea in
-  hand has nothing to plan. Case: the question what to build came only after the
-  introduction, so a setup in part with no idea reached step 3 unasked, entry
-  "The loaded texts lose their history, reasons move to docs/rationale.md.".
+  hand has nothing to plan. Case: the text put the question what to build only
+  after the introduction, so that a setup in part with no idea reaches step 3
+  unasked, entry "Six contradictions settled, the README says what the mark
+  guard reads.".
 - **When the idea comes with the command there is no introduction, no sentence
   on the idea as understood and no question; that the setup comes first stands
   in the setup's first question.** A run that has the idea cannot follow a line
@@ -128,14 +131,14 @@ no date and no history".
   a question and a stop; "something in flight means no question" holds for a map
   or a spec alone.** The merge is theirs to do and to decide. Case: the skill
   said that something in flight means no question and offered to land an open
-  pull request, entry "The loaded texts lose their history, reasons move to
-  docs/rationale.md.".
+  pull request, entry "Decided contradictions mended, the mark guard reads the
+  mode's record.".
 - **A ticket or task of a map or a spec in flight is named and started, with no
   offer to pick it up.** The room to object dropped at the places where the text
   would come only after the work. Case: the skill said not to ask at all with a
   map or a spec in flight and in the same case to rank, recommend and offer,
-  entry "The loaded texts lose their history, reasons move to
-  docs/rationale.md.".
+  entry "Decided contradictions mended, the mark guard reads the mode's
+  record.".
 ### Step 4 — Set up, if it is not set up
 
 - **Nothing is said before `setup-checks` is called; why the check setup comes
@@ -175,8 +178,8 @@ no date and no history".
   branch, landed by this setup or standing there already at a refresh; the run
   without the person reaches this skill on no way. Case: the skill gave the
   record not having landed yet as the reason for handing nothing over, which
-  does not hold at a refresh whose record stands, entry "The loaded texts lose
-  their history, reasons move to docs/rationale.md.".
+  does not hold at a refresh whose record stands, entry "Decided contradictions
+  mended, the mark guard reads the mode's record.".
 ### Refreshing an existing setup
 
 - **A refresh puts the install question where no record stands on the main
@@ -194,10 +197,9 @@ no date and no history".
   install on such a record. Entry "Milestone 3, part 1, the install question,
   built as the person decided on 20 October 2026…".
 - **A refresh cuts its branch after its last question and before its first
-  write.** The steps a refresh skips are where the cut is written. Case: a
-  refresh that did not cut ran into the main-branch guard, entry "Milestone 3,
-  part 1, the install question, built as the person decided on 20 October
-  2026…".
+  write.** The steps a refresh skips are where the cut is written. Case: the
+  first refresh did not cut and ran into the main-branch guard, commit "The
+  refresh runs on a branch too (#18)", `60a7cec`.
 - **A refresh adds to a record under a yes the places this version names for the
   kinds the yes covers, every one of the fifteen it lacks, without a question,
   and names them under what changed and so in its pull request; the answer, the
@@ -205,17 +207,19 @@ no date and no history".
   tests, and not places, `shared/install-question.md`, so the yes covers a place
   a later version adds, and the case returns with every version that adds one.
   Case: `shared/install-record.md` said that the five browser places are added
-  with the person there, and no text named a run that adds them, entry "The
-  loaded texts lose their history, reasons move to docs/rationale.md.".
+  with the person there, and no text named a run that adds them, entry "Decided
+  contradictions mended, the mark guard reads the mode's record.".
 - **A refresh writes the record of the language where none stands on the main
   branch, from the language it runs in, and puts the question on the language
   first where nothing shows it, in the form step 0 puts it; where the record
   stands it asks nothing and writes nothing over it.** The language belongs to
   the person who set the project up and does not change from session to session,
   and a project set up before the record existed meets the refresh at its next
-  start, so the record comes in there, once; the person's language changes with
-  what they write, never with the record. Case: in a project whose setup had
-  recorded no language, a later session without an instructions file took it
+  start, so the record comes in there, once; a question whose answer is stored
+  is put where the answer is needed, wherever the stored answer is missing, as
+  the install question at a refresh; the person's language changes with what
+  they write, never with the record. Case: the setup of a project has recorded
+  no language, so that a later session without an instructions file takes it
   from devloop's English documents, entry "The language asked first where
   nothing shows it, a named one holds.".
 - **A record of the language whose value is no name of a language stands as the
@@ -266,8 +270,8 @@ no date and no history".
   `skills/start-work/SKILL.md`, Step 2, and why no document counts at the point
   on the record of the language under `environment.md`. Case: step 0 asked the
   language first in English where step 4 said never to ask about the user's
-  language, entry "The loaded texts lose their history, reasons move to
-  docs/rationale.md.".
+  language, entry "Six contradictions settled, the README says what the mark
+  guard reads.".
 ### Step 1 — Explore, change nothing
 
 - **`gh` not signed in: the run says how they sign in, step by step, the sign-in
@@ -369,8 +373,9 @@ no date and no history".
   instead of a check, the yes line names that review.
 - **Auto-merge is switched on with `-F` and read back.** The answer of the PATCH
   is not the state; `-F` sends a typed value where `-f` sends a string. Case: a
-  PATCH that switched auto-merge on answered `false` with exit 0, entry "The
-  open findings on the install guard, eight, measured on this machine…".
+  PATCH sent to switch auto-merge on in a private repository of an organization
+  on the plan Free answered `false` with exit 0, entry "The open findings on the
+  install guard, eight, measured on this machine…".
 - **Of the gate only the one case sentence of the merge handover is said, and
   none of it goes into a file.** What the person needs in each case the handover
   tells them. Entry "The merge handover: every text a run reads at it held to
@@ -447,10 +452,10 @@ no date and no history".
   script reads the start of each line, and to 40 characters since that holds
   every multi-word English name of a language and bounds the line, and the cause
   does not quote the value, since the hook's line would carry it into the
-  context otherwise. Case: the language the setup ran in was recorded nowhere,
-  so a later session without an instructions file took it from devloop's English
-  documents, entry "The language asked first where nothing shows it, a named one
-  holds.".
+  context otherwise. Case: the language the setup ran in is recorded nowhere, so
+  that a later session without an instructions file takes it from devloop's
+  English documents, entry "The language asked first where nothing shows it, a
+  named one holds.".
 - **`environment.md` carries no section on what checks a merge, and who.** No
   part of devloop read it, and a protection written down goes stale at its next
   change; every place that needs it reads it off the platform. Case: the section
@@ -594,8 +599,8 @@ no date and no history".
   permissions are put a second time in step 8 where their record does not say
   yes, and step 8 cuts `devloop-unattended` for what it writes. Case: the skill
   called the questions of step 3 the last questions of the skill where step 8
-  asks more, entry "The loaded texts lose their history, reasons move to
-  docs/rationale.md.".
+  asks more, entry "Decided contradictions mended, the mark guard reads the
+  mode's record.".
 - **After a no to a tool in the packages, the command of the second way installs
   it outside the project and stands in the question that puts the decision on
   the class at once, handed over once more on the first answer; a tool with no
@@ -614,18 +619,17 @@ no date and no history".
   yes covers, so that they hear why the run does not install it itself, without
   an assurance the guard does not hold. Case: the skill gave them the command
   where an install under a yes brings a runtime and said nothing of how that
-  class is then decided, entry "The loaded texts lose their history, reasons
-  move to docs/rationale.md.". Approved wording of the question field, word for
-  word: "- **In the question field**: that for this check, in ordinary words,
-  the tool is missing, named; under a no, that outside the project the run may
-  install nothing; under a yes, that this tool brings along a compiler, a
-  runtime or the system's own packages, named, and that their yes covers tools
-  and browsers for tests and not these; that they can install it themselves,
-  with the command in backticks, backed and as it runs from wherever they are —
-  the change into the project's directory before it where it needs one, by "A
-  command handed over runs as it stands" above; and the question line, how it is
-  to go on."; "under a no" there means the record saying no and no record
-  written alike.
+  class is then decided, entry "Six contradictions settled, the README says what
+  the mark guard reads.". Approved wording of the question field, word for word:
+  "- **In the question field**: that for this check, in ordinary words, the tool
+  is missing, named; under a no, that outside the project the run may install
+  nothing; under a yes, that this tool brings along a compiler, a runtime or the
+  system's own packages, named, and that their yes covers tools and browsers for
+  tests and not these; that they can install it themselves, with the command in
+  backticks, backed and as it runs from wherever they are — the change into the
+  project's directory before it where it needs one, by "A command handed over
+  runs as it stands" above; and the question line, how it is to go on."; "under
+  a no" there means the record saying no and no record written alike.
 - **The questions on the dependency file and on a single tool under its no.** A
   line in their dependency file is theirs to allow. Entry "The status of a check
   class takes four forms and a guard holds the table to them…". Approved
@@ -732,7 +736,7 @@ no date and no history".
 - **"What these checks do not cover" is rewritten from the table just written,
   not added to.** Lines from an earlier pass describe an earlier table. Case: a
   repository that had no code still said so after four classes had been filled,
-  commit `206a501`, "Hold one voice, and say where this ends up (#86)".
+  commit "Hold one voice, and say where this ends up (#86)", `206a501`.
 ### Step 7 — Land the check suite on the main branch
 
 - **Step 7 is skipped for a single class from any of the four callers the
@@ -740,15 +744,15 @@ no date and no history".
   commits on its own branch after the call, `shared/checks-owner.md`, and a rule
   holds only on the path it is written on. Case: the skill skipped step 7 for
   the four single-class callers at its opening and for a single class from a
-  build alone at step 7, entry "The loaded texts lose their history, reasons
-  move to docs/rationale.md.".
+  build alone at step 7, entry "Decided contradictions mended, the mark guard
+  reads the mode's record.".
 - **The check suite lands on the main branch before anything else happens.**
   Everything after it reads `checks.md` from the main branch, the next task cuts
   its branch from there, and a suite left unmerged would rest on a run
   improvising the merge on its own. Case: runs improvised the merge, and the
   offer of the unattended mode wanted the workflow file green on the main branch
-  while the targets it would run stood on the unmerged branch, commit `8f2f09f`,
-  "Land the check suite before offering the unattended mode (#77)".
+  while the targets it would run stood on the unmerged branch, commit "Land the
+  check suite before offering the unattended mode (#77)", `8f2f09f`.
 - **The arming program reads the state and arms in one call, in the pass that
   reads `BLOCKED`; a required check not yet started is read off the rollup;
   `UNKNOWN` is read once more and `BEHIND` answered by a rebase.** The state
@@ -928,10 +932,11 @@ no date and no history".
 - **After a red from the code on the platform the run says what failed and that
   `/devloop:start-work --auto` sets the mode up once the checks pass; auto-merge
   is read back after it is switched on.** The answer of the PATCH is not the
-  state. Case: a PATCH that switched auto-merge on answered `false` with exit 0,
-  entry "The open findings on the install guard, eight, measured on this
-  machine…". Approved wording: „Sobald die Prüfungen auf GitHub durchlaufen,
-  kannst du den Lauf ohne dich mit `/devloop:start-work --auto` einrichten.“
+  state. Case: a PATCH sent to switch auto-merge on in a private repository of
+  an organization on the plan Free answered `false` with exit 0, entry "The open
+  findings on the install guard, eight, measured on this machine…". Approved
+  wording: „Sobald die Prüfungen auf GitHub durchlaufen, kannst du den Lauf ohne
+  dich mit `/devloop:start-work --auto` einrichten.“
 
 ## `skills/untangle-idea/SKILL.md`
 
@@ -961,9 +966,9 @@ no date and no history".
   writes only its own file and commits only that path.** They share one working
   directory and its git state, so a checkout by one lands under the other's
   feet. Case: two research subagents fired at once collided, and a checkout by
-  one left the other's file committed on the wrong branch, commit `034e09e`,
-  "Parallel research shares one working directory, and a detour is not the
-  answer (#40)".
+  one left the other's file committed on the wrong branch, commit "Parallel
+  research shares one working directory, and a detour is not the answer (#40)",
+  `034e09e`.
 - **A stray file on another research branch is left there and not mentioned, and
   history is not rewritten to tidy it.** The ticket's context pointer names the
   branch its findings stand on, so saying it changes nothing the person acts on,
@@ -1022,8 +1027,8 @@ The rules of this file carry their own reasons.
   where the command is typed and gives the line; the two forms stand at the
   points on form A and on form B under `shared/skill-name.md`. Case: this file
   said "Send them the file, or open it for them" where `SKILL.md` gives one
-  action, the exact command that opens it, entry "The loaded texts lose their
-  history, reasons move to docs/rationale.md.".
+  action, the exact command that opens it, entry "Decided contradictions mended,
+  the mark guard reads the mode's record.".
 
 ## `skills/build-prototype/UI.md`
 
@@ -1073,8 +1078,8 @@ The rules of this file carry their own reasons.
   the end of the build, so one that stands was left by a run that ended
   otherwise. Case: the skill said in its opening "Run them in one session where
   you can" and gave as the reason under this heading that planning is one
-  session, entry "The loaded texts lose their history, reasons move to
-  docs/rationale.md.".
+  session, entry "Six contradictions settled, the README says what the mark
+  guard reads.".
 ### With nobody there
 
 - **A refusal before the build goes through the order for a question nobody can
@@ -1197,8 +1202,10 @@ The rules of this file carry their own reasons.
   and conditions 1, 2, 5, 6 and 7 hold.** A run that does not read the
   conditions again could go alone where they have fallen since the question, and
   a block is stronger than a rule the run itself keeps; the hook reads the same
-  state as the text and refuses only where the text refuses. Entry "Defects
-  sorted into milestones, 13 to 15 added, the Done check built.".
+  state as the text and refuses only where the text refuses, and why the hook
+  may ask for the record stands at the point on the hook under "Unattended mode"
+  of `skills/build-work/SKILL.md`. Entry "Defects sorted into milestones, 13 to
+  15 added, the Done check built.".
 - **The mark written is not said.** Its reason and its entry stand under "Before
   anything: what is already built" above.
 ### Stage 2 — Read the code
@@ -1266,8 +1273,8 @@ The rules of this file carry their own reasons.
   once the issues exist and, with the person there, once the first task is
   built, when re-cutting costs real effort. Case: "After creating" read as a
   moment of its own, the skill saying there to state the number of tasks and
-  which one is ready first, entry "The loaded texts lose their history, reasons
-  move to docs/rationale.md.".
+  which one is ready first, entry "Decided contradictions mended, the mark guard
+  reads the mode's record.".
 ### After creating
 
 - **After the cut the build starts with nothing said about it, with the person
@@ -1318,8 +1325,8 @@ The rules of this file carry their own reasons.
   nobody is there to answer, and name this refusal where that order records it."
 - **The issue for a refused install carries the lines `install-tool` and
   `install-command`.** The next start reads off them whether the tool stands,
-  and closes the issue itself. Entry "Tool state read by one program, the
-  planning saying only what it read.".
+  and closes the issue itself. Entry "Every subagent gets the install record,
+  the build reads its tools first.".
 - **Which way a refusal went is said once: with nobody there in the last
   message, with the user there by the handover.** A text stays in the
   conversation only where the person has to decide or do something, or where
@@ -1384,8 +1391,8 @@ The rules of this file carry their own reasons.
   negative sets the person to work, so it needs the command that came back
   empty. Case: a run reported that no CI posted a required status and offered to
   build one, while the workflow sat on the main branch and had gone green an
-  hour earlier, commit `6eaf790`, "A statement about the repository rests on a
-  command from this turn (#74)".
+  hour earlier, commit "A statement about the repository rests on a command from
+  this turn (#74)", `6eaf790`.
 ### Step 1 — Check the base
 
 - **A local main branch with commits GitHub lacks, whether diverged or ahead
@@ -1656,8 +1663,8 @@ The rules of this file carry their own reasons.
   protection with a required check, entry "Not everything is exercised yet.".
 - **The merge handover is not framed as something gone wrong.** A run that stops
   mid-task, over a change nobody asked for, as though it had hit an error,
-  frames the handover wrongly. Commit `77be5c5`, "Say what checks a merge, and
-  who (#56)".
+  frames the handover wrongly. Commit "Say what checks a merge, and who (#56)",
+  `77be5c5`.
 - **With nobody there, `past its gate:` with a `rerun:` line is no stop at
   first: every run its `rerun:` lines name is restarted once, whole, and the
   program called again.** A run without the person does not end because a check
@@ -1693,9 +1700,8 @@ The rules of this file carry their own reasons.
   a pull request, an issue or a file, or drops…".
 - **There is no cap on the rounds after a red check on the platform.** Rework
   after a review finding has none either, and a later round can still turn up
-  real findings. Case: the third round on one task was still turning up real
-  findings, entry "The same failure picture came out of the review three
-  times…".
+  real findings. Entry "A run stopped four times after arming auto-merge, each
+  time on a sentence it wrote itself…".
 - **After every merge the issues the pull request claimed are checked closed,
   and closed by hand where the platform did not.** The closing keyword is the
   right link and not a guarantee, and an issue left open over landed work reads
@@ -1720,7 +1726,7 @@ The rules of this file carry their own reasons.
   name no refusal case and no gate.** Neither is evidence about the repository.
   Case: with two reasons for a refused arming known to the skill, a gate the run
   lacked the rights to read could be reported as nothing to wait on, commit
-  `8cb9dc3`, "Tell three refusal reasons apart when arming (#93)".
+  "Tell three refusal reasons apart when arming (#93)", `8cb9dc3`.
 ### Step 7 — Back to step 2
 
 - **Step 7 decides nothing; step 2 decides what is next.** A second statement of
@@ -1747,9 +1753,11 @@ The rules of this file carry their own reasons.
   write; where it blocks, the run says which failed and why with the person
   there and stops with the reason named without them.** The hook reads the same
   state as the text and refuses only where the text refuses, so that a run which
-  did not read the state again cannot go alone where it fell since the question;
-  a block is stronger than a rule the run itself keeps. Entry "Defects sorted
-  into milestones, 13 to 15 added, the Done check built.".
+  did not read the state again cannot go alone where it fell since the question.
+  A block is stronger than a rule the run itself keeps, the mark is written with
+  the person there, and on the way over `--auto` the record stands on main by
+  then. Entry "Defects sorted into milestones, 13 to 15 added, the Done check
+  built.".
 - **Where condition 6 or 7 fails, the refusal says that the run does not start,
   the yes it needs, a no on record, the command that sets it up, and what
   happens without the flag.** It is read by the person who comes back, with
@@ -1822,8 +1830,8 @@ The rules of this file carry their own reasons.
   program the person can look at; that no run met the route so far is no reason
   to drop it. Case: the opening said the skill starts when a check goes red in
   one of three classes, and the same section named a fourth route further down,
-  entry "The loaded texts lose their history, reasons move to
-  docs/rationale.md.".
+  entry "Decided contradictions mended, the mark guard reads the mode's
+  record.".
 
 ### Step 6 — Clean up, or hand it over
 
@@ -1894,15 +1902,15 @@ The rules of this file carry their own reasons.
   is made from; an issue filed is something created on GitHub they did not
   initiate, which stays in the conversation, in the message that ends the turn.
   Case: the skill said of a finding filed as an issue "Say what you filed and
-  why", with no place for it, where the report is said to nobody, entry "The
-  loaded texts lose their history, reasons move to docs/rationale.md.".
+  why", with no place for it, where the report is said to nobody, entry "Decided
+  contradictions mended, the mark guard reads the mode's record.".
 ### What happens to a finding
 
 - **Fixing a finding means removing or replacing, never rewriting a line that
   carries behaviour.** A line rewritten in passing is a change nobody reviewed.
   Case: removing a hardcoded key also rewrote the query string beside it, and
-  broke it, commit `1e4d703`, "Fixing means removing or replacing, never
-  rewriting".
+  broke it, commit "Fixing means removing or replacing, never rewriting",
+  `1e4d703`.
 - **A finding against something the task issue itself asked for is never fixed
   silently; it is named at the caller's close and not as the split is made.**
   Fixed silently it goes through among the mechanical fixes and reaches the
@@ -1944,12 +1952,14 @@ The rules of this file carry their own reasons.
 - **Each kind has its form of the backing; for Playwright its own dry run, which
   downloads nothing and prints the version of each browser and the folder it
   lands in; the version of the package that downloads backs nothing of the
-  download.** Case: a run read `npm view @playwright/test version` and handed
-  `npx playwright install webkit` over backed by nothing, entry "Six closing
-  runs read off their logs, each on the defects it met.". Approved wording:
-  „Geprüft mit `npx playwright install --dry-run webkit`: Playwright lädt WebKit
-  26.6 nach `~/Library/Caches/ms-playwright/webkit-2359`, dazu FFmpeg.“, version
-  and folder from what the dry run prints; where the vendor's line backs it:
+  download.** The dry run says what the download fetches and where it lands and
+  downloads nothing, while the version of the package says nothing of the
+  browser. Case: a run read `npm view @playwright/test version` and handed `npx
+  playwright install webkit` over backed by nothing, entry "Six closing runs
+  read off their logs, each on the defects it met.". Approved wording: „Geprüft
+  mit `npx playwright install --dry-run webkit`: Playwright lädt WebKit 26.6
+  nach `~/Library/Caches/ms-playwright/webkit-2359`, dazu FFmpeg.“, version and
+  folder from what the dry run prints; where the vendor's line backs it:
   „Geprüft an der Installationszeile auf playwright.dev/docs/browsers.“
 - **The result of a browser download is read in the folder the vendor names for
   the system, on macOS, on Linux and on Windows, or in one a setting of the
@@ -1960,8 +1970,8 @@ The rules of this file carry their own reasons.
   `Cypress/Cache` under it, and Puppeteer `.cache/puppeteer` in the home
   directory, which Node reads off `USERPROFILE` there; the install guard and
   `bin/devloop-tool-state` read the folders so, and a text that names none for a
-  system leaves the run with no folder to read there. Entry "The install guard
-  reads the commands that fetch a tool and run it without saying install…".
+  system leaves the run with no folder to read there. Entry "Under Windows a yes
+  opens the folders of browsers, npm and yarn".
 - **Whether an install worked is read at the path the installer writes to, not
   with `command -v`: for go `GOBIN`, and with it empty `bin` under the first
   folder of `GOPATH`, for a global npm `bin` under its prefix and on Windows the
@@ -1978,16 +1988,18 @@ The rules of this file carry their own reasons.
 - **A body goes through a file passed with `--body-file`, not as a string in the
   command.** Prose gets quoting wrong, and a body the shell mangled is not the
   body that was written. To the guards a quoted string is a word of its command
-  and no command, so the file is the channel for the quoting alone. Case: the
-  install guard blocked `gh pr create --body` because the body quoted `go
-  install`, entry "Two guard false positives, and a run that stepped around
-  both, measured on 6 September 2026 in `devloop-test-o`.".
+  and no command, so the file is the channel for the quoting alone. Case, while
+  the guards still read a quoted text as a command: the install guard blocked
+  `gh pr create --body` because the body quoted `go install`, entry "Two guard
+  false positives, and a run that stepped around both, measured on 6 September
+  2026 in `devloop-test-o`.".
 - **The body file is written with the editing tool, not through a heredoc,
   `echo` or `cat`.** A backtick, a dollar sign or a newline is the shell's to
-  read first, so the file is written past the shell for the quoting. Case: the
-  same pull request body was blocked as a string and blocked again on the way
-  into a file, entry "Two guard false positives, and a run that stepped around
-  both, measured on 6 September 2026 in `devloop-test-o`.".
+  read first, so the file is written past the shell for the quoting. Case, while
+  the guards still read a quoted text as a command: the same pull request body
+  was blocked as a string and blocked again on the way into a file, entry "Two
+  guard false positives, and a run that stepped around both, measured on 6
+  September 2026 in `devloop-test-o`.".
 - **The body file lies in a directory `mktemp -d` makes, never under `.git/` and
   never in the tree the commit is built from.** In the tree it stands untracked
   and goes in with the next `git add` of its directory. Case: two runs wrote it
@@ -2024,17 +2036,16 @@ The rules of this file carry their own reasons.
   runs. Case: building a task that had to bring its test runner, `build-work`
   edited the file directly and got it wrong twice in a row, the second time with
   a raw shell command in the target column, which the turn-end hook ran as `make
-  python3 -m unittest discover -s tests` and blocked the report on; the commit
-  that wrote the rule carries it, "One skill owns checks.md (#15)", `f649c4d`.
+  python3 -m unittest discover -s tests` and blocked the report on, commit "One
+  skill owns checks.md (#15)", `f649c4d`.
 
 ## `shared/closing.md`
 
 - **One language for the whole turn: prose, progress lines, question headers and
   option labels alike.** It slips most often on the lines that are not really
   talk, and those are said to a person too. Case: one run wrote its prose in
-  English and its question in German in the same turn; the commit that wrote the
-  rule carries it, "Hold one voice, and say where this ends up (#86)",
-  `206a501`.
+  English and its question in German in the same turn, commit "Hold one voice,
+  and say where this ends up (#86)", `206a501`.
 - **Where nothing the user has written shows the language, it is taken from
   their instructions file in the context, otherwise from the language the setup
   recorded, on the line at the session start that opens `[Language]`; no
@@ -2043,13 +2054,14 @@ The rules of this file carry their own reasons.
   other skill asks; a language the answer names holds, where it names none, the
   one it is written in, and an answer that shows neither is asked again.** The
   run never guesses, and the question comes only where it otherwise would have
-  to; a named language holds since the rule to answer in the language the user
-  writes in would read "German" as English. No document counts since every file
-  devloop writes is English and no mark tells devloop's documents from the
-  person's, and the record holds the language of the person who set the project
-  up, which does not change from session to session. Entry "No document counts
-  for the language, the record's value a name of one.". The reasons and the
-  cases of the question stand at the points under
+  to; no other skill asks since a first question in the block every skill loads
+  would act in every skill, and a named language holds since the rule to answer
+  in the language the user writes in would read "German" as English. No document
+  counts since every file devloop writes is English and no mark tells devloop's
+  documents from the person's, and the record holds the language of the person
+  who set the project up, which does not change from session to session. Entry
+  "No document counts for the language, the record's value a name of one.". The
+  reasons and the cases of the question stand at the points under
   `skills/setup-project/SKILL.md`, step 0, its refresh and `environment.md`, and
   `skills/start-work/SKILL.md`, step 2.
 - **A technical term the person's language uses as it stands is not
@@ -2057,9 +2069,8 @@ The rules of this file carry their own reasons.
   closing runs of the pass read off their logs, each on what it met.".
 - **One person is addressed in the singular and in the familiar form.** Number
   is a fact: one person is being helped through their own work. Case: a run
-  addressed the user as du in one sentence and ihr in the next; the commit that
-  wrote the rule carries it, "Hold one voice, and say where this ends up (#86)",
-  `206a501`.
+  addressed the user as du in one sentence and ihr in the next, commit "Hold one
+  voice, and say where this ends up (#86)", `206a501`.
 
 ## `shared/command-does-not-answer.md`
 
@@ -2156,9 +2167,10 @@ The rules of this file carry their own reasons.
   file, a body file — is written with the editing tool, not from the shell.**
   The shell goes past the per-file hooks and gets quoting wrong; the guards are
   not the reason, a quoted text being a word of its command and no command to
-  them. Case: two build subagents were blocked writing the workflow file and
-  `environment.md` from the shell, entry "The second closing run of milestone 3,
-  made on 11 October 2026 in `devloop-test-w` under a record saying yes…".
+  them. Case, while the guards still read a quoted text as a command: two build
+  subagents were blocked writing the workflow file and `environment.md` from the
+  shell, entry "The second closing run of milestone 3, made on 11 October 2026
+  in `devloop-test-w` under a record saying yes…".
 - **The line of an install under `Installed outside the project` is written by
   `bin/devloop-install-note put`.** One program holds the form of that line, for
   the hook and the run alike, and its command in single quotes is a word of that
@@ -2211,14 +2223,14 @@ The rules of this file carry their own reasons.
   until then.** Claude Code does nothing until the next message arrives, so a
   run that says it will carry on by itself promises what it cannot do. Case: a
   user ran a merge a run had handed over, waited, and had to ask what was
-  happening, entry "Not everything is exercised yet.". Approved wordings, the
-  three openings: before anything begins „Ich kann deinen lokalen Hauptzweig
-  nicht auf den Stand von GitHub bringen, deshalb fange ich hier nichts an. <in
-  einfachen Worten, was im Weg ist und was du dagegen tun kannst, mit dem
-  Befehl, wo es einen gibt> git meldet: `<Meldung von git>`. Sag Bescheid,
-  sobald das behoben ist, dann mache ich hier weiter. Bis dahin passiert
-  nichts.“; after a merge „Der Merge ist auf GitHub gelandet, nichts ist
-  verloren. Nur deinen lokalen Hauptzweig kann ich nicht auf diesen Stand
+  happening, commit "Nothing resumes on its own (#85)", `2f333b3`. Approved
+  wordings, the three openings: before anything begins „Ich kann deinen lokalen
+  Hauptzweig nicht auf den Stand von GitHub bringen, deshalb fange ich hier
+  nichts an. <in einfachen Worten, was im Weg ist und was du dagegen tun kannst,
+  mit dem Befehl, wo es einen gibt> git meldet: `<Meldung von git>`. Sag
+  Bescheid, sobald das behoben ist, dann mache ich hier weiter. Bis dahin
+  passiert nichts.“; after a merge „Der Merge ist auf GitHub gelandet, nichts
+  ist verloren. Nur deinen lokalen Hauptzweig kann ich nicht auf diesen Stand
   bringen. <in einfachen Worten, was im Weg ist und was du dagegen tun kannst,
   mit dem Befehl, wo es einen gibt> git meldet: `<Meldung von git>`. Sag
   Bescheid, sobald das behoben ist, dann mache ich hier weiter. Bis dahin
@@ -2323,8 +2335,8 @@ The rules of this file carry their own reasons.
   `install-command:` line, each at the start of a line of its own.** The next
   start reads them with `bin/devloop-install-issues`, finds whether the tool
   stands now and closes the issue itself, so the person is never the one to
-  close it. Entry "Tool state read by one program, the planning saying only what
-  it read.".
+  close it. Entry "Every subagent gets the install record, the build reads its
+  tools first.".
 - **An install typed with `!` after a no, or said done under form B, closes its
   issue at once; the issue's text still names the way a later session takes.**
   The message after the no names both ways, so an issue naming the later one
@@ -2347,10 +2359,10 @@ The rules of this file carry their own reasons.
   selbst:“ — „1. Gib in einem Terminal ein: `brew install yq`“ — „2. Gib in
   Claude Code `/devloop:start-work` ein.“ — „Dann schließt devloop dieses Issue
   von selbst und nimmt die Aufgabe wieder auf.“ Where the command asks
-  something, behind it the sentence on what it asks, quoted at the point on form
-  B under `shared/skill-name.md`; under Windows step 1 reads „1. Öffne Git Bash,
-  das Terminal, das mit Git für Windows kommt, und gib dort ein: `…`“; where a
-  check belongs to the issue, it ends „… und richtet die Prüfung ein.“
+  something, behind it „Er fragt nach deinem Passwort.“; under Windows step 1
+  reads „1. Öffne Git Bash, das Terminal, das mit Git für Windows kommt, und gib
+  dort ein: `…`“; where a check belongs to the issue, it ends „… und richtet die
+  Prüfung ein.“
 
 ## `shared/install-issues-read.md`
 
@@ -2388,11 +2400,13 @@ The rules of this file carry their own reasons.
   no it runs with `--after-install` where the person typed the command with `!`
   or said it ran under form B, and its comment then names an install during a
   session and no start.** An issue closed is not found again and the second read
-  costs nothing but the listing. The comment names no start, since none
-  happened, and no install typed in the session, since under form B the command
-  ran in a terminal and was typed in no session. Case: under a no the run closed
-  the issue with a comment naming a start that had not happened, entry "Run
-  under a no read off its log, the ! after the no taken up at once.".
+  costs nothing but the listing; why a command typed with `!` after a no is
+  taken up stands at the point on the form's signal after a no under
+  `shared/install-tool.md`. The comment names no start, since none happened, and
+  no install typed in the session, since under form B the command ran in a
+  terminal and was typed in no session. Case: under a no the run closed the
+  issue with a comment naming a start that had not happened, entry "Run under a
+  no read off its log, the ! after the no taken up at once.".
 
 ## `shared/install-not-through.md`
 
@@ -2553,10 +2567,11 @@ The rules of this file carry their own reasons.
   runs, after it was interrupted, or with no command typed at all, and a tool
   that does not stand there then is no failed install; under form B nothing of
   the command stands in the conversation, and their word says that it ran. Case:
-  under form A the run named a failed install where the command still ran in the
-  background, was interrupted or was never typed, entry "Handover by surface
-  decided, its wordings and blocks recorded". The four sentences are quoted at
-  the point on what the run says after the sign under `shared/skill-name.md`.
+  under form A the text had the run name a failed install where the command
+  still runs in the background, was interrupted or was never typed, entry
+  "Handover by surface decided, its wordings and blocks recorded". The four
+  sentences are quoted at the point on what the run says after the sign under
+  `shared/skill-name.md`.
 - **The standing fact of an install is written into `environment.md` by the
   hook, from what the guard read; the run writes no second line.** The guard's
   reading is the one reading. Entry "Milestone 3, part 4, built as the person
@@ -2771,8 +2786,8 @@ The rules of this file carry their own reasons.
   two records, `bin/devloop-install-record --unattended`, off the main branch as
   last fetched, so that the hook blocks on all five things this text refuses on.
   Case: the text refused on five things while the guard read four of them and
-  start condition 1, entry "The loaded texts lose their history, reasons move to
-  docs/rationale.md.".
+  start condition 1, entry "Decided contradictions mended, the mark guard reads
+  the mode's record.".
 - **The rule for the classifier of auto mode is no start condition; a refused
   install brings its question at the next start with `--auto`, decided off the
   issue the refusal left.** Without the rule the run starts and treats auto
@@ -2886,8 +2901,8 @@ The rules of this file carry their own reasons.
   the line asks nothing, so it goes in form A, which holds in the desktop app
   under macOS and Linux. Under Linux there is no Cmd key, and that Ctrl+Q ends
   the app there is neither read nor measured, so no key is named. Approved
-  wording, entry "Handover by surface decided, its wordings and blocks
-  recorded": „1. Gib hier in Claude Code ein, mit `!` davor: `! echo 'export
+  wording, entry "Every handover and the steps for the PATH follow surface and
+  system": „1. Gib hier in Claude Code ein, mit `!` davor: `! echo 'export
   PATH="$HOME/go/bin:$PATH"' >> ~/.zprofile`“ — the explanation of the desktop
   app — „2. Beende die App ganz mit Cmd+Q und öffne sie wieder.“ — „3. Öffne in
   der App wieder dein Projekt, so wie du es vorhin geöffnet hast:
@@ -2915,12 +2930,14 @@ The rules of this file carry their own reasons.
   joined by `\`, with what the line does said directly after it; no step loads a
   file.** Under Windows no file of a shell sets the `PATH` Claude Code runs
   under, and the ways by clicks through the settings of Windows and of the app
-  change with updates. Case: under Windows the steps for the `PATH` kept the
-  source of a shell file and the start of Claude Code in the same terminal,
-  which does not get the new `PATH`, entry "Handover by surface decided, its
-  wordings and blocks recorded". Approved wording, the Windows step: „Öffne Git
-  Bash, das Terminal, das mit Git für Windows kommt, und gib dort ein:“ —
-  „`powershell.exe -NoProfile -Command '$p =
+  change with updates; a name that carries `'`, `"`, a backtick or `$` breaks
+  the single quotes of bash or is read by PowerShell and goes by the rule on a
+  step the run has no sure command for. Case: under Windows the steps for the
+  `PATH` kept the source of a shell file and the start of Claude Code in the
+  same terminal, which does not get the new `PATH`, entry "Handover by surface
+  decided, its wordings and blocks recorded". Approved wording, the Windows
+  step: „Öffne Git Bash, das Terminal, das mit Git für Windows kommt, und gib
+  dort ein:“ — „`powershell.exe -NoProfile -Command '$p =
   [Environment]::GetEnvironmentVariable("Path", "User");
   [Environment]::SetEnvironmentVariable("Path", "$p;$env:USERPROFILE\go\bin",
   "User")'`“ — „Die Zeile trägt den Ordner `go\bin` in deinem Benutzerordner
@@ -3088,13 +3105,17 @@ The rules of this file carry their own reasons.
   extension for VS Code `!` is not there, under Windows a setting can have a
   command typed with `!` run in PowerShell, and in the panel and in the desktop
   app Claude Code runs in no terminal window; the system goes before the
-  surface, since under Windows one form holds on every surface. The program is
-  run again before a handover since a conversation can change its surface, and
-  no setting is read since `respondToBashCommands` can come from a source no
-  program reads, where a reading would be wrong without a sound. Case: in the
-  graphical chat panel the extension for VS Code opens with, the `!` shortcut is
-  not there, so form A had no place there, entry "Handovers say where the
-  command is typed, sign-in and identity in steps.".
+  surface, since under Windows one form holds on every surface, and one program
+  reads the situation so that the derivation stands neither in the rule nor in
+  every hook that hands a command over. The line stands in the rule and not at
+  the start of the session alone, where it would be missing with no repository
+  and after a compaction stand in the summary alone; the program is run again
+  before a handover since a conversation can change its surface, and no setting
+  is read since `respondToBashCommands` can come from a source no program reads,
+  where a reading would be wrong without a sound. Case: in the graphical chat
+  panel the extension for VS Code opens with, the `!` shortcut is not there, so
+  form A had no place there, entry "Handovers say where the command is typed,
+  sign-in and identity in steps.".
 - **Form A, typed in Claude Code with `!` in front, holds for a command that
   asks nothing under `terminal` and under `desktop` and nowhere else; under
   `terminal` the text has the person type „fertig“, the word as their language
@@ -3131,20 +3152,20 @@ The rules of this file carry their own reasons.
   through, or with no command typed, and Claude Code does not ask the run to
   answer a command that was interrupted or sent to the background. A run that
   named a failure there would claim what it does not know and send the person
-  after a fault that is none. Case: under form A the run named a failed install
-  where the command still ran in the background, was interrupted or was never
-  typed, entry "Handover by surface decided, its wordings and blocks recorded".
-  Under `desktop`, where the handover had them type no word, the run asks them
-  to say here once the command is through, in the place of the sentence on
-  „fertig“. Approved wordings, with what the command was handed over for in the
-  place of the tool: the command in the background, „Der Befehl läuft noch im
-  Hintergrund, `yq` ist noch nicht da. Gib noch einmal „fertig“ ein, sobald er
-  durch ist.“; the command interrupted, „Der Befehl wurde abgebrochen, bevor er
-  durch war, und `yq` ist noch nicht da.“, then the same handover once more;
-  nothing of the command in the conversation, „Ich sehe hier keinen Befehl und
-  keine Ausgabe, und `yq` ist noch nicht da.“, then the same handover once more;
-  „fertig“ after the run has gone on already, „`yq` war schon da, ich mache
-  weiter.“
+  after a fault that is none. Case: under form A the text had the run name a
+  failed install where the command still runs in the background, was interrupted
+  or was never typed, entry "Handover by surface decided, its wordings and
+  blocks recorded". Under `desktop`, where the handover had them type no word,
+  the run asks them to say here once the command is through, in the place of the
+  sentence on „fertig“. Approved wordings, with what the command was handed over
+  for in the place of the tool: the command in the background, „Der Befehl läuft
+  noch im Hintergrund, `yq` ist noch nicht da. Gib noch einmal „fertig“ ein,
+  sobald er durch ist.“; the command interrupted, „Der Befehl wurde abgebrochen,
+  bevor er durch war, und `yq` ist noch nicht da.“, then the same handover once
+  more; nothing of the command in the conversation, „Ich sehe hier keinen Befehl
+  und keine Ausgabe, und `yq` ist noch nicht da.“, then the same handover once
+  more; „fertig“ after the run has gone on already, „`yq` war schon da, ich
+  mache weiter.“
 - **Form B, typed in a terminal and not in Claude Code, holds for a command that
   asks something under `terminal` and under `desktop` and for every command
   under `panel`, `windows` and `unknown`, and the place the text names follows
