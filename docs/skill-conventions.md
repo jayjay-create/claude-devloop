@@ -1257,7 +1257,13 @@ open defect of this set stands there as one block, in the form the header of
 computes every state itself — "Never assert state — query it" above — and goes
 red where a block breaks the form or names another state than it computes. A
 new block names in `Found` the pull request that brings it or the run in which
-the defect showed, and a block that is done leaves the list. A finding in the
+the defect showed, and a block that is done leaves the list. Done is a block
+whose case can no longer arise, what it names being gone or corrected; one the
+person decided to leave unbuilt; one a run that counts has walked; and one with
+its `Fix` in the code that a case of a self-test or of a step run on every pull
+request into `main` brings about and that would turn red were its `Should` not
+to hold. A `Should` that asks more than such a case can show, a wording the run
+says or a measurement in a session, keeps the block in the list. A finding in the
 code, the skills, the shared texts, the hooks, the programs or the workflow
 gets a block in every case; a finding in a document that the same branch
 corrects gets none, because such a block would read as not built where nothing
