@@ -82,7 +82,7 @@ A. WHAT GOES IN
   outcome, hook registration or program outcome. No line of the code is in
   the search set and the tool asks for no thing there: for code the proof
   of a branch is a test case that runs on every pull request into main.
-- Every defect, open or closed, as a block of docs/defects.md (section F).
+- Every open defect, as a block of docs/defects.md (section F).
   Whether a defect is open is computed, never read off a word in its block.
 - Trigger, bench and cost, how a thing or a defect could be walked: three
   optional anchors on a thing and on a block, which the tool reads as
@@ -453,7 +453,7 @@ first line of text below it.
 
 F. THE DEFECTS, docs/defects.md
 
-Every defect, open or closed, is one block of docs/defects.md: a heading
+Every open defect is one block of docs/defects.md: a heading
 "### <title>" and under it one field per physical line, "- Wrong: ",
 "- Should: ", "- Found: ", "- Fix: " and "- Status: " in every block,
 "- Note: ", "- Trigger: ", "- Bench: " and "- Cost: " where there is
