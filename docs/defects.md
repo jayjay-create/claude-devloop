@@ -5,8 +5,9 @@ read by `scripts/devloop-stock-take` on every run. `docs/roadmap.md` and its
 archives, `docs/roadmap-archive-<n>.md`, are the dated report of what was
 measured and decided and name a defect in the entry that found it, an
 archive holding the entries up to the order that made it, unchanged; `docs/stock-take.tsv` holds the things of the set and
-every run, at the thing it walked; a run that stood on a block has its copy
-there and goes with its block when the block leaves this file; this file
+every run, at the thing it walked; a run stands on a block only where the
+block's `Fix` lies under `hooks/`, `bin/`, `scripts/` or `.github/`, and goes
+with its block when the block leaves this file; this file
 holds the defects. Nothing here stores a state: the tool computes the state of every
 block from its `Fix` and from the git history, and a block whose `Status`
 names another state is a broken record.
@@ -429,6 +430,14 @@ their section.
 - Fix: none
 - Status: Recorded, not built
 - Note: found 27 October 2026 by the order evaluating the three closing runs of the milestone 3 pass of 26 and 27 October 2026, read off their session logs, defect 10 of the roadmap entry of 27 October 2026 on those runs, the records in its paragraph; concerns milestone 3 by the dated sentences of docs/plan.md under it, part A of the build, the line written by a hook; a small matter by the measure of decision (9) of the roadmap entry of 24 October 2026 on how an install is recorded if the person so decides; should: an install of a task runs on the task's branch, after the cut, so that the hook writes the line, and the report says who wrote it; milestone 12 since 5 November 2026, decision (11) of the roadmap entry of 5 November 2026 on the sorting into the milestones; the half the third part of order (5) builds, the message `bin/devloop-install-note` gives on the default branch, decision (3) of 24 November 2026 in docs/plan.md under milestone 12, is built by part 3c of that order since 28 November 2026, by the decision of 28 November 2026 in docs/plan.md under milestone 12 on the orders 3b and 3c, the decision of 26 November 2026 having named that message among what 3b builds; the other half by the fourth part, as that decision (3) has it
+
+### a package outside the project answered for the project: npx --no-install fell back to a global Playwright on the search path, and node resolved puppeteer-core from the directories above the project, NODE_PATH and its global folders
+- Wrong: a package outside the project answered for the project: in an empty directory without `node_modules` and with a global Playwright on the search path, `--planning playwright:webkit` printed a not-found line for WebKit, because `npx --no-install`, which the program ran, falls back to a package outside the project, the self-test having assumed that `npx` does not answer without Playwright in the project, and node resolves `require` from the directories above the project, from `NODE_PATH` and from its global folders as well.
+- Should: for each of the three vendors only a package in the project's own `node_modules` answers, the program running the project's `node_modules/.bin/playwright install --dry-run NAME` and never `npx`, node asked only where `node_modules/puppeteer-core/package.json` or `node_modules/puppeteer/package.json` stands in the project and refusing a module whose real path lies outside the project's `node_modules`, and where none stands the line says not read with that cause.
+- Found: Tool state read by one program, the planning saying only what it read.
+- Fix: `bin/devloop-tool-state` "[ -e node_modules/.bin/playwright ] || CAUSE="the project has no Playwright"
+- Status: Built, never walked
+- Note: found 28 October 2026 by a review of the code after the push of the branch, measured that day on a Linux machine with a global Playwright, (a) of the addendum of 28 October 2026 of the roadmap entry of 27 October 2026 on the tool state read by one program; the self-test had assumed that npx does not answer without Playwright in the project; built 28 October 2026, version 0.163.0, that addendum: for each of the three vendors only a package in the project's own node_modules answers, the project's node_modules/.bin/playwright run and never npx, node asked only where the project holds puppeteer-core or puppeteer and refusing a module resolved outside the project's node_modules, else the line not read with that cause; one self-test case per vendor with a package outside the project that would answer; a run is owed
 
 ### plan-work had the assumptions of a round say a line not read in the program's words, an English sentence to a person reading in their language
 - Wrong: `plan-work` line 333 at `aeb5579` had the assumptions of a round say a line not read "in the program's words", an English sentence to a person reading in their language.
