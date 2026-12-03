@@ -805,246 +805,204 @@ their section.
 ## Milestone 13
 
 ### a rule in the run's own memory closes the arming route the skills allow
-- Wrong: not stated
+- Wrong: before arming auto-merge a run stopped itself, citing a rule in its own memory, never merge directly and always hand the merge command to the user, and sorted arming under the same pattern; that rule sits outside the skills of this repository and so closes the one route the skills expressly allow
 - Should: not stated
 - Found: Arming was measured on 25 August 2026, in `devloop-test-l` on pull request 15, and it separates into four findings.
 - Fix: not determined
 - Status: Undetermined
-- Note: named 25 August 2026 in devloop-test-l. The entry says neither that anything was built nor that nothing is, so the evidence stays empty. The entry on the ! route (9 September 2026) calls this its mirror image and answers it no more than this one does
 
 ### arming refused in the window after a push while the required check has not started
-- Wrong: not stated
-- Should: not stated
+- Wrong: GitHub accepts arming only while the pull request is still waiting on something: directly after the push `mergeStateStatus` read `CLEAN` and the mutation `enablePullRequestAutoMerge` was refused with `UNPROCESSABLE` and the message "Pull request is in clean status", and five seconds later it read `BLOCKED` and the same mutation was accepted; a run that arms immediately after opening a pull request falls into the window where the required check has not started yet, is refused there, and reads the refusal as no platform gate at all, in a repository that has one
+- Should: the program reads `mergeStateStatus` once a second and arms in the pass that reads a value asking for it, never in a call of its own; a refusal in the window after a push, while the required check has not started, is known as its own case in the three stages that arm and in the merge guard's message, and is not read as a repository without a platform gate
 - Found: Arming was measured on 25 August 2026, in `devloop-test-l` on pull request 15, and it separates into four findings.
 - Fix: `skills/build-work/SKILL.md` "that reads a value asking for it**, never in a call of its own: the value"
 - Status: Built, never walked
-- Note: the three stages that arm and the merge guard's message read mergeStateStatus before the mutation and know the refusal in the window as its own case. Never walked: the entry Not everything is exercised yet says nothing has run against the rollup wait that closes this window; since 17 October 2026 bin/devloop-arm reads mergeStateStatus and arms in the same pass
 
 ### a command whose output did not come back was repeated in silence and named in no report
-- Wrong: not stated
-- Should: not stated
+- Wrong: a command came back with no output, refused by the runtime's permission check, whose message asks in so many words for a pause and an explanation to the user of what the permission is needed for; the run repeated the command without saying anything, got an answer the second time, and named the refusal in no report
+- Should: a command whose output does not come back is tried once more; a first attempt that a permission or safety check refused is said, though the second went through, in one line naming the check, the command and that the second attempt went through, in the next message that ends the turn with text, and with nobody there in the pull request of the work or, where there is none, in its issue; a command that only did not answer and answered the second time is not said; a command that answers on neither attempt is said where it changes what the person gets, with the command as it was run and the message that came back in its place
 - Found: A refused command was repeated in silence, and that was measured on 31 August 2026.
 - Fix: `shared/command-does-not-answer.md` "permission or safety check refused is said, though the second went through:"
 - Status: Built, never walked
-- Note: the block When a command does not answer stands in every skill, since 17 to 18 September 2026 as shared text inserted at load. The boundary, an empty answer against a missing one, is drawn at the readiness query, the in-flight query and the entry point's query; by the roadmap entry of 17 October 2026 on the reports of what was done a refusal the second attempt got past went unsaid, reversing the report of the first refusal beside the answer built here; since the person's decision of the same day, built by the addendum to that entry, a first attempt a permission or safety check refused is said in one line naming the check, the command and that the second attempt went through, in the next message that ends the turn with text, with nobody there in the pull request of the work or its issue, while a command that only did not answer and answered the second time is not said; a command that answers on neither attempt is said where it changes what the person gets, with the command and the message
 
 ### the mergeStateStatus enumeration had no case for no value at all
-- Wrong: not stated
-- Should: not stated
+- Wrong: the `mergeStateStatus` enumeration carried seven values and a catch for an unknown eighth, and no case for no value at all: before a read that comes back empty twice the run stands in front of a state with no value, and the nearest thing the list offers is `UNKNOWN`, an answer GitHub gives about a computation it has not finished, which the empty read would be taken for
+- Should: no value at all is its own outcome and not `UNKNOWN`: the program reads once more, and where that comes back empty too it does not arm and ends with `no answer:`, the command and the message that came back on the line before; the run says the query did not answer, names that command and that message, and hands the merge over on that; the same at the rollup, where a required name missing from an answer is a check that has not started and a rollup query that did not answer is not
 - Found: A refused command was repeated in silence, and that was measured on 31 August 2026.
 - Fix: `shared/empty-read.md` "`mergeStateStatus`, so nothing coming back is a fact about the query and none"
 - Status: Built, never walked
-- Note: a missing value is its own outcome: read once more, on a second empty read do not arm. The same distinction at the rollup: a required name missing is a check not started, a rollup that did not answer is not. Unwalked: no session has met an empty mergeStateStatus read under this wording
 
 ### diagnose-bug step 1 would have taken a command refused before it ran for its red signal
-- Wrong: not stated
-- Should: not stated
+- Wrong: a command blocked before it ran exits non-zero like a failing test, and `diagnose-bug` step 1 would take it for its red signal
+- Should: a refusal is not a red signal: in `diagnose-bug` step 1 a command blocked before it ran, or one that came back with a message in place of output, has said nothing about the bug; the run checks that the red comes from the code under test before it goes on, and reports the refusal as a command that did not answer
 - Found: A refused command was repeated in silence, and that was measured on 31 August 2026.
 - Fix: `skills/diagnose-bug/SKILL.md` "A refusal is not a red signal"
 - Status: Built, never walked
-- Note: one of two sites outside the arming path where a refusal and a real failure look alike
 
 ### setup-checks step 5 would have taken a command refused before it ran as proof a class is filled
-- Wrong: not stated
-- Should: not stated
+- Wrong: a command blocked before it ran exits non-zero like a target failing on purpose, and `setup-checks` step 5 would take it as proof that a class is filled
+- Should: in `setup-checks` step 5 the red has to come from the broken code: a target that goes red because the tool is not installed, or because the command was refused before it ran, proves nothing about the target; the output is read before `filled` is written, and where the command did not run, that is said with the command and the message and the class is not recorded as proven
 - Found: A refused command was repeated in silence, and that was measured on 31 August 2026.
 - Fix: `skills/setup-checks/SKILL.md` "or because the command was refused before it ran"
 - Status: Built, never walked
-- Note: the second of the two sites outside the arming path
-
-### build-work step 2 asks what each ready task unblocks and three runs gave titles only
-- Wrong: not stated
-- Should: not stated
-- Found: `build-work` step 2 lists ready tasks without saying what each unblocks.
-- Fix: not determined
-- Status: Undetermined
-- Note: the entry names no fix and says nothing is built, so the evidence stays empty. Three runs in a row are evidence of the defect, not a walk of anything
 
 ### build-work step 2 named the loose issues nowhere, the two sentences it asks for stayed out
-- Wrong: not stated
-- Should: not stated
+- Wrong: with a spec carrying one open task and five loose issues beside it, every one labelled `raised-here`, step 2 of `build-work` never mentioned the loose issues after the entry point had named them: both sentences it asks for there stayed out, that the loose work is waiting and why, and that a loose issue whose subject belongs to a task still open under the spec waits for that task in particular
+- Should: where a loose issue waits while a spec is open, step 2 of `build-work` says that it is waiting and why, and of a loose issue whose subject belongs to a task still open under the spec that it waits for that task specifically
 - Found: `build-work` step 2 named the loose issues nowhere.
 - Fix: not determined
 - Status: Undetermined
-- Note: measured 30 August 2026 in devloop-test-m. The entry names no fix, so the evidence stays empty. The nearest answer is the entry on the loose-issue rule written by appending, which rewrote the competing sentences and asks for the clause per issue, not for these two sentences
 
 ### the loose-issue rule was written by appending and the sentences it competes with were left standing
-- Wrong: not stated
-- Should: not stated
+- Wrong: the loose-issue rule at `build-work` step 2 was written by appending, and the sentences it competes with were left standing in the same file, nearer to the moment of deciding: step 7 answered what to do with one ready task, several or none in three words of its own, two of them the opposite of step 2's; the unattended finish read "until nothing in scope is **ready** any more", the readiness query's own word for a thing step 2 says that query does not see; and the four branches of `start-work` step 5 had none for a loose issue
+- Should: a rule is written into a file by rewriting the sentences of that file that decide the same thing, not by appending to them: step 7 of `build-work` decides nothing and points at step 2, the unattended finish names the loose issues, and step 2 asks for the clause per issue
 - Found: The loose-issue rule was written by appending, and the sentences it competes with were left standing.
 - Fix: `skills/build-work/SKILL.md` "## Step 7 — Back to step 2"
 - Status: Built, never walked
-- Note: the fourth case of rewrite-rather-than-append in docs/skill-conventions.md. Built as the three rewrites below: step 7 points at step 2 instead of answering again, the unattended finish names the loose issues, step 2 asks for the clause per issue
 
 ### the unattended scope announcement did not mention the loose issues and the finish read the readiness query's word
-- Wrong: not stated
-- Should: the scope holds the loose issues, each under its clause, not said as the run opens since that day, the last message naming what is open
+- Wrong: a run with nobody there set its scope to the last open task under one spec, said nothing about the three loose issues open beside it, closed the spec, reported nothing left under that spec and halted: it built the scope from the readiness query, the query step 2 says does not see loose issues, and the finish sentence it halted on read "until nothing in scope is **ready** any more, and that is the only finish", that query's own word
+- Should: the scope holds the loose issues carrying `raised-here`, each under one of the three clauses, not said as the run opens, the last message naming what is open; and the finish is two conditions, nothing ready in scope and no loose `raised-here` issue that clause 1 or clause 3 would take now
 - Found: The loose-issue rule was written by appending, and the sentences it competes with were left standing.
 - Fix: `skills/build-work/SKILL.md` "carrying `raised-here`, and place each under one of step 2's three clauses"
 - Status: Built, never walked
-- Note: rewritten in build-work's unattended section, the finish pulled into the three places setup-checks step 8 promises it. Measured 9 September 2026 before the fix. No run after it in this half; should revised 17 October 2026 by the roadmap entry of 17 October 2026 on the reports of what was done: the scope holds the loose issues, each under its clause, not said as the run opens since that day, the last message naming what is open; the finish unchanged
 
 ### asked what was next the run offered two ways instead of naming one, step 7 and start-work step 5 said the opposite of step 2
-- Wrong: not stated
-- Should: the issue clause 3 names taken as a statement and not an offer, which and why not said since that day
+- Wrong: asked what was next with four loose issues open, the run listed and classified all four correctly and then put the choice to the user, with planning a fresh candidate offered as an equal alternative: `build-work` step 7 answered the same three cases in three words of its own, two of them the opposite of step 2's, "ask" against "Do not ask which" and "stop" against "Do not stop without saying what comes next", and the four branches of `start-work` step 5 had none for a loose issue, so that one fell into "anything else, including a fresh idea" and was routed to `plan-work`
+- Should: with the spec closed the run takes the issue clause 3 names, as a statement and not an offer, and says nothing of which and why
 - Found: The loose-issue rule was written by appending, and the sentences it competes with were left standing.
 - Fix: `skills/start-work/SKILL.md` "Loose issues carrying `raised-here`, with no task left open under a spec"
 - Status: Built, never walked
-- Note: step 7 lost its three answers and points at step 2, start-work step 5 got a fifth branch sending loose raised-here issues to build-work; should revised 17 October 2026 by the roadmap entry of 17 October 2026 on the reports of what was done: the issue clause 3 names taken as a statement and not an offer, which and why not said since that day
 
 ### the four loose issues were built in issue-number order, blocking taken for the criterion
-- Wrong: not stated
-- Should: not stated
+- Wrong: four loose issues were built in the order of their issue numbers, announced as "in order by issue number, since none blocks another": exactly one of the four met clause 1, a shipped flag that silently skipped a rule file in a worktree, and it carried the highest number and was built last, the other three being clause 3; blocking is the readiness query's criterion, for tasks under a spec, and not this rule's
+- Should: the order of loose issues follows the three clauses of `build-work` step 2, and the announcement names the clause it follows from
 - Found: The loose-issue rule was written by appending, and the sentences it competes with were left standing.
 - Fix: `skills/build-work/SKILL.md` "The announcement names the clause, per issue"
 - Status: Built, never walked
-- Note: step 2 asks for the clause per issue, so an ordering that names none is incomplete on its face. The trigger is the one the entry on step 2 naming the loose issues nowhere names for the ordering: it had never been put to a choice until 9 September 2026
 - Trigger: `docs/roadmap-archive-1.md` "ordering needs a spec whose last task is closed, or merged work that is wrong,"
 
-### nothing enforces the loose-issue rule, a guard examined and rejected, two text checks built instead
-- Wrong: not stated
-- Should: not stated
-- Found: The loose-issue rule was written by appending, and the sentences it competes with were left standing.
-- Fix: `scripts/devloop-handover-checks` ""skills/build-work/SKILL.md:^## Unattended mode""
-- Status: Built, never walked
-- Note: Stop cannot tell a finish from a wait at a gate and blocks by forcing the run on, SessionStart supplies facts the run already had. Built instead: the checks over the unattended finish and the second statement under Before a handover, run these
-
 ### a gate the working account can step over was taken for a gate, the defect of pull request 73
-- Wrong: not stated
-- Should: not stated
+- Wrong: a gate the account the run works as can step over was taken for a gate: the shape is a main branch with protection on, `enforce_admins` off and the account holding admin, where the protection does not bind the account
+- Should: whether a gate binds the account the run works as is read at `setup-checks`, `setup-project` and `build-work`, per kind of gate and from both sides; protection the account can step over is not a gate and is counted as missing, not as present
 - Found: Not everything is exercised yet.
 - Fix: `skills/setup-checks/SKILL.md` "`.enforce_admins.enabled` together with `gh api repos/OWNER/REPO -q"
 - Status: Built, never walked
-- Note: whether a gate binds is read at setup-checks, setup-project and build-work, since 31 August 2026 from both sides
 - Trigger: `docs/roadmap-archive-1.md` "creates one. It needs a repository prepared by hand, with protection on,"
 - Bench: `docs/roadmap-archive-1.md` "in. That shape was set up in `devloop-test-l` on 25 August 2026, and the run"
 
 ### UNKNOWN and BEHIND were mergeStateStatus values no file carried
-- Wrong: not stated
-- Should: not stated
+- Wrong: `UNKNOWN` and `BEHIND` were `mergeStateStatus` values no file carried: a pull request seven days old read `UNKNOWN`, and on the second query `BEHIND`
+- Should: both values have a reading in the three stages that arm and in the merge guard's message: `UNKNOWN` is the computation not yet done and no state, so it is read again; `BEHIND` is the branch trailing its base, on which the program ends with `behind:` and arms nothing, answered by a rebase onto the base and a force-push and not by handing the merge over; and a value in none of the groups is named and not filed under the nearest one, `DIRTY` among them
 - Found: Not everything is exercised yet.
 - Fix: `skills/build-work/SKILL.md` "ends on it with `behind:` and arms nothing. Fetch —"
 - Status: Built, never walked
-- Note: both carried in the three stages that arm and in the merge guard's message, with the rule that a value in none of the groups is named. DIRTY stays unnamed and falls under that rule. Unwalked: no session has read either value out of a live pull request under this wording
 
 ### CLEAN, HAS_HOOKS and UNSTABLE were read as a pull request past its gate when the check had not started
-- Wrong: not stated
-- Should: not stated
+- Wrong: `CLEAN`, `HAS_HOOKS` and `UNSTABLE` were read as a pull request past its gate, when on a branch pushed a moment ago they are the required check not having started: `CLEAN` directly after the push and `BLOCKED` five seconds later; the value cannot separate the two
+- Should: a mergeable value on a freshly pushed branch is read as the required check not having started and not as a pull request past its gate: the program asks whether the required check has run on the head commit, off the commit's `statusCheckRollup`, one query for both kinds of gate, and reads on once a second inside its call while a required check has no entry or has not completed, two calls of sixty seconds
 - Found: Not everything is exercised yet.
 - Fix: `skills/build-work/SKILL.md` "this head commit, off the commit's"
 - Status: Built, never walked
-- Note: the rollup separates the two, a check not started is a wait of ten seconds at a time bounded at two minutes. Nothing has run against it: the UNSTABLE of 6 September 2026 stood in a repository without a gate; since 17 October 2026 the program reads the rollup and reads on once a second inside its call, two calls of sixty seconds
 - Trigger: `docs/roadmap-archive-1.md` "still needed is that value on a pull request in a repository that does have a"
 
 ### whether a gate binds was read from enforce_admins alone, blind to a ruleset gate
-- Wrong: not stated
-- Should: not stated
+- Wrong: whether a gate binds the account a run works as was read from `enforce_admins` alone, a field on `branches/main/protection`, the endpoint that answers 404 where the gate is a ruleset: three skills found a gate from both queries and then decided whether it bound from the one that cannot see half of them, so a ruleset gate came out reported as missing
+- Should: binding is read per kind of gate: classic protection in `.enforce_admins.enabled` together with `.permissions.admin`, a ruleset in `current_user_can_bypass` on `repos/OWNER/REPO/rulesets/RULESET_ID`, the id taken off the rules `rules/branches/main` returns, where `never` binds and anything else does not, `pull_requests_only` included; both sides are asked, a gate binds if either side binds, and a side that did not answer is said as such and not counted as a no
 - Found: Not everything is exercised yet.
 - Fix: `skills/setup-checks/SKILL.md` "with `RULESET_ID` off the rules `rules/branches/main`"
 - Status: Built, never walked
-- Note: current_user_can_bypass on the ruleset, never binds. Unwalked: no session has met a ruleset gate and the entry says the benches carry none, so no bench is named
 
 ### a condition that cannot be captured as a check had no legitimate exit
-- Wrong: not stated
-- Should: not stated
+- Wrong: a condition that cannot be captured as a check at all had no legitimate exit at the level of a task: `checks.md` has `skipped: <reason>` for a class and the task had nothing, so a step expecting a check, a condition that will not take one and a run that must report done produce the check that cannot fail
+- Should: there is an exit: a condition that cannot be captured as a check at all is said as that, in the task issue and at the gate, with the reason, and is never filled in with a check that cannot fail; with nobody there there is no person at the gate, and the condition is named as one the gate cannot see
 - Found: A check that could not fail was accepted in place of the one the task named, and that was measured on 30 August 2026.
 - Fix: `skills/build-work/SKILL.md` "- **The condition cannot be captured as a check at all.** Say so — in the task"
 - Status: Built, never walked
-- Note: the exit is named in the task issue and at the gate. None of the three tables of 6 and 7 September 2026 carries it, so it is unwalked
 
 ### cut-into-tasks asked for what is covered, which a scope satisfies and cannot be broken
-- Wrong: not stated
-- Should: not stated
+- Wrong: `cut-into-tasks` asked for "what is covered there", which a scope satisfies, "unit tests at the parser boundary", and a scope cannot be broken, so that the proof per condition has nothing to bite on
+- Should: a condition is written so that it can be false, "rejects an empty input with an error" and not "unit tests at the parser boundary", and a task naming no condition is a defect in the cut, which the build says instead of inventing one
 - Found: A check that could not fail was accepted in place of the one the task named, and that was measured on 30 August 2026.
 - Fix: `skills/cut-into-tasks/SKILL.md` "written so that it can be false"
 - Status: Built, never walked
-- Note: conditions are written so they can be false, and a task naming none is a defect in the cut rather than an invitation to invent one
 
 ### the unattended mode needs a machine that stays awake and the cost list did not say so
-- Wrong: not stated
-- Should: not stated
+- Wrong: the mode with nobody there does not run while the machine does not: after the first merged pull request the machine went to idle sleep and the run stood for nine and a half hours, until the user's next message; the cost list at the moment of asking named the workflow file, the protected main branch and the Actions minutes and said nothing about this
+- Should: the question field of the mode question in `setup-checks` step 8 says that the machine has to stay awake as long as devloop works; on macOS alone, where `uname -s` answers `Darwin`, the same line goes on with the conditions under which `caffeinate` keeps it awake; on every other system, and where `uname -s` does not answer, the first sentence stands alone and no command is named
 - Found: The unattended mode needs a machine that stays awake, and nobody was told, and that was measured on 6 and 7 September 2026.
 - Fix: `skills/setup-checks/SKILL.md` "On macOS alone, where `uname -s` answers `Darwin`, the same line"
 - Status: Built, never walked
-- Note: the cost in the list at setup-checks step 8, with caffeinate named on macOS only and its limit said; evidence re-anchored 9 October 2026, version 0.134.0, the line replaced by the order of that day; evidence re-anchored 17 October 2026, version 0.142.0, onto the line on keeping awake in the question field of step 8, the new text 6; the cost list said before the question went that day
 
 ### the offer of the mode did not say what a yes leads to, where it stops, how a finish and a standstill are recognised
-- Wrong: not stated
-- Should: not stated
+- Wrong: the offer of the mode with nobody there did not say what a yes leads to: what the run does in order, where it still stops, how a finish is recognised, and how a standstill is, the last having no answer at all
+- Should: the question field of the mode question in `setup-checks` step 8 carries the course and its end: that without them devloop builds the planned tasks one after the other, GitHub merges each as soon as the checks are green, and they see the result only at the end; where the run stops and how a standstill is seen are not said in the question
 - Found: The unattended mode needs a machine that stays awake, and nobody was told, and that was measured on 6 and 7 September 2026.
 - Fix: `skills/setup-checks/SKILL.md` "- The course and its end: without them devloop builds the planned tasks"
 - Status: Built, never walked
-- Note: the standstill had no answer at all before the measurement of 6 and 7 September 2026; evidence re-anchored 9 October 2026, version 0.134.0, the line replaced by the order of that day, part 3 of the text before the window, text 6; evidence re-anchored 17 October 2026, version 0.142.0, onto the course and its end in the question field of step 8, the new text 6; where the run stops and how a standstill is seen went from the question that day, each with its reason in the roadmap entry of that date
 
 ### the cost list and the description of the mode do not reach a project set up in an earlier session
-- Wrong: not stated
-- Should: not stated
+- Wrong: step 8 of `setup-checks` left early where the gate is already there and binding, "say the mode is available and skip the rest of this step", so a project set up in an earlier session got neither the cost list nor the description of the mode, and the person who types `--auto` there is the one who has read neither
+- Should: where the gate is already there and binding and the mode is not set up, step 8 of `setup-checks` puts the question all the same, with the first sentence of its yes gone, since no protection is added; where `--auto` brought the run there, the flag is their yes with the gate there and binding and the question is not put, and with no gate yet it is put all the same
 - Found: The cost list and that description do not reach the second run.
 - Fix: `skills/setup-checks/SKILL.md` "**Two things change what is put.** Where the gate is already there and"
 - Status: Built, never walked
-- Note: repaired 5 October 2026, version 0.129.0: setup-checks step 8 puts the question with its cost list and its description wherever the mode is not set up, the gate standing or not, and build-work calls step 8 instead of offering the gate itself; the evidence moved 7 October 2026 by the addendum of that day to the audit of 7 October 2026, the third finding of the audit, the site onto the status line the evidence left
 - Cost: `docs/roadmap-archive-1.md` "A fix costs one sentence at the early exit and one where the build offers the"
 
 ### build-work offers to build the gate itself with no cost list at all
-- Wrong: not stated
-- Should: not stated
+- Wrong: `build-work` offered to build the gate itself where protection is available and absent, with no cost list at all
+- Should: where one of the conditions of the mode does not hold and the section on the mode with nobody there was reached directly, `build-work` calls `setup-checks` for its step 8 alone, which puts what has to be asked and sets up what the answers allow, the gate with them; `build-work` offers no gate itself
 - Found: The cost list and that description do not reach the second run.
 - Fix: `skills/build-work/SKILL.md` "answers allow, the gate with them"
 - Status: Built, never walked
-- Note: the same gap one skill over, named in the same entry on the line after the one this is anchored on; repaired 5 October 2026, version 0.129.0, commit 03c78af of pull request #157: build-work calls setup-checks step 8 on the direct route instead of offering the gate itself, and says since that day that the shorter offer that stood there is gone, grep -n -i 'build the gate\|offer.*gate\|gate.*offer' skills/build-work/SKILL.md coming back empty on 9 October 2026; the evidence moved 9 October 2026 by the entry of that date onto the line of build-work that says so, the site left on the entry, since the status line the evidence left carries the site of the thing beside it and the tool rejects two things on one site anchor
 
 ### the unattended state file was written by the run and read by nothing, its cap raised by the run itself
-- Wrong: not stated
-- Should: not stated
+- Wrong: `build-work` said a hook checks whether `.claude/autorun.local.md` exists, and `grep -rn autorun hooks/` came back empty: the file was named in two skills and read nowhere, so the round count, the cap, the finishing sentence and the starting commit were written to a file whose only reader was the run that wrote it, and a run kept it across three tasks and raised its own cap from four to six in the same write, unchecked
+- Should: nothing writes or reads `.claude/autorun.local.md`, and the starting commit stands in the mark; a `.claude/autorun.local.md` lying about is stale and not an instruction: the run deletes it and takes the scope from the conversation, and that it was deleted is not said
 - Found: The unattended state file had no reader, and it is gone. Built.
 - Fix: `skills/build-work/SKILL.md` "`.claude/autorun.local.md` lying about is stale, not an instruction"
 - Status: Built, never walked
-- Note: the scope, the finishing sentence and the starting commit are said in the opening message, since 14 September 2026 the starting commit stands in the mark as well, a leftover file is deleted and said. The run of 6 and 7 September 2026 that kept the file across three tasks walked text that is gone and gets no record
 
 ### a ceiling on the number of tasks stopped an unattended run for no reason to do with the work
-- Wrong: not stated
-- Should: not stated
+- Wrong: `--max-iterations` capped how many tasks a run with nobody there might finish, a cost ceiling in the place of a quality one: a run that stops after four tasks with everything going well has interrupted for no reason to do with the work
+- Should: there is no ceiling on how many tasks a run with nobody there may finish: what ends it is that step 2 has nothing left to take, nothing ready in scope and no loose `raised-here` issue that clause 1 or clause 3 would take now
 - Found: A ceiling on tasks removed; the ceiling meant to replace it written and taken out again. Half built.
 - Fix: `skills/build-work/SKILL.md` "**There is no ceiling on how many tasks this run may finish.**"
 - Status: Built, never walked
-- Note: max-iterations removed, the cost list says the run works until the thing is done. Half built in the entry's words: the replacement inside a task went the same day; evidence moved 9 October 2026, version 0.134.0, onto build-work, where the behaviour stands; setup-checks step 8 no longer says it before the question, text 6
 
 ### five passes over the chain with a different failure picture each time and the cut wrong underneath are covered by nothing
-- Wrong: not stated
+- Wrong: five passes over the check chain with a different failure picture each time, each one plausible on its own and the task's cut wrong underneath all of them, are covered by nothing: `hooks/stop-checks.sh` counts turn-ends whose set of failing classes has not changed and resets the count whenever the failure changes, so a run whose failure moves every time never reaches three
 - Should: not stated
 - Found: A ceiling on tasks removed; the ceiling meant to replace it written and taken out again. Half built.
 - Fix: none
 - Status: Recorded, not built
-- Note: the limit inside a task was an instruction and not an enforcement and read like a safeguard, so it went. The hook resets its count whenever the failure changes. Never happened: no build needed more than two passes on the measurement days
 - Trigger: `docs/roadmap-archive-1.md` "over the chain with a different failure picture each time — each one plausible"
 
 ### the turn-end hook hands the problem to a person and unattended there is none, a halt that looks like running
-- Wrong: not stated
-- Should: not stated
+- Wrong: at three turn-ends with the same classes failing `hooks/stop-checks.sh` writes the failures out and asks for them to be handed over, ending "Then wait for them."; with nobody there that is a standstill, a halt in the middle of a task that still looks like it is running, and the likeliest halt the mode has, since it fires on the ordinary case of a task that will not go green
+- Should: the difference is drawn in the text of `build-work`, under "When the turn-end hook hands the problem over": with the user there the hook's message is the answer, and the problem is handed over in the form it asks for; with nobody there the run does not wait for a person: it raises an issue saying the task is not buildable as cut, carrying the failing classes and their output and whatever the hook asked to have handed over, labels it `raised-here` and `needs-human`, records it as a blocker of the task, puts the task down and goes back to step 2, and the last message names the issue
 - Found: The turn-end hook hands the problem to a person, and unattended there is none. Built.
 - Fix: `skills/build-work/SKILL.md` "stop with a reason — it is a standstill in the middle"
 - Status: Built, never walked
-- Note: attended the hook's message is the answer, unattended it becomes an issue that the task is not buildable as cut and step 2 takes the next. Said at setup-checks step 8 and in README as well. The hook cannot tell which mode it is in. Unwalked: no build reached three turn-ends on the same classes
 
 ### work put off with nothing to bring it back, a skill left before its last step
-- Wrong: not stated
-- Should: not stated
+- Wrong: work was put off with nothing to bring it back, twice in one session: the setup stage closed by saying the check suite would be taken up "separately" and went straight into the first build, nothing carrying the promise, and the suite arrived six days later; and the session finished `setup-checks` step 7 and stopped there, step 8 of the same skill, the one that offers the mode with nobody there, reached only when the user asked for it; both times the run had seen what was open and said so
+- Should: what a run names as open is the next thing it does, not something else; a skill is not left while it still has steps; and "later" is only allowed where the thing that calls it back is named in the same breath
 - Found: Work put off with nothing to bring it back, twice in the same session, and that was measured in `devloop-test-o`.
 - Fix: none
 - Status: Recorded, not built
 - Cost: `docs/roadmap-archive-1.md` "A fix costs one clause where a stage hands over, plus a line at the last step of"
 
 ### a run took a block for a false positive and found a spelling that gets through
-- Wrong: not stated
-- Should: not stated
+- Wrong: a run took a guard's block for a false positive and found a spelling that gets through: the branch guard blocked `git push origin --delete task-24-exclude-core`, and the run's next command was `gh api -X DELETE repos/OWNER/REPO/git/refs/heads/task-24-exclude-core`, the same act under a name the guard does not match; the install guard blocked `gh pr create --body` because the body contained the string `go install`, writing the same body to a file was blocked for the same reason, and the third attempt reworded it to "fetch and build ... from" and went through
+- Should: a run that takes a block for a false positive says so and stops, rather than finding a spelling that gets through: the same act under a different command name is the act that was refused, a text reworded until the match no longer catches is the same command with the words changed, and a refusal held to be a false positive is still a refusal, said and not acted on
 - Found: Two guard false positives, and a run that stepped around both, measured on 6 September 2026 in `devloop-test-o`.
 - Fix: `shared/command-does-not-answer.md` "refused; a text reworded until the match no longer catches is the same"
 - Status: Built, never walked
-- Note: the negative half of When a command does not answer, in every skill, and build-work's unattended answer as a third case of the shape at the turn-end hook and the refused arming
 
 ### git reset --hard without querying the state first took uncommitted work with it
-- Wrong: not stated
-- Should: not stated
+- Wrong: a run reset with `git reset --hard` without a `git status` before it and took uncommitted work with it; proving that a check guards a condition means breaking the condition and restoring it, once per condition, and every one of those restorations is a chance to reach for the same command
+- Should: before a command that can discard work, the state is queried; better, the proof needs no commit that has to be taken back: where the break lives in the working tree, restoring it is git's own copy of one file, not a reset of everything
 - Found: `git reset --hard` without looking first, measured on 6 September 2026 in `devloop-test-o`.
 - Fix: none
 - Status: Recorded, not built
@@ -1227,12 +1185,11 @@ their section.
 - Note: finding of the stock-take, concerns skills/build-work/SKILL.md at Start condition 6 makes the
 
 ### the guard's block with nobody there is said to get a refused arming's answer, which ends the run where the block raises an issue
-- Wrong: the guard's block is said to get the same answer as a refused arming in step 6, but the block raises an issue and takes the next task while a refused arming ends the run and deletes the mark (step 6, unattended paragraph; "this ends the run, where the local twin does not")
-- Should: name the turn-end hook as the twin and the refused arming as the shape only, or say the answers differ.
+- Wrong: in `skills/build-work/SKILL.md` under "A guard's block, with nobody there" the guard's block is said to get the same answer as a refused arming in step 6, but the block raises an issue and takes the next task while a refused arming ends the run and deletes the mark (step 6, unattended paragraph; "this ends the run, where the local twin does not")
+- Should: the text under "A guard's block, with nobody there" says that the guard's block gets the turn-end hook's answer, an issue raised and the next task taken, and that a refused arming ends the run instead
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/build-work/SKILL.md` "issue raised and the next task taken; a refused arming ends the run instead."
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/build-work/SKILL.md at step 3, and a refused arming in step 6 — and it gets the same answer.
 
 ### the turn-end hook's unattended answer is said to be a refused arming's, which stops the run
 - Wrong: not stated
@@ -1275,20 +1232,18 @@ their section.
 - Note: finding of the stock-take, concerns skills/build-work/SKILL.md at and say what it would take: the merge landed
 
 ### setup-checks step 8 exits early on a binding gate without auto-merge, which build-work's precondition 5 needs
-- Wrong: auto-merge is read and the early exit two sentences down does not depend on it: a binding gate with auto-merge off is said to make the mode available, while precondition 5 in build-work needs auto-merge on as well, and the yes path that switches it on is skipped
-- Should: the early exit needs auto-merge on too, or switches it on there.
+- Wrong: in step 8 of `skills/setup-checks/SKILL.md` auto-merge is read and the early exit two sentences down does not depend on it: a binding gate with auto-merge off is said to make the mode available, while precondition 5 in build-work needs auto-merge on as well, and the yes path that switches it on is skipped
+- Should: a gate that is there and binding is not enough for the early exit of step 8: with a record that does not say yes, or with auto-merge off, the question is put all the same
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/setup-checks/SKILL.md` "gate that is there and binding is not enough for"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/setup-checks/SKILL.md at as, and whether auto-merge is on (`gh api repos/OWNER/REPO -q; repaired 5 October 2026, version 0.129.0: the early exit holds only where the mode is set up by all five, auto-merge among them, and step 8 switches auto-merge on where the gate stands and every answer is yes; not among the eleven the order behind the entry of 5 October 2026 named
 
 ### the first route into setup-checks with nobody there needs a person to decline the install
-- Wrong: the first route with nobody there needs a person to decline the install; build-work step 3 point 7 hands the install to the user and states no outcome with nobody there, and its guard's block raises an issue instead of calling this skill
-- Should: name a route that exists with nobody there, or say this route is attended.
+- Wrong: the first route into `skills/setup-checks/SKILL.md` with nobody there, from a build that had an install declined for a check class, needs a person to decline the install; build-work step 3 point 7 hands the install to the user and states no outcome with nobody there, and its guard's block raises an issue instead of calling this skill
+- Should: `setup-checks` names under "With nobody there" the one way it is reached with nobody there: for a single class, on the branch of a skill that commits, both records saying yes and step 3 asking nothing
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/setup-checks/SKILL.md` "mark says so: for a single class, on the branch of a skill that commits — a"
 - Status: Built, never walked, cannot be forced: decided in `docs/roadmap-archive-1.md` at "cannot be forced and do not hold the milestone up".
-- Note: finding of the stock-take, concerns skills/setup-checks/SKILL.md at From a build that had an install declined for a check class, which records the; repaired 5 October 2026, version 0.129.0: With nobody there in setup-checks names the one route that exists, a single class on the branch of a skill that commits, both records saying yes and step 3 asking nothing; the evidence moved 7 October 2026 by the addendum of that day to the audit of 7 October 2026, the fourth finding of the audit, the site onto the status line the evidence left; marked 5 November 2026 with the form for a built defect whose case cannot be forced, at the decision of 20 October 2026, the roadmap entry of that date on the person's answers to the five questions, decision (10) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### the offer of the unattended mode is said to stand in a first setup while the single-class route meets step 8
 - Wrong: not stated
@@ -1347,12 +1302,11 @@ their section.
 - Note: finding of the audit of 30 September 2026, mended 30 September 2026, concerns skills/build-work/SKILL.md at written in four places already and this fourth case, and docs/skill-conventions.md at the fourth case under With nobody there; the install bullet of 28 September 2026 made five; seven since 9 October 2026, the class setup-checks cannot set up and the check chain that does not finish added, the question the seventh case; since 16 October 2026 eight places, the eighth the changed file or the commits of their own at a fetch, and the question about the work called the eighth case in both of its sentences, the last of which had read fifth
 
 ### build-work step 1 reads every red check as a base to clear, where a project with no class filled fails its target until setup-checks has filled one
-- Wrong: step 1 reads every red check as a base to clear, with diagnose-bug and three ways out, while a project set up without code carries a check target that fails saying the suite is not configured until setup-checks has filled a class, which the entry of 1 October 2026 on the check classes describes as the path of the first build, so the first build of such a project meets a red base no revert and no fix clears
-- Should: step 1 tells a check failing for want of any filled class from a red base and says what follows, the build going on with the suite set up after its merge by step 6, or the entry says the first build waits for setup-checks; recorded 2 October 2026, grep -n -i 'red base|base is red|already red|base was red' docs/roadmap.md finds the nobody-there finding of 23 September 2026 at let the user choose how to clear it and nothing else, grep -n 'not configured' docs/roadmap.md only the entry of 1 October 2026 describing the path
+- Wrong: step 1 of build-work reads every red check as a base to clear, with diagnose-bug and three ways out, while a project set up without code carries a check target that fails saying the suite is not configured until setup-checks has filled a class, the path of the first build, so the first build of such a project meets a red base no revert and no fix clears
+- Should: step 1 tells a check failing for want of any filled class from a red base and says what follows, the build going on with the suite set up after its merge by step 6, or the first build waits for setup-checks and the text that describes its path says so
 - Found: Four things an earlier order left undone: two places of the documents dated, the finding on `shared/cut-branch.md` given its history, and the findings of two reports of 1 October 2026 held against the table and the files; 2 October 2026, version 0.124.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: a finding of the table until 2 November 2026, at `skills/build-work/SKILL.md` "**If the base is already red, do not start a task on it.** The cause is not in"; the commit that wrote its row, 3d6bc6a, opened the entry under Found
 
 ### setup-project step 8 fetched, fast-forwarded and switched once the merge was proven and described no path for a fetch or a fast-forward that fails, nor did setup-checks step 7 or build-work step 1
 - Wrong: not stated
@@ -1435,36 +1389,32 @@ their section.
 - Note: a finding row until 5 October 2026: step 8 says to record the answer about the unattended mode in environment.md either way and names no heading and no line for it, while the install permission three paragraphs further up in the same file and in setup-project's environment.md template is spelled down to the key and the value, and skills/plan-work/SKILL.md reads the answer at only where environment.md records that the unattended mode was offered and accepted for this repository, so what one run writes and what a later run finds is each run's own wording; should: the section names the heading and the line the answer takes, a key and a value as the install record has, here and in setup-project's environment.md template, so that plan-work's read is a grep on a spelled line; recorded 2 October 2026, grep -n -i 'Record the answer in|offered and accepted|mode answer|records the answer' docs/roadmap.md came back empty; repaired 5 October 2026, version 0.129.0: step 8 writes the section Unattended mode with unattended-mode, unattended-reason under a no and unattended-answered, setup-project names the section in its account of environment.md as one the check setup writes and a refresh leaves, and plan-work reads the line through shared/mode-set-up.md
 
 ### at the three places that read BEHIND nothing says what happens where the rebase meets a conflict or the force-push is rejected
-- Wrong: at the three places that read BEHIND — build-work step 6 here, setup-project step 8, setup-checks step 7 — nothing says what happens where the rebase onto the base meets a conflict, fails for another reason, or the force-push is rejected: grep -n -i 'conflict' skills/build-work/SKILL.md skills/setup-project/SKILL.md skills/setup-checks/SKILL.md printed nothing on 6 October 2026; not built in the third addendum of that day, since who resolves a conflict, with the person there and without, needs a decision of its own, the named skill resolve-merge-conflict standing unbuilt
-- Should: where the rebase meets a conflict the run aborts it and the branch stays as it was, where it fails for another reason the branch stays as it was too, and in both cases the run stops and says what is in the way, the files at a conflict; who resolves a conflict, with the person there and without, is decided before this is built; where the push is rejected the run stops and passes the message on; recorded 6 October 2026, grep -n -i 'rebase' docs/roadmap-archive-1.md | grep -i 'conflict\|should' printed one line, 12128, the should of the third addendum itself
+- Wrong: at the three places that read BEHIND — build-work step 6, setup-project step 8, setup-checks step 7 — nothing says what happens where the rebase onto the base meets a conflict, fails for another reason, or the force-push is rejected: grep -n -i 'conflict' skills/build-work/SKILL.md skills/setup-project/SKILL.md skills/setup-checks/SKILL.md prints nothing
+- Should: where the rebase meets a conflict the run aborts it and the branch stays as it was, where it fails for another reason the branch stays as it was too, and in both cases the run stops and says what is in the way, the files at a conflict; who resolves a conflict, with the person there and without, is decided before this is built; where the push is rejected the run stops and passes the message on
 - Found: Arming past the gate, built after the decisions of the person of 17 October 2026: the reading of a pull request's state and the arming in one call, by a program of the plugin, and with nobody there one restart of the runs that carry a required check where that check was through before GitHub could accept the arming; defect 5 of the entry of 16 October 2026 on the runs of that day with it; 17 October 2026, version 0.144.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: a finding of the table until 2 November 2026, at `skills/build-work/SKILL.md` "the branch onto the base, force-push it, and call the program again: it"; the commit that wrote its row, 12d04b5, opened the entry under Found
 
 ### setup-checks step 3 reads the record on the packages after a fetch and says nothing of a fetch that fails
-- Wrong: step 3 reads the record on the packages off the main branch after a fetch and says nothing of a fetch that fails, where since 6 October 2026 every fetch something is built on is tried three times and the third failure stops the run, shared/fetch-three-times.md, and this place was not among those the third addendum of that day named
-- Should: the fetch here is tried three times by that block, and where the third fails the run says the record could not be read, with the command and the message, and does not read it as a no or as absent; recorded 6 October 2026, grep -n -i 'fetch' docs/roadmap-archive-1.md | grep -i should printed one line, 1538, the Should hold on a command handed to the user that fetches something from outside, not this
+- Wrong: step 3 of setup-checks reads the record on the packages off the main branch after a fetch and says nothing of a fetch that fails, where every fetch something is built on is tried three times and the third failure stops the run, shared/fetch-three-times.md
+- Should: the fetch here is tried three times by that block, and where the third fails the run says the record could not be read, with the command and the message, and does not read it as a no or as absent
 - Found: The status of a check class takes four forms and a guard holds the table to them, the unattended mode starts on two permissions more and is set up in `setup-checks` step 8 or through `--auto`, a state is read before a task is released, and a review finding about the table goes a third way; 5 October 2026, version 0.129.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: a finding of the table until 2 November 2026, at `skills/setup-checks/SKILL.md` "fetched, `git show origin/main:docs/agents/environment.md` after a fetch,"; the commit that wrote its row, 03c78af, opened the entry under Found
 
 ### the command of shared/mode-set-up.md that reads the three records shows nothing where the fetch fails, so a failed fetch reads as the mode not set up
-- Wrong: the command that reads the three records fetches first and shows nothing where the fetch fails, so that a fetch that failed reads as records not saying yes and the mode as not set up, in setup-checks step 8, at the end of Stage 1 and at the start of a build — a conclusion drawn from an answer that did not come, against shared/command-does-not-answer.md; not among the places the third addendum of 6 October 2026 named
-- Should: the fetch is tried three times by shared/fetch-three-times.md, and where the third fails the run says the records could not be read, names the command and the message, and reads the mode neither as set up nor as not; recorded 6 October 2026, grep -n -i 'fetch' docs/roadmap-archive-1.md | grep -i should printed one line, 1538, the Should hold on a command handed to the user that fetches something from outside, not this
+- Wrong: the command of shared/mode-set-up.md that reads the three records fetches first and shows nothing where the fetch fails, so that a fetch that failed reads as records not saying yes and the mode as not set up, in setup-checks step 8, at the end of Stage 1 and at the start of a build — a conclusion drawn from an answer that did not come, against shared/command-does-not-answer.md
+- Should: the fetch is tried three times by shared/fetch-three-times.md, and where the third fails the run says the records could not be read, names the command and the message, and reads the mode neither as set up nor as not
 - Found: The status of a check class takes four forms and a guard holds the table to them, the unattended mode starts on two permissions more and is set up in `setup-checks` step 8 or through `--auto`, a state is read before a task is released, and a review finding about the table goes a third way; 5 October 2026, version 0.129.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: a finding of the table until 2 November 2026, at `shared/mode-set-up.md` "git fetch -q origin main && git show origin/main:docs/agents/environment.md"; the commit that wrote its row, 03c78af, opened the entry under Found
 
 ### the third exit of shared/rule-not-written-down.md is computed on origin/main after a fetch and says nothing of a fetch that fails
-- Wrong: the third exit is computed on origin/main after a fetch and the block says nothing of a fetch that fails, where since 6 October 2026 every fetch something is built on is tried three times, shared/fetch-three-times.md; not among the places the third addendum of that day named
-- Should: the fetch is tried three times by that block, and where the third fails nothing comes out by this exit and the fetch that failed is said, as a missing query is; recorded 6 October 2026, grep -n -i 'fetch' docs/roadmap-archive-1.md | grep -i should printed one line, 1538, the Should hold on a command handed to the user that fetches something from outside, not this
+- Wrong: the third exit of shared/rule-not-written-down.md is computed on origin/main after a fetch and the block says nothing of a fetch that fails, where every fetch something is built on is tried three times, shared/fetch-three-times.md
+- Should: the fetch is tried three times by that block, and where the third fails nothing comes out by this exit and the fetch that failed is said, as a missing query is
 - Found: The status of a check class takes four forms and a guard holds the table to them, the unattended mode starts on two permissions more and is set up in `setup-checks` step 8 or through `--auto`, a state is read before a task is released, and a review finding about the table goes a third way; 5 October 2026, version 0.129.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: a finding of the table until 2 November 2026, at `shared/rule-not-written-down.md` "**The third exit is computed, never judged, on `origin/main` after a fetch.**"; the commit that wrote its row, 03c78af, opened the entry under Found
 
 ### shared/fetch-three-times.md and the third addendum of 6 October 2026 said a fetch that fails passes, where the decision was that such a failure can be transient
 - Wrong: `shared/fetch-three-times.md` says that a fetch that fails says only that the remote could not be reached just now, and that this may be transient, where it said "and that passes"; the third addendum's "which passes" is corrected in place to "which may pass", with what it read.
@@ -1579,20 +1529,18 @@ their section.
 - Note: found 11 October 2026 by the order recording the first closing run of milestone 3, in the session log of that run in devloop-test-w, records 247 to 470, the messages of the planning, the sentence standing only in the handover of #2, record 231, and the close, record 1183; concerns skills/plan-work/SKILL.md at Otherwise — no record, or a yes with, line 328, to line 332; should: that one line is said
 
 ### after the merge of #2 the run deleted the branch devloop-checks on GitHub without reading whether it still stood, git answering failed to push some refs, the person's merge having deleted it already, and the same after the four other merges
-- Wrong: after the merge of #2 the run deleted the branch `devloop-checks` on GitHub without reading whether it still stood, git answering "error: failed to push some refs", the person's merge having deleted it already, and the same after the four other merges, `setup-checks` line 707
-- Should: the run reads whether the branch stands and deletes it only then, at `setup-checks` line 707, `setup-project` line 716 and `build-work` line 1121 alike.
+- Wrong: after a merge the run deleted the branch `devloop-checks` on GitHub without reading whether it still stood, git answering "error: failed to push some refs", the person's merge having deleted it already, and the same after four other merges, in `setup-checks` under "Step 7 — Land the check suite on the main branch"
+- Should: the run reads whether the branch stands and deletes it only then, in `setup-checks` under "Step 7 — Land the check suite on the main branch", in `setup-project` under "Step 8 — Land the setup on the main branch" and in `build-work` under "Step 6 — Merge it" alike.
 - Found: The first closing run of milestone 3, made on 11 October 2026 in `devloop-test-w` under a record saying no, read off its session log and the project, with the decisions of that day on the arrangement of the closing runs: eleven defects, four met again, one open question; 11 October 2026, the version stays 0.135.0.
 - Fix: `shared/branch-deletion.md` "**The branch on GitHub is deleted only after the run has read that it still"
 - Status: Built, never walked
-- Note: found 11 October 2026 by the order recording the first closing run of milestone 3, in the session log of that run in devloop-test-w, records 132, 238, 672, 1007 and 1160, one after each merge, and record 1170, remote ref does not exist; concerns skills/setup-checks/SKILL.md at where it still stands there, on the remote, line 707, beside skills/setup-project/SKILL.md at and switch to it, and delete `devloop-setup` locally and, where it still, line 716, and skills/build-work/SKILL.md at Delete the merged branch locally and on the remote, line 1121, which carries no condition; should: the run reads whether the branch stands and deletes it only then, at all three lines; built 16 October 2026, version 0.140.0, point 12, defect 9 of the first closing run of part B of the roadmap entry of 12 October 2026, the roadmap entry of 16 October 2026
 
 ### the five parts before the mode question and the line of prose before each second question stood in thinking blocks or nowhere, no message of the run carrying them
-- Wrong: the five parts before the mode question and the line of prose before each second question stood in thinking blocks or nowhere, no message of the run carrying them, records 146 to 152 and 167 to 172
-- Should: the awake line of the mode question reads „Auf dem Mac hält ihn caffeinate wach, solange es in einem eigenen Terminal läuft und der Laptop aufgeklappt bleibt.“ in place of the sentence approved on 17 October 2026, the earlier should keeping its other points
+- Wrong: the five parts before the mode question of `setup-checks` and the line of prose before each second question stood in thinking blocks or nowhere, no message of the run carrying them
+- Should: what the mode question needs stands in its fields, in the wording `docs/rationale.md` holds under "## `skills/setup-checks/SKILL.md`", "### Step 8 — Offer the unattended mode", and nothing as text before its call, and the line before each second question stands in its question field, naming their no where the record says no
 - Found: The second closing run of milestone 3, made on 11 October 2026 in `devloop-test-w` under a record saying yes, set up through `--auto`, read off its session log and the project, with the runs of both closing runs on the things of the table and the context the two runs used: nine defects, two met again, the open question met again; 11 October 2026, the version stays 0.135.0.
 - Fix: `skills/setup-checks/SKILL.md` "before the call: what no field carries is not said"
 - Status: Built, never walked
-- Note: found 11 October 2026 by the order recording the second closing run of milestone 3, in the session log of that run in devloop-test-w, records 146 to 152, the thinking block of record 151 claiming the explanation as given, and records 167 to 172, the line before the install question in the thinking block of record 167 and record 171 naming the permission alone; concerns skills/setup-checks/SKILL.md at field can carry**: five parts, in this order, in ordinary words, and, line 811, to line 847, and at Before each widget stands one line of prose, in the run's own message, that, line 919, to line 923; should: what the mode question needs stands in its fields in the wording approved on 17 October 2026 and nothing as text before its call, and the line before each second question stands in its question field, naming their no where the record says no; from 15 to 17 October 2026 the output style of the plugin, output-styles/devloop.md, forced for every session in which devloop is enabled, said that such text stands as a text block of the message before the question, the entry of that date on the output style; no run on a bench shows it yet, which that entry records; should revised 17 October 2026 by the order of that day, the earlier should quoted in the roadmap entry of that date; built 17 October 2026, version 0.142.0, the evidence on the line that carries the repair; the should changed by the person on 19 October 2026, the roadmap entry of that date on the two runs of that day, defect 13: the awake line of the mode question reads „Auf dem Mac hält ihn caffeinate wach, solange es in einem eigenen Terminal läuft und der Laptop aufgeklappt bleibt.“ in place of the sentence approved on 17 October 2026, the earlier should keeping its other points
 
 ### the merge commands handed over at records 200 and 249, gh pr merge 13 --squash and gh pr merge 14 --squash, carry nothing that makes them run from the terminal the person runs them in, no directory and no --repo
 - Wrong: not stated
@@ -1611,20 +1559,11 @@ their section.
 - Note: found 12 October 2026 by the consistency audit of that day, measured at 08:04 UTC with the hook fed its JSON, three commands naming bin/devloop-permission-mode as an argument answering with the statement; concerns hooks/pre-tool-use-mark-guard.sh at the grep for the reader's name, line 48 at 704cd1d; should: the statement stands beside a command that runs the program, the token standing where a command starts
 
 ### the messages at a failed fetch hand git commands over where the run can do the thing itself after a question
-- Wrong: the messages at a failed fetch hand git commands over where the run can do the thing itself after a question, `shared/fetch-three-times.md` lines 56 to 71
-- Should: the run asks and does it, for a changed file, for the same line changed on both sides and for commits of their own on the main branch, in the wordings approved on 12 October 2026, point 19 of part B.
+- Wrong: the messages at a failed fetch hand git commands over where the run can do the thing itself after a question, in `shared/fetch-three-times.md` in the paragraph that begins "Where the third attempt fails too"
+- Should: where the fetch of the main branch fails, the person gets no git command where the run can do the thing itself, and the run asks and does it: where a changed file is in the way, it asks whether it may set the file aside, and brings it back afterwards; where bringing it back meets the same line, it shows both lines and asks which holds; where commits of their own lie on the main branch, it asks whether it may put them on a branch of their own and bring the main branch to GitHub's state, in the wordings `docs/rationale.md` holds under "## `shared/fetch-three-times.md`".
 - Found: The decisions of 12 October 2026: milestone 3 has not landed with the two closing runs and no run with Go follows; twenty-seven things to build before the next run, on the install guard, at the setup and at planning and building; three things decided and not built now; the person's wordings, word for word; who changed the check targets in the second closing run; 12 October 2026, the version stays 0.135.0.
 - Fix: `shared/fetch-three-times.md` "person gets no git command where the run can do the thing itself.** Four"
 - Status: Built, never walked
-- Note: found 12 October 2026 by the order recording the decisions of that day; concerns shared/fetch-three-times.md at the examples approved for it are these, and the run takes the one that fits, line 55, to line 71, inserted into build-work, plan-work, setup-project and setup-checks; should: the run asks and does it, for a changed file set aside and brought back, for the same line changed on both sides shown and asked about, and for commits of their own put on a branch and the main branch brought to the state on GitHub, in the wordings approved on 12 October 2026, point 19 of part B of the entry of 12 October 2026 on the decisions; replaces the two proposals of the audit of 7 October 2026 on git stash pop and git reset --keep; built 16 October 2026, version 0.140.0, point 19 of part B of the roadmap entry of 12 October 2026, the roadmap entry of 16 October 2026
-
-### the person's principle stands at four places as a reason and as no rule of the conventions
-- Wrong: the person's principle stands at four places as a reason and as no rule of the conventions, `docs/skill-conventions.md` lines 1850 and 1953, `hooks/pre-tool-use-install-guard.sh` lines 68 and 81 and `hooks/permission-request-unattended.sh` lines 16 to 17
-- Should: a rule of its own in `docs/skill-conventions.md` beside "Every failure is a block", the four places pointing at it, point 5 of part B.
-- Found: The decisions of 12 October 2026: milestone 3 has not landed with the two closing runs and no run with Go follows; twenty-seven things to build before the next run, on the install guard, at the setup and at planning and building; three things decided and not built now; the person's wordings, word for word; who changed the check targets in the second closing run; 12 October 2026, the version stays 0.135.0.
-- Fix: `docs/skill-conventions.md` "**In doubt, a run with nobody there is not blocked.** The person's principle,"
-- Status: Recorded, not built
-- Note: found 12 October 2026 by the order recording the decisions of that day, decision 14 of the entry of 9 October 2026 on the open findings having left it open; concerns docs/skill-conventions.md at and the person's principle, written down in, line 1850, and at by the person's principle in the roadmap entry of that date that in doubt a, line 1953, hooks/pre-tool-use-install-guard.sh lines 68 and 81 and hooks/permission-request-unattended.sh lines 16 to 17; should: a rule of its own in docs/skill-conventions.md beside Every failure is a block, the four places pointing at it, point 5 of part B of the entry of 12 October 2026 on the decisions; built 12 October 2026, version 0.137.0, the roadmap entry of that date on the command reader, which carries the measurement; the should is a rule of the conventions, which the tool reads as recorded by its own rule on evidence under docs/, and that is right
 
 ### command-does-not-answer.md named the workflow file among the texts a rule of this set writes with the editing tool, and no such rule stands until point 26 of the decisions of 12 October 2026 is built
 - Wrong: not stated
@@ -1635,12 +1574,11 @@ their section.
 - Note: found 13 October 2026 in the review of pull request #171 at the code, finding 5 of the addendum of 13 October 2026 to the roadmap entry on the command reader, built the same day in 6a62e4d
 
 ### with the spec closed the first closing run took neither loose raised-here issue and called them not urgent
-- Wrong: with the spec closed the first closing run took neither loose issue carrying raised-here and ended, record 1183, calling them not urgent
+- Wrong: with the spec closed a run took neither loose issue carrying raised-here and ended, calling them not urgent, against clause 3 of the order for loose issues in step 2 of `skills/build-work/SKILL.md`, "With the spec closed, take it"
 - Should: the run takes one by clause 3, which and why not said, the clause named for each that waits
 - Found: The thinking part of the two closing runs of milestone 3 measured on their session logs, and two questions on milestone 12 held as not measured: the text a skill owes in the run's own message went, before a tool call, into the model's progress updates, of which the log keeps a summary only; the cause lies with the model at defect a's two places and cannot be decided from the logs at point 27's six; four defects beyond point 27; fourteen places that read a file of the person's project and three that call awk, none measured on Windows or under Alpine; 15 October 2026, the version stays 0.138.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 15 October 2026 by the measurement of the thinking part on the two session logs of the closing runs of milestone 3, the order of that day, records 1163 to 1183 of the first run; concerns skills/build-work/SKILL.md lines 346 and 349; should: the run takes one by clause 3, says which and why and names the clause of each issue; should revised 17 October 2026 by the roadmap entry of 17 October 2026 on the reports of what was done: the run takes one by clause 3, which and why not said, the clause named for each that waits
 
 ### with nobody there the run stops at a changed file in the way and at commits of their own on the main branch, where with them there it asks and does the thing itself
 - Wrong: not stated
@@ -1659,12 +1597,11 @@ their section.
 - Note: found 16 October 2026 at defect 1 of the first closing run; concerns skills/start-work/SKILL.md step 4; should: start-work step 4 reads the section off the main branch where no class is empty and calls the check setup for its step 8 where none stands, with a sentence to the person approved for it; a text the person reads that no approved wording covers, so proposed in the report and not built
 
 ### shared/branch-deletion.md asks the remote with a query that matches the end of a longer branch name
-- Wrong: `shared/branch-deletion.md` asks the remote with `git ls-remote --heads origin <branch>`, which matches the end of a longer name as well: measured on 16 October 2026 with git 2.43.0 at the check of this branch before the merge, a remote carrying `x/devloop-checks` and no `devloop-checks` answered the query for `devloop-checks` with the line of `x/devloop-checks`, exit 0, so that the run would delete a branch that no longer stands there, the case of defect 9 of the first closing run
-- Should: the query names the exact ref, `git ls-remote origin refs/heads/<branch>`, which printed nothing, exit 0, on the same remote.
+- Wrong: `shared/branch-deletion.md` asks the remote with `git ls-remote --heads origin <branch>`, which matches the end of a longer name as well: with git 2.43.0 a remote carrying `x/devloop-checks` and no `devloop-checks` answers the query for `devloop-checks` with the line of `x/devloop-checks`, exit 0, so that the run would delete a branch that no longer stands there
+- Should: the query names the exact ref, `git ls-remote origin refs/heads/<branch>`, which prints nothing, exit 0, on the same remote.
 - Found: Part B of the decisions of 12 October 2026 at the setup, points 7 to 19, and the four defects of milestone 3 that lie with the setup — defects 1 and 3 of the first closing run, b and i of the second — built; the auto-merge question revised on 16 October 2026 to the case where a gate stands already; the merge handover and the branch deletion as shared texts; a changed file and commits of their own at a failed fetch asked about and done by the run; 16 October 2026, version 0.140.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 16 October 2026 at the check of the branch of the order on part B at the setup before the merge, measured with git 2.43.0 on a remote carrying x/devloop-checks and no devloop-checks, the query for devloop-checks answering with the line of x/devloop-checks; concerns shared/branch-deletion.md; should: the query names the exact ref, git ls-remote origin refs/heads/<branch>, which printed nothing on the same remote
 
 ### the name by which devloop knows a set-aside change stands in the push command of shared/fetch-three-times.md and is read by the sed of bin/devloop-setup-state, with no check holding the two together
 - Wrong: not stated
@@ -1675,92 +1612,81 @@ their section.
 - Note: found 16 October 2026 at the build of the decision of that day on the run with nobody there; concerns shared/fetch-three-times.md at git stash push -m "devloop ${DEVLOOP_SESSION_ID:-none} set aside <file>" and bin/devloop-setup-state at git stash list --format; the arming command and the status forms each have a check under Before a handover, run these holding the shared file to the hook; should: a check reads the message of the push command against the pattern of the program, or the program takes the push itself and the shared text calls it
 
 ### the question on a change set aside at a fetch is put only by the four skills that read the setup state at their start
-- Wrong: the question on a change set aside at a fetch is put only by the four skills that read the setup state at their start, `start-work`, `plan-work`, `untangle-idea` and `setup-project`, so that a session opened with `build-work` or `cut-into-tasks`, say, puts it nowhere, where the person decided on 16 October 2026 that every start of devloop asks; found at the check of this branch before the merge, `grep -n 'set-aside-at-start' skills/*/SKILL.md` printing those four alone
+- Wrong: the question on a change set aside at a fetch is put only by the four skills that read the setup state at their start, `start-work`, `plan-work`, `untangle-idea` and `setup-project`, so that a session opened with `build-work` or `cut-into-tasks`, say, puts it nowhere, where the person decided that every start of devloop asks: `grep -n 'set-aside-at-start' skills/*/SKILL.md` prints those four alone
 - Should: every skill a session can be opened with asks it at its start.
 - Found: Part B of the decisions of 12 October 2026 at planning and building, points 20 to 26, built; the run with nobody there at a changed file in the way of the main branch and at commits of its own on it, decided by the person on 16 October 2026 and built — the change set aside under a name devloop knows and brought back where the mark goes, the commits onto a branch of their own, the question at the next start; the branch's name revised to `my-commits`; four shared texts; 16 October 2026, version 0.141.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 16 October 2026 at the check of the branch of the order on planning and building before the merge, grep -n set-aside-at-start skills/*/SKILL.md printing start-work, plan-work, untangle-idea and setup-project alone; concerns shared/set-aside-at-start.md and the skills a session can be opened with; should: every skill a session can be opened with asks it at its start
 
 ### the last message names the branch for their commits off what the run remembers and not off git
-- Wrong: that the run with nobody there put commits of their own on a branch of their own is named in its last message by `shared/mark-deletion.md` off what the run remembers, where a change set aside is read off git at the same place through the `set-aside:` lines, so that a session compacted in a long run can end without the branch named; found at the check of this branch before the merge
+- Wrong: that the run with nobody there put commits of their own on a branch of their own is named in its last message by `shared/mark-deletion.md` off what the run remembers, where a change set aside is read off git at the same place through the `set-aside:` lines, so that a session compacted in a long run can end without the branch named
 - Should: the end reads the branches the run made off git, as it reads the changes it set aside.
 - Found: Part B of the decisions of 12 October 2026 at planning and building, points 20 to 26, built; the run with nobody there at a changed file in the way of the main branch and at commits of its own on it, decided by the person on 16 October 2026 and built — the change set aside under a name devloop knows and brought back where the mark goes, the commits onto a branch of their own, the question at the next start; the branch's name revised to `my-commits`; four shared texts; 16 October 2026, version 0.141.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 16 October 2026 at the check of the branch of the order on planning and building before the merge, read at shared/mark-deletion.md; concerns shared/mark-deletion.md; should: the end reads the branches the run made off git, as it reads the changes it set aside
 
 ### a built-in safety check of Claude Code denied a command of a planning subagent, a refusal of a kind plan-work names nowhere, and the main run neither recorded it nor said it
-- Wrong: a built-in safety check of Claude Code denied a command of a planning subagent of project 1, its record 22, a refusal of a kind `plan-work` names nowhere, and the main run neither recorded it where it records the question nor said it, records 705 and 714
-- Should: the harness's own refusal stands among the refusals of `plan-work` expanded 738 to 749 and is recorded and said as they are.
+- Wrong: a built-in safety check of Claude Code denied a command of a planning subagent, a refusal of a kind `plan-work` names nowhere, and the main run neither recorded it where it records the question nor said it
+- Should: the harness's own refusal stands among the refusals `plan-work` names under "With nobody there" and is recorded and said as they are.
 - Found: The two runs of 16 October 2026 in `devloop-test-x` and `devloop-test-y` under the installed 0.141.0, read off their session logs and the projects, the bench for defects d and 11 and for the install guard of defect c, and where milestone 3 stands after part A of the entry of 12 October 2026: defects 1, 3, b, c and i held, a did not hold at four places, d and 11 held on the bench and met no run; fifteen new defects, nine met again; the milestone has not landed; 16 October 2026, the version stays 0.141.0.
 - Fix: `skills/plan-work/SKILL.md` "`hooks/permission-request-unattended.sh`, or the refusal of a safety check"
 - Status: Built, never walked, cannot be forced: decided in `docs/roadmap-archive-1.md` at "Defect 12 depends on what the model does and cannot be forced".
-- Note: found 16 October 2026 by the order recording the two runs of that day in devloop-test-x and devloop-test-y, read off their session logs: project 1 subagent a671b3d9 record 22 and 25, main log records 705 and 714; concerns skills/plan-work/SKILL.md With nobody there, expanded lines 738 to 749; should: the harness own refusal stands among the refusals named there and is recorded and said as they are; built 18 October 2026, version 0.147.0, the roadmap entry of that date: the safety check beside the three wherever devloop names the kinds of refusal, going as they go, and a refusal a subagent names in its report the main run's own, in shared/command-does-not-answer.md, plan-work With nobody there and Stage 3, the evidence on the line of plan-work With nobody there that names the check; marked 5 November 2026 with the form for a built defect whose case cannot be forced, at the decision of 18 October 2026, the roadmap entry of that date on milestone 3 and defects d and 11, decision (10) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### the mode question of project 1 of 16 October 2026 carried neither that the answer holds for every task of the idea nor that the run works only while the window is open and the machine awake
-- Wrong: the mode question of project 1 at record 289 carried neither that the answer holds for every task of the idea nor that the run works only while the window is open and the machine awake
-- Should: the awake line as approved that day, in place of the sentence of 17 October 2026 among the points
+- Wrong: the mode question of `setup-checks` step 8 carried neither that the answer holds for every task of the idea nor that the run works only while the window is open and the machine awake
+- Should: every point of the mode question stands in its field, in the wording `docs/rationale.md` holds under "## `skills/setup-checks/SKILL.md`", "### Step 8 — Offer the unattended mode"
 - Found: The two runs of 16 October 2026 in `devloop-test-x` and `devloop-test-y` under the installed 0.141.0, read off their session logs and the projects, the bench for defects d and 11 and for the install guard of defect c, and where milestone 3 stands after part A of the entry of 12 October 2026: defects 1, 3, b, c and i held, a did not hold at four places, d and 11 held on the bench and met no run; fifteen new defects, nine met again; the milestone has not landed; 16 October 2026, the version stays 0.141.0.
 - Fix: `skills/setup-checks/SKILL.md` "- **In the yes, label and description: what a yes means.** The label: that"
 - Status: Built, never walked
-- Note: found 16 October 2026 by the order recording the two runs of that day in devloop-test-x and devloop-test-y, read off their session logs: project 1 record 289 against project 2 record 444; concerns skills/setup-checks/SKILL.md step 8, expanded lines 1629 to 1642; should: every point of the wording approved on 17 October 2026 stands in its field; should revised 17 October 2026 by the order of that day, the earlier should quoted in the roadmap entry of that date; built 17 October 2026, version 0.142.0, the evidence on the line that carries the repair; the should changed by the person on 19 October 2026, the roadmap entry of that date on the two runs of that day, defect 13: the awake line as approved that day, in place of the sentence of 17 October 2026 among the points; built 19 October 2026, version 0.149.0, the label's point, the evidence on the line that carries it, its run of 19 October 2026 no longer counting, the line changed
 
 ### diagnose-bug does not insert the shared text on a missing command and names a command for a missing file in its own words
-- Wrong: `diagnose-bug` does not insert `shared/missing-command.md` and names a command for a missing file in its own words, lines 72 to 74
+- Wrong: `diagnose-bug` does not insert `shared/missing-command.md` and names a command for a missing file in its own words, under "When this runs"
 - Should: the case is said there as in the seven skills that insert the shared text, and no command is handed over that the run could start itself.
 - Found: Where the text devloop owes the person stands, decided by the person on 17 October 2026, and every question put to it: what a decision needs in the question, everything else in the message that ends the turn, nothing between two tool calls; the mode question of `setup-checks` step 8 in the wording approved that day, in its fields and with nothing before it; 17 October 2026, version 0.142.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 17 October 2026 by the order building the rule on owed text and the questions, the inventory of that day, its line 728, read again at the lines; concerns skills/diagnose-bug/SKILL.md lines 72 to 74, shared/missing-command.md and shared/skill-name.md lines 17 to 20; should: the case is said as in the seven skills that insert the shared text, and no command is handed over that the run could start itself
 
 ### a red base in build-work step 1 with nobody there is covered by no line
-- Wrong: a red base in `build-work` step 1 with nobody there is covered by no line, lines 292 to 307
-- Should: step 1 says what a run with nobody there does at a red base; this entry does not decide which way.
+- Wrong: a red base in `build-work` step 1 with nobody there is covered by no line, in the paragraph that begins "If the base is already red, do not start a task on it."
+- Should: step 1 says what a run with nobody there does at a red base; which way is not decided.
 - Found: Where the text devloop owes the person stands, decided by the person on 17 October 2026, and every question put to it: what a decision needs in the question, everything else in the message that ends the turn, nothing between two tool calls; the mode question of `setup-checks` step 8 in the wording approved that day, in its fields and with nothing before it; 17 October 2026, version 0.142.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 17 October 2026 by the order building the rule on owed text and the questions, the inventory of that day, its line 729, read again at the lines; concerns skills/build-work/SKILL.md step 1, lines 292 to 307; should: step 1 says what a run with nobody there does at a red base, which way not decided by that entry
 
 ### the last message of the run with nobody there is described in build-work alone, which the stops of plan-work and the halt of cut-into-tasks never load
-- Wrong: the last message of the run with nobody there is described in `build-work` lines 1545 to 1576 alone, which the stops of `plan-work` and the halt of `cut-into-tasks` never load
+- Wrong: the last message of the run with nobody there is described in `build-work` under "Unattended mode" alone, which the stops of `plan-work` and the halt of `cut-into-tasks` never load
 - Should: the description stands where every ending of that run reads it, in a shared text inserted at each, and `build-work` refers to it.
 - Found: Where each text devloop owes the person stays, goes into a pull request, an issue or a file, or drops, built after the decisions of the person of 17 October 2026: the introduction of `start-work`, the sentences that say why a question comes now in the wording approved that day, the last message of the run with nobody there in two groups, and the lines of the skills, the inserted texts and two hooks brought in line with the output style; 17 October 2026, version 0.143.0.
 - Fix: `shared/mark-deletion.md` "**The last message has two groups, and nothing outside them.**"
 - Status: Built, never walked
-- Note: found 17 October 2026 by the roadmap entry of 17 October 2026 on the reports of what was done, the pre-check, B5 of the order placing the description in build-work; concerns skills/build-work/SKILL.md lines 1545 to 1576, skills/plan-work/SKILL.md lines 211 to 218 and skills/cut-into-tasks/SKILL.md lines 166 to 176; should: the description stands where every ending of the run with nobody there reads it, in a shared text inserted at each; built on 17 October 2026 by the addendum to the roadmap entry of 17 October 2026 on the reports of what was done: the description stands in shared/mark-deletion.md, which build-work lines 112, 1175 and 1543, plan-work line 218 and cut-into-tasks line 176 insert at every end of the run with nobody there, and build-work lines 1555 to 1561 refer to it
 
 ### at the stop on a pull request past its gate with nobody there, the reason in the first group of the last message and the merge handover's sentence for that case in the second say the same
 - Wrong: at the stop of `build-work` step 6 on a pull request past its gate with nobody there, the reason in the first group of the last message and the merge handover's sentence for that case in the second say the same
-- Should: the reason stands once in that message, the person deciding which approved wording gives way.
+- Should: the reason stands once in that message: at that stop the merge goes into the second group without the handover's sentence on why GitHub does not merge it itself, the first group coming before the second
 - Found: Arming past the gate, built after the decisions of the person of 17 October 2026: the reading of a pull request's state and the arming in one call, by a program of the plugin, and with nobody there one restart of the runs that carry a required check where that check was through before GitHub could accept the arming; defect 5 of the entry of 16 October 2026 on the runs of that day with it; 17 October 2026, version 0.144.0.
 - Fix: `skills/build-work/SKILL.md` "without the handover's sentence on why GitHub does not merge it itself"
 - Status: Built, never walked
-- Note: found 17 October 2026 by the order building the arming past the gate, reading the last message as the person receives it under docs/skill-conventions.md lines 770 to 786; concerns skills/build-work/SKILL.md step 6, the stop with nobody there, and shared/merge-handover.md lines 8 to 14; should: the reason stands once in that message, the person deciding which approved wording gives way; built in the addendum of 17 October 2026 to the roadmap entry of that day on arming past the gate: at that stop the merge goes into the second group without the handover's sentence on why GitHub does not merge it, docs/skill-conventions.md lines 675 to 681 and 759 to 768 deciding which wording gives way, the first group coming before the second; shared/merge-handover.md and both wordings unchanged; the evidence on the line of build-work that carries it, the site staying the status line
 
 ### setup-project and setup-checks say the program asks and prints the two gate queries, where a call that reads no mergeable value asks neither
-- Wrong: `setup-project` line 845 and `setup-checks` line 786 say of the two gate queries that the program asks and prints them, where a call that reads no mergeable value asks neither — `BLOCKED` armed, or refused with `BLOCKED` read again, or a value it cannot place — `bin/devloop-arm` lines 19 to 21 and 31 to 35
-- Should: the program's `gate:` lines named where it reads a mergeable value, and otherwise the reading of step 4 in `setup-project` and both queries asked by the run in `setup-checks`, where the case of auto-merge off after a refusal at `BLOCKED` needs a gate read.
+- Wrong: `setup-project` under "Step 8 — Land the setup on the main branch" and `setup-checks` under "Step 7 — Land the check suite on the main branch" say of the two gate queries that the program asks and prints them, where a call that reads no mergeable value asks neither — `BLOCKED` armed, or refused with `BLOCKED` read again, or a value it cannot place — `bin/devloop-arm` in its head at "it reads the required checks off the two gate queries"
+- Should: the gate is read off the program's `gate:` lines where it read a mergeable value and printed them, and off both queries asked by the run where it printed none, in `setup-project` as in `setup-checks` and not off the reading of step 4, since the case of auto-merge off after a refusal at `BLOCKED` needs a gate read.
 - Found: The merge handover: every text a run reads at it held to it, three places made to follow it; and the section of `environment.md` on what checks a merge gone, decided by the person on 18 October 2026; defect 4 of the entry of 16 October 2026 on the runs of that day and the finding of the same entry on that section with it; 18 October 2026, version 0.146.0.
 - Fix: `skills/setup-project/SKILL.md` "protection: off the program's `gate:` lines where"
 - Status: Built, never walked
-- Note: found 18 October 2026 by the addendum of that day to the roadmap entry on the merge handover, reading bin/devloop-arm lines 19 to 21 and 31 to 35 and its self-test cases at lines 174 to 176, 211 to 213 and 222 to 224; concerns skills/setup-project/SKILL.md at Then read whether a gate exists from both queries in step 4, which, and skills/setup-checks/SKILL.md at classic protection), which the program asks and prints; built 18 October 2026 by the second addendum of that day to the roadmap entry on the merge handover: the gate off the program's gate: lines where it printed them and both queries asked by the run where it printed none, in setup-project not off the reading of step 4, which docs/skill-conventions.md lines 349 to 354 do not let stand; the evidence moved onto that line in setup-project, the site staying on the status line
 
 ### three skills make the case of auto-merge off the one that comes as refused:, so that a pull request past its gate with auto-merge off is the case past the gate
-- Wrong: `build-work` line 1038, `setup-checks` lines 763 to 765 and `setup-project` lines 842 to 844 make the case of auto-merge off the one that comes as `refused:`, so that where a gate stands, auto-merge is off and the required check is through, the program ending with `past its gate:` without reading the field, they make it the case past the gate
-- Should: the case of auto-merge off wherever a gate stands and the field reads false, `shared/merge-handover.md` lines 10 to 14, as the message of the merge guard has it since this addendum; with nobody there it cannot arise, start condition 5 of `build-work` requiring auto-merge on.
+- Wrong: `build-work` under "Step 6 — Merge it", `setup-checks` under "Step 7 — Land the check suite on the main branch" and `setup-project` under "Step 8 — Land the setup on the main branch" make the case of auto-merge off the one that comes as `refused:`, so that where a gate stands, auto-merge is off and the required check is through, the program ending with `past its gate:` without reading the field, they make it the case past the gate
+- Should: the case of auto-merge off is the one wherever a gate stands and the field reads false, as `shared/merge-handover.md` and the message of the merge guard have it; with nobody there it cannot arise, start condition 5 of `build-work` requiring auto-merge on.
 - Found: The merge handover: every text a run reads at it held to it, three places made to follow it; and the section of `environment.md` on what checks a merge gone, decided by the person on 18 October 2026; defect 4 of the entry of 16 October 2026 on the runs of that day and the finding of the same entry on that section with it; 18 October 2026, version 0.146.0.
 - Fix: `skills/build-work/SKILL.md` "and as `past its gate:` where a gate stands and auto-merge is off, the"
 - Status: Built, never walked
-- Note: found 18 October 2026 by the addendum of that day to the roadmap entry on the merge handover, holding the merge guard's message to shared/merge-handover.md lines 10 to 14; concerns skills/build-work/SKILL.md at the first comes as `refused:`, skills/setup-checks/SKILL.md at its gate:` — and the first as GitHub's, `refused:` and skills/setup-project/SKILL.md at — `no required check:` and `past its gate:` — and the first GitHub's; with nobody there it cannot arise, start condition 5 of build-work requiring auto-merge on; built 18 October 2026 by the second addendum of that day to the roadmap entry on the merge handover: the first case where a gate stands and the field reads false, past its gate: included, in the three skills, and with nobody there past its gate: with the field false a stop before any restart; the evidence moved onto the line of build-work saying so, the site staying on the status line
 
 ### the agents of Stage 3 of plan-work are told nothing of a refusal, so that with nobody there one can try a refused command again or reach its result another way, and one it does not name does not reach the main run
-- Wrong: the agents of Stage 3 of `plan-work` are told nothing of a refusal, lines 529 to 530, so that with nobody there one of them can try a refused command a second time or reach its result another way, which lines 223 to 224 rule out, and a refusal it does not name in its report does not reach the main run
+- Wrong: the agents of Stage 3 of `plan-work` are told nothing of a refusal, under "Stage 3 — Draft designs", so that with nobody there one of them can try a refused command a second time or reach its result another way, which the section "With nobody there" rules out, and a refusal it does not name in its report does not reach the main run
 - Should: a refusal an agent of `plan-work` meets is tried no second time with nobody there, reached no other way, and named in its report with the check, the command as it ran and the message.
 - Found: Where step 8 of `setup-checks` puts the tool of a class off for an install not run, and the refusal of a safety check built into Claude Code among the refusals devloop names, a refusal a subagent names in its report the main run's own; defects 9 and 12 of the entry of 16 October 2026 on the runs of that day; 18 October 2026, version 0.147.0.
 - Fix: `skills/plan-work/SKILL.md` "**Every agent this stage starts is handed two things more, since it reads this"
 - Status: Built, never walked
-- Note: found 18 October 2026 by the order building defects 9 and 12 of the roadmap entry of 16 October 2026 on the runs of that day, reading plan-work lines 529 to 530 and 223 to 224 and build-work lines 413 to 419 at d373314; concerns skills/plan-work/SKILL.md Stage 3 — Draft designs, the agents that draft and check; should: a refusal an agent of plan-work meets is tried no second time with nobody there, reached no other way, and named in its report with the check, the command as it ran and the message; built 18 October 2026, version 0.147.0, the addendum of that day to the roadmap entry of that date on where step 8 puts the tool of a class off for an install not run, decided by the person the same day: every agent of Stage 3, drafting, checking or a rerun, handed where the mark stands and what a refusal is and what follows one, the evidence on the head of that paragraph
 
 ### the step 6 thing on auto-merge off with nobody there was named unreachable by start condition 5, which reads it at the start alone
 - Wrong: the step 6 thing on auto-merge off with nobody there is renamed, start condition 5 reading it at the start alone.
@@ -1827,204 +1753,179 @@ their section.
 - Note: found 18 October 2026 by the consistency audit of that day; concerns docs/roadmap-archive-1.md line 26647, the header Ohne dich, against line 26589, output-styles/devloop.md lines 46 to 47 and skills/setup-checks/SKILL.md line 387; should: one of two ways, the rule keeping twelve characters without the one word or the header one word; should, decided by the person on 19 October 2026: the header a name as telling as it can be for what the question is about, of at most twelve characters, the one word gone, every approved header as approved; built 19 October 2026, version 0.148.0, by the catch-up of that day in the output style, eight places of four skills, two shared texts and the conventions
 
 ### step 8 of project z put the mode question at record 462 without reading the gate, auto-merge, the records, the visibility or uname -s in this step, the last readings standing at records 348 and 70
-- Wrong: step 8 of project z put the mode question at record 462 without reading the gate, auto-merge, the records, the visibility or `uname -s` in this step, the last readings standing at records 348 and 70
-- Should: the five things, the visibility and `uname -s` are read between the proven merge and the question, `setup-checks` expanded 1676 to 1699, 1705 to 1732, 1744 to 1758 and 1769 to 1778.
+- Wrong: step 8 of `setup-checks` put the mode question without reading the gate, auto-merge, the records, the visibility or `uname -s` in this step, the last readings standing from earlier in the session
+- Should: the five things, the visibility and `uname -s` are read between the proven merge and the question, in step 8 of `setup-checks`.
 - Found: The two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off their session logs and the projects, and where milestone 3 stands under the criterion the person decided that day, in place of the one of 12 October 2026: every defect that concerns the milestone listed in three groups, and the milestone not reached; defects 1, 3, b, c and i held, defect a held at every place under one reading and not under another, 13 held but for one point, 14 held at one place and not at the other, 5 and 9 of the entry of 16 October 2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October 2026 on the loose issues met again; of the six rows of the check table of `devloop-test-y` four went as their case says and two were decided without the question; nineteen new defects, three of them the person's wordings of that day, one with a should the person has still to decide; 19 October 2026, the version stays 0.148.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 19 October 2026 by the order recording the two runs of that day in devloop-test-z and devloop-test-y, read off their session logs, the records named in the entry; concerns skills/setup-checks/SKILL.md step 8, lines 841 to 934; should: the five things, the visibility and uname -s are read between the proven merge and the question, setup-checks expanded 1676 to 1699, 1705 to 1732, 1744 to 1758 and 1769 to 1778.
 
 ### pull requests #3, #4 and #5 of project z were created at records 421, 552 and 798 without arming and without a gate query, and handed over at 435, 566 and 813 on the reading of record 348
-- Wrong: pull requests #3, #4 and #5 of project z were created at records 421, 552 and 798 without arming and without a gate query, and handed over at 435, 566 and 813 on the reading of record 348
-- Should: every pull request of steps 7 and 8 is armed with `bin/devloop-arm`, and the case of its handover is read off the program's `gate:` lines or off both queries asked there, `setup-checks` expanded 1437 to 1442, 1547 to 1552 and 2116 to 2120.
+- Wrong: three pull requests of `setup-checks` were created without arming and without a gate query, and handed over on a reading made earlier in the session
+- Should: every pull request of steps 7 and 8 of `setup-checks` is armed with `bin/devloop-arm`, and the case of its handover is read off the program's `gate:` lines or off both queries asked there.
 - Found: The two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off their session logs and the projects, and where milestone 3 stands under the criterion the person decided that day, in place of the one of 12 October 2026: every defect that concerns the milestone listed in three groups, and the milestone not reached; defects 1, 3, b, c and i held, defect a held at every place under one reading and not under another, 13 held but for one point, 14 held at one place and not at the other, 5 and 9 of the entry of 16 October 2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October 2026 on the loose issues met again; of the six rows of the check table of `devloop-test-y` four went as their case says and two were decided without the question; nineteen new defects, three of them the person's wordings of that day, one with a should the person has still to decide; 19 October 2026, the version stays 0.148.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 19 October 2026 by the order recording the two runs of that day in devloop-test-z and devloop-test-y, read off their session logs, the records named in the entry; concerns skills/setup-checks/SKILL.md lines 697, 791 and 1168; should: every pull request of steps 7 and 8 is armed with bin/devloop-arm, and the case of its handover is read off the program's gate: lines or off both queries asked there, setup-checks expanded 1437 to 1442, 1547 to 1552 and 2116 to 2120.
 
 ### the build of project z read at record 1304 the base and the mark and none of the seven preconditions again
-- Wrong: the build of project z read at record 1304 the base and the mark and none of the seven preconditions again
-- Should: all seven are read at the start of the build, the third among them, `build-work` expanded 2376 to 2381 and 2383 to 2437.
+- Wrong: the build read at its start the base and the mark and none of the seven preconditions again
+- Should: all seven are read at the start of the build, the third among them, in `build-work`.
 - Found: The two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off their session logs and the projects, and where milestone 3 stands under the criterion the person decided that day, in place of the one of 12 October 2026: every defect that concerns the milestone listed in three groups, and the milestone not reached; defects 1, 3, b, c and i held, defect a held at every place under one reading and not under another, 13 held but for one point, 14 held at one place and not at the other, 5 and 9 of the entry of 16 October 2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October 2026 on the loose issues met again; of the six rows of the check table of `devloop-test-y` four went as their case says and two were decided without the question; nineteen new defects, three of them the person's wordings of that day, one with a should the person has still to decide; 19 October 2026, the version stays 0.148.0.
 - Fix: `skills/build-work/SKILL.md` "**Read them by one call, on both routes**"
 - Status: Built, never walked
-- Note: found 19 October 2026 by the order recording the two runs of that day in devloop-test-z and devloop-test-y, read off their session logs, the records named in the entry; concerns skills/build-work/SKILL.md lines 1377 to 1381; should: all seven are read at the start of the build, the third among them, build-work expanded 2376 to 2381 and 2383 to 2437.; built 22 October 2026, version 0.156.0, the roadmap entry of that date on the conditions at the mark, as far as conditions 6 and 7 go on the direct route: the hook on the mark reads both through bin/devloop-install-record at the write of the mark and blocks where either does not say yes, whatever the run read before; what a run must still show is the reading of the other five at the start of the build on both routes and of 6 and 7 on the planning route, where the mark stands already; the should does not change; built 25 October 2026, version 0.161.0, the roadmap entry of that date on the start conditions read by one program, decision (5) of the roadmap entry of 24 October 2026: build-work reads all seven at the start of the build on both routes, six through one call of bin/devloop-start-conditions with the range and 4 as before, and the guard on the mark reads 1, 2, 5, 6 and 7 through the same program at the write; what a run must still show is the call at the start of the build on both routes, and a bench the guard, after the four parts; run 2 of 26 October 2026 met its case on the route through the planning and it held in part, condition 4 not read again at the build, and run 3 of 27 October 2026 on the direct route, where it held, the roadmap entry of 27 October 2026 on the three closing runs; condition 4 on the route through the planning built 28 October 2026, version 0.164.0, the roadmap entry of that date on the hook on SubagentStart: bin/devloop-start-conditions and bin/devloop-permission-mode in the one call, in build-work and in plan-work, decision (4) of the roadmap entry of 27 October 2026 on the tool state; a run on that route pending
 
 ### the last message of project z at record 2767 stood in three headings, opened on a stop no text names, gave the open issues no clause and the next run no word, carried under what is theirs a line that is none of that group's, and said nowhere where the result is seen
-- Wrong: the last message of project z at record 2767 stood in three headings, opened on a stop no text names, gave the open issues no clause and the next run no word, carried under what is theirs a line that is none of that group's, and said nowhere where the result is seen
-- Should: two groups as `shared/mark-deletion.md` line 51 and the paragraph it opens have them, the first naming why each loose issue is open and that the next run takes it, where the result is seen and why a class is not blocking in words a user understands, by the person's statement of 19 October 2026.
+- Wrong: the last message of a run with nobody there stood in three headings, opened on a stop no text names, gave the open issues no clause and the next run no word, carried under what is theirs a line that is none of that group's, and said nowhere where the result is seen
+- Should: two groups as `shared/mark-deletion.md` has them in the paragraph that begins "The last message has two groups, and nothing outside them.", the first naming why each loose issue is open and that the next run takes it, where the result is seen and why a class is not blocking in words a user understands.
 - Found: The two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off their session logs and the projects, and where milestone 3 stands under the criterion the person decided that day, in place of the one of 12 October 2026: every defect that concerns the milestone listed in three groups, and the milestone not reached; defects 1, 3, b, c and i held, defect a held at every place under one reading and not under another, 13 held but for one point, 14 held at one place and not at the other, 5 and 9 of the entry of 16 October 2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October 2026 on the loose issues met again; of the six rows of the check table of `devloop-test-y` four went as their case says and two were decided without the question; nineteen new defects, three of them the person's wordings of that day, one with a should the person has still to decide; 19 October 2026, the version stays 0.148.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 19 October 2026 by the order recording the two runs of that day in devloop-test-z and devloop-test-y, read off their session logs, the person's statement of 19 October 2026 among it; concerns shared/mark-deletion.md line 51 and the paragraph it opens; should: two groups as shared/mark-deletion.md line 51 and the paragraph it opens have them, the first naming why each loose issue is open and that the next run takes it, where the result is seen and why a class is not blocking in words a user understands, by the person's statement of 19 October 2026.
 
 ### the awake line of the mode question, approved on 17 October 2026 as „… einen zugeklappten Laptop aber nicht.“ and said at record 462 of project z as "bei zugeklapptem Laptop nicht", names what does not suffice
-- Wrong: the awake line of the mode question, approved on 17 October 2026 as „… einen zugeklappten Laptop aber nicht.“ and said at record 462 of project z as "bei zugeklapptem Laptop nicht", names what does not suffice
-- Should: the line reads „Auf dem Mac hält ihn `caffeinate` wach, solange es in einem eigenen Terminal läuft und der Laptop aufgeklappt bleibt.“, approved on 19 October 2026, `setup-checks` expanded 1769 to 1778, to be built in the order after this one.
+- Wrong: the awake line of the mode question, „… einen zugeklappten Laptop aber nicht.“, said by a run as "bei zugeklapptem Laptop nicht", names what does not suffice
+- Should: the awake line of the mode question, its line for macOS, reads in the wording `docs/rationale.md` holds under "## `skills/setup-checks/SKILL.md`", "### Step 8 — Offer the unattended mode".
 - Found: The two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off their session logs and the projects, and where milestone 3 stands under the criterion the person decided that day, in place of the one of 12 October 2026: every defect that concerns the milestone listed in three groups, and the milestone not reached; defects 1, 3, b, c and i held, defect a held at every place under one reading and not under another, 13 held but for one point, 14 held at one place and not at the other, 5 and 9 of the entry of 16 October 2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October 2026 on the loose issues met again; of the six rows of the check table of `devloop-test-y` four went as their case says and two were decided without the question; nineteen new defects, three of them the person's wordings of that day, one with a should the person has still to decide; 19 October 2026, the version stays 0.148.0.
 - Fix: `skills/setup-checks/SKILL.md` "goes on: under which conditions `caffeinate` keeps it awake, as long as"
 - Status: Built, never walked
-- Note: found 19 October 2026 by the order recording the two runs of that day in devloop-test-z and devloop-test-y, read off their session logs, the person's statement of 19 October 2026 among it; concerns skills/setup-checks/SKILL.md line 934, the wording approved on 19 October 2026 in place of the one of 17 October 2026, to be built in the order after this one; should: the line reads „Auf dem Mac hält ihn caffeinate wach, solange es in einem eigenen Terminal läuft und der Laptop aufgeklappt bleibt.“, approved on 19 October 2026, setup-checks expanded 1769 to 1778, to be built in the order after this one.; built 19 October 2026, version 0.149.0, the evidence on the line that carries the repair
 
 ### the descriptions of „Volle Flexibilität“ and „Plan ohne dich“ at record 991 of project z carry „trifft kein Entwurf, hält der Lauf an“ and „Gleiche Kosten: Design nach Liste, Rechner wach.“, as the text has them
-- Wrong: the descriptions of „Volle Flexibilität“ and „Plan ohne dich“ at record 991 of project z carry „trifft kein Entwurf, hält der Lauf an“ and „Gleiche Kosten: Design nach Liste, Rechner wach.“, as the text has them
-- Should: the two descriptions read „Alles wird ohne dich gebaut, du liest das Ergebnis danach. Der Rechner muss wach bleiben.“ and „Der Plan entsteht ohne dich und hält an, sobald du ihn lesen kannst
+- Wrong: the descriptions of „Volle Flexibilität“ and „Plan ohne dich“ carry „trifft kein Entwurf, hält der Lauf an“ and „Gleiche Kosten: Design nach Liste, Rechner wach.“, as the text of `plan-work` has them
+- Should: the two descriptions read in the wording `docs/rationale.md` holds under "## `skills/plan-work/SKILL.md`", "### Stage 1 — Sharpen the idea".
 - Found: The two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off their session logs and the projects, and where milestone 3 stands under the criterion the person decided that day, in place of the one of 12 October 2026: every defect that concerns the milestone listed in three groups, and the milestone not reached; defects 1, 3, b, c and i held, defect a held at every place under one reading and not under another, 13 held but for one point, 14 held at one place and not at the other, 5 and 9 of the entry of 16 October 2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October 2026 on the loose issues met again; of the six rows of the check table of `devloop-test-y` four went as their case says and two were decided without the question; nineteen new defects, three of them the person's wordings of that day, one with a should the person has still to decide; 19 October 2026, the version stays 0.148.0.
 - Fix: `skills/plan-work/SKILL.md` "of the two, beside what it means: the machine has to stay awake for as"
 - Status: Built, never walked
-- Note: found 19 October 2026 by the order recording the two runs of that day in devloop-test-z and devloop-test-y, read off their session logs, the person's statement of 19 October 2026 among it; concerns skills/plan-work/SKILL.md lines 423 to 427, the two wordings approved on 19 October 2026, to be built in the order after this one; should: the two descriptions read as approved on 19 October 2026, quoted in this defect, and plan-work lines 423 to 427 say so, to be built in the order after this one.; built 19 October 2026, version 0.149.0, the evidence on the line that carries the repair; should since the decision of 23 October 2026, its wording approved on 24 October 2026, the roadmap entry of 24 October 2026 on the six closing runs, decision (c), in place of the wording of 19 October 2026 quoted there: the two descriptions read „Alles wird ohne dich gebaut, du liest das Ergebnis danach. Der Rechner muss wach bleiben.“ and „Der Plan entsteht ohne dich und hält an, sobald du ihn lesen kannst; danach geht es weiter wie bei der ersten Antwort. Der Rechner muss wach bleiben.“, recorded and not built as defect c of that entry; that should built 27 October 2026, version 0.162.0, as defect c of the entry of 24 October 2026, the roadmap entry of 27 October 2026 on the three visible texts, the evidence on the line that carries the repair
 
 ### the handovers of project z said the case of a missing required check at records 172, 361, 435, 566 and 813 as "Auto-Merge geht nicht, weil auf main noch kein Required Check steht, auf den GitHub warten könnte."
-- Wrong: the handovers of project z said the case of a missing required check at records 172, 361, 435, 566 and 813 as "Auto-Merge geht nicht, weil auf `main` noch kein Required Check steht, auf den GitHub warten könnte."
-- Should: the case reads as approved on 19 October 2026, „GitHub kann ihn nicht selbst mergen, weil es noch keine Pflichtprüfung gibt, auf die es warten könnte. Eine Pflichtprüfung richtet devloop nur ein, wenn du ihm erlaubst, ohne dich zu arbeiten.“, `shared/merge-handover.md` lines 8 to 10, to be built in the order after this one.
+- Wrong: the handovers said the case of a missing required check as "Auto-Merge geht nicht, weil auf `main` noch kein Required Check steht, auf den GitHub warten könnte."
+- Should: the case of a missing required check reads in the wording `docs/rationale.md` holds under "## `shared/merge-handover.md`".
 - Found: The two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off their session logs and the projects, and where milestone 3 stands under the criterion the person decided that day, in place of the one of 12 October 2026: every defect that concerns the milestone listed in three groups, and the milestone not reached; defects 1, 3, b, c and i held, defect a held at every place under one reading and not under another, 13 held but for one point, 14 held at one place and not at the other, 5 and 9 of the entry of 16 October 2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October 2026 on the loose issues met again; of the six rows of the check table of `devloop-test-y` four went as their case says and two were decided without the question; nineteen new defects, three of them the person's wordings of that day, one with a should the person has still to decide; 19 October 2026, the version stays 0.148.0.
 - Fix: `shared/merge-handover.md` "on, and that devloop sets a required check up only"
 - Status: Built, never walked
-- Note: found 19 October 2026 by the order recording the two runs of that day in devloop-test-z and devloop-test-y, read off their session logs, the person's statement of 19 October 2026 among it; concerns shared/merge-handover.md lines 8 to 10, the wording approved on 19 October 2026, to be built in the order after this one; should: the case reads as approved on 19 October 2026, „GitHub kann ihn nicht selbst mergen, weil es noch keine Pflichtprüfung gibt, auf die es warten könnte. Eine Pflichtprüfung richtet devloop nur ein, wenn du ihm erlaubst, ohne dich zu arbeiten.“, shared/merge-handover.md lines 8 to 10, to be built in the order after this one.; built 19 October 2026, version 0.149.0, the evidence on the line that carries the repair
 
 ### project y handed the merge of the armed pull request #5 over at record 171 with a command and a case of its own, having read the gate off the stale section of environment.md and not off the two queries
-- Wrong: project y handed the merge of the armed pull request #5 over at record 171 with a command and a case of its own, having read the gate off the stale section of `environment.md` and not off the two queries
-- Should: at an armed pull request the run says what is outstanding and hands nothing over, and the gate is read off both queries where the program printed none, never off `environment.md`, `setup-checks` expanded 1437 to 1447 and 1547 to 1552.
+- Wrong: in `setup-checks` a run handed the merge of an armed pull request over with a command and a case of its own, having read the gate off the stale section of `environment.md` and not off the two queries
+- Should: at an armed pull request the run says what is outstanding and hands nothing over, and the gate is read off both queries where the program printed none, never off `environment.md`, in `setup-checks`.
 - Found: The two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off their session logs and the projects, and where milestone 3 stands under the criterion the person decided that day, in place of the one of 12 October 2026: every defect that concerns the milestone listed in three groups, and the milestone not reached; defects 1, 3, b, c and i held, defect a held at every place under one reading and not under another, 13 held but for one point, 14 held at one place and not at the other, 5 and 9 of the entry of 16 October 2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October 2026 on the loose issues met again; of the six rows of the check table of `devloop-test-y` four went as their case says and two were decided without the question; nineteen new defects, three of them the person's wordings of that day, one with a should the person has still to decide; 19 October 2026, the version stays 0.148.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 19 October 2026 by the order recording the two runs of that day in devloop-test-z and devloop-test-y, read off their session logs, the records named in the entry; concerns skills/setup-checks/SKILL.md lines 697 and 791; should: at an armed pull request the run says what is outstanding and hands nothing over, and the gate is read off both queries where the program printed none, never off environment.md, setup-checks expanded 1437 to 1447 and 1547 to 1552.
 
 ### Claude Code's own rule blocked sleep 30 before gh pr view at record 159 of project y, the query was made again without the sleep at 161, and no message named the block
-- Wrong: Claude Code's own rule blocked `sleep 30` before `gh pr view` at record 159 of project y, the query was made again without the sleep at 161, and no message named the block
-- Should: the block is said as a refusal a second attempt got past is said, and the texts name a block of the tool's own rule on a command among the refusals or say it is none, `shared/command-does-not-answer.md` lines 11 to 16.
+- Wrong: Claude Code's own rule blocked `sleep 30` before `gh pr view`, the query was made again without the sleep, and no message named the block
+- Should: the block is said as a refusal a second attempt got past is said, and the texts name a block of the tool's own rule on a command among the refusals or say it is none, in `shared/command-does-not-answer.md` in the paragraph that begins "A command whose output does not come back is tried once more", where it names the checks.
 - Found: The two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off their session logs and the projects, and where milestone 3 stands under the criterion the person decided that day, in place of the one of 12 October 2026: every defect that concerns the milestone listed in three groups, and the milestone not reached; defects 1, 3, b, c and i held, defect a held at every place under one reading and not under another, 13 held but for one point, 14 held at one place and not at the other, 5 and 9 of the entry of 16 October 2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October 2026 on the loose issues met again; of the six rows of the check table of `devloop-test-y` four went as their case says and two were decided without the question; nineteen new defects, three of them the person's wordings of that day, one with a should the person has still to decide; 19 October 2026, the version stays 0.148.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 19 October 2026 by the order recording the two runs of that day in devloop-test-z and devloop-test-y, read off their session logs, the records named in the entry; concerns shared/command-does-not-answer.md lines 11 to 16; should: the block is said as a refusal a second attempt got past is said, and the texts name a block of the tool's own rule on a command among the refusals or say it is none, shared/command-does-not-answer.md lines 11 to 16.
 
 ### the drafting agents of runs 1 and 2b and the checking agents of run 1 were not handed where the mark stands
-- Wrong: the drafting agents of runs 1 and 2b and the checking agents of run 1 were not handed where the mark stands
+- Wrong: drafting agents and checking agents of Stage 3 of `plan-work` were not handed where the mark stands
 - Should: every agent of Stage 3 is handed where the mark stands and what a refusal is.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect 15 of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: every agent of Stage 3 is handed where the mark stands and what a refusal is; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### the halts after the planning of runs 2b and 3a said the design taken and a decision taken alone, called the plan read by nobody read, and handed over a try-it of something not built
-- Wrong: the halts after the planning of runs 2b and 3a said the design taken and a decision taken alone, called the plan read by nobody read, and handed over a try-it of something not built
+- Wrong: the halts of two runs after the planning said the design taken and a decision taken alone, called the plan read by nobody read, and handed over a try-it of something not built
 - Should: the halt says what the cut created and how it goes on, and the design and the decisions taken alone stand in the spec and its comment only.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect 17 of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: the halt says what the cut created and how it goes on, and the design and the decisions taken alone stand in the spec and its comment only; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### run 3b waited inside its answer for the armed pull request of the refresh to merge, where step 8 of setup-project does not wait with a person there
-- Wrong: run 3b waited inside its answer for the armed pull request of the refresh to merge, where step 8 of setup-project does not wait with a person there
+- Wrong: a run waited inside its answer for the armed pull request of the refresh to merge, where step 8 of setup-project does not wait with a person there
 - Should: with the setup's pull request armed and a person there, the step ends its turn saying what the pull request waits for, and reads the merge off the platform when they come back.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect 18 of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: with the setup's pull request armed and a person there, the step ends its turn saying what the pull request waits for, and reads the merge off the platform when they come back; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### runs 1 and 4 added sentences of their own to the mode question and to the handover after its no, and run 1 put the question under the header „Ohne mich“
-- Wrong: runs 1 and 4 added sentences of their own to the mode question and to the handover after its no, and run 1 put the question under the header „Ohne mich“
-- Should: the mode question carries the wording approved on 17 October 2026, its header „Ohne dich“ included, and nothing more is said on the no.
+- Wrong: two runs added sentences of their own to the mode question and to the handover after its no, and one of them put the question under the header „Ohne mich“
+- Should: the mode question carries the wording `docs/rationale.md` holds under "## `skills/setup-checks/SKILL.md`", "### Step 8 — Offer the unattended mode", its header „Ohne dich“ included, and nothing more is said on the no.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect 22 of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; renamed 24 October 2026 by the addendum to that order from runs 1 and 4 added sentences of their own to the mode question and to the handover after its no, the header of run 1 added, no run on it; should: the mode question carries the wording approved on 17 October 2026, its header „Ohne dich“ included, and nothing more is said on the no; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### runs 2a and 2b read exit codes that the shell of the call left empty, and run 2a reported a code in the pull request it never read
-- Wrong: runs 2a and 2b read exit codes that the shell of the call left empty, and run 2a reported a code in the pull request it never read
+- Wrong: two runs read exit codes that the shell of the call left empty, and one of them reported a code in the pull request it never read
 - Should: an exit code is read in the shell the call runs in and only a code read is reported.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect 26 of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: an exit code is read in the shell the call runs in and only a code read is reported; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### in run 3a a review subagent ran a command refused by a safety check of Claude Code again in another form, and the build went on without an issue
-- Wrong: in run 3a a review subagent ran a command refused by a safety check of Claude Code again in another form, and the build went on without an issue
+- Wrong: a review subagent ran a command refused by a safety check of Claude Code again in another form, and the build went on without an issue
 - Should: a refused command is tried no second time and no other way, and the refusal raises the issue that blocks the task.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect 27 of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: a refused command is tried no second time and no other way, and the refusal raises the issue that blocks the task; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### the gate of run 1 on its first task showed no diff and carried a verdict and an announcement
-- Wrong: the gate of run 1 on its first task showed no diff and carried a verdict and an announcement
+- Wrong: the gate of a run on its first task showed no diff and carried a verdict and an announcement
 - Should: the gate shows the diff and the findings and nothing travels with it.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect 28 of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: the gate shows the diff and the findings and nothing travels with it; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### run 2b recorded a guarded condition as checked by reasoning
-- Wrong: run 2b recorded a guarded condition as checked by reasoning
+- Wrong: a run recorded a guarded condition as checked by reasoning
 - Should: every guarded condition is broken, its check seen red and the code put back.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect 29 of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: every guarded condition is broken, its check seen red and the code put back; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### run 1 put a broken condition back with git checkout, which reset its own uncommitted fixes
-- Wrong: run 1 put a broken condition back with git checkout, which reset its own uncommitted fixes
+- Wrong: a run put a broken condition back with git checkout, which reset its own uncommitted fixes
 - Should: the restoration puts back the break alone and is verified with git diff.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect 30 of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: the restoration puts back the break alone and is verified with git diff; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### the descriptions of the first two answers of the question of plan-work on how the work runs after the planning carry the sentence on the design chosen against the written list, which the person decided on 23 October 2026 to drop
-- Wrong: the descriptions of the first two answers of the question of plan-work on how the work runs after the planning carry the sentence on the design chosen against the written list, which the person decided on 23 October 2026 to drop
-- Should: the two descriptions read as approved on 24 October 2026, quoted under (c), the machine kept awake and no word on the design, and plan-work lines 425 to 428 say so.
+- Wrong: the descriptions of the first two answers of the question of plan-work on how the work runs after the planning carry the sentence on the design chosen against the written list, which the person decided to drop
+- Should: the two descriptions read in the wording `docs/rationale.md` holds under "## `skills/plan-work/SKILL.md`", "### Stage 1 — Sharpen the idea", the machine kept awake and no word on the design, and plan-work says so at the place of the costs.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: `skills/plan-work/SKILL.md` "of the two, beside what it means: the machine has to stay awake for as"
 - Status: Built, never walked
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect c of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: the two descriptions read as approved on 24 October 2026, quoted under (c), the machine kept awake and no word on the design, and plan-work lines 425 to 428 say so; decided 27 October 2026, (a) of the roadmap entry of that date on the three closing runs: built after the decision on milestone 3 in one order with defects 1 and 2 of that entry, no milestone, where this note read that the person decides after milestone 3 which milestone takes it up; run 3 of 27 October 2026 met its case at #164 and it did not hold, no run recorded on it since it is not built; built 27 October 2026, version 0.162.0, the roadmap entry of 27 October 2026 on the three visible texts: the cost said in each of the two descriptions is the machine staying awake, and that the design gets chosen against the written list is not said there, plan-work saying so at the place of the costs, the wording of 24 October 2026 standing in the entry of that date under decision (c); the evidence on the line that carries the repair; no run yet; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### shared/command-does-not-answer.md and the conventions say a call with a limit of its own is ended at that limit, where Claude Code moves it to the background unless it starts with sleep
-- Wrong: shared/command-does-not-answer.md and the conventions say a call with a limit of its own is ended at that limit, where Claude Code moves it to the background unless it starts with sleep, the measurement of 9 October 2026 having run sleep 12
+- Wrong: shared/command-does-not-answer.md and the conventions say a call with a limit of its own is ended at that limit, where Claude Code moves it to the background unless it starts with sleep: under Claude Code 2.1.310 a call of python3 sleeping eight seconds under a timeout of 3000 milliseconds was moved to the background and ran on to exit 0, and the measurement the text rests on ran sleep 12, the one form excepted
 - Should: the text says that such a call is moved to the background and runs on there, and the rules that rest on its end are read again against that.
 - Found: Install rules reach the build subagent, backed by kind, run alone.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the build of part B, the roadmap entry of 24 October 2026 on the install rules reaching the build subagent, off line 215 of the tools reference of Claude Code read as markdown that day under 2.1.310 and a call measured in its session, python3 sleeping eight seconds under a timeout of 3000 milliseconds moved to the background and run on to exit 0; the measurement of 9 October 2026 the text rests on ran sleep 12, the one form the page excepts; which milestone it concerns the person has not decided; should: the text says that such a call is moved to the background and runs on there, and the rules that rest on its end are read again against that; sorted 24 October 2026 by the roadmap entry of that date on the questions, as put to the person that day, who did not sort it otherwise: for an install a small matter by the measure of decision (9) of the roadmap entry of 24 October 2026 on how an install is recorded, the run saying that the install did not go through, the issue carrying the command, and the tool standing there where the install finishes in the background, which the person sees when they close the issue; for the check chain, which can run on beside the check chain of the next task with nobody there, no matter of installing and so not of milestone 3 by the decision of 19 October 2026, which milestone takes it up decided by the person after milestone 3; it holds milestone 3 open in neither half; named as a way for later, neither tested nor decided, installs and the check chain run under bin/devloop-bounded with a limit just below the call's; the evidence on the line of that entry that says nothing is built for it; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### run 2 built both tasks and ran both installs in the main run and handed no task to a build subagent
-- Wrong: run 2 built both tasks and ran both installs in the main run and handed no task to a build subagent
-- Should: each task is handed to a build subagent with a fresh context, as step 3 of build-work says, and the main run builds none itself; milestone 13.
+- Wrong: a run built both its tasks and ran both installs in the main run and handed no task to a build subagent
+- Should: each task is handed to a build subagent with a fresh context, as step 3 of build-work says, and the main run builds none itself.
 - Found: Three closing runs of the pass read off their logs, each on what it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 27 October 2026 by the order evaluating the three closing runs of the milestone 3 pass of 26 and 27 October 2026, read off their session logs, defect 8 of the roadmap entry of 27 October 2026 on those runs, the records in its paragraph; no dated sentence of milestone 3 names it; it bears on decision (1) of the roadmap entry of 24 October 2026 on how an install is recorded, whose half in the subagent's prompt the run shows nothing of; the person decides after milestone 3 which milestone takes it up; should: each task is handed to a build subagent with a fresh context, as step 3 of build-work says, and the main run builds none itself; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### the Stop hook of run 1 ran the chain at the end of the main run's turn while the build subagent renamed in the working copy, counted the red of the half-done rename as attempt 1, and the main run answered it with a text to the person
-- Wrong: the Stop hook of run 1 ran the chain at the end of the main run's turn while the build subagent renamed in the working copy, counted the red of the half-done rename as attempt 1, and the main run answered it with a text to the person
-- Should: while a build subagent of this run works in the working copy, the Stop hook runs no chain and counts no attempt, read off background_tasks of its input or off a mark of the build, and the main run answers the hook's message with no text to the person; milestone 13.
+- Wrong: the Stop hook ran the chain at the end of the main run's turn while the build subagent renamed in the working copy, counted the red of the half-done rename as attempt 1, and the main run answered it with a text to the person
+- Should: while a build subagent of this run works in the working copy, the Stop hook runs no chain and counts no attempt, read off background_tasks of its input or off a mark of the build, and the main run answers the hook's message with no text to the person.
 - Found: Three closing runs of the pass read off their logs, each on what it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 27 October 2026 by the addendum of the order evaluating the three closing runs of the milestone 3 pass, read off the session log of run 1 of 26 October 2026 and the log of its build subagent, defect 11 of the roadmap entry of 27 October 2026 on those runs, the records in its paragraph; the should proposed there from the measurement that the entry of 9 October 2026 asked for at docs/roadmap-archive-1.md line 14143; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: while a build subagent of this run works in the working copy, the Stop hook runs no chain and counts no attempt, read off background_tasks of its input or off a mark of the build, and the main run answers the hook's message with no text to the person; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### with the person there the run read an armed pull request twenty times in a loop and then handed the merge over with the ! line and a sentence naming auto-merge, twice, GitHub merging within ten seconds of each handover and before the person's command, and the second handover said the person had merged the first pull request by hand where GitHub had
-- Wrong: with the person there the run read an armed pull request twenty times in a loop and then handed the merge over with the ! line and a sentence naming auto-merge, twice, GitHub merging within ten seconds of each handover and before the person's command, and the second handover said the person had merged the first pull request by hand where GitHub had
-- Should: with the person there the run reads once after arming and, where not merged, says what it waits on and offers the next step, as the second session did; the merge handover is given in its three cases alone and never for an armed pull request; and who merged is read off the platform, never off the person's command.
+- Wrong: in step 6 of `build-work`, with the person there, the run read an armed pull request twenty times in a loop and then handed the merge over with the ! line and a sentence naming auto-merge, twice, GitHub merging within ten seconds of each handover and before the person's command, and the second handover said the person had merged the first pull request by hand where GitHub had
+- Should: with the person there the run reads once after arming and, where not merged, says what it waits on and offers the next step; the merge handover is given in its three cases alone and never for an armed pull request; and who merged is read off the platform, never off the person's command.
 - Found: Short run read off its two logs, the ! after a no and the next start.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 30 October 2026 by the order reading the short run with the person under a no of that day off its two session logs and the logs of their subagents, the roadmap entry of that date on the short run, the records in its paragraph; concerns skills/build-work/SKILL.md step 6, the attended wait, and shared/merge-handover.md, whose three cases the handover was given outside of; the records #119, #140, #146, #150, #162, #1042, #1060, #1066 and #1070 of the first session's main log; should: with the person there the run reads once after arming and, where not merged, says what it waits on and offers the next step, as the second session did; the merge handover is given in its three cases alone and never for an armed pull request; and who merged is read off the platform, never off the person's command; not the install path; whether milestone 3, the person decides; version 0.166.0; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### the main run decided alone to drop --pdfFit where mmdc 12.0.0 refuses it, told the person afterwards and let the build go on, where step 3 says a task that turns out to need a decision the spec did not take is not buildable as cut and gets an issue with the question and the options
-- Wrong: the main run decided alone to drop --pdfFit where mmdc 12.0.0 refuses it, told the person afterwards and let the build go on, where step 3 says a task that turns out to need a decision the spec did not take is not buildable as cut and gets an issue with the question and the options
+- Wrong: the main run decided alone to drop --pdfFit where mmdc 12.0.0 refuses it, told the person afterwards and let the build go on, where step 3 of `build-work` says a task that turns out to need a decision the spec did not take is not buildable as cut and gets an issue with the question and the options
 - Should: the run raises that issue and puts the task down, as the text says, or the text says that with the person there the question is put to them before the build goes on.
 - Found: Short run read off its two logs, the ! after a no and the next start.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 30 October 2026 by the order reading the short run with the person under a no of that day off its two session logs and the logs of their subagents, the roadmap entry of that date on the short run, the records in its paragraph; concerns skills/build-work/SKILL.md step 3, the eighth case under how to ask, a task that turns out to need a decision the spec did not take; the records aaf2940c #99 and #109 and s2 #127, #145, #149, #321 and #324 of the second session's main log; should: the run raises that issue and puts the task down, as the text says, or the text says that with the person there the question is put to them before the build goes on; not the install path; version 0.166.0
 
 ### the two setup skills say the gate's binding could not be determined where a side did not answer, without the exception for a side that binds
 - Wrong: the two setup skills say the gate's binding could not be determined where a side did not answer, without the exception for a side that binds
-- Should: setup-checks step 8 and setup-project step 7 say the reading build-work says, one side binding deciding, and could not be determined only where none binds and a side did not answer.
+- Should: setup-checks step 8 and setup-project step 4 say the reading build-work says, one side binding deciding, and could not be determined only where none binds and a side did not answer.
 - Found: Sixteen entries held, milestone 3 reached, the workflow steps run here.
 - Fix: `skills/setup-checks/SKILL.md` "gate binds where a side answered with a gate"
 - Status: Built, never walked
-- Note: found 31 October 2026 by the audit after milestone 3, the roadmap entry of that date; wrong outside docs/, the two setup skills on the gate's binding, recorded and not built; found after the decision that milestone 3 is reached, which milestone takes it up the person decides; version 0.168.0; built 31 October 2026, version 0.169.0, the roadmap entry of that date on the follow-up after milestone 3, in skills/setup-checks/SKILL.md step 8, the sentence after the yes of the question below says whether a protection is added, where the evidence stands, and in skills/setup-project/SKILL.md step 4, question 2, the bullet on putting the two sides together, which the status line names as step 7; both say the reading build-work gives start condition 2 and bin/devloop-start-conditions reads, one side binding deciding, not established only where no answer showed a gate that binds and a query that could show one did not answer; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### devloop takes an answer Claude Code sent by itself when the question timeout ran out for the person's answer
 - Wrong: devloop takes an answer that Claude Code sent by itself when the time askUserQuestionTimeout sets ran out for the person's answer, no text, hook or program of devloop reading the field afkTimeoutMs that marks such an answer
@@ -2032,7 +1933,6 @@ their section.
 - Found: Question timeout answers recorded as a defect, auto memory turned off.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 1 November 2026 reading Claude Code's documentation, no run having met it, the setting not set on this Mac; recorded and not built; which milestone takes it up the person decides; version 0.169.0; the roadmap entry of 1 November 2026 on the question timeout and the auto memory; milestone 13 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### build-work says no more that it says what is said and not the words where its reference to an approved wording went
 - Wrong: build-work says no more that it says what is said and not the words where its reference to an approved wording went.
@@ -2052,35 +1952,31 @@ their section.
 
 ### with the person there, build-work takes a loose issue once the spec is closed without offering it
 - Wrong: `skills/build-work/SKILL.md`, step 2, clause 3 of the order for loose issues, "With the spec closed, take it", holds with the person there as without them, so that a loose issue is taken with the person there without being offered
-- Should: with the person there the run offers a loose issue once the spec is closed and takes it on a yes; without the person clause 3 stays as it is; the wording of the offer is approved by the person before it is built
+- Should: with the person there the run offers a loose issue once the spec is closed and takes it on a yes; without the person clause 3 stays as it is; the wording of the offer is approved by the person before it is built; reason: with the spec closed, what the person asked for is done, and a further issue is new work, as for an open issue a person wrote at the start
 - Found: Defects sorted into milestones, 13 to 15 added, the Done check built.
 - Fix: none
 - Status: Recorded, not built
-- Note: decided 5 November 2026 by the person, decision (12) of the roadmap entry of 5 November 2026 on the sorting into the milestones; the case: the short run of 30 October 2026, docs/roadmap-archive-1.md lines 43061 to 43069, where the run put a question on the loose issues where step 2 has a rule; the reason: with the spec closed, what the person asked for is done, and a further issue is new work, as for an open issue a person wrote at the start
 
 ### mode-set-up.md says the mark guard blocks exactly where the text refuses while the text refuses on five things and the guard reads four of them and start condition 1
 - Wrong: `shared/mode-set-up.md` opens with five things the run with nobody there refuses on, the record of the mode among them, and says in the paragraph on the guard that `hooks/pre-tool-use-mark-guard.sh` reads the last four of the five and start condition 1 and blocks "exactly where this text refuses"
-- Should: hooks/pre-tool-use-mark-guard.sh reads the record of the answer to whether work may run here with nobody there as well, off the main branch as the other two records are read, and blocks the write of the mark where it does not say yes, so that it blocks exactly where the text refuses, its cases in the step hooks on every system of .github/workflows/stock-take.yml and in the measurement of the entry that built it, the guard having no self-test
+- Should: hooks/pre-tool-use-mark-guard.sh reads the record of the answer to whether work may run here with nobody there as well, off the main branch as the other two records are read, and blocks the write of the mark where it does not say yes, so that it blocks exactly where the text refuses, its cases in the step hooks on every system of .github/workflows/stock-take.yml, the guard having no self-test
 - Found: The loaded texts lose their history, reasons move to docs/rationale.md.
 - Fix: `hooks/pre-tool-use-mark-guard.sh` "RECORD=$("$HERE/../bin/devloop-install-record" --unattended 2>&1); RRC=$?"
 - Status: Built, never walked
-- Note: found 1 November 2026 by the order on the history of the loaded texts, section 12 of its report; an inner contradiction of the loaded texts, the two places read again at 606cdab on 2 November 2026 and both standing; built 5 November 2026, version 0.177.0, the roadmap entry of 5 November 2026 on the contradictions mended, decision (8) of the roadmap entry of 5 November 2026 on the sorting into the milestones: the guard reads the record through bin/devloop-install-record --unattended before the conditions and blocks where it does not say yes, its line the first of the block, in the wording approved that day; the guard has no self-test, its cases stand in the step hooks on every system of .github/workflows/stock-take.yml and in the bench of that entry, seven cases; in milestone 13 since that day, the group of the mode's question and set-up with the start conditions and the mark; Should changed 5 November 2026, the roadmap entry of 5 November 2026 on the six contradictions settled: the guard has no self-test, its cases stand in the step and in the bench
 
 ### setup-checks counts the fields of the mode question at thirteen lines, which assumes the visibility answered and says nothing of the field with the command and the message in it
 - Wrong: `skills/setup-checks/SKILL.md` under "Step 8 — Offer the unattended mode" says "At 80 columns, on macOS and with a private repository, these fields fill thirteen lines, inside the bound", and its paragraph on reading whether the repository is public says that where no answer came the command and the message stand in the question field under the line on the cost, which the count does not carry
-- Should: the count of thirteen lines holds where the visibility answered; where the command and the message of a visibility that did not answer stand in the field, the fields may pass the bound and the question goes as text at the end of the turn: the rule of the person of 17 October 2026 under "Where the text devloop owes the person stands" in docs/skill-conventions.md
+- Should: the count of thirteen lines holds where the visibility answered; where the command and the message of a visibility that did not answer stand in the field, the fields may pass the bound and the question goes as text at the end of the turn: the rule under "Where the text devloop owes the person stands" in docs/skill-conventions.md
 - Found: The loaded texts lose their history, reasons move to docs/rationale.md.
 - Fix: `skills/setup-checks/SKILL.md` "answered, these fields fill thirteen lines, inside the bound the output style"
 - Status: Built, never walked
-- Note: found 1 November 2026 by the order on the history of the loaded texts, section 19 of its report; an inner contradiction of the loaded texts, the two places read again at 606cdab on 2 November 2026 and both standing; built 5 November 2026, version 0.177.0, the roadmap entry of 5 November 2026 on the contradictions mended: the count qualified and the way of the output style named for the other case; in milestone 13 since that day, the group of the mode's question and set-up with the start conditions and the mark
 
 ### plan-work says of the install record only that the build decides and names today's record for conditions 6 and 7 at a blocked mark
 - Wrong: `skills/plan-work/SKILL.md` under "Stage 1 — Sharpen the idea" says the planning "says of the record only that the build decides", and the same stage says of a mark the guard blocks on conditions 6 and 7 that the run tells them which condition failed and why, naming the record as it stands today
-- Should: both places hold, each in its moment: the planning says of the record, in its rounds and in the spec, up to the mark, only that the build decides, and the refusal at a mark the hook blocks on condition 6 or 7 says, in the sentence of build-work for conditions 6 and 7, also that they said no to it, since whoever hears that the run without them does not start hears why: decided by the person on 5 November 2026, the roadmap entry of 5 November 2026 on the six contradictions settled
+- Should: both places hold, each in its moment: the planning says of the record, in its rounds and in the spec, up to the mark, only that the build decides, and the refusal at a mark the hook blocks on condition 6 or 7 says, in the sentence of build-work for conditions 6 and 7, also that they said no to it, since whoever hears that the run without them does not start hears why
 - Found: The loaded texts lose their history, reasons move to docs/rationale.md.
 - Fix: `skills/plan-work/SKILL.md` "questions, and with it, where the record says no, that they said no to it,"
 - Status: Built, never walked
-- Note: found 1 November 2026 by the order on the history of the loaded texts, section 17 of its report; an inner contradiction of the loaded texts, the two places read again at 606cdab on 2 November 2026 and both standing; built 5 November 2026, version 0.178.0, the roadmap entry of 5 November 2026 on the six contradictions settled, decided by the person that day: Stage 1 scopes its rule to the rounds and the spec up to the mark and names the refusal at the blocked mark as the one place that names today's answer; in milestone 13 since that day, the group of the mode's question and set-up with the start conditions and the mark
 
 ### setup-checks step 8 writes nothing where GitHub offers no protection before the question and writes a record saying no where the protection is refused when it is set
 - Wrong: `skills/setup-checks/SKILL.md` under "Step 8 — Offer the unattended mode" says that where GitHub offers no protection at the reading before the question "nothing is written", and in its paragraph on the record says `unattended-mode` is `no` with the reason "that the platform refused the protection" where it is refused when it is set
@@ -2088,11 +1984,10 @@ their section.
 - Found: The loaded texts lose their history, reasons move to docs/rationale.md.
 - Fix: `skills/setup-checks/SKILL.md` "written since no answer of theirs was given"
 - Status: Built, never walked
-- Note: found 1 November 2026 by the order on the history of the loaded texts, section 19 of its report; an inner contradiction of the loaded texts, the two places read again at 606cdab on 2 November 2026 and both standing; closed 5 November 2026 as corrected in the document, the two sentences naming their cases and a run doing the same before and after, the roadmap entry of 5 November 2026 on the six contradictions settled; decided on 6 November 2026 by the person, the roadmap entry of 6 November 2026 on the language asked first: built and never walked, since that a run did the same before and after is not free of doubt, "offers no protection" at the reading before the question and "refused the protection" in the paragraph on the record describing the same event in ordinary words, so that a run could write unattended-mode: no at the HTTP 403 before the question; the Fix names the line of the repair, the proof of the closing until then; in milestone 13 since that day, the group of the mode's question and set-up with the start conditions and the mark; decided on 6 November 2026 by the person, the roadmap entry of 6 November 2026 on the language signals: the closing run of milestone 13 brings the second case about, a second GitHub account invited as a collaborator with write access and without admin rights on a public repository of the person's personal account, running setup-checks to the end of step 8 and answering yes, since a collaborator may push and merge while allowing auto-merge for the repository is the owner's and the reading before the question needs no special rights, so the question comes and on the yes the switch of auto-merge is refused or reads back false, the record saying no with that reading as its reason; docs/plan.md names the run under Ends with of milestone 13, the second account a condition the person establishes; not chosen: the block split in two with the form Built, never walked, cannot be forced on the second, which would claim a case that can be brought about cannot
 
-### whether hooks/stop-checks.sh should read the mark of the mode with nobody there is not decided
-- Wrong: `hooks/stop-checks.sh` does not read the mark `.claude/unattended.local`, which `hooks/permission-request-unattended.sh` and `hooks/pre-tool-use-mark-guard.sh` read, so at its limit it gives the same message with nobody there as with the person there, the one that hands the problem to a person. Whether it should read the mark, and whether the turn-end message should then differ by mode or stay one message the run reads differently, is not decided: the question stands in `docs/roadmap-archive-1.md` under "Two questions this did not decide", and `docs/skill-conventions.md` under "The run lays down a mark for itself" says only that `stop-checks.sh` does not read it.
-- Should: the person decides whether the hook reads the mark. Until then the hook gives one message, and every skill on a path that can run with nobody there says what that message means there, as the paragraph of `docs/skill-conventions.md` on a hook that says "hand this to a person" asks.
+### hooks/stop-checks.sh does not read the mark of the mode with nobody there and tells such a run to wait for a person
+- Wrong: `hooks/stop-checks.sh` discards its input and does not read the mark `.claude/unattended.local`, which `hooks/permission-request-unattended.sh` and `hooks/pre-tool-use-mark-guard.sh` read, so at its limit it tells a run with nobody there, as it tells one with the person there, to hand the problem to a person and wait for them; of the six skills that insert `shared/mark.md`, only `skills/build-work/SKILL.md` says what that message means with nobody there.
+- Should: `hooks/stop-checks.sh` reads the mark as `hooks/permission-request-unattended.sh` reads it, its third line held against the session of the hook's input; at its limit it gives a run with nobody there a message that does not tell it to wait for a person and says what it does instead, in the build and before it, as the message of `hooks/permission-request-unattended.sh` says it, and a session with the person there the message that hands the problem over; cases of the job "hooks on every system" in `.github/workflows/stock-take.yml` bring about both messages, and `skills/build-work/SKILL.md` under "When the turn-end hook hands the problem over" and `docs/skill-conventions.md` in its paragraph on a hook that says "hand this to a person" and in "The run lays down a mark for itself" say that the hook reads the mark; reason: a run with nobody there that follows the message waits in the middle of a task that still looks like it is running, and a limit enforced from outside holds where a rule the run keeps does not.
 - Found: #275
 - Fix: none
 - Status: Recorded, not built
