@@ -1356,8 +1356,8 @@ hands the subagent the paths of the control documents and never tells it to
 read the rules; `review-changes` is told to read the file first and makes it
 the source of the standards lens. So a rule takes effect through the next
 review, which reads a breach of a written rule instead of judging the same
-thing again. Whether the build should read it is open, a block of
-`docs/defects.md`.
+thing again. That the build is not told to read it is decided, under
+"Decisions taken against" in `docs/roadmap.md`.
 
 **`record-lessons` stays locked.** Lifted, its description would sit in every
 session's context for the sake of one call, and the listing of skills has a

@@ -162,8 +162,8 @@ the ones with a plausible answer:
   someone who lays five screens side by side. What the file fixes: the colours
   and what each is for, the type sizes, the spacing steps, the corner radii, a
   primary button against a secondary one, how a field shows an error, what an
-  empty state looks like. The build subagent then reads it the way it reads
-  `standards.md`.
+  empty state looks like. Its path goes to the build subagent as that of
+  `standards.md` does.
 
   The reason to want this is not tidiness, it is that it turns an unmeasurable
   question into a measurable one. No check can answer "does this look right". A
@@ -16154,9 +16154,9 @@ and for the proofs of closings.
 
 ## Decisions taken against
 
-Each of these was examined against a real run, rejected for a reason, and is
-listed so it does not get rediscovered and proposed again as if new. Reopen any
-of them if the reason stops holding — the reason is the point, not the verdict.
+Each of these was rejected for a reason and is listed so it does not get
+rediscovered and proposed again as if new. Reopen any of them if the reason
+stops holding — the reason is the point, not the verdict.
 
 - **Fetching design references from galleries.** Search Dribbble, Mobbin and
   similar sites for admired app designs and offer them as the design proposal.

@@ -2938,11 +2938,11 @@ and what each is for, the type sizes, the spacing steps, the corner radii, a
 primary button against a secondary one, how a field shows an error, what an
 empty state looks like — read out of an existing stylesheet at setup where
 there is one, otherwise written at the first task that draws anything, from the
-variant the person chose; the build subagent reads it as it reads
-`standards.md`. **The check**: a target in an existing check class, not a tenth
-class, that goes red on a raw value where a recorded name should stand. The
-sixth file moves every place that counts five: `README.md`, `setup-project` in
-three places, and the pointer block it writes into `CLAUDE.md`. Design
+variant the person chose; its path goes to the build subagent as that of
+`standards.md` does. **The check**: a target in an existing check class, not a
+tenth class, that goes red on a raw value where a recorded name should stand.
+The sixth file moves every place that counts five: `README.md`, `setup-project`
+in three places, and the pointer block it writes into `CLAUDE.md`. Design
 galleries stay out, by the roadmap's "Decisions taken against".
 
 Ends on the interface bench from milestone 4: the file read out of its
