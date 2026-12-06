@@ -162,8 +162,8 @@ the ones with a plausible answer:
   someone who lays five screens side by side. What the file fixes: the colours
   and what each is for, the type sizes, the spacing steps, the corner radii, a
   primary button against a secondary one, how a field shows an error, what an
-  empty state looks like. The build subagent then reads it the way it reads
-  `standards.md`.
+  empty state looks like. Its path goes to the build subagent as that of
+  `standards.md` does.
 
   The reason to want this is not tidiness, it is that it turns an unmeasurable
   question into a measurable one. No check can answer "does this look right". A
@@ -16154,9 +16154,9 @@ and for the proofs of closings.
 
 ## Decisions taken against
 
-Each of these was examined against a real run, rejected for a reason, and is
-listed so it does not get rediscovered and proposed again as if new. Reopen any
-of them if the reason stops holding — the reason is the point, not the verdict.
+Each of these was rejected for a reason and is listed so it does not get
+rediscovered and proposed again as if new. Reopen any of them if the reason
+stops holding — the reason is the point, not the verdict.
 
 - **Fetching design references from galleries.** Search Dribbble, Mobbin and
   similar sites for admired app designs and offer them as the design proposal.
@@ -16491,6 +16491,24 @@ of them if the reason stops holding — the reason is the point, not the verdict
   of it blocks no merge. Reopen if the check can be held to the readings a
   pull request itself adds or changes — a condition derived from the reason,
   the decision naming none.
+- **A limit on passes over the check chain inside one task.** A number of
+  whole runs of the chain after which a build stops, meant for a run whose
+  chain fails with a different picture on every pass while the task's cut is
+  wrong underneath. Rejected because a number the run counts against itself is
+  an instruction and not an enforcement, and a limit that reads like a
+  safeguard without being one is worse than none: whoever reads it takes the
+  case for covered and stops looking for what would catch it.
+  `hooks/stop-checks.sh` catches a run going round in circles on the same
+  failing classes and resets its count when the classes change. Reopen if a
+  run meets the case of a failure that moves on every pass: it has met none.
+- **Telling the build subagent to read the project's rules.** Step 3 of
+  `build-work` hands the subagent the paths of the control documents,
+  `docs/agents/standards.md` among them, and no line tells it to read the
+  rules; `review-changes` reads the file first and carries its rules as the
+  standards lens. Rejected because the subagent that builds works under the
+  greatest pressure on its context, and a breach the review finds costs one
+  round, which is seen and bounded. Reopen if a measurement on a project that
+  carries a rule shows that round costing more than the reading would.
 
 ## Names that were rejected
 

@@ -827,7 +827,7 @@ boundary, two runs delivered it to the person as an assurance the guard does
 not hold. Where a runtime is genuinely needed, that moment has a person in it:
 the stack is chosen with them, in Stage 1 once milestone 8 puts it there and by
 nothing before that, and a task that turns out to need a language the spec did
-not choose is a task not buildable as cut, the fifth case under "With nobody
+not choose is a task not buildable as cut, the eighth case under "With nobody
 there" in `build-work`. What it costs: a check tool that needs a second runtime
 falls to the person, unless a route without one exists — `brew` where the tool
 has a formula — and `setup-checks` step 3 has to say so; and the stage where
@@ -1356,8 +1356,8 @@ hands the subagent the paths of the control documents and never tells it to
 read the rules; `review-changes` is told to read the file first and makes it
 the source of the standards lens. So a rule takes effect through the next
 review, which reads a breach of a written rule instead of judging the same
-thing again. Whether the build should read it is open, a block of
-`docs/defects.md`.
+thing again. That the build is not told to read it is decided, under
+"Decisions taken against" in `docs/roadmap.md`.
 
 **`record-lessons` stays locked.** Lifted, its description would sit in every
 session's context for the sake of one call, and the listing of skills has a
