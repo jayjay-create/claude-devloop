@@ -16501,6 +16501,14 @@ of them if the reason stops holding — the reason is the point, not the verdict
   `hooks/stop-checks.sh` catches a run going round in circles on the same
   failing classes and resets its count when the classes change. Reopen if a
   run meets the case of a failure that moves on every pass: it has met none.
+- **Telling the build subagent to read the project's rules.** Step 3 of
+  `build-work` hands the subagent the paths of the control documents,
+  `docs/agents/standards.md` among them, and no line tells it to read the
+  rules; `review-changes` reads the file first and carries its rules as the
+  standards lens. Rejected because the subagent that builds works under the
+  greatest pressure on its context, and a breach the review finds costs one
+  round, which is seen and bounded. Reopen if a measurement on a project that
+  carries a rule shows that round costing more than the reading would.
 
 ## Names that were rejected
 

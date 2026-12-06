@@ -1072,17 +1072,17 @@ their section.
 
 ### a design question that first appears in the build has no route to build-prototype, its one call site being untangle-idea
 - Wrong: a design question that first appears in the build has no route to `build-prototype`, the skill built to settle a design question with something throwaway: `build-work` names it nowhere, and its call sites are `untangle-idea` and Stage 1 of `plan-work`
-- Should: not stated
+- Should: a choice a task rests on that the spec did not make, one that needs something built or looked at to settle included, goes back to the spec with the person there as with nobody there: the task is not buildable as cut, as `skills/build-work/SKILL.md` says for the eighth case under "With nobody there", and `plan-work` settles the choice, with `build-prototype` where settling it needs something built or looked at; `build-work` offers no throwaway of its own; reason: design choices are taken in one place, the planning, where the route to a throwaway stands.
 - Found: A design question was put in the build stage, measured on 13 September 2026 in `devloop-test-o` on issue 51.
 - Fix: none
 - Status: Recorded, not built
 
 ### the orchestrating run's first write went to main and only the branch guard's block got the branch cut
 - Wrong: the orchestrating run's first write went to `main` and `hooks/pre-tool-use-branch-guard.sh` blocked it, the branch being cut only after that: the instruction the guard enforced, "Cuts a branch from the current main branch", stands in `build-work` step 3 as the first thing the build subagent does, and nothing before the guard had the branch cut
-- Should: not stated
+- Should: the run that orchestrates writes nothing of a task on the main branch: it hands the task to the build subagent, which cuts a branch from the current main branch before its first write, as step 3 of `skills/build-work/SKILL.md` gives it; the branch guard's block is the safeguard and not the way the branch is cut.
 - Found: The unattended run put the landing question to the user, measured on 13 September 2026 in `devloop-test-o`.
-- Fix: not determined
-- Status: Undetermined
+- Fix: `skills/build-work/SKILL.md` "Hand the task to a subagent with a fresh context"
+- Status: Built, never walked
 
 ### start-work's Unattended section is a trailing description and not a step, against the rule that a section reads as description
 - Wrong: `start-work`'s section "## Unattended" was a trailing description and not a step: it stood as the last section of the body, behind the numbered steps, against the rule of `docs/skill-conventions.md`, "A section reads as description; a numbered step reads as an instruction."
@@ -1116,13 +1116,6 @@ their section.
 - Wrong: the tautological test, a test whose expected value is computed the way the code computes it, so that it passes by construction and can never contradict the code, is named nowhere in the set: the sites about a check that cannot fail, in `cut-into-tasks`, `build-work` and `review-changes`, do not name the mechanism; reported from one run as found by the test reading without standing in any list, and not otherwise backed
 - Should: `review-changes` names the mechanism, under its Spec lens, where it speaks of tests that pass whatever the code does, or in a criteria list of its Test quality lens
 - Found: Matt Pocock's skill set read in full against this one on 14 September 2026, and it divides into three defects he names that this set has, one he names that it does not, seven mechanisms of his missing at named sites here, and four places where this set is further on.
-- Fix: none
-- Status: Recorded, not built
-
-### three places say the build subagent reads standards.md against the agreement that the review carries the standards, and no line instructs the reading
-- Wrong: whether the build subagent reads the project's rules is not decided, and four places disagree about it: three say it reads them, among them the row of `settle-the-look` under "Named, not built as skills" in `docs/roadmap.md`, "The build subagent then reads it the way it reads `standards.md`", and `docs/plan.md`, which rests the look file on that precedent; against them stands the agreement that the review agent carries the standards and not the build agent, because the build agent is under the greatest context pressure; step 3 of `build-work` hands the subagent the paths of the control documents, and no line tells it to read the rules
-- Should: not stated
-- Found: Whether the build subagent reads the project's rules is not decided, and four places disagree about it, read on 27 September 2026.
 - Fix: none
 - Status: Recorded, not built
 
@@ -1357,13 +1350,6 @@ their section.
 - Fix: `skills/setup-checks/SKILL.md` "is in the way — for instance a runtime the tool would need"
 - Status: Built, never walked, cannot be forced: decided in `docs/roadmap-archive-1.md` at "cannot be forced and do not hold the milestone up".
 
-### a fetch and the wait on the checks relied on the time limit of a call ending a command, which Claude Code does not end but moves to the background, no program bounding a command on a stock macOS
-- Wrong: a fetch and the wait on the checks relied on the time limit of a call ending a command that does not come back, where the changelog of Claude Code says such a command is not ended but moved to the background and runs on there, so that a run repeating it would start a second one beside the first; and no program bounded a command on a stock macOS, where neither `timeout` nor `gtimeout` stands
-- Should: no skill relies on the time limit of a call ending a command; where a skill bounds a command — the fetch in `shared/fetch-three-times.md` and the wait on the checks in `build-work` step 6 — the command runs under `bin/devloop-bounded` with a bound that keeps the whole call under that limit; the program needs no GNU tool, passes the command's output, input and exit code through, ends with the command at once where it ends before the bound and, where it has not ended after the seconds given, ends it with everything it started, writes one line to stderr, `no answer within SECONDS seconds: COMMAND ARGUMENT ...`, and exits 124
-- Found: The consistency audit of 7 October 2026 before the handover, ordered on 6 October 2026, read against the entry beside it: the entry of 5 October 2026 with its eight addenda held against itself, its records and the code at `03c78af`, three statements of it corrected in place, five notes of the table corrected, four findings, and the five things the order settled, three built and two recorded; 7 October 2026, version 0.130.0.
-- Fix: `bin/devloop-bounded` "echo "no answer within $secs seconds: $*" >&2"
-- Status: Built, never walked
-
 ### shared/fetch-three-times.md said that a fetch that does not come back ends on the harness time limit and that the attempts still owed are made one at a time, where Claude Code moves the command to the background and a repeat would start a second fetch beside it
 - Wrong: `shared/fetch-three-times.md` said that a fetch that does not come back ends on the time limit of the harness with no message of git's, which is named in the message's place, and that the attempts still owed, three less those the output shows made, are then made one at a time, `sleep 15; git fetch -q origin` each, until three have been made; by the changelog of Claude Code a command that reaches the limit of its call is not ended but moved to the background and runs on there, so that a run following the text would have started a second fetch beside the first
 - Should: `shared/fetch-three-times.md` runs each attempt of the fetch under `bin/devloop-bounded` with thirty seconds, the three in one chain with ten seconds between them, so that the whole call stays under the time limit of a call and no attempt is made beside one still running; an attempt the program ended is a failed attempt whose message is the program's line, `no answer within 30 seconds: git fetch -q origin`, at the halt too
@@ -1401,7 +1387,7 @@ their section.
 
 ### step 8 told the person the run goes on until nothing it raised against itself is still waiting, while build-work ends the run with a needs-human issue open
 - Wrong: step 8 of `setup-checks` told the person that the run goes on until nothing the run raised against itself is still waiting, while `build-work` ends the run with an issue labelled `needs-human` still open
-- Should: step 8 of `setup-checks` states the finish of the run to the person no more — neither that the run takes up the issues it raised against itself nor how the run ends is said in a field of the question or before its call — and `build-work` states the finish once, under "Unattended mode": an issue the run raised for a person to decide stays open when the run ends and is named at the finish, and the closing sentence is said once nothing is ready and nothing the run can take itself is waiting; reason: the wording approved for the question leaves the finish out, as `docs/rationale.md` holds under "## `skills/setup-checks/SKILL.md`", "### Step 8 — Offer the unattended mode"
+- Should: step 8 of `setup-checks` states the finish of the run to the person no more — neither that the run takes up the issues it raised against itself nor how the run ends is said in a field of the question or before its call — and `build-work` states the finish once, under "Unattended mode": the run ends where step 2 has nothing left to take, nothing ready in scope and no loose `raised-here` issue that clause 1 or clause 3 of step 2 would take now, as the paragraph "There is no ceiling on how many tasks this run may finish" says, and the finishing sentence is emitted only when that is completely and unambiguously true; an issue labelled `needs-human` that the run raised does not keep the run going, since an issue that blocks an open task is not loose and one labelled `needs-human` alone is left by step 2; it stays open when the run ends and is named in the last message among what the person has to decide or do, at the finishing sentence or at the stop that ended the run, as the text on the mark's deletion inserted there says under "The last message has two groups, and nothing outside them"; reason: the wording approved for the question leaves the finish out, as `docs/rationale.md` holds under "## `skills/setup-checks/SKILL.md`", "### Step 8 — Offer the unattended mode"
 - Found: Step 8 of `setup-checks`: a reading before the question, the question field by field, the rule for auto mode after its yes; a guard on the identity of a commit; milestone 12 in the plan; the findings of 9 October 2026; 9 October 2026, version 0.134.0.
 - Fix: `skills/setup-checks/SKILL.md` "Nor is it said that the run takes up the issues it raised against itself,"
 - Status: Built, never walked
