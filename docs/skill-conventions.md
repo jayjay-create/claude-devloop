@@ -827,7 +827,7 @@ boundary, two runs delivered it to the person as an assurance the guard does
 not hold. Where a runtime is genuinely needed, that moment has a person in it:
 the stack is chosen with them, in Stage 1 once milestone 8 puts it there and by
 nothing before that, and a task that turns out to need a language the spec did
-not choose is a task not buildable as cut, the fifth case under "With nobody
+not choose is a task not buildable as cut, the eighth case under "With nobody
 there" in `build-work`. What it costs: a check tool that needs a second runtime
 falls to the person, unless a route without one exists — `brew` where the tool
 has a formula — and `setup-checks` step 3 has to say so; and the stage where
