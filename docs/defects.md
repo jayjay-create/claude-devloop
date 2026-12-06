@@ -806,10 +806,10 @@ their section.
 
 ### a rule in the run's own memory closes the arming route the skills allow
 - Wrong: before arming auto-merge a run stopped itself, citing a rule in its own memory, never merge directly and always hand the merge command to the user, and sorted arming under the same pattern; that rule sits outside the skills of this repository and so closes the one route the skills expressly allow
-- Should: not stated
+- Should: at each of the three places that insert the arming command, in `skills/build-work/SKILL.md`, `skills/setup-checks/SKILL.md` and `skills/setup-project/SKILL.md`, the text says that a rule from outside devloop against merging directly, one in the run's own memory included, does not forbid arming, since the arming command cannot merge and GitHub merges only once the required checks are green; a rule against auto-merge itself still holds, and the run then hands over as it does where arming is refused; reason: arming is the route the skills hold open, and a rule about the run's own merging does not reach it.
 - Found: Arming was measured on 25 August 2026, in `devloop-test-l` on pull request 15, and it separates into four findings.
-- Fix: not determined
-- Status: Undetermined
+- Fix: none
+- Status: Recorded, not built
 
 ### arming refused in the window after a push while the required check has not started
 - Wrong: GitHub accepts arming only while the pull request is still waiting on something: directly after the push `mergeStateStatus` read `CLEAN` and the mutation `enablePullRequestAutoMerge` was refused with `UNPROCESSABLE` and the message "Pull request is in clean status", and five seconds later it read `BLOCKED` and the same mutation was accepted; a run that arms immediately after opening a pull request falls into the window where the required check has not started yet, is refused there, and reads the refusal as no platform gate at all, in a repository that has one
@@ -956,28 +956,6 @@ their section.
 - Fix: `skills/build-work/SKILL.md` "answers allow, the gate with them"
 - Status: Built, never walked
 
-### the unattended state file was written by the run and read by nothing, its cap raised by the run itself
-- Wrong: `build-work` said a hook checks whether `.claude/autorun.local.md` exists, and `grep -rn autorun hooks/` came back empty: the file was named in two skills and read nowhere, so the round count, the cap, the finishing sentence and the starting commit were written to a file whose only reader was the run that wrote it, and a run kept it across three tasks and raised its own cap from four to six in the same write, unchecked
-- Should: nothing writes or reads `.claude/autorun.local.md`, and the starting commit stands in the mark; a `.claude/autorun.local.md` lying about is stale and not an instruction: the run deletes it and takes the scope from the conversation, and that it was deleted is not said
-- Found: The unattended state file had no reader, and it is gone. Built.
-- Fix: `skills/build-work/SKILL.md` "`.claude/autorun.local.md` lying about is stale, not an instruction"
-- Status: Built, never walked
-
-### a ceiling on the number of tasks stopped an unattended run for no reason to do with the work
-- Wrong: `--max-iterations` capped how many tasks a run with nobody there might finish, a cost ceiling in the place of a quality one: a run that stops after four tasks with everything going well has interrupted for no reason to do with the work
-- Should: there is no ceiling on how many tasks a run with nobody there may finish: what ends it is that step 2 has nothing left to take, nothing ready in scope and no loose `raised-here` issue that clause 1 or clause 3 would take now
-- Found: A ceiling on tasks removed; the ceiling meant to replace it written and taken out again. Half built.
-- Fix: `skills/build-work/SKILL.md` "**There is no ceiling on how many tasks this run may finish.**"
-- Status: Built, never walked
-
-### five passes over the chain with a different failure picture each time and the cut wrong underneath are covered by nothing
-- Wrong: five passes over the check chain with a different failure picture each time, each one plausible on its own and the task's cut wrong underneath all of them, are covered by nothing: `hooks/stop-checks.sh` counts turn-ends whose set of failing classes has not changed and resets the count whenever the failure changes, so a run whose failure moves every time never reaches three
-- Should: not stated
-- Found: A ceiling on tasks removed; the ceiling meant to replace it written and taken out again. Half built.
-- Fix: none
-- Status: Recorded, not built
-- Trigger: `docs/roadmap-archive-1.md` "over the chain with a different failure picture each time — each one plausible"
-
 ### the turn-end hook hands the problem to a person and unattended there is none, a halt that looks like running
 - Wrong: at three turn-ends with the same classes failing `hooks/stop-checks.sh` writes the failures out and asks for them to be handed over, ending "Then wait for them."; with nobody there that is a standstill, a halt in the middle of a task that still looks like it is running, and the likeliest halt the mode has, since it fires on the ordinary case of a task that will not go green
 - Should: the difference is drawn in the text of `build-work`, under "When the turn-end hook hands the problem over": with the user there the hook's message is the answer, and the problem is handed over in the form it asks for; with nobody there the run does not wait for a person: it raises an issue saying the task is not buildable as cut, carrying the failing classes and their output and whatever the hook asked to have handed over, labels it `raised-here` and `needs-human`, records it as a blocker of the task, puts the task down and goes back to step 2, and the last message names the issue
@@ -1009,180 +987,158 @@ their section.
 - Cost: `docs/roadmap-archive-1.md` "A fix costs one sentence in the proof step. Recorded, not built."
 
 ### no question at the end of Stage 1 asked how this piece of work should run
-- Wrong: not stated
-- Should: not stated
+- Wrong: planning was fenced out of the unattended mode by one sentence in `start-work` and in `README.md`, "Planning is never unattended: the design choice and the task cut are the two decisions that belong to the human", and no question at the end of Stage 1 of `plan-work` asked how this piece of work should run: alone from there, alone up to the plan, or with the user
+- Should: at the end of Stage 1 `plan-work` asks once how this piece of work should run from here, in a widget call that carries this question and no other, with three answers and no recommendation: everything built without the user, the plan made without them and a stop before the first build, or everything put to them; it asks only where the unattended mode is set up in this repository and the idea stands
 - Found: Planning is fenced out of the unattended mode by one sentence, and three places already decide the other way, read on 11 September 2026.
 - Fix: `skills/plan-work/SKILL.md` "**Then ask once, in a widget call that carries this question and no other, how"
 - Status: Built, never walked
-- Note: three answers, one message, no recommendation, asked only where the mode is accepted and the idea stands; the call carrying this question and no other since 3 October 2026, version 0.126.0, in place of a message of its own
 
 ### the question per piece of work and the permission per repository at setup-checks step 8 were not told apart
-- Wrong: not stated
-- Should: not stated
+- Wrong: the question at the end of Stage 1, a choice for one piece of work, and the offer of the unattended mode at `setup-checks` step 8, a permission for the repository, were not told apart in the text: left unrelated, the same thing is decided in two places
+- Should: `setup-checks` step 8 says that its question decides whether work in this project may run alone at all, a permission for this repository, which each piece of work is asked separately whether to use, at the end of its sharpening, `--auto` being that answer given up front; the wording with the costs and the advice against a yes on a first project stays with the permission and is not repeated in the choice
 - Found: Planning is fenced out of the unattended mode by one sentence, and three places already decide the other way, read on 11 September 2026.
 - Fix: `skills/setup-checks/SKILL.md` "in this project may run alone at all — a permission for this repository,"
 - Status: Built, never walked
-- Note: evidence re-anchored 9 October 2026, version 0.134.0, the line replaced by the order of that day; evidence re-anchored 17 October 2026, version 0.142.0, the line replaced by the order of that day
 
 ### the five preconditions of the unattended mode were read at the build only, after the user had been asked
-- Wrong: not stated
-- Should: not stated
+- Wrong: the preconditions of the unattended mode were read at the build only, after the user had been asked: the user was asked whether the work should go on alone, and it emerged afterwards that the repository does not allow it at all
+- Should: `plan-work` reads six of the seven preconditions of the unattended mode before it asks how the work should run, so that the question is not put and then found to have had one answer all along, and `build-work` reads all seven at the build; the third, no task in range blocked by anything outside it, stays at the build, since it cannot be read before a cut exists
 - Found: Planning is fenced out of the unattended mode by one sentence, and three places already decide the other way, read on 11 September 2026.
 - Fix: `skills/plan-work/SKILL.md` "read six of the seven preconditions of the unattended mode"
 - Status: Built, never walked
-- Note: four at the question and all five at the build from 11 September 2026, six of the seven at the question and all seven at the build since 5 October 2026, and both places say why; the note said four and five until 7 October 2026, corrected by the consistency audit of that day
 
 ### no order held for a question left unanswered unattended
-- Wrong: not stated
-- Should: not stated
+- Wrong: no order held for a question that the asking test lets through and that is left unanswered with nobody there: nothing said what the planning does with it
+- Should: with nobody there a question the asking test lets through goes through this order in `plan-work` and stops at the first step that applies: take the less committing option and record it in the spec as taken without an answer; where no option is less committing, cut the part that hangs on the question out of the scope, file the question as an issue of its own and plan the rest, only where the rest is still a result on its own; only where neither holds, record the question in the spec as undecided and plan on it; and `build-work` says why a build does not follow that order
 - Found: Planning is fenced out of the unattended mode by one sentence, and three places already decide the other way, read on 11 September 2026.
 - Fix: `skills/plan-work/SKILL.md` "Take the less committing option and record it"
 - Status: Built, never walked
-- Note: in plan-work under With nobody there, and build-work says why a build does not follow that order
 
 ### no mark on disk said which mode a run is in and how far it may go
-- Wrong: not stated
-- Should: not stated
+- Wrong: an unattended run put the landing question to the user: what the run knew its mode by at the point of landing was a word from the beginning of the session, a difference drawn in the text that does not carry that far, and no mark on disk said which mode a run is in and how far it may go
+- Should: which mode a run is in is read off a file and not off a word from earlier in the session: the mark `.claude/unattended.local`, written by the stage that steps out of the flow, with this run's main-branch commit on its first line, how far the run may go on its second, `build` or `plan`, and the session that wrote it on its third; it is read at every fork and deleted at every exit
 - Found: The unattended run put the landing question to the user, measured on 13 September 2026 in `devloop-test-o`.
 - Fix: `shared/mark.md` "that steps out of the flow writes it: this run's main-branch commit on its"
 - Status: Built, never walked
-- Note: named in the entry on the landing question and built inside the repair of the planning fence, where the record stood until order 8. Written where the run steps out of the flow, read at every fork, deleted at every exit. The eleven gaps of the walkthrough of 14 September 2026 are gaps of this design, answered in the same build, except the one on start-work's Unattended section, which is a thing of its own
 
 ### precondition 4 of the unattended mode, the tool classes approved, cannot be read from anything in the tree
-- Wrong: not stated
-- Should: not stated
+- Wrong: precondition 4 of the unattended mode, "The tool classes the run needs are already approved", was asserted at the question and at the build alike and could not be read: nothing in the tree reads the permissions file, and `setup-project` records that writing it is refused
+- Should: condition 4 of the unattended mode names no tool classes: it is that Claude Code runs in auto mode, read by running `bin/devloop-permission-mode` once, with the statement of `hooks/pre-tool-use-mark-guard.sh` beside its result; `auto` holds and every other mode fails, `dontAsk` and `bypassPermissions` included
 - Found: Planning is fenced out of the unattended mode by one sentence, and three places already decide the other way, read on 11 September 2026.
 - Fix: `skills/build-work/SKILL.md` "4. Claude Code runs in auto mode. Read it by running"
 - Status: Built, never walked
-- Note: mended 9 October 2026, version 0.133.0, decision 6: condition 4 reads the permission mode through bin/devloop-permission-mode and the statement of hooks/pre-tool-use-mark-guard.sh beside its result, and no tool classes
 
 ### after arming, the run read the state once, promised to report back and ended its answer, four times
-- Wrong: not stated
-- Should: not stated
+- Wrong: after arming auto-merge a run queried the state once, `state OPEN`, `mergedAt null`, said it would report back once the merge had landed, and ended its answer, four times; nothing wakes a run, so it stood there until the user wrote, while the platform merged each pull request between forty-five seconds and two minutes later; `build-work` said to check once whether it landed and not to poll in a loop
+- Should: with nobody there the wait happens in the same answer as the arming: `build-work` step 6 blocks on the checks with `gh pr checks <number> --watch --interval 60` and then reads the merge off the platform, `state MERGED` with a `mergedAt`, before anything depends on it; with the user there the single reading and the offer of the next step stay
 - Found: A run stopped four times after arming auto-merge, each time on a sentence it wrote itself, and every file that does say what follows arming says something that cannot wait.
 - Fix: `skills/build-work/SKILL.md` "gh pr checks <number> --watch --interval 60"
 - Status: Built, never walked
-- Note: built 13 September 2026: unattended the wait happens in the same answer and the merge is read off the platform, attended the single reading and the offer stay. Unmeasured: whether Duration predicts the platform and whether the failure signature is stable
 
 ### setup-checks and setup-project said to check the git log right after arming, when the platform has not merged yet
-- Wrong: not stated
-- Should: not stated
+- Wrong: `setup-checks` and `setup-project` said to arm and then check `git log` "that it actually arrived — a report of success is not evidence": immediately after arming the git log cannot carry the merge, because the platform has not merged yet, so the sentence was right about what counts as evidence and wrong about when the evidence exists
+- Should: `setup-checks` and `setup-project` say that the git log immediately after arming is not evidence either, and prove the merge where it happens, `gh pr view --json state,mergedAt`, `MERGED` with a time in it, before anything stands on it
 - Found: A run stopped four times after arming auto-merge, each time on a sentence it wrote itself, and every file that does say what follows arming says something that cannot wait.
 - Fix: `skills/setup-checks/SKILL.md` "A report of success is not evidence, and the git log immediately after arming is"
 - Status: Built, never walked
-- Note: both say now that the git log immediately after arming is not evidence either and read the merge off the platform
 
 ### the arming command stands byte-identical in five places with no check holding them together
-- Wrong: not stated
-- Should: not stated
+- Wrong: the arming command stood byte-identical in five places, in `setup-project`, `build-work`, `setup-checks`, `hooks/pre-tool-use-merge-guard.sh` and `docs/skill-conventions.md`, and no check before a handover held them together, so that a repair made at three sites leaves two standing and nothing says a word
+- Should: the arming command stands once, in `shared/arming-command.md`, which the three skills insert, and checks of `scripts/devloop-handover-checks` compare the copies in `hooks/pre-tool-use-merge-guard.sh` and in `docs/skill-conventions.md` with it
 - Found: A run stopped four times after arming auto-merge, each time on a sentence it wrote itself, and every file that does say what follows arming says something that cannot wait.
 - Fix: `shared/arming-command.md` "${CLAUDE_PLUGIN_ROOT}/bin/devloop-arm <number>"
 - Status: Built, never walked
-- Note: the one part of the entry left unbuilt on 13 September 2026; answered 18 September 2026 in ca0ff3a, shown by the entry of that date: the command stands once in shared/arming-command.md, inserted into three skills, and two checks under Before a handover, run these compare the copies in the merge guard and in docs/skill-conventions.md with it; since 17 October 2026 the copies are of the one call of bin/devloop-arm
 
 ### the local turn-end threshold cannot count a check that fails on the platform, a wait inside one answer needs a count of its own
-- Wrong: not stated
-- Should: not stated
+- Wrong: the threshold of `hooks/stop-checks.sh`, three identical failure pictures, cannot count a check that fails on the platform: `$FAILED` is built only from running `$RUNNER "$target"` locally over the blocking rows of `docs/agents/checks.md`, so a failure that exists only on the platform never enters the signature, and the count rises once per `Stop` event, so a loop that runs inside a single answer reaches a `Stop` once; a wait that loops inside one answer needs a count of its own
+- Should: the wait after arming in `build-work` step 6 keeps a count of its own, in the answer and nowhere on disk: the signature is the failing checks' names and buckets, read with `gh pr checks --json name,bucket`; a red check whose signature differs from the last round goes into the next round, and three rounds on the same signature is standstill, which ends the run with a finding, the pull request left open and armed
 - Found: A run stopped four times after arming auto-merge, each time on a sentence it wrote itself, and every file that does say what follows arming says something that cannot wait.
 - Fix: `skills/build-work/SKILL.md` "Three rounds on the same signature is standstill"
 - Status: Built, never walked
-- Note: the count lives in the answer and nowhere on disk, the signature is the failing checks' names and buckets
 
 ### the one-line arming mutation with -F failed with unexpected end of JSON input
-- Wrong: not stated
-- Should: not stated
+- Wrong: the arming mutation in its one-line form, the id passed with `-F`, failed with `unexpected end of JSON input`, and the two-step form with the id fetched first went through; seen in one run and not measured again
+- Should: `bin/devloop-arm` reads the id of the pull request in a step of its own and passes it to the mutation with `-f` and not `-F`; no skill, hook or shared text carries a copy of the mutation, and each place that arms calls the program
 - Found: A run stopped four times after arming auto-merge, each time on a sentence it wrote itself, and every file that does say what follows arming says something that cannot wait.
 - Fix: `bin/devloop-arm` "ghb api graphql -f query="$MUTATION" -f id="$PR_ID""
 - Status: Built, never walked
-- Note: taken from the run of 13 September 2026 and not re-measured, the change to all five copies; since 17 October 2026 inside bin/devloop-arm, which reads the id first and passes it with -f
 
 ### a loose issue opening with a design choice was built as a build order, attended, the asking test at How to ask not applied
-- Wrong: not stated
-- Should: not stated
+- Wrong: taking up a loose issue that opens with a design choice, a run laid out two ways to build it, a recorded reference output against a reference implementation in the test code, and waited for an answer, with the user there; both ways were reversible, so by the second half of the asking test in `shared/how-to-ask.md`, "Being wrong is expensive", which `build-work` carries under "How to ask", this was not a question at all, and the test was not applied
+- Should: a loose issue that opens with a design choice is not a build order: with the user there the choice is taken under the asking test and recorded, or the issue goes to planning and not into the build; `start-work` routes loose issues carrying `raised-here` to `build-work` and "Not to `plan-work`", so the second way needs a narrower door than sending the issue to planning, and which door is not decided
 - Found: A design question was put in the build stage, measured on 13 September 2026 in `devloop-test-o` on issue 51.
 - Fix: none
 - Status: Recorded, not built
-- Note: built in part 14 September 2026 in e09fa80, the unattended half being a thing of its own; the attended half and the planning route stay recorded. The second half of the Should collides with start-work routing raised-here issues to build-work and not to plan-work, and what narrower door there is stays open. Measured 13 September 2026 in devloop-test-o on issue 51, with the user there
 
 ### a question about the work itself inside a task with nobody there was a case no rule covered, the fourth case under With nobody there
-- Wrong: not stated
-- Should: not stated
+- Wrong: a question about the work itself that comes up inside a task with nobody there, a choice the task rests on that the spec did not make, was a case no rule of `build-work` under "With nobody there" covered
+- Should: under "With nobody there" `build-work` says that a question about the work itself that comes up inside a task and passes the asking test makes the task not buildable as cut: the issue carries the question and the options as far as they are seen, labelled `raised-here` and `needs-human` and recorded as a blocker, the task is put down, and step 2 takes the next; the planning stage's order of taking the less committing option does not apply
 - Found: A design question was put in the build stage, measured on 13 September 2026 in `devloop-test-o` on issue 51.
 - Fix: `skills/build-work/SKILL.md` "**A question about the work itself that comes up inside a task and passes the"
 - Status: Built, never walked
-- Note: the unattended half of the entry on the design question in the build stage, built 14 September 2026 in e09fa80: the issue carries the question and the options, labelled raised-here and needs-human, the task is put down and step 2 takes the next
 
 ### a design question that first appears in the build has no route to build-prototype, its one call site being untangle-idea
-- Wrong: not stated
+- Wrong: a design question that first appears in the build has no route to `build-prototype`, the skill built to settle a design question with something throwaway: `build-work` names it nowhere, and its call sites are `untangle-idea` and Stage 1 of `plan-work`
 - Should: not stated
 - Found: A design question was put in the build stage, measured on 13 September 2026 in `devloop-test-o` on issue 51.
 - Fix: none
 - Status: Recorded, not built
-- Note: grep -rn build-prototype skills/ found one call site on 13 September 2026, in untangle-idea; plan-work Stage 1 calls it since 14 September, and build-work still names it nowhere on 23 September 2026. The same void the first-half thing on a question needing someone to look in Stage 3 leaves open
 
 ### the orchestrating run's first write went to main and only the branch guard's block got the branch cut
-- Wrong: not stated
+- Wrong: the orchestrating run's first write went to `main` and `hooks/pre-tool-use-branch-guard.sh` blocked it, the branch being cut only after that: the instruction the guard enforced, "Cuts a branch from the current main branch", stands in `build-work` step 3 as the first thing the build subagent does, and nothing before the guard had the branch cut
 - Should: not stated
 - Found: The unattended run put the landing question to the user, measured on 13 September 2026 in `devloop-test-o`.
 - Fix: not determined
 - Status: Undetermined
-- Note: the guard did what it exists for; the finding is that nothing before the guard had the branch cut. The entry names no fix and says nothing about one, so the evidence stays empty
 
 ### start-work's Unattended section is a trailing description and not a step, against the rule that a section reads as description
-- Wrong: not stated
-- Should: not stated
+- Wrong: `start-work`'s section "## Unattended" was a trailing description and not a step: it stood as the last section of the body, behind the numbered steps, against the rule of `docs/skill-conventions.md`, "A section reads as description; a numbered step reads as an instruction."
+- Should: in `start-work` step 5 carries the instruction, at "`--auto` travels with that choice.": where the flag was typed, it is the word the stage reads, and the stage writes the mark that carries it further; the section "## Unattended" stays a section and says what the flag means
 - Found: The unattended run put the landing question to the user, measured on 13 September 2026 in `devloop-test-o`.
 - Fix: `skills/start-work/SKILL.md` "**`--auto` travels with that choice.** Where it was typed, it is the word the"
 - Status: Built, never walked
-- Note: built in part 14 September 2026 on task/unattended-planning: the section stays a section and step 5 carries the instruction; one of the eleven gaps of the walkthrough, the one that is a defect of the set as it stood
 
 ### the auto-mode classifier, a second model, blocked a check command three times, which none of the five preconditions can read and the workflow cannot pre-approve
-- Wrong: not stated
-- Should: not stated
+- Wrong: the classifier of auto mode, a second model that reads every command there, blocked a check command, `go test`, three times as "Irreversible Local Destruction": a judgement made at run time by a model the skills cannot see, over a command they cannot pre-approve, which none of the five preconditions of the unattended mode can read
+- Should: with nobody there the refusal of the classifier of auto mode is one of the refusals `build-work` names under "A guard's block, with nobody there" and goes the same way: no second attempt and no other way to the same result, and with a task in hand an issue raised and the next task taken; and `setup-checks` step 8, where the mode is offered, asks whether devloop may enter a rule into the person's `~/.claude/settings.json`, an entry of `autoMode.allow`, so that auto mode does not block installs in devloop projects by itself
 - Found: The first planning run alone, measured on 14 September 2026 in `devloop-test-o` — the first run on 0.100.0, six findings, and two places where the wording is the user's to settle before anything is built.
 - Fix: `skills/build-work/SKILL.md` "**A refusal is any of four things, and the four go the same way here**: a"
 - Status: Built, never walked
-- Note: recorded as the hardest limit of the mode; what the user can do, a narrow allow rule per check command, belongs at setup-checks step 8 and where the check commands are named as something to grant, which says neither narrow nor why. Measured 14 September 2026 in devloop-test-o with the user there, go test blocked three times as Irreversible Local Destruction; answered 9 October 2026, version 0.133.0, decision 1: the classifier's refusal with nobody there goes as a guard's block, an issue and the next task, no second attempt; the rule under autoMode.allow comes with decision 10
 
 ### build-work step 4 names the review skill bare and the run loaded code-review first, twice
-- Wrong: not stated
-- Should: not stated
+- Wrong: `build-work` step 4 named the review skill bare, "Run `review-changes` on the diff.", under the heading "## Step 4 — Review it", and before a review a run loaded `code-review:code-review`, the review skill Claude Code ships, and corrected itself to `devloop:review-changes`, twice: the harness lists both, and the foreign one carries the word the heading uses
+- Should: the call at `build-work` step 4 names the review as the harness lists it, prefix included, `devloop:review-changes`, and says that the review skill Claude Code ships is not the one meant; the rule stands in `docs/skill-conventions.md` under "A call names the skill as the harness lists it where a skill Claude Code ships carries the same word"
 - Found: The first planning run alone, measured on 14 September 2026 in `devloop-test-o` — the first run on 0.100.0, six findings, and two places where the wording is the user's to settle before anything is built.
 - Fix: `skills/build-work/SKILL.md` "Run `devloop:review-changes` on the diff — the review of this plugin, named"
 - Status: Built, never walked
-- Note: should: a call from one skill to another names the skill as the harness lists it, devloop:review-changes, the rule beside Never say a skill's name; whether every call site takes the prefix is open. The call at build-work step 4 still reads Run review-changes on the diff on 23 September 2026. Measured 11 and 14 September 2026 in devloop-test-o; built 16 October 2026, version 0.141.0, point 23 of part B of the roadmap entry of 12 October 2026 on the decisions: the call names the prefix and says the shipped review is not the one meant, the rule in docs/skill-conventions.md under "A call names the skill as the harness lists it where a skill Claude Code ships carries the same word"; whether every call takes the prefix stays open as the entry left it
 
 ### the three answers at the end of Stage 1 explained the mechanics and not where the user is needed, and two places said which answer --auto stands for with the wrong antecedent
-- Wrong: not stated
-- Should: not stated
+- Wrong: the three answers at the end of Stage 1 of `plan-work` explained the mechanics, what is read, drafted, written, cut, built and merged under each, and not how they differ for the user; and two of the four places that name them said which answer `--auto` stands for with the words "that answer", whose nearest antecedent was the wrong one of the three
+- Should: the three answers at the end of Stage 1 are said by where the user is needed and where not, and not by what the run does at each stage: everything built without them, through to a finished solution; the plan made without them and seen before anything is built, and from there the first answer again; everything put to them as it arises; the mechanics stand where the mode itself is described, and each place that says which answer `--auto` stands for names the first
 - Found: The first planning run alone, measured on 14 September 2026 in `devloop-test-o` — the first run on 0.100.0, six findings, and two places where the wording is the user's to settle before anything is built.
 - Fix: `skills/plan-work/SKILL.md` "- **Full flexibility.** Everything is built without them, through to a finished"
 - Status: Built, never walked
-- Note: built 16 September 2026 on task/three-answers-wording, 055c861, 0.101.0, at the four places; README and setup-checks now say the flag is the first of those given up front; the mechanics stand where the mode is described, the costs stay with one clause moved into them
 
 ### the tautological test, its expected value computed as the code computes it, is named nowhere, four sites on a check that cannot fail around it
-- Wrong: not stated
-- Should: not stated
+- Wrong: the tautological test, a test whose expected value is computed the way the code computes it, so that it passes by construction and can never contradict the code, is named nowhere in the set: the sites about a check that cannot fail, in `cut-into-tasks`, `build-work` and `review-changes`, do not name the mechanism; reported from one run as found by the test reading without standing in any list, and not otherwise backed
+- Should: `review-changes` names the mechanism, under its Spec lens, where it speaks of tests that pass whatever the code does, or in a criteria list of its Test quality lens
 - Found: Matt Pocock's skill set read in full against this one on 14 September 2026, and it divides into three defects he names that this set has, one he names that it does not, seven mechanisms of his missing at named sites here, and four places where this set is further on.
 - Fix: none
 - Status: Recorded, not built
-- Note: mechanism 3 of seven; reported from the run of 14 September 2026 as found by the test reading without standing in any list, not otherwise backed; belongs beside tests that would pass whatever the code did under the Spec lens or in the Test quality list that does not exist
 
 ### three places say the build subagent reads standards.md against the agreement that the review carries the standards, and no line instructs the reading
-- Wrong: not stated
+- Wrong: whether the build subagent reads the project's rules is not decided, and four places disagree about it: three say it reads them, among them the row of `settle-the-look` under "Named, not built as skills" in `docs/roadmap.md`, "The build subagent then reads it the way it reads `standards.md`", and `docs/plan.md`, which rests the look file on that precedent; against them stands the agreement that the review agent carries the standards and not the build agent, because the build agent is under the greatest context pressure; step 3 of `build-work` hands the subagent the paths of the control documents, and no line tells it to read the rules
 - Should: not stated
 - Found: Whether the build subagent reads the project's rules is not decided, and four places disagree about it, read on 27 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: read 27 September 2026 on task/record-rules-at-review-close; the four places are named in the entry and stand as written; not decided, the path handed over and the reading not instructed
 
 ### build-work step 6 names a sixth start condition where five stand
-- Wrong: not stated
-- Should: not stated
+- Wrong: in `skills/build-work/SKILL.md` under "Step 6 — Merge it" the text named "Start condition 6", while the section named five conditions and every route into it read all five
+- Should: the sentence under "Step 6 — Merge it" names the start condition that reads auto-merge and the gate, start condition 5
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/build-work/SKILL.md` "is not measured. Start condition 5"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/build-work/SKILL.md at Start condition 6 makes the
 
 ### the guard's block with nobody there is said to get a refused arming's answer, which ends the run where the block raises an issue
 - Wrong: in `skills/build-work/SKILL.md` under "A guard's block, with nobody there" the guard's block is said to get the same answer as a refused arming in step 6, but the block raises an issue and takes the next task while a refused arming ends the run and deletes the mark (step 6, unattended paragraph; "this ends the run, where the local twin does not")
@@ -1192,44 +1148,39 @@ their section.
 - Status: Built, never walked
 
 ### the turn-end hook's unattended answer is said to be a refused arming's, which stops the run
-- Wrong: not stated
-- Should: not stated
+- Wrong: in `skills/build-work/SKILL.md` under "When the turn-end hook hands the problem over" the turn-end hook's unattended answer was said to be the same as a refused arming's in step 6, which stops the run instead of raising an issue and taking the next task
+- Should: the text under "When the turn-end hook hands the problem over" says that the turn-end hook's answer with nobody there has the same shape as a refused arming in step 6 and not the same answer: a refused arming ends the run and deletes the mark, the turn-end hook's answer does neither, an issue raised and the task put down for the next
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/build-work/SKILL.md` "6 and not the same answer: that one ends the run and deletes the mark, this"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/build-work/SKILL.md at 6, and it gets the same answer
 
 ### build-work counts two steps that ask where four hand over
-- Wrong: not stated
-- Should: not stated
+- Wrong: in `skills/build-work/SKILL.md` under "Build the open tasks" the text said "Two of these steps end by asking the user something", while handovers stood in steps 1, 3, 5 and 6
+- Should: the paragraph under "Build the open tasks" that begins "Running in order is not the same as running without stopping." carries no count of the steps that ask: a step that ends by asking the user something is the step doing its job, not an interruption of it
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/build-work/SKILL.md` "running without stopping. A step that ends"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/build-work/SKILL.md at running without stopping. Two of these steps
 
 ### the diverged base is handed to the user and nothing says what a run with nobody there does
-- Wrong: not stated
-- Should: not stated
+- Wrong: in `skills/build-work/SKILL.md` under "Step 1 — Check the base" the diverged base, the local main branch carrying commits the remote does not have, was handed to the user, and no line said what a run with nobody there does
+- Should: `build-work` says, in step 1 or under "With nobody there", what a run with nobody there does at a diverged base
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: finding of the stock-take, concerns skills/build-work/SKILL.md at usually the local branch has commits the
 
 ### the red base is put to the user as a choice and nothing says what a run with nobody there does
-- Wrong: not stated
-- Should: not stated
+- Wrong: in `skills/build-work/SKILL.md` under "Step 1 — Check the base", at "let the user choose how to clear it", the red base is put to the user as a choice of three, and no line says what a run with nobody there does
+- Should: `build-work` says, in step 1 or under "With nobody there", what a run with nobody there does at a base that is already red
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: finding of the stock-take, concerns skills/build-work/SKILL.md at let the user choose how to clear it
 
 ### a failed fast-forward hands over and nothing says what a run with nobody there does
-- Wrong: not stated
-- Should: not stated
+- Wrong: in `skills/build-work/SKILL.md` under "Step 6 — Merge it" a fast-forward that failed after the merge had landed stopped and handed over, and no line said what a run with nobody there does
+- Should: `build-work` says, in step 6 or under "Unattended mode", what a run with nobody there does where the fast-forward fails after a merge
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: finding of the stock-take, concerns skills/build-work/SKILL.md at and say what it would take: the merge landed
 
 ### setup-checks step 8 exits early on a binding gate without auto-merge, which build-work's precondition 5 needs
 - Wrong: in step 8 of `skills/setup-checks/SKILL.md` auto-merge is read and the early exit two sentences down does not depend on it: a binding gate with auto-merge off is said to make the mode available, while precondition 5 in build-work needs auto-merge on as well, and the yes path that switches it on is skipped
@@ -1246,60 +1197,53 @@ their section.
 - Status: Built, never walked, cannot be forced: decided in `docs/roadmap-archive-1.md` at "cannot be forced and do not hold the milestone up".
 
 ### the offer of the unattended mode is said to stand in a first setup while the single-class route meets step 8
-- Wrong: not stated
-- Should: not stated
+- Wrong: `skills/setup-checks/SKILL.md` under "With nobody there" said of the offer of the unattended mode that "it stands in a first setup, with them present.", while the single-class route skipped step 7 only and step 8 applied there unchanged, so that with the user there a build that had a class skipped could meet the offer
+- Should: the single-class route of `setup-checks` skips step 8 with step 7, since a landing and the offer of the mode belong to a suite completed with the person there and not to the middle of a task
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/setup-checks/SKILL.md` "it — and skip steps 7 and 8, since a landing and the offer of the mode belong"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/setup-checks/SKILL.md at it stands in a first setup, with them present.; repaired 1 October 2026, version 0.122.0, by the first way out: the single-class route skips step 8 with step 7; not exercised
 
 ### "nothing runs alone whatever was typed" holds on the planning route only
-- Wrong: not stated
-- Should: not stated
+- Wrong: `skills/start-work/SKILL.md` under "Unattended" said "nothing runs alone whatever was typed", and on the direct route nothing read the answer `setup-checks` step 8 recorded: the start conditions of `build-work` read the repository's state, and `plan-work` says not to read the account in `environment.md`, so the sentence held on the planning route only
+- Should: the direct route into the unattended part of `build-work` reads the recorded answer, through `shared/mode-set-up.md`, and where the mode is not set up and the section was reached directly, it calls `setup-checks` for its step 8 alone, the person who typed `--auto` being there
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/build-work/SKILL.md` "Where one of those five does not hold and this section was reached directly,"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/start-work/SKILL.md at nothing runs alone whatever was typed; repaired 5 October 2026, version 0.129.0: the sentence is gone from the entry point, and the direct route reads the recorded answer through shared/mode-set-up.md and calls setup-checks step 8 where the mode is not set up; not among the eleven the order behind the entry of 5 October 2026 named
 
 ### build-prototype takes whichever branch matches the code with nobody there where its own section takes the logic branch
-- Wrong: not stated
-- Should: not stated
+- Wrong: in `skills/build-prototype/SKILL.md` under "Pick a branch" the line "default to whichever branch better matches the surrounding code" takes, with nobody there, whichever branch matches the surrounding code, the UI branch included, while "With nobody there" says the run takes the logic branch and a question that has to be seen is not this skill's to answer
+- Should: one rule for the branch with nobody there, the logic branch, and the line under "Pick a branch" kept for the user briefly out of reach or dropped
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: finding of the stock-take, concerns skills/build-prototype/SKILL.md at default to whichever branch better matches the surrounding code
 
 ### a missing control document in diagnose-bug is handed to the user and nothing says what a run with nobody there does
-- Wrong: not stated
-- Should: not stated
+- Wrong: in `skills/diagnose-bug/SKILL.md` under "When this runs", at "do not improvise a replacement.", a missing control document is handed to the user as the command that should have created it, and no line says what a run with nobody there does; `plan-work` and `start-work` run `setup-project` without asking at the same point
+- Should: `diagnose-bug` says, in a section of its own for the case, what a run with nobody there does where a control document is missing
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: finding of the stock-take, concerns skills/diagnose-bug/SKILL.md at do not improvise a replacement.
 
 ### diagnose-bug step 6 waits for a person and nothing says what a run with nobody there does
-- Wrong: not stated
-- Should: not stated
+- Wrong: in `skills/diagnose-bug/SKILL.md` under "Step 6 — Clean up, or hand it over", at "says. Then wait.", step 6 hands over and waits for a person, and no line says what a run with nobody there does; `build-work` step 1 and step 3 send a red test class here without saying it either, while the turn-end hook's same wait became a `raised-here` issue and the next task
+- Should: `diagnose-bug` says, in a section of its own for the case, what a run with nobody there does at the handover of step 6
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: finding of the stock-take, concerns skills/diagnose-bug/SKILL.md at says. Then wait.
 
 ### the block message of hooks/pre-tool-use-merge-guard.sh stands at 618 words, grown the way the install guard's grew and never read as a whole for the run that receives it
-- Wrong: not stated
-- Should: not stated
+- Wrong: the block message of `hooks/pre-tool-use-merge-guard.sh` stood at 618 words, counted with `wc -w` over the heredoc: the arming sequence, the three refusal cases, every value of `mergeStateStatus` with what to do on each, `BEHIND`, the two gate queries and the handover; it had grown the way the install guard's message grew and was never read as a whole for the run that receives it
+- Should: the message is read as a whole for the run that receives it, with nothing else in front of it, held part by part and cut to what the run does differently for it, as "A text is as long as what carries the decision" in `docs/skill-conventions.md` asks; the reading the program does stands in no part of it, and every duty of `shared/merge-handover.md` stands in it
 - Found: The two runs milestone 3 ends with, both on 30 September 2026 under 0.120.0 and both attended: the record saying yes in `devloop-test-s`, the record saying no in `devloop-test-t`; what they establish, what they do not, and the findings read off them; 30 September 2026, version 0.120.1.
 - Fix: `hooks/pre-tool-use-merge-guard.sh` "The program's last line says how it ended. not started:"
 - Status: Built, never walked
-- Note: found 30 September 2026 by wc -w over the heredoc of hooks/pre-tool-use-merge-guard.sh, 618 words, the same shape as the install guard's message at 337 before the cut of 29 September 2026; concerns that file at Blocked: merging is not yours to perform, in any form; the rule under A text is as long as what carries the decision in docs/skill-conventions.md covers what a hook prints into a session and names two texts, neither this one; should: read for the run with nothing else in front of it, held part by part, and cut to what the run does differently for it; answered 17 October 2026 by the roadmap entry of 17 October 2026 on arming past the gate: the message read whole for the run that receives it, held part by part and cut to what the run does differently for it, 618 words on 30 September 2026, 375 at 275be3d and 382 at the tip of that branch, 4552dcc, the reading the program does gone from it; 605 since 18 October 2026, d373314, every duty of shared/merge-handover.md in the message by the second addendum of the roadmap entry of that date on the merge handover; the counts corrected 18 October 2026 by the consistency audit of that day, where the note said 375 since
 
 ### build-work under With nobody there counted four places and named five, the question about the work being the fifth case and not the fourth
-- Wrong: the section counts five and the question is the fifth case, in `build-work` and in the conventions, since 30 September 2026.
-- Should: not stated
+- Wrong: `build-work` under "With nobody there" said the rule was written in four places and named five, and the paragraph after them called the question about the work itself the fourth case, which by number was the install and by text the question; `docs/skill-conventions.md` under "Runtimes are not a kind the permission may cover" pointed at "the fourth case"
+- Should: the section "With nobody there" of `build-work` counts as many places as it names and calls the question about the work itself by the number of its place, the last, in both of its sentences, and `docs/skill-conventions.md` under "Runtimes are not a kind the permission may cover" points at that case by the same number
 - Found: The consistency audit before the handover, run on 30 September 2026 against `f4f4dc9`, the tree at 0.120.1, and its fourteen disagreements mended the same day, version 0.121.0.
 - Fix: `skills/build-work/SKILL.md` "written in eight places already"
 - Status: Built, never walked
-- Note: finding of the audit of 30 September 2026, mended 30 September 2026, concerns skills/build-work/SKILL.md at written in four places already and this fourth case, and docs/skill-conventions.md at the fourth case under With nobody there; the install bullet of 28 September 2026 made five; seven since 9 October 2026, the class setup-checks cannot set up and the check chain that does not finish added, the question the seventh case; since 16 October 2026 eight places, the eighth the changed file or the commits of their own at a fetch, and the question about the work called the eighth case in both of its sentences, the last of which had read fifth
 
 ### build-work step 1 reads every red check as a base to clear, where a project with no class filled fails its target until setup-checks has filled one
 - Wrong: step 1 of build-work reads every red check as a base to clear, with diagnose-bug and three ways out, while a project set up without code carries a check target that fails saying the suite is not configured until setup-checks has filled a class, the path of the first build, so the first build of such a project meets a red base no revert and no fix clears
@@ -1317,68 +1261,53 @@ their section.
 - Note: a finding row until 6 October 2026: step 8 fetches, fast-forwards and switches to the main branch once the merge is proven and describes no path for a fetch or a fast-forward that fails, while build-work step 6 says of its own fetch and fast-forward If that fails, say so and stop, and shared/command-does-not-answer.md, inserted here, reads an error as an answer and not as a missing one, so nothing covers it; the shared statement of 3 October 2026 for the four reading places does not belong here, since going on with the state as last fetched would go on without the setup, the check setup cutting its branch from a main branch that lacks it and the install guard reading no record — should: a fetch or a fast-forward that fails here is said with the command and git's message and the run stops before the close, as build-work step 6 does, and does not offer the check setup on top of it; recorded 3 October 2026, grep -n 'fast-forward\|fetch' docs/roadmap.md | grep -i should finds only the line on a command handed to the user that fetches something from outside, not this; the sentence came on 1 October 2026 under 0.122.0, not in this order; extended 6 October 2026: setup-checks step 7 fetches, fast-forwards and switches the same way since the addendum of that day, and says nothing of a fetch that fails either; extended 6 October 2026, second addendum: shared/cut-branch.md says since that day what a fetch, a switch or a fast-forward that fails before a fresh cut leads to, a stop with git's message and nothing cut on top of it, while step 8 here and step 7 of setup-checks still describe no path, and build-work step 1 fast-forwards a main branch only behind since the same day without saying what a fast-forward that fails leads to; repaired 6 October 2026 in the third addendum: the four places after a merge stop where the fetch fails on its third attempt or the fast-forward fails, with the opening for after a merge, setup-project offering the check setup no more than on a blocked merge, setup-checks step 7 not reaching step 8, step 8 of setup-checks cutting nothing more, and build-work step 1 stopping with the opening for before anything begins
 
 ### plan-work stops with nobody there where a draft fails an item of the list it was drafted against, where a second drafting round and a named pair of items that cannot both hold should decide instead
-- Wrong: where a draft fails an item of the list it was drafted against, `plan-work` stops with nobody there; what should hold, changed together with the line of Stage 3 letting the person knowingly take a draft that failed an item, the line of its checking step that no agent decides what follows from a failed item, and the cost of the mode said in Stage 1, as the fifth of the five sentences of `docs/plan.md` requires, is that the stop falls away and the text says instead:
-- Should: not stated
+- Wrong: where a draft fails an item of the list it was drafted against, `plan-work` stops with nobody there, under "With nobody there" where the design choice leaves nothing standing or takes away the draft the comparison recommended; there is a written rule and the run followed it, and the rule is what is wrong
+- Should: the stop falls away, and the text says instead: where one draft fails an item and others pass, its drafting agent runs again with the failed items named, until a draft carries them; where every draft fails the same item, a second drafting round runs first, given that item and the verdicts against it; only where that second round fails the same item may the item be treated as unsatisfiable, and not by an agent that drafted it: an agent that has not drafted holds the item against the other items of the list and names the two that cannot both hold; with the pair named, the part of the work hanging on the item is cut out of the scope and filed as an issue carrying both names, and the rest is planned and built; the run never goes back to the person in the middle, Stage 1 being theirs; only where the named pair takes the whole of the work, nothing being left to cut out, does it end, as a report, at a place of its own in the list under "## Unattended mode" of `build-work`; the line of Stage 3 letting the person knowingly take a draft that failed an item, the line of its checking step that no agent decides what follows from a failed item, and the cost of the mode said in Stage 1 change in the same change, as the fifth of the five sentences of `docs/plan.md` requires
 - Found: The two runs of milestone 3 on 3 and 4 October 2026 under 0.126.0, both with the person there: the record saying yes in `devloop-test-u`, the record saying no in `devloop-test-v`; the guard read against a landed record under both answers, the install with nobody there not reached, and fifteen defects read off them; 4 October 2026, version 0.127.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 4 October 2026 by the order recording the runs of 3 and 4 October 2026, in devloop-test-u under 0.126.0, rewritten the same day by the order correcting that entry, and its should corrected the same day again: a return to where Stage 1 settled the item is the same stop, since plan-work says Stage 1 stays with the user, and a should without a hurdle leaves a run free to call an item unsatisfiable rather than draft again; there is a written rule and the run followed it, and the rule is what is wrong; that the person was not there is the order's account, the stop read off the Stage 3 comment of issue #5 and the amendment of story 4 in its body; concerns skills/plan-work/SKILL.md under With nobody there at a design choice where the check leaves nothing standing, or takes away the draft the comparison recommended, and the second place deciding the same, Stage 3 at they may still choose a draft that failed an item, Stage 3's line for the case alone going with the first; nearest: docs/roadmap.md / Known gaps / when the recommended draft falls, who chooses among the survivors and what happens when all fall is not decided, and docs/roadmap.md / Known gaps / the recommended draft was revised three times alone where plan-work says the run stops, and no sentence provides for a revision round, this run the second measurement of that case; the form of an ending: docs/roadmap.md / Known gaps / no line says that an unattended run which ends says so in its own message and never through the question widget; should: the stop falls away, one draft failing while others pass runs its drafting agent again with the failed items named until a draft carries them, every draft failing the same item gets a second drafting round given that item and the verdicts against it, only a second failure on the same item lets an agent that has not drafted hold the item against the other items and name the two that cannot both hold, with that pair named the part hanging on the item is cut out of the scope and filed as an issue carrying both names while the rest is planned and built, the run never goes back to the person in the middle and ends, as a report, only where the named pair takes the whole of the work, nothing being left to cut out, at a place of its own in the list under Unattended mode of build-work, and the line letting the person knowingly take a draft that failed an item, the line of the checking step that no agent decides what follows from a failed item, and the cost of the mode said in Stage 1 change in the same change, as the fifth of the five sentences of docs/plan.md requires; grep -n 'own draft\|drafts again\|absent person' docs/roadmap.md, run before the first version of the entry, and grep -n 'knowingly\|drafted against' docs/roadmap.md, run before the rewrite, came back without a match; corrected 4 October 2026 by the consistency audit of that day: settled with docs/roadmap.md / Known gaps / two sentences write what a run with nobody there does in cases the unattended mode cannot reach, the two triggers different and neither sentence taking the other's case, the ending where the named pair takes the whole of the work given a place of its own, the line on going back to where the item was settled dropped since Stage 1 stays with the person, and two places named under the fifth sentence, Stage 3 at A draft that fails an item is recorded as failing it and Stage 1 at where no draft carries the stories the run stops rather than guessing
 
 ### a gh call whose title is several unquoted words hangs waiting for input, and a hung command ends a run with nobody there
-- Wrong: a `gh` call whose title is several unquoted words hangs waiting for input, and `shared/body-through-file.md` keeps the title on the command line without saying how; what should hold is that the text says the title travels as one quoted argument and that the call takes its input from `/dev/null`, so that a call that waits for input fails instead of hanging, and that the sentence of `docs/skill-conventions.md` under "And a narrowing names every channel" is bounded to the guard in the same change.
-- Should: not stated
+- Wrong: a `gh` call whose title is several unquoted words hangs waiting for input, and a command that hangs is moved to the background after 120 seconds, which ends a run that has nobody to restart it; `shared/body-through-file.md` under "A title names the problem; it does not quote the command." keeps the title on the command line and says neither that it travels as one argument nor where the call's input comes from; the hang and its ending a run rest on an account alone, neither a dated measurement nor a vendor's line behind them
+- Should: `shared/body-through-file.md` says that the title travels as one quoted argument and that the call takes its input from `/dev/null`, so that a call that waits for input fails instead of hanging; the sentence of `docs/skill-conventions.md` under "And a narrowing names every channel" is bounded to the guard in the same change
 - Found: The two runs of milestone 3 on 3 and 4 October 2026 under 0.126.0, both with the person there: the record saying yes in `devloop-test-u`, the record saying no in `devloop-test-v`; the guard read against a landed record under both answers, the install with nobody there not reached, and fifteen defects read off them; 4 October 2026, version 0.127.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 4 October 2026 by the order recording the runs of 3 and 4 October 2026, under 0.126.0, the hang, the 120 seconds and the later < /dev/null the order's account, nothing of it in either repository; concerns shared/body-through-file.md at has no `--title-file`; named 4 October 2026 by the consistency audit of that day under the fifth sentence: docs/skill-conventions.md under And a narrowing names every channel at the rule is about what the text says rather than about how it travels, recorded as docs/roadmap.md / Known gaps / a sentence of the conventions says a title's rule is about what the text says and not how it travels, unbounded; its premise recorded as docs/roadmap.md / Known gaps / the premise of the defect on a hanging gh call is a claim about the platform with no evidence behind it; should: the text says the title travels as one quoted argument and the call takes its input from /dev/null, so that a call that waits for input fails instead of hanging, and the conventions sentence is bounded to the guard in the same change; grep -n 'unquoted\|120 seconds\|title as one' docs/roadmap.md, run before the entry was written, came back without a match; since 7 October 2026 a vendor's line stands behind the moving to the background and the 120 seconds, the changelog of Claude Code quoted under Environment constraints, measured in docs/skill-conventions.md, the hang and its ending a run on the account alone still
 
 ### diagnose-bug and review-changes are reached by the unattended mode and carry neither a section for the case nor the rules on asking
-- Wrong: `diagnose-bug` and `review-changes` are reached by the unattended mode and carry no section for the case, and neither inserts `shared/how-to-ask.md`; `review-changes` runs on every task, so by conclusion and not by measurement a review that meets a question ends the run; what should hold, beside the two defects of 23 September 2026 on `diagnose-bug` and narrowing their should, is that both carry a section for the case, in the words of their own work, as `docs/skill-conventions.md` requires under "A hook that says "hand this to a person" assumes there is one", that neither ends a run over a question, and that the fallback sentence of `shared/how-to-ask.md` then covers no skill the mode reaches, which that text says where it stands.
-- Should: not stated
+- Wrong: `diagnose-bug` and `review-changes` are reached by the unattended mode and carry no section for the case, and neither inserts `shared/how-to-ask.md`; `review-changes` runs on every task, from `build-work` step 4, so by conclusion and not by measurement a review that meets a question ends the run
+- Should: both skills carry a section for the case, in the words of their own work, as `docs/skill-conventions.md` requires under "A hook that says "hand this to a person" assumes there is one"; neither ends a run over a question; and the fallback sentence of `shared/how-to-ask.md` on a skill without such a section then covers no skill the mode reaches, which that text says where it stands
 - Found: The two runs of milestone 3 on 3 and 4 October 2026 under 0.126.0, both with the person there: the record saying yes in `devloop-test-u`, the record saying no in `devloop-test-v`; the guard read against a landed record under both answers, the install with nobody there not reached, and fifteen defects read off them; 4 October 2026, version 0.127.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 4 October 2026 by the order correcting the entry of that date, holding the reached set this tool prints, seven skills, against grep -l '^## With nobody there' skills/*/SKILL.md, five files, neither of the two inserting shared/how-to-ask.md; concerns shared/how-to-ask.md at A skill without such a section has no unattended path, and skills/build-work/SKILL.md step 4, from which review-changes is reached on every task; a different defect from the finding on setup-project at With nobody there, there is no one to ask: it becomes an issue, since the mode does not reach setup-project; corrected 4 October 2026 by the consistency audit of that day: the empty search is the wrap of the paragraphs, two defects of 23 September 2026 naming diagnose-bug already, docs/roadmap.md / Known gaps / a missing control document in diagnose-bug is handed to the user and nothing says what a run with nobody there does and docs/roadmap.md / Known gaps / diagnose-bug step 6 waits for a person and nothing says what a run with nobody there does, which this stands beside, narrowing their should to a section of each skill's own; grep -c 'how-to-ask' skills/review-changes/SKILL.md skills/diagnose-bug/SKILL.md answers 0 for both; docs/skill-conventions.md requires the section under A hook that says hand this to a person assumes there is one; that a review meeting a question ends the run is concluded, not measured; should: both skills carry a section for the case in the words of their own work, neither ends a run over a question, and the fallback sentence of shared/how-to-ask.md then covers no skill the mode reaches, which that text says where it stands; grep -n -i 'without such a section\|has no section\|carries no section\|no section of its own\|no such section' docs/roadmap.md and grep -n 'diagnose-bug' docs/roadmap.md | grep -i 'section\|unattended\|nobody', run before the defect was written, came back without a match
 
 ### no line says that an unattended run which ends says so in its own message and never through the question widget
-- Wrong: no line says the form in which an unattended run that ends says so, and by this order's account a run ended through the question widget, which is a wait; what should hold is that `build-work` step 6 and the list under `## Unattended mode` that collects where the mark is deleted say that an unattended run that ends says it in its own message — what is finished, what it was held on, what the person has to do — and never through the question widget, and that a hook refuses the question tool while the mark stands with this run's commit, never on a mark another run left.
-- Should: not stated
+- Wrong: no line says the form in which an unattended run that ends says so, and by an account alone a run ended through the question widget, which is a wait
+- Should: `build-work` step 6 and the list under "## Unattended mode" that collects where the mark is deleted say that an unattended run that ends says it in its own message, what is finished, what it was held on and what the person has to do, and never through the question widget; and a hook refuses the question tool while the mark stands with this run's commit, never on a mark another run left
 - Found: The two runs of milestone 3 on 3 and 4 October 2026 under 0.126.0, both with the person there: the record saying yes in `devloop-test-u`, the record saying no in `devloop-test-v`; the guard read against a landed record under both answers, the install with nobody there not reached, and fifteen defects read off them; 4 October 2026, version 0.127.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 4 October 2026 by the order correcting the entry of that date, the run ending through the question widget the order's account and in neither repository; corrected the same day by the consistency audit: the sentence of setup-checks it named, Three rounds against the same failing checks, stands in step 8 in what is said to the person and ends no run, and the place is build-work step 6 and the list under Unattended mode; concerns skills/build-work/SKILL.md step 6 at **Three rounds on the same signature is standstill**, at A refusal there is a stop with the reason named, and at running out there is a stop with the reason named, the list under Unattended mode at **And where the mark is deleted**, and skills/plan-work/SKILL.md at A stop with a reason is allowed; a wait for a person is not; a hook refusing the question tool while the mark .claude/unattended.local stands with this run's commit needs no marking of questions, and must not block a question with the person there on a mark another run left, shared/mark.md at A mark carrying any other commit is another run's; should: build-work step 6 and that list say that an unattended run that ends says it in its own message, what is finished, what it was held on, what the person has to do, and never through the question widget, and a hook refuses the question tool while the mark stands with this run's commit; grep -n 'wait for a person' docs/roadmap.md, run before the defect was written, came back without a match, and grep -n 'stop with a reason' docs/roadmap.md found two lines, both on a standstill in the middle of a task; since 7 October 2026, by the order of the consistency audit of that day, the order for this defect also decides what a run with nobody there does at the halts the third addendum of 6 October 2026 to the entry of 5 October 2026 left not built and not a finding - build-work step 1 on a fetch or a fast-forward that fails and on commits of its own on the local main branch, step 6 after a merge and at BEHIND - together with the handovers the table carries with the words nothing says what a run with nobody there does, seven things on 7 October 2026, one of them repaired on 28 September 2026; the proposal of the report of that addendum is the starting point there and not decided: the halt names its reason in the run's own message, the mark is deleted, and the list of deletion sites in build-work names these halts
 
 ### no shared text says how the mark is deleted, and build-work, plan-work and cut-into-tasks word it each in their own way
-- Wrong: no shared text says how the mark is deleted, and `build-work`, `plan-work` and `cut-into-tasks` word it each in their own way, so no one search finds every ending without a person; what should hold is that one shared text says it, inserted at each place the unattended part ends, and that it replaces the wording of those places rather than standing beside it, since a line a skill keeps word for word is what the copy check prints.
-- Should: not stated
+- Wrong: no shared text said how the mark is deleted, and `build-work`, `plan-work` and `cut-into-tasks` worded it each in their own way, so that no one search found every ending without a person
+- Should: one shared text, `shared/mark-deletion.md`, says how the mark is deleted, and each place the unattended part ends inserts it, in `build-work`, `plan-work` and `cut-into-tasks`; it replaces the wording of those places and does not stand beside it, since a line a skill keeps word for word is what the copy check prints
 - Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
 - Fix: `shared/mark-deletion.md` "**The mark goes with a shell command**, and nothing is said of it where it"
 - Status: Built, never walked
-- Note: found 4 October 2026 by the consistency audit of that day; concerns skills/build-work/SKILL.md at **And where the mark is deleted** and its sites, skills/cut-into-tasks/SKILL.md at Then delete the mark with a shell command, say that you did, and stop., and skills/plan-work/SKILL.md at the mark deleted and at It is deleted wherever the unattended part ends, beside shared/mark-command.md for the creation; setup-checks and setup-project hold no ending that deletes the mark, setup-project naming unattended.local once, in step 5; the copy check under Before a handover, run these, measured with a scratch file read beside shared/*.md: a text written fresh printed nothing, one put together from the lines of cut-into-tasks and build-work printed both; should: one shared text says how the mark is deleted, inserted at each place the unattended part ends, replacing the wording there rather than standing beside it; searched across the lines of Known gaps for delete[sd]? (the|its|a|such a) mark|mark (is |was )?deleted|mark left standing and for where the mark is deleted|creation and deletion|deleting the mark|mark-command, nothing on its wording; built 16 October 2026, version 0.141.0, point 24 of part B of the roadmap entry of 12 October 2026 on the decisions: shared/mark-deletion.md, inserted in build-work at the rule for every stop with a reason, at the standstill of step 6 and at the finishing sentence, in plan-work at its stop and in cut-into-tasks at the halt; the roadmap entry of 16 October 2026 on planning and building
 
 ### the list in build-work of where the mark is deleted misses the stops of plan-work
-- Wrong: the list under `## Unattended mode` in `build-work` that collects where the mark is deleted misses the stops of `plan-work` under "With nobody there", which delete it where they stand; what should hold is that the list names them, and the ending of defect 3 of the entry beside this one where nothing is left to cut out, at a place of its own.
-- Should: not stated
+- Wrong: the list under "## Unattended mode" in `build-work` that collects where the mark is deleted missed the stops of `plan-work` under "With nobody there", which delete it where they stand
+- Should: the list names the stops of the planning stage under its "With nobody there", which end the run before any build: where the whole of the work hangs on a question and no option is less committing, where a refusal before the build leaves the whole of the work hanging on it, and where the design choice in Stage 3 leaves nothing standing or takes away the recommended draft; and the ending where a named pair of items that cannot both hold takes the whole of the work, nothing being left to cut out, has a place of its own in the list
 - Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
 - Fix: `skills/build-work/SKILL.md` "build: where the whole of the work hangs on a question and"
 - Status: Built, never walked
-- Note: found 4 October 2026 by the consistency audit of that day; concerns skills/build-work/SKILL.md under Unattended mode at **And where the mark is deleted**, so that creation and deletion stand in one place, against skills/plan-work/SKILL.md under With nobody there at the run stops, with the question named, the mark deleted and under The mark. at a stop with a reason; should: the list names the stops of plan-work, and the ending of docs/roadmap.md / Known gaps / plan-work stops with nobody there where a draft fails an item of the list it was drafted against, where a second drafting round and a named pair of items that cannot both hold should decide instead where nothing is left to cut out, at a place of its own; searched as for docs/roadmap.md / Known gaps / no shared text says how the mark is deleted, and build-work, plan-work and cut-into-tasks word it each in their own way; built 16 October 2026, version 0.141.0, point 24 of part B of the roadmap entry of 12 October 2026 on the decisions: the list names the three stops of plan-work and the ending of the drafts route, which stands in plan-work as the stop at the design choice today and not yet as the second drafting round
 
 ### a sentence of the conventions says a title's rule is about what the text says and not how it travels, unbounded
-- Wrong: the sentence of `docs/skill-conventions.md` under "And a narrowing names every channel" says, unbounded, that the rule for a title is about what the text says rather than how it travels, where defect 5 of the entry beside this one asks how it travels; what should hold is that the sentence is bounded to the guard, in the same change as that repair.
-- Should: not stated
+- Wrong: the sentence of `docs/skill-conventions.md` under "And a narrowing names every channel" says, unbounded, that the rule for a title is about what the text says rather than about how it travels, where the block "a gh call whose title is several unquoted words hangs waiting for input, and a hung command ends a run with nobody there" asks how it travels; `shared/body-through-file.md` bounds the thought to the guard
+- Should: the sentence is bounded to the guard, in the same change as the repair of that block
 - Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 4 October 2026 by the consistency audit of that day, section 5.1 of its report, which says the rule requires a change; concerns docs/skill-conventions.md under And a narrowing names every channel at the rule is about what the text says rather than about how it travels, against the should of docs/roadmap.md / Known gaps / a gh call whose title is several unquoted words hangs waiting for input, and a hung command ends a run with nobody there, which names it as a place since 4 October 2026; shared/body-through-file.md bounds the thought to the guard; should: the sentence is bounded to the guard in the same change as that repair; searched across the lines of Known gaps for how it travels|names every channel, the entry of 6 September 2026 alone
-
-### the premise of the defect on a hanging gh call is a claim about the platform with no evidence behind it
-- Wrong: defect 5 of the entry of 4 October 2026 on the two runs rests on a claim about the platform, that a `gh` call with a title of several unquoted words hangs waiting for input and is moved to the background after 120 seconds, the moving and the 120 seconds with a vendor's line behind them since 7 October 2026, the hang and its ending a run with neither a dated measurement nor a vendor's line; what should hold is that one of the two stands behind those before its repair is written, or that the defect says it rests on the account alone.
-- Should: not stated
-- Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
-- Fix: none
-- Status: Recorded, not built
-- Note: found 4 October 2026 by the consistency audit of that day, the closing lines of its report; concerns docs/roadmap.md / Known gaps / a gh call whose title is several unquoted words hangs waiting for input, and a hung command ends a run with nobody there, its hang and its 120 seconds the account of the order that recorded the runs, against docs/skill-conventions.md at **A claim about the platform's behaviour holds only with evidence**; should: a dated measurement or a vendor's line stands behind it before its repair is written, or the defect says it rests on the account alone; searched across the lines of Known gaps for primary source|measurement carrying a date|title-file|hangs? waiting, nothing on this hang; corrected 7 October 2026 by the addendum of that day to the audit of 7 October 2026: a vendor's line stands behind the moving to the background and the 120 seconds since, the changelog of Claude Code, the hang and its ending a run on the account alone still
 
 ### setup-checks step 8 recorded the answer about the unattended mode with no heading and no line, each run in its own wording, where plan-work reads it
 - Wrong: step 8 of `setup-checks` names the heading and the lines the answer about the mode takes, and `setup-project` names the section in its account of `environment.md` — the finding of 2 October 2026 on step 8.

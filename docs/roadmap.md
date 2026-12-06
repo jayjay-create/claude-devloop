@@ -16491,6 +16491,16 @@ of them if the reason stops holding — the reason is the point, not the verdict
   of it blocks no merge. Reopen if the check can be held to the readings a
   pull request itself adds or changes — a condition derived from the reason,
   the decision naming none.
+- **A limit on passes over the check chain inside one task.** A number of
+  whole runs of the chain after which a build stops, meant for a run whose
+  chain fails with a different picture on every pass while the task's cut is
+  wrong underneath. Rejected because a number the run counts against itself is
+  an instruction and not an enforcement, and a limit that reads like a
+  safeguard without being one is worse than none: whoever reads it takes the
+  case for covered and stops looking for what would catch it.
+  `hooks/stop-checks.sh` catches a run going round in circles on the same
+  failing classes and resets its count when the classes change. Reopen if a
+  run meets the case of a failure that moves on every pass: it has met none.
 
 ## Names that were rejected
 
