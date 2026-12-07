@@ -1851,20 +1851,6 @@ their section.
 - Trigger: `docs/roadmap-archive-1.md` "bench for the stock-take — issue 8 open with pull request 14 closing it, the"
 - Bench: `docs/roadmap-archive-1.md` "that shape today, so a measurement of the widened query needs one set up for"
 
-### refreshing the control documents opens a pull request for a five-character change
-- Wrong: a refresh of the control documents that changes nothing but the version marker on the five files produces a branch, a commit, a pull request and a merge, without being asked for: `skills/setup-project/SKILL.md` under "## Refreshing an existing setup" writes the marker line anew with the running version and lands it the way step 8 describes; correct by the rule never to merge directly, and out of proportion.
-- Should: a refresh by `skills/setup-project/SKILL.md` lands a change of the version markers alone as it lands every change, through a branch and a pull request; not chosen: a shorter way for a small change, reason: it would carve an exception into the rule never to merge directly, and the case is worth taking up again only with a rule that carves none.
-- Found: Refreshing the control documents opens a pull request for a five-character change.
-- Fix: none
-- Status: Recorded, not built
-
-### nothing in checks.md's shape records that a class's blocking target needs the network
-- Wrong: the shape of `docs/agents/checks.md`, as `skills/setup-project/SKILL.md` writes it under "### `checks.md`", records nothing about a class whose blocking target needs the network: a `scan-deps` target that runs `govulncheck`, blocking, fetches its database from `https://vuln.go.dev`, where `gosec` and `gitleaks` are static analysers, so a blocking `make check` can stall or fail on network reachability; the first such class in any bench.
-- Should: not stated
-- Found: Throwaway projects that exist, and what each is good for.
-- Fix: none
-- Status: Recorded, not built
-
 ### a change bundled into a shell command goes past the per-file hook
 - Wrong: `hooks/hooks.json` registers the per-file checks, `hooks/post-tool-use-checks.sh`, under `PostToolUse` for `Edit|Write|MultiEdit` and not for `Bash`, so a change bundled into a shell command goes past them entirely: a run changed five version markers with one `sed` in a loop and chained staging, committing and pushing into a single call, and the hook never saw it; harmless for version markers, not harmless for content.
 - Should: `shared/editing-tool.md` has a file whose content is text about commands — `docs/agents/environment.md`, the workflow file under `.github/workflows/`, a body file — written with the editing tool and never from the shell, not with a heredoc, `echo`, `cat`, `printf`, `sed` or `tee`, since a change bundled into a shell command goes past the per-file hooks; no rule for every change: where the shell is the right instrument it stays, and which of the two a change wants is not decided in advance.
@@ -1886,20 +1872,6 @@ their section.
 - Fix: `hooks/pre-tool-use-branch-guard.sh` "[ "$BLOCKED" = yes ] || exit 0"
 - Status: Built, never walked
 - Cost: `docs/roadmap-archive-1.md` "The clause reads the destination, not the deletions."
-
-### git push --tags origin moves no branch and is blocked
-- Wrong: standing on the default branch, `git push --tags origin` moves no branch, names no refspec and is blocked by `hooks/pre-tool-use-branch-guard.sh`, a block that protects nothing; read off the hook.
-- Should: `hooks/pre-tool-use-branch-guard.sh` keeps blocking a push with no readable destination on the default branch, `git push --tags origin` among them; not chosen: an exception for a push that names no refspec, reason: "no readable destination means the current branch" is the rule that holds the guard shut, and giving it an exception is how the guard stops being one.
-- Found: Two guard false positives, and a run that stepped around both, measured on 6 September 2026 in `devloop-test-o`.
-- Fix: none
-- Status: Recorded, not built
-
-### git push fork main moves another remote's default branch and is blocked all the same
-- Wrong: standing on the default branch, `git push fork main` moves the default branch of another remote, not this one, and is blocked by `hooks/pre-tool-use-branch-guard.sh` all the same: the guard reads the destination's name and not which remote it lands on; read off the hook.
-- Should: `hooks/pre-tool-use-branch-guard.sh` keeps blocking a push whose destination carries the default branch's name whatever remote it names, a block in the safe direction; not chosen: telling the remotes apart, reason: it would mean resolving remotes from a string.
-- Found: Two guard false positives, and a run that stepped around both, measured on 6 September 2026 in `devloop-test-o`.
-- Fix: none
-- Status: Recorded, not built
 
 ### git -C elsewhere push origin main runs because the condition wants git immediately before push
 - Wrong: with the run standing on the default branch, `git -C /elsewhere push origin main` and `git -C <directory> commit` passed `hooks/pre-tool-use-branch-guard.sh` unseen, because its condition wanted `git` immediately before `push` or `commit`; such a push moves a default branch.
@@ -2076,13 +2048,6 @@ their section.
 - Fix: `skills/setup-project/SKILL.md` "Nothing else of what it does is said there: not that it takes a few minutes,"
 - Status: Built, never walked
 
-### a project set up before 0.122.0 carries filled rows setup-project wrote without the red proof of setup-checks step 5, and the refresh leaves them as they are
-- Wrong: a project set up before 0.122.0 carries `filled` rows in `docs/agents/checks.md` that `setup-project` wrote without the red proof of `setup-checks` step 5, and the refresh of `skills/setup-project/SKILL.md`, under "## Refreshing an existing setup", rewrites the header of the check table and the rules for its columns and leaves the rows as the project's, so that such a row is read as it is by every hook and every build; read off the text, no run met it
-- Should: the refresh of `skills/setup-project/SKILL.md`, reading a `docs/agents/checks.md` whose marker is older than 0.122.0, names its `filled` rows as written without that proof and calls `setup-checks` step 5 over each once, with the person there, the way the step after a merge calls it for a class, so that a row reads `filled` only where its target has been seen going red
-- Found: The check classes get one owner: `setup-project` fills none and calls `setup-checks` in every project with code, the nine canonical target names stand in `shared/canonical-targets.md`, the answer "none" leaves `setup-checks` step 2, the step after a merge brings a project set up without code to the whole check setup, and `start-work` sends a set-up project with no class filled there first; 1 October 2026, version 0.122.0.
-- Fix: none
-- Status: Recorded, not built
-
 ### record-lessons in a project not set up writes docs/agents/standards.md as the directory's first file on whatever branch the run stands on, the guard silent
 - Wrong: `skills/record-lessons/SKILL.md`, typed by a person in a project that is not set up, follows its table at "A rule this project holds that nobody wrote down" into `docs/agents/standards.md` with no check that the project is set up and no branch cut before the write, so that the file is the directory's first and lands in the working tree on whatever branch the run stands on, the main branch included, `hooks/pre-tool-use-branch-guard.sh` exiting 0 while `docs/agents/` is missing; read off the text
 - Should: `skills/record-lessons/SKILL.md`, where `docs/agents/` is missing in a project that is not this plugin's own repository, says that the project is not set up and what would set it up, by what it does and not by name, and writes nothing
@@ -2155,7 +2120,7 @@ their section.
 
 ### a task's own text instructed the run to fill checks.md directly, and neither the skill writing the spec nor the one cutting the tasks forbids such an instruction
 - Wrong: a task's own text instructed the run to fill `docs/agents/checks.md` directly, "Fill the unit class in docs/agents/checks.md, and make sure make check runs it", and a commit on the branch of the task filled the `unit` row, against `shared/checks-owner.md` at "**Do not edit `docs/agents/checks.md` yourself.**"; neither `skills/plan-work/SKILL.md`, which writes the spec, nor `skills/cut-into-tasks/SKILL.md`, which cuts the tasks, said that a task may not; read through gh off the task and the commit
-- Should: `skills/plan-work/SKILL.md` and `skills/cut-into-tasks/SKILL.md` say that no task instructs a write to a file another skill owns, and name `docs/agents/checks.md` as one, so that the instruction cannot be written in the first place
+- Should: `skills/cut-into-tasks/SKILL.md` and `skills/plan-work/SKILL.md` say that no task instructs a write to `docs/agents/checks.md`, since only the check setup writes that file, so that the instruction cannot be written in the first place
 - Found: The two runs of milestone 3 on 3 and 4 October 2026 under 0.126.0, both with the person there: the record saying yes in `devloop-test-u`, the record saying no in `devloop-test-v`; the guard read against a landed record under both answers, the install with nobody there not reached, and fifteen defects read off them; 4 October 2026, version 0.127.0.
 - Fix: `skills/cut-into-tasks/SKILL.md` "`docs/agents/checks.md`: only the check setup writes that file, and a class"
 - Status: Built, never walked
@@ -2201,13 +2166,6 @@ their section.
 - Found: The status of a check class takes four forms and a guard holds the table to them, the unattended mode starts on two permissions more and is set up in `setup-checks` step 8 or through `--auto`, a state is read before a task is released, and a review finding about the table goes a third way; 5 October 2026, version 0.129.0.
 - Fix: `skills/setup-checks/SKILL.md` "**Once the merge is proven, on either way to it: fetch, fast-forward the"
 - Status: Built, never walked
-
-### the two commands before a fresh cut do not catch a local main branch with commits of its own while the remote has nothing new
-- Wrong: the two commands before a fresh cut in `shared/cut-branch.md`, `git rev-parse -q --verify origin/main` and `git switch main && git merge --ff-only origin/main`, do not catch a local main branch with commits of its own while the remote has nothing new: measured with git 2.50.1, `git merge --ff-only origin/main` answers "Already up to date.", exit 0, and the cut is made from the local main branch with that commit on it and not from the main branch as the remote holds it, which the text names "a gap not closed here"; no run met it, such commits arising only outside this workflow, since `hooks/pre-tool-use-branch-guard.sh` blocks a write with the editing tool, `git commit` and `git push` on the main branch in a session and a branch is cut only with the person there
-- Should: before every fresh cut by `shared/cut-branch.md` the run reads whether the local main branch has commits the remote lacks, `git rev-list --count origin/main..main` answering `1` in the measured case, and where it has, stops, cuts nothing, says how many, and the person decides whether they go to the remote or onto a branch of their own
-- Found: The loaded texts lose their history, reasons move to docs/rationale.md.
-- Fix: none
-- Status: Recorded, not built
 
 ### the project read not set up here and the run wrote no introduction, the idea having come with the command, while start-work step 2 says after the introduction to ask what they would like to build and stop, which a run that already has the idea cannot follow
 - Wrong: the status line read "devloop: not set up here" and a run wrote no introduction, the idea having come with the command: its first text came after the labels were created, with nothing said to the person before it, while step 2 of `skills/start-work/SKILL.md` said after the introduction "Then ask what they would like to build, and **stop.**", which a run that already has the idea cannot follow; read off the session log of the run
