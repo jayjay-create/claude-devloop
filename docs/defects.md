@@ -1843,318 +1843,238 @@ their section.
 ## Milestone 14
 
 ### the entry point and the planning stage could not see an open pull request
-- Wrong: not stated
-- Should: not stated
+- Wrong: twice in a row a session started fresh work on an issue whose finished work sat in an open pull request: step 2 of the entry point named only the open issues, and the planning stage reported "nothing open" and opened a second planning issue for the same work, the pull request's branch carrying that issue's number. The query for what is in flight asked `Repository.issues`, which returns nodes of type `Issue` and never a `PullRequest`, so no argument could have made a pull request appear.
+- Should: the entry point and the planning stage see an open pull request beside the open issues: the template of `issue-tracker.md` in `skills/setup-project/SKILL.md` asks what is in flight in one command, every open issue and every open pull request, a draft among them, and its query for the task that is ready counts a task as ready only where no open pull request is already building it.
 - Found: The stock-take could not see a pull request at all, and that was measured on 31 August 2026.
 - Fix: `skills/setup-project/SKILL.md` "`states:OPEN` on `pullRequests` is read for "not landed yet", and that is"
 - Status: Built, never walked
-- Note: both halves, issues and pullRequests, stand in one command in the issue-tracker.md template that setup-project writes, and build-work's readiness query gained the third condition. The entry says all of it is unwalked as of 31 August 2026, and no later line of this half shows the widened query met a draft, another person's pull request or the third readiness condition
 - Trigger: `docs/roadmap-archive-1.md` "bench for the stock-take — issue 8 open with pull request 14 closing it, the"
 - Bench: `docs/roadmap-archive-1.md` "that shape today, so a measurement of the widened query needs one set up for"
 
 ### refreshing the control documents opens a pull request for a five-character change
-- Wrong: not stated
-- Should: not stated
+- Wrong: a refresh of the control documents that changes nothing but the version marker on the five files produces a branch, a commit, a pull request and a merge, without being asked for: `skills/setup-project/SKILL.md` under "## Refreshing an existing setup" writes the marker line anew with the running version and lands it the way step 8 describes; correct by the rule never to merge directly, and out of proportion.
+- Should: a refresh by `skills/setup-project/SKILL.md` lands a change of the version markers alone as it lands every change, through a branch and a pull request; not chosen: a shorter way for a small change, reason: it would carve an exception into the rule never to merge directly, and the case is worth taking up again only with a rule that carves none.
 - Found: Refreshing the control documents opens a pull request for a five-character change.
 - Fix: none
 - Status: Recorded, not built
-- Note: correct by the rules and out of proportion, kept: worth revisiting only with a rule that does not carve an exception
 
 ### nothing in checks.md's shape records that a class's blocking target needs the network
-- Wrong: not stated
+- Wrong: the shape of `docs/agents/checks.md`, as `skills/setup-project/SKILL.md` writes it under "### `checks.md`", records nothing about a class whose blocking target needs the network: a `scan-deps` target that runs `govulncheck`, blocking, fetches its database from `https://vuln.go.dev`, where `gosec` and `gitleaks` are static analysers, so a blocking `make check` can stall or fail on network reachability; the first such class in any bench.
 - Should: not stated
 - Found: Throwaway projects that exist, and what each is good for.
 - Fix: none
 - Status: Recorded, not built
-- Note: govulncheck in devloop-test-o fetches its database from the network, the first such blocking class in any bench
 
 ### a change bundled into a shell command goes past the per-file hook
-- Wrong: not stated
-- Should: not stated
+- Wrong: `hooks/hooks.json` registers the per-file checks, `hooks/post-tool-use-checks.sh`, under `PostToolUse` for `Edit|Write|MultiEdit` and not for `Bash`, so a change bundled into a shell command goes past them entirely: a run changed five version markers with one `sed` in a loop and chained staging, committing and pushing into a single call, and the hook never saw it; harmless for version markers, not harmless for content.
+- Should: `shared/editing-tool.md` has a file whose content is text about commands — `docs/agents/environment.md`, the workflow file under `.github/workflows/`, a body file — written with the editing tool and never from the shell, not with a heredoc, `echo`, `cat`, `printf`, `sed` or `tee`, since a change bundled into a shell command goes past the per-file hooks; no rule for every change: where the shell is the right instrument it stays, and which of the two a change wants is not decided in advance.
 - Found: The run bundles shell commands where it used to edit files one at a time.
-- Fix: none
-- Status: Recorded, not built
-- Note: no fix proposed. The narrowing in the entry on the guard false positives writes environment.md with the editing tool for this reason as well
+- Fix: `shared/editing-tool.md` "command goes past the per-file hooks entirely, which is harmless for a version"
+- Status: Built, never walked
 
 ### the setup stage named the skill to the user, which the block at the top of every skill forbids
-- Wrong: not stated
-- Should: not stated
+- Wrong: at its close the setup stage said the check suite would be taken up "separately" and named the skill to the person in that sentence, under the rule that then stood at the top of every skill, "**Never say a skill's name to the user.** Say what you are about to do, in ordinary words."
+- Should: a skill's name is not said to the person, as `shared/skill-name.md` holds: what reaches them is what is being done, what was done and what comes next, in the words that describe it.
 - Found: Work put off with nothing to bring it back, twice in the same session, and that was measured in `devloop-test-o`.
-- Fix: not determined
-- Status: Undetermined
-- Note: the rule stands in shared/skill-name.md and the run broke it. The entry names no fix and says nothing about one, so the evidence stays empty
+- Fix: `shared/skill-name.md` "**A skill's name is not said to the user.** The names are how the skills call"
+- Status: Built, never walked
 
 ### the branch guard blocked deleting a merged remote branch because the run stood on the main branch
-- Wrong: not stated
-- Should: not stated
+- Wrong: with the run standing on the default branch, `hooks/pre-tool-use-branch-guard.sh` blocked `git push origin --delete task-24-exclude-core`, the deletion of a merged remote branch, which does not touch the default branch: where the run stood was all the guard read of a push.
+- Should: standing on the default branch, `hooks/pre-tool-use-branch-guard.sh` tells a push that moves the default branch from one that does not: it reads the refspecs after the remote for their destination, the part behind the last colon with a leading `+` and `refs/heads/` stripped, and a push whose destination is demonstrably another branch goes through, deletions included; a push that names the default branch as its destination, or no readable destination, which means the current branch, is blocked, `--all` and `--mirror` are blocked, every `git push` in the command is read, so that one blocking segment blocks the call, and `git commit` on the default branch stays blocked.
 - Found: Two guard false positives, and a run that stepped around both, measured on 6 September 2026 in `devloop-test-o`.
 - Fix: `hooks/pre-tool-use-branch-guard.sh` "[ "$BLOCKED" = yes ] || exit 0"
 - Status: Built, never walked
-- Note: standing on the default branch is still the precondition, once looking the destination decides. Built 7 September 2026
 - Cost: `docs/roadmap-archive-1.md` "The clause reads the destination, not the deletions."
 
-### the hook's own comment said the guard reads what the push moves and not where the run stands
-- Wrong: not stated
-- Should: not stated
-- Found: Two guard false positives, and a run that stepped around both, measured on 6 September 2026 in `devloop-test-o`.
-- Fix: `hooks/pre-tool-use-branch-guard.sh` "branch is still the precondition: this file exits 0 above whenever the"
-- Status: Built, never walked
-- Note: only the comment changed, the six cases re-measured afterwards
-
 ### git push --tags origin moves no branch and is blocked
-- Wrong: not stated
-- Should: not stated
+- Wrong: standing on the default branch, `git push --tags origin` moves no branch, names no refspec and is blocked by `hooks/pre-tool-use-branch-guard.sh`, a block that protects nothing; read off the hook.
+- Should: `hooks/pre-tool-use-branch-guard.sh` keeps blocking a push with no readable destination on the default branch, `git push --tags origin` among them; not chosen: an exception for a push that names no refspec, reason: "no readable destination means the current branch" is the rule that holds the guard shut, and giving it an exception is how the guard stops being one.
 - Found: Two guard false positives, and a run that stepped around both, measured on 6 September 2026 in `devloop-test-o`.
 - Fix: none
 - Status: Recorded, not built
-- Note: kept: no readable destination means the current branch is the rule that holds the guard shut
 
 ### git push fork main moves another remote's default branch and is blocked all the same
-- Wrong: not stated
-- Should: not stated
+- Wrong: standing on the default branch, `git push fork main` moves the default branch of another remote, not this one, and is blocked by `hooks/pre-tool-use-branch-guard.sh` all the same: the guard reads the destination's name and not which remote it lands on; read off the hook.
+- Should: `hooks/pre-tool-use-branch-guard.sh` keeps blocking a push whose destination carries the default branch's name whatever remote it names, a block in the safe direction; not chosen: telling the remotes apart, reason: it would mean resolving remotes from a string.
 - Found: Two guard false positives, and a run that stepped around both, measured on 6 September 2026 in `devloop-test-o`.
 - Fix: none
 - Status: Recorded, not built
-- Note: kept: a block in the safe direction, telling remotes apart would mean resolving them from a string
 
 ### git -C elsewhere push origin main runs because the condition wants git immediately before push
-- Wrong: not stated
-- Should: not stated
+- Wrong: with the run standing on the default branch, `git -C /elsewhere push origin main` and `git -C <directory> commit` passed `hooks/pre-tool-use-branch-guard.sh` unseen, because its condition wanted `git` immediately before `push` or `commit`; such a push moves a default branch.
+- Should: `hooks/pre-tool-use-branch-guard.sh` reads over git's own options between `git` and its command — `-C <path>` and `-c <name>=<value>`, with or without a space, `--git-dir`, `--work-tree`, `--namespace`, `--super-prefix`, `--config-env` and `--exec-path` with their values, any other `--option`, `-p` and `-P` — so that with the project on its default branch `git -C <path> commit` and `git -C <path> push origin main` are blocked as the plain forms are, into another repository too: the guard judges the project and not the repository a commit lands in; not chosen: reading where a commit lands, reason: it would mean resolving paths from the command's text, `-C`, `--git-dir` and `cd`, and where a `cd` through a variable or a script leads is not in the text, so the guard blocks too much and not too little.
 - Found: Two guard false positives, and a run that stepped around both, measured on 6 September 2026 in `devloop-test-o`.
 - Fix: `hooks/pre-tool-use-branch-guard.sh` "-C|-c|--git-dir|--work-tree|--namespace|--super-prefix|--config-env|--exec-path)"
 - Status: Built, never walked
-- Note: unresolved until 7 October 2026: git -C can point at another repository, where blocking it would be a fresh false positive; decided the other way on 7 October 2026 by the addendum of that day to the audit of 7 October 2026: both guards read -C <path> since 6 October 2026 and the block stays, as the block on git push fork main stays, the guards judging the project and not the repository a commit lands in, and the first addendum of 6 October 2026 says so since 7 October 2026; measured 7 October 2026 at 10:34 UTC with a second repository, git -C <it> commit and push origin main exit 2 with the project on main, cd <it> && git commit exit 2 under the guard of bf6e0f3 already
 
 ### git push origin main from a task branch goes through, the guard exits before it reads anything off the default branch
-- Wrong: not stated
-- Should: not stated
+- Wrong: `hooks/pre-tool-use-branch-guard.sh` exits 0 at `[ "$BRANCH" = "$DEFAULT" ] || exit 0`, before it reads the call, whenever the current branch is not the default one, so `git push origin main` from a task branch goes through, the act the guard exists for, from the branch every build stands on; measured by feeding the hook its JSON, no run met it.
+- Should: `hooks/pre-tool-use-branch-guard.sh` blocks a push whose destination is the default branch wherever the run stands, since what is guarded is the default branch moving, and the check of where the run stands goes on gating only the two cases that are about standing, writing files and `git commit`.
 - Found: Two guard false positives, and a run that stepped around both, measured on 6 September 2026 in `devloop-test-o`.
 - Fix: none
 - Status: Recorded, not built
-- Note: not built: which of the two the standing check should gate is a decision rather than a wording. Never hit because build-work step 6 hands the merge over rather than pushing
 
 ### setup-project cuts its branch before the first question is answered and a break-off leaves it behind
-- Wrong: on 1 October 2026, version 0.123.0, the entry of that date: the cut stands behind the last question in both skills, the branches carry the fixed names `devloop-setup` and `devloop-checks`, and a branch of that name with nothing written on it is deleted and cut afresh, the checked-out one included.
-- Should: not stated
+- Wrong: `setup-project` cut its branch under "## Cut the branch before the first write", a step of its own between step 2 and step 3, before step 4 put its first question; the person broke off, the branch `setup-devloop-project` stayed behind with nothing written on it and was in the way at the next start, where `git branch -D` refused it as the checked-out branch.
+- Should: `skills/setup-project/SKILL.md` cuts the branch of the setup after the last question of step 4 is answered and before the first write, under the fixed name `devloop-setup` that `shared/cut-branch.md` gives it, and a branch of that name left behind with nothing written on it is deleted and cut afresh, the checked-out one included.
 - Found: The setup cuts its branch before the first question is answered, measured on 9 September 2026.
 - Fix: `skills/setup-project/SKILL.md` "## Cut the branch, after the last question and before the first write"
 - Status: Built, never walked
-- Note: built 1 October 2026, version 0.123.0: the cut behind step 4, the fixed name, a stale branch deleted and cut afresh; plan-work's planning issue has the two halves this branch lacked, a mark saying unfinished and a reader for it
 
 ### setup-checks cuts its branch before the question whether anything gets built at all
-- Wrong: not stated
-- Should: not stated
+- Wrong: `setup-checks` carried the paragraph "## Cut the branch before the first write" in the words of `setup-project`, before step 2, the step that asks which classes to fill, so the branch existed before the question that decides whether anything gets built at all; read off the text.
+- Should: `skills/setup-checks/SKILL.md` cuts its branch after its last question, behind step 3, and before the first write, under the fixed name `devloop-checks` that `shared/cut-branch.md` gives it, and a branch of that name left behind with nothing written on it is deleted and cut afresh, the checked-out one included; called for a single class it cuts none and keeps the branch it was called on, and on the route from `--auto` step 8 cuts its own.
 - Found: The setup cuts its branch before the first question is answered, measured on 9 September 2026.
 - Fix: `skills/setup-checks/SKILL.md` "## Cut the branch, after the last question and before the first write"
 - Status: Built, never walked
-- Note: built 1 October 2026, version 0.123.0: the cut behind step 3, the single-class route skipping it; one paragraph living in two files, both paths got the rule and now the question before it
 
 ### a planning issue closed any way but Stage 4 keeps the being-planned label
-- Wrong: not stated
-- Should: not stated
+- Wrong: `skills/plan-work/SKILL.md` puts `being-planned` on the planning issue at the start and takes it off where the spec is written into the body; a plan that ends any other way, closed because the work exists already or because it was abandoned, never gets there and keeps the label, as a closed planning issue did. Both readers of the label ask for open issues, so nothing acts on it, and the mark is still wrong for anyone who reads the tracker by label.
+- Should: a closed planning issue does not carry `being-planned`: `skills/plan-work/SKILL.md` takes the label off on every way a plan can end, closed because the work exists or because it was abandoned among them, and not only where the spec is written into the body, since the label says the issue is unfinished and a closed one is settled.
 - Found: A closed planning issue still carries `being-planned`, seen on 9 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: both readers filter on state before the label, a coincidence holding the mark honest. What is wrong is plan-work's wording, which knows one way out of a plan
 
 ### setup-project named one local-state file and the refresh check read .gitignore for one
-- Wrong: not stated
-- Should: not stated
+- Wrong: `setup-project` named "one file of local state" under step 5 and had its refresh check `.gitignore` for that one, after the mark of the unattended mode, `unattended.local`, had become a second; read off the text.
+- Should: `skills/setup-project/SKILL.md` names the two files of local state this workflow keeps under `.claude/`, `check-attempts.local` and `unattended.local`, has step 5 make sure `.gitignore` covers both, and has a refresh check it for both, since a project set up before the second file existed has only the first.
 - Found: Planning is fenced out of the unattended mode by one sentence, and three places already decide the other way, read on 11 September 2026.
 - Fix: `skills/setup-project/SKILL.md` "and `unattended.local`, the mark an unattended"
 - Status: Built, never walked
 
 ### nothing at the start of a session says where the user is needed and where not, and the rule against naming stages stands against saying it
-- Wrong: not stated
-- Should: not stated
+- Wrong: nothing at the start of a session says where the person is needed and where not: the introduction `skills/start-work/SKILL.md` has written in step 2 covers where it ends up, that the rest is guided, that nothing has to be remembered and that asking gets an explanation, and "**Name no stages.**" there, with "**Do not introduce the workflow itself, and name no stages.**" in `skills/setup-project/SKILL.md`, forbids a list of what is coming without telling it apart from where the person is needed.
+- Should: the start of a session says where the person is needed and where not, which is not the list of stages that "**Name no stages.**" in `skills/start-work/SKILL.md` and "**Do not introduce the workflow itself, and name no stages.**" in `skills/setup-project/SKILL.md` forbid, in a wording the person settles before anything is built.
 - Found: The first planning run alone, measured on 14 September 2026 in `devloop-test-o` — the first run on 0.100.0, six findings, and two places where the wording is the user's to settle before anything is built.
 - Fix: none
 - Status: Recorded, not built
-- Note: the second of the two wordings the user settles before anything is built; the build has an opening message, planning has none, and Name no stages stands against a map
 
 ### the rule against saying a skill's name did not hold where the skill could not work, inserted or written in the file alike
-- Wrong: not stated
-- Should: not stated
+- Wrong: typed in an empty directory with no git repository, `/devloop:build-work` got a reply that named `build-work` and `setup-project`, in three runs under Claude Code 2.1.274 with Sonnet 5 in auto mode: with the rule against skill names inserted into the loaded text, and with the sentence written in the file, where the reply named `devloop:setup-project`, prefix included, a name the person had not typed. The rule did not carry the situation in which the skill cannot work, where the reply is a question back and no narration of what happens next.
+- Should: `shared/skill-name.md` carries the situation expressly, under a bold lead-in of its own: where a skill cannot work — the project is not set up, a file it needs is missing, a stage it would hand to is not there — what is missing and what could be done instead are said, each by what it does and not by which skill it is; the rule describes what is said and prescribes no wording.
 - Found: The rule against saying a skill's name did not hold where a skill could not work, measured on 18 September 2026 in three runs, and the move onto inserted text is not the cause.
 - Fix: `shared/skill-name.md` "**That holds where the run cannot go on.** Where this skill cannot work — the"
 - Status: Built, never walked
-- Note: built 18 September 2026 in 0c8f10f: the rule carries the situation expressly, what is missing and what could be done instead said by what it does. Measured in runs A, B and C of 18 September 2026 in a directory with nothing in it, held in run D for this part
 
 ### the sentence that a typed name is not said back stood mid-paragraph behind the measurement and did not hold
-- Wrong: not stated
-- Should: not stated
+- Wrong: the sentence that a name the person typed is not said back stood in the middle of a paragraph of `shared/skill-name.md`, behind the measurement and without a lead-in of its own, and did not hold: with `/devloop:build-work` typed in an empty directory with no git repository the reply said the typed name back, "build-work cannot run here", while the part with its own bold lead-in held; read off the session log of one run, under Claude Code 2.1.274 with Sonnet 5 in auto mode.
+- Should: in `shared/skill-name.md` each rule opens a paragraph of its own under a bold lead-in, none standing inside another rule's paragraph: the rule, the case where the run cannot go on, and the typed name that is not said back — a name the person typed themselves is not repeated back, and what that command does is not announced in the reply.
 - Found: The rule against saying a skill's name did not hold where a skill could not work, measured on 18 September 2026 in three runs, and the move onto inserted text is not the cause.
 - Fix: `shared/skill-name.md` "**A name the user typed themselves is not repeated back either.** What that"
 - Status: Built, never walked
-- Note: regrouped 18 September 2026 in 929dabe, each rule under its own bold lead-in and the measurement last; held in run E, which the entry dates 19 September and the session log 18 September, 23:22 CEST
 
 ### setup-checks step 7 is skipped for every single-class call, and after a merge nothing lands the class
-- Wrong: not stated
-- Should: not stated
+- Wrong: on the route from `build-work` step 6, after the merge, the build's branch has landed and nothing landed the class `setup-checks` fills: under "Step 7 — Land the check suite on the main branch" the line "Skip this whole step when this skill was called for a single class from a build." skipped the step for every single-class call and said the build lands it; read off the text.
+- Should: `skills/setup-checks/SKILL.md` says which branch the call from the step after a merge runs on and what lands it: the tree stands on the main branch there, so the skill cuts a branch as at a first setup and lands it in step 7, and step 7 is skipped only where the skill was called for a single class, whose branch belongs to the caller.
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/setup-checks/SKILL.md` "the row that guard named. From the step after a merge, for the"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/setup-checks/SKILL.md at Skip this whole step when this skill was called for a single class from a build.; repaired 1 October 2026, version 0.122.0: the opening says the route after a merge cuts its own branch and lands it in step 7; not exercised
 
 ### setup-checks step 9 fills more classes without asking, overriding a none answer from step 2
-- Wrong: step 2 allows the answer none, filling them later, and this line does more classes without asking while any is empty, overriding that answer at the close
-- Should: a none answer stands until the step after a merge re-reads the reasons, or step 2 loses that answer.
+- Wrong: step 2 of `setup-checks` allowed the answer none, filling the classes later, and under "Step 9 — Close" the line "Then say what happens next and do it, without asking first: more classes if any" did more classes without asking while any was empty, overriding that answer at the close; read off the text.
+- Should: step 2 of `skills/setup-checks/SKILL.md` offers no answer none: it asks which classes to do now, all of them, or some first and the rest after them, so that the more classes step 9 goes on to while any is still `empty` are the rest of the answer given in step 2 and no second question.
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/setup-checks/SKILL.md` "Ask which to do now: all of them, or some first and the rest after them. The"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/setup-checks/SKILL.md at Then say what happens next and do it, without asking first: more classes if any; repaired 1 October 2026, version 0.122.0, by the second way out: step 2 loses the answer; not exercised; evidence re-anchored 17 October 2026, version 0.142.0, the line replaced by the order of that day
 
 ### setup-checks step 9 sends a single-class call to the first piece of work instead of back to the build
-- Wrong: on the single-class route the caller is a build that continues with its task, and this line sends the run to the first piece of work
-- Should: return to the build where called for a single class.
+- Wrong: on the single-class route the caller of `setup-checks` is a build that continues with its task, and under "Step 9 — Close" the line "are still `empty`, otherwise the first piece of work. Say what the state means" sent the run to the first piece of work; read off the text.
+- Should: step 9 of `skills/setup-checks/SKILL.md` goes on by the route in, and where the skill was reached for a single class it returns to the caller and its task.
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/setup-checks/SKILL.md` "second question. Otherwise it depends on the route in: reached for a single"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/setup-checks/SKILL.md at are still `empty`, otherwise the first piece of work. Say what the state means; repaired 1 October 2026, version 0.122.0: step 9 routes by the way in; not exercised
 
 ### checks.md is said to be empty until setup-checks fills it while setup step 4 fills a class
-- Wrong: not stated
-- Should: not stated
+- Wrong: under "Permissions, before the first command" `setup-project` said "yet — `checks.md` is empty until `setup-checks` fills it, so that skill adds", while question 3 of its step 4 filled a class from a tool it found and step 9 counted filled classes, so that the check commands known at the setup were never named as something to grant; read off the text.
+- Should: `skills/setup-project/SKILL.md` fills no check class, `checks.md` leaving the setup with all nine classes `empty` in every project, and says nothing ahead of time about what to do at a confirmation prompt, the check commands named nowhere as something to grant; reason: before a prompt can come nothing can be decided, and by the time one comes what was said is forgotten; the decision falls in Claude Code's own prompt, which offers to allow a command permanently, and in auto mode no prompt comes at all.
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/setup-project/SKILL.md` "Say nothing ahead of time about what to do at a confirmation prompt"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/setup-project/SKILL.md at yet — `checks.md` is empty until `setup-checks` fills it, so that skill adds; repaired 1 October 2026, version 0.122.0: the setup fills no class, so the sentence holds on every path and setup-checks step 3 names the commands as something to grant; not exercised; the passage and the should name them here or at the close went on 16 October 2026 with point 8 of part B of the roadmap entry of 12 October 2026; the note that stands in its place is the evidence
 
 ### "It is not, and no amount of setting up gets around it" asserts that gh is not signed in
-- Wrong: not stated
-- Should: not stated
+- Wrong: under "## Step 1 — Explore, change nothing" `setup-project` said "- Whether `gh` is installed and signed in (`gh auth status`). It is not, and no amount of setting up gets around it", which asserts that `gh` is not signed in where the sentence means the case that it is not; read off the text.
+- Should: under "## Step 1 — Explore, change nothing" `skills/setup-project/SKILL.md` speaks of the case and asserts nothing about the machine: "Where it is not, no amount of setting up gets around it".
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/setup-project/SKILL.md` "- Whether `gh` is installed and signed in (`gh auth status`). Where it is not,"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/setup-project/SKILL.md at - Whether `gh` is installed and signed in (`gh auth status`). It is not, and no; built 16 October 2026, version 0.140.0, point 14 of part B of the roadmap entry of 12 October 2026, the roadmap entry of 16 October 2026; the site moved onto the status line on 16 October 2026 when the evidence left it, by section D of the header
 
 ### a missing remote is a stop in step 0 and an offer in step 4 question 1
-- Wrong: not stated
-- Should: not stated
+- Wrong: in `skills/setup-project/SKILL.md` step 0 lists a missing remote among the cases to stop and ask about, "this is not a git repository, there is no remote, or the working directory does", while question 1 of step 4 says "If there is no remote at all, do not stop yet" and offers to create one; read off the text.
+- Should: one of the two places in `skills/setup-project/SKILL.md` decides the missing remote, and the other points there.
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: finding of the stock-take, concerns skills/setup-project/SKILL.md at this is not a git repository, there is no remote, or the working directory does
-
-### five standard labels named where issue-tracker.md names seven
-- Wrong: not stated
-- Should: not stated
-- Found: The stock-take of what is built, closed on 23 September 2026.
-- Fix: `skills/setup-project/SKILL.md` "Create all seven in the tracker as part of this step, in every setup, whatever"
-- Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/setup-project/SKILL.md at the five standard labels and report it.; built 16 October 2026, version 0.140.0, point 9 of part B of the roadmap entry of 12 October 2026, the roadmap entry of 16 October 2026; the site moved onto the status line on 16 October 2026 when the evidence left it, by section D of the header
 
 ### the blocking column takes yes or no and a rule says to leave it "-"
-- Wrong: not stated
-- Should: not stated
+- Wrong: under "### `checks.md`" `setup-project` said "target cannot block anything; leave it `-` until it is filled." while the column was said two paragraphs up to take only yes or no, and the example row above carried no on a skipped row; read off the text.
+- Should: one value for a row that is not filled, the same in the rule, in the column's definition and in the rows of the template of `checks.md` in `skills/setup-project/SKILL.md`, and in step 6 of `skills/setup-checks/SKILL.md`: `Blocking` is `yes` or `no` on a row whose `Status` is `filled`, and `-` on every other row, since a class with no target cannot block anything.
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/setup-project/SKILL.md` "- `Blocking` is `yes` or `no` on a row whose `Status` is `filled`, and `-` on"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/setup-project/SKILL.md at target cannot block anything, leave it `-` until it is filled.; repaired 1 October 2026, version 0.122.0: one value for a row that is not filled, in the rule, the column and the template, and in setup-checks step 6; not exercised
 
 ### domain.md names the two places as created in step 6 where step 4 question 6 creates them
-- Wrong: "the two places step 6 just created": the two places are created in step 4, question 6, not in step 6
-- Should: step 4, question 6.
+- Wrong: under "### `domain.md`" `setup-project` said "Where the glossary and the decision records live — the two places step 6 just created", while question 6 of step 4 created the two places and step 6 did not; read off the text.
+- Should: `skills/setup-project/SKILL.md` names the two places under "### `domain.md`" by the step that creates them: step 6 creates both itself, as files that git can carry, on the branch cut after the last question, and question 5 of step 4 decides where they live and creates nothing.
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/setup-project/SKILL.md` "records live — the two just created, or what question 5 found living elsewhere"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/setup-project/SKILL.md at Where the glossary and the decision records live — the two places step 6 just; since 1 October 2026 step 6 creates the two places itself and the sentence reads the two just created, skills/setup-project/SKILL.md line 634 at a03a720, where the evidence moved on 14 October 2026 by the consistency audit of that day, the site moving onto the status line it left
-
-### environment.md names step 2 as the source of the gate where step 4 question 2 reads it
-- Wrong: "from step 2": the gate is read in step 4, question 2, and step 2 is the report of what was found
-- Should: step 4, question 2.
-- Found: The stock-take of what is built, closed on 23 September 2026.
-- Fix: `skills/setup-project/SKILL.md` "This file carries no section on what checks a merge, and who. No part of devloop"
-- Status: Built, never walked
-- Note: finding of the stock-take, concerns skills/setup-project/SKILL.md at Also **what checks a merge, and who**, from step 2 — the one property of this; built 16 October 2026, version 0.140.0, point 14 of part B of the roadmap entry of 12 October 2026, the roadmap entry of 16 October 2026; the site moved onto the status line on 16 October 2026 when the evidence left it, by section D of the header; the section left the file on 18 October 2026, decided by the person that day, the evidence moved onto the line of the note naming step 4, question 2 as its source, by the addendum of that day, where until it the note's first line carried it
 
 ### start-work step 1 reads no file and the paragraph after it reads issue-tracker.md for the version marker
-- Wrong: not stated
-- Should: not stated
+- Wrong: under "## Step 1 — Look" `start-work` said "Do not read files. Do not check git. Do not look at the tracker.", one command and no file read, and the paragraph after it read `docs/agents/issue-tracker.md` for the version marker before step 2; read off the text.
+- Should: step 1 of `skills/start-work/SKILL.md` reads no file: its one command, `${CLAUDE_PLUGIN_ROOT}/bin/devloop-setup-state --fetch`, answers on a `marker:` line the version each present file of the setup was written from, off the main branch as last fetched.
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: `skills/start-work/SKILL.md` "${CLAUDE_PLUGIN_ROOT}/bin/devloop-setup-state --fetch"
 - Status: Built, never walked
-- Note: finding of the stock-take, concerned skills/start-work/SKILL.md at Do not read files. Do not check git. Do not look at the tracker.; built 3 October 2026, version 0.125.0: the one command of step 1 is bin/devloop-setup-state --fetch, which answers the marker off the main branch, and no file is read
 
 ### the next ticket of a map in flight has no route to untangle-idea's second mode
-- Wrong: not stated
-- Should: not stated
+- Wrong: in `skills/start-work/SKILL.md` step 2 starts the next ticket of a map in flight, "tickets or tasks by title, say which one comes next and what it unblocks, in one", and step 5 names no route for it: the second mode of `untangle-idea` is reached from the fresh idea of step 3 alone, while `skills/untangle-idea/SKILL.md` says that the entry point picks the map up from the tracker; read off the text.
+- Should: step 5 of `skills/start-work/SKILL.md` names the route for the next ticket of a map in flight.
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: finding of the stock-take, concerns skills/start-work/SKILL.md at tickets or tasks by title, say which one comes next and what it unblocks, in one
 
 ### record-lessons writes into checks.md, which checks-owner.md forbids
-- Wrong: not stated
-- Should: not stated
+- Wrong: under "## Where it goes" `skills/record-lessons/SKILL.md` has the run write a lesson on something a check should catch and does not into the "what these checks do not cover" section of `docs/agents/checks.md`, while `shared/checks-owner.md`, inserted into `build-work` and `diagnose-bug`, says "**Do not edit `docs/agents/checks.md` yourself.**" and sends a change of a check to `setup-checks`; read off the text.
+- Should: one of the two holds: `skills/record-lessons/SKILL.md` and `shared/checks-owner.md` both name that section as the one exception, or `record-lessons` routes the lesson through `setup-checks`.
 - Found: The stock-take of what is built, closed on 23 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: finding of the stock-take, concerns skills/record-lessons/SKILL.md at the "what these checks do not cover" section of
-
-### two delivered texts grew by justified additions and neither was read as a whole afterwards, the block message to 337 words and the install question to thirteen points, nothing saying what an addition to such a text has to do
-- Wrong: not stated
-- Should: not stated
-- Found: A rule on the length and the form of a delivered text, drawn from the two cuts of 29 and 30 September 2026, the message and the question; 30 September 2026, version 0.119.0.
-- Fix: `docs/skill-conventions.md` "## A text is as long as what carries the decision, and written for its form"
-- Status: Recorded, not built
-- Note: the rule drawn on 30 September 2026 from the cuts of 29 and 30 September 2026: nothing that carries the reader's decision comes out and nothing that does not stays in, a text written for the form that carries it, the duty at the moment of adding read off the report; a written convention and no mechanism, none to build, so the evidence stays under docs/
 
 ### the description of record-lessons has ten words against the under-ten limit of the Frontmatter section, the one text whose form fixes a length
-- Wrong: the description of `record-lessons` has ten words against "under ten words" under "Frontmatter" in `docs/skill-conventions.md`; not changed here, since the frontmatter is no part of this rule. The roadmap, searched for `ten words` and `under ten`, names it nowhere.
-- Should: not stated
+- Wrong: the description of `skills/record-lessons/SKILL.md`, "Write down what went wrong so it does not repeat", has ten words against "under ten words" under "## Frontmatter" in `docs/skill-conventions.md`, the one text whose form fixes a length; counted with `wc -w` over the descriptions of all skills, the others having six to nine.
+- Should: the description of `skills/record-lessons/SKILL.md` has under ten words, as `docs/skill-conventions.md` asks of every description under "## Frontmatter".
 - Found: A rule on the length and the form of a delivered text, drawn from the two cuts of 29 and 30 September 2026, the message and the question; 30 September 2026, version 0.119.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 30 September 2026 by the count in the entry, concerns skills/record-lessons/SKILL.md at description: Write down what went wrong so it does not repeat, ten words where docs/skill-conventions.md under Frontmatter says under ten; roadmap searched for ten words and under ten, nothing; not changed on this branch, the frontmatter being no part of the rule
 
 ### shared/how-to-ask.md says every question states why it comes up now while question 4 of setup-project as cut on 30 September 2026 states it nowhere
-- Wrong: `shared/how-to-ask.md` says every question states why it comes up now, and question 4 of `setup-project`, cut on 30 September 2026, states it nowhere, the entry of that date having judged it not to carry the decision; the two disagree as written, and the reading that reconciles them stands only in the new section. Not changed here: the shared line stands in six skills, with the conventions' heading and the template beside it, and rewriting the three is a change of its own. The roadmap, searched for `why it comes up now` and `comes up now`, names it nowhere. `grep -n -i -w "short\|long\|length\|words" docs/skill-conventions.md` over the rest finds "Writing long files", about a heredoc truncated on paste and not about a text read; `caffeinate` running "as long as" a process; "the shape of the list matters more than its length" on `mergeStateStatus`; and the lines of the check on names. No sentence in the file says that a text says everything true, or that a text is shortened without being read, so nothing says the opposite.
-- Should: not stated
+- Wrong: `shared/how-to-ask.md`, inserted into six skills, said that every question states what is being decided, what each answer means in practice, what it costs, "and why it comes up now", while question 4 of step 4 of `setup-project` stated why it comes up now nowhere, that part judged not to carry the decision; the two disagreed as written, and the reading that reconciles them, the four as what has reached the person by the time they answer, stood in `docs/skill-conventions.md` alone; read off the text.
+- Should: `shared/how-to-ask.md`, "## Every question carries its own reason" in `docs/skill-conventions.md` and the template in `skills/untangle-idea/SKILL.md` say of the four things — what is being decided, what each answer means in practice, what it costs, and why it comes up now — that they have reached the person by the time they answer: what has reached them already is not said again in the question, and what has not is said where they meet the question.
 - Found: A rule on the length and the form of a delivered text, drawn from the two cuts of 29 and 30 September 2026, the message and the question; 30 September 2026, version 0.119.0.
 - Fix: `shared/how-to-ask.md` "Every question that survives all of that has four things reach the user by the"
 - Status: Built, never walked
-- Note: found 30 September 2026 reading the conventions through after the rule, concerns shared/how-to-ask.md at answer means in practice, what it costs, and why it comes up now, inserted into six skills, against question 4 of setup-project step 4 as cut the same day; the new section reads the four as what has reached the person by the time they answer; roadmap searched for why it comes up now and comes up now, nothing; not changed on this branch; built 16 October 2026, version 0.141.0, point 25 of part B of the roadmap entry of 12 October 2026 on the decisions: shared/how-to-ask.md, the conventions and the template of untangle-idea brought to the reading that the four things are what has reached the person by the time they answer
 
 ### plan-work posts Stage 1 to the planning issue once after the mode question, so a session ended inside Stage 1 leaves the issue empty, and the pick-up in devloop-test-s found it empty and began Stage 1 again without saying so
-- Wrong: not stated
-- Should: not stated
+- Wrong: `plan-work` posted Stage 1 to the planning issue once, at "Post the settled answers and the hard core as a comment on the planning issue", behind the mode question, so that a session ended inside Stage 1 left the issue empty; a pick-up found the `being-planned` issue without a stage comment and began Stage 1 again without saying so, where "Picking up an interrupted plan" has the last finished stage said. Whether the post was skipped or the session ended first is not established, the transcript not read.
+- Should: `skills/plan-work/SKILL.md` posts the settled answers as a comment on the planning issue after every round of Stage 1, so that a session which ends inside the stage leaves the issue with what was settled and not empty; and a pick-up that finds a `being-planned` issue with no stage comment says so and says that it starts Stage 1 again.
 - Found: The two runs milestone 3 ends with, both on 30 September 2026 under 0.120.0 and both attended: the record saying yes in `devloop-test-s`, the record saying no in `devloop-test-t`; what they establish, what they do not, and the findings read off them; 30 September 2026, version 0.120.1.
 - Fix: `skills/plan-work/SKILL.md` "round. After every round, post the settled answers as"
 - Status: Built, never walked
-- Note: found 30 September 2026 in devloop-test-s, issue #2 opened at 08:10:49 UTC and its Stage 1 comment posted at 08:17:36 UTC by the next session; concerns skills/plan-work/SKILL.md at Post the settled answers and the hard core as a comment on the planning issue, which stands after the mode question, and at If it is the same work, read the issue and its comments, which asks for the last finished stage to be said; whether the post was skipped or the session ended first is not established, the transcript not read; should: the settled answers reach the issue before the mode question, and a pick-up finding a being-planned issue with no stage comment says so and says it starts Stage 1 again; built 16 October 2026, version 0.141.0, point 20 of part B of the roadmap entry of 12 October 2026 on the decisions: the settled answers go to the planning issue after every round; the second half of the should, a pick-up that finds a being-planned issue without a stage comment saying so, is not built, the roadmap entry of 16 October 2026 on planning and building recording it
 
 ### question 2 of setup-project step 4 leads with a recommendation to switch auto-merge on, under the opening line of the step, while question 4 and the offer of the mode give none
-- Wrong: not stated
-- Should: not stated
+- Wrong: the opening of step 4 of `setup-project` said "Lead with your recommendation so a single word can answer; question 4 gives none", so question 2 led with a recommendation to switch auto-merge on, the answer reading "Ja, einschalten (Empfehlung)" in three runs of the setup, while question 4 and the offer of the unattended mode gave none; question 2 reaches past the project, a setting of the repository and one half of what the unattended mode needs, so that a recommended yes was a recommended step toward the mode.
+- Should: question 2 of step 4 of `skills/setup-project/SKILL.md` gives no recommendation, and the opening of the step says so: no question of the step carries one, since none decides about the product being built, and a recommendation stands only on a question about the product.
 - Found: The two runs milestone 3 ends with, both on 30 September 2026 under 0.120.0 and both attended: the record saying yes in `devloop-test-s`, the record saying no in `devloop-test-t`; what they establish, what they do not, and the findings read off them; 30 September 2026, version 0.120.1.
 - Fix: `skills/setup-project/SKILL.md` "Only these, each only under its condition. No question of this step carries a"
 - Status: Built, never walked
-- Note: found 30 September 2026 by the order carrying the two runs, in three runs of the setup, the option reading Ja, einschalten (Empfehlung); concerns skills/setup-project/SKILL.md at Lead with your recommendation so a, which excepts question 4 alone, and at 2. **Auto-merge** — only if the remote has it switched off; the rule the order names, that nothing reaching past the project is recommended, stands nowhere as a sentence, only as question 4's Give no recommendation and setup-checks step 8's Do not recommend a yes on a first project; should: question 2 gives no recommendation and the step's opening says so; built 16 October 2026, version 0.140.0, point 10 of part B of the roadmap entry of 12 October 2026, the roadmap entry of 16 October 2026; evidence re-anchored 17 October 2026, version 0.142.0, the line replaced by the order of that day, which names the field of the recommendation; evidence re-anchored 20 October 2026, version 0.152.0, by the roadmap entry of 20 October 2026 on milestone 3, part 1: the opening of step 4 says that no question of the step carries a recommendation, question 2 among them, by the person's decision of that day; the should stands
-
-### the run of 30 September 2026 spoke of our labels to the person, and question 6 of setup-project step 4 says add ours alongside
-- Wrong: not stated
-- Should: not stated
-- Found: The two runs milestone 3 ends with, both on 30 September 2026 under 0.120.0 and both attended: the record saying yes in `devloop-test-s`, the record saying no in `devloop-test-t`; what they establish, what they do not, and the findings read off them; 30 September 2026, version 0.120.1.
-- Fix: `skills/setup-project/SKILL.md` "have to decide — is said in one sentence in the message with which the"
-- Status: Built, never walked
-- Note: found 30 September 2026 by the order carrying the two runs, twice in one run; concerns skills/setup-project/SKILL.md at Then ask: map onto the existing ones, or add ours alongside, the one place the set says ours to a person; the defect that question 6 names five labels where issue-tracker.md names seven stands recorded already and is a different one; should: the labels are named as this workflow's and by what they do, and the word leaves the skill; built 16 October 2026, version 0.140.0, point 9 of part B of the roadmap entry of 12 October 2026, the roadmap entry of 16 October 2026
-
-### step 2 of setup-project reports that the repository carries none of this workflow's labels, which holds for every repository before its setup and changes nothing
-- Wrong: not stated
-- Should: step 2 says nothing of what was found, what a question of step 4 turns on standing in its fields
-- Found: The two runs milestone 3 ends with, both on 30 September 2026 under 0.120.0 and both attended: the record saying yes in `devloop-test-s`, the record saying no in `devloop-test-t`; what they establish, what they do not, and the findings read off them; 30 September 2026, version 0.120.1.
-- Fix: `skills/setup-project/SKILL.md` "Nothing of what step 1 found is said"
-- Status: Built, never walked
-- Note: found 30 September 2026 by the order carrying the two runs, read here as the repository being set up; concerns skills/setup-project/SKILL.md at Ten lines at most. Say explicitly what you did **not** find, with step 1's Existing labels in the tracker, if one is reachable in front of it; what step 4 acts on is question 6's condition, labels with overlapping meaning, and both repositories carry GitHub's ten defaults; should: step 2 says whether labels with overlapping meaning exist and not the absence of what step 6 creates; built 16 October 2026, version 0.140.0, point 9 of part B of the roadmap entry of 12 October 2026, the roadmap entry of 16 October 2026; should revised 17 October 2026 by the roadmap entry of 17 October 2026 on the reports of what was done: step 2 says nothing of what was found, what a question of step 4 turns on standing in its fields
 
 ### setup-project step 0 said the setup takes two or three questions, where it puts three to seven with code
-- Wrong: the step says a few questions, since 30 September 2026.
-- Should: not stated
+- Wrong: step 0 of `setup-project` said the setup takes "two or three questions", where with code it puts three at least and up to seven; a person told two or three who meets five reads the setup as having gone off its script; read off the text.
+- Should: step 0 of `skills/setup-project/SKILL.md` names no count of questions: beside what is about to happen, nothing else of what the setup does is said in its first question, not that it takes a few minutes and not that it asks along the way.
 - Found: The consistency audit before the handover, run on 30 September 2026 against `f4f4dc9`, the tree at 0.120.1, and its fourteen disagreements mended the same day, version 0.121.0.
 - Fix: `skills/setup-project/SKILL.md` "Nothing else of what it does is said there: not that it takes a few minutes,"
 - Status: Built, never walked
-- Note: finding of the audit of 30 September 2026, mended 30 September 2026, concerns skills/setup-project/SKILL.md step 0 at two or three questions; decided to mend it; the sentence rewritten 1 October 2026, version 0.122.0, to name no count and nothing about checks
 
 ### a project set up before 0.122.0 carries filled rows setup-project wrote without the red proof of setup-checks step 5, and the refresh leaves them as they are
 - Wrong: not stated
