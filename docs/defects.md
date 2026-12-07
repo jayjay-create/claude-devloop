@@ -2028,8 +2028,8 @@ their section.
 - Status: Built, never walked
 
 ### plan-work posts Stage 1 to the planning issue once after the mode question, so a session ended inside Stage 1 leaves the issue empty, and the pick-up in devloop-test-s found it empty and began Stage 1 again without saying so
-- Wrong: `plan-work` posted Stage 1 to the planning issue once, at "Post the settled answers and the hard core as a comment on the planning issue", behind the mode question, so that a session ended inside Stage 1 left the issue empty; a pick-up found the `being-planned` issue without a stage comment and began Stage 1 again without saying so, where "Picking up an interrupted plan" has the last finished stage said. Whether the post was skipped or the session ended first is not established, the transcript not read.
-- Should: `skills/plan-work/SKILL.md` posts the settled answers as a comment on the planning issue after every round of Stage 1, so that a session which ends inside the stage leaves the issue with what was settled and not empty; and a pick-up that finds a `being-planned` issue with no stage comment says so and says that it starts Stage 1 again.
+- Wrong: `plan-work` posted Stage 1 to the planning issue once, at "Post the settled answers and the hard core as a comment on the planning issue", behind the mode question, so that a session ended inside Stage 1 left the issue empty; a pick-up found the `being-planned` issue without a stage comment and began Stage 1 again without saying so, where "Picking up an interrupted plan" had the last finished stage said. Whether the post was skipped or the session ended first is not established, the transcript not read.
+- Should: `skills/plan-work/SKILL.md` posts the settled answers as a comment on the planning issue after every round of Stage 1, so that a session which ends inside the stage leaves the issue with what was settled and not empty.
 - Found: The two runs milestone 3 ends with, both on 30 September 2026 under 0.120.0 and both attended: the record saying yes in `devloop-test-s`, the record saying no in `devloop-test-t`; what they establish, what they do not, and the findings read off them; 30 September 2026, version 0.120.1.
 - Fix: `skills/plan-work/SKILL.md` "round. After every round, post the settled answers as"
 - Status: Built, never walked
@@ -2211,7 +2211,7 @@ their section.
 
 ### no run on a bench shows that the forced output style brings the owed text into the message
 - Wrong: no run on a bench shows that `output-styles/devloop.md`, forced for the plugin, brings the text a skill owes into the message at a place where a run put it in a progress update, the style being an instruction the model follows and nothing that enforces it
-- Should: a bench under the forced style of `output-styles/devloop.md` puts each of the six places where a run wrote a sentence its skill asks for into a progress update before a tool call, `skills/setup-project/SKILL.md` lines 254 to 256, `skills/cut-into-tasks/SKILL.md` lines 154 and 159, `skills/start-work/SKILL.md` line 274 and `skills/review-changes/SKILL.md` line 107 at `e687f51`, again from the state the run had there, several times, under Claude Code 2.1.296 or later with `claude-sonnet-5-5` at effort `medium`, counting at the place text blocks, thinking blocks with text and neither.
+- Should: a bench under the forced style of `output-styles/devloop.md` puts each of the six places where a run wrote a sentence its skill asks for into a progress update before a tool call, `skills/setup-project/SKILL.md` lines 254 to 256, `skills/cut-into-tasks/SKILL.md` lines 154 and 159, `skills/start-work/SKILL.md` line 274 and `skills/review-changes/SKILL.md` line 107 at `e687f51`, again from the state the run had there, several times, under Claude Code 2.1.296 or later with `claude-sonnet-5-5` at effort `medium`, counting at each place whether the owed sentence reaches the question or the message that ends the turn, as `output-styles/devloop.md` says, or stands as a text block between two tool calls, in a thinking block or nowhere.
 - Found: The output style of devloop, forced for the plugin, brings the text a skill owes the person into the message as visible text instead of a progress note, and a hook says, once per session, where it does not apply and why; measured with throwaway plugins under Claude Code 2.1.299 before anything was built; 15 October 2026, version 0.139.0.
 - Fix: none
 - Status: Recorded, not built
@@ -2221,13 +2221,6 @@ their section.
 - Should: `hooks/post-tool-use-output-style.sh` reads the style in effect by a documented reading, a field of the hook input naming the style in effect or the record's shape on a page of the vendor, read when the vendor publishes one.
 - Found: The output style of devloop, forced for the plugin, brings the text a skill owes the person into the message as visible text instead of a progress note, and a hook says, once per session, where it does not apply and why; measured with throwaway plugins under Claude Code 2.1.299 before anything was built; 15 October 2026, version 0.139.0.
 - Fix: none
-- Status: Recorded, not built
-
-### the /output-style listing names default as current under a forced plugin style
-- Wrong: `/output-style` in a session under a forced plugin style lists `default` as current and the forced style by its name only, measured under Claude Code 2.1.299, so a person who asks the session which style is on is told the wrong one
-- Should: the listing of `/output-style` marks the forced style as current, which is the vendor's to build; `README.md` says that devloop's style stands in place of theirs while devloop is enabled.
-- Found: The output style of devloop, forced for the plugin, brings the text a skill owes the person into the message as visible text instead of a progress note, and a hook says, once per session, where it does not apply and why; measured with throwaway plugins under Claude Code 2.1.299 before anything was built; 15 October 2026, version 0.139.0.
-- Fix: `README.md` "so while devloop is enabled the output style you chose does not apply, in"
 - Status: Recorded, not built
 
 ### the hook on the output style strips a style's name to letters, digits and ._:- in what the run is handed to say
@@ -2241,13 +2234,6 @@ their section.
 - Wrong: `hooks/post-tool-use-output-style.sh` hands the run in `LIFT`, where the record names no style or the person's own, that the forced style applies "under a Claude Code that forces a plugin's output style, 2.1.299 or later", where only 2.1.299 and 2.1.300 were measured
 - Should: what `hooks/post-tool-use-output-style.sh` hands the run names the versions of Claude Code measured and none beyond them.
 - Found: The output style of devloop, forced for the plugin, brings the text a skill owes the person into the message as visible text instead of a progress note, and a hook says, once per session, where it does not apply and why; measured with throwaway plugins under Claude Code 2.1.299 before anything was built; 15 October 2026, version 0.139.0.
-- Fix: none
-- Status: Recorded, not built
-
-### the pick-up of a plan that finds a being-planned issue with no stage comment says nothing of it and begins Stage 1 again unannounced
-- Wrong: `skills/plan-work/SKILL.md` under "### Picking up an interrupted plan", at "If it is the same work, read the issue and its comments", names no case for a `being-planned` issue with no stage comment: the pick-up that finds one continues "at the stage after the one last finished, saying nothing of which", so that it says nothing of it and begins Stage 1 again unannounced; read off the text
-- Should: not stated
-- Found: Part B of the decisions of 12 October 2026 at planning and building, points 20 to 26, built; the run with nobody there at a changed file in the way of the main branch and at commits of its own on it, decided by the person on 16 October 2026 and built — the change set aside under a name devloop knows and brought back where the mark goes, the commits onto a branch of their own, the question at the next start; the branch's name revised to `my-commits`; four shared texts; 16 October 2026, version 0.141.0.
 - Fix: none
 - Status: Recorded, not built
 
@@ -2302,7 +2288,7 @@ their section.
 
 ### a one-line English note stood as a text block between two tool calls in four of five runs of the question-field bench that otherwise wrote German
 - Wrong: a one-line English note, `ls -la listed 4 entries (., .., .git, README.md).`, stood as a text block between two tool calls, shown as a line of its own and kept after the turn, in four of five runs of a bench that otherwise wrote German
-- Should: no text stands between two tool calls, by `output-styles/devloop.md` under "**Everything else stands in the message that ends your turn**", and what the run writes to the person is in their language, by the language block of `shared/language-opening.md`.
+- Should: what the run writes in a text block between two tool calls is in the language the person writes in, a note no skill asked for included, as the language block of `shared/language-opening.md` says of a progress note; not chosen: no text between two tool calls, reason: `output-styles/devloop.md` leaves a note no skill asked for as it is, at "What no skill owes the person stays as it is".
 - Found: Where the text devloop owes the person stands, decided by the person on 17 October 2026, and every question put to it: what a decision needs in the question, everything else in the message that ends the turn, nothing between two tool calls; the mode question of `setup-checks` step 8 in the wording approved that day, in its fields and with nothing before it; 17 October 2026, version 0.142.0.
 - Fix: none
 - Status: Recorded, not built

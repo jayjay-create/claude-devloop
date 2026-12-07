@@ -16554,6 +16554,13 @@ stops holding — the reason is the point, not the verdict.
   the only file of this set with an owner, and a general rule would first need
   a notion of ownership no other file has. Reopen when another file gets an
   owner.
+- **Saying at the pick-up of a plan that Stage 1 begins again.** A session
+  that ends before the first round of Stage 1 is posted leaves a
+  `being-planned` issue with no stage comment, and the pick-up begins Stage 1
+  again without a word. Rejected because the pick-up says nothing of the stage
+  it continues at, as "Picking up an interrupted plan" in `plan-work` holds,
+  and since the settled answers are posted after every round, only a session
+  that ends inside the first round leaves the issue empty.
 
 ## Names that were rejected
 
