@@ -16547,7 +16547,8 @@ stops holding — the reason is the point, not the verdict.
   Rejected because such commits arise only outside this workflow, the branch
   guard blocking commits on the main branch in a session, and the two setup
   skills, the only texts that cut such a branch, end in a pull request the
-  person merges by hand. Reopen if a run meets the case.
+  run never merges itself: the platform does once armed, or the person by
+  hand where arming is refused. Reopen if a run meets the case.
 - **A rule that no task instructs a write to a file another skill owns.** The
   general form of the rule in `plan-work` and `cut-into-tasks` that a task
   never says to write `docs/agents/checks.md`. Rejected because `checks.md` is

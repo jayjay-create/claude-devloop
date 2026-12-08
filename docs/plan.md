@@ -2755,7 +2755,7 @@ stands there today the tool counts on every run.
 Covers: `setup-project`'s questions and steps from step 0 to step 8 and its
 refresh — which, decision (7) of 5 November 2026, adds to a record under an
 older yes the places this version names for the kinds the yes covers, the
-five browser places among them, without a question, and says so in its pull
+places for browsers among them, without a question, and says so in its pull
 request, since the question names kinds and not places and the case returns
 with every version that adds a place; `setup-checks`' steps 1 to 7 and 9
 with the check table, the red proof and the skipped reasons; the planning
