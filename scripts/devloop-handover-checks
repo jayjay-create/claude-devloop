@@ -36,9 +36,9 @@ four checksums of nothing are one line too; locked-skills prints every place
 that names a locked skill, grep -n, where the block printed every file,
 grep -l, since a second place in a file its list carries would otherwise go
 unseen. The run of the workflow's steps, scripts/devloop-run-workflow, is
-none of them: it runs the workflow that runs this program. One check had no
-block there, titles: its command is scripts/devloop-titles, the program that
-holds the rule on titles, as the paragraph "The heads a branch adds" says.
+none of them: it runs the workflow that runs this program. The check titles
+has a command of its own, scripts/devloop-titles, the program that holds the
+rule on titles, as the paragraph "The heads a branch adds" says.
 The three without a command, entry-heads, entry-letters and plan-lines, hold
 the references between the documents: the program reads the documents
 itself for them, as the paragraphs from "The references between the
@@ -175,8 +175,9 @@ it: the run that finds the
 breaks that stand, once, for the blocks of docs/defects.md, where reading
 everything on every pull request would be red on breaks no branch may mend.
 The second line the program prints says which of the two it read, and how
-many paragraphs. The check titles asks git for that commit in either case:
-with --all and without it the program runs, and that check is red.
+many paragraphs. With --all the program runs where git does not name that
+commit, and the check titles, which asks git for the commit in either case,
+is red there.
 
 What a red find carries: the check's name, the file and the line where the
 command names them, the text, and what makes it green; a find on a reference

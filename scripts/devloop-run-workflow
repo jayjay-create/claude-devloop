@@ -330,7 +330,8 @@ not run on; the first line naming the system and its release, sysname and
 release of os.uname(), or sys.platform where os.uname is missing, and no node
 name, held against the text the self-test builds from the same two fields,
 which it does not print where it is red, only the count of words in the
-parenthesis and the count expected; since 27 November 2026 the second run,
+parenthesis and the count expected; the second run, by which what a program
+does for Windows off uname -s runs on the machine before the push,
 in the plan a record of its own behind its step and under Windows left out,
 and then run, in the file the program takes by default under the throwaway
 root, a step that asks uname and runs the self-test of
@@ -1405,7 +1406,7 @@ def selftest():
         else:
             print("left out under Windows: that this program, ended by a signal while a step runs, ends the step and what the steps before it left behind, and that a step past the timeout which runs this program one level down is ended with the step of that one, since it starts a step in no session of its own there and takes no signal in hand")
             print("left out under Windows: that a step which ends in time counts with its own exit code after five seconds at most where a process it left holds its output, that what the steps of a job left behind is ended at the job's end, what is said where ps does not answer then, a shell that cannot be started and a step that ends its holder, since this program runs a step there as before, with no holder, and looks for nothing a step left behind; left so on purpose, docs/plan.md under milestone 12, the decision of 16 November 2026 on the program under Windows")
-        # the second run, since 27 November 2026: the step whose name opens with SECOND_RUN run once more behind a stand-in for uname. First in the plan, where the system is a word handed in, Windows among them; then run, in the file the program takes by default under its root, here the throwaway directory, its block asking uname and running the self-test of bin/devloop-surface, whose last case holds the answer of uname against bash's OSTYPE
+        # the second run: the step whose name opens with SECOND_RUN run once more behind a stand-in for uname, so that what a program does for Windows off uname -s runs on the machine before the push. First in the plan, where the system is a word handed in, Windows among them; then run, in the file the program takes by default under its root, here the throwaway directory, its block asking uname and running the self-test of bin/devloop-surface, whose last case holds the answer of uname against bash's OSTYPE
         named = SECOND_RUN + ", in the self-test"
         second = "jobs:\n  g:\n    runs-on: ubuntu-latest\n    defaults:\n      run:\n        shell: bash\n    steps:\n      - name: %s\n        run: |\n          echo \"os=$RUNNER_OS uname=$(uname -s) machine=$(uname -m) ostype=$OSTYPE\"\n          \"$SELFTEST_SURFACE\" --self-test\n      - name: the step after it\n        run: echo after-it\n" % named
         planned = plan(read_yaml(second), "Linux"), plan(read_yaml(second), "Windows")
