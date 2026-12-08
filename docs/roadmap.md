@@ -16526,20 +16526,20 @@ stops holding — the reason is the point, not the verdict.
   merge, like every change. Rejected because a shorter way would carve an
   exception into the rule never to merge directly. Reopen if a way is found
   that lands such a change with no exception to that rule.
-- **A mark in `checks.md` for a class whose blocking target needs the
-  network.** A blocking target that fetches what it checks against, such as
-  `scan-deps` running `govulncheck` against `https://vuln.go.dev`, turns
-  `make check` red without a network while nothing in the code is wrong, and
-  nothing in the shape of `docs/agents/checks.md` records it. Rejected because
-  no run has met such a red, and a column of the table changes every program
-  and hook that splits its rows by position. Reopen if a run meets a check
-  that is red for want of the network.
-- **Proving the filled rows of a project set up before 0.122.0.** Such a
-  project carries `filled` rows that `setup-project` wrote without the red
-  proof of `setup-checks` step 5, and a refresh could call that step over
-  each. Rejected because no such project is in use: devloop is tested by the
-  person alone, and the old test projects stay out. Reopen if such a project
-  comes into use.
+- **A mark in `checks.md` for a blocking target that needs the network.** A
+  blocking target that fetches what it checks against, such as `scan-deps`
+  running `govulncheck` against `https://vuln.go.dev`, turns `make check`
+  red without a network while nothing in the code is wrong, and nothing in
+  the shape of `docs/agents/checks.md` records it. Rejected because no run
+  has met such a red, and a column of the table changes every program and
+  hook that splits its rows by position. Reopen if a run meets a check that
+  is red for want of the network.
+- **Proving the filled rows of a project set up without the red proof.** A
+  project set up before 0.122.0 carries `filled` rows that `setup-project`
+  wrote without the red proof of `setup-checks` step 5, and a refresh could
+  call that step over each. Rejected because no such project is in use:
+  devloop is tested by the person alone, and the old test projects stay out.
+  Reopen if such a project comes into use.
 - **A check for commits of the local main branch before a fresh cut.** Where
   the local main branch carries commits of its own and the remote has nothing
   new, the fast-forward before a fresh cut in `shared/cut-branch.md` answers
