@@ -122,8 +122,8 @@ def added_lines(root, base):
     """The numbers of the lines of docs/roadmap.md in the working tree that git lists as added against the commit; None where the file did not stand there, every line of it being added then."""
     if not git(root, "ls-tree", "--name-only", base, "--", ROADMAP)[1].strip():
         return None
-    diff = git(root, "diff", "--no-ext-diff", "--no-textconv", "--no-color", "--no-renames", "-U0", base, "--", ROADMAP)[1]
-    # the lines are counted through each hunk and not read off its header, so that a line of context, which a setting of git may put between two changes, is no added line
+    diff = git(root, "diff", "--no-ext-diff", "--no-textconv", "--no-color", "--no-renames", "-U0", "--inter-hunk-context=0", base, "--", ROADMAP)[1]
+    # -U0 and --inter-hunk-context=0 keep every line that stood out of a hunk, whatever git is set to: with diff.interHunkContext it would print the lines standing between two changes, and with diff.suppressBlankEmpty an empty one of them without the blank in front. So a hunk carries lines removed and lines added alone, and the added ones are counted on from the number in its header
     added, n = set(), None
     for line in diff.split("\n"):
         hunk = HUNK.match(line)
@@ -131,8 +131,6 @@ def added_lines(root, base):
             n = int(hunk.group(1))
         elif n is not None and line.startswith("+"):
             added.add(n)
-            n += 1
-        elif n is not None and line.startswith(" "):
             n += 1
     return added
 
@@ -321,13 +319,13 @@ def selftest_in(T):
     code, lines = run(R)
     case("a checkout that converts line endings, a carriage return at the end of every line of the working tree: git lists no line that stood as added, and a head across a line break is measured without the carriage return", code == 0 and lines == [passes % of(72), last(base, 1, 0, 1, 0)])
     base = fixture()
-    tgit("config", "diff.interHunkContext", "2")
-    put(get().replace("- **An old head", "- **A head before the one that stood.** Rejected.\n- **An old head", 1))
-    point("Decided for 0.157.0.")
+    tgit("config", "diff.interHunkContext", "3")
+    tgit("config", "diff.suppressBlankEmpty", "true")
+    put(get().replace("- **An old head", "- **A head before the one that stood.** Rejected.\n- **An old head", 1).replace("\n## Names", "\n- **Decided for 0.157.0.** Rejected.\n## Names", 1))
     code, lines = run(R)
-    case("exit 1: a setting of git that prints the lines standing between two changes, diff.interHunkContext: a head added before the head that stood and a red one behind it, each read at its line, and the head between them, printed as a line that stood, not read",
-         code == 1 and "\n - **" + OLD in tgit("diff", "-U0", "--", ROADMAP)
-         and lines == ["%s:7: the head passes: A head before the one that stood." % ROADMAP, "%s:10: the head carries a version number, 0.157.0: Decided for 0.157.0." % ROADMAP, last(base, 2, 0, 1, 1)])
+    case("exit 1: two settings of git, diff.interHunkContext, which prints the lines standing between two changes, and diff.suppressBlankEmpty, which prints an empty one of them without the blank in front: git prints them so in this repository where it is asked without --inter-hunk-context=0, and a head added before the head that stood and a red one added behind an empty line that stood are each read at their line, the head between them not read",
+         code == 1 and "\n - **%s** It stood\n   before the branch.\n\n+- **Decided" % OLD in tgit("diff", "-U0", "--", ROADMAP)
+         and lines == ["%s:7: the head passes: A head before the one that stood." % ROADMAP, "%s:11: the head carries a version number, 0.157.0: Decided for 0.157.0." % ROADMAP, last(base, 2, 0, 1, 1)])
     base = fixture()
     tgit("checkout", "-q", "-b", "task")
     point("A head the branch committed.")
