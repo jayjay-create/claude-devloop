@@ -1730,7 +1730,20 @@ on Linux, read from the vendors' sources at their newest release on 28 November
 version 1 put a global tool under Windows with no setting of their own, so that
 a yes opens there what `/opt` opens on a Mac with Homebrew; the roadmap
 entry "Under Windows a yes opens the folders of browsers, npm and yarn" carries
-the sources. A route named in the record opens the directory that route answers
+the sources. The releases the browsers' sources were read at: Playwright at
+v1.65.1, `packages/playwright-core/src/server/registry/index.ts`, "return
+process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local');" and
+`ms-playwright` under it; Cypress at v16.4.0, `cli/lib/util.ts`, "return
+cachedir('Cypress')", the package `cachedir` at v2.4.0 naming the same folder
+for win32 and the id and `Cache` under it; Puppeteer at puppeteer-v25.19.0,
+`packages/puppeteer/src/getConfiguration.ts`, "join(homedir(), '.cache',
+'puppeteer');"; and Node at v26.13.1, `doc/api/os.md`, for the home directory
+the three hang on under Windows, "it uses the `USERPROFILE` environment
+variable if defined". What was measured on windows-latest, under the bash of
+Git for Windows, the roadmap entry "The guard reads a folder of Windows and
+asks only the installer on PATH" carries: the three put a browser by default
+under the home directory. A route named in the record opens the directory that
+route answers
 on the machine the run is on, read at the moment of the command and written
 nowhere: the record holds what survives the machine changing rather than the
 answer of the machine it was written on, because the same package manager
@@ -1898,7 +1911,14 @@ before the command, behind `env` as well, with `export` earlier in the same
 string, or on a line that is `PATH=` alone, which is a block; what is to be
 read beyond those forms the block of milestone 12 in `docs/defects.md` on PATH
 set in other forms says; the interpreter of a `python -m pip` goes by the same
-rule, and `bin/devloop-tool-state` asks an installer by it. An answer is read
+rule, and `bin/devloop-tool-state` asks an installer by it. The same file under
+another path does not answer the same, measured on 26 November 2026 on macOS
+with Homebrew 7.0.15 and Python 3.14.7, the roadmap entry "The guard reads a
+folder of Windows and asks only the installer on PATH": through a symbolic link
+to the brew the PATH finds, `brew --prefix` answered the folder of the link,
+and the `python3` of a virtual environment, a link to the interpreter the PATH
+finds, answered that environment for its scripts and ran a `.pth` file of it.
+An answer is read
 without a carriage return at its end, which a command substitution leaves
 there, `gem environment` printing its lines with CRLF under Windows. And under
 Windows, where `uname -s` opens with MINGW, MSYS or CYGWIN, a folder is read as
@@ -1919,7 +1939,9 @@ under its directory, the folder of a global `npm` is the prefix itself, and
 on windows-latest with the installers themselves, by a workflow of its own, the
 roadmap entry "The guard reads a folder of Windows and asks only the installer
 on PATH": a global `semver` stood as `semver`, `semver.cmd` and `semver.ps1` in
-the folder `npm prefix -g` names, with no `bin` under it. That `GOPATH` is a
+the folder `npm prefix -g` names, with no `bin` under it; `pwd`, `HOME` and
+`command -v` gave a path in the form of Git Bash under the bash of Git for
+Windows; and `gem environment` answered every line with CRLF. That `GOPATH` is a
 list, parted by a semicolon on Windows and by a colon elsewhere, into whose
 first folder installs go, is read in `go help gopath` on 26 November 2026 at go
 1.27.0 on macOS: "On Unix, the value is a colon-separated string." and "On
@@ -2023,7 +2045,14 @@ system` runs the guard under `PermissionDenied` with a harmless input and with
 a counted refusal in the form measured on 22 October 2026, reads the record
 afterwards and is red where the line is missing, since that event ignores a
 hook's exit code and output; and it runs the program's self-test, against a
-stand-in for `gh`, on all four systems.
+stand-in for `gh`, on all four systems. The hooks reference of Claude Code,
+read on 22 October 2026, the roadmap entry "Conditions 6 and 7 at the mark, the
+rule asked after a refusal, titles.", says of a denial without a verdict that
+its reason starts with "Auto mode could not evaluate this action and is
+blocking it for safety", and of a denial because the classifier was unavailable
+that it carries the fixed text "Classifier unavailable"; by those two texts the
+guard holds a denial for one without a verdict, and so does a reason that is
+missing or empty.
 
 **The ways of the rule, the routes of the guard and the ways it records are one
 set, held by a self-test.** A way is added in all three places or in none: the
@@ -3091,6 +3120,37 @@ of 22 October 2026 gives the same page as saying that the classifier reads no
 `autoMode` from a project's `.claude/settings.json` or
 `.claude/settings.local.json`. So the rule devloop enters for auto mode stands
 in `~/.claude/settings.json`, and it can stand there alone.
+
+**A global update of npm updates the packages installed globally, under each of
+its four aliases.** Read on 13 October 2026 at
+docs.npmjs.com/cli/v11/commands/npm-update, npm 11.21.0: "aliases: u, up,
+upgrade, udpate" and "If the -g flag is specified, this command will update
+globally installed packages"; `npm help update` of npm 11.12.1 on macOS named
+the same aliases; the roadmap entry "The command reader: every hook reads its
+input through one program that decodes the JSON and takes the command apart as
+the shell runs it; the install guard reads findings 1 to 8 of 9 October 2026,
+`nix run`, `nix shell` and `nix env shell`, and the browser and route variables
+before the command; every handler under PreToolUse and PermissionRequest blocks
+the action where the hook fails; two rules in the conventions; a block reported
+and not reworded; two findings recorded, not built; 12 October 2026, version
+0.137.0.", in its addendum of 13 October 2026. So the install guard reads `npm
+update -g` under every alias as the install of its route: an update puts a new
+version at the same place, and the record holds for it as for the first
+install.
+
+**npm writes a debug log at every command unless `logs-max` is 0.** Measured on
+25 October 2026 on macOS, the roadmap entry "Mark guard and fact hook benched,
+the three closing runs planned.": the install guard's query `npm prefix -g`
+made npm write one file under `~/.npm/_logs`, and a call with
+`npm_config_logs_max=0` wrote none. Measured again on 31 October 2026 on macOS,
+the roadmap entry "Sixteen entries held, milestone 3 reached, the workflow
+steps run here.", with `HOME` a fresh directory and under the real home: `npm
+prefix -g` wrote `.npm/_logs/<time>-debug-0.log` under both, and with
+`npm_config_logs_max=0` nothing but the empty `.npm` directory under the fresh
+home. Neither entry names the version of npm. So
+`hooks/pre-tool-use-install-guard.sh` asks `npm prefix -g` with
+`npm_config_logs_max=0` and `bin/devloop-tool-state` exports it: a program that
+only reads writes nothing outside the project.
 
 ## Who may invoke a skill
 
