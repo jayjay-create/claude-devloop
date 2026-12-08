@@ -484,7 +484,9 @@ The fields.
   between "- **" and its closing "**" on a line under "## Known gaps" in
   docs/roadmap.md or in an archive of it, read across line breaks with its
   whitespace collapsed, and standing exactly once over the roadmap and its
-  archives together.
+  archives together. The heading is a line that reads "## Known gaps" with
+  nothing behind it, no blank either: under a line that carries a blank
+  behind these words no head is read.
 - Fix carries the place of the repair as `FILE` "TEXT", an anchor by the
   rules of section C; or "none", where nothing is built; or "not
   determined", where nobody has read whether anything is. It points at no
@@ -1255,7 +1257,9 @@ def roadmap_heads(files, root):
     """head text -> {file: how often it stands there}, for every entry head
     under "Known gaps" in docs/roadmap.md and in every archive of it, a line
     starting with "- **" read to its closing "**" across line breaks, its
-    whitespace collapsed to single spaces."""
+    whitespace collapsed to single spaces. The heading is a line that reads
+    "## Known gaps" and nothing behind it, the line known_gaps() takes for
+    the heading of the section."""
     out = {}
     for rel in head_files(root):
         got = files.get(rel)
@@ -1265,7 +1269,7 @@ def roadmap_heads(files, root):
         inside = False
         for i, l in enumerate(lines, 1):
             if l.startswith("## "):
-                inside = l.rstrip() == KNOWN_GAPS
+                inside = l == KNOWN_GAPS
                 continue
             if inside and ENTRY_HEAD.match(l):
                 text = l[4:]
@@ -4261,6 +4265,7 @@ def selftest():
                 os.remove(os.path.join(arch, rel))
             return collect(analyse(arch, a_table))
         res_a_green = arch_state()
+        a_green_heads = roadmap_heads(Files(arch), arch)
         res_a_changed = arch_state(
             a_red_blocks, a_archive + "A line added to the archive.\n")
         res_a_removed = arch_state(archive1=None)
@@ -4291,6 +4296,7 @@ def selftest():
             ROADMAP: a_roadmap.replace(KNOWN_GAPS, "## Gaps")})
         res_k_trailing = arch_state(added={
             ROADMAP: a_roadmap.replace(KNOWN_GAPS + "\n", KNOWN_GAPS + " \n")})
+        k_trailing_heads = roadmap_heads(Files(arch), arch)
         res_k_gone = arch_state(removed=[ROADMAP])
         res_k_latin = arch_state(added={
             ROADMAP: a_roadmap.encode("utf-8") + K_LATIN})
@@ -5508,6 +5514,19 @@ def selftest():
              and exit_code(res_k_trailing) == 2,
              not res_a_green.gaps_errors
              and res_a_green.archives["gaps"] == k_held)
+        case("a blank behind the heading \"## Known gaps\": no head is read "
+             "under it, the heads of the archive alone being read, and a "
+             "block whose Found names a head that stands under it is red; "
+             "the heading with nothing behind it: the heads under it are "
+             "read, and the block is green",
+             k_trailing_heads == {AH_ARCHIVE: {ARCH1: 1}, AH_BOTH: {ARCH1: 1}}
+             and has(res_k_trailing, "Found names no head under '## Known "
+                     "gaps' in docs/roadmap.md or docs/roadmap-archive-1.md: "
+                     "%r" % AH_ROADMAP),
+             a_green_heads == {AH_ROADMAP: {ROADMAP: 1},
+                               AH_ARCHIVE: {ARCH1: 1},
+                               AH_BOTH: {ROADMAP: 1, ARCH1: 1}}
+             and not res_a_green.defect_errors)
         case("docs/roadmap.md with a line that is no UTF-8 in the working "
              "tree: red, and the find says that the file is no UTF-8, not "
              "that the working tree carries none; the file as UTF-8: green",
