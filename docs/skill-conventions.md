@@ -1236,12 +1236,17 @@ has nothing to decide on it.
 and the first line of a commit message say in plain words what changed in
 substance: at most 72 characters, no date, no version number, no "milestone 3,
 part 4", no "the person", no "as decided", written as the owner of the
-repository writes a title of their own. A step of the job `stock-take` in
-`.github/workflows/stock-take.yml`, the check `main` requires, holds the title
-of the pull request; what it reads and when it runs, the comments of the
-workflow say. A commit's first line is not held by the workflow: a squash merge
-takes the title of the pull request, so the one title that lands is the one
-read.
+repository writes a title of their own. The head of a new point under
+"## Decisions taken against" in `docs/roadmap.md` names the way that was
+rejected and keeps the same limits. `scripts/devloop-titles` holds the title of
+a pull request and every head a branch adds to `docs/roadmap.md`: in the last
+step of the job `stock-take` in `.github/workflows/stock-take.yml`, the check
+`main` requires, and as the check `titles` of `scripts/devloop-handover-checks`
+before a handover, so that a head is held before the push. Before a merge,
+`scripts/devloop-titles --title '<title>'` holds the title the pull request is
+given. What the program reads, its head says, and not this paragraph. A
+commit's first line is not held: a squash merge takes the title of the pull
+request, so the one title that lands is the one read.
 
 **A run's date is copied from the session log of that run, not from memory.**
 A run's date is the day its session log opens, read in the log's own timezone
@@ -1278,8 +1283,11 @@ at once, the reading would be done twice and be stale by the build.
 **An archive of the roadmap never changes.** An archive,
 `docs/roadmap-archive-<n>.md`, is `docs/roadmap.md` as it stood when it was
 archived, byte for byte and every line at its number, so that a reference to a
-line of it holds for good, and `scripts/devloop-stock-take` is red where a
-branch changes, renames or removes one.
+line of it holds for good. The section "## Known gaps" of `docs/roadmap.md`
+does not change either, and no branch adds an archive: what a change did, its
+pull request says, and an entry per change is written no more.
+`scripts/devloop-stock-take` is red where a branch changes, renames, removes or
+adds an archive, and where it changes a line of that section.
 
 **A figure taken from a command is copied out of that command's output.**
 Printing the command is half of the proof, and pasting what it answered is the
