@@ -1046,7 +1046,10 @@ all". Three rules follow.
    records what was read on a day, and changing it falsifies the record. That
    covers measurements and not status: a line saying something is unbuilt is a
    claim about now, and one round of reading found such a line two days after
-   the thing had been built.
+   the thing had been built. Under "## Known gaps" no line is one of the
+   places, a line of status among them: that section does not change, by
+   "An archive of the roadmap never changes" below, and
+   `scripts/devloop-stock-take` is red where a branch changes a line of it.
 
    **Where the same thing stands in several byte-identical copies, this rule is
    not the remedy.** It has to be performed again at every change, and nothing
