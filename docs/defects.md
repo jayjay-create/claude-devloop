@@ -3602,11 +3602,4 @@ their section.
 - Fix: none
 - Status: Recorded, not built
 
-### the check entry-heads allows for an entry that moves into a new archive, and no branch adds an archive
-- Wrong: `scripts/devloop-handover-checks` holds in its check entry-heads that a head a branch adds stands nowhere else, and makes room there for an archive the branch adds: its head says "so that an entry that moves into a new archive, standing once before and once after, counts as moved", the find of a head added twice ends on "an entry that moves into a new archive leaves docs/roadmap.md", its self-test walks a new archive with the entries moved into it and with the entries left in `docs/roadmap.md`, and the comment of the step of its self-test in `.github/workflows/stock-take.yml` names "an archive the branch adds". `scripts/devloop-stock-take` is red for every archive a branch adds and for every line a branch changes in the section "## Known gaps" of `docs/roadmap.md`, so that no branch moves an entry into an archive, and the find names a way the tool refuses
-- Should: the head of `scripts/devloop-handover-checks`, the find of the check entry-heads, its self-test and the comment of that step in the workflow name no archive a branch adds and no entry that moves into one
-- Found: #281
-- Fix: none
-- Status: Recorded, not built
-
 ## Without a milestone
