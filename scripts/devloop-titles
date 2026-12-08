@@ -12,9 +12,10 @@ Usage
                                          a pull request: the next argument
                                          whole, whatever it opens with, a
                                          "-" too
-    scripts/devloop-titles --self-test   every exit and every branch once,
-                                         in a throwaway repository outside
-                                         the repository
+    scripts/devloop-titles --self-test   every exit and every branch once
+                                         but the one selftest() names, in a
+                                         throwaway repository outside the
+                                         repository
 
 The rule. A text passes where it has at most 72 characters and carries no
 date in a form like 20 October 2026, October 2026 or 2026-10-20, no version
@@ -209,7 +210,7 @@ NEW = 9  # the line a point added behind the one that stood opens on
 
 
 def selftest():
-    """Every exit and every branch of the program once, in a throwaway directory outside the repository; ends with 1 where a case does not come out as it must."""
+    """Every exit and every branch of the program once, in a throwaway directory outside the repository, but for one branch that no case reaches: what git() says behind "git did not start: " where the error that keeps git from starting carries no text of the system. Ends with 1 where a case does not come out as it must."""
     T = tempfile.mkdtemp(prefix="devloop-titles-selftest.")
     try:
         return selftest_in(T)
@@ -320,6 +321,14 @@ def selftest_in(T):
     code, lines = run(R)
     case("a checkout that converts line endings, a carriage return at the end of every line of the working tree: git lists no line that stood as added, and a head across a line break is measured without the carriage return", code == 0 and lines == [passes % of(72), last(base, 1, 0, 1, 0)])
     base = fixture()
+    tgit("config", "diff.interHunkContext", "2")
+    put(get().replace("- **An old head", "- **A head before the one that stood.** Rejected.\n- **An old head", 1))
+    point("Decided for 0.157.0.")
+    code, lines = run(R)
+    case("exit 1: a setting of git that prints the lines standing between two changes, diff.interHunkContext: a head added before the head that stood and a red one behind it, each read at its line, and the head between them, printed as a line that stood, not read",
+         code == 1 and "\n - **" + OLD in tgit("diff", "-U0", "--", ROADMAP)
+         and lines == ["%s:7: the head passes: A head before the one that stood." % ROADMAP, "%s:10: the head carries a version number, 0.157.0: Decided for 0.157.0." % ROADMAP, last(base, 2, 0, 1, 1)])
+    base = fixture()
     tgit("checkout", "-q", "-b", "task")
     point("A head the branch committed.")
     commit("the branch")
@@ -377,6 +386,13 @@ def selftest_in(T):
     point(of(72), "Decided for 0.157.0.")
     code, out, err = through_main("--title", "The Person decides")
     case("exit 1: a title and two heads, the title first, each on a line of its own, and the counts of all three", code == 1 and err == "" and out.split("\n") == [THE_TITLE + ' carries the words "the person", The Person: The Person decides', passes % of(72), carries.replace(":%d:" % NEW, ":%d:" % (NEW + 1)) % ("a version number, 0.157.0", "Decided for 0.157.0."), last(base, 2, 1, 1, 2), ""])
+    base = fixture()
+    with_title = run(R, "A title")[1]
+    point(of(72))
+    with_head = run(R)[1]
+    case("the last line word for word: one title and one head in the singular, no head and no title in the plural",
+         with_title[-1] == "0 heads this branch adds to docs/roadmap.md against %s, git merge-base HEAD origin/main, and 1 title read: 1 pass, 0 red" % base
+         and with_head[-1] == "1 head this branch adds to docs/roadmap.md against %s, git merge-base HEAD origin/main, and 0 titles read: 1 pass, 0 red" % base)
 
     # the program started as the workflow starts it and as a check starts it
     base = fixture()
@@ -388,6 +404,9 @@ def selftest_in(T):
     case("a title with characters a shell would evaluate, handed over as the workflow hands it over, out of an environment variable in double quotes: read as text, nothing run; and a head with characters outside ASCII printed as UTF-8 where the environment names no locale",
          p.returncode == 0 and p.stderr == b"" and not os.path.exists(os.path.join(R, "evaluated"))
          and p.stdout.decode("utf-8").split("\n") == [THE_TITLE + " passes: " + shelled, passes % "The sentence on „fertig“ in the desktop app as well.", last(base, 1, 1, 2, 0), ""])
+    p = subprocess.run([sys.executable, os.path.join(R, "scripts", "devloop-titles")], cwd=R, env={"PATH": os.environ.get("PATH") or os.defpath, "PYTHONIOENCODING": "ascii"}, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    case("a head with characters outside ASCII printed as UTF-8 where the environment gives the streams of the program another encoding, PYTHONIOENCODING reading ascii",
+         p.returncode == 0 and p.stderr == b"" and p.stdout.decode("utf-8").split("\n") == [passes % "The sentence on „fertig“ in the desktop app as well.", last(base, 1, 0, 1, 0), ""])
 
     # exit 2
     base = fixture()
@@ -419,11 +438,20 @@ def selftest_in(T):
     cannot("a docs/roadmap.md that is no UTF-8", "%s cannot be read: it is no UTF-8" % ROADMAP)
     bare = os.path.join(T, "no-repository")
     os.makedirs(os.path.join(bare, "docs"))
+    silent = os.path.join(T, "a-git-that-says-nothing")
+    os.makedirs(silent)
+    with open(os.path.join(silent, "git"), "w") as f:
+        f.write("#!/bin/sh\nexit 3\n")
+    os.chmod(os.path.join(silent, "git"), 0o755)
     kept = {k: os.environ.get(k) for k in ("GIT_CEILING_DIRECTORIES", "PATH")}
     try:
         # no directory above the throwaway one is asked, wherever the system keeps its temporary files
         os.environ["GIT_CEILING_DIRECTORIES"] = T
         cannot("a directory git does not answer for", "git rev-parse -q --verify origin/main^{commit} ended with 128: ", bare)
+        # a stand-in for git, alone on the path
+        os.environ["PATH"] = silent
+        code, out, err = through_main()
+        case("exit 2: git ending with a code that is not expected and saying nothing: the line on stderr ends with that code, no colon behind it, and nothing on stdout", code == 2 and out == "" and err == CANNOT + "git rev-parse -q --verify origin/main^{commit} ended with 3\n")
         os.environ["PATH"] = bare
         cannot("no git on the path", "git did not start: ")
     finally:
