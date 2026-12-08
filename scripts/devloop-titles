@@ -1,0 +1,485 @@
+#!/usr/bin/env python3
+"""devloop-titles: holds the rule on titles, "A title says what changed, and
+nothing else" in docs/skill-conventions.md, in the head of every point a
+branch adds to docs/roadmap.md and, where it is given one, in the title of
+a pull request.
+
+Usage
+    scripts/devloop-titles               every head this branch adds to
+                                         docs/roadmap.md, in the repository
+                                         this file stands in
+    scripts/devloop-titles --title TEXT  the same, and TEXT as the title of
+                                         a pull request: the next argument
+                                         whole, whatever it opens with, a
+                                         "-" too
+    scripts/devloop-titles --self-test   every exit and every branch once,
+                                         in a throwaway repository outside
+                                         the repository
+
+The rule. A text passes where it has at most 72 characters and carries no
+date in a form like 20 October 2026, October 2026 or 2026-10-20, no version
+number, three numbers joined by dots, and not the words "the person", in
+whatever case. That is all of the rule a program can hold: whether a text
+says what changed, in plain words, its reader judges.
+
+What is read.
+- The heads this branch adds. A head opens on a line of docs/roadmap.md that
+  starts with "- **" at the margin and is read to the closing "**", across
+  line breaks, the lines joined with one blank; the text between the two
+  marks is what is measured. A head is added where git lists its first line
+  as added in the comparison of the working tree with the commit the branch
+  forked from, git merge-base HEAD origin/main. The line is found by its
+  number, so that a head not committed yet is read like a committed one,
+  and a head that stood before is not read where the branch writes the
+  same text a second time. A head that stood at that commit is never read,
+  whatever it carries. Where docs/roadmap.md did not stand at that commit,
+  every head of it is added. On main after a squash merge HEAD is that
+  commit and no head is read; in the workflow HEAD is the branch merged
+  onto main, and that commit is origin/main.
+- The title, with --title. An empty TEXT is no title: one line says that
+  none was read, and the heads are held alone. TEXT is read as text and
+  never run: the caller hands it over as one argument, the workflow out of
+  an environment variable, so that it stands in the text of no script.
+
+What it prints. One line for every text read, the title first: for a head
+docs/roadmap.md and the number of its line, for the title "the title of the
+pull request"; then that it passes, or what it carries against the rule,
+each fault with the part of the text that is one; then the text. The last
+line carries the counts: the heads read, with the commit they were held
+against, the titles read, the texts that pass and the red ones.
+
+Exit 0 where every text read passes; 1 where one is red; 2 where the program
+cannot answer: an argument it does not take, no origin/main or no commit
+HEAD shares with it, a docs/roadmap.md it cannot read, git not answering.
+Then it prints one line on stderr that says why, and nothing on stdout.
+
+Where it runs. As the last step of the job stock-take in
+.github/workflows/stock-take.yml, with the title of the pull request; as the
+check titles of scripts/devloop-handover-checks, without a title; and by
+hand before a merge, with the title the pull request is given. It needs
+python3 and git and no GNU tool, and nothing of the environment but a path
+that holds git: it runs on macOS as on ubuntu-latest, and in what env -i
+PATH=/usr/bin:/bin leaves.
+"""
+
+import contextlib
+import io
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROADMAP = "docs/roadmap.md"
+MOST = 72
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+RULES = (
+    ("a date", re.compile(r"\b([0-9]{1,2} +)?(%s) +[0-9]{4}\b|\b[0-9]{4}-[0-9]{2}-[0-9]{2}\b" % MONTHS)),
+    ("a version number", re.compile(r"\b[0-9]+\.[0-9]+\.[0-9]+\b")),
+    ('the words "the person"', re.compile(r"\bthe person\b", re.IGNORECASE)),
+)
+HUNK = re.compile(r"^@@ -[0-9]+(?:,[0-9]+)? \+([0-9]+)(?:,[0-9]+)? @@")
+USAGE = "usage: devloop-titles [--title TEXT | --self-test]"
+CANNOT = "devloop-titles cannot answer: "
+NO_ORIGIN = "origin/main is not here, so the commit this branch forked from, git merge-base HEAD origin/main, has no name and the heads the branch adds cannot be told from the heads that stood"
+NO_SHARED = "HEAD and origin/main share no commit, so there is no commit this branch forked from and the heads the branch adds cannot be told from the heads that stood"
+THE_TITLE = "the title of the pull request"
+NO_TITLE = "no title of a pull request read: the text behind --title is empty"
+LAST = "%s this branch adds to %s against %s, git merge-base HEAD origin/main, and %s read: %d pass, %d red"
+
+
+class CannotAnswer(Exception):
+    pass
+
+
+def git(root, *args, ends=(0,)):
+    """The code git ends one question about the repository with, and what it prints; where it ends with a code that is not among those given, or does not start, the program cannot answer."""
+    # GIT_DIFF_OPTS is kept from git: off it git reads how many lines that stood it prints around a change, before the -U0 of its own command line
+    env = {k: v for k, v in os.environ.items() if k != "GIT_DIFF_OPTS"}
+    try:
+        p = subprocess.run(["git"] + list(args), cwd=root, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    except OSError as e:
+        raise CannotAnswer("git did not start: %s" % e)
+    if p.returncode not in ends:
+        said = p.stderr.decode("utf-8", "replace").strip().split("\n")[0]
+        raise CannotAnswer("git %s ended with %d%s" % (" ".join(args), p.returncode, ": " + said if said else ""))
+    return p.returncode, p.stdout.decode("utf-8", "replace")
+
+
+def branch_point(root):
+    """The commit this branch forked from, git merge-base HEAD origin/main."""
+    # with -q --verify git ends with 1 and says nothing where the name is no commit's
+    if git(root, "rev-parse", "-q", "--verify", "origin/main^{commit}", ends=(0, 1))[0]:
+        raise CannotAnswer(NO_ORIGIN)
+    # git merge-base prints nothing and ends with 1 where the two share no commit
+    code, out = git(root, "merge-base", "HEAD", "origin/main", ends=(0, 1))
+    if code:
+        raise CannotAnswer(NO_SHARED)
+    return out.strip()
+
+
+def added_lines(root, base):
+    """The numbers of the lines of docs/roadmap.md in the working tree that git lists as added against the commit; None where the file did not stand there, every line of it being added then."""
+    if not git(root, "ls-tree", "--name-only", base, "--", ROADMAP)[1].strip():
+        return None
+    diff = git(root, "diff", "--no-ext-diff", "--no-textconv", "--no-color", "--no-renames", "-U0", "--inter-hunk-context=0", base, "--", ROADMAP)[1]
+    # -U0 and --inter-hunk-context=0 keep every line that stood out of a hunk, whatever git is set to: with diff.interHunkContext it would print the lines standing between two changes, and with diff.suppressBlankEmpty an empty one of them without the blank in front. So a hunk carries lines removed and lines added alone, and the added ones are counted on from the number in its header
+    added, n = set(), None
+    for line in diff.split("\n"):
+        hunk = HUNK.match(line)
+        if hunk:
+            n = int(hunk.group(1))
+        elif n is not None and line.startswith("+"):
+            added.add(n)
+            n += 1
+    return added
+
+
+def roadmap(root):
+    """The lines of docs/roadmap.md in the working tree, each without the carriage return a checkout that converts line endings puts at its end."""
+    try:
+        with open(os.path.join(root, ROADMAP), "rb") as f:
+            text = f.read().decode("utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        raise CannotAnswer("%s cannot be read: %s" % (ROADMAP, getattr(e, "strerror", None) or "it is no UTF-8"))
+    return [l[:-1] if l.endswith("\r") else l for l in text.split("\n")]
+
+
+def heads(lines, added):
+    """The heads whose first line is added, every head where added is None: the number of the line, and the text between the two marks."""
+    out = []
+    for i, line in enumerate(lines):
+        if line.startswith("- **") and (added is None or i + 1 in added):
+            text, j = line[4:], i
+            while "**" not in text and j + 1 < len(lines):
+                j += 1
+                text += " " + lines[j].strip()
+            out.append((i + 1, text.split("**", 1)[0]))
+    return out
+
+
+def faults(text):
+    """What a text carries against the rule, nothing where it passes."""
+    out = ["%d characters where %d is the most" % (len(text), MOST)] * (len(text) > MOST)
+    for name, rx in RULES:
+        m = rx.search(text)
+        if m:
+            out.append("%s, %s" % (name, m.group(0)))
+    return out
+
+
+def count(n, word):
+    return "%d %s%s" % (n, word, "" if n == 1 else "s")
+
+
+def run(root, title=None):
+    """Every text once: the exit code, and the lines to print."""
+    try:
+        base = branch_point(root)
+        found = heads(roadmap(root), added_lines(root, base))
+    except CannotAnswer as e:
+        return 2, [CANNOT + str(e)]
+    lines = [NO_TITLE] * (title == "")
+    red = 0
+    for what, text in [(THE_TITLE, title)] * bool(title) + [("%s:%d: the head" % (ROADMAP, n), head) for n, head in found]:
+        carried = faults(text)
+        red += bool(carried)
+        lines.append("%s carries %s: %s" % (what, "; ".join(carried), text) if carried else "%s passes: %s" % (what, text))
+    read = len(found) + bool(title)
+    return int(bool(red)), lines + [LAST % (count(len(found), "head"), ROADMAP, base[:7], count(int(bool(title)), "title"), read - red, red)]
+
+
+def say(stream, lines):
+    # as UTF-8 whatever the locale of the caller gives the stream, a head carrying any character; a stream without a buffer is one of the self-test
+    data = "\n".join(lines) + "\n"
+    if hasattr(stream, "buffer"):
+        stream.buffer.write(data.encode("utf-8", "surrogateescape"))
+        stream.buffer.flush()
+    else:
+        stream.write(data)
+
+
+# ---------------------------------------------------------------- self-test
+
+WHO = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+OLD = "An old head that says on 20 October 2026 what the person did under 0.157.0, in more than 72 characters."
+STOOD = "# Roadmap\n\n## Known gaps\n\n## Decisions taken against\n\n- **%s** It stood\n  before the branch.\n\n## Names that were rejected\n\nNone.\n" % OLD
+NEW = 9  # the line a point added behind the one that stood opens on
+
+
+def selftest():
+    """Every exit and every branch of the program once, in a throwaway directory outside the repository. Ends with 1 where a case does not come out as it must."""
+    T = tempfile.mkdtemp(prefix="devloop-titles-selftest.")
+    try:
+        return selftest_in(T)
+    finally:
+        shutil.rmtree(T, ignore_errors=True)
+
+
+def selftest_in(T):
+    R = os.path.join(T, "repository")
+    seen, failed = 0, []
+
+    def case(name, ok):
+        nonlocal seen
+        seen += 1
+        failed.extend([] if ok else [name])
+        print("%s %s" % ("ok  " if ok else "FAIL", name))
+
+    def tgit(*args, **more):
+        # git in the fixture, its commits under the fixed identity of the self-tests, which is made up, with no setting of whoever runs the self-test, and with what a case puts into its environment
+        return subprocess.run(["git"] + list(args), cwd=R, env=dict(WHO, PATH=os.environ.get("PATH") or os.defpath, **more), check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.decode("utf-8")
+
+    def put(text, rel=ROADMAP, binary=False):
+        os.makedirs(os.path.dirname(os.path.join(R, rel)), exist_ok=True)
+        with open(os.path.join(R, rel), "wb") as f:
+            f.write(text if binary else text.encode("utf-8"))
+
+    def get():
+        with open(os.path.join(R, ROADMAP), "rb") as f:
+            return f.read().decode("utf-8")
+
+    def commit(subject):
+        tgit("add", "-A")
+        tgit("commit", "-q", "-m", subject)
+
+    def fixture(stood=STOOD):
+        """The repository of the self-test, built anew: docs/roadmap.md with one head, red by every part of the rule, committed on main, origin/main on that commit, and the working tree clean."""
+        shutil.rmtree(R, ignore_errors=True)
+        os.makedirs(R)
+        tgit("init", "-q")
+        tgit("symbolic-ref", "HEAD", "refs/heads/main")
+        put("a repository of the self-test\n", "README.md")
+        if stood:
+            put(stood)
+        commit("main")
+        tgit("update-ref", "refs/remotes/origin/main", "HEAD")
+        return tgit("rev-parse", "HEAD")[:7]
+
+    def point(*texts):
+        # points at the end of the section, each under its text as the head
+        text = get()
+        mark = "\n## Names that were rejected"
+        assert mark in text
+        put(text.replace(mark, "".join("- **%s** Rejected.\n" % t for t in texts) + mark, 1))
+
+    def last(base, heads_read, titles_read, passing, red):
+        return LAST % (count(heads_read, "head"), ROADMAP, base, count(titles_read, "title"), passing, red)
+
+    def of(n):
+        return ("A head of %d characters " % n).ljust(n, "x")
+
+    def through_main(*args):
+        with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
+            code = main(["devloop-titles"] + list(args), R)
+        return code, out.getvalue(), err.getvalue()
+
+    passes, carries = "%s:%d: the head passes: %%s" % (ROADMAP, NEW), "%s:%d: the head carries %%s: %%s" % (ROADMAP, NEW)
+
+    # the heads
+    base = fixture()
+    code, lines = run(R)
+    case("exit 0: a branch that adds no head, the head that stood, red by every part of the rule, not read, and the last line carrying the counts", code == 0 and lines == [last(base, 0, 0, 0, 0)])
+    for n, want_code, want in ((72, 0, passes % of(72)), (73, 1, carries % ("73 characters where 72 is the most", of(73)))):
+        base = fixture()
+        point(of(n))
+        code, lines = run(R)
+        case("exit %d: a head of %d characters, read at its line though not committed yet" % (want_code, n), code == want_code and lines == [want, last(base, 1, 0, 1 - want_code, want_code)])
+    for name, text, fault in (
+        ("a date with its day", "Decided on 20 October 2026.", "a date, 20 October 2026"),
+        ("a date without a day", "Decided in October 2026.", "a date, October 2026"),
+        ("a date in numbers", "Decided on 2026-10-20.", "a date, 2026-10-20"),
+        ("a version number", "Refresh the setup to 0.157.0.", "a version number, 0.157.0"),
+        ('the words "the person" in capitals', "What The Person decided.", 'the words "the person", The Person'),
+        ("every fault at once, joined in the order of the rule", OLD, '%d characters where 72 is the most; a date, 20 October 2026; a version number, 0.157.0; the words "the person", the person' % len(OLD)),
+    ):
+        base = fixture()
+        point(text)
+        code, lines = run(R)
+        case("exit 1: a head with %s" % name, code == 1 and lines == [carries % (fault, text), last(base, 1, 0, 0, 1)])
+    for name, text in (
+        ("two numbers joined by a dot, a year alone and the persons, none of which the rule names", "Step 1.2 of 2026 for the persons, in 3 of 12 runs."),
+        ("the words of the rule behind its closing mark, which are not measured", "A short head.** Rejected on 20 October 2026 under 0.157.0 by the person, in a sentence of more than 72 characters. **And bold"),
+    ):
+        base = fixture()
+        point(text)
+        code, lines = run(R)
+        case("exit 0: a head with %s" % name, code == 0 and lines == [passes % text.split("**")[0], last(base, 1, 0, 1, 0)])
+    for n, want_code in ((72, 0), (73, 1)):
+        base = fixture()
+        first, rest = of(n).split(" x", 1)
+        point(first + "\n  x" + rest)
+        code, lines = run(R)
+        case("exit %d: a head across a line break, its lines joined with one blank, %d characters" % (want_code, n), code == want_code and lines == [carries % ("73 characters where 72 is the most", of(n)) if want_code else passes % of(n), last(base, 1, 0, 1 - want_code, want_code)])
+    base = fixture()
+    tgit("config", "core.autocrlf", "true")
+    tgit("config", "core.safecrlf", "false")
+    first, rest = of(72).split(" x", 1)
+    put(get().replace("\n", "\r\n").replace("\r\n\r\n## Names", "\r\n- **%s\r\n  x%s** Rejected.\r\n\r\n## Names" % (first, rest), 1))
+    code, lines = run(R)
+    case("a checkout that converts line endings, a carriage return at the end of every line of the working tree: git lists no line that stood as added, and a head across a line break is measured without the carriage return", code == 0 and lines == [passes % of(72), last(base, 1, 0, 1, 0)])
+    base = fixture()
+    tgit("config", "diff.interHunkContext", "3")
+    tgit("config", "diff.suppressBlankEmpty", "true")
+    put(get().replace("- **An old head", "- **A head before the one that stood.** Rejected.\n- **An old head", 1).replace("\n## Names", "\n- **Decided for 0.157.0.** Rejected.\n## Names", 1))
+    code, lines = run(R)
+    case("exit 1: two settings of git, diff.interHunkContext, which prints the lines standing between two changes, and diff.suppressBlankEmpty, which prints an empty one of them without the blank in front: git prints them so in this repository where it is asked without --inter-hunk-context=0, and a head added before the head that stood and a red one added behind an empty line that stood are each read at their line, the head between them not read",
+         code == 1 and "\n - **%s** It stood\n   before the branch.\n\n+- **Decided" % OLD in tgit("diff", "-U0", "--", ROADMAP)
+         and lines == ["%s:7: the head passes: A head before the one that stood." % ROADMAP, "%s:11: the head carries a version number, 0.157.0: Decided for 0.157.0." % ROADMAP, last(base, 2, 0, 1, 1)])
+    base = fixture()
+    tgit("checkout", "-q", "-b", "task")
+    point("A head the branch committed.")
+    commit("the branch")
+    point("A head that stands in the working tree alone.")
+    code, lines = run(R)
+    case("a head the branch committed and one not committed yet are read alike, each at its line", code == 0 and lines == [passes % "A head the branch committed.", passes.replace(":%d:" % NEW, ":%d:" % (NEW + 1)) % "A head that stands in the working tree alone.", last(base, 2, 0, 2, 0)])
+    commit("the branch goes on")
+    tgit("checkout", "-q", "main")
+    tgit("commit", "-q", "--allow-empty", "-m", "main goes on")
+    tgit("update-ref", "refs/remotes/origin/main", "HEAD")
+    tgit("checkout", "-q", "--detach")
+    tgit("merge", "-q", "--no-ff", "-m", "the branch merged onto main", "task")
+    code, lines = run(R)
+    case("HEAD the branch merged onto main, as in the workflow: the commit forked from is origin/main, and the heads of the branch are read", code == 0 and tgit("rev-parse", "HEAD^1") == tgit("rev-parse", "origin/main") and lines[-1] == last(tgit("rev-parse", "origin/main")[:7], 2, 0, 2, 0))
+    tgit("update-ref", "refs/remotes/origin/main", "HEAD")
+    code, lines = run(R)
+    case("on main after the merge HEAD is the commit forked from: no head read", code == 0 and lines == [last(tgit("rev-parse", "HEAD")[:7], 0, 0, 0, 0)])
+    base = fixture()
+    point(OLD)
+    code, lines = run(R)
+    case("the text of a head that stood, written a second time: read once, at the line the branch adds, and not at the line that stood", code == 1 and [l.split(": ")[0] for l in lines[:-1]] == ["%s:%d" % (ROADMAP, NEW)] and lines[-1] == last(base, 1, 0, 0, 1))
+    base = fixture()
+    put(get().replace("before the branch.", "before the branch, and the branch changes this line."))
+    code, lines = run(R)
+    case("a line the branch changes under a head that stood, its first line left alone: the head is not read", code == 0 and lines == [last(base, 0, 0, 0, 0)])
+    base = fixture()
+    put(get().replace("- **An old head", "- **An older head"))
+    code, lines = run(R)
+    case("the first line of a head that stood, changed by the branch: git lists it as added, and the head is read", code == 1 and len(lines) == 2 and lines[0].startswith("%s:7: the head carries " % ROADMAP))
+    base = fixture()
+    put(get() + "- **A head that never closes")
+    code, lines = run(R)
+    case("a head that never closes is read to the end of the file and no further", code == 0 and lines == ["%s:13: the head passes: A head that never closes" % ROADMAP, last(base, 1, 0, 1, 0)])
+    base = fixture(stood=None)
+    put(STOOD)
+    code, lines = run(R)
+    case("docs/roadmap.md did not stand at the commit forked from: every head of it is added, and git, which does not track the file yet, is not asked for its lines", code == 1 and len(lines) == 2 and lines[0].startswith("%s:7: the head carries " % ROADMAP) and lines[-1] == last(base, 1, 0, 0, 1))
+
+    # the title
+    base = fixture()
+    for name, args, want_code, want in (
+        ("a title that passes", ["--title", "Hold the heads a branch adds before the push"], 0, [THE_TITLE + " passes: Hold the heads a branch adds before the push", last(base, 0, 1, 1, 0)]),
+        ("a title of 72 characters", ["--title", of(72)], 0, [THE_TITLE + " passes: " + of(72), last(base, 0, 1, 1, 0)]),
+        ("a title of 73 characters", ["--title", of(73)], 1, [THE_TITLE + " carries 73 characters where 72 is the most: " + of(73), last(base, 0, 1, 0, 1)]),
+        ("a title with a version number", ["--title", "Refresh the setup to 0.157.0 and record the install permission"], 1, [THE_TITLE + " carries a version number, 0.157.0: Refresh the setup to 0.157.0 and record the install permission", last(base, 0, 1, 0, 1)]),
+        ('a title with the words "the person"', ["--title", "Record the answers for work without the person"], 1, [THE_TITLE + ' carries the words "the person", the person: Record the answers for work without the person', last(base, 0, 1, 0, 1)]),
+        ("a title with a date", ["--title", "The gate decided on 20 October 2026"], 1, [THE_TITLE + " carries a date, 20 October 2026: The gate decided on 20 October 2026", last(base, 0, 1, 0, 1)]),
+        ("a title that opens with a dash", ["--title", "- a list item for a title"], 0, [THE_TITLE + " passes: - a list item for a title", last(base, 0, 1, 1, 0)]),
+        ("a title that is the name of a switch of the program, read as the title and not as the switch", ["--title", "--self-test"], 0, [THE_TITLE + " passes: --self-test", last(base, 0, 1, 1, 0)]),
+        ("an empty title, which is none: a line says so, and the heads are held alone", ["--title", ""], 0, [NO_TITLE, last(base, 0, 0, 0, 0)]),
+        ("no argument: no title, and no line on one", [], 0, [last(base, 0, 0, 0, 0)]),
+    ):
+        code, out, err = through_main(*args)
+        case("exit %d: %s" % (want_code, name), code == want_code and out == "\n".join(want) + "\n" and err == "")
+    point(of(72), "Decided for 0.157.0.")
+    code, out, err = through_main("--title", "The Person decides")
+    case("exit 1: a title and two heads, the title first, each on a line of its own, and the counts of all three", code == 1 and err == "" and out.split("\n") == [THE_TITLE + ' carries the words "the person", The Person: The Person decides', passes % of(72), carries.replace(":%d:" % NEW, ":%d:" % (NEW + 1)) % ("a version number, 0.157.0", "Decided for 0.157.0."), last(base, 2, 1, 1, 2), ""])
+    base = fixture()
+    with_title = run(R, "A title")[1]
+    point(of(72))
+    with_head = run(R)[1]
+    case("the last line word for word: one title and one head in the singular, no head and no title in the plural",
+         with_title[-1] == "0 heads this branch adds to docs/roadmap.md against %s, git merge-base HEAD origin/main, and 1 title read: 1 pass, 0 red" % base
+         and with_head[-1] == "1 head this branch adds to docs/roadmap.md against %s, git merge-base HEAD origin/main, and 0 titles read: 1 pass, 0 red" % base)
+
+    # the program started as the workflow starts it and as a check starts it
+    base = fixture()
+    point("The sentence on „fertig“ in the desktop app as well.")
+    os.makedirs(os.path.join(R, "scripts"))
+    shutil.copy(os.path.abspath(__file__), os.path.join(R, "scripts", "devloop-titles"))
+    shelled = "Keep $(touch evaluated) and `touch evaluated` as $HOME"
+    p = subprocess.run(["bash", "-c", '"$0" "$1" --title "$PR_TITLE"', sys.executable, os.path.join(R, "scripts", "devloop-titles")], cwd=R, env={"PATH": os.environ.get("PATH") or os.defpath, "PR_TITLE": shelled}, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    case("a title with characters a shell would evaluate, handed over as the workflow hands it over, out of an environment variable in double quotes: read as text, nothing run; and a head with characters outside ASCII printed as UTF-8 where the environment names no locale",
+         p.returncode == 0 and p.stderr == b"" and not os.path.exists(os.path.join(R, "evaluated"))
+         and p.stdout.decode("utf-8").split("\n") == [THE_TITLE + " passes: " + shelled, passes % "The sentence on „fertig“ in the desktop app as well.", last(base, 1, 1, 2, 0), ""])
+    p = subprocess.run([sys.executable, os.path.join(R, "scripts", "devloop-titles")], cwd=R, env={"PATH": os.environ.get("PATH") or os.defpath, "PYTHONIOENCODING": "ascii"}, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    case("a head with characters outside ASCII printed as UTF-8 where the environment gives the streams of the program another encoding, PYTHONIOENCODING reading ascii",
+         p.returncode == 0 and p.stderr == b"" and p.stdout.decode("utf-8").split("\n") == [passes % "The sentence on „fertig“ in the desktop app as well.", last(base, 1, 0, 1, 0), ""])
+    p = subprocess.run([sys.executable, os.path.join(R, "scripts", "devloop-titles")], cwd=R, env={"PATH": os.environ.get("PATH") or os.defpath, "GIT_DIFF_OPTS": "-u1"}, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    case("GIT_DIFF_OPTS in the environment of the program, off which git reads how many lines that stood it prints around a change, before the -U0 of its command line: git prints them so in this repository where it is given the variable, and the program, which keeps the variable from git, reads the head at its line",
+         "\n   before the branch.\n+- **The sentence" in tgit("diff", "-U0", "--inter-hunk-context=0", "--", ROADMAP, GIT_DIFF_OPTS="-u1")
+         and p.returncode == 0 and p.stderr == b"" and p.stdout.decode("utf-8").split("\n") == [passes % "The sentence on „fertig“ in the desktop app as well.", last(base, 1, 0, 1, 0), ""])
+
+    # exit 2
+    base = fixture()
+    for name, args in (
+        ("an argument the program does not take", ["--nothing-it-takes"]),
+        ("--title without a text behind it", ["--title"]),
+        ("a second argument behind the title", ["--title", "A title", "and more"]),
+        ("--self-test beside another argument", ["--self-test", "--title"]),
+    ):
+        code, out, err = through_main(*args)
+        case("exit 2: %s, the usage on stderr and nothing on stdout" % name, code == 2 and out == "" and err == USAGE + "\n")
+
+    def cannot(name, want, root=None):
+        code, lines = run(root or R, "A title")
+        case("exit 2: %s: one line that says so, and no line on a text" % name, code == 2 and len(lines) == 1 and lines[0].startswith(CANNOT + want))
+
+    tgit("update-ref", "-d", "refs/remotes/origin/main")
+    cannot("no origin/main", NO_ORIGIN)
+    code, out, err = through_main()
+    case("exit 2: the line of a program that cannot answer goes to stderr, and nothing to stdout", code == 2 and out == "" and err == CANNOT + NO_ORIGIN + "\n")
+    fixture()
+    tgit("update-ref", "refs/remotes/origin/main", tgit("commit-tree", "-m", "another history", "HEAD^{tree}").strip())
+    cannot("origin/main shares no commit with HEAD", NO_SHARED)
+    fixture()
+    os.remove(os.path.join(R, ROADMAP))
+    cannot("no docs/roadmap.md in the working tree", "%s cannot be read: No such file or directory" % ROADMAP)
+    fixture()
+    put(b"- **A head in Latin-1, caf\xe9.** Rejected.\n", binary=True)
+    cannot("a docs/roadmap.md that is no UTF-8", "%s cannot be read: it is no UTF-8" % ROADMAP)
+    bare = os.path.join(T, "no-repository")
+    os.makedirs(os.path.join(bare, "docs"))
+    silent = os.path.join(T, "a-git-that-says-nothing")
+    os.makedirs(silent)
+    with open(os.path.join(silent, "git"), "w") as f:
+        f.write("#!/bin/sh\nexit 3\n")
+    os.chmod(os.path.join(silent, "git"), 0o755)
+    kept = {k: os.environ.get(k) for k in ("GIT_CEILING_DIRECTORIES", "PATH")}
+    try:
+        # no directory above the throwaway one is asked, wherever the system keeps its temporary files
+        os.environ["GIT_CEILING_DIRECTORIES"] = T
+        cannot("a directory git does not answer for", "git rev-parse -q --verify origin/main^{commit} ended with 128: ", bare)
+        # a stand-in for git, alone on the path
+        os.environ["PATH"] = silent
+        code, out, err = through_main()
+        case("exit 2: git ending with a code that is not expected and saying nothing: the line on stderr ends with that code, no colon behind it, and nothing on stdout", code == 2 and out == "" and err == CANNOT + "git rev-parse -q --verify origin/main^{commit} ended with 3\n")
+        os.environ["PATH"] = bare
+        code, out, err = through_main()
+        case("exit 2: no git on the path: the line on stderr says that git did not start and carries the error as Python words it, and nothing on stdout", code == 2 and out == "" and err == CANNOT + "git did not start: [Errno 2] No such file or directory: 'git'\n")
+    finally:
+        for k, v in kept.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+    print("SELF-TEST FAILED: %d of %d cases: %s" % (len(failed), seen, "; ".join(failed)) if failed else "SELF-TEST PASSED: %d cases" % seen)
+    return int(bool(failed))
+
+
+def main(argv, root=None):
+    args = argv[1:]
+    if args == ["--self-test"]:
+        return selftest()
+    if not args or (len(args) == 2 and args[0] == "--title"):
+        code, lines = run(root or os.path.dirname(os.path.dirname(os.path.abspath(__file__))), args[1] if args else None)
+    else:
+        code, lines = 2, [USAGE]
+    say(sys.stderr if code == 2 else sys.stdout, lines)
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

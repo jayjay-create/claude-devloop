@@ -66,6 +66,11 @@
 # second time behind a stand-in for uname that answers as Git Bash, the
 # job's comment saying what that run is and what it does not reach; decided
 # on that day, docs/plan.md under milestone 12.
+# The rule on titles is held by scripts/devloop-titles: the last step of the
+# job stock-take runs it with the title of the pull request, the step before
+# it runs its self-test, and the job hooks on every system runs that
+# self-test under macos-latest, each place saying in its comment what it
+# holds.
 name: merge gate
 
 on:
@@ -437,69 +442,37 @@ jobs:
       - name: the self-test of the checks before a handover
         run: scripts/devloop-handover-checks --self-test
 
-      # Since 22 October 2026: a title says what changed and nothing else -
-      # the title of a pull request, the first line of a commit message, the
-      # head of a new entry in docs/roadmap.md - in at most 72 characters,
-      # with no date, no version number and no "the person", written as the
-      # owner's own; decided on 22 October 2026, docs/skill-conventions.md
-      # under "A title says what changed". Red where the title of the pull
-      # request, or the head of an entry this branch adds to docs/roadmap.md
-      # - a line starting with "- **" that git diff origin/main...HEAD lists
-      # as added, read from that line to the closing "**", its lines joined
-      # with one space, the text between the markers measured - is longer
-      # than 72 characters, or carries a date in a form like 20 October 2026,
-      # October 2026 or 2026-10-20, a version number, three numbers joined by
-      # dots, or the words "the person", case not mattering; every find
-      # printed with the title. Old heads are not in the diff and are not
-      # read. The title comes out of the event through the environment
-      # variable PR_TITLE and never stands in the text of this script, so
-      # that a title cannot run as shell. A commit's first line is not read
-      # here: a squash merge takes the title of the pull request. This step
-      # is no check of "Before a handover, run these" either.
+      # The self-test of scripts/devloop-titles, in a throwaway repository
+      # outside the checkout: each exit code, 0, 1 and 2, every part of the
+      # rule on titles green and red, a head the branch committed and one not
+      # committed yet, a head that stood before the branch and is not read,
+      # and a title with characters a shell would evaluate, read as text. Red
+      # where a case does not come out as it must. It commits in that
+      # repository under the fixed identity of the self-tests, which is made
+      # up.
+      - name: the self-test of the rule on titles
+        run: scripts/devloop-titles --self-test
+
+      # A title says what changed and nothing else, docs/skill-conventions.md
+      # under "A title says what changed": at most 72 characters, no date, no
+      # version number and no "the person". scripts/devloop-titles holds that
+      # for the title of the pull request and for the head of every point the
+      # branch adds to docs/roadmap.md, and the step is red where one of them
+      # breaks it, every text printed with what it carries; what the program
+      # reads, and how, its head says. The heads are held before a push as
+      # well, by the check titles of scripts/devloop-handover-checks. The
+      # title is the one text that stands on GitHub alone, so this step is
+      # where it is held on every pull request, the event firing when a title
+      # is edited too. The title comes out of the event through the
+      # environment variable PR_TITLE and reaches the program as one
+      # argument: it never stands in the text of this script, so that a title
+      # cannot run as shell. A commit's first line is not read: a squash
+      # merge takes the title of the pull request.
       - name: titles say what changed, in at most 72 characters, with no date, no version and no "the person"
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          python3 - <<'PY'
-          import os, re, subprocess, sys
-          MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
-          RULES = [
-              ("a date", re.compile(r"\b([0-9]{1,2} +)?(%s) +[0-9]{4}\b|\b[0-9]{4}-[0-9]{2}-[0-9]{2}\b" % MONTHS)),
-              ("a version number", re.compile(r"\b[0-9]+\.[0-9]+\.[0-9]+\b")),
-              ('the words "the person"', re.compile(r"\bthe person\b", re.IGNORECASE)),
-          ]
-          red = 0
-          def judge(what, text):
-              global red
-              faults = []
-              if len(text) > 72:
-                  faults.append("%d characters where 72 is the most" % len(text))
-              for name, rx in RULES:
-                  m = rx.search(text)
-                  if m:
-                      faults.append("%s, %s" % (name, m.group(0)))
-              if faults:
-                  red = 1
-                  print("%s must say what changed and nothing else, and it carries %s: %s" % (what, "; ".join(faults), text))
-              else:
-                  print("%s passes: %s" % (what, text))
-          judge("the title of the pull request", os.environ.get("PR_TITLE", ""))
-          diff = subprocess.run(["git", "diff", "origin/main...HEAD", "--", "docs/roadmap.md"], capture_output=True, text=True, check=True).stdout
-          added = {l[1:] for l in diff.splitlines() if l.startswith("+- **")}
-          lines = open("docs/roadmap.md", encoding="utf-8").read().split("\n")
-          n = 0
-          for i, line in enumerate(lines):
-              if line.startswith("- **") and line in added:
-                  text = line[4:]
-                  j = i
-                  while "**" not in text and j + 1 < len(lines):
-                      j += 1
-                      text += " " + lines[j].strip()
-                  n += 1
-                  judge("the head of the new entry at line %d of docs/roadmap.md" % (i + 1), text.split("**", 1)[0])
-          print("%d new entry heads read" % n)
-          sys.exit(red)
-          PY
+          scripts/devloop-titles --title "$PR_TITLE"
 
   # Since the fourth addendum of 14 October 2026: the reader's self-test and
   # every handler of hooks/hooks.json once, on the three systems devloop runs
@@ -668,6 +641,13 @@ jobs:
   # no handover is made, the job under windows-latest having taken 10 to 12
   # of the 15 minutes it had until 27 November 2026 on pull requests #258 to
   # #263.
+  # The step runs the self-test of scripts/devloop-titles beside that one,
+  # under macos-latest alone and red where it is red: the program is run on
+  # a Mac before a merge, with the title the pull request gets, and before a
+  # handover as a check, the job stock-take runs it and its self-test on
+  # ubuntu-latest alone, and a command of it that only a GNU tool takes
+  # would break it on the Mac without a sound. On the three other systems it
+  # is left out, a line printed that says so and why.
   # Since 26 November 2026, part 3a of order (5) of milestone 12, the roadmap
   # entry of that date on the folders the install guard reads: a step of its
   # own before the step on line endings, which stays the last. It starts the
@@ -789,6 +769,13 @@ jobs:
             "$PY" "$ROOT"/scripts/devloop-handover-checks --self-test || { echo "the self-test of devloop-handover-checks is red"; red=1; }
           else
             echo "== devloop-handover-checks --self-test left out here, it runs under macos-latest alone: ubuntu-latest has it in the job stock-take, and from Windows and Alpine no handover is made"
+          fi
+          # the self-test of scripts/devloop-titles, under macos-latest alone, red where it is red: the program is run on a Mac before a merge, with the title the pull request gets, and before a handover as a check, and by the job stock-take on ubuntu-latest, so that a command of it that only a GNU tool takes would break it on the Mac without a sound. Left out on the three other systems, a line saying so and why: ubuntu-latest has it in the job stock-take, and from Windows and Alpine no pull request is merged and no handover is made
+          if [ "${RUNNER_OS:-}" = macOS ]; then
+            echo "== devloop-titles --self-test"
+            "$PY" "$ROOT"/scripts/devloop-titles --self-test || { echo "the self-test of devloop-titles is red"; red=1; }
+          else
+            echo "== devloop-titles --self-test left out here, it runs under macos-latest alone: ubuntu-latest has it in the job stock-take, and from Windows and Alpine no pull request is merged and no handover is made"
           fi
           T=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/devloop-hooks.XXXXXX")
           P="$T/project"

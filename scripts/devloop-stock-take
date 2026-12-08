@@ -44,9 +44,10 @@ Exit codes
        path.
     2  something stands under BROKEN RECORDS - a rejected record or block,
        a run that cannot stand, an archive of the roadmap changed or
-       wrongly added, a block that a milestone declared reached on this
-       branch does not allow -, or the repository is refused, or --only
-       names no path, or a case of the self-test failed.
+       added, the section "## Known gaps" of docs/roadmap.md changed, a
+       block that a milestone declared reached on this branch does not
+       allow -, or the repository is refused, or --only names no path, or
+       a case of the self-test failed.
 
 The tool refuses a repository in which nothing can be computed, and prints
 REFUSED with the reason and nothing else. A shallow clone is one, because
@@ -483,7 +484,9 @@ The fields.
   between "- **" and its closing "**" on a line under "## Known gaps" in
   docs/roadmap.md or in an archive of it, read across line breaks with its
   whitespace collapsed, and standing exactly once over the roadmap and its
-  archives together.
+  archives together. The heading is a line that reads "## Known gaps" with
+  nothing behind it, no blank either: under a line that carries a blank
+  behind these words no head is read.
 - Fix carries the place of the repair as `FILE` "TEXT", an anchor by the
   rules of section C; or "none", where nothing is built; or "not
   determined", where nobody has read whether anything is. It points at no
@@ -540,24 +543,42 @@ there or shares no commit with HEAD, the table does not stand at the
 branch point, the worktree cannot be made or the branch point is refused,
 the tool says so in one line.
 
-An archive of the roadmap never changes. An archive is a file
-docs/roadmap-archive-<n>.md, docs/roadmap.md as it stood at the branch
-point of the branch that archived it. The tool reads an archive as it
-reads the roadmap: for the heads a Found names, for the lines an anchor of
-a record or of a block points at, and for the proofs of closings. A Fix
-points at none, and no line of one is in the search set. The archives are
-held against the branch point, git merge-base HEAD origin/main, each file
-compared as git's blob, read with git hash-object, so that a checkout
-which converts line endings is no change: an archive that stood at the
-branch point and is changed, renamed or removed in the working tree is red
-with its name; an archive the branch adds is red unless it is
-docs/roadmap.md of the branch point and carries the next free number, the
-highest at the branch point plus one, so that a second new archive on one
-branch is red as well; and where no docs/roadmap.md stood at the branch
-point, a new archive is red. Without origin/main, or without a commit HEAD
-and origin/main share, the tool says in one line that the archives are not
-held against a branch point, and is not red for it. The report shows the
-result under ARCHIVES OF THE ROADMAP HELD AGAINST THE BRANCH POINT.
+An archive of the roadmap never changes, and no branch adds one. An
+archive is a file docs/roadmap-archive-<n>.md, docs/roadmap.md as it stood
+at the branch point of the branch that archived it. The tool reads an
+archive as it reads the roadmap: for the heads a Found names, for the lines
+an anchor of a record or of a block points at, and for the proofs of
+closings. A Fix points at none, and no line of one is in the search set.
+The archives are held against the branch point, git merge-base HEAD
+origin/main, each file compared as git's blob, read with git hash-object,
+so that a checkout which converts line endings is no change: an archive
+that stood at the branch point and is changed, renamed or removed in the
+working tree is red with its name, and an archive the branch adds is red
+whatever it carries. What a change did its pull request says: no entry is
+written per change, so none moves into an archive, and a new archive
+would be a copy.
+
+The section "## Known gaps" of docs/roadmap.md does not change either, for
+the same reason. The section runs from its heading, a line that reads
+"## Known gaps" with nothing behind it, no blank either, to the line before
+the next heading "## ", and it stands in the working tree line for line as
+it stood at the branch point, both read as UTF-8 with their line endings
+made one, a carriage return with a line feed and a carriage return alone
+each read as a line feed, so that a checkout which converts them is no
+change here either, and neither is a line feed missing at the end of the
+file. Red where a line of it is changed, added or removed, with the first
+line that differs, its number in the working tree and its text, red where
+the heading stands in the working tree no more, and red where
+docs/roadmap.md is no UTF-8 there. A branch changes docs/roadmap.md
+outside that section alone. Where no docs/roadmap.md stood at the branch
+point, or one that was no UTF-8, or one without that heading, the tool
+says so in one line and is not red for it.
+
+Without origin/main, or without a commit HEAD and origin/main share, the
+tool says in one line that neither the archives nor the section are held
+against a branch point, and is not red for it. The report shows the result
+under ARCHIVES OF THE ROADMAP AND ITS SECTION "## Known gaps" HELD AGAINST
+THE BRANCH POINT.
 
 LIMITS
 
@@ -599,7 +620,8 @@ LIMITS
   the mode does not take is derived as reached all the same.
 - The count of messages at the end of the self-test is read off the tool's
   own source: the strings appended to a list named errors, broken,
-  table_errors, archive_errors, done_errors or defect_errors, assigned to a
+  table_errors, archive_errors, gaps_errors, done_errors or defect_errors,
+  assigned to a
   run's reason or info or to the refusal, printed to stderr, raised as
   RuntimeError, or standing in a list a function returns, alone or in a
   tuple, in every function at the top level of the file but the self-test
@@ -772,6 +794,36 @@ def blob_at(root, commit, rel):
     file does not stand there."""
     return git(root, "rev-parse", "-q", "--verify", "%s:%s" % (commit, rel),
                check=False).strip() or None
+
+
+def text_at(root, commit, rel):
+    """The file as it stood at the commit, read as a file of the working
+    tree is read: as UTF-8, every line ending made one, a carriage return
+    with a line feed and a carriage return alone. None where it did not
+    stand there, git show ending otherwise than with 0; where it stood and
+    is no UTF-8, the UnicodeDecodeError goes to the caller."""
+    p = subprocess.run(["git", "-C", root, "show", "%s:%s" % (commit, rel)],
+                       capture_output=True)
+    if p.returncode != 0:
+        return None
+    return p.stdout.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+
+
+def known_gaps(text):
+    """(lines, number of the first): the section "## Known gaps" of a
+    roadmap, from its heading, a line that reads "## Known gaps" and
+    nothing behind it, to the line before the next heading "## "; (None, 0)
+    where the text carries no such line."""
+    lines = text.split("\n")
+    if lines[-1] == "":
+        lines.pop()
+    for i, line in enumerate(lines):
+        if line == KNOWN_GAPS:
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith("## "):
+                j += 1
+            return lines[i:j], i + 1
+    return None, 0
 
 
 def blob_of(root, rel):
@@ -1205,7 +1257,9 @@ def roadmap_heads(files, root):
     """head text -> {file: how often it stands there}, for every entry head
     under "Known gaps" in docs/roadmap.md and in every archive of it, a line
     starting with "- **" read to its closing "**" across line breaks, its
-    whitespace collapsed to single spaces."""
+    whitespace collapsed to single spaces. The heading is a line that reads
+    "## Known gaps" and nothing behind it, the line known_gaps() takes for
+    the heading of the section."""
     out = {}
     for rel in head_files(root):
         got = files.get(rel)
@@ -1215,7 +1269,7 @@ def roadmap_heads(files, root):
         inside = False
         for i, l in enumerate(lines, 1):
             if l.startswith("## "):
-                inside = l.rstrip() == KNOWN_GAPS
+                inside = l == KNOWN_GAPS
                 continue
             if inside and ENTRY_HEAD.match(l):
                 text = l[4:]
@@ -1379,30 +1433,32 @@ def read_defects(files, rel=DEFECTS):
 
 
 def hold_archives_to_branch_point(root, res):
-    """Section F, the archives of the roadmap against git merge-base HEAD
-    origin/main: every archive that stood there is in the working tree as
-    it stood, by git's blob, and every archive the branch adds is
-    docs/roadmap.md at the branch point, by its blob, under the next free
-    number. Fills res.archives and res.archive_errors."""
+    """Section F, the archives of the roadmap and its section "## Known
+    gaps" against git merge-base HEAD origin/main: every archive that stood
+    there is in the working tree as it stood, by git's blob, no archive is
+    added, and the section stands line for line as it stood. Fills
+    res.archives, res.archive_errors and res.gaps_errors."""
     origin = resolve(root, "origin/main")
     if origin is None:
-        res.archives = {"note": "origin/main is not here, so the archives "
-                                "of the roadmap are not held against a "
-                                "branch point"}
+        res.archives = {"note": "origin/main is not here, so neither the "
+                                "archives of the roadmap nor its section "
+                                "\"%s\" are held against a branch point"
+                                % KNOWN_GAPS}
         return
     # git merge-base prints nothing and ends with 1 where the two share no
     # commit
     base = git(root, "merge-base", "HEAD", "origin/main", check=False).strip()
     if not base:
         res.archives = {"note": "HEAD and origin/main share no commit, so "
-                                "the archives of the roadmap are not held "
-                                "against a branch point"}
+                                "neither the archives of the roadmap nor its "
+                                "section \"%s\" are held against a branch "
+                                "point" % KNOWN_GAPS}
         return
     listed = git(root, "ls-tree", "-r", "--name-only", base, "--", "docs",
                  check=False).split("\n")
     at_base = {rel: int(ARCHIVE.match(rel).group(1)) for rel in listed
                if ARCHIVE.match(rel)}
-    held, added = [], []
+    held = []
     for rel in sorted(at_base, key=at_base.get):
         if not os.path.isfile(os.path.join(root, rel)):
             res.archive_errors.append("the archive %s stood at %s, the branch "
@@ -1415,29 +1471,75 @@ def hold_archives_to_branch_point(root, res):
                                       "changes" % (rel, base[:7]))
         else:
             held.append(rel)
-    nxt = max(at_base.values(), default=0) + 1
-    roadmap_blob = blob_at(root, base, ROADMAP)
     for n, rel in archive_files(root):
-        if rel in at_base:
-            continue
-        before = len(res.archive_errors)
-        if n != nxt:
-            res.archive_errors.append("the archive %s is new on this branch "
-                                      "and carries the number %d, where the "
-                                      "next free number after %s, the branch "
-                                      "point, is %d" % (rel, n, base[:7], nxt))
-        if roadmap_blob is None:
+        if rel not in at_base:
             res.archive_errors.append("the archive %s is new on this branch, "
-                                      "and no %s stood at %s, the branch "
-                                      "point, for it to be a copy of"
-                                      % (rel, ROADMAP, base[:7]))
-        elif blob_of(root, rel) != roadmap_blob:
-            res.archive_errors.append("the archive %s is new on this branch "
-                                      "and is not %s as it stood at %s, the "
-                                      "branch point" % (rel, ROADMAP, base[:7]))
-        if len(res.archive_errors) == before:
-            added.append(rel)
-    res.archives = {"base": base, "held": held, "added": added}
+                                      "and no branch adds an archive of the "
+                                      "roadmap: what a change did its pull "
+                                      "request says, so no entry is written "
+                                      "per change and none moves into an "
+                                      "archive. Green: the file leaves the "
+                                      "branch" % rel)
+    res.archives = {"base": base, "stood": len(at_base), "held": held,
+                    "gaps": hold_known_gaps_to_branch_point(root, base, res)}
+
+
+def hold_known_gaps_to_branch_point(root, base, res):
+    """Section F, the section "## Known gaps" of docs/roadmap.md against the
+    branch point: it stands in the working tree line for line as it stood
+    there, both texts read as UTF-8 with their line endings made one.
+    Returns what the report says of it and fills res.gaps_errors."""
+    try:
+        text = text_at(root, base, ROADMAP)
+    except UnicodeDecodeError:
+        return ("not held, %s was no UTF-8 at %s, the branch point"
+                % (ROADMAP, base[:7]))
+    if text is None:
+        return ("not held, no %s stood at %s, the branch point"
+                % (ROADMAP, base[:7]))
+    stood, _ = known_gaps(text)
+    if stood is None:
+        return ("not held, %s carried no such heading at %s, the branch point"
+                % (ROADMAP, base[:7]))
+    try:
+        with open(os.path.join(root, ROADMAP), encoding="utf-8") as f:
+            now, first = known_gaps(f.read())
+    except OSError:
+        now, first = None, 0
+    except UnicodeDecodeError:
+        res.gaps_errors.append((None, "the heading \"%s\" stood in %s at %s, "
+                                "the branch point, and %s is no UTF-8 in the "
+                                "working tree. Green: the file as UTF-8, the "
+                                "section under its heading line for line as "
+                                "it stood there"
+                                % (KNOWN_GAPS, ROADMAP, base[:7], ROADMAP)))
+        return "red, %s is no UTF-8 in the working tree" % ROADMAP
+    if now is None:
+        res.gaps_errors.append((None, "the heading \"%s\" stood in %s at %s, "
+                                "the branch point, and the working tree "
+                                "carries no %s with it. Green: the section "
+                                "under its heading, line for line as it "
+                                "stood there"
+                                % (KNOWN_GAPS, ROADMAP, base[:7], ROADMAP)))
+        return "red, the heading stands in the working tree no more"
+    k = next((i for i, (a, b) in enumerate(zip(now, stood)) if a != b),
+             min(len(now), len(stood)))
+    if k == len(now) == len(stood):
+        return ("held, its %d lines as they stood at %s, the branch point"
+                % (len(now), base[:7]))
+    # the first line that differs: one that reads otherwise, one the branch
+    # put behind the end of the section, or the line the section now ends
+    # before
+    here = "this line reads %r" % now[k] if k < len(now) \
+        else "the section ends before this line"
+    there = "%r stood" % stood[k] if k < len(stood) else "the section ended"
+    res.gaps_errors.append((first + k, "the section \"%s\" is not what stood "
+                            "at %s, the branch point: %s, where %s. Green: "
+                            "the section line for line as it stood there; "
+                            "what a change did its pull request says, and a "
+                            "branch changes %s outside this section alone"
+                            % (KNOWN_GAPS, base[:7], here, there, ROADMAP)))
+    return "red, line %d is the first that differs" % (first + k)
 
 
 def branch_point(root):
@@ -1675,8 +1777,9 @@ class Result:
         self.defects = []           # dicts, one per block of docs/defects.md
         self.defect_errors = []     # (line of docs/defects.md, message)
         self.sections = []          # (line, heading) of docs/defects.md
-        self.archives = None        # the archives of the roadmap held against the branch point, section F
-        self.archive_errors = []    # strings: an archive changed, renamed, removed or wrongly added
+        self.archives = None        # the archives of the roadmap and its section "## Known gaps" held against the branch point, section F
+        self.archive_errors = []    # strings: an archive changed, renamed, removed or added
+        self.gaps_errors = []       # (line of docs/roadmap.md or None, message): the section "## Known gaps" changed
         self.done = None            # the milestones of docs/plan.md reached, and those this branch reaches, section F
         self.done_errors = []       # (line of docs/defects.md, message): a block a Done line this branch adds does not allow
         self.walked_on_branch = None  # Walked here, not at the branch point, no run added, section F
@@ -1696,7 +1799,8 @@ class Result:
     def broken_count(self):
         return len(self.table_errors) + len(self.broken) \
             + len(self.defect_errors) \
-            + len(self.archive_errors) + len(self.done_errors)
+            + len(self.archive_errors) + len(self.gaps_errors) \
+            + len(self.done_errors)
 
 
 TALLY_KEYS = ("things", "straight paths", "branches", "other kinds", "calls",
@@ -2174,9 +2278,10 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
     block_by_title = {}
     for blk in blocks:
         block_by_title.setdefault(blk.title, blk)
-    # the archives of the roadmap against the branch point, section F: one
-    # that stood there and changed, was renamed or removed, or one added
-    # that is not the roadmap of the branch point under the next number
+    # the roadmap against the branch point, section F: an archive that
+    # stood there and changed, was renamed or removed, an archive the branch
+    # adds, and the section "## Known gaps" where it does not stand line for
+    # line as it stood there
     hold_archives_to_branch_point(root, res)
     # notes of things: the forms
     roots = []    # things carrying ROOT
@@ -2604,6 +2709,8 @@ def render(res):
         out.append("  %s:%d: %s" % (DEFECTS, lineno, e))
     for e in res.archive_errors:
         out.append("  archives: " + e)
+    for lineno, e in res.gaps_errors:
+        out.append("  %s%s: %s" % (ROADMAP, ":%d" % lineno if lineno else "", e))
     for lineno, e in res.done_errors:
         out.append("  %s:%d: %s" % (DEFECTS, lineno, e))
     out.append("")
@@ -2698,19 +2805,20 @@ def render(res):
         for name, kind, was in w["walked"]:
             out.append("  %s  (%s; %s at the branch point)" % (name, kind, was))
     out.append("")
-    out.append("ARCHIVES OF THE ROADMAP HELD AGAINST THE BRANCH POINT (git "
-               "merge-base HEAD origin/main; an archive never changes)")
+    out.append("ARCHIVES OF THE ROADMAP AND ITS SECTION \"%s\" HELD AGAINST "
+               "THE BRANCH POINT (git merge-base HEAD origin/main; neither "
+               "changes, and no branch adds an archive)" % KNOWN_GAPS)
     a = res.archives or {}
     if a.get("note"):
         out.append("  " + a["note"])
     elif a:
-        out.append("  branch point %s: archives standing there %d, added by "
-                   "this branch %d" % (a["base"][:7], len(a["held"]),
-                                       len(a["added"])))
+        out.append("  branch point %s: archives standing there %d, held as "
+                   "they stood %d" % (a["base"][:7], a["stood"],
+                                      len(a["held"])))
         for rel in a["held"]:
             out.append("    held            " + rel)
-        for rel in a["added"]:
-            out.append("    added           " + rel)
+        out.append("  section \"%s\" of %s: %s" % (KNOWN_GAPS, ROADMAP,
+                                                   a["gaps"]))
     out.append("")
     out.append("RUNS THAT DO NOT COUNT")
     n = 0
@@ -2790,7 +2898,8 @@ def message_templates(path):
     """(shape, line, template) for every message this tool can produce, read
     off its own source: the strings handed to rec.errors.append,
     res.broken.append, res.table_errors.append, res.archive_errors.append,
-    res.done_errors.append, res.defect_errors.append and errors.append,
+    res.gaps_errors.append, res.done_errors.append, res.defect_errors.append
+    and errors.append,
     assigned to a run's reason or info or to res.refused, printed to stderr,
     raised as RuntimeError, or standing in a list a function returns, alone
     or in a tuple, as read_table() returns the error of a table it cannot
@@ -2834,7 +2943,7 @@ def message_templates(path):
                 name = owner.attr if isinstance(owner, ast.Attribute) \
                     else getattr(owner, "id", "")
                 if name in ("errors", "broken", "table_errors",
-                            "archive_errors", "done_errors",
+                            "archive_errors", "gaps_errors", "done_errors",
                             "defect_errors"):
                     for a in node.args:
                         found += strings(a)
@@ -2898,6 +3007,7 @@ def selftest():
         out += [e for _, e in res.broken]
         out += [e for _, e in res.defect_errors]
         out += res.archive_errors
+        out += [e for _, e in res.gaps_errors]
         out += [e for _, e in res.done_errors]
         for r in res.runs:
             out += [r[k] for k in ("reason", "info") if r[k]]
@@ -2931,6 +3041,12 @@ def selftest():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
+
+    def write_bytes(root, rel, data):
+        path = os.path.join(root, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(data)
 
     def plugin(v):
         return '{\n  "name": "t",\n  "version": "%s",\n  "skills": []\n}\n' % v
@@ -3081,25 +3197,17 @@ def selftest():
         run_git(root, "add", "-A")
         run_git(root, "commit", "-q", "-m", "c2", date="2026-01-05T12:00:00+0100")
         c2 = run_git(root, "rev-parse", "HEAD")
-        # c3 raises the version
-        write(root, ".claude-plugin/plugin.json", plugin("0.2.0"))
-        run_git(root, "add", "-A")
-        run_git(root, "commit", "-q", "-m", "c3", date="2026-01-10T12:00:00+0100")
-        c3 = run_git(root, "rev-parse", "HEAD")
-        run_git(root, "update-ref", "refs/remotes/origin/main", c3)
-        # c4 on a side branch, never merged
-        run_git(root, "checkout", "-q", "-b", "side")
-        write(root, "shared/side.md", "Either way, this stays on the side.\n")
-        run_git(root, "add", "-A")
-        run_git(root, "commit", "-q", "-m", "c4", date="2026-01-12T12:00:00+0100")
-        c4 = run_git(root, "rev-parse", "HEAD")
-        run_git(root, "checkout", "-q", "main")
-        # c5 and c6 bump the version twice past origin/main, the shape of a
-        # branch whose squash merge lands only the second bump; c5 also adds
-        # the entries of the closed defects of 20 October 2026 to the
-        # roadmap, after the entries of c1, which keep their blame: a lapsed
-        # closing names c2, which removed its text, c1, at which the text
-        # still stands, and c3, before which it did not stand
+        # c2b changes nothing: a commit behind c2, before which the text c2
+        # removed did not stand, for a lapsed closing to name wrongly
+        run_git(root, "commit", "-q", "--allow-empty", "-m", "c2b",
+                date="2026-01-07T12:00:00+0100")
+        c2b = run_git(root, "rev-parse", "HEAD")
+        # c3 raises the version and adds the entries of the closed defects to
+        # the roadmap, behind the entries of c1, which keep their blame: a
+        # lapsed closing names c2, which removed its text, c1, at which the
+        # text still stands, and c2b, before which it did not stand. The
+        # entries stand at the branch point, origin/main, so that the branch
+        # leaves the section "## Known gaps" as it stood there
         closings = "".join([
             "- **A defect closed as lapsed.**\n",
             "  Closed, lapsed: `skills/alpha/SKILL.md` no longer carries "
@@ -3120,7 +3228,7 @@ def selftest():
             "- **A defect closed as lapsed naming a commit before which the "
             "text did not stand.**\n",
             "  Closed, lapsed: `skills/alpha/SKILL.md` no longer carries "
-            "\"say nothing about the weather\", removed at `%s`.\n" % c3[:7],
+            "\"say nothing about the weather\", removed at `%s`.\n" % c2b[:7],
             "- **A defect closed as lapsed whose text never stood in the "
             "file.**\n",
             "  Closed, lapsed: `skills/alpha/SKILL.md` no longer carries "
@@ -3159,6 +3267,20 @@ def selftest():
             "- **A defect answered by the output style.**\n\n## Decisions",
             "- **A defect answered by the output style.**\n" + closings
             + "\n## Decisions"))
+        write(root, ".claude-plugin/plugin.json", plugin("0.2.0"))
+        run_git(root, "add", "-A")
+        run_git(root, "commit", "-q", "-m", "c3", date="2026-01-10T12:00:00+0100")
+        c3 = run_git(root, "rev-parse", "HEAD")
+        run_git(root, "update-ref", "refs/remotes/origin/main", c3)
+        # c4 on a side branch, never merged
+        run_git(root, "checkout", "-q", "-b", "side")
+        write(root, "shared/side.md", "Either way, this stays on the side.\n")
+        run_git(root, "add", "-A")
+        run_git(root, "commit", "-q", "-m", "c4", date="2026-01-12T12:00:00+0100")
+        c4 = run_git(root, "rev-parse", "HEAD")
+        run_git(root, "checkout", "-q", "main")
+        # c5 and c6 bump the version twice past origin/main, the shape of a
+        # branch whose squash merge lands only the second bump
         write(root, ".claude-plugin/plugin.json", plugin("0.3.0"))
         run_git(root, "add", "-A")
         run_git(root, "commit", "-q", "-m", "c5", date="2026-01-13T12:00:00+0100")
@@ -3706,7 +3828,7 @@ def selftest():
             block(DEF_PARENT, "A defect closed as lapsed naming a commit "
                   "before which the text did not stand.", FIX_NONE,
                   lapsed % (A, "say nothing about the weather",
-                            ", removed at `%s`" % c3[:7])),
+                            ", removed at `%s`" % c2b[:7])),
             block(DEF_NEVER, "A defect closed as lapsed whose text never stood "
                   "in the file.", FIX_NONE,
                   lapsed % (A, "a text that never stood in this file at all",
@@ -4049,12 +4171,13 @@ def selftest():
         run_git(branched, "commit", "-q", "-m", "g3", date="2026-02-03T12:00:00+0100")
         res_g_lonely = collect(analyse(branched, g_table))
         run_git(branched, "checkout", "-q", "task")
-        # the archives of the roadmap, section F: a repository whose first
-        # commit has no roadmap, whose second has the roadmap, an archive of
-        # it, the blocks and a run pointing at a line of the archive,
-        # origin/main on the second commit, a branch cut there; then the
-        # working tree with the archive changed, removed, renamed, a second
-        # archive added rightly and wrongly, and the branch point without a
+        # the archives of the roadmap and its section "## Known gaps",
+        # section F: a repository whose first commit has no roadmap, whose
+        # second has the roadmap, an archive of it, the blocks and a run
+        # pointing at a line of the archive, origin/main on the second
+        # commit, a branch cut there; then the working tree with the archive
+        # changed, removed, renamed, a second archive added, the section
+        # changed and left as it stood, and the branch point without a
         # roadmap
         arch = os.path.join(tmp, "arch")
         os.makedirs(arch)
@@ -4117,14 +4240,15 @@ def selftest():
         run_git(arch, "update-ref", "refs/remotes/origin/main", a1)
         run_git(arch, "checkout", "-q", "-b", "task")
 
-        # a branch that archives the roadmap again writes a new roadmap
-        # without the archived heads, since a head standing in the roadmap
-        # and in the archive is not exactly one
+        # a branch that archives the roadmap writes a new roadmap without
+        # the archived heads: red for the archive it adds and for the
+        # section "## Known gaps", which is not what stood at the branch
+        # point
         a_new_roadmap = ("# Roadmap\n\n## Known gaps\n\n- **A head of the "
                          "roadmap after the second archive.**\n")
 
         def arch_state(defects_text=a_green_blocks, archive1=a_archive,
-                       added=None):
+                       added=None, removed=()):
             run_git(arch, "checkout", "-q", "--", ".")
             for rel in (ARCH2, ARCH3):
                 with contextlib.suppress(OSError):
@@ -4135,22 +4259,128 @@ def selftest():
             else:
                 write(arch, ARCH1, archive1)
             for rel, text in (added or {}).items():
-                write(arch, rel, text)
+                (write_bytes if isinstance(text, bytes) else write)(
+                    arch, rel, text)
+            for rel in removed:
+                os.remove(os.path.join(arch, rel))
             return collect(analyse(arch, a_table))
         res_a_green = arch_state()
+        a_green_heads = roadmap_heads(Files(arch), arch)
         res_a_changed = arch_state(
             a_red_blocks, a_archive + "A line added to the archive.\n")
         res_a_removed = arch_state(archive1=None)
         res_a_renamed = arch_state(archive1=None, added={ARCH2: a_archive})
-        res_a_added = arch_state(added={ARCH2: a_roadmap,
+        res_a_added = arch_state(added={ARCH2: a_roadmap})
+        res_a_moved = arch_state(added={ARCH3: a_archive,
                                         ROADMAP: a_new_roadmap})
-        res_a_number = arch_state(added={ARCH3: a_roadmap,
-                                         ROADMAP: a_new_roadmap})
-        res_a_content = arch_state(added={ARCH2: a_archive,
-                                          ROADMAP: a_new_roadmap})
+        # the section "## Known gaps" against the branch point, lines 3 to 6
+        # of the roadmap there: a line changed, a line put behind its last,
+        # its last line removed, a blank put at the end of a line, the
+        # heading renamed, a blank put behind the heading, the file removed,
+        # the file with a line that is no UTF-8; and what is no change of
+        # it, a section before it and one behind it, and a carriage return
+        # at the end of every line, as a checkout that converts line endings
+        # leaves them
+        K_BOTH = "- **%s**" % AH_BOTH
+        K_REWROTE = "- **A head the branch rewrote.**"
+        K_ADDS = "- **A head the branch adds.**"
+        K_LATIN = b"A line in Latin-1, caf\xe9.\n"
+        res_k_line = arch_state(added={
+            ROADMAP: a_roadmap.replace(K_BOTH, K_REWROTE)})
+        res_k_more = arch_state(added={ROADMAP: a_roadmap + K_ADDS + "\n"})
+        res_k_less = arch_state(added={
+            ROADMAP: a_roadmap.replace(K_BOTH + "\n", "")})
+        res_k_blank = arch_state(added={
+            ROADMAP: a_roadmap.replace(K_BOTH + "\n", K_BOTH + " \n")})
+        res_k_heading = arch_state(added={
+            ROADMAP: a_roadmap.replace(KNOWN_GAPS, "## Gaps")})
+        res_k_trailing = arch_state(added={
+            ROADMAP: a_roadmap.replace(KNOWN_GAPS + "\n", KNOWN_GAPS + " \n")})
+        k_trailing_heads = roadmap_heads(Files(arch), arch)
+        res_k_gone = arch_state(removed=[ROADMAP])
+        res_k_latin = arch_state(added={
+            ROADMAP: a_roadmap.encode("utf-8") + K_LATIN})
+        res_k_around = arch_state(added={
+            ROADMAP: a_roadmap.replace(
+                "# Roadmap\n", "# Roadmap\n\n## Built and exercised\n\n"
+                "A sentence the branch adds.\n")
+            + "## Decisions taken against\n\n- **A way the branch records as "
+              "not taken.** Rejected.\n"})
+        res_k_crlf = arch_state(added={
+            ROADMAP: a_roadmap.replace("\n", "\r\n")})
+        # the last line of the file, which is the last of the section,
+        # without a line feed at its end: as it stood, and changed
+        res_k_no_feed = arch_state(added={ROADMAP: a_roadmap[:-1]})
+        res_k_no_feed_line = arch_state(added={
+            ROADMAP: a_roadmap[:-1].replace(K_BOTH, K_REWROTE)})
         run_git(arch, "update-ref", "refs/remotes/origin/main", a0)
         res_a_no_roadmap = arch_state()
         run_git(arch, "update-ref", "refs/remotes/origin/main", a1)
+        # a branch point whose roadmap carries no heading "## Known gaps",
+        # in a repository of its own: the branch writes the section
+        gapless = os.path.join(tmp, "gapless")
+        os.makedirs(gapless)
+        run_git(gapless, "init", "-q", "-b", "main")
+        write(gapless, ".claude-plugin/plugin.json", plugin("0.1.0"))
+        write(gapless, "skills/eta/SKILL.md", "# Eta\n")
+        write(gapless, "docs/roadmap.md", "# Roadmap\n\nNothing yet.\n")
+        write(gapless, "docs/defects.md", "# Defects\n\n## Not yet sorted\n\n")
+        write(gapless, "docs/stock-take.tsv", "\n".join([
+            "\t".join(COLUMNS),
+            thing(ETA_SP, "skills/eta/SKILL.md", "# Eta", note=ROOT)]) + "\n")
+        run_git(gapless, "add", "-A")
+        run_git(gapless, "commit", "-q", "-m", "k0", date="2026-06-01T12:00:00+0100")
+        k0 = run_git(gapless, "rev-parse", "HEAD")
+        run_git(gapless, "update-ref", "refs/remotes/origin/main", k0)
+        write(gapless, "docs/roadmap.md", a_roadmap)
+        res_k_gapless = collect(analyse(gapless, os.path.join(
+            gapless, "docs", "stock-take.tsv")))
+        # the roadmap as git stores it at the branch point, in a repository
+        # of its own that converts no line ending: three commits, each the
+        # branch point in its turn, the blob with a carriage return and a
+        # line feed at the end of every line, with a carriage return alone
+        # there, and with a line that is no UTF-8; the working tree with the
+        # lines of the first two and line feeds, and with one of them
+        # changed
+        ends = os.path.join(tmp, "ends")
+        os.makedirs(ends)
+        run_git(ends, "init", "-q", "-b", "main")
+        run_git(ends, "config", "core.autocrlf", "false")
+        write(ends, ".claude-plugin/plugin.json", plugin("0.1.0"))
+        write(ends, "skills/eta/SKILL.md", "# Eta\n")
+        write(ends, "docs/defects.md", "# Defects\n\n## Not yet sorted\n\n")
+        write(ends, "docs/stock-take.tsv", "\n".join([
+            "\t".join(COLUMNS),
+            thing(ETA_SP, "skills/eta/SKILL.md", "# Eta", note=ROOT)]) + "\n")
+
+        def ends_commit(name, blob, date):
+            write_bytes(ends, ROADMAP, blob)
+            run_git(ends, "add", "-A")
+            run_git(ends, "commit", "-q", "-m", name, date=date)
+            run_git(ends, "update-ref", "refs/remotes/origin/main", "HEAD")
+            return run_git(ends, "rev-parse", "HEAD")
+
+        def ends_state(commit, text):
+            """(result, whether git stores for the roadmap of the working
+            tree another blob than stood at the commit)."""
+            write(ends, ROADMAP, text)
+            return (collect(analyse(ends, os.path.join(
+                ends, "docs", "stock-take.tsv"))),
+                blob_of(ends, ROADMAP) != blob_at(ends, commit, ROADMAP))
+        e_crlf = ends_commit(
+            "e0", a_roadmap.replace("\n", "\r\n").encode("utf-8"),
+            "2026-07-01T12:00:00+0100")
+        res_e_crlf, e_crlf_differs = ends_state(e_crlf, a_roadmap)
+        res_e_crlf_line, _ = ends_state(
+            e_crlf, a_roadmap.replace(K_BOTH, K_REWROTE))
+        e_cr = ends_commit(
+            "e1", a_roadmap.replace("\n", "\r").encode("utf-8"),
+            "2026-07-02T12:00:00+0100")
+        res_e_cr, e_cr_differs = ends_state(e_cr, a_roadmap)
+        e_latin = ends_commit(
+            "e2", a_roadmap.encode("utf-8") + K_LATIN,
+            "2026-07-03T12:00:00+0100")
+        res_e_latin, _ = ends_state(e_latin, a_roadmap)
         # the states against the branch point, section F: a repository whose
         # second commit changes a line in the range of a thing and of a
         # block after the version's commit, so that their runs under that
@@ -4688,7 +4918,7 @@ def selftest():
                      "carries the text at that commit" % c1[:7])
              and err("names %s as the commit that removed 'say nothing about "
                      "the weather' from skills/alpha/SKILL.md, but the file "
-                     "did not carry the text before it" % c3[:7])
+                     "did not carry the text before it" % c2b[:7])
              and states.get(DEF_UNRESOLVED) is None
              and states.get(DEF_STILL_AT) is None
              and states.get(DEF_PARENT) is None,
@@ -5088,6 +5318,10 @@ def selftest():
         # the archives of the roadmap, section F: what the tool reads in
         # one, and the archives held against the branch point
         a_states = {d["name"]: d["state"] for d in res_a_green.defects}
+        k_held = ("held, its 4 lines as they stood at %s, the branch point"
+                  % a1[:7])
+        k_not = "the section \"## Known gaps\" is not what stood at %s, the " \
+                "branch point: " % a1[:7]
 
         def aerr(sub):
             return has(res_a_changed, sub)
@@ -5134,60 +5368,221 @@ def selftest():
                      "stood at %s, the branch point, and stands in the working "
                      "tree no more" % a1[:7])
              and has(res_a_renamed, "the archive docs/roadmap-archive-2.md is "
-                     "new on this branch and is not docs/roadmap.md as it "
-                     "stood at %s, the branch point" % a1[:7])
+                     "new on this branch, and no branch adds an archive of "
+                     "the roadmap")
              and exit_code(res_a_changed) == 2 and exit_code(res_a_removed) == 2,
              not res_a_green.archive_errors
-             and res_a_green.archives == {"base": a1, "held": [ARCH1],
-                                          "added": []}
+             and res_a_green.archives == {"base": a1, "stood": 1,
+                                          "held": [ARCH1], "gaps": k_held}
              and exit_code(res_a_green) == 0)
-        case("an archive the branch adds, docs/roadmap.md at the branch point "
-             "byte for byte under the next free number: green; another "
-             "number, another content, or no roadmap at the branch point: red",
-             has(res_a_number, "the archive docs/roadmap-archive-3.md is new on "
-                 "this branch and carries the number 3, where the next free "
-                 "number after %s, the branch point, is 2" % a1[:7])
-             and has(res_a_content, "the archive docs/roadmap-archive-2.md is "
-                     "new on this branch and is not docs/roadmap.md as it "
-                     "stood at %s, the branch point" % a1[:7])
+        case("an archive the branch adds: red whatever it carries, "
+             "docs/roadmap.md at the branch point byte for byte under the "
+             "next free number too, and where no roadmap stood at the branch "
+             "point; no archive added: green",
+             has(res_a_added, "the archive docs/roadmap-archive-2.md is new on "
+                 "this branch, and no branch adds an archive of the roadmap: "
+                 "what a change did its pull request says, so no entry is "
+                 "written per change and none moves into an archive. Green: "
+                 "the file leaves the branch")
+             and has(res_a_moved, "the archive docs/roadmap-archive-3.md is new "
+                     "on this branch, and no branch adds an archive of the "
+                     "roadmap")
              and has(res_a_no_roadmap, "the archive docs/roadmap-archive-1.md "
-                     "is new on this branch, and no docs/roadmap.md stood at "
-                     "%s, the branch point, for it to be a copy of" % a0[:7])
-             and exit_code(res_a_number) == 2,
-             not res_a_added.archive_errors
-             and res_a_added.archives == {"base": a1, "held": [ARCH1],
-                                          "added": [ARCH2]}
-             and exit_code(res_a_added) == 0)
-        case("no origin/main, or no commit shared with it: the archives are "
-             "not held against a branch point, said in one line and not red",
-             res_norigin.archives == {"note": "origin/main is not here, so the "
-                                      "archives of the roadmap are not held "
+                     "is new on this branch, and no branch adds an archive of "
+                     "the roadmap")
+             and exit_code(res_a_added) == 2 and not res_a_added.gaps_errors
+             and res_a_added.archives["held"] == [ARCH1],
+             not res_a_green.archive_errors and exit_code(res_a_green) == 0)
+        case("the section \"## Known gaps\" of docs/roadmap.md against the "
+             "branch point: a line changed, a line put behind its last, its "
+             "last line removed, the roadmap written anew by a branch that "
+             "archives: red with the first line that differs, its number in "
+             "the working tree and its text; the heading or the file gone: "
+             "red; line for line as it stood: green",
+             has(res_k_line, k_not + "this line reads %r, where %r stood. "
+                 "Green: the section line for line as it stood there; what a "
+                 "change did its pull request says, and a branch changes "
+                 "docs/roadmap.md outside this section alone"
+                 % (K_REWROTE, K_BOTH))
+             and [n for n, _ in res_k_line.gaps_errors] == [6]
+             and has(res_k_more, k_not + "this line reads %r, where the section "
+                     "ended. Green: " % K_ADDS)
+             and [n for n, _ in res_k_more.gaps_errors] == [7]
+             and has(res_k_less, k_not + "the section ends before this line, "
+                     "where %r stood. Green: " % K_BOTH)
+             and [n for n, _ in res_k_less.gaps_errors] == [6]
+             and has(res_a_moved, k_not + "this line reads %r, where %r stood"
+                     % ("- **A head of the roadmap after the second archive.**",
+                        "- **%s**" % AH_ROADMAP))
+             and [n for n, _ in res_a_moved.gaps_errors] == [5]
+             and has(res_k_heading, "the heading \"## Known gaps\" stood in "
+                     "docs/roadmap.md at %s, the branch point, and the working "
+                     "tree carries no docs/roadmap.md with it. Green: the "
+                     "section under its heading, line for line as it stood "
+                     "there" % a1[:7])
+             and has(res_k_gone, "the heading \"## Known gaps\" stood in "
+                     "docs/roadmap.md at %s, the branch point" % a1[:7])
+             and [n for n, _ in res_k_heading.gaps_errors] == [None]
+             and [n for n, _ in res_k_gone.gaps_errors] == [None]
+             and all(exit_code(r) == 2 for r in (
+                 res_k_line, res_k_more, res_k_less, res_k_heading, res_k_gone)),
+             not res_a_green.gaps_errors
+             and res_a_green.archives["gaps"] == k_held
+             and exit_code(res_a_green) == 0)
+        case("what is no change of the section \"## Known gaps\": a section "
+             "the branch adds before it and one behind it, and a carriage "
+             "return at the end of every line, as a checkout that converts "
+             "line endings leaves them: green; a blank the branch puts at the "
+             "end of a line of it: red",
+             has(res_k_blank, k_not + "this line reads %r, where %r stood"
+                 % (K_BOTH + " ", K_BOTH))
+             and exit_code(res_k_blank) == 2,
+             not res_k_around.broken_count() and not res_k_crlf.broken_count()
+             and res_k_around.archives["gaps"] == k_held
+             and res_k_crlf.archives["gaps"] == k_held)
+        case("no origin/main, or no commit shared with it: neither the "
+             "archives nor the section are held against a branch point; no "
+             "docs/roadmap.md at the branch point, or one without the "
+             "heading: the section is not held; each said in one line and "
+             "not red",
+             res_norigin.archives == {"note": "origin/main is not here, so "
+                                      "neither the archives of the roadmap nor "
+                                      "its section \"## Known gaps\" are held "
                                       "against a branch point"}
              and res_g_lonely.archives == {"note": "HEAD and origin/main share "
-                                           "no commit, so the archives of the "
-                                           "roadmap are not held against a "
-                                           "branch point"}
+                                           "no commit, so neither the archives "
+                                           "of the roadmap nor its section "
+                                           "\"## Known gaps\" are held against "
+                                           "a branch point"}
+             and res_a_no_roadmap.archives["gaps"] == "not held, no "
+             "docs/roadmap.md stood at %s, the branch point" % a0[:7]
+             and res_k_gapless.archives["gaps"] == "not held, docs/roadmap.md "
+             "carried no such heading at %s, the branch point" % k0[:7]
              and not res_norigin.archive_errors
-             and not res_g_lonely.archive_errors,
+             and not res_g_lonely.archive_errors
+             and not res_norigin.gaps_errors and not res_g_lonely.gaps_errors
+             and not res_a_no_roadmap.gaps_errors
+             and not res_k_gapless.gaps_errors
+             and not res_k_gapless.broken_count(),
              "note" not in res_a_green.archives
              and "note" not in res.archives and res.archives["base"] == c3)
-        case("the report: the archives of the roadmap held against the branch "
-             "point, under a heading of their own, the errors under BROKEN "
-             "RECORDS",
-             "ARCHIVES OF THE ROADMAP HELD AGAINST THE BRANCH POINT (git "
-             "merge-base HEAD origin/main; an archive never changes)\n"
-             "  branch point %s: archives standing there 1, added by this "
-             "branch 1\n    held            %s\n    added           %s\n"
-             % (a1[:7], ARCH1, ARCH2) in render(res_a_added)
-             and "  archives: the archive docs/roadmap-archive-1.md is not "
-                 "what stood at" in render(res_a_changed)
+        k_heading = ("ARCHIVES OF THE ROADMAP AND ITS SECTION \"## Known gaps\" "
+                     "HELD AGAINST THE BRANCH POINT (git merge-base HEAD "
+                     "origin/main; neither changes, and no branch adds an "
+                     "archive)\n")
+        k_section = "  section \"## Known gaps\" of docs/roadmap.md: "
+        case("the report: the archives of the roadmap and its section \"## "
+             "Known gaps\" held against the branch point, under a heading of "
+             "their own, the errors under BROKEN RECORDS",
+             "  archives: the archive docs/roadmap-archive-1.md is not what "
+             "stood at" in render(res_a_changed)
              and "BROKEN RECORDS: %d\n" % res_a_changed.broken_count()
-             in render(res_a_changed),
-             "  origin/main is not here, so the archives of the roadmap are "
-             "not held against a branch point\n" in render(res_norigin)
-             and "    added" not in render(res_a_green)
-             and "  branch point %s: archives standing there 0, added by this "
-                 "branch 0\n" % c3[:7] in render(res))
+             in render(res_a_changed)
+             and "  archives: the archive docs/roadmap-archive-2.md is new on "
+                 "this branch" in render(res_a_added)
+             and "  docs/roadmap.md:6: the section \"## Known gaps\" is not "
+                 "what stood at" in render(res_k_line)
+             and k_section + "red, line 6 is the first that differs\n"
+             in render(res_k_line)
+             and "  docs/roadmap.md: the heading \"## Known gaps\" stood in "
+             in render(res_k_gone)
+             and k_section + "red, the heading stands in the working tree no "
+             "more\n" in render(res_k_gone),
+             k_heading + "  branch point %s: archives standing there 1, held "
+             "as they stood 1\n    held            %s\n%s%s\n"
+             % (a1[:7], ARCH1, k_section, k_held) in render(res_a_green)
+             and "  origin/main is not here, so neither the archives of the "
+                 "roadmap nor its section \"## Known gaps\" are held against a "
+                 "branch point\n" in render(res_norigin)
+             and k_section + "not held, no docs/roadmap.md stood at %s, the "
+             "branch point\n" % a0[:7] in render(res_a_no_roadmap)
+             and "  branch point %s: archives standing there 0, held as they "
+                 "stood 0\n" % c3[:7] in render(res))
+        k_gone = "the heading \"## Known gaps\" stood in docs/roadmap.md at " \
+                 "%s, the branch point, and " % a1[:7]
+        case("a blank behind the heading \"## Known gaps\" in the working "
+             "tree: the line is no such heading, so red with the find that "
+             "the heading stands no more, and with no line of the section "
+             "named; the heading with nothing behind it: green",
+             has(res_k_trailing, k_gone + "the working tree carries no "
+                 "docs/roadmap.md with it. Green: the section under its "
+                 "heading, line for line as it stood there")
+             and res_k_trailing.gaps_errors == res_k_heading.gaps_errors
+             and [n for n, _ in res_k_trailing.gaps_errors] == [None]
+             and res_k_trailing.archives["gaps"] == "red, the heading stands "
+             "in the working tree no more"
+             and exit_code(res_k_trailing) == 2,
+             not res_a_green.gaps_errors
+             and res_a_green.archives["gaps"] == k_held)
+        case("a blank behind the heading \"## Known gaps\": no head is read "
+             "under it, the heads of the archive alone being read, and a "
+             "block whose Found names a head that stands under it is red; "
+             "the heading with nothing behind it: the heads under it are "
+             "read, and the block is green",
+             k_trailing_heads == {AH_ARCHIVE: {ARCH1: 1}, AH_BOTH: {ARCH1: 1}}
+             and has(res_k_trailing, "Found names no head under '## Known "
+                     "gaps' in docs/roadmap.md or docs/roadmap-archive-1.md: "
+                     "%r" % AH_ROADMAP),
+             a_green_heads == {AH_ROADMAP: {ROADMAP: 1},
+                               AH_ARCHIVE: {ARCH1: 1},
+                               AH_BOTH: {ROADMAP: 1, ARCH1: 1}}
+             and not res_a_green.defect_errors)
+        case("docs/roadmap.md with a line that is no UTF-8 in the working "
+             "tree: red, and the find says that the file is no UTF-8, not "
+             "that the working tree carries none; the file as UTF-8: green",
+             has(res_k_latin, k_gone + "docs/roadmap.md is no UTF-8 in the "
+                 "working tree. Green: the file as UTF-8, the section under "
+                 "its heading line for line as it stood there")
+             and [n for n, _ in res_k_latin.gaps_errors] == [None]
+             and res_k_latin.archives["gaps"] == "red, docs/roadmap.md is no "
+             "UTF-8 in the working tree"
+             and exit_code(res_k_latin) == 2
+             and k_section + "red, docs/roadmap.md is no UTF-8 in the working "
+             "tree\n" in render(res_k_latin),
+             not res_a_green.gaps_errors
+             and res_a_green.archives["gaps"] == k_held)
+        case("the last line of the section \"## Known gaps\", the last of "
+             "docs/roadmap.md, without a line feed at its end in the working "
+             "tree: a line like every other, red where it is changed; as it "
+             "stood: green, the line feed that is gone no change",
+             has(res_k_no_feed_line, k_not + "this line reads %r, where %r "
+                 "stood. Green: " % (K_REWROTE, K_BOTH))
+             and [n for n, _ in res_k_no_feed_line.gaps_errors] == [6],
+             not res_k_no_feed.broken_count()
+             and res_k_no_feed.archives["gaps"] == k_held)
+        k_not_e = "the section \"## Known gaps\" is not what stood at %s, " \
+                  "the branch point: " % e_crlf[:7]
+        case("docs/roadmap.md at the branch point with a carriage return "
+             "and a line feed at the end of every line of the blob, or with "
+             "a carriage return alone there, in a repository that converts "
+             "no line ending, and in the working tree with the same lines "
+             "and line feeds: the section is held, though git stores "
+             "another blob for the file; a line of it changed: red, the line "
+             "that stood named without its carriage return",
+             has(res_e_crlf_line, k_not_e + "this line reads %r, where %r "
+                 "stood. Green: " % (K_REWROTE, K_BOTH))
+             and [n for n, _ in res_e_crlf_line.gaps_errors] == [6]
+             and exit_code(res_e_crlf_line) == 2,
+             e_crlf_differs and e_cr_differs
+             and res_e_crlf.archives["gaps"] == "held, its 4 lines as they "
+             "stood at %s, the branch point" % e_crlf[:7]
+             and res_e_cr.archives["gaps"] == "held, its 4 lines as they "
+             "stood at %s, the branch point" % e_cr[:7]
+             and not res_e_crlf.broken_count()
+             and not res_e_cr.broken_count())
+        case("docs/roadmap.md at the branch point with a line that is no "
+             "UTF-8: the section is not held, said in one line that names "
+             "what the file was there, and nothing is red; a branch point "
+             "whose roadmap is UTF-8: held",
+             res_e_latin.archives["gaps"] == "not held, docs/roadmap.md was "
+             "no UTF-8 at %s, the branch point" % e_latin[:7]
+             and not res_e_latin.gaps_errors
+             and not res_e_latin.broken_count()
+             and exit_code(res_e_latin) == 0
+             and k_section + "not held, docs/roadmap.md was no UTF-8 at %s, "
+             "the branch point\n" % e_latin[:7] in render(res_e_latin),
+             not res_a_green.gaps_errors
+             and res_a_green.archives["gaps"] == k_held)
     # every message the tool can produce, against what the cases asserted;
     # first what message_templates() reads and what it leaves out: the two
     # functions it skips, the lists whose appends it reads, and the lists a
@@ -5209,10 +5604,14 @@ def selftest():
          not read_in("selftest") and not read_in("message_templates"),
          "%s is empty" in read_in("validate"))
     case("the messages read off the source: one appended to archive_errors, "
-         "one to done_errors and one to defect_errors are among them; a "
+         "one to gaps_errors, one to done_errors and one to defect_errors "
+         "are among them; a "
          "line of the report, appended to a list of another name, is not",
          "the archive %s is not what stood at %s, the branch point: an "
          "archive never changes" in read_off
+         and "the heading \"%s\" stood in %s at %s, the branch point, and the "
+             "working tree carries no %s with it. Green: the section under "
+             "its heading, line for line as it stood there" in read_off
          and "milestone %s is reached on this branch, and the block %r in "
              "its section carries 'not stated'" in read_off
          and "the block %r says %r, and the tool computes %s" in read_off,
