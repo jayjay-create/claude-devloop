@@ -583,9 +583,9 @@ ${W[$j]}" ;; esac; done ;;
     deactivate) ACT=""; ACTID=0; DEACT=yes ;;
     brew)
       # install, and reinstall and upgrade, which put a new version at the
-      # same place: brew help upgrade and brew help reinstall on this
-      # machine, "Upgrade outdated, unpinned packages" and "Uninstall and
-      # then reinstall a formula or cask"
+      # same place: brew help upgrade and brew help reinstall, "Upgrade
+      # outdated, unpinned packages" and "Uninstall and then reinstall a
+      # formula or cask"
       case "$V1" in
         install|reinstall|upgrade|add|use|tap) item brew "" "$V1" ;;
         exec|x) RUN="$RUN brew-exec"; BEYOND=yes ;;
@@ -675,7 +675,7 @@ ${W[$j]}" ;; esac; done ;;
       case "$V1" in extension|extensions|ext) case "$V2" in install|upgrade)
         # gh keeps its extensions under its data directory, $XDG_DATA_HOME/gh
         # or ~/.local/share/gh, config.go of cli/go-gh; upgrade, "Upgrade
-        # installed extensions", gh extension --help here
+        # installed extensions", gh extension --help
         X=$(moved XDG_DATA_HOME); [ -n "$X" ] || X="${XDG_DATA_HOME:-}"
         case "$X" in INSIDE) ;; UNREAD) UNREAD="$UNREAD; gh extension (where it puts things is not read off this machine by this guard)"; BEYOND=yes ;; '') dest "$HOME/.local/share/gh/extensions" ;; *) dest "$X/gh/extensions" ;; esac ;; esac ;; esac ;;
     deno)
@@ -706,7 +706,7 @@ ${W[$j]}" ;; esac; done ;;
       case "$V1" in
         install|update|add|use|tap)
           # update, "Update installed gems to the latest version", with the
-          # same options as install, gem help update here
+          # same options as install, gem help update
           if has -i --install-dir --build-root; then item gem installdir "$V1"
           elif [ -n "$(value -n --bindir)" ]; then item gem "bindir=$(value -n --bindir)" "$V1"
           elif has --user-install; then item gem user "$V1"
@@ -738,7 +738,7 @@ ${W[$j]}" ;; esac; done ;;
       esac ;;
     pipx)
       # upgrade, upgrade-all, reinstall, reinstall-all and install-all, each
-      # placing the entry points again, pipx --help here
+      # placing the entry points again, pipx --help
       case "$V1" in
         install|install-all|upgrade|upgrade-all|reinstall|reinstall-all|add|use|tap) if has --global; then item pipx global "$V1"; else item pipx "" "$V1"; fi ;;
         run) RUN="$RUN pipx-run"; BEYOND=yes ;;
@@ -1437,8 +1437,8 @@ fi
 # answered output or their word, and says that the command did not install
 # only where the conversation shows that it ran to its end. Their word and
 # the sentence on it are said to them in the wording docs/rationale.md holds
-# under "## shared/skill-name.md". The message is a text to the model, which
-# gets it on stderr at exit 2, and no text to a user: it says that the
+# under "## `shared/skill-name.md`". The message is a text to the model,
+# which gets it on stderr at exit 2, and no text to a user: it says that the
 # install is blocked and why the record does not open it, and has the run
 # hand the command to the user, whose install it is, and wait for the signal.
 # Of it the sentence on where the command is typed and the one on what
@@ -1449,7 +1449,7 @@ HANDOVER=$("$HERE/../bin/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z
 ASKS="where it asks something, a password for sudo say, form B, naming what it asks and asking them to say here once it is through; in doubt B."
 EVERY="and not in Claude Code, form B for every command here, the line without a !, naming what it asks where it asks, a password for sudo say, and asking them to say here once it is through."
 RELEASE="What releases you is the first of two signs under A, the command's output once you are given it to answer or their word, and their word under B, never the output alone:"
-# What the run asks for where the command still runs in the background: under terminal their word once more, in the wording docs/rationale.md holds under "## shared/skill-name.md", under desktop, where the handover had them type no word, the request to say here once the command is through; the command is handed over once more where it ran to its end and did not install, was interrupted or stands nowhere, not where it still runs in the background
+# What the run asks for where the command still runs in the background: under terminal their word once more, in the wording docs/rationale.md holds under "## `shared/skill-name.md`", under desktop, where the handover had them type no word, the request to say here once the command is through; the command is handed over once more where it ran to its end and did not install, was interrupted or stands nowhere, not where it still runs in the background
 case "$HANDOVER" in desktop) AGAIN="that they say here once the command is through" ;; *) AGAIN="that they type „fertig“ once more as soon as it is through" ;; esac
 NOTRUN=" Where the first says not found after a command typed under A, say that the command did not install it only where the conversation shows that the command ran to its end, and hand it over once more; else say what you see, each with the tool not there yet - that the command still runs in the background, and $AGAIN, or that it was interrupted before it was through, or that no command and no output stands here, and after either of these two hand it over once more."
 case "$HANDOVER" in
