@@ -2104,8 +2104,9 @@ The status line of the session start reads the directory in the tree beside the
 branch, because the branch alone cannot tell a setup written and not landed
 from none; its three states the comments of `hooks/session-start.sh` give. A
 setup written and not landed, once the next run finds nothing on the branch, is
-`shared/cut-branch.md`'s third case, which switches to the branch and describes
-nothing further.
+the case "The branch exists and something was written on it" of
+`shared/cut-branch.md`, which switches to the branch and describes nothing
+further.
 
 **A named install command may enter the verb list, under two conditions, and
 only together with its destination.** A wrapper that downloads on first use is

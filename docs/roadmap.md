@@ -16509,6 +16509,59 @@ stops holding — the reason is the point, not the verdict.
   greatest pressure on its context, and a breach the review finds costs one
   round, which is seen and bounded. Reopen if a measurement on a project that
   carries a rule shows that round costing more than the reading would.
+- **An exception in the branch guard for a push that names no refspec.**
+  Standing on the default branch, `git push --tags origin` moves no branch,
+  names no refspec and is blocked by `hooks/pre-tool-use-branch-guard.sh`, a
+  block that protects nothing. Rejected because "no readable destination
+  means the current branch" is the rule that holds the guard shut, and giving
+  it an exception is how the guard stops being one.
+- **Telling the remotes apart in the branch guard.** Standing on the default
+  branch, `git push fork main` moves the default branch of another remote and
+  is blocked all the same: the guard reads the destination's name and not
+  which remote it lands on. Rejected because telling the two apart would mean
+  resolving remotes from a string, and the block errs in the safe direction.
+- **A shorter way to land a refresh that changes only the version markers.**
+  A refresh of the control documents that changes nothing but the marker line
+  of the five files goes through a branch, a commit, a pull request and a
+  merge, like every change. Rejected because a shorter way would carve an
+  exception into the rule never to merge directly. Reopen if a way is found
+  that lands such a change with no exception to that rule.
+- **A mark in `checks.md` for a blocking target that needs the network.** A
+  blocking target that fetches what it checks against, such as `scan-deps`
+  running `govulncheck` against `https://vuln.go.dev`, turns `make check`
+  red without a network while nothing in the code is wrong, and nothing in
+  the shape of `docs/agents/checks.md` records it. Rejected because no run
+  has met such a red, and a column of the table changes every program and
+  hook that splits its rows by position. Reopen if a run meets a check that
+  is red for want of the network.
+- **Proving the filled rows of a project set up without the red proof.** A
+  project set up before 0.122.0 carries `filled` rows that `setup-project`
+  wrote without the red proof of `setup-checks` step 5, and a refresh could
+  call that step over each. Rejected because no such project is in use:
+  devloop is tested by the person alone, and the old test projects stay out.
+  Reopen if such a project comes into use.
+- **A check for commits of the local main branch before a fresh cut.** Where
+  the local main branch carries commits of its own and the remote has nothing
+  new, the fast-forward before a fresh cut in `shared/cut-branch.md` answers
+  "Already up to date." and the branch is cut with those commits on it.
+  Rejected because such commits arise only outside this workflow, the branch
+  guard blocking commits on the main branch in a session, and the two setup
+  skills, the only texts that cut such a branch, end in a pull request the
+  run never merges itself: the platform does once armed, or the person by
+  hand where arming is refused. Reopen if a run meets the case.
+- **A rule that no task instructs a write to a file another skill owns.** The
+  general form of the rule in `plan-work` and `cut-into-tasks` that a task
+  never says to write `docs/agents/checks.md`. Rejected because `checks.md` is
+  the only file of this set with an owner, and a general rule would first need
+  a notion of ownership no other file has. Reopen when another file gets an
+  owner.
+- **Saying at the pick-up of a plan that Stage 1 begins again.** A session
+  that ends before the first round of Stage 1 is posted leaves a
+  `being-planned` issue with no stage comment, and the pick-up begins Stage 1
+  again without a word. Rejected because the pick-up says nothing of the stage
+  it continues at, as "Picking up an interrupted plan" in `plan-work` holds,
+  and since the settled answers are posted after every round, only a session
+  that ends inside the first round leaves the issue empty.
 
 ## Names that were rejected
 
