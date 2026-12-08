@@ -3602,13 +3602,6 @@ their section.
 - Fix: none
 - Status: Recorded, not built
 
-### scripts/devloop-run-workflow finds the head it sets as the title by another rule than scripts/devloop-titles finds a head
-- Wrong: `scripts/devloop-run-workflow` sets, in place of the title of the pull request, the head of the first point the branch adds to `docs/roadmap.md`, and its function entry_head finds that head among the lines `git diff origin/main...HEAD` adds, the committed ones alone, and in the file by the text of the line. Its head and the comment of that function say a head is read "as the workflow's step on titles reads" one. That step runs `scripts/devloop-titles`, which reads the working tree against `git merge-base HEAD origin/main` and finds an added line by its number: a head not committed yet is held by the step as a head and is no title for the run on this machine, and a head whose first line stood in the file before is taken from the older place. The head of the program and the line it prints where the branch adds none, "adds no entry head to docs/roadmap.md", speak of an entry where a branch adds a point
-- Should: `scripts/devloop-run-workflow` takes the head it sets as the title from the lines `scripts/devloop-titles` reads as added, or its head and the comment of entry_head give the rule of its own by which it finds one, and name no step that reads a head
-- Found: #281
-- Fix: none
-- Status: Recorded, not built
-
 ### the check entry-heads allows for an entry that moves into a new archive, and no branch adds an archive
 - Wrong: `scripts/devloop-handover-checks` holds in its check entry-heads that a head a branch adds stands nowhere else, and makes room there for an archive the branch adds: its head says "so that an entry that moves into a new archive, standing once before and once after, counts as moved", the find of a head added twice ends on "an entry that moves into a new archive leaves docs/roadmap.md", its self-test walks a new archive with the entries moved into it and with the entries left in `docs/roadmap.md`, and the comment of the step of its self-test in `.github/workflows/stock-take.yml` names "an archive the branch adds". `scripts/devloop-stock-take` is red for every archive a branch adds and for every line a branch changes in the section "## Known gaps" of `docs/roadmap.md`, so that no branch moves an entry into an archive, and the find names a way the tool refuses
 - Should: the head of `scripts/devloop-handover-checks`, the find of the check entry-heads, its self-test and the comment of that step in the workflow name no archive a branch adds and no entry that moves into one

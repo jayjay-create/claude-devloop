@@ -122,12 +122,12 @@ run as written.
 
 The environment. A step gets the environment this program was started in,
 and on top of it the env: maps of the workflow, the job and the step, the
-step's winning, with ${{ github.event.pull_request.title }} replaced by the
-head of the new entry the branch adds to docs/roadmap.md - the first line
-git diff origin/main...HEAD -- docs/roadmap.md adds that starts with "- **",
-read in the file to its closing "**", its lines joined with one space, the
-text between the markers, as the workflow's step on titles reads a head -
-and empty where the diff adds none, said in the output; any other
+step's winning. ${{ github.event.pull_request.title }} in an env: value is
+replaced by the empty text, said in a line before the steps: a run here has
+no pull request, and no text of the branch is its title, so the workflow's
+step on titles reads none and holds the heads the branch adds, the title
+itself being held before a merge by scripts/devloop-titles --title and every
+part of the rule on titles by that program's self-test. Any other
 ${{ ... }} in an env: value or in a run: block leaves the step unrun and red,
 since nothing here stands in for the event. Three variables the runner sets
 and the steps read are set here too: GITHUB_WORKSPACE, the root of this
@@ -283,17 +283,18 @@ sequence item opening a mapping on its own line, literal and folded block
 scalars with their chomping, quoted and plain scalars, flow sequences in
 brackets, comments outside block scalars; nothing else is needed for
 .github/workflows/stock-take.yml, and a form it does not read ends with 2
-and the line. It needs python3 and git, and on macOS, Linux and Alpine ps, at
+and the line. It needs python3, and on macOS, Linux and Alpine ps, at
 the end of every job that ran a step, where a step runs past the timeout and
 where the program is ended, and no GNU tool. The steps it runs need what they
 need on GitHub, python3 and git, and the self-test needs bash, sh and, on
 macOS, Linux and Alpine, pgrep on PATH.
 
-The self-test writes a workflow of its own and a throwaway repository with a
-new entry head on a branch, runs this program over it, and reads the outcomes:
-the default shell without pipefail against shell: bash with it on the same
-block, set -e ending a block at the first failing command, a step's own shell
-over the job's default, PR_TITLE out of the event, a block with a heredoc and
+The self-test writes a workflow of its own and a throwaway directory that
+stands as the root of the repository, runs this program over it, and reads
+the outcomes: the default shell without pipefail against shell: bash with it
+on the same block, set -e ending a block at the first failing command, a
+step's own shell over the job's default, PR_TITLE reaching its step set and
+empty behind the line that says so, a block with a heredoc and
 blank lines, the three kinds of step not run, a shell this program cannot
 run, a job stopped at its timeout, a matrix job run once, --list running
 nothing, exit 1 and 0 on a red and a green file, exit 2 on a file that is no
@@ -331,8 +332,8 @@ name, held against the text the self-test builds from the same two fields,
 which it does not print where it is red, only the count of words in the
 parenthesis and the count expected; since 27 November 2026 the second run,
 in the plan a record of its own behind its step and under Windows left out,
-and then run, in the file the program takes by default under the root of the
-throwaway repository, a step that asks uname and runs the self-test of
+and then run, in the file the program takes by default under the throwaway
+root, a step that asks uname and runs the self-test of
 bin/devloop-surface: the line before the second run, its own line, the count
 of the last line, RUNNER_OS reading Windows there and uname -s answered by
 the stand-in, every other call of uname and OSTYPE as in the first run, the
@@ -381,6 +382,8 @@ SHELLS = {
 NOT_RUN_HERE = ("cmd", "powershell")
 EXTENSION = {"pwsh": ".ps1", "powershell": ".ps1", "python": ".py", "cmd": ".cmd"}
 TITLE_EXPR = re.compile(r"\$\{\{\s*github\.event\.pull_request\.title\s*\}\}")
+# the line before the steps on the one expression of the event this program resolves, to the empty text
+TITLE_SAYS = "PR_TITLE: empty, this run has no pull request; scripts/devloop-titles --title holds the title before a merge"
 ANY_EXPR = re.compile(r"\$\{\{.*?\}\}")
 
 
@@ -651,30 +654,6 @@ def plan(wf, system):
 
 # ---------------------------------------------------------------- the run
 
-def entry_head(root):
-    """The head of the new entry the branch adds to docs/roadmap.md, as the
-    workflow's step on titles reads one; None where the diff adds none."""
-    diff = subprocess.run(["git", "diff", "origin/main...HEAD", "--", "docs/roadmap.md"], cwd=root, capture_output=True, text=True)
-    if diff.returncode != 0:
-        return None, "git diff origin/main...HEAD did not answer: %s" % diff.stderr.strip()
-    added = [l[1:] for l in diff.stdout.splitlines() if l.startswith("+- **")]
-    if not added:
-        return None, None
-    try:
-        lines = open(os.path.join(root, "docs/roadmap.md"), encoding="utf-8").read().split("\n")
-    except OSError as e:
-        return None, "docs/roadmap.md cannot be read: %s" % e
-    for i, line in enumerate(lines):
-        if line.startswith("- **") and line in added:
-            text = line[4:]
-            j = i
-            while "**" not in text and j + 1 < len(lines):
-                j += 1
-                text += " " + lines[j].strip()
-            return text.split("**", 1)[0], None
-    return None, "the added head is not in the file"
-
-
 def uname_stand_in(tmp):
     """The stand-in for uname of a second run, written into a directory of
     its own under tmp, which run_step puts first on the step's PATH: uname
@@ -692,15 +671,15 @@ def uname_stand_in(tmp):
     return d
 
 
-def run_step(rec, root, tmp, base_env, title, standing):
+def run_step(rec, root, tmp, base_env, standing):
     """Runs one step; returns (exit code or None, output, note). What is to
     be said of a step that counts with its exit code stands in rec["said"]
     afterwards, and its holder in standing, see run_bounded."""
     step, job, wf_env = rec["step"], rec["job_obj"], rec["wf_env"]
     env = dict(base_env)
     for k, v in env_maps(step, job, {"env": wf_env}).items():
-        if TITLE_EXPR.search(v):
-            v = TITLE_EXPR.sub(title or "", v)
+        # the title of the pull request is the empty text here, as TITLE_SAYS says before the steps
+        v = TITLE_EXPR.sub("", v)
         if ANY_EXPR.search(v):
             return None, "", "env %s carries an expression this program does not resolve: %s" % (k, v)
         env[k] = v
@@ -1033,13 +1012,7 @@ def main(argv):
         return 2
     system = this_system()
     print("devloop-run-workflow: %s, run here on %s (%s); a job with a matrix runs once here" % (os.path.relpath(path, root) if path.startswith(root) else path, system, "%s %s" % (os.uname().sysname, os.uname().release) if hasattr(os, "uname") else sys.platform))
-    title, why = entry_head(root)
-    if why:
-        print("PR_TITLE: not read: %s" % why)
-    elif title is None:
-        print("PR_TITLE: empty, git diff origin/main...HEAD adds no entry head to docs/roadmap.md")
-    else:
-        print("PR_TITLE: %s" % title)
+    print(TITLE_SAYS)
     for rec in steps:
         rec["wf_env"] = wf.get("env") if isinstance(wf.get("env"), dict) else {}
         rec["wf_defaults"] = wf.get("defaults") if isinstance(wf.get("defaults"), dict) else {}
@@ -1086,7 +1059,7 @@ def main(argv):
                 print(SECOND_SAYS)
             print("== %s / %s, as %s (%s)" % (rec["job"], rec["name"], rec["command"], rec["source"]))
             sys.stdout.flush()
-            rc, out, note = run_step(rec, root, tmp, base_env, title, standing)
+            rc, out, note = run_step(rec, root, tmp, base_env, standing)
             if out:
                 sys.stdout.write(out if out.endswith("\n") else out + "\n")
             if rec.get("said"):
@@ -1161,7 +1134,7 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
           FROM_STEP: st
         run: |
-          printf 'title=%s\\n' "$PR_TITLE"
+          printf 'title=<%s>\\n' "${PR_TITLE-unset}"
           printf 'wf=%s step=%s\\n' "$FROM_WORKFLOW" "$FROM_STEP"
           printf 'os=%s ws=%s\\n' "$RUNNER_OS" "${GITHUB_WORKSPACE##*/}"
 
@@ -1299,20 +1272,9 @@ def selftest():
              command_for(None, "Linux")[0] == "bash -e {0}" and command_for("bash", "Linux")[0] == SHELLS["bash"] and command_for("sh", "macOS")[0] == "sh -e {0}"
              and command_for("zsh -e {0}", "Linux")[0] == "zsh -e {0}" and command_for("fish", "Linux")[0] is None and command_for("cmd", "Windows")[0] is None
              and command_for(None, "Windows")[0] is None)
-        # a throwaway repository with origin/main and a branch that adds an entry head
+        # a throwaway directory that stands as the root of the repository: every step's working directory and GITHUB_WORKSPACE, and where the second run below finds the file the program takes by default
         repo = os.path.join(T, "repo")
-        os.makedirs(os.path.join(repo, "docs"))
-        git = ["git", "-c", "user.name=devloop-selftest", "-c", "user.email=selftest@example.invalid"]
-        subprocess.run(["git", "init", "-q", "-b", "main", repo], check=True)
-        open(os.path.join(repo, "docs/roadmap.md"), "w").write("# r\n\n## Known gaps\n\n- **An old head.** text\n")
-        subprocess.run(git + ["-C", repo, "add", "."], check=True)
-        subprocess.run(git + ["-C", repo, "commit", "-q", "-m", "init"], check=True)
-        subprocess.run(["git", "-C", repo, "update-ref", "refs/remotes/origin/main", "main"], check=True)
-        subprocess.run(["git", "-C", repo, "checkout", "-q", "-b", "work"], check=True)
-        open(os.path.join(repo, "docs/roadmap.md"), "a").write("- **A new head that\n  wraps.** more text\n")
-        subprocess.run(git + ["-C", repo, "add", "."], check=True)
-        subprocess.run(git + ["-C", repo, "commit", "-q", "-m", "entry"], check=True)
-        case("the entry head: read to its closing ** across a line break", entry_head(repo) == ("A new head that wraps.", None), repr(entry_head(repo)))
+        os.makedirs(repo)
         wf = os.path.join(T, "wf.yml")
         open(wf, "w").write(TEST_WORKFLOW.replace("TIMEOUT", "0.02").replace("STEP_PAST_IT", "\n          ".join(PAST_IT)))
         me = os.path.abspath(__file__)
@@ -1327,7 +1289,7 @@ def selftest():
         case("the first line names the system and its release, or sys.platform, and no node name",
              first == "devloop-run-workflow: %s, run here on %s (%s); a job with a matrix runs once here" % (wf, this_system(), paren),
              "the parenthesis carries %d words, %d expected" % (words, len(paren.split())))
-        case("PR_TITLE out of the event: the new head, printed first and reaching the step", "PR_TITLE: A new head that wraps." in out and "title=A new head that wraps." in out, out[:600])
+        case("PR_TITLE: the line before the steps says it is empty, and it reaches the step set and empty", out.split("\n")[1] == TITLE_SAYS and "\ntitle=<>\n" in out, out[:600])
         case("the workflow's env and the step's env reach the step, with RUNNER_OS and GITHUB_WORKSPACE", "wf=wf step=st" in out and ("os=%s ws=repo" % this_system()) in out, out)
         case("a step without a shell runs as bash -e {0}", "/ green, as bash -e {0} (none given)" in out and "green-ran" in out, out)
         case("without pipefail a failing pipe passes", "plain / a pipe without pipefail, as bash -e {0}" in out and out.split("plain / a pipe without pipefail")[1].split("== ")[0].strip().endswith("-- exit 0"), out)
@@ -1443,7 +1405,7 @@ def selftest():
         else:
             print("left out under Windows: that this program, ended by a signal while a step runs, ends the step and what the steps before it left behind, and that a step past the timeout which runs this program one level down is ended with the step of that one, since it starts a step in no session of its own there and takes no signal in hand")
             print("left out under Windows: that a step which ends in time counts with its own exit code after five seconds at most where a process it left holds its output, that what the steps of a job left behind is ended at the job's end, what is said where ps does not answer then, a shell that cannot be started and a step that ends its holder, since this program runs a step there as before, with no holder, and looks for nothing a step left behind; left so on purpose, docs/plan.md under milestone 12, the decision of 16 November 2026 on the program under Windows")
-        # the second run, since 27 November 2026: the step whose name opens with SECOND_RUN run once more behind a stand-in for uname. First in the plan, where the system is a word handed in, Windows among them; then run, in the file the program takes by default under its root, here the throwaway repository, its block asking uname and running the self-test of bin/devloop-surface, whose last case holds the answer of uname against bash's OSTYPE
+        # the second run, since 27 November 2026: the step whose name opens with SECOND_RUN run once more behind a stand-in for uname. First in the plan, where the system is a word handed in, Windows among them; then run, in the file the program takes by default under its root, here the throwaway directory, its block asking uname and running the self-test of bin/devloop-surface, whose last case holds the answer of uname against bash's OSTYPE
         named = SECOND_RUN + ", in the self-test"
         second = "jobs:\n  g:\n    runs-on: ubuntu-latest\n    defaults:\n      run:\n        shell: bash\n    steps:\n      - name: %s\n        run: |\n          echo \"os=$RUNNER_OS uname=$(uname -s) machine=$(uname -m) ostype=$OSTYPE\"\n          \"$SELFTEST_SURFACE\" --self-test\n      - name: the step after it\n        run: echo after-it\n" % named
         planned = plan(read_yaml(second), "Linux"), plan(read_yaml(second), "Windows")
