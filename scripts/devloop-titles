@@ -96,8 +96,10 @@ class CannotAnswer(Exception):
 
 def git(root, *args, ends=(0,)):
     """The code git ends one question about the repository with, and what it prints; where it ends with a code that is not among those given, or does not start, the program cannot answer."""
+    # GIT_DIFF_OPTS is kept from git: off it git reads how many lines that stood it prints around a change, before the -U0 of its own command line
+    env = {k: v for k, v in os.environ.items() if k != "GIT_DIFF_OPTS"}
     try:
-        p = subprocess.run(["git"] + list(args), cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        p = subprocess.run(["git"] + list(args), cwd=root, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     except OSError as e:
         raise CannotAnswer("git did not start: %s" % (e.strerror or e))
     if p.returncode not in ends:
@@ -226,9 +228,9 @@ def selftest_in(T):
         failed.extend([] if ok else [name])
         print("%s %s" % ("ok  " if ok else "FAIL", name))
 
-    def tgit(*args):
-        # git in the fixture, its commits under the fixed identity of the self-tests, which is made up, and with no setting of whoever runs the self-test
-        return subprocess.run(["git"] + list(args), cwd=R, env=dict(WHO, PATH=os.environ.get("PATH") or os.defpath), check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.decode("utf-8")
+    def tgit(*args, **more):
+        # git in the fixture, its commits under the fixed identity of the self-tests, which is made up, with no setting of whoever runs the self-test, and with what a case puts into its environment
+        return subprocess.run(["git"] + list(args), cwd=R, env=dict(WHO, PATH=os.environ.get("PATH") or os.defpath, **more), check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.decode("utf-8")
 
     def put(text, rel=ROADMAP, binary=False):
         os.makedirs(os.path.dirname(os.path.join(R, rel)), exist_ok=True)
@@ -405,6 +407,10 @@ def selftest_in(T):
     p = subprocess.run([sys.executable, os.path.join(R, "scripts", "devloop-titles")], cwd=R, env={"PATH": os.environ.get("PATH") or os.defpath, "PYTHONIOENCODING": "ascii"}, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     case("a head with characters outside ASCII printed as UTF-8 where the environment gives the streams of the program another encoding, PYTHONIOENCODING reading ascii",
          p.returncode == 0 and p.stderr == b"" and p.stdout.decode("utf-8").split("\n") == [passes % "The sentence on „fertig“ in the desktop app as well.", last(base, 1, 0, 1, 0), ""])
+    p = subprocess.run([sys.executable, os.path.join(R, "scripts", "devloop-titles")], cwd=R, env={"PATH": os.environ.get("PATH") or os.defpath, "GIT_DIFF_OPTS": "-u1"}, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    case("GIT_DIFF_OPTS in the environment of the program, off which git reads how many lines that stood it prints around a change, before the -U0 of its command line: git prints them so in this repository where it is given the variable, and the program, which keeps the variable from git, reads the head at its line",
+         "\n   before the branch.\n+- **The sentence" in tgit("diff", "-U0", "--inter-hunk-context=0", "--", ROADMAP, GIT_DIFF_OPTS="-u1")
+         and p.returncode == 0 and p.stderr == b"" and p.stdout.decode("utf-8").split("\n") == [passes % "The sentence on „fertig“ in the desktop app as well.", last(base, 1, 0, 1, 0), ""])
 
     # exit 2
     base = fixture()
