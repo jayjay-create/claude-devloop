@@ -3,17 +3,14 @@ set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 
 # Blocks every command that sets the identity of a commit itself, in a project
-# set up with devloop, since 9 October 2026: a commit carries the identity git
-# config gives and no other, and an address taken from the session's context
-# becomes public with the push - the four commits of the order before this one
-# were made with git -c user.email and an address GitHub holds as private for
-# the account, and the push was refused, GH007. Read on every Bash call, in
-# every command the shell runs, taken apart by bin/devloop-command-reader as
-# the install guard and the mark guard read a command since 12 October 2026:
-# git with -c or --config-env for user.name, user.email, author.name,
-# author.email, committer.name or committer.email, the key in any mixture of
-# upper and lower case, as git reads it, and only between git and its
-# command, as the branch guard reads git's own options - git commit -c
+# set up with devloop: a commit carries the identity git config gives and no
+# other, and an address taken from the session's context becomes public with
+# the push. Read on every Bash call, in every command the shell runs, taken
+# apart by bin/devloop-command-reader as the install guard and the mark guard
+# read a command: git with -c or --config-env for user.name, user.email,
+# author.name, author.email, committer.name or committer.email, the key in any
+# mixture of upper and lower case, as git reads it, and only between git and
+# its command, as the branch guard reads git's own options - git commit -c
 # <commit> takes a message and the authorship of that commit and is not read
 # here; --author at git commit, where --reset-author passes and --author at
 # git log and every other command that filters by it passes; the variables
@@ -21,65 +18,60 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # GIT_COMMITTER_EMAIL set before a command, with env, sudo or export too;
 # EMAIL set so in a command that calls git, since git takes EMAIL where
 # user.email is not set; GIT_CONFIG_KEY_<n> set to one of the keys; and git
-# config writing, setting or removing one of the keys, in the forms git
-# config <key> <value>, --add, --replace-all, --unset, --unset-all, set and
-# unset, and a section named user, author or committer behind
-# --remove-section or --rename-section, where reading passes: git config
-# <key>, --get, get, --list, list, and the other reading options. A word
-# inside a quoted text is a word of its command, so git -c "user.email=x" is
-# read and git commit -m "use git -c user.email" is not. Measured on 9
-# October 2026 with git 2.50.1: author.name, author.email, committer.name
-# and committer.email overwrite user.name and user.email; without user.email
-# git takes EMAIL; User.Email reads as user.email. Not read, and said so in
-# the roadmap entry of 9 October 2026: a configuration file written with the
-# editing tool, with git config --edit or by another program; include.path;
-# GIT_CONFIG_GLOBAL, GIT_CONFIG_SYSTEM, GIT_CONFIG_PARAMETERS, HOME,
-# XDG_CONFIG_HOME and the other detours that point git at another file; a
-# git alias; git commit -c or -C <commit>, which takes the author of that
-# commit; git am, cherry-pick, rebase and the other commands that carry an
-# author over from a patch or a commit; a key held in a variable alone. The
-# message is the one approved on 9 October 2026, its last sentence the one
-# approved on 28 October 2026 - NAME theirs to fill in and ADDRESS the
-# noreply address of their account, built from gh api user, their own
-# allowed instead, the commit made again once git config gives both - and,
-# approved the same day after the branch was pushed, where created_at of
-# that call lies before 18 July 2017, the note that GitHub gives an account
-# that old the address only once its email privacy is switched off and on
-# again, with GitHub's email addresses reference, read first and given in
-# its own words where it says otherwise by then; the hooks of devloop do not
-# fire on a command typed with !, measured that day, so this guard does not
-# block the line there, where it blocks it when the run calls it - in place
-# of the sentence approved on 10 October 2026, git taking an identity from
-# the machine or refusing - word for word in docs/roadmap-archive-1.md under
-# the entry of 9 October 2026, its addendum of 10 October 2026 and the entry
-# of 28 October 2026 on the handover steps, <what was read> filled with the
-# form read, without its value. Since 20 November 2026, the second part of
-# order (4) of milestone 12, that last sentence changes by decisions (2),
-# (5), (8), (9) and (14) of the roadmap entry of 20 November 2026 on the
-# handover by surface, the three sentences before it standing word for word:
-# the identity is handed over as one line, the two commands joined by &&,
-# where it was two commands, each with ! in front, after the first of which
-# the run had its turn while user.email was not set; the message has the run
-# say what decision (9) has said with the line; and where the line is typed
-# follows the surface and the system - bin/devloop-surface is called here, on
-# the path that blocks and hands over, and at no other command this hook
-# reads, and its field handover: decides: terminal, in Claude Code with ! in
-# front and with the sentence that has them type their word right after the
-# command; desktop, the same without that sentence; panel, windows and
-# unknown, the line without the ! in a terminal, that of VS Code for
-# instance, in Git Bash, or in a terminal and nothing more, with the request
-# to say here once it is through; a line that does not come, or one of
-# another form, is read as unknown. Every block leaves through the lines at
-# the end, so that the message stands once, with what was read filled in.
+# config writing, setting or removing one of the keys, in the forms git config
+# <key> <value>, --add, --replace-all, --unset, --unset-all, set and unset,
+# and a section named user, author or committer behind --remove-section or
+# --rename-section, where reading passes: git config <key>, --get, get,
+# --list, list, and the other reading options. A word inside a quoted text is
+# a word of its command, so git -c "user.email=x" is read and git commit -m
+# "use git -c user.email" is not. author.name, author.email, committer.name
+# and committer.email overwrite user.name and user.email, without user.email
+# git takes EMAIL, and User.Email reads as user.email:
+# docs/skill-conventions.md, "Environment constraints, measured", the point
+# "git reads the identity of a commit off six keys". Not read: a configuration
+# file written with the editing tool, with git config --edit or by another
+# program; include.path; GIT_CONFIG_GLOBAL, GIT_CONFIG_SYSTEM,
+# GIT_CONFIG_PARAMETERS, HOME, XDG_CONFIG_HOME and the other detours that
+# point git at another file; a git alias; git commit -c or -C <commit>, which
+# takes the author of that commit; git am, cherry-pick, rebase and the other
+# commands that carry an author over from a patch or a commit; a key held in a
+# variable alone. The message is a text to the model, which gets it on stderr
+# at exit 2: it names what was read, the form without its value, has the run
+# commit with the identity git config gives and set no other one another way,
+# and, where git config gives none, hand the user the line that sets both -
+# NAME theirs to fill in and ADDRESS the noreply address of their account,
+# built from gh api user, their own allowed instead, the commit made again
+# once git config gives both - and, where created_at of that call lies before
+# the day the message names, the note that GitHub gives an account that old
+# the address only once its email privacy is switched off and on again, with
+# GitHub's email addresses reference, read first and given in its own words
+# where it says otherwise by then; the hooks of devloop do not fire on a
+# command typed with !, docs/skill-conventions.md, "Environment constraints,
+# measured", the point "A command the person types with `!` reaches no hook",
+# so this guard does not block the line there, where it blocks it when the run
+# calls it. The identity is handed over as one line, the two commands joined
+# by &&: after the first of two commands, each with ! in front, the run would
+# have its turn while user.email is not set. What the run says to the user
+# with the line, it says in the wording docs/rationale.md holds under "##
+# `hooks/pre-tool-use-identity-guard.sh`". Where the line is typed follows the
+# surface and the system - bin/devloop-surface is called here, on the path
+# that blocks and hands over, and at no other command this hook reads, and its
+# field handover: decides: terminal, in Claude Code with ! in front and with
+# the sentence that has them type their word right after the command; desktop,
+# the same without that sentence; panel, windows and unknown, the line without
+# the ! in a terminal, that of VS Code for instance, in Git Bash, or in a
+# terminal and nothing more, with the request to say here once it is through;
+# a line that does not come, or one of another form, is read as unknown. Every
+# block leaves through the lines at the end, so that the message stands once,
+# with what was read filled in.
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 cd "$PROJECT_DIR" 2>/dev/null || exit 0
 [ -d "docs/agents" ] || exit 0
 
 # The input is read through bin/devloop-command-reader, which decodes the
-# JSON and takes the command apart as the shell runs it, since 12 October
-# 2026; every hook reads it so, and a check in .github/workflows/stock-take.yml
-# holds them to that.
+# JSON and takes the command apart as the shell runs it; every hook reads it
+# so, and a check in .github/workflows/stock-take.yml holds them to that.
 INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
 TOOL=$(printf '%s\n' "$INPUT" | sed -n 's/^tool: //p' | head -1)
 [ "$TOOL" = "Bash" ] || exit 0
@@ -206,7 +198,7 @@ done <<< "$INPUT"
 # The form and the place of the handover, read on this path alone.
 HANDOVER=$("$HERE/../bin/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z-]* | system: [a-z]* | handover: \([a-z]*\)$/\1/p') || HANDOVER=""
 LINE="git config --global user.name \"NAME\" && git config --global user.email \"ADDRESS\""
-# What the run asks for where the command still runs in the background: under terminal their word once more, under desktop, where the handover had them type no word, decision (12), the request to say here once the command is through, point 3 of decision (8); the same handover once more follows a command interrupted and a command that stands nowhere, not one in the background, decision (14)
+# What the run asks for where the command still runs in the background: under terminal their word once more, under desktop, where the handover had them type no word, the request to say here once the command is through; the same handover once more follows a command interrupted and a command that stands nowhere, not one in the background; what the run says to the user in each of these, it says in the wording docs/rationale.md holds under "## `shared/skill-name.md`", the point "Where what the command was handed over for"
 case "$HANDOVER" in desktop) AGAIN="that they say here once the command is through" ;; *) AGAIN="that they type „fertig“ once more as soon as it is through" ;; esac
 SIGNS="Go on from the first of two signs, the command's output once you are given it to answer, or their word, and commit again once git config gives both; where it does not give both then, say that the command did not set them only where the conversation shows that the command ran to its end, and otherwise say what you see - that the command still runs in the background, and $AGAIN, or that it was interrupted, or that no command and no output stands here, and after either of these two the same handover once more"
 WORD="Ask them to say here once the command is through, without that request where nobody is there, and commit again once git config gives both"

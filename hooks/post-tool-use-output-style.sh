@@ -11,21 +11,20 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # the first prompt of a session and again when a session is resumed, carries
 # the name of the style that went into the requests as <plugin>:<style>, the
 # person's own style under its bare name, and no such attachment stands where
-# no style applies; measured 15 October 2026 under Claude Code 2.1.299 and
-# 2.1.300, docs/roadmap-archive-1.md, the entry of that date on the output style. The
+# no style applies: docs/skill-conventions.md, "Environment constraints,
+# measured", the point "The transcript names the output style in effect". The
 # last attachment is the session's. The input is read through
-# bin/devloop-command-reader, which decodes the JSON, since 12 October 2026;
-# every hook reads it so, and a check in .github/workflows/stock-take.yml
-# holds them to that. PostToolUse runs once a tool has run, so this blocks
-# nothing: it hands the run the facts as context, and the run says them to
-# the person in their language in the next message with which it ends its
-# turn with text, never between two tool calls, since 17 October 2026, the
-# wording the run's, the content the roadmap entries'. Registered under
-# PostToolUse and under PostToolUseFailure, both without a matcher, since
-# PostToolUse fires only after a tool call that succeeded and the first call
-# of a session can fail, as the first walk of 15 October 2026 met: the event
-# is read off the input and answered under its own name. In a subagent
-# nothing is read: subagents run their own system prompt and no output style.
+# bin/devloop-command-reader, which decodes the JSON; every hook reads it so,
+# and a check in .github/workflows/stock-take.yml holds them to that.
+# PostToolUse runs once a tool has run, so this blocks nothing: it hands the
+# run the facts as context, and the run says them to the person in their
+# language in the next message with which it ends its turn with text, never
+# between two tool calls, the wording the run's and the content the context's.
+# Registered under PostToolUse and under PostToolUseFailure, both without a
+# matcher, since PostToolUse fires only after a tool call that succeeded and
+# the first call of a session can fail: the event is read off the input and
+# answered under its own name. In a subagent nothing is read: subagents run
+# their own system prompt and no output style.
 INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
 EVENT=$(printf '%s\n' "$INPUT" | sed -n 's/^event: //p' | head -1)
 case "$EVENT" in PostToolUse|PostToolUseFailure) ;; *) exit 0 ;; esac
