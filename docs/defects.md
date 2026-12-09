@@ -802,6 +802,13 @@ their section.
 - Fix: none
 - Status: Recorded, not built
 
+### the install guard reads pkgm install and update at ~/.local/bin alone and pkgm upgrade and local-install not at all, while pkgm takes /usr/local wherever it may write there
+- Wrong: `hooks/pre-tool-use-install-guard.sh` reads `pkgm install`, `i`, `update` and `up` with the destination `~/.local/bin` in every case, `case "$V1" in install|i|update|up) dest '~/.local/bin' ;; esac`, and does not read `pkgm upgrade`, `local-install` and `li` as installs; `pkgm.ts` of pkgxdev/pkgm at `4ffae15` installs with `install` and `i` into `install_prefix()`, which is `/usr/local` where that folder is writable and `~/.local` otherwise, updates the packages under that prefix with `up`, `update` and `upgrade`, and installs with `local-install` and `li` into `~/.local` where `/usr/local` is not writable; so under an account that may write `/usr/local` an install lands there while the guard holds `~/.local/bin` against the record, and an upgrade or a local install is not held against the record at all; read off the code and the vendor's source
+- Should: `hooks/pre-tool-use-install-guard.sh` reads every verb by which pkgm installs or updates, `install`, `i`, `update`, `up`, `upgrade`, `local-install` and `li`, with the destination pkgm chooses: `/usr/local/bin` where the account the guard runs under may write `/usr/local`, and `~/.local/bin` otherwise.
+- Found: #282
+- Fix: none
+- Status: Recorded, not built
+
 ## Milestone 13
 
 ### a rule in the run's own memory closes the arming route the skills allow

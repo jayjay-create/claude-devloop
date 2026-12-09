@@ -7,43 +7,39 @@ cd "$PROJECT_DIR" 2>/dev/null || exit 0
 [ -d "docs/agents" ] || exit 0
 
 # The input is read through bin/devloop-command-reader, which decodes the
-# JSON and takes the command apart as the shell runs it, since 12 October
-# 2026; every hook reads it so, and a check in .github/workflows/stock-take.yml
-# holds them to that. Every command the shell runs is read for itself, judged
-# at its first word behind the assignments and the wrappers the reader reads
-# over: a text in quotes is a word of its command and no command, a heredoc
-# for another program is not searched, and the command behind a newline, a
-# separator, a substitution or a shell's -c is a command of its own. What
-# the reader cannot take apart goes through, since the shell runs nothing of
-# it either.
+# JSON and takes the command apart as the shell runs it; every hook reads it
+# so, and a check in .github/workflows/stock-take.yml holds them to that.
+# Every command the shell runs is read for itself, judged at its first word
+# behind the assignments and the wrappers the reader reads over: a text in
+# quotes is a word of its command and no command, a heredoc for another
+# program is not searched, and the command behind a newline, a separator, a
+# substitution or a shell's -c is a command of its own. What the reader
+# cannot take apart goes through, since the shell runs nothing of it either.
 #
-# A second duty, since 22 October 2026, the roadmap entry of that date on the
-# question after a refusal of auto mode: this file stands in hooks/hooks.json
-# under PermissionDenied for Bash as well, the event Claude Code fires when
-# auto mode denies a tool call. There it reads the command with the one
-# reading below, the same code and no copy of it, and records the refusal
-# through bin/devloop-auto-mode-question where it counts: the command is an
-# install this guard would have held against the record, by one of the ways
-# the rule for the classifier names, in the spelling the rule writes -
-# since 23 October 2026, the roadmap entry of that date, the eleven routes
-# whose place this guard asks on the machine and the three browser
+# A second duty: this file stands in hooks/hooks.json under PermissionDenied
+# for Bash as well, the event Claude Code fires when auto mode denies a tool
+# call. There it reads the command with the one reading below, the same code
+# and no copy of it, and records the refusal through
+# bin/devloop-auto-mode-question where it counts: the command is an install
+# this guard would have held against the record, by one of the ways the rule
+# for the classifier names, in the spelling the rule writes - the eleven
+# routes whose place this guard asks on the machine and the three browser
 # installers: brew install, go install, npm install -g, pnpm add -g, yarn
 # global add, bun add -g, cargo install, gem install, pipx install, uv tool
 # install and pip install, the last for every form read below as pip, and
-# playwright install, cypress install and puppeteer browsers install; until
-# that day the five tools and three browsers of the rule's earlier wording;
-# another verb on the same route, brew upgrade or npm i -g say, is none -
-# nothing on the command stays the user's under every answer, and the
-# reason names a verdict of the classifier: a denial without one starts with
-# "Auto mode could not evaluate this action" or reads "Classifier
-# unavailable", the hooks reference of Claude Code read that day, and a
-# denial whose input carries no reason, or an empty one, names none either,
-# since 23 October 2026. At every
-# other command, outside a devloop project and at a denial without a
-# verdict it is silent, and it never asks for a retry; the record is read
-# at the next start with --auto, where the person is there to be asked.
-# Nothing of the record is read here and nothing blocks: the denial has
-# happened, and exit code and output are ignored at that event.
+# playwright install, cypress install and puppeteer browsers install; another
+# verb on the same route, brew upgrade or npm i -g say, is none - nothing on
+# the command stays the user's under every answer, and the reason names a
+# verdict of the classifier: a denial without one starts with "Auto mode
+# could not evaluate this action" or reads "Classifier unavailable", the
+# hooks reference of Claude Code, docs/skill-conventions.md, "Environment
+# constraints, measured", the point "A refusal of auto mode on an install",
+# and a denial whose input carries no reason, or an empty one, names none
+# either. At every other command, outside a devloop project and at a denial
+# without a verdict it is silent, and it never asks for a retry; the record
+# is read at the next start with --auto, where the person is there to be
+# asked. Nothing of the record is read here and nothing blocks: the denial
+# has happened, and exit code and output are ignored at that event.
 INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
 EVENT=$(printf '%s\n' "$INPUT" | sed -n 's/^event: //p' | head -1)
 TOOL=$(printf '%s\n' "$INPUT" | sed -n 's/^tool: //p' | head -1)
@@ -54,7 +50,7 @@ TOOL=$(printf '%s\n' "$INPUT" | sed -n 's/^tool: //p' | head -1)
 # path cannot be placed at all.
 CWD=$(printf '%s\n' "$INPUT" | sed -n 's/^cwd: //p' | head -1)
 # The session and the tool call, for the note this guard leaves at its pass
-# under a yes for hooks/post-tool-use-install-fact.sh, since 21 October 2026.
+# under a yes for hooks/post-tool-use-install-fact.sh.
 SID=$(printf '%s\n' "$INPUT" | sed -n 's/^session_id: //p' | head -1)
 TUID=$(printf '%s\n' "$INPUT" | sed -n 's/^tool_use_id: //p' | head -1)
 CMDS=$(printf '%s\n' "$INPUT" | grep '^[0-9]')
@@ -63,30 +59,29 @@ RS=$(printf '\036')
 OS=$(uname -s 2>/dev/null)
 CR=$(printf '\r')
 # Under Windows a folder is read as the folder it names, in whatever form it
-# is written, since 26 November 2026, part 3a of order (5) of milestone 12:
-# C:\x\y, C:/x/y, c:\x\y and /c/x/y name one folder, and this guard holds
-# every one of them in the last form, the one Git Bash gives a path in
-# itself - pwd, HOME and command -v, measured that day on windows-latest
-# with the bash of Git for Windows, the roadmap entry of that date - so that
-# every place below that reads a path by the slash it opens with, or holds
-# it against the project's directory, the home directory or a place of the
-# record, reads it there as on the three other systems. Windows is where
-# uname -s opens with MINGW, MSYS or CYGWIN. The conversion is text alone,
-# made here in bash, and no call of cygpath, which stands in /usr/bin under
-# Git Bash: the guard compares the paths of a destination and opens none of
-# them, a destination need not exist yet, the same lines run on the three
-# other systems behind a stand-in for uname, where no cygpath stands, and
-# no process is started for it at a Bash call that installs nothing. What
+# is written: C:\x\y, C:/x/y, c:\x\y and /c/x/y name one folder, and this
+# guard holds every one of them in the last form, the one Git Bash gives a
+# path in itself - pwd, HOME and command -v, docs/skill-conventions.md,
+# "Environment constraints, measured", the point "That no run has met a
+# form" - so that every place below that reads a path by the slash it opens
+# with, or holds it against the project's directory, the home directory or a
+# place of the record, reads it there as on the three other systems. Windows
+# is where uname -s opens with MINGW, MSYS or CYGWIN. The conversion is text
+# alone, made here in bash, and no call of cygpath, which stands in /usr/bin
+# under Git Bash: the guard compares the paths of a destination and opens
+# none of them, a destination need not exist yet, the same lines run on the
+# three other systems behind a stand-in for uname, where no cygpath stands,
+# and no process is started for it at a Bash call that installs nothing. What
 # the text does not see: a mount of Git Bash that is no drive - its / is the
 # folder Git is installed in and its /tmp the temporary folder of the
-# account - so that a path below one of them, written in the form of
-# Windows, is another text than the same path in the form of Git Bash, which
-# blocks and never passes; the letters behind the drive, which stand as
-# written; and Cygwin, where a drive stands under /cygdrive unless its
-# configuration says otherwise and nothing is measured. The directory of the
-# project, the directory the command runs in and the home directory are
-# held in the same form, in whichever one Claude Code gives the first two
-# under Windows, which nobody has measured.
+# account - so that a path below one of them, written in the form of Windows,
+# is another text than the same path in the form of Git Bash, which blocks
+# and never passes; the letters behind the drive, which stand as written; and
+# Cygwin, where a drive stands under /cygdrive unless its configuration says
+# otherwise and nothing is measured. The directory of the project, the
+# directory the command runs in and the home directory are held in the same
+# form, in whichever one Claude Code gives the first two under Windows, which
+# nobody has measured.
 WIN=""
 case $OS in MINGW*|MSYS*|CYGWIN*) WIN=yes ;; esac
 UPPER=ABCDEFGHIJKLMNOPQRSTUVWXYZ
@@ -138,7 +133,7 @@ parent_of() {
 # redir WORD: where the word is a redirection's operator as the reader prints
 # it - >, >>, >|, <, <>, >&, <&, &>, &>>, <<, <<- or <<<, with or without
 # the digits of a descriptor before it - the operator without them; nothing
-# otherwise; since 24 October 2026
+# otherwise
 redir() {
   local o="$1"
   while :; do case "$o" in [0-9]*) o="${o#?}" ;; *) break ;; esac; done
@@ -156,10 +151,7 @@ quoted() {
 # a word the shell would take apart or read otherwise put in single quotes,
 # and every redirection left out with its target - an operator redir knows
 # and the word behind it - so that the line the fact hook writes carries the
-# install command as whoever clones the project runs it; for that line since
-# 21 October 2026, the redirections left out since 24 October 2026, defect 1
-# of the roadmap entry of that day on the six closing runs, where until then
-# an operator stood as it was and its target as a word, "2>& 1"
+# install command as whoever clones the project runs it
 words_of() {
   local L W2 i out w
   while IFS= read -r L; do
@@ -177,14 +169,14 @@ words_of() {
 }
 # alone_of ID: "alone" where the command with that id stood alone in its
 # call - the one command at the top level of the call, parent 0, and no
-# command reading its output - and "not alone" otherwise, since 24 October
-# 2026. The reader prints the commands of a list in their order and nothing
-# of what joins them, ;, && and || alike, so a command before or after which
-# another stands at the top level counts as not alone, the call's exit not
-# being certain to be its own; a redirection on a group or a subshell is a
-# line of its own at the top level, and counts as such a command. A command
-# sent to the background with & or negated with ! the reader prints as it
-# prints the command alone, and this cannot see.
+# command reading its output - and "not alone" otherwise. The reader prints
+# the commands of a list in their order and nothing of what joins them, ;, &&
+# and || alike, so a command before or after which another stands at the top
+# level counts as not alone, the call's exit not being certain to be its own;
+# a redirection on a group or a subshell is a line of its own at the top
+# level, and counts as such a command. A command sent to the background with
+# & or negated with ! the reader prints as it prints the command alone, and
+# this cannot see.
 alone_of() {
   local L id par pipe top=0 mine=no fed=no
   while IFS= read -r L; do
@@ -200,7 +192,7 @@ alone_of() {
 # descriptor 1 or 2 among them once one does - ">/dev/null 2>&1" - and
 # nothing where none does: a copy of the one onto the other, 2>&1, sends
 # nothing away, a copy onto another descriptor or a closed one counts as
-# away; since 24 October 2026
+# away
 away_of() {
   local L W2 i w o d t fds all="" gone=no
   while IFS= read -r L; do
@@ -230,8 +222,8 @@ away_of() {
 # "| " and the command reading it as words_of writes it, then each command
 # reading that one's output the same way - "| grep -v warn | tail -5" - and
 # nothing where no command reads it; the reader prints | and |& alike, so
-# both are written |; since 24 October 2026, the order of that day on the
-# rest of part A, for the sentence behind context f on what cut the output
+# both are written |; for the sentence behind context f on what cut the
+# output
 pipe_of() {
   local L id pipe cur="$1" next out=""
   while :; do
@@ -262,15 +254,12 @@ expand() {
 # without a target, is not followed. A ~ or $HOME opening is expanded; any
 # other variable is not read. Nothing here says the path exists: a pip that
 # does not exist installs nothing. Under Windows the path is read in the one
-# form of norm first, since 26 November 2026, part 3a of order (5) of
-# milestone 12, so that a path that opens with a drive letter and a colon is
-# absolute there, outside the project unless it lies under its directory,
-# and the target of a cd as well; until that day C:/elsewhere was read as a
-# relative path inside the project on every system, and an install to it
-# passed under every answer, measured on 24 November 2026. A drive letter
-# and a colon with no slash behind them, C:elsewhere, name a folder by the
-# directory that drive stands in, which is not in the command: no place
-# inside the project. On the three other systems such a path stays relative.
+# form of norm first, so that a path that opens with a drive letter and a
+# colon is absolute there, outside the project unless it lies under its
+# directory, and the target of a cd as well. A drive letter and a colon with
+# no slash behind them, C:elsewhere, name a folder by the directory that
+# drive stands in, which is not in the command: no place inside the project.
+# On the three other systems such a path stays relative.
 inside() {
   local p="$1" before="$2" c L
   norm "$p"; p="$NORM"
@@ -384,8 +373,7 @@ PRIV=""
 # item ROUTE EXTRA VERB: a route that fires, unless a variable before the
 # command that the vendor documents, or a path written on the line, moves its
 # place inside the project, where it opens nothing under any answer; VERB the
-# verb the command takes the route with, for the way of the rule, since 23
-# October 2026
+# verb the command takes the route with, for the way of the rule
 item() {
   local v p
   case "$1" in
@@ -400,8 +388,7 @@ $1$US$2$US$(printf '%s' "$VARS" | tr '\n' "$RS")$US$ID"; BEYOND=yes
   spelling "$1" "${3:-}"
 }
 # dest PATH: a destination written in the command or documented by the
-# vendor; kept with the command's id as a fact for the note, since 21
-# October 2026
+# vendor; kept with the command's id as a fact for the note
 dest() { DESTS="$DESTS
 $1"; FACTS="$FACTS
 $ID$US$1"; BEYOND=yes; }
@@ -411,18 +398,17 @@ destfile() { DESTS="$DESTS
 $1"; FACTS="$FACTS
 $ID$US${1%/*}"; BEYOND=yes; }
 # way WAY: a way the rule for the classifier names, taken by this command,
-# for the second duty under PermissionDenied since 22 October 2026; marked
-# where it is read, the command-line tools through spelling, the browsers at
-# their place, pip with the pip forms below, since 23 October 2026, and until
-# then the tools off ITEMS under that event. The self-test of
-# bin/devloop-auto-mode-rule holds every way written here, every route whose
-# place is asked below and every browser read below to the ways of the rule.
+# for the second duty under PermissionDenied; marked where it is read, the
+# command-line tools through spelling, the browsers at their place, pip with
+# the pip forms below. The self-test of bin/devloop-auto-mode-rule holds
+# every way written here, every route whose place is asked below and every
+# browser read below to the ways of the rule.
 WAYS=""
 way() { WAYS="$WAYS;$1"; }
 # onpath PATH: a --path of puppeteer browsers install or of
-# @puppeteer/browsers install, since 21 and 23 October 2026: inside the
-# project it opens nothing; outside it is the destination, and one this guard
-# cannot read blocks; either way outside is the way of the rule
+# @puppeteer/browsers install: inside the project it opens nothing; outside
+# it is the destination, and one this guard cannot read blocks; either way
+# outside is the way of the rule
 onpath() {
   local X L
   X=$(inside "$1" "$ID"); [ -n "$X" ] && return
@@ -432,27 +418,24 @@ onpath() {
   way "puppeteer browsers install"
 }
 # windefault BROWSER: D, the folder a download of that vendor lands in under
-# Windows where no setting before the command moves it, since 28 November
-# 2026, part 3b of order (5) of milestone 12, as the vendors' sources name
-# it, read raw that day at their newest release: Playwright, at v1.65.1,
-# computeDefaultCacheDirectory in
-# packages/playwright-core/src/server/registry/index.ts, "process.env.LOCALAPPDATA
-# || path.join(os.homedir(), 'AppData', 'Local')", and ms-playwright under
-# it; Cypress, at v16.4.0, cachedir('Cypress') in cli/lib/util.ts, the
-# package cachedir at v2.4.0 naming the same folder for win32 and Cypress and
-# Cache under it; Puppeteer, at puppeteer-v25.19.0,
+# Windows where no setting before the command moves it, as the vendors'
+# sources name it: Playwright, computeDefaultCacheDirectory in
+# packages/playwright-core/src/server/registry/index.ts,
+# "process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local')",
+# and ms-playwright under it; Cypress, cachedir('Cypress') in
+# cli/lib/util.ts, the package cachedir naming the same folder for win32 and
+# Cypress and Cache under it; Puppeteer,
 # packages/puppeteer/src/getConfiguration.ts, "join(homedir(), '.cache',
-# 'puppeteer')". Measured on 26 November 2026 on windows-latest under the
-# bash of Git for Windows, the roadmap entry of that date: the three put a
-# browser there. LOCALAPPDATA is read off this hook's own environment, in
-# the one form of norm, since Windows sets it for every program and the
-# default hangs on it; a setting of a vendor in that environment stays
-# unread, as before. The home directory is the one Node gives under Windows,
-# USERPROFILE where this hook's environment carries it, doc/api/os.md of
-# Node at v26.13.1, and the home directory of this hook otherwise, written ~
-# where the two are one folder, as Git Bash sets them. Where what the two
-# variables name is no absolute path, D stays empty, and the download is not
-# read, which is a block.
+# 'puppeteer')"; the three put a browser there, docs/skill-conventions.md,
+# "Environment constraints, measured", the point "The install guard reads a
+# record". LOCALAPPDATA is read off this hook's own environment, in the one
+# form of norm, since Windows sets it for every program and the default hangs
+# on it; a setting of a vendor in that environment stays unread. The home
+# directory is the one Node gives under Windows, USERPROFILE where this
+# hook's environment carries it, doc/api/os.md of Node, and the home
+# directory of this hook otherwise, written ~ where the two are one folder,
+# as Git Bash sets them. Where what the two variables name is no absolute
+# path, D stays empty, and the download is not read, which is a block.
 windefault() {
   local h='~' l
   [ -z "${USERPROFILE:-}" ] || { norm "$USERPROFILE"; h="${NORM%/}"; }
@@ -498,12 +481,10 @@ priv_if() {
   return 0
 }
 # cond_priv I: the programs that run the command as another user only under
-# an option, since the third addendum of 13 October 2026, read over as process
-# control otherwise; an option that sets only the group or the supplementary
-# groups is no stop since the fourth addendum of 14 October 2026, by the
-# person's decision of that day, and an option that sets user and group
-# together stays one; called for every word before the judged word and for
-# the judged word
+# an option, read over as process control otherwise; an option that sets only
+# the group or the supplementary groups is no stop, and an option that sets
+# user and group together stays one; called for every word before the judged
+# word and for the judged word
 cond_priv() {
   local i="$1"
   case "${W[$i]##*/}" in
@@ -540,20 +521,16 @@ while IFS= read -r LINE; do
   # counts for this command, export for every later one, and sudo anywhere
   # before the word stays the user's under every answer, as does every
   # other program that runs the command as an administrator or as another
-  # user, the first kind of the group the reader reads over, since 13
-  # October 2026 - doas, su, run0, pkexec, runuser, gsudo and login,
-  # machinectl with shell and launchctl with asuser behind it, gosu since
-  # the third addendum of that day, setpriv where one of its options sets
+  # user, the first kind of the group the reader reads over - doas, su, run0,
+  # pkexec, runuser, gsudo and login, machinectl with shell and launchctl
+  # with asuser behind it, gosu, setpriv where one of its options sets
   # another user and not otherwise - a change of the group or of the
   # supplementary groups alone, setpriv --regid or --init-groups, sg,
-  # s6-applyuidgid -g and the group options of the programs in cond_priv,
-  # is no stop since the fourth addendum of 14 October 2026, by the
-  # person's decision of that day, and an option that sets user and group
-  # together stays one -
-  # every program of the first kind the searches of that addendum found,
-  # and those of them that run the command as another user only under an
-  # option, through priv_if, each listed below and in the head of
-  # bin/devloop-command-reader, and runas with the
+  # s6-applyuidgid -g and the group options of the programs in cond_priv, is
+  # no stop, and an option that sets user and group together stays one -
+  # every program of the first kind, and those of them that run the command
+  # as another user only under an option, through priv_if, each listed below
+  # and in the head of bin/devloop-command-reader, and runas with the
   # programs that hand Windows a command line, which are the judged word
   # itself, since that command line is read by nobody here - on a line with
   # no judged word, su -c with its shell text say, anywhere on it.
@@ -578,8 +555,7 @@ ${W[$i]}" ;; esac ;;
   done
   # PATH set on a line of its own, PATH=/elsewhere:$PATH; say, holds for every
   # command after it as an export does, a shell exporting PATH as it starts:
-  # kept as an export is, since 26 November 2026, so that a route behind it is
-  # asked nothing
+  # kept as an export is, so that a route behind it is asked nothing
   [ "$F" -ge 0 ] || ! pathset || EXPORTS="$EXPORTS
 PATH=set on a line of its own"
   [ "$F" -ge 0 ] || continue
@@ -606,10 +582,10 @@ ${W[$j]}" ;; esac; done ;;
       esac ;;
     deactivate) ACT=""; ACTID=0; DEACT=yes ;;
     brew)
-      # install, and since 13 October 2026 reinstall and upgrade, which put a
-      # new version at the same place: brew help upgrade and brew help
-      # reinstall on this machine, "Upgrade outdated, unpinned packages" and
-      # "Uninstall and then reinstall a formula or cask"
+      # install, and reinstall and upgrade, which put a new version at the
+      # same place: brew help upgrade and brew help reinstall, "Upgrade
+      # outdated, unpinned packages" and "Uninstall and then reinstall a
+      # formula or cask"
       case "$V1" in
         install|reinstall|upgrade|add|use|tap) item brew "" "$V1" ;;
         exec|x) RUN="$RUN brew-exec"; BEYOND=yes ;;
@@ -625,10 +601,9 @@ ${W[$j]}" ;; esac; done ;;
           case "$SUB" in ''|install|upgrade) RUN="$RUN brew-bundle"; BEYOND=yes ;; *) [ "$INST" = yes ] && { RUN="$RUN brew-bundle"; BEYOND=yes; } ;; esac ;;
       esac ;;
     # The system package managers, each with every subcommand its vendor
-    # documents as installing or replacing a package, read since 13 October
-    # 2026 and named with its source in the roadmap addendum of that day; an
-    # update puts a new version at the same place, and the record holds for it
-    # as for the first install.
+    # documents as installing or replacing a package; an update puts a new
+    # version at the same place, and the record holds for it as for the first
+    # install.
     port) case "$V1" in install|upgrade|selfupdate|add|use|tap) item "sys:$NAME" "" ;; esac ;;
     apt) case "$V1" in install|reinstall|upgrade|full-upgrade|dist-upgrade|build-dep|add|use|tap) item "sys:$NAME" "" ;; esac ;;
     apt-get) case "$V1" in install|upgrade|dist-upgrade|build-dep|add|use|tap) item "sys:$NAME" "" ;; esac ;;
@@ -651,11 +626,10 @@ ${W[$j]}" ;; esac; done ;;
     winget) case "$V1" in install|add|upgrade|update|import|use|tap) item "sys:$NAME" "" ;; esac ;;
     scoop) case "$V1" in install|update|add|use|tap) item "sys:$NAME" "" ;; esac ;;
     # The version managers, each with every subcommand its vendor documents
-    # as installing a tool, read since 13 October 2026. mise exec and x are
-    # not among them since the second addendum of that day: a command is an
-    # installation only where it names one, and the tools mise fetches
-    # before it runs the command are a side effect the reader reads over,
-    # as it reads over every program of the group.
+    # as installing a tool. mise exec and x are not among them: a command is
+    # an installation only where it names one, and the tools mise fetches
+    # before it runs the command are a side effect the reader reads over, as
+    # it reads over every program of the group.
     sdk) case "$V1" in install|i|upgrade|ug|selfupdate|add|use|tap) item "ver:$NAME" "" ;; esac ;;
     asdf) case "$V1" in install|add|use|tap) item "ver:$NAME" "" ;; plugin) case "$V2" in add|install) item "ver:$NAME" "" ;; esac ;; esac ;;
     mise|rtx) case "$V1" in install|i|use|u|upgrade|up|self-update|install-into|add|tap) item "ver:$NAME" "" ;; esac ;;
@@ -684,8 +658,8 @@ ${W[$j]}" ;; esac; done ;;
       while j=$((j + 1)); [ "$j" -lt "$N" ]; do case "${W[$j]}" in --install|-i*|--upgrade|-u*) item "unread:nix-env" ""; break ;; esac; done ;;
     nix-shell)
       # -p or --packages puts the packages named into the store and runs the
-      # shell with them, a fetch-and-run form since 13 October 2026; without
-      # it the shell of the project's own shell.nix, which is no install
+      # shell with them, a fetch-and-run form; without it the shell of the
+      # project's own shell.nix, which is no install
       j=$F
       while j=$((j + 1)); [ "$j" -lt "$N" ]; do case "${W[$j]}" in -p|--packages) RUN="$RUN nix-shell"; BEYOND=yes; break ;; esac; done ;;
     pkgx)
@@ -694,14 +668,14 @@ ${W[$j]}" ;; esac; done ;;
     pkgm)
       # pkgm install "installs latest node to ~/.local. ie. you get
       # ~/.local/bin/node", and pkgm update "updates ~/.local packages to
-      # latest versions", the README of pkgxdev/pkgm, read 13 October 2026;
-      # under sudo both land in /usr/local, and sudo blocks before the place
+      # latest versions", the README of pkgxdev/pkgm; under sudo both land in
+      # /usr/local, and sudo blocks before the place
       case "$V1" in install|i|update|up) dest '~/.local/bin' ;; esac ;;
     gh)
       case "$V1" in extension|extensions|ext) case "$V2" in install|upgrade)
         # gh keeps its extensions under its data directory, $XDG_DATA_HOME/gh
-        # or ~/.local/share/gh, config.go of cli/go-gh; upgrade since 13
-        # October 2026, "Upgrade installed extensions", gh extension --help here
+        # or ~/.local/share/gh, config.go of cli/go-gh; upgrade, "Upgrade
+        # installed extensions", gh extension --help
         X=$(moved XDG_DATA_HOME); [ -n "$X" ] || X="${XDG_DATA_HOME:-}"
         case "$X" in INSIDE) ;; UNREAD) UNREAD="$UNREAD; gh extension (where it puts things is not read off this machine by this guard)"; BEYOND=yes ;; '') dest "$HOME/.local/share/gh/extensions" ;; *) dest "$X/gh/extensions" ;; esac ;; esac ;; esac ;;
     deno)
@@ -714,8 +688,8 @@ ${W[$j]}" ;; esac; done ;;
         case "$R" in INSIDE) ;; UNREAD) UNREAD="$UNREAD; deno (where it puts things is not read off this machine by this guard)"; BEYOND=yes ;; */bin) dest "$R" ;; *) dest "$R/bin" ;; esac
       elif [ "$V1" = upgrade ]; then
         # deno upgrade replaces the deno executable itself, at --output or
-        # where the deno found on this hook's PATH stands, since 13 October
-        # 2026: "Upgrade deno executable to given version", docs.deno.com
+        # where the deno found on this hook's PATH stands: "Upgrade deno
+        # executable to given version", docs.deno.com
         R=$(value --output -o)
         if [ -n "$R" ]; then X=$(inside "$R" "$ID"); [ -n "$X" ] || { X=$(expand "$R"); if [ -n "$X" ]; then dest "${X%/*}"; else UNREAD="$UNREAD; deno upgrade (where it puts things is not read off this machine by this guard)"; BEYOND=yes; fi; }
         else X=$(command -v deno 2>/dev/null); if [ -n "$X" ]; then dest "${X%/*}"; else UNREAD="$UNREAD; deno upgrade (deno is not found on this hook's PATH, so the executable it replaces cannot be placed)"; BEYOND=yes; fi; fi
@@ -731,8 +705,8 @@ ${W[$j]}" ;; esac; done ;;
     gem)
       case "$V1" in
         install|update|add|use|tap)
-          # update since 13 October 2026, "Update installed gems to the latest
-          # version", with the same options as install, gem help update here
+          # update, "Update installed gems to the latest version", with the
+          # same options as install, gem help update
           if has -i --install-dir --build-root; then item gem installdir "$V1"
           elif [ -n "$(value -n --bindir)" ]; then item gem "bindir=$(value -n --bindir)" "$V1"
           elif has --user-install; then item gem user "$V1"
@@ -742,8 +716,7 @@ ${W[$j]}" ;; esac; done ;;
     cargo)
       # binstall, "a drop-in replacement for cargo install" with the same
       # options, and install-update of cargo-update, which updates through
-      # cargo install, since 13 October 2026, each landing where cargo
-      # install lands
+      # cargo install, each landing where cargo install lands
       case "$V1" in install|binstall|install-update|use|tap) item cargo "root=$(value --root)" "$V1" ;; esac ;;
     go)
       case "$V1" in
@@ -764,8 +737,8 @@ ${W[$j]}" ;; esac; done ;;
           case "$PKG" in ''|@*) ;; *@*) RUN="$RUN go-run"; BEYOND=yes ;; esac ;;
       esac ;;
     pipx)
-      # upgrade, upgrade-all, reinstall, reinstall-all and install-all since 13
-      # October 2026, each placing the entry points again, pipx --help here
+      # upgrade, upgrade-all, reinstall, reinstall-all and install-all, each
+      # placing the entry points again, pipx --help
       case "$V1" in
         install|install-all|upgrade|upgrade-all|reinstall|reinstall-all|add|use|tap) if has --global; then item pipx global "$V1"; else item pipx "" "$V1"; fi ;;
         run) RUN="$RUN pipx-run"; BEYOND=yes ;;
@@ -803,14 +776,14 @@ uvpip$US$ID$US" ;;
       # options, -g inside a cluster of short options, or npm_config_global
       # or npm_config_location set before the command; the prefix from
       # --prefix or -C, the location to install global items. The abbreviated
-      # forms since 21 October 2026, measured that day with npm prefix under
-      # npm 10.9.4, 11.12.1 and 12.2.0 on Linux and 11.12.1 on macOS: --g,
-      # --gl, --g=true, --gl=true, --location global, -L global, and
-      # --locat, --locati, --locatio with =global or global behind them,
-      # which at least one of the three reads as global, are read as global;
-      # --glo, --glob, --globa, --loc=global, --loca=global, --l=global and
-      # --g=false, which none of the three reads as global, are not read,
-      # the install landing in the project or npm refusing the option.
+      # forms, docs/skill-conventions.md, "Environment constraints,
+      # measured", the point "That no run has met a form": --g, --gl,
+      # --g=true, --gl=true, --location global, -L global, and --locat,
+      # --locati, --locatio with =global or global behind them, which at
+      # least one of the versions of npm named there reads as global, are
+      # read as global; --glo, --glob, --globa, --loc=global, --loca=global,
+      # --l=global and --g=false, which none of them reads as global, are not
+      # read, the install landing in the project or npm refusing the option.
       VERB=""; GLOB=no; PFX=""; j=$F
       while j=$((j + 1)); [ "$j" -lt "$N" ]; do
         w="${W[$j]}"
@@ -827,15 +800,16 @@ uvpip$US$ID$US" ;;
       done
       case "$(var npm_config_global)$(var NPM_CONFIG_GLOBAL)" in *true*|*1*) GLOB=yes ;; esac
       case "$(var npm_config_location)$(var NPM_CONFIG_LOCATION)" in *global*) GLOB=yes ;; esac
-      # update with its aliases since 13 October 2026, "If the -g flag is
-      # specified, this command will update globally installed packages",
-      # npm help update on this machine, npm 11.12.1
+      # update with its aliases, "If the -g flag is specified, this command
+      # will update globally installed packages", npm help update,
+      # docs/skill-conventions.md, "Environment constraints, measured", the
+      # point "A global update of npm"
       case "$VERB" in install|i|add|in|ins|inst|insta|instal|isnt|isnta|isntal|isntall|update|u|up|upgrade|udpate) [ "$GLOB" = yes ] && item npm "prefix=$PFX" "$VERB" ;; esac ;;
     pnpm|pn)
       case "$V1" in
         install|i|add|update|up|upgrade)
-          # update, up and upgrade with -g since 13 October 2026, "Update
-          # global packages", pnpm.io/cli/update
+          # update, up and upgrade with -g, "Update global packages",
+          # pnpm.io/cli/update
           if has -g --global; then
             if [ "$NAME" = pn ]; then RUN="$RUN pn-global"; BEYOND=yes; else item pnpm "" "$V1"; fi
           fi ;;
@@ -887,36 +861,34 @@ py$US$ID$US${W[$F]}" ;;
     if [ "$w" = "-o" ]; then printf '%s' "${W[$((j + 1))]:-}" | grep -qE "$BINDIR" && { WRITES=yes; destfile "${W[$((j + 1))]}"; }
     else case "$w" in -o*) printf '%s' "${w#-o}" | grep -qE "$BINDIR" && { WRITES=yes; destfile "${w#-o}"; } ;; esac; fi
   done
-  # Browsers for tests, since 8 October 2026: the named install commands
-  # whose vendors document a destination outside the repository. playwright
-  # install in every form the vendor documents - bare or behind any runner,
-  # by a path, as python -m playwright, as the .NET playwright.ps1, as the
-  # Java CLI through mvn with exec.args - cypress install, and puppeteer
-  # browsers install, with or without a version behind puppeteer; the first
-  # such form in a command is read, the words behind its verb its arguments.
-  # --dry-run and --list on playwright install install nothing and set
-  # nothing here, and neither does the help, which is --help and -h on
-  # playwright install, playwright install-deps and cypress install, and
-  # --help alone on puppeteer browsers install and on @puppeteer/browsers
-  # install, whose -h is no help; a branded channel is installed by
-  # Playwright at the system's own location, over the browser already there;
-  # install-deps, --with-deps and --install-deps install system packages,
-  # which needs root; both stay the user's under every answer.
-  # @puppeteer/browsers install is read for --install-deps and, since 21
-  # October 2026, for --path, attached with = or as the next word: a place
-  # inside the project opens nothing, one outside is held against the places
-  # of the record, one this guard cannot read blocks; without --path the
-  # download lands in the current directory, the vendor's default, and is
+  # Browsers for tests: the named install commands whose vendors document a
+  # destination outside the repository. playwright install in every form the
+  # vendor documents - bare or behind any runner, by a path, as python -m
+  # playwright, as the .NET playwright.ps1, as the Java CLI through mvn with
+  # exec.args - cypress install, and puppeteer browsers install, with or
+  # without a version behind puppeteer; the first such form in a command is
+  # read, the words behind its verb its arguments. --dry-run and --list on
+  # playwright install install nothing and set nothing here, and neither does
+  # the help, which is --help and -h on playwright install, playwright
+  # install-deps and cypress install, and --help alone on puppeteer browsers
+  # install and on @puppeteer/browsers install, whose -h is no help; a
+  # branded channel is installed by Playwright at the system's own location,
+  # over the browser already there; install-deps, --with-deps and
+  # --install-deps install system packages, which needs root; both stay the
+  # user's under every answer. @puppeteer/browsers install is read for
+  # --install-deps and for --path, attached with = or as the next word: a
+  # place inside the project opens nothing, one outside is held against the
+  # places of the record, one this guard cannot read blocks; without --path
+  # the download lands in the current directory, the vendor's default, and is
   # not read. puppeteer browsers install, the puppeteer package's own form,
-  # is read for --path the same way since 23 October 2026, and lands in the
-  # cache directory read below only without one: its CLI is built with
-  # allowCachePathOverride false, which leaves the option undefined and
-  # still hands it to the install, measured that day under yargs 18.2.0,
-  # which @puppeteer/browsers 3.2.6 brings - until then this guard read none
-  # there. Several --path reach the install as a list, under which it ended
-  # with a TypeError before it made any directory, measured the same day;
-  # every one of them is held, so that a version taking one of them finds
-  # it read, where until that day the last alone was read.
+  # is read for --path the same way, and lands in the cache directory read
+  # below only without one: its CLI is built with allowCachePathOverride
+  # false, which leaves the option undefined and still hands it to the
+  # install. Several --path reach the install as a list, under which it ends
+  # with a TypeError before it makes any directory; every one of them is
+  # held, so that a version taking one of them finds it read. Both
+  # measurements: docs/skill-conventions.md, "Environment constraints,
+  # measured", the point "A named install command may enter the verb list".
   BV=""; BA=""; BR=""; BK=0
   j=$F
   while [ "$j" -lt "$N" ]; do
@@ -962,22 +934,17 @@ py$US$ID$US${W[$F]}" ;;
     esac
     # Where the download lands: the vendor's default for the system this
     # guard runs on, read with uname -s, or the place a variable before the
-    # command moves it to, since 12 October 2026 - PLAYWRIGHT_BROWSERS_PATH,
-    # with 0 for the project's node_modules, CYPRESS_CACHE_FOLDER,
-    # PUPPETEER_CACHE_DIR, and XDG_CACHE_HOME on Linux, which Playwright and
-    # Cypress read there; a place inside the project opens nothing. The
-    # vendors' configuration files are not read. Any other system is not
-    # read, and not read is a block. A download that lands inside the project
-    # opens nothing and sets nothing here, and what the command brings
-    # outside otherwise - sudo before it, another download on the line - stands
-    # as it stands, since 13 October 2026.
-    # Under Windows too, since 28 November 2026, part 3b of order (5) of
-    # milestone 12: the vendor's default there, windefault above, and
+    # command moves it to - PLAYWRIGHT_BROWSERS_PATH, with 0 for the
+    # project's node_modules, CYPRESS_CACHE_FOLDER, PUPPETEER_CACHE_DIR, and
+    # XDG_CACHE_HOME on Linux, which Playwright and Cypress read there; a
+    # place inside the project opens nothing. The vendors' configuration
+    # files are not read. Any other system is not read, and not read is a
+    # block. A download that lands inside the project opens nothing and sets
+    # nothing here, and what the command brings outside otherwise - sudo
+    # before it, another download on the line - stands as it stands.
+    # Under Windows too: the vendor's default there, windefault above, and
     # LOCALAPPDATA before the command, which Playwright and Cypress read
-    # there as they read XDG_CACHE_HOME on Linux, read as that one is. Until
-    # that day Windows was among the systems not read, and every browser
-    # download no setting before the command moved was blocked there under a
-    # record that says yes.
+    # there as they read XDG_CACHE_HOME on Linux, read as that one is.
     if [ -n "${BROWSER:-}" ]; then
       D=""; M=""
       case "$BROWSER" in
@@ -1084,12 +1051,9 @@ done <<< "${PIPS:-}"
 
 # The second duty, under PermissionDenied: the ways of the rule this command
 # took, each marked where it was read above - the routes in the spelling of
-# the rule, pip in its forms, the browsers at their place - since 23 October
-# 2026, until then the command-line tools read here off the routes with the
-# verb install alone; then the record, through
-# bin/devloop-auto-mode-question, which owns its path and its line. A
-# reason that is missing, empty or blank names no verdict, since 23 October
-# 2026; until then such a denial was recorded.
+# the rule, pip in its forms, the browsers at their place - then the record,
+# through bin/devloop-auto-mode-question, which owns its path and its line. A
+# reason that is missing, empty or blank names no verdict.
 if [ "$EVENT" = PermissionDenied ]; then
   [ "${BEYOND:-no}" = yes ] || exit 0 # no install at all: silent, as at every other command
   [ -n "$WAYS" ] || exit 0
@@ -1113,7 +1077,7 @@ fi
 RECORD=$("$HERE/../bin/devloop-install-record" "$PROJECT_DIR" 2>&1)
 if [ $? -ne 0 ]; then
   CAUSE=$(printf '%s\n' "$RECORD" | sed -n 's/^cause: //p' | head -1)
-  # the wording approved on 21 October 2026; until then the fallback quoted what the reader printed, the shell's own error with its paths among it
+  # where the reader names no cause, this one says so and quotes nothing of what the reader printed, the shell's own error with its paths among it
   [ -n "$CAUSE" ] || CAUSE="the record could not be read, and its reader gave no cause"
 else
   REF=$(printf '%s\n' "$RECORD" | sed -n 's/^ref: //p' | head -1)
@@ -1125,8 +1089,10 @@ else
   elif [ "${SUDO:-no}" = "yes" ]; then
     CAUSE="it needs sudo, which stays the user's under every answer"
   elif [ -n "${PRIV:-}" ]; then
-    # the wording approved on 13 October 2026, the program named, for every
-    # program of the first kind of the group
+    # the cause names the program, the one word in it that changes, for every
+    # program of the first kind of the group: what runs the command as an
+    # administrator or as another user stays the user's whatever the record
+    # says
     CAUSE="it needs $PRIV, which stays the user's under every answer"
   elif [ "${PIPED:-no}" = "yes" ]; then
     CAUSE="it pipes a script from the network into a shell, which stays the user's under every answer"
@@ -1139,37 +1105,33 @@ else
     # with the command its vendor documents for that, in this hook's own
     # process and on this hook's own PATH, and with the variables before the
     # command that the vendor documents as moving the place handed to that
-    # command, since 12 October 2026 - GOBIN and GOPATH, npm_config_prefix,
-    # PNPM_HOME, GEM_HOME, PYTHONUSERBASE - so that the route answers as it
-    # would for this command, or taken as the place itself where the
-    # variable is the bin directory - BUN_INSTALL_BIN, PIPX_BIN_DIR and
-    # PIPX_GLOBAL_BIN_DIR, UV_TOOL_BIN_DIR - and CARGO_INSTALL_ROOT and
-    # CARGO_HOME read before this hook's own environment: a route not found
-    # here, one that answers nothing, or
-    # one whose answer is no absolute path counts as not read, and not read
-    # is a block. A route the record names by its name opens whatever that
-    # route answers here; any other answer is held against the places the
-    # record names. A path written in the command is taken as written. A
-    # system package manager, a version manager, a make install whose command
-    # names no destination, and anything else cannot be read off the command
-    # and stay blocked, as before.
-    # Since 26 November 2026, part 3a of order (5) of milestone 12: an answer
-    # is read without a carriage return at its end, which a command
+    # command - GOBIN and GOPATH, npm_config_prefix, PNPM_HOME, GEM_HOME,
+    # PYTHONUSERBASE - so that the route answers as it would for this
+    # command, or taken as the place itself where the variable is the bin
+    # directory - BUN_INSTALL_BIN, PIPX_BIN_DIR and PIPX_GLOBAL_BIN_DIR,
+    # UV_TOOL_BIN_DIR - and CARGO_INSTALL_ROOT and CARGO_HOME read before
+    # this hook's own environment: a route not found here, one that answers
+    # nothing, or one whose answer is no absolute path counts as not read,
+    # and not read is a block. A route the record names by its name opens
+    # whatever that route answers here; any other answer is held against the
+    # places the record names. A path written in the command is taken as
+    # written. A system package manager, a version manager, a make install
+    # whose command names no destination, and anything else cannot be read
+    # off the command and stay blocked.
+    # An answer is read without a carriage return at its end, which a command
     # substitution leaves there - gem environment prints its lines with CRLF
-    # under Windows, measured that day - and under Windows in the one form of
-    # norm, so that an answer in the form of Windows, C:\npm\prefix, is an
-    # absolute path there and the folder it names; until that day such an
-    # answer counted as none and the install was blocked under a record that
-    # says yes. And a route whose command names its program with a path is
-    # asked only where that path is the one this hook's PATH finds for the
-    # program, and not at all where the command sets PATH, asked below,
-    # decided by the person on 26 November 2026: this hook runs before Claude
-    # Code has decided on the call, so it starts only what it starts for the
-    # same command without the path, and the program that installs is the one
-    # to answer. Until that day the program this hook's PATH finds was asked
-    # whatever the command wrote, and where two of a kind stand on a machine,
-    # two Homebrews say, it answered for another folder than the one the
-    # command's program writes to.
+    # under Windows, docs/skill-conventions.md, "Environment constraints,
+    # measured", the point "That no run has met a form" - and under Windows
+    # in the one form of norm, so that an answer in the form of Windows,
+    # C:\npm\prefix, is an absolute path there and the folder it names. And a
+    # route whose command names its program with a path is asked only where
+    # that path is the one this hook's PATH finds for the program, and not at
+    # all where the command sets PATH, asked below: this hook runs before
+    # Claude Code has decided on the call, so it starts only what it starts
+    # for the same command without the path, and the program that installs is
+    # the one to answer. Where two of a kind stand on a machine, two
+    # Homebrews say, the one this hook's PATH finds answers for another
+    # folder than the one the command's program writes to.
     OPENED=no
     absolute() { norm "${1%"$CR"}"; case "$NORM" in /*) printf '%s' "$NORM" ;; esac; }
     place() {
@@ -1188,12 +1150,12 @@ $2"; fi
     # the brew the PATH finds answers brew --prefix with the folder of the
     # link, and the python of a virtual environment, a link to the interpreter
     # the PATH finds, answers for that environment and runs its .pth files,
-    # measured on 26 November 2026 with Homebrew 7.0.15 and Python 3.14.7. So
-    # another installation, a link, a relative path and a path at which
-    # nothing stands are asked nothing, and so is every program where the
-    # command sets PATH before it, pathset above. A route asked through
-    # nothing is not read, which is a block, and its cause says that it was
-    # not asked and why
+    # docs/skill-conventions.md, "Environment constraints, measured", the
+    # point "That no run has met a form". So another installation, a link, a
+    # relative path and a path at which nothing stands are asked nothing, and
+    # so is every program where the command sets PATH before it, pathset
+    # above. A route asked through nothing is not read, which is a block, and
+    # its cause says that it was not asked and why
     asked() {
       local L w="" f
       Q="$2"; NOTASKED=""
@@ -1214,9 +1176,8 @@ $2"; fi
     }
     # gobin PROGRAM: the folder go installs into, GOBIN, or bin under the
     # first folder of GOPATH, a list parted by a semicolon under Windows and
-    # by a colon on every other system, as go help gopath says; until 26
-    # November 2026 the list was cut at its first colon on every system,
-    # under Windows the colon of the drive
+    # by a colon on every other system, as go help gopath says, the first
+    # colon under Windows being the drive's
     gobin() {
       local b p
       b=$(absolute "$(env ${ENVS[@]+"${ENVS[@]}"} "$1" env GOBIN 2>/dev/null)"); p=$(env ${ENVS[@]+"${ENVS[@]}"} "$1" env GOPATH 2>/dev/null)
@@ -1237,13 +1198,12 @@ $2"; fi
         ir=$(var CARGO_INSTALL_ROOT); ch=$(var CARGO_HOME)
         [ -n "$ir" ] && { r=$(expand "$ir"); [ -n "$r" ] || { echo UNREAD; return; }; }
         if [ -z "$r" ]; then
-          # The walk ends at the top of any path, since 18 November 2026,
-          # order (3) of milestone 12: a backslash is read as a slash, and
-          # where taking the last part off changes nothing the walk ends, so
-          # that D:/a/proj and D:\a\proj end at D:, the drive's root, read
-          # last, and a path without a slash at itself; until that day it
-          # ended at / alone, which a path in the form of Windows never
-          # reaches, and the loop did not end.
+          # The walk ends at the top of any path: a backslash is read as a
+          # slash, and where taking the last part off changes nothing the
+          # walk ends, so that D:/a/proj and D:\a\proj end at D:, the drive's
+          # root, read last, and a path without a slash at itself; a path in
+          # the form of Windows never reaches /, so that a walk ending at /
+          # alone would not end.
           d="${CWD:-$PROJECT_DIR}"; d="${d//\\//}"
           while [ -n "$d" ]; do
             for f in "$d/.cargo/config.toml" "$d/.cargo/config"; do
@@ -1271,8 +1231,8 @@ $2"; fi
         brew) P=$(absolute "$("$Q" --prefix 2>/dev/null)"); if [ -n "$P" ]; then place brew "$P/bin"; else UNREAD="$UNREAD; brew (brew --prefix did not answer)"; fi ;;
         go) envs GOBIN GOPATH; P=$(gobin "$Q"); if [ -n "$ENVFAIL" ]; then UNREAD="$UNREAD; go (where it puts things is not read off this machine by this guard)"; elif [ -n "$P" ]; then place go "$P"; else UNREAD="$UNREAD; go (go env did not answer)"; fi ;;
         npm)
-          # npm prefix -g is asked with npm_config_logs_max=0, since 31 October 2026: npm writes a debug log under ~/.npm/_logs at every command unless logs-max is 0, measured on 25 October 2026 (F5 and F6 of the roadmap entry of that date on the benches) and again on 31 October 2026, and a guard that only reads writes nothing outside the project
-          # Where a global tool of npm lands: under Windows in the prefix itself, on every other system in bin under it, since 26 November 2026, part 3a of order (5) of milestone 12; measured that day on windows-latest, semver, semver.cmd and semver.ps1 standing in the folder npm prefix -g names and no bin under it; until that day bin under the prefix on every system
+          # npm prefix -g is asked with npm_config_logs_max=0: npm writes a debug log under ~/.npm/_logs at every command unless logs-max is 0, docs/skill-conventions.md, "Environment constraints, measured", the point "npm writes a debug log at every command", and a guard that only reads writes nothing outside the project
+          # Where a global tool of npm lands: under Windows in the prefix itself, on every other system in bin under it; under Windows semver, semver.cmd and semver.ps1 stand in the folder npm prefix -g names and no bin under it, docs/skill-conventions.md, "Environment constraints, measured", the point "That no run has met a form"
           NPMBIN="/bin"; [ -z "$WIN" ] || NPMBIN=""
           PFX="${EXTRA#prefix=}"
           if [ -n "$PFX" ]; then X=$(inside "$PFX" "$ID") ; [ -n "$X" ] || { X=$(expand "$PFX"); if [ -n "$X" ]; then place npm "$X$NPMBIN"; else UNREAD="$UNREAD; npm (where it puts things is not read off this machine by this guard)"; fi; }
@@ -1294,8 +1254,9 @@ $2"; fi
           # PIPX_BIN_DIR and PIPX_GLOBAL_BIN_DIR are the bin directory itself,
           # taken as written: pipx environment answers the value set by the
           # user and not the effective one for the global directory, and
-          # creates the directory a handed-over PIPX_BIN_DIR names, measured
-          # on 12 October 2026 with pipx 1.17.6; with --global and nothing
+          # creates the directory a handed-over PIPX_BIN_DIR names,
+          # docs/skill-conventions.md, "Environment constraints, measured",
+          # the point "That no run has met a form"; with --global and nothing
           # set, the vendor's default /usr/local/bin
           if [ "$EXTRA" = global ]; then M=$(moved PIPX_GLOBAL_BIN_DIR); [ -n "$M" ] || M="/usr/local/bin"; else M=$(moved PIPX_BIN_DIR); fi
           case "$M" in UNREAD) UNREAD="$UNREAD; pipx (where it puts things is not read off this machine by this guard)" ;; INSIDE) ;; ?*) place pipx "$M" ;; *)
@@ -1329,7 +1290,7 @@ $IID$US${EXTRA#bindir=}" ;; # --bindir, taken as written
         ver:*) UNREAD="$UNREAD; ${R#ver:} (a version manager: what it installs lands in its own tree and reaches shell profiles this guard never reads, so it stays the user's under every answer)" ;;
         *) UNREAD="$UNREAD; ${R#unread:} (where it puts things is not read off this machine by this guard)" ;;
       esac
-      # a route asked through nothing gave no folder: its cause is that it was not asked and why, in place of the query that did not answer; a route that asks nothing for this command, its place written in it, is read as before
+      # a route asked through nothing gave no folder: its cause is that it was not asked and why, in place of the query that did not answer; a route that asks nothing for this command, its place written in it, keeps its cause
       [ -z "$NOTASKED" ] || case "$UNREAD" in "$U0; "*' did not answer)') U="${UNREAD#"$U0; "}"; UNREAD="$U0; ${U%% (*} ($NOTASKED)" ;; esac
     done <<< "$ITEMS"
     # pip outside the project: the destination is the scripts directory of
@@ -1355,7 +1316,7 @@ ${W[$i]}" ;; esac; i=$((i + 1)); done
           if has -t --target --prefix --root || [ -n "$(var PIP_TARGET)$(var PIP_PREFIX)$(var PIP_ROOT)" ]; then
             UNREAD="$UNREAD; $T -m pip (--target, --prefix or --root moves the destination, which this guard does not read)"
           else
-            norm "$T"; TP="$NORM" # under Windows the path in the one form of norm, an interpreter named C:/Python/python an absolute path there, since 26 November 2026
+            norm "$T"; TP="$NORM" # under Windows the path in the one form of norm, an interpreter named C:/Python/python an absolute path there
             case "$TP" in # the interpreter: a path, expanded where it opens on ~ or $HOME, or a bare name found on this hook's PATH
               '~/'*) I="$HOME${TP#\~}" ;;
               '$HOME/'*) I="$HOME${TP#\$HOME}" ;;
@@ -1364,7 +1325,7 @@ ${W[$i]}" ;; esac; i=$((i + 1)); done
               */*) I="" ;;
               *) I=$(command -v "$TP" 2>/dev/null) ;;
             esac
-            # the rule of asked() for the interpreter, since 26 November 2026: one written with a path is asked only where that path is the one this hook's PATH finds for its name, and none where the command sets PATH; until that day an interpreter written with an absolute path was asked at that path
+            # the rule of asked() for the interpreter: one written with a path is asked only where that path is the one this hook's PATH finds for its name, and none where the command sets PATH
             NOTASKED=""
             if pathset; then NOTASKED="not asked: the command sets PATH, and which ${TP##*/} that PATH finds is not read by this guard"
             else case "$TP" in */*) f=$(command -v "${TP##*/}" 2>/dev/null); norm "$f"; if [ -n "$f" ] && [ "$I" = "$NORM" ]; then I="$f"; else NOTASKED="not asked: the command writes ${TP##*/} with a path that is not the one this hook's PATH finds for it"; fi ;; esac; fi
@@ -1397,16 +1358,14 @@ $D" ;;
       done <<< "$DESTS"
       DESTS="$NEWDESTS"
     fi
-    # note: the facts of this call for hooks/post-tool-use-install-fact.sh,
-    # since 21 October 2026 - per install the folder it lands in, the
-    # route's answer on this machine or the path written in the command, a
-    # Go bin directory named by go env asked as the WRITES case asks it, a
-    # home directory written as ~, and the command as its words ran without
-    # its redirections - and since 24 October 2026 whether the install stood
-    # alone in its call and the redirections that sent its output away, the
-    # person's decision of that day on point 8, for the fact hook to tell
-    # where the call's exit is the install's, and since the order of that
-    # day on the rest of part A the pipe that read its output; handed to
+    # note: the facts of this call for hooks/post-tool-use-install-fact.sh -
+    # per install the folder it lands in, the route's answer on this machine
+    # or the path written in the command, a Go bin directory named by go env
+    # asked as the WRITES case asks it, a home directory written as ~, and
+    # the command as its words ran without its redirections - and whether the
+    # install stood alone in its call and the redirections that sent its
+    # output away, for the fact hook to tell where the call's exit is the
+    # install's, and the pipe that read its output; handed to
     # bin/devloop-install-note at the one pass under a yes below; a
     # fetch-and-run form names no folder and leaves no fact
     note() {
@@ -1427,11 +1386,10 @@ $D" ;;
     }
     # Every destination is held against the places of the record in one
     # form: under Windows the destination and the place both in the form of
-    # norm, the home directory at the opening of either written ~, since 26
-    # November 2026, part 3a of order (5) of milestone 12, so that a place
-    # the record writes C:\npm\prefix, C:/npm/prefix or /c/npm/prefix names
-    # the folder an installer answers in any of them; on the three other
-    # systems the place stands as the record spells it, as before.
+    # norm, the home directory at the opening of either written ~, so that a
+    # place the record writes C:\npm\prefix, C:/npm/prefix or /c/npm/prefix
+    # names the folder an installer answers in any of them; on the three
+    # other systems the place stands as the record spells it.
     UNNAMED=""
     while IFS= read -r D; do
       [ -n "$D" ] || continue
@@ -1453,7 +1411,7 @@ $D" ;;
     if [ -n "$UNREAD" ]; then
       CAUSE="where it lands cannot be read here${UNREAD}; a place the record does not name stays blocked"
     elif [ -n "$UNNAMED" ]; then
-      # the wording approved on 21 October 2026, the places and the routes as the record names them, "no place" and "no route" where it names none, the second since the order on part 4 of that day
+      # the cause names the folders the command lands in that the record does not name and, beside them, what the record names, the places and the routes as the record names them, "no place" and "no route" where it names none, so that the block shows what the record lacks
       RL=$(printf '%s\n' "$RROUTES" | tr '\n' ' ' | sed 's/ $//'); RL="${RL:+the routes ($RL)}"
       PL=$(printf '%s\n' "$PLACES" | tr '\n' ' ' | sed 's/ $//'); PL="${PL:+the places ($PL)}"
       CAUSE="it lands in$UNNAMED, which the record does not name; the record names ${PL:-no place} and ${RL:-no route}"
@@ -1467,32 +1425,31 @@ $D" ;;
 fi
 
 # Where the command is typed and what releases the run follow the surface
-# and the system, since 20 November 2026, the second part of order (4) of
-# milestone 12, decisions (2), (4), (5), (8), (12) and (14) of the roadmap
-# entry of 20 November 2026 on the handover by surface: bin/devloop-surface is
-# called here, on the path that blocks and hands over, and at no other command
-# this guard reads, and its field handover: decides - terminal, form A with
-# the sentence that has them type their word right after the command, form B
-# in a second terminal window; desktop, form A without that sentence, form B
-# in a terminal, the app's for instance; panel, windows and unknown, form B
-# for every command, in a terminal, that of VS Code for instance, in Git
-# Bash, or in a terminal and nothing more; a line that does not come, or one
-# of another form, is read as unknown. Under form A the run goes on from the
-# first of two signs, the answered output or their word, and says that the
-# command did not install only where the conversation shows that it ran to
-# its end. The message is the wording approved on 29 September 2026 and, for
-# where the command is typed and what releases the run, on 28 October 2026;
-# of it the sentence on where the command is typed and the one on what
+# and the system: bin/devloop-surface is called here, on the path that blocks
+# and hands over, and at no other command this guard reads, and its field
+# handover: decides - terminal, form A with the sentence that has them type
+# their word right after the command, form B in a second terminal window;
+# desktop, form A without that sentence, form B in a terminal, the app's for
+# instance; panel, windows and unknown, form B for every command, in a
+# terminal, that of VS Code for instance, in Git Bash, or in a terminal and
+# nothing more; a line that does not come, or one of another form, is read as
+# unknown. Under form A the run goes on from the first of two signs, the
+# answered output or their word, and says that the command did not install
+# only where the conversation shows that it ran to its end. Their word and
+# the sentence on it are said to them in the wording docs/rationale.md holds
+# under "## `shared/skill-name.md`". The message is a text to the model,
+# which gets it on stderr at exit 2, and no text to a user: it says that the
+# install is blocked and why the record does not open it, and has the run
+# hand the command to the user, whose install it is, and wait for the signal.
+# Of it the sentence on where the command is typed and the one on what
 # releases the run change by the situation, the sentence on a command that
 # did not run to its end comes in under form A, and every other sentence
-# stands word for word. Until that day the message said form A with ! in
-# front and a second terminal window on every surface and every system, the
-# command's output in the conversation the one signal under A.
+# stands word for word in every situation, the cause set above apart.
 HANDOVER=$("$HERE/../bin/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z-]* | system: [a-z]* | handover: \([a-z]*\)$/\1/p') || HANDOVER=""
 ASKS="where it asks something, a password for sudo say, form B, naming what it asks and asking them to say here once it is through; in doubt B."
 EVERY="and not in Claude Code, form B for every command here, the line without a !, naming what it asks where it asks, a password for sudo say, and asking them to say here once it is through."
 RELEASE="What releases you is the first of two signs under A, the command's output once you are given it to answer or their word, and their word under B, never the output alone:"
-# What the run asks for where the command still runs in the background: under terminal their word once more, under desktop, where the handover had them type no word, decision (12), the request to say here once the command is through, point 3 of decision (8); the command is handed over once more where it ran to its end and did not install, was interrupted or stands nowhere, not where it still runs in the background, decision (14)
+# What the run asks for where the command still runs in the background: under terminal their word once more, in the wording docs/rationale.md holds under "## `shared/skill-name.md`", under desktop, where the handover had them type no word, the request to say here once the command is through; the command is handed over once more where it ran to its end and did not install, was interrupted or stands nowhere, not where it still runs in the background
 case "$HANDOVER" in desktop) AGAIN="that they say here once the command is through" ;; *) AGAIN="that they type „fertig“ once more as soon as it is through" ;; esac
 NOTRUN=" Where the first says not found after a command typed under A, say that the command did not install it only where the conversation shows that the command ran to its end, and hand it over once more; else say what you see, each with the tool not there yet - that the command still runs in the background, and $AGAIN, or that it was interrupted before it was through, or that no command and no output stands here, and after either of these two hand it over once more."
 case "$HANDOVER" in
