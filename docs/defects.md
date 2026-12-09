@@ -809,6 +809,13 @@ their section.
 - Fix: none
 - Status: Recorded, not built
 
+### the readings of the programs the command reader knows stand in several places and those of most programs of its tables in no file of the repository, while the conventions name the head of the reader as their place
+- Wrong: the point "A hook reads its input through one program, and the command as the shell runs it." of `docs/skill-conventions.md` says a program joins the wrappers by a reading of its vendor's source "with the release or commit named and the sentence the reading rests on quoted, in the head of `bin/devloop-command-reader`"; the head carries one such reading, hyperfine at v2.0.0; further ones with their release stand in comments of the reader's awk program, sudo 1.9.17p2 and gdb 18.1 among them; the programs of the eight kinds the head lists first stand with their address and their release or commit in the roadmap entry "The command reader: every hook reads its input through one program…" and its addenda; and of the 884 names the tables at the end of the reader's `BEGIN` block add to `ONEWORD` and `TWOWORD`, 736 stand nowhere in that entry, which says that the report of its third addendum holds "every program taken in with the sentence of its vendor, its release or commit and the command and output that show it exists" and that this report is not in the repository, `docs/roadmap-archive-1.md` lines 22205 to 22207 and 22415 to 22418; read off the code, the conventions and the entry
+- Should: every program the reader knows stands with its reading in the repository, the place read, its release or commit and the sentence the reading rests on, at one place the conventions name, and the weekly run of the block "the readings of four groups of programs go stale with new releases and nothing holds each program's read release against the vendor's newest: the programs the reader knows, the installers the install guard and bin/devloop-tool-state read, Playwright, Puppeteer and Cypress, and Claude Code" takes the release it holds against the vendor's newest from there.
+- Found: #284
+- Fix: none
+- Status: Recorded, not built
+
 ## Milestone 13
 
 ### a rule in the run's own memory closes the arming route the skills allow
