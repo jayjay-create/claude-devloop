@@ -916,7 +916,7 @@ BEGIN {
   WANT["tool_input.command"] = 1; WANT["tool_input.file_path"] = 1
   WANT["tool_use_id"] = 1; WANT["tool_response.interrupted"] = 1
   WANT["reason"] = 1
-  # the wrappers read over, one word and two words, each with the options that take a value, read off the vendors as docs/roadmap-archive-1.md names them under the entry on the command reader and its addenda of 13 October 2026
+  # the wrappers read over, one word and two words, each with the options that take a value, read off the vendors; docs/skill-conventions.md, "Environment constraints, measured", the point "A hook reads its input through one program" says where the readings stand
   ONEWORD = " - timeout time nice nohup stdbuf command builtin noglob nocorrect watch setsid ionice flock xargs sudo doas su run0 pkexec env trap exec caffeinate chrt taskset strace valgrind hyperfine unbuffer chronic script arch xcrun sandbox-exec systemd-run nix-shell runuser setpriv gsudo runas login gosu prlimit numactl setarch linux32 linux64 nocache cpulimit ltrace heaptrack gdb lldb rr uclampset winpty firejail ssh-agent lockf apply msgexec kinit sc_usage dtruss dapptrace dappprof procsystime dtrace leaks sg bpftrace ifne lckdo pee mispipe parallel fd tmux screen dtach abduco nq tsp daemon daemonize entr watchexec nodemon reflex chokidar onchange watchman-make when-changed wgo gow chruby-exec envchain godotenv env-cmd cross-env cross-env-shell dotenv npx "
   TWOWORD = " direnv devbox mise rtx nix asdf rbenv pyenv nodenv goenv jenv plenv phpenv luaenv volta fnm pipenv poetry pdm hatch rye conda mamba micromamba pixi bundle pnpm pn yarn uv composer tox rvm proto dotenvx aws-vault op doppler infisical sops chamber teller railway bun launchctl machinectl ktrace perf zellij pueue cargo npm "
   # the one-word programs read by their tables: VALS the options that take a value, SELF the options under which the program runs no command or runs it elsewhere and is the command itself, SELFALWAYS the programs that are the command itself and hand on only the texts of TEXTOPT (a text for a shell) or CHTOPT (a command split at blanks), DDONLY the programs whose command stands behind -- alone, SKIP1 a word of the program itself before the command, JOIN the programs whose command words joined are a text for a shell
@@ -1012,7 +1012,7 @@ BEGIN {
   PRE["npm"] = " --prefix -C --loglevel --workspace -w --package --call -c --userconfig --globalconfig --cache --registry --location -L --script-shell -m --message --_auth --access --allow-directory --allow-file --allow-git --allow-remote --allow-scripts --also --audit-level --auth-type --before --ca --cache-max --cache-min --cafile --cert --cidr --cpu --depth --diff --diff-dst-prefix --diff-src-prefix --diff-unified --editor --expect-result-count --expires --extension-file --fetch-retries --fetch-retry-factor --fetch-retry-maxtimeout --fetch-retry-mintimeout --fetch-timeout --git --global-ignore-file --heading --https-proxy --include --init-author-email --init-author-name --init-author-url --init-license --init-module --init-type --init-version --install-strategy --key --libc --local-address --lockfile-version --logs-dir --logs-max --name --maxsockets --min-release-age --min-release-age-exclude --node-gyp --node-options --noproxy --omit --only --orgs --os --otp --pack-destination --packages --patches-dir --edit-dir --preid --provenance-file --proxy --replace-registry-host --save-prefix --sbom-format --sbom-type --scope --scopes --packages-and-scopes-permission --orgs-permission --password --token-description --searchexclude --searchlimit --searchopts --searchstaleness --shell --tag --tag-version-prefix --to --umask --user-agent --viewer --which "
   SUDOOPTS = " -a --auth-type -C --close-from -c --login-class -D --chdir -g --group -h --host -p --prompt -R --chroot -r --role -T --command-timeout -t --type -U --other-user -u --user "
   MISEOPTS = " -j --jobs --allow-env --allow-net --allow-read --allow-write --secrets "
-  # hyperfine at v2.0.0 of 7 October 2026: -S and -N are flags, --shell takes the shell, --reference and --reference-name are gone, their value no command, and -u, --time-unit and --sort of 1.x stay listed as taking a value, since under 2.0.0 an invocation naming them fails and nothing runs
+  # hyperfine at v2.0.0: -S and -N are flags, --shell takes the shell, --reference and --reference-name are gone, their value no command, and -u, --time-unit and --sort of 1.x stay listed as taking a value, since under 2.0.0 an invocation naming them fails and nothing runs
   HYPEROPTS = " -w --warmup -m --min-runs -M --max-runs -r --runs -s --setup -p --prepare -c --cleanup -C --conclude -n --command-name -L:2 --parameter-list:2 -P:3 --parameter-scan:3 -D --parameter-step-size -u --time-unit --export-asciidoc --export-csv --export-json --export-markdown --export-orgmode --input --output --style --sort --min-benchmarking-time --reference --reference-name --metrics --env --shell "
   HYPERTEXTS = " -s --setup -p --prepare -c --cleanup -C --conclude "
   SCRIPTOPTS = " -E --echo -B --log-io -I --log-in -O --log-out -T --log-timing -m --logging-format -o --output-limit -t "
@@ -1022,7 +1022,7 @@ BEGIN {
   TMUXOPTS["new-pane"] = " -B -c -e -F -l -m -p -R -s -S -t -T -x -X -y -Y "; TMUXOPTS["detach-client"] = " -E -s -t "; TMUXOPTS["new-session"] = " -c -e -f -F -n -s -t -x -y "; TMUXOPTS["new-window"] = " -c -e -F -n -t "; TMUXOPTS["split-window"] = " -B -c -e -F -l -m -p -R -s -S -t -T "; TMUXOPTS["respawn-pane"] = " -c -e -t "; TMUXOPTS["respawn-window"] = " -c -e -t "
   TMUXOPTS["pipe-pane"] = " -t "; TMUXOPTS["run-shell"] = " -c -d -s -t "; TMUXOPTS["if-shell"] = " -t "; TMUXOPTS["display-popup"] = " -b -c -d -e -h -s -S -t -T -w -x -y "; TMUXOPTS["send-keys"] = " -c -N -t "
   TMUXSHELL = " new-session new-window split-window new-pane respawn-pane respawn-window display-popup pipe-pane "
-  # the programs the searches of the third addendum of 13 October 2026 found, by kind, each read off its vendor as docs/roadmap-archive-1.md names it under that addendum
+  # the programs of the tables below, by kind, each read off its vendor; docs/skill-conventions.md, "Environment constraints, measured", the point "A hook reads its input through one program" says where the readings stand
   # kind 1
   VALS["gosu"] = ""; SKIPN["gosu"] = 1
   VALS["su-exec"] = ""; SKIPN["su-exec"] = 1
@@ -2024,22 +2024,22 @@ BEGIN {
   SUBS["watchmedo"] = " shell-command auto-restart "; POST["watchmedo shell-command"] = " -c --command -p --patterns -i --ignore-patterns -w --wait --interval --timeout "; TEXTOPT2["watchmedo shell-command"] = " -c --command "; SELFALWAYS2["watchmedo shell-command"] = 1; POST["watchmedo auto-restart"] = " -d --directory -p --patterns -i --ignore-patterns --interval --signal --kill-after --debounce-interval "
   SUBS["nircmd"] = " exec elevate runas runassystem execmd elevatecmd "; SKIPN2["nircmd exec"] = 1; SKIPN2["nircmd runas"] = 2; SELFALWAYS2["nircmd execmd"] = 1; SELFALWAYS2["nircmd elevatecmd"] = 1; POST["nircmd exec"] = ""
   SUBS["sv"] = " shell "; DD2["sv shell"] = 1
-  # the programs of the list of the order that the searches missed, read off their vendors: ksu of MIT Kerberos, scl of scl-utils, pbrun of BeyondTrust EPM-UL, dzdo of Delinea Server Suite with the options of sudo, which its vendor names it like, devenv shell, lerna exec, yarn workspaces foreach and pm2 start with a text
+  # read off their vendors: ksu of MIT Kerberos, scl of scl-utils, pbrun of BeyondTrust EPM-UL, dzdo of Delinea Server Suite with the options of sudo, which its vendor names it like, devenv shell, lerna exec, yarn workspaces foreach and pm2 start with a text; docs/skill-conventions.md, "Environment constraints, measured", the point "A hook reads its input through one program" says where the readings stand
   ONEWORD = ONEWORD "ksu scl pbrun dzdo "; VALS["pbrun"] = " -d -h -u --solarisproject --testmaster "; SELF["pbrun"] = " -v --version --help "; VALS["dzdo"] = SUDOOPTS
   TWOWORD = TWOWORD "devenv lerna "; SUBS["devenv"] = " shell "; POST["devenv shell"] = ""; SUBS["lerna"] = " exec "; POST["lerna exec"] = " --scope --ignore --since --concurrency --profile-location "
   SUBS["yarn"] = SUBS["yarn"] "workspaces "
   TWOWORD = TWOWORD "uftrace forever "; VALS["uftrace"] = " -A --argument -R --retval -P --patch -U --unpatch -E --event -S --script -W --watch -K --kernel-depth -F --filter -N --notrace -C --caller-filter -T --trigger -D --depth -t --time-filter -Z --size-filter -L --loc-filter -b --buffer -d --data "; SUBS["uftrace"] = " record live "; POST["uftrace record"] = VALS["uftrace"]; POST["uftrace live"] = VALS["uftrace"]; SUBS["forever"] = " start "; POST["forever start"] = VALS["forever"]; EXECOPT2["forever start"] = " -c "; DD2["cset proc"] = 1
-  # found by the first pass of the check for completeness of 14 October 2026, read off their vendors: capsh of libcap, a text behind -- -c for bash; dockerize v0.25.4 with the flags of its main.go; GNU tar 1.35, whose -I, --use-compress-program, --to-command, -F, --info-script and --new-volume-script it runs with /bin/sh -c, src/system.c xexec; fzf --preview, run by the shell; the multi-call coreutils of uutils; run-one and its five forms
+  # read off their vendors: capsh of libcap, a text behind -- -c for bash; dockerize v0.25.4 with the flags of its main.go; GNU tar 1.35, whose -I, --use-compress-program, --to-command, -F, --info-script and --new-volume-script it runs with /bin/sh -c, src/system.c xexec; fzf --preview, run by the shell; the multi-call coreutils of uutils; run-one and its five forms; docs/skill-conventions.md, "Environment constraints, measured", the point "A hook reads its input through one program" says where the readings stand
   ONEWORD = ONEWORD "capsh dockerize tar fzf coreutils run-one run-one-constantly run-one-until-success run-one-until-failure run-this-one keep-one-running "
   VALS["dockerize"] = " -env --env -env-section --env-section -env-header --env-header -template --template -delims --delims -wait --wait -wait-http-header --wait-http-header -cacert --cacert -wait-http-status-code --wait-http-status-code -timeout --timeout -wait-retry-interval --wait-retry-interval -stdout --stdout -stderr --stderr -exit-code --exit-code -wait-list --wait-list "
   VALS["tar"] = " -f --file -C --directory -I --use-compress-program -T --files-from -X --exclude-from --exclude -F --info-script --new-volume-script --to-command -b --blocking-factor -L --tape-length -N --newer --after-date --owner --group --mode --mtime --transform --xform -K --starting-file -V --label --checkpoint-action "; TEXTOPT["tar"] = " -I --use-compress-program --to-command -F --info-script --new-volume-script "; SELFALWAYS["tar"] = 1
   VALS["fzf"] = " --preview --bind -q --query -d --delimiter --height --layout --prompt --header --preview-window -f --filter --with-nth -n --nth --tiebreak --color --pointer --marker --tabstop --history --expect --min-height --margin --padding --border --info --scheme "; TEXTOPT["fzf"] = " --preview "; SELFALWAYS["fzf"] = 1
   VALS["coreutils"] = ""; VALS["run-one"] = ""; VALS["run-one-constantly"] = ""; VALS["run-one-until-success"] = ""; VALS["run-one-until-failure"] = ""; VALS["run-this-one"] = ""; VALS["keep-one-running"] = ""
-  # found by the second pass of the check for completeness of 14 October 2026, read off their vendors: man -P and --pager, a text for sh in the shell script man of macOS 26.6 (eval of the cat tool piped into MANPAGER) and a command with arguments split by shell quoting in man-db 2.13.1; bat --pager of bat v0.26.1, split by shell_words and run with no shell
+  # read off their vendors: man -P and --pager, a text for sh in the shell script man of macOS 26.6 (eval of the cat tool piped into MANPAGER) and a command with arguments split by shell quoting in man-db 2.13.1; bat --pager of bat v0.26.1, split by shell_words and run with no shell; docs/skill-conventions.md, "Environment constraints, measured", the point "A hook reads its input through one program" says where the readings stand
   ONEWORD = ONEWORD "man bat "
   VALS["man"] = " -C --config-file -R --recode -L --locale -m --systems -M --manpath -S -s --sections -e --extension -P --pager -r --prompt -E --encoding -p --preprocessor "; SELFALWAYS["man"] = 1
   VALS["bat"] = " --nonprintable-notation --binary -l --language -H --highlight-line --file-name --diff-context --tabs --wrap --terminal-width --color --italic-text --decorations --paging --pager -m --map-syntax --ignored-suffix --theme --theme-light --theme-dark --squeeze-limit --strip-ansi --style -r --line-range --completion "; CHTOPT["bat"] = " --pager "; SELFALWAYS["bat"] = 1
-  # the second pass of the check for completeness, further: sk of skim v5.7.4, rsync -e of rsync v3.5.1, the remote shell program run on this machine with the host and the remote command behind its words, tcpclient of ucspi-tcp, feh 3.13.1
+  # read off their vendors: sk of skim v5.7.4, rsync -e of rsync v3.5.1, the remote shell program run on this machine with the host and the remote command behind its words, tcpclient of ucspi-tcp, feh 3.13.1; docs/skill-conventions.md, "Environment constraints, measured", the point "A hook reads its input through one program" says where the readings stand
   ONEWORD = ONEWORD "sk rsync tcpclient feh "
   VALS["sk"] = " -t --tiebreak --min-query-length -n --nth --with-nth --hide-nth -d --delimiter --algo --case --scheme -c --cmd --color --skip-to-pattern --disable-pattern --layout --height --min-height --margin -p --prompt --cmd-prompt --selector --multi-selector --tabstop --info --header --header-lines --scrollbar --history --history-size --cmd-history --cmd-history-size --preview --preview-window -q --query --cmd-query --output-format --pre-select-n --pre-select-pat --pre-select-items --pre-select-file -f --filter --shell --log-level --log-file --expect "
   VALS["rsync"] = " --info --debug --stderr -@ --modify-window --confine-root --chmod --max-size --min-size --max-alloc --max-delete -f --filter --exclude --include --exclude-from --include-from --checksum-choice --cc -B --block-size --compare-dest --copy-dest --link-dest --compress-choice --zc --skip-compress --compress-level --zl --compress-threads --zt --partial-dir --log-file --log-file-format --out-format --log-format --bwlimit --backup-dir --suffix --read-batch --write-batch --only-write-batch --files-from --usermap --groupmap --chown --timeout --contimeout --stop-after --time-limit --stop-at -e --rsh --rsync-path -T --temp-dir --iconv --copy-as --address --port --sockopts --password-file --early-input --outbuf -M --remote-option --protocol --checksum-seed --config --dparam "; CHTOPT["rsync"] = " -e --rsh "; SELFALWAYS["rsync"] = 1
@@ -2298,26 +2298,23 @@ function octval(h,   i, v) { v = 0; for (i = 1; i <= length(h); i++) v = v * 8 +
 # as the manual of bash lists them under "ANSI-C Quoting", Edition 5.3 - \a
 # \b \e \E \f \n \r \t \v \\ \' \" \?, \nnn with one to three octal digits,
 # \xHH with one or two hex digits, \uHHHH with one to four and \UHHHHHHHH
-# with one to eight, the Unicode character, and \cx the control character -
-# since 30 October 2026; until then \x went to hex(), which takes the four
-# digits of a JSON \u, so that every $'\xHH' ended the reader with exit 2 and
-# the message meant for the JSON, and the six guards under PreToolUse blocked
-# the call, new defect 2 of the roadmap entry of 29 October 2026 on the run
-# under a no. An octal or \x value is the byte itself, a \u or \U value the
-# character in UTF-8, as bash writes them; a \u or \U above 10FFFF names no
-# Unicode character, and the reader ends with exit 2 naming the escape, so
-# that the guards block a command bash would run: such a command is not one
-# the shell refuses, so it is no parsed: no. A backslash before any other
-# character stays as written, with the backslash, and \x, \u or \U with no
-# digit behind it as well, measured with bash 3.2.57 on macOS on 30 October
-# 2026 - $'\z' is backslash and z, $'\xg' backslash, x and g - as is \c
-# where nothing follows it, which that bash reads as the one backslash. A
-# NUL, from \0, \x00, \u0000 or \c@, ends the text of the $'...' as a C
-# string ends: what follows it up to the closing quote is read over, and the
-# word goes on behind the quote, measured the same day, $'ab\x00cd'ef being
-# abef. \cx is the character of x, upper-cased, with its five low bits, \c?
-# byte 0x1f, as that bash reads it. The ORD table, filled once at the first
-# use, gives the value of a byte.
+# with one to eight, the Unicode character, and \cx the control character. An
+# octal or \x value is the byte itself, a \u or \U value the character in
+# UTF-8, as bash writes them; a \u or \U above 10FFFF names no Unicode
+# character, and the reader ends with exit 2 naming the escape, so that the
+# guards block a command bash would run: such a command is not one the shell
+# refuses, so it is no parsed: no. A backslash before any other character
+# stays as written, with the backslash, and \x, \u or \U with no digit behind
+# it as well - $'\z' is backslash and z, $'\xg' backslash, x and g -, and \c
+# where nothing follows it is the one backslash. A NUL, from \0, \x00, \u0000
+# or \c@, ends the text of the $'...' as a C string ends: what follows it up
+# to the closing quote is read over, and the word goes on behind the quote,
+# $'ab\x00cd'ef being abef. \cx is the character of x, upper-cased, with its
+# five low bits, \c? byte 0x1f. The backslash kept, the \c with nothing
+# behind it, \c? and the NUL are read as bash 3.2.57 reads them:
+# docs/skill-conventions.md, "Environment constraints, measured", the point
+# "bash 3.2.57 keeps a backslash that begins no escape of ANSI-C quoting".
+# The ORD table, filled once at the first use, gives the value of a byte.
 function read_ansi(   w, c, c2, d, v, nul, i) {
   w = ""; nul = 0
   if (!(1 in ORD)) for (i = 1; i < 256; i++) ORD[sprintf("%c", i)] = i
@@ -2417,8 +2414,7 @@ function opt_width(vals, w,   n, k) {
 # skips option words from j on, each with the values it takes; an option
 # listed with a ? behind it takes the next word where that word does not
 # begin with -, one listed with a * every following word up to one that does,
-# the optional and the variadic values of commander, clap and minimist, since
-# the fourth addendum of 14 October 2026
+# the optional and the variadic values of commander, clap and minimist
 function skip_opts(d, j, vals,   w, m) {
   while (j <= NW[d]) {
     w = W[d, j]
@@ -2491,9 +2487,9 @@ function shwords(text, arr,   n, i, c, w, q, inw, L) {
 }
 # the words from a to b joined with one blank
 function joined(d, a, b,   k, t) { t = ""; for (k = a; k <= b; k++) t = t (k > a ? " " : "") W[d, k]; return t }
-# whether a text typed into a terminal ends a line: a newline or a carriage return, or the escapes \n, \r, \012, \015 and ^M the vendors read; back since the fifth addendum of 14 October 2026
+# whether a text typed into a terminal ends a line: a newline or a carriage return, or the escapes \n, \r, \012, \015 and ^M the vendors read
 function ends_line(w) { return w ~ /(\n|\r|\\n|\\r|\\012|\\015|\^M)$/ }
-# the text without that line's end, as the shell of the pane receives it - the vendor reads the escape, the shell never sees it; since the fifth addendum, where 84f1aab handed the escape on and the shell reader read \015 as its own escape
+# the text without that line's end, as the shell of the pane receives it - the vendor reads the escape, the shell never sees it
 function line_end_off(w) { sub(/(\n|\r|\\n|\\r|\\012|\\015|\^M)$/, "", w); return w }
 # whether every letter of a cluster of short options is a flag on the list
 function flags_only(vals, w,   k) { if (w !~ /^-[A-Za-z]+$/) return 0; for (k = 2; k <= length(w); k++) if (optn(vals, "-" substr(w, k, 1)) > 0) return 0; return 1 }
@@ -2612,7 +2608,7 @@ function skip_wrapper(d, i, name,   j, w, cmode, dd, k, m, t, uflag) {
     return NW[d] + 1
   }
   if (name == "login") {
-    # login -f user prog args runs the program as the user on macOS; without -f or a program it is a login. Elsewhere login takes no program: shadow 4.20.3 reads the words behind the user as environment settings, util-linux has no such form - judged itself, since the fourth addendum of 14 October 2026; the install guard stops login under every answer either way
+    # login -f user prog args runs the program as the user on macOS; without -f or a program it is a login. Elsewhere login takes no program: shadow 4.20.3 reads the words behind the user as environment settings, util-linux has no such form - judged itself; the install guard stops login under every answer either way
     if (!MACOS) return -1
     if (!has_optv(d, j, " -f ", " -h ")) return -1
     j = skip_opts(d, j, " -h ")
@@ -2662,7 +2658,7 @@ function skip_wrapper(d, i, name,   j, w, cmode, dd, k, m, t, uflag) {
     return NW[d] + 1
   }
   if (name == "script") {
-    # macOS: no -c and no --, so a -c fails the invocation and nothing runs, judged itself; -p and -T run no command; -t takes a value; the first operand is the file and the words behind it the command as words. util-linux 2.42.4: -c and --command a text for the shell; the words behind -- joined into one text for it; a second operand without -- is "unexpected number of arguments", nothing runs, judged itself; -t takes its file attached only. Read by the system since the fourth addendum of 14 October 2026
+    # macOS: no -c and no --, so a -c fails the invocation and nothing runs, judged itself; -p and -T run no command; -t takes a value; the first operand is the file and the words behind it the command as words. util-linux 2.42.4: -c and --command a text for the shell; the words behind -- joined into one text for it; a second operand without -- is "unexpected number of arguments", nothing runs, judged itself; -t takes its file attached only. Read by the system
     if (has_opt(d, j, " -p ")) return -1
     if (MACOS) {
       if (has_opt(d, j, " -T ") || has_optv(d, j, " -c --command ", SCRIPTOPTS)) return -1
@@ -2769,7 +2765,7 @@ function skip_wrapper(d, i, name,   j, w, cmode, dd, k, m, t, uflag) {
     return j
   }
   if (name == "dotenv") {
-    # three programs of one name, which no system tells apart - dotenv-cli of npm, the Ruby gem and python-dotenv - read as dotenv-cli v11.0.0 since the fourth addendum of 14 October 2026, the reading under which the two others' forms pass where they differ: minimist takes for every option word before -- the next word as its value unless that word begins with -, an attached value behind = or behind a short option's letter, none for --no-name; -p prints a variable and runs nothing; the first positional is the command, run as words
+    # three programs of one name, which no system tells apart - dotenv-cli of npm, the Ruby gem and python-dotenv - read as dotenv-cli v11.0.0, the reading under which the two others' forms pass where they differ: minimist takes for every option word before -- the next word as its value unless that word begins with -, an attached value behind = or behind a short option's letter, none for --no-name; -p prints a variable and runs nothing; the first positional is the command, run as words
     for (k = j; k <= NW[d]; k++) {
       w = W[d, k]
       if (w == "--") return k < NW[d] ? k + 1 : NW[d] + 1
@@ -2815,7 +2811,7 @@ function skip_wrapper(d, i, name,   j, w, cmode, dd, k, m, t, uflag) {
     return NW[d] + 1
   }
   if (name == "when-changed") {
-    # when-changed [-vr1s] FILE COMMAND..., or FILE... -c COMMAND...; one word is a text for the shell, several the command as they stand (subprocess with shell where the list has one item); -h or --help anywhere prints the usage and exits, nothing run (v0.3.0), since the fourth addendum of 14 October 2026
+    # when-changed [-vr1s] FILE COMMAND..., or FILE... -c COMMAND...; one word is a text for the shell, several the command as they stand (subprocess with shell where the list has one item); -h or --help anywhere prints the usage and exits, nothing run (v0.3.0)
     for (k = j; k <= NW[d]; k++) if (W[d, k] == "-h" || W[d, k] == "--help") return -1
     j = skip_opts(d, j, "")
     m = 0
@@ -2858,7 +2854,7 @@ function skip_wrapper(d, i, name,   j, w, cmode, dd, k, m, t, uflag) {
   }
   if (name == "gdb") {
     # gdb 18.1 reads its options with one dash or two: the words behind --args or -args are the inferior and its arguments, which gdb starts through a shell with each argument escaped, so they stay words; with --no-escape-args they are joined unescaped and the shell reads them as a text; without --args gdb is the command itself
-    # --help, --version and --configuration, with one dash or two, print and exit, nothing run (gdb 18.1 main.c), since the fourth addendum of 14 October 2026
+    # --help, --version and --configuration, with one dash or two, print and exit, nothing run (gdb 18.1 main.c)
     for (k = j; k <= NW[d]; k++) { w = W[d, k]; if (w == "--args" || w == "-args") break; if (w ~ /^--?(help|version|configuration)$/) return -1 }
     m = 0
     for (k = j; k <= NW[d]; k++) { w = W[d, k]; if (w == "--no-escape-args" || w == "-no-escape-args") m = 1; if (w == "--args" || w == "-args") { if (m && k < NW[d]) { add_st(d, joined(d, k + 1, NW[d])); return NW[d] + 1 } return k + 1 } }
@@ -2871,7 +2867,7 @@ function skip_wrapper(d, i, name,   j, w, cmode, dd, k, m, t, uflag) {
     return skip_opts(d, j, VALS["lldb"])
   }
   if (name == "rr") {
-    # rr [record] [options] exe args: record is the one subcommand that runs a program; without a subcommand rr 5.9.0 replays where the first word is a directory and records otherwise, which the line cannot tell: judged itself, since the fourth addendum of 14 October 2026; the other subcommands replay or read a trace
+    # rr [record] [options] exe args: record is the one subcommand that runs a program; without a subcommand rr 5.9.0 replays where the first word is a directory and records otherwise, which the line cannot tell: judged itself; the other subcommands replay or read a trace
     j = skip_opts(d, j, VALS["rr"])
     if (j <= NW[d] && W[d, j] == "record") return skip_opts(d, j + 1, VALS["rr"])
     return -1
@@ -2880,7 +2876,7 @@ function skip_wrapper(d, i, name,   j, w, cmode, dd, k, m, t, uflag) {
     # GNU parallel and moreutils parallel: the command words up to ::: :::: :::+ ::::+ joined are a text the shell runs, the words behind the separator its arguments; with no command words, or behind a -- directly after the options, every argument is a text of its own
     for (k = j; k <= NW[d]; k++) { w = W[d, k]; if (w == "--" || w !~ /^-/) break; m = w; sub(/=.*/, "", m); if (index(" --limit --compress-program --use-compress-program --compressprogram --usecompressprogram --decompress-program --use-decompress-program --decompressprogram --usedecompressprogram ", " " m " ") > 0) { t = (index(w, "=") > 0) ? substr(w, index(w, "=") + 1) : (k < NW[d] ? W[d, k + 1] : ""); if (t != "" && t !~ /^(io|load|mem)( |$)/) add_st(d, t) } k += opt_width(VALS[name], w) }
     v = VALS[name]; for (k = j; k <= NW[d]; k++) { w = W[d, k]; if (w == "--" || w !~ /^-/) break; if (w == "-l" && !(k < NW[d] && W[d, k + 1] ~ /^[0-9.]+$/)) { sub(/ -l /, " ", v); break } k += opt_width(v, w) }
-    # --help, -h, --version, -V and --dry-run run nothing (GNU parallel 20260922), since the fourth addendum of 14 October 2026; and the words behind a -- that follows command words are the data of moreutils parallel, not read, by the same addendum
+    # --help, -h, --version, -V and --dry-run run nothing (GNU parallel 20260922); and the words behind a -- that follows command words are the data of moreutils parallel, not read
     if (has_optv(d, j, " --help -h --version -V --dry-run ", v)) return -1
     cmode = has_optv(d, j, " -q --quote ", v)
     j = skip_opts(d, j, v)
@@ -2930,7 +2926,7 @@ function skip_wrapper(d, i, name,   j, w, cmode, dd, k, m, t, uflag) {
     return NW[d] + 1
   }
   if (name == "kinit") {
-    # kinit [options] [principal [command]]: on macOS, Heimdal, the command behind the principal; elsewhere MIT kinit, which runs no command and refuses extra operands, judged itself, since the fourth addendum of 14 October 2026
+    # kinit [options] [principal [command]]: on macOS, Heimdal, the command behind the principal; elsewhere MIT kinit, which runs no command and refuses extra operands, judged itself
     if (!MACOS) return -1
     j = skip_opts(d, j, VALS["kinit"])
     if (j <= NW[d]) j++
@@ -3048,10 +3044,10 @@ function skip_wrapper(d, i, name,   j, w, cmode, dd, k, m, t, uflag) {
     if (j <= NW[d]) add_st(d, joined(d, j, NW[d]))
     return NW[d] + 1
   }
-  # onchange v7.1.0: a -- as its very first argument leaves it no command, index 0 being false in its getArgs, nothing run, since the fourth addendum of 14 October 2026
+  # onchange v7.1.0: a -- as its very first argument leaves it no command, index 0 being false in its getArgs, nothing run
   if (name == "onchange" && j <= NW[d] && W[d, j] == "--") return -1
   if (name == "man") {
-    # man is the command itself; -P and --pager: on macOS /usr/bin/man is a shell script that evals the value, a text for sh; man-db 2.13.1 splits the value with shell quoting into words and runs no pipe, "It may not use pipes to connect multiple commands", so elsewhere the words judged at the first, since the fourth addendum of 14 October 2026
+    # man is the command itself; -P and --pager: on macOS /usr/bin/man is a shell script that evals the value, a text for sh; man-db 2.13.1 splits the value with shell quoting into words and runs no pipe, "It may not use pipes to connect multiple commands", so elsewhere the words judged at the first
     for (k = j; k <= NW[d]; k++) {
       w = W[d, k]; m = w; sub(/=.*/, "", m)
       if (m == "-P" || m == "--pager") { if (m != w) t = substr(w, length(m) + 2); else if (k < NW[d]) { t = W[d, k + 1]; k++ } else continue; if (MACOS) add_st(d, t); else add_chw(d, t); continue }
@@ -3060,7 +3056,7 @@ function skip_wrapper(d, i, name,   j, w, cmode, dd, k, m, t, uflag) {
     return -1
   }
   if (name == "msgexec") {
-    # msgexec 1.0: -h, -V and the built-in command 0 run no program, since the fourth addendum of 14 October 2026
+    # msgexec 1.0: -h, -V and the built-in command 0 run no program
     if (has_optv(d, j, SELF["msgexec"], VALS["msgexec"])) return -1
     j = skip_opts(d, j, VALS["msgexec"])
     if (j <= NW[d] && W[d, j] == "0") return -1
@@ -3108,7 +3104,7 @@ function tmux_read(d, j,   w, k, c, a, n, t, got, m) {
     else if (c == "run-shell" && n > 0 && !has_tmux_flag(d, j, a, "C")) { add_st(d, W[d, a]); got = 1 }
     else if (c == "if-shell" && n > 0 && !has_tmux_flag(d, j, a, "F")) { add_st(d, W[d, a]); got = 1 }
     else if (c == "detach-client") { for (m = j; m < a; m++) if (W[d, m] == "-E" && m + 1 < a) { add_st(d, W[d, m + 1]); got = 1 } }
-    # send-keys: the words up to Enter, C-m or KPEnter joined are a text typed into the shell of the pane - read again since the fifth addendum of 14 October 2026, by the person's decision of that day: in the ordinary case a shell receives it, so it is no doubt; without the key nothing runs and nothing is read
+    # send-keys: the words up to Enter, C-m or KPEnter joined are a text typed into the shell of the pane, read as shell text: in the ordinary case a shell receives it, so it is no doubt; without the key nothing runs and nothing is read
     else if (c == "send-keys" && n > 0) { t = ""; for (m = a; m < k; m++) { w = W[d, m]; if (w == "Enter" || w == "C-m" || w == "KPEnter") break; t = t (t == "" ? "" : " ") w } if (m < k && t != "") { add_st(d, t); got = 1 } }
     j = k
   }
@@ -3131,7 +3127,7 @@ function screen_read(d, j,   w, k, c, xmode) {
   if (!xmode) return j <= NW[d] ? j : NW[d] + 1
   if (j > NW[d]) return NW[d] + 1
   c = W[d, j]
-  # stuff with a text that ends a line is typed into the shell of the window - read again since the fifth addendum of 14 October 2026, by the person's decision of that day, as send-keys is; a text without a line's end runs nothing, screen judged itself
+  # stuff with a text that ends a line is typed into the shell of the window - read, as send-keys is; a text without a line's end runs nothing, screen judged itself
   if (c == "stuff") { if (j < NW[d] && ends_line(W[d, j + 1])) { add_st(d, line_end_off(W[d, j + 1])); return NW[d] + 1 } return -1 }
   if (c == "exec" || c ~ /^!/) {
     k = j + 1
@@ -3248,7 +3244,7 @@ function skip_two(d, i, name,   j, sc, w, k, text, key, m) {
     # zellij action new-pane and new-tab: the command behind --; write-chars: a text that ends a line is typed into the shell of the pane
     w = (j <= NW[d]) ? W[d, j] : ""
     if (w == "new-pane" || w == "new-tab") return behind_dd(d, j + 1)
-    # write-chars and paste with a text that ends a line type it into the shell of the pane, -p and --pane-id read over - read again since the fifth addendum of 14 October 2026, by the person's decision of that day, as send-keys is; without a line's end nothing runs, zellij judged itself
+    # write-chars and paste with a text that ends a line type it into the shell of the pane, -p and --pane-id read over - read, as send-keys is; without a line's end nothing runs, zellij judged itself
     if (w == "write-chars" || w == "paste") { k = skip_opts(d, j + 1, " -p --pane-id "); if (k <= NW[d] && ends_line(W[d, k])) { add_st(d, line_end_off(W[d, k])); return NW[d] + 1 } return -1 }
     return -1
   }
@@ -3655,7 +3651,7 @@ function childwords(d, parent, text,   n, parts, k) {
   PARENT[d + 1] = parent; REL[d + 1] = "exec"
   judge(d + 1, 0, 1)
 }
-# the subcommands of git that run a command, since 13 October 2026: rebase -x and --exec, submodule foreach, the filters of filter-branch and difftool -x and --extcmd without -d hand a text to a shell, under -d one program word with two directories, not read, as rg --pre is not, since the third addendum of that day; bisect run hands its words on as a line of their own
+# the subcommands of git that run a command: rebase -x and --exec, submodule foreach, the filters of filter-branch and difftool -x and --extcmd without -d hand a text to a shell, under -d one program word with two directories, not read, as rg --pre is not; bisect run hands its words on as a line of their own
 function git_read(d, id,   c, k, w, m, gc) {
   c = 0
   for (k = FIRSTW[d] + 1; k <= NW[d]; k++) {

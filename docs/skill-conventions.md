@@ -1225,10 +1225,12 @@ A step of the job `stock-take` in `.github/workflows/stock-take.yml`, the check
 History written without a date — "until then", an entry named by its subject, a
 run described — it does not see; that half is held by reading, under the third
 rule of "A field is not an answer to a question it was not asked" for every
-change. The comments of the hooks under `hooks/` carry no date and no history
-either: a comment says what the code does and why, names an approved wording by
-the place where `docs/rationale.md` holds it, and names a measurement by its
-point under "Environment constraints, measured" in this file. A date that
+change. The comments of the hooks under `hooks/` and of
+`bin/devloop-command-reader`, the whole file with its head, its self-test and
+its awk program, carry no date and no history either: a comment says what the
+code does and why, names an approved wording by the place where
+`docs/rationale.md` holds it, and names a measurement by its point under
+"Environment constraints, measured" in this file. A date that
 belongs to what the code does is no history and stays, such as the day in
 `hooks/pre-tool-use-identity-guard.sh` that decides whether the run adds the
 note for an old account. The approved wording of a text a hook has the run give
@@ -3290,6 +3292,29 @@ backslashes of a replacement as one, as the awk page of POSIX.1-2024 says under
 manual under "Gory details". So the self-test's encoder of a command into the
 JSON of a hook doubles a backslash with the matched text, `gsub(/\\/, "&&")`,
 which every awk reads alike.
+
+**bash 3.2.57 keeps a backslash that begins no escape of ANSI-C quoting, and a
+NUL ends the text between the quotes of a `$'…'`.** Fetched on 30 October 2026,
+the roadmap entry "The ! after a no taken up in the session, point 7 read by
+the subagent.": the GNU Bash Reference Manual, Edition 5.3, last updated 18 May
+2025, for bash 5.3, section 3.1.2.4 "ANSI-C Quoting",
+`gnu.org/software/bash/manual/html_node/ANSI_002dC-Quoting.html`, lists `\a`
+alert, `\b` backspace, `\e` and `\E` an escape character, `\f` form feed, `\n`
+newline, `\r` carriage return, `\t` horizontal tab, `\v` vertical tab, `\\`
+backslash, `\'` single quote, `\"` double quote, `\?` question mark, `\nnn` the
+eight-bit character whose value is the octal value nnn, one to three octal
+digits, `\xHH` the eight-bit character whose value is the hexadecimal value HH,
+one or two hex digits, `\uHHHH` the Unicode character whose value is HHHH, one
+to four hex digits, `\UHHHHHHHH` the same with one to eight, and `\cx` a
+control-x character, and says "The expanded result is single-quoted, as if the
+dollar sign had not been present." Measured beside it with `/bin/bash` 3.2.57
+on a Mac, the one bash there: a backslash before any other character stays with
+it, `\c` where nothing follows is the one backslash, `\c?` is byte 0x1f, a NUL
+ends the text between the quotes and the word goes on behind them; and that
+bash keeps `\u` with fewer than four digits and `\U` as written, which the
+manual decodes. The reader follows the manual, which reads a word as more than
+that bash runs, never as less, so that a guard blocks where it need not and
+never passes what that bash would run as an install.
 
 ## Who may invoke a skill
 
