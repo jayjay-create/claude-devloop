@@ -10,9 +10,9 @@ MAX=3
 
 [ -f "$CHECKS" ] || exit 0
 RUNNER=$(grep -m1 '^runner:' "$CHECKS" | sed 's/^runner:[[:space:]]*//')
-# A carriage return at the line's end is taken off, since 17 November 2026,
-# order (2) of milestone 12: where git checked the table out with CRLF, or
-# it was committed so, the runner's last word carried it and no check ran.
+# A carriage return at the line's end is taken off: where git checked the
+# table out with CRLF, or it was committed so, the runner's last word would
+# carry it and no check would run.
 RUNNER="${RUNNER%$'\r'}"
 [ -n "$RUNNER" ] || exit 0
 
@@ -28,10 +28,9 @@ while IFS='|' read -r _ class _ target _ _ blocking status _; do
   OUT=$(cd "$PROJECT_DIR" && $RUNNER "$target" 2>&1); RC=$?
   if [ "$RC" -ne 0 ]; then
     # A tool of the chain not found on the search path the chain runs under,
-    # read through bin/devloop-missing-tool since 21 October 2026: the check
-    # did not run and found nothing, the tool is named, and what closes it
-    # belongs in the repository - the should of the roadmap entry of 30
-    # September 2026 on devloop-test-s.
+    # read through bin/devloop-missing-tool: the check did not run and found
+    # nothing, the tool is named, and what closes it belongs in the
+    # repository.
     if MISSING=$(printf '%s\n' "$OUT" | "$HERE/../bin/devloop-missing-tool" "$RC"); then
       OUT="This check did not run and found nothing: $MISSING is not found on the search path the chain runs under. What closes that belongs in the repository and not in this session - the directory of $MISSING on the PATH the runner uses, or the target calling $MISSING by the path the installer wrote to - so that the next shell and the next person meet it; docs/agents/environment.md says where it stands. The output:
 $OUT"
@@ -59,15 +58,14 @@ if [ "$COUNT" -gt "$MAX" ]; then
 fi
 
 if [ "$COUNT" -eq "$MAX" ]; then
-  # Where a command is typed follows the surface and the system, since 20
-  # November 2026, the second part of order (4) of milestone 12, decisions
-  # (2), (4), (5), (8) and (12) of the roadmap entry of 20 November 2026 on
-  # the handover by surface: bin/devloop-surface is called here, at the last
-  # attempt, where the message hands over, and on no other path of this hook,
-  # and its field handover: decides; a line that does not come, or one of
-  # another form, is read as unknown. Until that day the message named
-  # Claude Code with ! in front and a second terminal window on every surface
-  # and every system.
+  # Where a command is typed follows the surface and the system:
+  # bin/devloop-surface is called here, at the last attempt, where the message
+  # hands over, and on no other path of this hook, and its field handover:
+  # decides; a line that does not come, or one of another form, is read as
+  # unknown. The sentence that has them type their word and the request to say
+  # here, the run says to the user in the wording docs/rationale.md holds
+  # under "## `shared/skill-name.md`", the points "Form A, typed in Claude
+  # Code with" and "Form B, typed in a terminal and not in Claude Code".
   HANDOVER=$("$HERE/../bin/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z-]* | system: [a-z]* | handover: \([a-z]*\)$/\1/p') || HANDOVER=""
   ELSE="the line without a !, with what it asks named and the request to say here once it is through"
   case "$HANDOVER" in

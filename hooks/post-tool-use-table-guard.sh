@@ -7,13 +7,13 @@ cd "$PROJECT_DIR" 2>/dev/null || exit 0
 [ -d "docs/agents" ] || exit 0
 
 # The input is read through bin/devloop-command-reader, which decodes the
-# JSON, since 12 October 2026; every hook reads it so, and a check in
+# JSON; every hook reads it so, and a check in
 # .github/workflows/stock-take.yml holds them to that. Only a write to the
 # check table is read, and the table is read as it stands after that write:
 # PostToolUse runs once the tool has run, so this reports and cannot refuse.
 # What refuses is hooks/pre-tool-use-table-guard.sh, at the commit. The path
-# is held against the table by the file it names, not by its spelling, so
-# that a path through a symbolic link is the same table.
+# is held against the table by the file it names, not by its spelling, so that
+# a path through a symbolic link is the same table.
 INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
 FILE=$(printf '%s\n' "$INPUT" | sed -n 's/^file: //p' | head -1)
 [ -n "$FILE" ] || exit 0

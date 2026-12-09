@@ -7,22 +7,21 @@ cd "$PROJECT_DIR" 2>/dev/null || exit 0
 [ -d "docs/agents" ] || exit 0
 
 # The input is read through bin/devloop-command-reader, which decodes the
-# JSON and takes the command apart as the shell runs it, since 12 October
-# 2026; every hook reads it so, and a check in .github/workflows/stock-take.yml
-# holds them to that. hooks.json starts this on every Bash call since 13
-# October 2026, with no if field, since the vendor calls that filter
-# best-effort and it looks behind no sh -c and no runner; the command is
-# read here, in every form the reader takes apart. On every branch:
-# a cell in no allowed form is wrong wherever it is committed. What is read
-# is the table in the working tree at this moment, before the command runs:
-# a command that writes the table and commits in one go is read before its
-# write, so that one commit goes through and the next is refused. git commit
-# is read as the words of any command the shell runs, behind the wrappers:
-# git, then git's own options, read over since 6 October 2026 as the branch
-# guard reads them - -C <path> and -c <name>=<value>, with or without a
-# space, the six that take a value of their own, any other --option, and -p
-# and -P - then commit. git commit inside a quoted text is a word of its
-# command and no command.
+# JSON and takes the command apart as the shell runs it; every hook reads it
+# so, and a check in .github/workflows/stock-take.yml holds them to that.
+# hooks.json starts this on every Bash call, with no if field, since the
+# vendor calls that filter best-effort and it looks behind no sh -c and no
+# runner; the command is read here, in every form the reader takes apart. On
+# every branch: a cell in no allowed form is wrong wherever it is committed.
+# What is read is the table in the working tree at this moment, before the
+# command runs: a command that writes the table and commits in one go is read
+# before its write, so that one commit goes through and the next is refused.
+# git commit is read as the words of any command the shell runs, behind the
+# wrappers: git, then git's own options, read over as the branch guard reads
+# them - -C <path> and -c <name>=<value>, with or without a space, the six
+# that take a value of their own, any other --option, and -p and -P - then
+# commit. git commit inside a quoted text is a word of its command and no
+# command.
 INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
 TOOL=$(printf '%s\n' "$INPUT" | sed -n 's/^tool: //p' | head -1)
 [ "$TOOL" = "Bash" ] || exit 0

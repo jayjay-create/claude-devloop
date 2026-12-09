@@ -2,22 +2,23 @@
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 
-# The guard on the PowerShell tool, since 18 November 2026, decided by the
-# person that day, order (3) of milestone 12 in docs/plan.md: where devloop
-# is set up, docs/agents/ standing as for every other guard, every call of
-# the PowerShell tool is turned down on every system, and the message has
-# the model run the same command unchanged with the Bash tool, where the six
-# guards on commands read it as they read every Bash call. On Windows with
-# Git Bash the PowerShell tool is on by default for claude.ai and Console
-# accounts and Claude treats PowerShell as the primary shell, and a hook on
-# the matcher Bash never fires for that tool, the vendor's tools reference
-# under "PowerShell tool" and the hooks reference under the PowerShell input
-# of PreToolUse, read raw that day. Not chosen: the six guards taught to read
-# PowerShell, each guard then standing twice; and the tool switched off in
-# the project's settings. The refusal is no block: shared/command-does-not-
-# answer.md says it is answered by the same command through the Bash tool,
-# and neither said nor filed. Registered under PreToolUse with the matcher
-# PowerShell alone, so every input it is given is a call of that tool.
+# The guard on the PowerShell tool: where devloop is set up, docs/agents/
+# standing as for every other guard, every call of the PowerShell tool is
+# turned down on every system, and the message has the model run the same
+# command unchanged with the Bash tool, where the six guards on commands read
+# it as they read every Bash call. On Windows with Git Bash the PowerShell
+# tool is on by default for claude.ai and Console accounts and Claude treats
+# PowerShell as the primary shell, and a hook on the matcher Bash never fires
+# for that tool, the vendor's tools reference under "PowerShell tool" and the
+# hooks reference under the PowerShell input of PreToolUse:
+# docs/skill-conventions.md, "Environment constraints, measured", the point
+# "On Windows with Git Bash the PowerShell tool is on by default". Not chosen:
+# the six guards taught to read PowerShell, each guard then standing twice;
+# and the tool switched off in the project's settings. The refusal is no
+# block: shared/command-does-not-answer.md says it is answered by the same
+# command through the Bash tool, and neither said nor filed. Registered under
+# PreToolUse with the matcher PowerShell alone, so every input it is given is
+# a call of that tool.
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 [ -d "$PROJECT_DIR/docs/agents" ] || exit 0
 

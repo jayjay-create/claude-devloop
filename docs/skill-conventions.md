@@ -720,8 +720,10 @@ plugin, brings the text a skill …" carries the table.
 **Where it does not apply, the run says so.** Nothing in a hook's input names
 the style in effect; the transcript at `transcript_path` does, in the
 attachment of type `output_style_instructions` written with the first prompt
-and again when a session is resumed, measured under 2.1.299 and 2.1.300 and
-documented on no page. `hooks/post-tool-use-output-style.sh`, on `PostToolUse`
+and again when a session is resumed; the measurement stands in the point "The
+transcript names the output style in effect, and no field of a hook's input
+does." under "Environment constraints, measured".
+`hooks/post-tool-use-output-style.sh`, on `PostToolUse`
 and on `PostToolUseFailure` without a matcher — the first fires only after a
 tool call that succeeded, and the first call of a session can fail — reads it
 once a skill of devloop stands in the transcript, typed or called, and where
@@ -1223,7 +1225,15 @@ A step of the job `stock-take` in `.github/workflows/stock-take.yml`, the check
 History written without a date — "until then", an entry named by its subject, a
 run described — it does not see; that half is held by reading, under the third
 rule of "A field is not an answer to a question it was not asked" for every
-change.
+change. The comments of the hooks under `hooks/` carry no date and no history
+either: a comment says what the code does and why, names an approved wording by
+the place where `docs/rationale.md` holds it, and names a measurement by its
+point under "Environment constraints, measured" in this file. A date that
+belongs to what the code does is no history and stays, such as the day in
+`hooks/pre-tool-use-identity-guard.sh` that decides whether the run adds the
+note for an old account. The approved wording of a text a hook has the run give
+a user stands in `docs/rationale.md` under the hook's file. No step and no check
+reads the dates in these comments; they are held by reading.
 
 **The person approves a text to a user before the build, and no text to
 Claude.** Before a build the person approves only a text from which an action
@@ -2083,7 +2093,13 @@ goes, the head of that program says, and `bin/devloop-command-reader` prints
 `tool_use_id` and `interrupted` for it. `PostToolUse` fires only after a call
 that succeeded, measured on 21 October 2026 under Claude Code 2.1.305: a
 command that exits other than 0 reaches `PostToolUseFailure`, where the hook is
-registered too. The call's exit counts as the install's only where the install
+registered too.
+The input of that event carried `"error":"Exit code 1"` for the call `false`,
+and the vendor's hooks reference, read the same day, says of it "For Bash and
+PowerShell, a command that ran and exited produces a first line `Exit code N`";
+the roadmap entry "Milestone 3, part 4, built as the person decided on 20 and 21
+October 2026…".
+The call's exit counts as the install's only where the install
 stood alone in its call, the one command at the top level of the call and no
 command reading its output: behind `| tail`, before `; echo ok` or before `||
 true` the call ends with 0 in bash and in zsh whether the install went through
@@ -2603,7 +2619,17 @@ too, keeps the rule unchanged.
 There is an `initialUserMessage` field for seeding a turn, and an Anthropic bug
 (#16538), closed unfixed on 11 May 2026, where
 `hookSpecificOutput.additionalContext` from a *plugin* hook does not reach
-Claude while the same hook in user settings does. Plain stdout works. Measured
+Claude while the same hook in user settings does. Plain stdout works.
+The vendor's hooks reference, read on 28 October 2026, the roadmap entry "Every
+subagent gets the install record, the build reads its tools first.": a hook on
+`SubagentStart` "runs when Claude spawns a subagent with the Agent tool, when
+Claude resumes a subagent, and each time an in-process agent team teammate
+handles a new message"; its input carries `agent_id` and `agent_type` beside the
+common fields; and "SubagentStart hooks can't block subagent creation, but they
+can inject context into the subagent", `additionalContext` being a "string added
+to the subagent's context at the start of its conversation, before its first
+prompt".
+Measured
 on 28 October 2026 under Claude Code 2.1.312 on a Mac, for `SubagentStart`,
 which the bug's thread does not name: `additionalContext` of
 `hooks/subagent-start-install.sh`, loaded as a plugin with `--plugin-dir`,
@@ -2861,7 +2887,15 @@ entry: wherever the tool is enabled, Claude routes shell commands through it,
 and where Git Bash is not installed the Bash tool is not registered at all, "A
 hook that matches only `Bash` never fires there". The reference says the last
 for Windows without Git Bash; with Git Bash it follows, since a command Claude
-routes through the PowerShell tool is no call of the Bash tool. So a command
+routes through the PowerShell tool is no call of the Bash tool.
+Both pages read raw again on 18 November 2026, Claude Code 2.1.327 on the Mac,
+the roadmap entry "A guard turns down the PowerShell tool, every skill declares
+shell bash": under "PowerShell tool", "**Windows with Git Bash installed**: the
+tool is on by default for claude.ai and Console accounts" and "The Bash tool
+remains available for POSIX scripts when Git Bash is installed"; under the
+PowerShell input of PreToolUse, "The fields match the Bash tool, with the
+command string in `command`", the matcher read against `tool_name`.
+So a command
 sent there would pass none of the six guards of devloop on commands, which the
 roadmap entry "A guard turns down the PowerShell tool, every skill declares
 shell bash" decided on.
@@ -3157,6 +3191,33 @@ home. Neither entry names the version of npm. So
 `hooks/pre-tool-use-install-guard.sh` asks `npm prefix -g` with
 `npm_config_logs_max=0` and `bin/devloop-tool-state` exports it: a program that
 only reads writes nothing outside the project.
+
+**git reads the identity of a commit off six keys, in any mixture of upper and
+lower case, and off `EMAIL` where `user.email` is not set.** Measured on 9
+October 2026 with git 2.50.1, Apple Git-155, in a scratch repository with
+`GIT_CONFIG_GLOBAL` on a throwaway file, the roadmap entry "Step 8 of
+`setup-checks`: a reading before the question, the question field by field…":
+`author.name`, `author.email`, `committer.name` and `committer.email`
+given with `-c` overwrite `user.name` and `user.email` in the commit; without
+`user.email` git takes `EMAIL`; `User.Email` reads as `user.email`; `git commit
+-c HEAD` takes the message and the author of `HEAD`, the committer from the
+configuration; and without `user.email` and `EMAIL` git does not refuse but
+guesses an address from the machine's name, with a warning. So
+`hooks/pre-tool-use-identity-guard.sh` reads the six keys in any mixture of
+upper and lower case, and `EMAIL` in a command that calls git.
+
+**The transcript names the output style in effect, and no field of a hook's
+input does.** Measured on 15 October 2026 on a Mac under Claude Code 2.1.299 and
+2.1.300, the roadmap entry "The output style of devloop, forced for the plugin,
+brings the text a skill …": the hooks reference,
+searched for `output_style` and `outputStyle`, gave no hit; the transcript at
+`transcript_path` carries a record of type `attachment` whose `attachment.type`
+is `output_style_instructions` and whose `attachment.style.name` is the style's
+name, `<plugin>:<style>` for a plugin's and `Concise` for the person's own,
+written with the first prompt of a session before the assistant's record and
+again at a resume, and absent where no style applies. No page of the vendor
+documents the shape of that record. So `hooks/post-tool-use-output-style.sh`
+reads the last such record of the transcript for the style of the session.
 
 ## Who may invoke a skill
 

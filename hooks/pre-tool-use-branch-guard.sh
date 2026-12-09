@@ -21,21 +21,20 @@ fi
 [ "$BRANCH" = "$DEFAULT" ] || exit 0
 
 # The input is read through bin/devloop-command-reader, which decodes the
-# JSON and takes the command apart as the shell runs it, since 12 October
-# 2026; every hook reads it so, and a check in .github/workflows/stock-take.yml
-# holds them to that.
+# JSON and takes the command apart as the shell runs it; every hook reads it
+# so, and a check in .github/workflows/stock-take.yml holds them to that.
 INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
 TOOL=$(printf '%s\n' "$INPUT" | sed -n 's/^tool: //p' | head -1)
 
 # The index of git's command among the words W, from the index of git; 1 on
 # the exit where none stands. Between git and its command may stand git's own
-# options, and since 6 October 2026 they are read over: -C <path> and -c
-# <name>=<value>, with or without a space; the six that take a value of
-# their own, --git-dir, --work-tree, --namespace, --super-prefix,
-# --config-env and --exec-path; any other --option, with or without =value;
-# and -p and -P. A word that is no option is git's command, as log is in git
-# log --grep commit, so commit and push are read only as git's command. Until
-# then git -C <directory> commit passed unseen, measured 5 October 2026.
+# options, and they are read over: -C <path> and -c <name>=<value>, with or
+# without a space; the six that take a value of their own, --git-dir,
+# --work-tree, --namespace, --super-prefix, --config-env and --exec-path; any
+# other --option, with or without =value; and -p and -P. A word that is no
+# option is git's command, as log is in git log --grep commit, so commit and
+# push are read only as git's command. Read otherwise, git -C <directory>
+# commit would pass unseen.
 git_command() {
   local j="$1" w
   while :; do
@@ -62,15 +61,15 @@ case "$TOOL" in
     # are a word of their command and no command. Standing on the default
     # branch is still the precondition: this file exits 0 above whenever the
     # current branch is not the default one, so a push from a task branch is
-    # never read at all — git push origin main from a task branch goes through,
-    # measured 9 September 2026. Once it is looking, what decides is no longer
-    # where the run stands but what the push moves. A push is read for its
-    # destination: the refspecs after the remote, taken as the part behind the
-    # last colon with a leading + and refs/heads/ stripped. A destination that
-    # is demonstrably another branch goes through, deletions included. No
-    # readable destination means the current branch — which here is the
-    # default one — so it blocks. Every git push in the command is read, so one
-    # blocking segment blocks the whole call.
+    # never read at all — git push origin main from a task branch goes through.
+    # Once it is looking, what decides is not where the run stands but what
+    # the push moves. A push is read for its destination: the refspecs after
+    # the remote, taken as the part behind the last colon with a leading + and
+    # refs/heads/ stripped. A destination that is demonstrably another branch
+    # goes through, deletions included. No readable destination means the
+    # current branch — which here is the default one — so it blocks. Every git
+    # push in the command is read, so one blocking segment blocks the whole
+    # call.
     US=$(printf '\037')
     COMMIT=no
     BLOCKED=no
