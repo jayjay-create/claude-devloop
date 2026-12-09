@@ -1657,7 +1657,22 @@ source, the option parser or the README at the newest release, the manual on
 this machine for a program that comes with the system — with the release or
 commit named and the sentence the reading rests on quoted, in the head of
 `bin/devloop-command-reader`; a reading made from a summary and not from the
-source is no reading.
+source is no reading. What stands on no list goes through, and so does what the
+program cannot take apart, a quote not closed say, since the shell runs nothing
+of such a command either: the rule on doubt below. A step of
+`.github/workflows/stock-take.yml` holds every hook to the one line, every
+handler under `PreToolUse` and the one under `PermissionRequest` in
+`hooks/hooks.json` to `"onFailure": "block"`, and every handler under
+`PreToolUse` to carrying no `if` field — a hook that cannot start, times out or
+fails blocks the action instead of letting it through, Claude Code 2.1.295 and
+later, the hooks reference under "Block the action when a hook fails" — and the
+program's self-test green, on every pull request; the job `hooks on every
+system` runs that self-test and every hook on macOS, on Linux, under Alpine with
+busybox awk and on Windows with Git Bash.
+The readings taken in so far do not all stand where this point has a reading
+stand, in the head of `bin/devloop-command-reader`: the head carries one,
+hyperfine at v2.0.0, and further ones stand with their release in comments of
+the reader's awk program.
 Where the readings stand, the roadmap entry "The command reader: every hook
 reads its input through one program…": the entry and its five addenda of 13 and
 14 October 2026 name each program of the eight kinds the head lists first with
@@ -1677,47 +1692,6 @@ not every program: "the report holds every search with its pattern and its
 count, every hit with its verdict and every program taken in with the sentence
 of its vendor, its release or commit and the command and output that show it
 exists", and that report is not in the repository.
-What stands on no list goes
-through, and so does what the program cannot take apart, a quote not closed
-say, since the shell runs nothing of such a command either: the rule on doubt
-below. A step of `.github/workflows/stock-take.yml` holds every hook to the one
-line, every handler under `PreToolUse` and the one under `PermissionRequest` in
-`hooks/hooks.json` to `"onFailure": "block"`, and every handler under
-`PreToolUse` to carrying no `if` field — a hook that cannot start, times out or
-fails blocks the action instead of letting it through, Claude Code 2.1.295 and
-later, the hooks reference under "Block the action when a hook fails" — and the
-program's self-test green, on every pull request; the job `hooks on every
-system` runs that self-test and every hook on macOS, on Linux, under Alpine
-with busybox awk and on Windows with Git Bash.
-The reader needs bash and awk and no GNU tool, and each of the four systems
-brings an awk of its own, the same entry: on a Mac awk version 20200816 under
-bash 3.2.57; on `ubuntu-latest` mawk, 1.3.4 20240123 in Docker `ubuntu:24.04`;
-in `alpine:3.22` busybox awk 1.37.0; and Git for Windows ships gawk,
-git-for-windows/build-extra `make-file-list.sh` at `75e6f0e` keeping
-`gawk.*\.exe` under `/usr/bin`. Its fourth addendum, measured on 14 October
-2026: Linux refuses a single argument of 131 072 bytes and more — in Docker
-`ubuntu:24.04`, `/bin/true` with an argument of 131 071 bytes runs and with
-131 072 bytes answers "Argument list too long", in `alpine:3.22` the same —
-and the reader's awk program, 204 937 bytes at `84f1aab`, was one argument of
-the command line. So the program reaches awk as a here-document on file
-descriptor 3, `awk -f /dev/fd/3`, read there for the three systems: macOS has
-`/dev/fd` as a file system, measured on a Mac with awk 20200816; Linux opens
-`/dev/fd/3` through `/proc/self/fd/3`, measured in Docker `ubuntu:24.04` with
-mawk and in `alpine:3.22` with busybox awk 1.37.0, a 200 KB here-document
-program off `/dev/fd/3` in each; under Git Bash the MSYS2 runtime,
-msys2/msys2-runtime at `7eb3b4b`, gives `/dev/fd` as `/proc/self/fd` in
-`winsup/cygwin/devices.in` and duplicates the descriptor's handle for the own
-process in `winsup/cygwin/fhandler/process_fd.cc`,
-`fhandler_process_fd::fetch_fh`, and gawk at 5.3.2 takes `/dev/fd/N` off the
-inherited descriptor before any open of a path, `io.c`, `devopen_simple`. Its
-fifth addendum of 14 October 2026: `printf 'a\\b' | awk '{ gsub(/\\/, "\\\\");
-print }'` prints `a\b` under Alpine with busybox awk 1.37.0 and `a\\b` under
-the awk of macOS 20200816 and under Ubuntu with mawk 1.3.4; busybox reads two
-backslashes of a replacement as one, as the awk page of POSIX.1-2024 says under
-"sub(ere, repl[, in ])", and gawk keeps both unless `--posix` is given, its
-manual under "Gory details". So the self-test's encoder of a command into the
-JSON of a hook doubles a backslash with the matched text, `gsub(/\\/, "&&")`,
-which every awk reads alike.
 
 **The install guard matches the outcome as well as the verb, and is still a
 tripwire.** A package manager is one way a binary lands on the machine; a build
@@ -3284,6 +3258,38 @@ written with the first prompt of a session before the assistant's record and
 again at a resume, and absent where no style applies. No page of the vendor
 documents the shape of that record. So `hooks/post-tool-use-output-style.sh`
 reads the last such record of the transcript for the style of the session.
+
+**The command reader runs alike under the awk each of the four systems brings.**
+The reader needs bash and awk and no GNU tool, and each of the four systems
+brings an awk of its own, the roadmap entry "The command reader: every hook
+reads its input through one program…": on a Mac awk version 20200816 under bash
+3.2.57; on `ubuntu-latest` mawk, 1.3.4 20240123 in Docker `ubuntu:24.04`; in
+`alpine:3.22` busybox awk 1.37.0; and Git for Windows ships gawk,
+git-for-windows/build-extra `make-file-list.sh` at `75e6f0e` keeping
+`gawk.*\.exe` under `/usr/bin`. Its fourth addendum, measured on 14 October
+2026: Linux refuses a single argument of 131 072 bytes and more — in Docker
+`ubuntu:24.04`, `/bin/true` with an argument of 131 071 bytes runs and with
+131 072 bytes answers "Argument list too long", in `alpine:3.22` the same —
+and the reader's awk program, 204 937 bytes at `84f1aab`, was one argument of
+the command line. So the program reaches awk as a here-document on file
+descriptor 3, `awk -f /dev/fd/3`, read there for the three systems: macOS has
+`/dev/fd` as a file system, measured on a Mac with awk 20200816; Linux opens
+`/dev/fd/3` through `/proc/self/fd/3`, measured in Docker `ubuntu:24.04` with
+mawk and in `alpine:3.22` with busybox awk 1.37.0, a 200 KB here-document
+program off `/dev/fd/3` in each; under Git Bash the MSYS2 runtime,
+msys2/msys2-runtime at `7eb3b4b`, gives `/dev/fd` as `/proc/self/fd` in
+`winsup/cygwin/devices.in` and duplicates the descriptor's handle for the own
+process in `winsup/cygwin/fhandler/process_fd.cc`,
+`fhandler_process_fd::fetch_fh`, and gawk at 5.3.2 takes `/dev/fd/N` off the
+inherited descriptor before any open of a path, `io.c`, `devopen_simple`. Its
+fifth addendum of 14 October 2026: `printf 'a\\b' | awk '{ gsub(/\\/, "\\\\");
+print }'` prints `a\b` under Alpine with busybox awk 1.37.0 and `a\\b` under
+the awk of macOS 20200816 and under Ubuntu with mawk 1.3.4; busybox reads two
+backslashes of a replacement as one, as the awk page of POSIX.1-2024 says under
+"sub(ere, repl[, in ])", and gawk keeps both unless `--posix` is given, its
+manual under "Gory details". So the self-test's encoder of a command into the
+JSON of a hook doubles a backslash with the matched text, `gsub(/\\/, "&&")`,
+which every awk reads alike.
 
 ## Who may invoke a skill
 
