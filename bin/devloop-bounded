@@ -5,11 +5,10 @@
 # moved to the background and goes on running there, not ended, and nothing
 # here has measured that; a skill that repeats it would then start a second
 # one beside the first. GNU timeout does this and is not on a stock macOS.
-# bin/devloop-setup-state bounds its fetch through this program since 10
-# November 2026, until then with a copy of its own, and
-# bin/devloop-start-conditions every query to GitHub since 25 October 2026.
-# See docs/skill-conventions.md, "Environment constraints, measured", the
-# paragraph on the time limit of a call.
+# bin/devloop-setup-state bounds its fetch through this program, and
+# bin/devloop-start-conditions every query to GitHub. See
+# docs/skill-conventions.md, "Environment constraints, measured", the point
+# "A command that reaches the time limit of its call".
 #
 # Usage: devloop-bounded SECONDS COMMAND [ARGUMENT ...]
 #        devloop-bounded --self-test
@@ -30,30 +29,24 @@
 # Exit 2 with one line on stderr where SECONDS is not a whole number above
 # zero or no command follows it; --self-test alone is the one exception.
 #
-# How the command and everything it started are ended, since 10 November
-# 2026: the command starts in a process group of its own, as under GNU
-# timeout, and the bound ends that group by SIGTERM, the command first and
-# then every process of the group at once, so that a shell among them has
-# the signal before any of its children ends and prints "Terminated" for
-# none of them. A process that leaves the group on purpose, a daemon, is
-# beyond the bound, as under GNU timeout; and the command cannot read a
-# terminal, as under GNU timeout without --foreground. Until that day the
-# children were found with pgrep and ended one by one, deepest first: a
-# child born between the listing and the kill ran on, holding the output
-# open, which is how the job hooks on every system hung on macos-latest on
-# 1 November 2026 in the self-test's case of a fetch over a transport that
-# never answers; a shell whose child was ended before itself printed
-# "Terminated" for it, the self-test red on macos-latest on 5 November 2026;
-# and under Windows with Git Bash, where pgrep is not on PATH, nothing but
-# the command itself was ever ended. Under Git Bash a native Windows program
-# the command starts, git among them, is held by the runtime's own process
-# for it, which stands in the group: SIGTERM to that process ends the native
-# program and, of what it started, what the runtime's walk over the Windows
-# process table reaches, read in winsup/cygwin/exceptions.cc and
-# winsup/cygwin/include/cygwin/exit_process.h of
-# git-for-windows/msys2-runtime at 5a1665c8, the runtime of Git for Windows
-# 2.56; SIGSTOP is not sent, since that runtime drops every signal to a
-# stopped process. What that walk reaches and what it does not, read in the
+# How the command and everything it started are ended: the command starts in
+# a process group of its own, as under GNU timeout, and the bound ends that
+# group by SIGTERM, the command first and then every process of the group at
+# once, so that a shell among them has the signal before any of its children
+# ends and prints "Terminated" for none of them. A process that leaves the
+# group on purpose, a daemon, is beyond the bound, as under GNU timeout; and
+# the command cannot read a terminal, as under GNU timeout without
+# --foreground. A group, and no walk over the children with pgrep: a child
+# born between such a listing and the kill would run on, holding the output
+# open, and under Windows with Git Bash pgrep is not on PATH. Under Git Bash
+# a native Windows program the command starts, git among them, is held by the
+# runtime's own process for it, which stands in the group: SIGTERM to that
+# process ends the native program and, of what it started, what the runtime's
+# walk over the Windows process table reaches, read in
+# winsup/cygwin/exceptions.cc and winsup/cygwin/include/cygwin/exit_process.h
+# of git-for-windows/msys2-runtime at 5a1665c8, the runtime of Git for
+# Windows 2.56; SIGSTOP is not sent, since that runtime drops every signal to
+# a stopped process. What that walk reaches and what it does not, read in the
 # same sources: it lists, by the Windows parent numbers, the processes under
 # the native program that have no Cygwin pid and ends them; a process under a
 # listed one that has a Cygwin pid, a process of Git Bash, it sends the
@@ -66,280 +59,215 @@
 # Cygwin parent exits at once, spawn.cc lines 798 to 812, 906 to 908 and 929.
 # The limit, in one sentence: under Windows with Git Bash a process that a
 # process of Git Bash under a native Windows program started and that the
-# runtime's walk does not look for is not ended at the bound; the block of
-# milestone 12 on it in docs/defects.md holds that, and nothing is built for
-# it. Its cases, read and not measured under Git Bash: a shell that starts
-# its program as a child and waits for it is sent the signal alone, and the
-# program runs on; a shell exec'd into a second shell is listed, the second
-# shell is sent the signal alone, and what that one started as a child runs
-# on; and where the second shell exec'd into a program instead, it has
+# runtime's walk does not look for is not ended at the bound, and nothing is
+# built for it. Its cases, read and not measured under Git Bash: a shell that
+# starts its program as a child and waits for it is sent the signal alone,
+# and the program runs on; a shell exec'd into a second shell is listed, the
+# second shell is sent the signal alone, and what that one started as a child
+# runs on; and where the second shell exec'd into a program instead, it has
 # exited, and the program hangs on a parent number no list holds. The one
 # thing a process of Git Bash started that the walk does look for is the
 # program a shell started by the native program exec'd into, the shell listed
-# and the program sent the signal: measured on windows-latest by run
-# 42876247351 of pull request #239, the self-test's fetch over such a
-# transport back at the bound with its pipe released. git's own transports,
-# ssh and git-remote-https, are direct children of git and are ended. The
-# sentence stands so since the decision of 10 November 2026 on the limit, the
-# roadmap entry of that date on the bound on every system: until then it
-# named a process that a native program started through a shell exec'd into a
-# second shell, and this head said of what one shell starts as a child that
-# it was read and stood in the note of the block alone. Until the change of
-# that day after run 42876247351 this head said the limit twice and
-# differently, as that sentence and as a transport that is a shell exec'd
-# into a shell exec'd into a program. The self-test hung on windows-latest on
-# 10 November 2026 with the transport sh -c "sleep 7337" --, two shells under
-# git, the second exec'ing into the sleep, and what held its pipe there is
-# not read, the paragraph on the self-test below. The
-# watchdog is a subshell with a sleep: ended, it ends its sleep by the job
-# table and waits for it, so that nothing of the bound runs on once this
-# program has returned; until that day a signal between the start of the
-# sleep and the line that noted its process number left the sleep running,
-# the self-test red on alpine on 1 November 2026. Ended itself, this program
-# ends the command's group by SIGTERM and, where something of it stands half
-# a second later, by SIGKILL, through a helper that ends with the group, and
-# exits once the command is reaped: Claude Code ends a hook that runs past
-# its limit with SIGTERM to the hook's process group and SIGKILL to that
-# group five seconds later, read in its program at 2.1.321 on this machine,
-# which reaches this program and not the groups of the command and the
-# watchdog; measured on 10 November 2026, a command that ignores SIGTERM
-# survived such an end until this escalation came in.
+# and the program sent the signal: the self-test's fetch over such a
+# transport, which runs under Git Bash as well, holds that. git's own
+# transports, ssh and git-remote-https, are direct children of git and are
+# ended. The watchdog is a subshell with a sleep: ended, it ends its sleep by
+# the job table and waits for it, so that nothing of the bound runs on once
+# this program has returned. Ended itself, this program ends the command's
+# group by SIGTERM and, where something of it stands half a second later, by
+# SIGKILL, through a helper that ends with the group, and exits once the
+# command is reaped: Claude Code ends a hook that runs past its limit with
+# SIGTERM to the hook's process group and SIGKILL to that group five seconds
+# later, docs/skill-conventions.md, "Environment constraints, measured", the
+# point "Claude Code ends a hook that runs past its limit", which reaches
+# this program and not the groups of the command and the watchdog, so that
+# without this program's own SIGKILL a command that ignores SIGTERM would
+# outlive such an end.
 #
-# At the bound, since 11 November 2026: the watchdog sends the command's
-# group SIGTERM, looks every tenth of a second whether anything of it still
-# stands, and sends what stands one second after the SIGTERM SIGKILL, which
-# no process can catch or ignore; this program returns once the command is
-# reaped and the watchdog has ended, so that the whole group has been sent
-# SIGKILL by then where anything of it stood. Until that day the watchdog
-# sent SIGTERM alone, as GNU timeout does without -k, and this program waited
-# for the command without a limit: measured on 11 November 2026 at 46030ab on
-# macOS with bash 3.2.57, and under Linux with bash 5.2.21 by the measurement
-# that came with the order of that day, devloop-bounded 1 sh -c 'trap ""
-# TERM; sleep 6' came back after six seconds, with the line and 124, and a
-# command that never ends would not have come back at all, which is what the
-# bound is there to rule out. The one second, and the half second where this
-# program is ended itself, are each timed by a sleep of their own and not by
-# counting the looks: a process start under Git Bash costs many times what it
-# costs elsewhere, and ten looks, each a sleep of a tenth, would run past the
-# second there. That timer is ended and reaped before the watchdog or the
-# helper exits. Half a second where this program is ended itself, two seconds
-# until 11 November 2026, so that a bound inside a bound comes out whole: the
-# inner program, ended by the outer one's SIGTERM, has sent its own command
-# SIGKILL and exited before the outer one, a second after that SIGTERM, sends
-# SIGKILL to its group, which holds the inner program and its helper and not
-# the inner command, a group of its own; with the two seconds the inner
-# command would have outlived both where it ignores SIGTERM. Measured on 11
-# November 2026 on macOS and in alpine:3.22, devloop-bounded 1 devloop-bounded
-# 60 sh -c 'trap "" TERM; sleep 7357 & sleep 7359' back with 124 after 1.64
-# to 1.68 seconds and neither sleep left; under Windows with Git Bash it is
-# not measured and holds as long as the inner program is done within that
-# second.
+# At the bound: the watchdog sends the command's group SIGTERM, looks every
+# tenth of a second whether anything of it still stands, and sends what
+# stands one second after the SIGTERM SIGKILL, which no process can catch or
+# ignore; this program returns once the command is reaped and the watchdog
+# has ended, so that the whole group has been sent SIGKILL by then where
+# anything of it stood. With SIGTERM alone, as GNU timeout sends it without
+# -k, this program would wait for a command that ignores the signal as long
+# as that command runs, and one that never ends would not come back at all,
+# which is what the bound is there to rule out. The one second, and the half
+# second where this program is ended itself, are each timed by a sleep of
+# their own and not by counting the looks: a process start under Git Bash
+# costs many times what it costs elsewhere, and ten looks, each a sleep of a
+# tenth, would run past the second there. That timer is ended and reaped
+# before the watchdog or the helper exits. Half a second where this program
+# is ended itself, so that a bound inside a bound comes out whole: the inner
+# program, ended by the outer one's SIGTERM, has sent its own command SIGKILL
+# and exited before the outer one, a second after that SIGTERM, sends SIGKILL
+# to its group, which holds the inner program and its helper and not the
+# inner command, a group of its own; were the inner program to wait that
+# second or longer, the inner command would outlive both where it ignores
+# SIGTERM. Under Windows with Git Bash that is not measured and holds as long
+# as the inner program is done within that second.
 # What SIGKILL to the group reaches under Windows with Git Bash, read in the
-# sources named above at 5a1665c8 and measured there by the job hooks on
-# every system first: kill with a negative number sends every process of Git
-# Bash whose group that is the signal, as it does for SIGTERM,
-# winsup/cygwin/signal.cc lines 327 to 337 and 350 to 390; no handler can be
-# set for SIGKILL, lines 41 and 441 to 445 there, and it goes through to a
-# stopped process, where every other signal is dropped, exceptions.cc lines
-# 1556 to 1569; a process of Git Bash exits on it, lines 1626 to 1627 and
-# 1666 to 1667; the runtime's process for a native Windows program runs the
-# walk it runs on SIGTERM, lines 1673 to 1692, and ends the native program
-# and the processes listed under it by TerminateProcess at once, without the
-# call of ExitProcess inside them that SIGTERM tries first, exit_process.h
-# lines 232 to 258, a process of Git Bash under them that leads its group
-# being sent SIGKILL, lines 313 to 319. So SIGKILL reaches there the
-# processes SIGTERM reaches and no other, the limit above standing as it
-# stands, and ends those of them that ignored SIGTERM.
+# sources named above at 5a1665c8, the self-test in the job hooks on every
+# system being all that measures it there: kill with a negative number sends
+# every process of Git Bash whose group that is the signal, as it does for
+# SIGTERM, winsup/cygwin/signal.cc lines 327 to 337 and 350 to 390; no
+# handler can be set for SIGKILL, lines 41 and 441 to 445 there, and it goes
+# through to a stopped process, where every other signal is dropped,
+# exceptions.cc lines 1556 to 1569; a process of Git Bash exits on it, lines
+# 1626 to 1627 and 1666 to 1667; the runtime's process for a native Windows
+# program runs the walk it runs on SIGTERM, lines 1673 to 1692, and ends the
+# native program and the processes listed under it by TerminateProcess at
+# once, without the call of ExitProcess inside them that SIGTERM tries first,
+# exit_process.h lines 232 to 258, a process of Git Bash under them that
+# leads its group being sent SIGKILL, lines 313 to 319. So SIGKILL reaches
+# there the processes SIGTERM reaches and no other, the limit above standing
+# as it stands, and ends those of them that ignored SIGTERM.
 #
-# What stands of the group, since 13 November 2026: a process of it that has
-# not ended. Until that day the watchdog's look was kill with the signal 0 to
-# the group and nothing else, and under Linux that finds an ended process
-# nobody has reaped, a zombie, as well: in a container whose process 1 does
-# not reap, as tail -f /dev/null keeps the container of a job on GitHub, a
-# process of the command that had lost its parent and ended on the SIGTERM
-# stood in the group so, and the watchdog looked out its whole second for it,
-# devloop-bounded 1 sh -c 'sleep 7331 & sleep 7333' back after 2.06 to 2.08
-# seconds in alpine:3.22 where everything had ended at the bound, measured on
-# 11 and 13 November 2026. Since that day the look under Linux reads the
-# processes of the group off /proc, the function stands below, and a zombie
-# counts for nothing: that call back after 1.01 to 1.02 seconds in the same
-# container, as in one whose process 1 reaps. The helper that ends the group
-# where this program is ended itself looks the same way and waits its half
-# second for no zombie. On macOS and under Windows with Git Bash the look is
-# kill with 0 as before, which counts no ended process there: measured on
-# macOS 26.6.2 and read in bsd/kern/kern_sig.c line 1715 of xnu-12377.121.6,
-# and read for Git Bash in winsup/cygwin/signal.cc lines 363 to 364 and
-# pinfo.cc lines 597 to 599 of the runtime named above, the self-test's cases
-# in which the bound fires on a command that takes SIGTERM 1.16 and 1.29
-# seconds after the line before them on windows-latest in run 43017830242.
+# What stands of the group: a process of it that has not ended. Under Linux
+# kill with the signal 0 to the group finds an ended process nobody has
+# reaped, a zombie, as well, docs/skill-conventions.md, "Environment
+# constraints, measured", the point "A process that has ended and that nobody
+# has reaped": in a container whose process 1 does not reap, as tail -f
+# /dev/null keeps the container of a job on GitHub, a process of the command
+# that has lost its parent and ended on the SIGTERM stands in the group so,
+# and a watchdog that looked by that kill alone would look out its whole
+# second for it. So the look under Linux reads the processes of the group off
+# /proc, the function stands below, and a zombie counts for nothing. The
+# helper that ends the group where this program is ended itself looks the
+# same way and waits its half second for no zombie. On macOS and under
+# Windows with Git Bash the look is kill with 0, which counts no ended
+# process there, the same point: read in bsd/kern/kern_sig.c line 1715 of
+# xnu-12377.121.6, and for Git Bash in winsup/cygwin/signal.cc lines 363 to
+# 364 and pinfo.cc lines 597 to 599 of the runtime named above.
 # What the look does not reach: where /proc is not there, or names the shell
 # by another number than bash knows it by, as in a namespace of process
 # numbers without a /proc of its own, the look is kill with 0 and the
-# watchdog waits for a zombie as before; and a process born after the look
-# listed the group while its parent ended before the look read it counts as
-# ended, so that it is sent SIGKILL at once and not a second after the
-# SIGTERM, which it was born after and never got.
-# Where /proc is mounted with hidepid the look is kill with 0 alone, as
-# before 0.184.0, since the second change of 13 November 2026, version
-# 0.185.0, decided on that day. Read in Linux 7.0.14, the kernel of the
-# containers on the person's Mac, at the tag v7.0.14 of gregkh/linux: under
-# each of the three values but off, noaccess, invisible and ptraceable,
-# fs/proc/root.c lines 77 to 84, which a mount with 1, 2 and 4 gives, the
-# kernel keeps from the shell the entry of a process that the shell may not
-# read by the rule of ptrace, fs/proc/base.c lines 745 to 762, and that
-# rule turns away a process of the shell's own user as well: one that
-# carries another user or group number than the shell's among its three of
-# each, as a set-user-ID or set-group-ID program does, or one that is not
-# dumpable, as a process that has said so with prctl, kernel/ptrace.c lines
-# 275 to 287, 330 to 340 and 353 to 354, unless the shell holds
-# CAP_SYS_PTRACE; under noaccess and invisible not for a member of the
-# group the mount names with gid=, base.c line 759. Under noaccess the
-# entry is listed and nothing in it opens, EPERM, base.c lines 775 to 790;
-# under invisible and ptraceable it is not listed, lines 3602 to 3603, and
-# does not open, ENOENT, lines 779 to 787 and 3527 to 3529, each measured
-# there as read. kill reaches such a process, and the look off
-# /proc counted it as ended, so that the watchdog sent the group SIGKILL at
-# once where nothing else of it stood: measured on 13 November 2026 at
-# fa04716 in a privileged container of alpine:3.22 with a user that is not
-# root, a process of the command's group that is not dumpable and takes
-# four tenths of a second to end on the SIGTERM was ended by SIGKILL before
-# its first tenth and the call back after 1.008 to 1.016 seconds under each
-# of the three values, where it ended by itself and the call was back after
-# 1.426 to 1.440 without hidepid. So the look reads the table of mounts
-# first, /proc/self/mounts, once for a bound, with read and no process
-# started: the kernel prints hidepid= there for every value but off,
-# fs/proc/inode.c lines 179 to 180, and the last line that mounts a proc on
-# /proc decides, the mount that lies on top, measured with a second proc
-# mounted over the first. With hidepid= on that line, or with no such line
-# or a table that cannot be read, the answer of kill stands: such a process
-# has its second, and the watchdog waits for a zombie there as before
-# 0.184.0, also for a shell the kernel refuses nothing, as root's in that
-# container. No case of the self-test brings a mount with hidepid about,
-# which takes root; it is measured in a container, the roadmap entry of
-# that day on the look under hidepid.
-# Under Windows with Git Bash, where the look is kill with 0, the job hooks
-# on every system has measured the change of 0.184.0 as far as the self-test
-# asks, runs 43401195658 and 43405794553 of pull request #242 on 13 November
-# 2026: its eighteen cases passed there in both, the case of a command that
-# ends on the SIGTERM with all it started 1.169 and 1.188 seconds after the
-# line before it.
+# watchdog waits for a zombie; and a process born after the look listed the
+# group while its parent ended before the look read it counts as ended, so
+# that it is sent SIGKILL at once and not a second after the SIGTERM, which
+# it was born after and never got.
+# Where /proc is mounted with hidepid the look is kill with 0 alone: under
+# hidepid the kernel keeps from the shell a process that kill reaches, a look
+# off /proc would count such a process as ended, and the watchdog would send
+# the group SIGKILL at once where nothing else of it stood, before a process
+# that takes its time to end on the SIGTERM has had its second. Read in Linux
+# 7.0.14, at the tag v7.0.14 of gregkh/linux: under each of the three values
+# but off, noaccess, invisible and ptraceable, fs/proc/root.c lines 77 to 84,
+# which a mount with 1, 2 and 4 gives, the kernel keeps from the shell the
+# entry of a process that the shell may not read by the rule of ptrace,
+# fs/proc/base.c lines 745 to 762, and that rule turns away a process of the
+# shell's own user as well: one that carries another user or group number
+# than the shell's among its three of each, as a set-user-ID or set-group-ID
+# program does, or one that is not dumpable, as a process that has said so
+# with prctl, kernel/ptrace.c lines 275 to 287, 330 to 340 and 353 to 354,
+# unless the shell holds CAP_SYS_PTRACE; under noaccess and invisible not for
+# a member of the group the mount names with gid=, base.c line 759. Under
+# noaccess the entry is listed and nothing in it opens, EPERM, base.c lines
+# 775 to 790; under invisible and ptraceable it is not listed, lines 3602 to
+# 3603, and does not open, ENOENT, lines 779 to 787 and 3527 to 3529; what a
+# container measured of it, docs/skill-conventions.md, "Environment
+# constraints, measured", the point "Under hidepid Linux keeps from a shell".
+# So the look reads the table of mounts first, /proc/self/mounts, once for a
+# bound, with read and no process started: the kernel prints hidepid= there
+# for every value but off, fs/proc/inode.c lines 179 to 180, and the last
+# line that mounts a proc on /proc decides, the mount that lies on top, the
+# same point. With hidepid= on that line, or with no such line or a table
+# that cannot be read, the answer of kill stands: such a process has its
+# second, and the watchdog waits for a zombie there, also for a shell from
+# which the kernel keeps nothing, as root's. No case of the self-test brings
+# a mount with hidepid about, which takes root.
+# Under Windows with Git Bash, where the look is kill with 0, nothing
+# measures the look but the self-test in the job hooks on every system, as
+# far as its cases ask.
 #
-# What reaches the command's stderr, since 13 November 2026: what the command
-# writes, and the one line the shell writes for a command it cannot start,
-# "command not found" or "bad interpreter" with exit 127 or 126, which says
-# alone why nothing ran and which the shell writes once the command's stderr
-# is set. Until that day a line of bash's own could stand there before the
-# command's: under job control bash puts a background job into its process
-# group from both sides of the fork, the child for itself and the parent for
-# the child, jobs.c lines 1746 and 1817 of bash 3.2.57, and on macOS the call
-# that loses that race can fail with EPERM though the group is made, measured
-# on 13 November 2026 with both calls made at once after each of 40000 forks,
-# the child's failing twice and the parent's twice, the child leading its
-# group after every one; the parent does not read its result, and the child
-# writes "child setpgid (N to N): Operation not permitted" to the shell's
-# stderr, line 1747, before the command's redirections. Measured on macOS
-# 26.6.2 with bash 3.2.57: the line in 6 of 20000 runs of a command that ends
-# at once on 11 November 2026 and in 21 of 40000 on 13 November 2026, every
-# exit code as it should be; of 14 runs with the line in which the command
-# looked, 4 named the command and 10 the watchdog, the second of the two
-# starts, and in every one the command led a group of its own. The self-test
-# of bin/devloop-tool-state, which reads the first line of a bounded
-# command's stderr as its message, was red once by it. Since that day the
-# shell's stderr points to /dev/null while it forks at those two starts, and
-# the command has its caller's stderr back before it starts, the comment at
-# the starts below. What goes with it: a line of bash on a fork that fails at
-# one of the two starts reaches nobody either. What it does not reach: with
-# the descriptors 3 to 9 all held by the caller the command starts with the
-# stderr the shell has, and the line can stand there on macOS as before; with
-# the caller's stderr closed it starts the same way, a line having nowhere to
-# go. Why the call fails is not read: bsd/kern/kern_prot.c lines 608 to 610
-# and bsd/kern/kern_proc.c lines 2982 to 3062 of xnu-12377.121.6, the nearest
-# published source, give a process that calls for itself EPERM only where it
-# leads a session, and the kernel of that Mac, xnu-12377.161.14, is not
-# published. Under Windows with Git Bash the job hooks on every system has
-# measured the two starts as they stand since that day, as far as the
-# self-test asks, runs 43401195658 and 43405794553 of pull request #242 on
-# 13 November 2026: its eighteen cases passed in both, the four on the
-# descriptors among them, and the characters "child setpgid" stand in no job
-# of either run.
+# What reaches the command's stderr: what the command writes, and the one
+# line the shell writes for a command it cannot start, "command not found" or
+# "bad interpreter" with exit 127 or 126, which says alone why nothing ran
+# and which the shell writes once the command's stderr is set. A line of
+# bash's own, which could stand there before the command's, is kept out:
+# under job control bash puts a background job into its process group from
+# both sides of the fork, the child for itself and the parent for the child,
+# jobs.c lines 1746 and 1817 of bash 3.2.57, and on macOS the call that loses
+# that race can fail with EPERM though the group is made; the parent does not
+# read its result, and the child writes "child setpgid (N to N): Operation
+# not permitted" to the shell's stderr, line 1747, before the command's
+# redirections, docs/skill-conventions.md, "Environment constraints,
+# measured", the point "Under job control bash can write a line of its own to
+# the shell's stderr". A caller that reads the first line of a bounded
+# command's stderr as its message, as bin/devloop-tool-state does, would take
+# that line for it. So the shell's stderr points to /dev/null while it forks
+# at those two starts, and the command has its caller's stderr back before it
+# starts, the comment at the starts below. What goes with it: a line of bash
+# on a fork that fails at one of the two starts reaches nobody either. What
+# it does not reach: with the descriptors 3 to 9 all held by the caller the
+# command starts with the stderr the shell has, and the line can stand there
+# on macOS; with the caller's stderr closed it starts the same way, a line
+# having nowhere to go. Why the call fails is not read: bsd/kern/kern_prot.c
+# lines 608 to 610 and bsd/kern/kern_proc.c lines 2982 to 3062 of
+# xnu-12377.121.6, the nearest published source, give a process that calls
+# for itself EPERM only where it leads a session, and the kernel the line is
+# measured under, xnu-12377.161.14, is not published. Under Windows with Git
+# Bash nothing measures the two starts but the self-test in the job hooks on
+# every system, as far as its cases ask, the four on the descriptors among
+# them.
 #
-# --self-test produces every outcome above once without a network, prints
-# one line per case and exits 1 on the first that does not come out as this
+# --self-test produces every outcome above once without a network, prints one
+# line per case and exits 1 on the first that does not come out as this
 # header says. It needs bash, sh, sleep, cat, uname and git, and no GNU tool
 # and no pgrep: it runs on macOS, Linux, Alpine and Windows with Git Bash.
-# Under Linux it needs a /proc as well, which this header says since 16
-# November 2026: the pipe of the next sentence is a process substitution of
-# bash, which stands on /dev/fd and so on /proc/self/fd there, and with /proc
-# covered by an empty file system the first case is red, "/dev/fd/63: No
-# such file or directory", measured on 15 November 2026 in a container of
-# alpine:3.22.
+# Under Linux it needs a /proc as well: the pipe of the next sentence is a
+# process substitution of bash, which stands on /dev/fd and so on
+# /proc/self/fd there, and with /proc covered by an empty file system the
+# first case is red, "/dev/fd/63: No such file or directory".
 # That nothing of the bound runs on it reads off a pipe: every run gets the
 # write end of one on file descriptor 3, which everything the bound starts
-# inherits, and the case is red where the read end is not released within
-# two seconds of the program's return, the process that holds it named by
-# nothing but the fact.
-# The command that ignores SIGTERM, since 11 November 2026, on all four
-# systems: sh -c 'trap "" TERM; sleep 7353 & sleep 7355', a shell that
-# ignores the signal and two sleeps it starts, which inherit that; the case
-# asks for the line, for 124, for the pipe released, and for the whole call
-# back within 3000 milliseconds, the bound of one second and the two seconds
-# this header allows after it. The time is bash's own, the reserved word time
-# under TIMEFORMAT=%3R, which every bash from 3.2 on carries and which prints
-# the real time to the millisecond: it runs from before the shell forks for
-# the call until the call's output is at its end and the call is reaped, so
-# that it holds the start of this program, before its bound begins to run,
-# and the wait for everything that holds the output; a case that is green has
-# measured less than the two seconds after the bound, never more. The other
-# cases are held to whole seconds, the shell's SECONDS, as before, but for
-# the one that follows.
-# The command that ends on the SIGTERM with all it started, since 13 November
-# 2026, on all four systems: sh -c 'sleep 7373 & sleep 7375', whose first
-# sleep has lost its parent once the shell has ended; the case asks for the
-# line, for 124, for the pipe released and for the whole call back within
-# 1900 milliseconds by the same time of bash, the bound of one second and
-# nine tenths. Held to that, it is red where the watchdog waits out its second
-# for a process that has ended: such a call is not back before 2000, and a copy of
-# this program with the look of before failed the case with 2056 in a
-# container of alpine:3.22 kept by tail -f /dev/null, as the job hooks on
-# every system (alpine) runs the self-test, and passed it in one started with
-# docker run --init. Under Linux the case is held to 1900 only where the look
-# reads /proc, since 16 November 2026: where the look is kill with 0 alone
-# there, with /proc mounted with hidepid, with no proc on /proc in the table
-# of mounts or a table that cannot be read, or with a /proc that does not
-# name the shell by its number, the watchdog waits out its second for a
-# process that has ended and that nobody reaps, as the paragraphs on the look
-# above say and as decided for hidepid, and the case is held there to 3000
-# milliseconds, the bound of one second and the two seconds this header
-# allows after it, with a line that says so and why. The self-test does not
-# read the table itself: it asks the function stands, over a sleep 7377 in a
-# process group of its own, and takes what that leaves in hid, n where the
-# look reads /proc. Until that day the case was held to 1900 on every system
-# and was red where the look is kill alone and nobody reaps: 2080
-# milliseconds measured on 13 November 2026 in a container of alpine:3.22
-# kept by tail -f /dev/null with /proc mounted with hidepid=invisible, 2065
-# to 2079 on 15 November 2026 there under each of the three values, for root
-# as well, and 2021 in a namespace of process numbers whose process 1 does
-# not reap and whose /proc is the container's, the case green there without
-# hidepid and in a container started with --init under it. Why 1900: under
-# Windows with Git Bash, where a process
-# start costs most, the cases in which the bound fires on a command that
-# takes SIGTERM stood 1.16 and 1.29 seconds after the line before them in run
-# 43017830242, the end of the case before and the case's own checks lying in
-# that, so that six tenths are left there; under CPU load the call took 1018
-# to 1032 milliseconds on macOS, twenty and sixty busy loops on ten cores,
-# and 1066 to 1416 in that container with 1100 zombies standing in it, where
-# the copy with the look of before took 2048 to 2161, and the self-test
-# passed eight times under each load on both, measured on 13 November 2026.
-# Four cases on the descriptors, since the same day, on all four systems:
-# descriptor 9 standing free is closed for the command; held by the caller it
-# reaches the command; with 3 to 9 all held, and with the caller's stderr
-# closed, the two cases in which the command starts with the stderr the shell
-# has, the command runs all the same, its output and exit code through.
+# inherits, and the case is red where the read end is not released within two
+# seconds of the program's return, the process that holds it named by nothing
+# but the fact.
+# The command that ignores SIGTERM, on all four systems: sh -c 'trap "" TERM;
+# sleep 7353 & sleep 7355', a shell that ignores the signal and two sleeps it
+# starts, which inherit that; the case asks for the line, for 124, for the
+# pipe released, and for the whole call back within 3000 milliseconds, the
+# bound of one second and the two seconds this header allows after it. The
+# time is bash's own, the reserved word time under TIMEFORMAT=%3R, which
+# every bash from 3.2 on carries and which prints the real time to the
+# millisecond: it runs from before the shell forks for the call until the
+# call's output is at its end and the call is reaped, so that it holds the
+# start of this program, before its bound begins to run, and the wait for
+# everything that holds the output; a case that is green has measured less
+# than the two seconds after the bound, never more. The other cases are held
+# to whole seconds, the shell's SECONDS, but for the one that follows.
+# The command that ends on the SIGTERM with all it started, on all four
+# systems: sh -c 'sleep 7373 & sleep 7375', whose first sleep has lost its
+# parent once the shell has ended; the case asks for the line, for 124, for
+# the pipe released and for the whole call back within 1900 milliseconds by
+# the same time of bash, the bound of one second and nine tenths. Held to
+# that, it is red where the watchdog waits out its second for a process that
+# has ended: such a call is not back before 2000, as in a container whose
+# process 1 does not reap, in which the job hooks on every system (alpine)
+# runs the self-test. Under Linux the case is held to 1900 only where the
+# look reads /proc: where the look is kill with 0 alone there, with /proc
+# mounted with hidepid, with no proc on /proc in the table of mounts or a
+# table that cannot be read, or with a /proc that does not name the shell by
+# its number, the watchdog waits out its second for a process that has ended
+# and that nobody reaps, as the paragraphs on the look above say, and the
+# case is held there to 3000 milliseconds, the bound of one second and the
+# two seconds this header allows after it, with a line that says so and why.
+# The self-test does not read the table itself: it asks the function stands,
+# over a sleep 7377 in a process group of its own, and takes what that leaves
+# in hid, n where the look reads /proc. Why 1900: it lies under the 2000
+# before which a call that waits out the watchdog's second is not back, and
+# leaves room over the second for the process starts of Windows with Git
+# Bash, where a process start costs most, and for CPU load.
+# Four cases on the descriptors, on all four systems: descriptor 9 standing
+# free is closed for the command; held by the caller it reaches the command;
+# with 3 to 9 all held, and with the caller's stderr closed, the two cases in
+# which the command starts with the stderr the shell has, the command runs
+# all the same, its output and exit code through.
 #
 # The fetch over a transport that never answers checks on every system what
-# the bound promises there, since the change of 10 November 2026 after the
-# run of the checks named below, over two transports that take no argument
-# and print nothing, so that git reads nothing of theirs as an answer on any
+# the bound promises there, over two transports that take no argument and
+# print nothing, so that git reads nothing of theirs as an answer on any
 # system. The first is one process under git, exec sleep 7341 #: git runs a
 # command with a space through one shell and appends the host and the
 # command, which the # keeps out of it, and the shell execs into the sleep.
@@ -348,45 +276,22 @@
 # that does not answer; that case runs on all four systems. Without the
 # variable git asks a transport it does not know by name with -G first, its
 # input and output on /dev/null, and waits for it, connect.c lines 1412 to
-# 1425 of git-for-windows/git at v2.56.0.windows.4, measured on macOS and in
-# alpine:3.22 with GIT_TRACE; and under Windows git hands a child its three
-# standard handles and no other, compat/mingw.c lines 2234 to 2292 and 2355
-# to 2373 there, so that a transport standing in that first call holds
-# nothing this self-test reads and could run on unseen. The second is a
-# transport of several processes, sh -c "sleep 7337 & wait" --, a shell that
-# waits for its sleep, which git asks with -G first and which stands there:
-# it runs on macOS, Linux and Alpine, where the bound ends the whole group,
-# and is left out under Windows with Git Bash, where its sleep is a process
-# that a process of Git Bash under git started and that the runtime's walk
-# does not look for, the shell that waits for it being sent the signal alone,
-# with a line that says so, names lines 313 to 319 of exit_process.h, on
-# which that hangs, and names the block of docs/defects.md on the limit above
-# by its title. The line names the place in the source since the change of 10
-# November 2026 after run 42876247351 of pull request #239, green on all five
-# checks, whose job on windows-latest printed the line as it stood and passed
-# with 12 cases, the fetch over the one process back 1.29 seconds after the
-# case before it; the case over several processes that run did not measure
-# there. Since the decision of that day on the limit the line says the limit
-# and the title of the block as they stand now.
-# Until the change after run 42805995483 the one transport was tail -f
-# /dev/null, since the third commit of that day, and before it
-# sh -c "sleep 7337" --. GNU tail prints
-# the header "==> /dev/null <==" once it is given more than one file, which
-# git read as the answer and ended on, "protocol error: bad line length
-# character: ==> ", exit 128, so that both self-tests were red on
-# ubuntu-latest and windows-latest on 10 November 2026, run 42805995483 of
-# pull request #239; the tail of macOS took the -G for a file and stood in
-# that first call, and the tail of busybox prints no header beside a file it
-# cannot open, both green there. And sh -c "sleep 7337" -- ran as one sleep
-# under git on macOS and in alpine:3.22, each shell exec'ing into what it
-# runs, measured on 10 November 2026, so that it tested no transport of
-# several processes there. That transport stood in the call with -G when the
-# self-test hung on windows-latest, on three handles of NUL by the reading
-# above, so that it held no pipe of the self-test; what did is not read. One
-# reading, not measured: the runtime's walk ends the descendants before git
-# itself, exit_process.h lines 332 to 360, and git, its first call ended,
-# starts the transport again for the fetch, with its stderr, after the walk
-# has listed the processes.
+# 1425 of git-for-windows/git at v2.56.0.windows.4,
+# docs/skill-conventions.md, "Environment constraints, measured", the point
+# "git asks a transport it does not know by name"; and under Windows git
+# hands a child its three standard handles and no other, compat/mingw.c lines
+# 2234 to 2292 and 2355 to 2373 there, so that a transport standing in that
+# first call holds nothing this self-test reads and could run on unseen. The
+# second is a transport of several processes, sh -c "sleep 7337 & wait" --, a
+# shell that waits for its sleep, where a shell given the sleep alone execs
+# into it and is one process under git, the same point, which git asks with
+# -G first and which stands there: it runs on macOS, Linux and Alpine, where
+# the bound ends the whole group, and is left out under Windows with Git
+# Bash, where its sleep is a process that a process of Git Bash under git
+# started and that the runtime's walk does not look for, the shell that waits
+# for it being sent the signal alone, with a line that says so, names lines
+# 313 to 319 of exit_process.h, on which that hangs, and names the block of
+# docs/defects.md on the limit above by its title.
 set -u
 me=devloop-bounded
 
