@@ -10,7 +10,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # identifier is kept to letters, digits, dot, hyphen and underscore. The input
 # is read through bin/devloop-command-reader, which decodes the JSON; every
 # hook reads it so, and a check in .github/workflows/stock-take.yml holds them
-# to that. What the hook prints is unchanged by either.
+# to that.
 INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
 if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
   SID=$(printf '%s\n' "$INPUT" | sed -n 's/^session_id: //p' | head -1 | tr -cd 'A-Za-z0-9._-')

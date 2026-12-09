@@ -42,7 +42,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # NAME theirs to fill in and ADDRESS the noreply address of their account,
 # built from gh api user, their own allowed instead, the commit made again
 # once git config gives both - and, where created_at of that call lies before
-# the day the message names, the note that GitHub gives an account that old
+# 18 July 2017, the note that GitHub gives an account that old
 # the address only once its email privacy is switched off and on again, with
 # GitHub's email addresses reference, read first and given in its own words
 # where it says otherwise by then; the hooks of devloop do not fire on a
