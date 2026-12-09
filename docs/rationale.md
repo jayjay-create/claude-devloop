@@ -1,16 +1,22 @@
-# Reasons, cases and approved wordings of the loaded texts
+# Reasons, cases and approved wordings of the loaded texts, and the approved wordings of the hooks' texts to a user
 
 This file holds the reasons for the rules of the texts devloop loads into a
 session — every file under `skills/`, `shared/` and `output-styles/` — the cases
 those rules stand on, and the wordings the person approved for texts a user
-sees, word for word in the language they were approved in. It is read by whoever
-works on devloop and loaded into no session. The files follow in the order of
-`.claude-plugin/plugin.json`, each skill's `SKILL.md` before its other files,
-then `shared/`, then `output-styles/`; inside a file the points follow its
-headings as the file writes them, and a file with no heading of its own has its
-points directly under its path. What a point carries and what it leaves out,
-`docs/skill-conventions.md` says in the paragraph "The texts devloop loads carry
-no date and no history".
+sees, word for word in the language they were approved in. It also holds the
+approved wordings of the texts a hook under `hooks/` has the run give a user,
+under the hook's file and without the reasons of its code, which stay in its
+comments. It is read by whoever works on devloop and loaded into no session. The
+files follow in the order of `.claude-plugin/plugin.json`, each skill's
+`SKILL.md` before its other files, then `shared/`, then `output-styles/`, then
+the hooks in the order of their file names; inside a file the points follow its
+headings as the file writes them, and a file with no heading of its own, a hook
+among them, has its points directly under its path. What a point of a loaded
+text carries and what it leaves out, `docs/skill-conventions.md` says in the
+paragraph "The texts devloop loads carry no date and no history"; a point of a
+hook says in its bold sentence when the run says the text, hands it over or has
+the user type it, and carries every approved wording with the situation it holds
+for and exactly one reference, the entry after which the wording reads so.
 
 ## `skills/start-work/SKILL.md`
 
@@ -3275,3 +3281,32 @@ The rules of this file carry their own reasons.
   five parts before the mode question went into a progress update and into no
   text block in every run, entry "Where the text devloop owes the person stands,
   decided by the person on 17 October 2026…".
+
+## `hooks/pre-tool-use-identity-guard.sh`
+
+- **Where the guard has blocked a command that sets the identity of a commit and
+  git config gives no identity, the run hands the user the one line that sets
+  both, the two commands joined by `&&`, and says with it why their commits need
+  a name and an address and which address it proposes; for an account older than
+  the day its wording names it adds the note on that address.** Approved
+  wording, in the terminal on a Mac, the number and the name of the address
+  invented, entry "Handover by surface decided, its wordings and blocks
+  recorded": „Deine Commits brauchen einen Namen und eine E-Mail-Adresse, und
+  git kennt auf diesem Rechner noch keine. Was in einem Commit steht, wird mit
+  dem Push öffentlich. Darum schlage ich als Adresse die vor, die GitHub dafür
+  bereitstellt. Sie verrät deine eigene Adresse nicht. Gib den Befehl hier in
+  Claude Code ein, mit `!` davor, und setze deinen Namen ein. Er gilt für alle
+  Projekte auf diesem Rechner:“ —
+  „`! git config --global user.name "Vorname Nachname" && git config --global user.email "1234567+beispiel@users.noreply.github.com"`“
+  — „Statt dieser Adresse kannst du auch deine eigene eintragen. Dann steht sie
+  in jedem Commit öffentlich.“ — „Gib gleich nach dem Befehl „fertig“ ein.
+  Sobald der Befehl durch ist, prüfe ich, dass git beides kennt, und committe
+  noch einmal.“; for an account that old, in addition, after GitHub's page,
+  which the run reads every time, „Dein GitHub-Konto ist älter als der 18.
+  Juli 2017. Einem so alten Konto gibt GitHub diese Adresse erst, wenn du den
+  Schutz deiner E-Mail-Adresse in den Einstellungen einmal aus- und wieder
+  einschaltest:
+  https://docs.github.com/en/account-and-profile/reference/email-addresses-reference“.
+  In every other situation the sentence that says where the line is typed and
+  the sentence on „fertig“ change as the points on form A and on form B under
+  `shared/skill-name.md` have it.
