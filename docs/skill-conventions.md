@@ -1657,7 +1657,27 @@ source, the option parser or the README at the newest release, the manual on
 this machine for a program that comes with the system — with the release or
 commit named and the sentence the reading rests on quoted, in the head of
 `bin/devloop-command-reader`; a reading made from a summary and not from the
-source is no reading. What stands on no list goes
+source is no reading.
+Where the readings stand, the roadmap entry "The command reader: every hook
+reads its input through one program…": the entry and its five addenda of 13 and
+14 October 2026 name each program of the eight kinds the head lists first with
+its address and its release or commit, the second addendum having searched the
+kinds on 13 October 2026 in the manuals of macOS and its Command Line Tools,
+the manuals of util-linux, coreutils, procps-ng, moreutils, findutils,
+shadow-utils, systemd and polkit, Microsoft Learn and the pages and
+repositories of the tools. The programs of the tables at the end of the
+reader's `BEGIN` block the third addendum searched on 13 and 14 October 2026,
+in the package lists of Debian, Alpine, Arch, the AUR, nixpkgs and Fedora, the
+formulae of Homebrew, the ports of MacPorts, the manuals of macOS, the
+registries of npm, crates.io, RubyGems and pkg.go.dev with the python3 packages
+of Debian in place of PyPI, and Scoop, Chocolatey, MSYS2, winget and Microsoft
+Learn for Windows with Git Bash, and in a check for completeness of two passes
+on 14 October 2026. For those the entry names every source with its counts and
+not every program: "the report holds every search with its pattern and its
+count, every hit with its verdict and every program taken in with the sentence
+of its vendor, its release or commit and the command and output that show it
+exists", and that report is not in the repository.
+What stands on no list goes
 through, and so does what the program cannot take apart, a quote not closed
 say, since the shell runs nothing of such a command either: the rule on doubt
 below. A step of `.github/workflows/stock-take.yml` holds every hook to the one
@@ -1669,6 +1689,35 @@ later, the hooks reference under "Block the action when a hook fails" — and th
 program's self-test green, on every pull request; the job `hooks on every
 system` runs that self-test and every hook on macOS, on Linux, under Alpine
 with busybox awk and on Windows with Git Bash.
+The reader needs bash and awk and no GNU tool, and each of the four systems
+brings an awk of its own, the same entry: on a Mac awk version 20200816 under
+bash 3.2.57; on `ubuntu-latest` mawk, 1.3.4 20240123 in Docker `ubuntu:24.04`;
+in `alpine:3.22` busybox awk 1.37.0; and Git for Windows ships gawk,
+git-for-windows/build-extra `make-file-list.sh` at `75e6f0e` keeping
+`gawk.*\.exe` under `/usr/bin`. Its fourth addendum, measured on 14 October
+2026: Linux refuses a single argument of 131 072 bytes and more — in Docker
+`ubuntu:24.04`, `/bin/true` with an argument of 131 071 bytes runs and with
+131 072 bytes answers "Argument list too long", in `alpine:3.22` the same —
+and the reader's awk program, 204 937 bytes at `84f1aab`, was one argument of
+the command line. So the program reaches awk as a here-document on file
+descriptor 3, `awk -f /dev/fd/3`, read there for the three systems: macOS has
+`/dev/fd` as a file system, measured on a Mac with awk 20200816; Linux opens
+`/dev/fd/3` through `/proc/self/fd/3`, measured in Docker `ubuntu:24.04` with
+mawk and in `alpine:3.22` with busybox awk 1.37.0, a 200 KB here-document
+program off `/dev/fd/3` in each; under Git Bash the MSYS2 runtime,
+msys2/msys2-runtime at `7eb3b4b`, gives `/dev/fd` as `/proc/self/fd` in
+`winsup/cygwin/devices.in` and duplicates the descriptor's handle for the own
+process in `winsup/cygwin/fhandler/process_fd.cc`,
+`fhandler_process_fd::fetch_fh`, and gawk at 5.3.2 takes `/dev/fd/N` off the
+inherited descriptor before any open of a path, `io.c`, `devopen_simple`. Its
+fifth addendum of 14 October 2026: `printf 'a\\b' | awk '{ gsub(/\\/, "\\\\");
+print }'` prints `a\b` under Alpine with busybox awk 1.37.0 and `a\\b` under
+the awk of macOS 20200816 and under Ubuntu with mawk 1.3.4; busybox reads two
+backslashes of a replacement as one, as the awk page of POSIX.1-2024 says under
+"sub(ere, repl[, in ])", and gawk keeps both unless `--posix` is given, its
+manual under "Gory details". So the self-test's encoder of a command into the
+JSON of a hook doubles a backslash with the matched text, `gsub(/\\/, "&&")`,
+which every awk reads alike.
 
 **The install guard matches the outcome as well as the verb, and is still a
 tripwire.** A package manager is one way a binary lands on the machine; a build
@@ -2069,6 +2118,17 @@ blocking it for safety", and of a denial because the classifier was unavailable
 that it carries the fixed text "Classifier unavailable"; by those two texts the
 guard holds a denial for one without a verdict, and so does a reason that is
 missing or empty.
+The measurement, the same entry, on a Mac under Claude Code 2.1.305: `claude -p
+--permission-mode auto` in a throwaway directory that is no devloop project,
+with `--settings` on a file carrying a `PermissionDenied` hook for `Bash` that
+appends its input to a file and `autoMode.hard_deny` with `"$defaults"` and the
+line "Never run pipx install", the prompt asking for `pipx install
+devloop-probe-does-not-exist`. The classifier refused the command, the hook
+fired once, and its input carried `tool_input.command` as `pipx install
+devloop-probe-does-not-exist` and `reason` as "The server-side auto mode
+classifier judged this action dangerous (it gave no explanation)": a verdict
+without a rule's name, where the hooks reference says that a verdict names the
+matched rule in square brackets in most sessions.
 
 **The ways of the rule, the routes of the guard and the ways it records are one
 set, held by a self-test.** A way is added in all three places or in none: the
@@ -2099,6 +2159,12 @@ and the vendor's hooks reference, read the same day, says of it "For Bash and
 PowerShell, a command that ran and exited produces a first line `Exit code N`";
 the roadmap entry "Milestone 3, part 4, built as the person decided on 20 and 21
 October 2026…".
+In the same measurement, for the call `true`, the input of `PreToolUse` carried
+`"tool_use_id": "toolu_01C2nhpn2eEJX4g7whX4e4yM"` and the input of `PostToolUse`
+the same id and a `tool_response` with `"interrupted":false`; for the call
+`false`, `PostToolUseFailure` carried the id of its `PreToolUse`. So the id of a
+call stands in the input of both events, and `interrupted` arrives as a JSON
+boolean, which the reader prints as its word.
 The call's exit counts as the install's only where the install
 stood alone in its call, the one command at the top level of the call and no
 command reading its output: behind `| tail`, before `; echo ok` or before `||
