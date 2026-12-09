@@ -1228,10 +1228,12 @@ rule of "A field is not an answer to a question it was not asked" for every
 change. The comments of the hooks under `hooks/` carry no date and no history
 either: a comment says what the code does and why, names an approved wording by
 the place where `docs/rationale.md` holds it, and names a measurement by its
-point under "Environment constraints, measured" in this file. The approved
-wording of a text a hook has the run give a user stands in `docs/rationale.md`
-under the hook's file. No step and no check reads the dates in these comments;
-they are held by reading.
+point under "Environment constraints, measured" in this file. A date that
+belongs to what the code does is no history and stays, such as the day in
+`hooks/pre-tool-use-identity-guard.sh` that decides whether the run adds the
+note for an old account. The approved wording of a text a hook has the run give
+a user stands in `docs/rationale.md` under the hook's file. No step and no check
+reads the dates in these comments; they are held by reading.
 
 **The person approves a text to a user before the build, and no text to
 Claude.** Before a build the person approves only a text from which an action
