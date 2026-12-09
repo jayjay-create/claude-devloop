@@ -161,8 +161,8 @@
 # alone. Every program of the
 # group is read over to the command it runs, mise exec and nix develop among
 # them: what a program of the
-# group fetches on the side is not read, by the decision that a command is
-# an installation only where it names one. nix-shell, nix shell and nix env
+# group fetches on the side is not read, since a command is an installation
+# only where it names one. nix-shell, nix shell and nix env
 # shell are judged themselves, since the install guard reads nix-shell -p
 # and the two nix shells as fetch-and-run forms, and so is uv run with
 # --with, -w, --with-editable or --with-requirements; the command each hands
@@ -426,9 +426,10 @@
 # descriptor, gawk reading /dev/fd/N off the descriptor itself before any
 # open. The measurements of the awks, of the limit of Linux and of /dev/fd/3
 # stand in docs/skill-conventions.md, "Environment constraints, measured",
-# the point "A hook reads its input through one program". An option the
-# tables name with ? behind it takes the next word unless that word begins
-# with -, one named with * every following word up to one that does.
+# the point "The command reader runs alike under the awk each of the four
+# systems brings". An option the tables name with ? behind it takes the next
+# word unless that word begins with -, one named with * every following word
+# up to one that does.
 set -u
 me=devloop-command-reader
 
@@ -441,7 +442,7 @@ selftest() {
   trap 'rm -rf "$T"' EXIT
   # fail NAME WHAT: the case NAME is red for WHAT; the reader's output is printed once per red case, every red case is reported and the self-test exits 1 at its end where any was
   fail() { echo "FAIL $1: $2"; if [ "$LASTRED" != "$1" ]; then printf '%s\n' "$out" | sed 's/^/    /'; LASTRED="$1"; f=$((f+1)); fi; RED=1; }
-  # j CMD: the JSON of a Bash call carrying CMD, encoded as the tool encodes it; a backslash is doubled with &&, since busybox awk takes "\\\\" in a replacement for one backslash where the awk of macOS, mawk and gawk keep two - docs/skill-conventions.md, "Environment constraints, measured", the point "A hook reads its input through one program"
+  # j CMD: the JSON of a Bash call carrying CMD, encoded as the tool encodes it; a backslash is doubled with &&, since busybox awk takes "\\\\" in a replacement for one backslash where the awk of macOS, mawk and gawk keep two - docs/skill-conventions.md, "Environment constraints, measured", the point "The command reader runs alike under the awk each of the four systems brings"
   j() { printf '%s' "$1" | awk 'BEGIN{RS="\001"} { gsub(/\\/, "&&"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\n/, "\\n"); printf "{\"hook_event_name\":\"PreToolUse\",\"session_id\":\"s1\",\"cwd\":\"/p\",\"permission_mode\":\"auto\",\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"%s\",\"description\":\"d\"}}", $0 }'; }
   # run JSON: feeds the JSON, keeps exit code and output with the separator shown as |
   run() { printf '%s' "$1" | "$self" > "$T/out" 2>&1; rc=$?; out=$(tr '\037' '|' < "$T/out"); }
@@ -540,7 +541,7 @@ c'
   lines "a quoted text is one word and no command" 1
   runc "git commit -m 'it''s' -m \"\"";     expect "two quoted parts of one word, and an empty word stays a field" 0 "1|0|list|0|1|git|commit|-m|its|-m|"
   runc "echo \$'a\\tb' \$\"c\"";            expect "\$'…' with its escapes undone and \$\"…\"" 0 "1|0|list|0|1|echo|a	b|c"
-  # the escapes of $'…' as the manual of bash lists them under "ANSI-C Quoting": each is undone as bash undoes it, so that a hook judges the word bash runs
+  # the escapes of $'…' as the manual of bash lists them under "ANSI-C Quoting": each is undone as bash undoes it, so that a hook judges the word bash runs, and a \u or \U above 10FFFF, which names no Unicode character, ends the reader with exit 2
   runc "echo \$'\\x1b'";                    expect "\$'\\x1b': the byte, not exit 2" 0 "1|0|list|0|1|echo|$(printf '\033')"
   runc "echo \$'\\x41\\x4\\x414\\xg'";      expect "\$'\\x': one or two hex digits, a third stays, none keeps the escape" 0 "1|0|list|0|1|echo|A$(printf '\004')A4\\xg"
   runc "echo \$'\\101\\7\\1234\\501'";      expect "\$'\\nnn': one to three octal digits, a fourth stays, the low eight bits" 0 "1|0|list|0|1|echo|A$(printf '\007')S4A"
