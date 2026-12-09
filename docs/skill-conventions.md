@@ -720,8 +720,10 @@ plugin, brings the text a skill …" carries the table.
 **Where it does not apply, the run says so.** Nothing in a hook's input names
 the style in effect; the transcript at `transcript_path` does, in the
 attachment of type `output_style_instructions` written with the first prompt
-and again when a session is resumed, measured under 2.1.299 and 2.1.300 and
-documented on no page. `hooks/post-tool-use-output-style.sh`, on `PostToolUse`
+and again when a session is resumed; the measurement stands in the point "The
+transcript names the output style in effect, and no field of a hook's input
+does." under "Environment constraints, measured".
+`hooks/post-tool-use-output-style.sh`, on `PostToolUse`
 and on `PostToolUseFailure` without a matcher — the first fires only after a
 tool call that succeeded, and the first call of a session can fail — reads it
 once a skill of devloop stands in the transcript, typed or called, and where
@@ -2094,19 +2096,7 @@ The input of that event carried `"error":"Exit code 1"` for the call `false`,
 and the vendor's hooks reference, read the same day, says of it "For Bash and
 PowerShell, a command that ran and exited produces a first line `Exit code N`";
 the roadmap entry "Milestone 3, part 4, built as the person decided on 20 and 21
-October 2026: a hook on `PostToolUse` writes what an install the record let
-through did into `docs/agents/environment.md` under `## Installed outside the
-project`, the command as its words ran and the folder it installed into, from
-the facts the install guard leaves at its pass under a yes, so that the guard's
-reading is the one reading; the two hooks that run the check chain read a tool
-not found on its search path through one program and say that the check did not
-run, which tool is missing and that what closes it belongs in the repository;
-the guard's cause for a yes without a place says no place; the causes of
-`bin/devloop-setup-state` are whole clauses and the session-start line joins
-them behind "because"; `setup-checks` step 3 puts the decision on a class whose
-tool is missing under a no as a question at once, install it themselves or the
-check off, before the offer of the mode; four defects built, one found and one
-question halted; 21 October 2026, version 0.155.0.".
+October 2026…".
 The call's exit counts as the install's only where the install
 stood alone in its call, the one command at the top level of the call and no
 command reading its output: behind `| tail`, before `; echo ok` or before `||
@@ -3204,10 +3194,8 @@ only reads writes nothing outside the project.
 lower case, and off `EMAIL` where `user.email` is not set.** Measured on 9
 October 2026 with git 2.50.1, Apple Git-155, in a scratch repository with
 `GIT_CONFIG_GLOBAL` on a throwaway file, the roadmap entry "Step 8 of
-`setup-checks`: a reading before the question, the question field by field, the
-rule for auto mode after its yes; a guard on the identity of a commit; milestone
-12 in the plan; the findings of 9 October 2026; 9 October 2026, version
-0.134.0.": `author.name`, `author.email`, `committer.name` and `committer.email`
+`setup-checks`: a reading before the question, the question field by field…":
+`author.name`, `author.email`, `committer.name` and `committer.email`
 given with `-c` overwrite `user.name` and `user.email` in the commit; without
 `user.email` git takes `EMAIL`; `User.Email` reads as `user.email`; `git commit
 -c HEAD` takes the message and the author of `HEAD`, the committer from the
@@ -3219,10 +3207,7 @@ upper and lower case, and `EMAIL` in a command that calls git.
 **The transcript names the output style in effect, and no field of a hook's
 input does.** Measured on 15 October 2026 on a Mac under Claude Code 2.1.299 and
 2.1.300, the roadmap entry "The output style of devloop, forced for the plugin,
-brings the text a skill owes the person into the message as visible text instead
-of a progress note, and a hook says, once per session, where it does not apply
-and why; measured with throwaway plugins under Claude Code 2.1.299 before
-anything was built; 15 October 2026, version 0.139.0.": the hooks reference,
+brings the text a skill …": the hooks reference,
 searched for `output_style` and `outputStyle`, gave no hit; the transcript at
 `transcript_path` carries a record of type `attachment` whose `attachment.type`
 is `output_style_instructions` and whose `attachment.style.name` is the style's
