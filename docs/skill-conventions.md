@@ -1939,9 +1939,12 @@ under its directory, the folder of a global `npm` is the prefix itself, and
 on windows-latest with the installers themselves, by a workflow of its own, the
 roadmap entry "The guard reads a folder of Windows and asks only the installer
 on PATH": a global `semver` stood as `semver`, `semver.cmd` and `semver.ps1` in
-the folder `npm prefix -g` names, with no `bin` under it; `pwd`, `HOME` and
-`command -v` gave a path in the form of Git Bash under the bash of Git for
-Windows; and `gem environment` answered every line with CRLF. That `GOPATH` is a
+the folder `npm prefix -g` names, with no `bin` under it; `pwd` and `HOME` gave
+a path in the form of Git Bash under the bash of Git for Windows; and `gem
+environment` answered every line with CRLF. That `command -v` and that one form
+meet in one text under Git Bash, two cases of the step of the job hooks on
+every system measure, which run under windows-latest alone, green there on 27
+November 2026 in run 45957499843 of the same entry. That `GOPATH` is a
 list, parted by a semicolon on Windows and by a colon elsewhere, into whose
 first folder installs go, is read in `go help gopath` on 26 November 2026 at go
 1.27.0 on macOS: "On Unix, the value is a colon-separated string." and "On
@@ -1975,9 +1978,12 @@ a local tool without either not read, dotnet/docs,
 `docs/core/tools/dotnet-tool-install.md`; `gh extension install`, the directory
 `extensions` under gh's data directory, `$XDG_DATA_HOME/gh` or
 `~/.local/share/gh`, cli/cli `pkg/cmd/extension/manager.go` and cli/go-gh
-`pkg/config/config.go`; `pkgx install` and `pkgm install`, `/usr/local`, "fully
-installs pkgx packages to `/usr/local/`", pkgxdev/pkgx README — none of the
-four a route the record names, so each is held against the places; and `npm` in
+`pkg/config/config.go`; `pkgx install`, `/usr/local`, "fully installs pkgx
+packages to `/usr/local/`", pkgxdev/pkgx README, and `pkgm install` and `pkgm
+update`, `/usr/local` where the account may write there and `~/.local`
+otherwise, `install_prefix()` in `pkgm.ts` of pkgxdev/pkgm, "if /usr/local is
+writable, use that", read on 8 December 2026 at `4ffae15` — none of the four a
+route the record names, so each is held against the places; and `npm` in
 every spelling it reads as a global install: the aliases `in`, `ins`, `inst`,
 `insta`, `instal`, `isnt`, `isnta`, `isntal` and `isntall` beside `install`,
 `i` and `add`, `-g` anywhere among the options or inside a cluster of short
