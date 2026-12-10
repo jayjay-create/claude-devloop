@@ -4,46 +4,38 @@ check class on an install that was missing, read at the start of a run for
 whether the tool stands on this machine now, and closed by devloop where it
 does.
 
-Since 28 October 2026, decision (5) of the roadmap entry of 27 October 2026
-on the tool state read by one program, built in the roadmap entry of 28
-October 2026 on the hook on SubagentStart. A handover under a no that the
-person declines leaves an issue carrying the command, which blocks the task;
-until that day the task went on only once they had run the command and
-closed the issue themselves, build-work step 3 point 7 and "The task
-itself", and the issues a refusal of auto mode leaves, and the one
-setup-checks writes at secrets with nobody there, asked the same of them.
-The person's wording of 27 October 2026 says instead: "Installierst du es
-spaeter doch, merke ich das beim naechsten Start, schliesse das Issue und
-baue die Aufgabe." So at the next start devloop reads, for every such issue,
+A handover under a no that the person declines leaves an issue carrying the
+command, which blocks the task, build-work step 3 point 7 and "The task
+itself"; a refusal of auto mode leaves such an issue as well, and
+setup-checks writes one at secrets with nobody there. The person is not
+asked to close it: at the next start devloop reads, for every such issue,
 whether the tool stands on this machine now, and closes the issue itself
-where it does, with a comment naming the line it read; a task the issue
-held is free again, which the readiness query of build-work then finds, and
-a check class the issue concerned goes to setup-checks from the next task,
-as build-work says for the issues after a refusal of auto mode. Read is
-whether the tool stands for use - on the search path for a command, as
+where it does, with a comment naming the line it read; a task the issue held
+is free again, which the readiness query of build-work then finds, and a
+check class the issue concerned goes to setup-checks from the next task, as
+build-work says for the issues after a refusal of auto mode. Read is whether
+the tool stands for use - on the search path for a command, as
 bin/devloop-tool-state --build reads it, in the vendor's folder for a
 browser for tests - and not whether the handed-over command installed: the
 person may have installed by another way, and a tool the search path finds
-is one the work can use, "A command handed over is backed, and its result
-is read" in docs/skill-conventions.md. The decision as recorded named
---installed; the entry of 28 October 2026 on the hook on SubagentStart says
-why the search path is read. Beside it, since the entry of 28 October 2026
-on the handover steps, where the search path does not reach a command's
-tool, the folder the issue's command installs into is read with
-bin/devloop-tool-state --installed, the command and the tool of the issue:
-go install puts a tool into ~/go/bin, which often stands on no search path,
-and the person then has installed as the issue asked and gets told nothing
-of why the issue stays open. Where that folder line says found, this
-program prints it as a line of its own, and the run says that the command
-installed the tool into the folder, that the folder is not in their PATH,
-that the issue therefore stays open, and the steps that put the folder on
-their search path, shared/install-issues-read.md, the wording (11) of that
-entry. The issue stays open in that case: the search path alone says
-whether the work can use the tool. The person's sentence of 27 October
-2026 above stands as the record of that day; since 28 October 2026 the
-handover says instead that where they install the tool later, devloop
-closes the issue at the next start and builds the task, wording (1) of the
-entry on the handover steps.
+is one the work can use, "A command handed over is backed, and its result is
+read" in docs/skill-conventions.md. Beside it, where the search path does
+not reach a command's tool, the folder the issue's command installs into is
+read with bin/devloop-tool-state --installed, the command and the tool of
+the issue: go install puts a tool into ~/go/bin, which often stands on no
+search path, and the person then has installed as the issue asked and gets
+told nothing of why the issue stays open. Where that folder line says found,
+this program prints it as a line of its own, and the run says that the
+command installed the tool into the folder, that the folder is not in their
+PATH, that the issue therefore stays open, and the steps that put the folder
+on their search path, shared/install-issues-read.md, in the wording
+docs/rationale.md holds under "## `shared/install-issues-read.md`". The
+issue stays open in that case: the search path alone says whether the work
+can use the tool. The handover says to the person that where they type the
+command later after all, here with ! or in a terminal with their word here,
+devloop closes the issue at once and builds the task, and where they install
+the tool another way, at the next start, in the wording docs/rationale.md
+holds under "## `shared/install-tool.md`".
 
 Usage
     devloop-install-issues [DIR]
@@ -53,27 +45,25 @@ Usage
 DIR is the project directory; without it CLAUDE_PROJECT_DIR, and without
 that the current directory, as bin/devloop-install-record takes it. The
 skills run it at every start, before the first thing that reads an open
-issue: the readiness query of build-work step 2, and the question on the
-rule for the classifier of auto mode in build-work and in plan-work. And
-since 30 October 2026, with --after-install, inside a session: where the
-person, after their no to the handover of a task's tool, ran the command
-in the same session after all - typed in Claude Code with ! where the
-handover gave it so, or typed in the terminal the handover named for the
-surface and the system, with their word here that it ran -, build-work
-step 3 point 7 and "The task itself", the run reads the result with
-bin/devloop-tool-state --installed and then runs this program, which
-closes the issue as at a start where the search path finds the tool; the
-one difference is the comment, which then says that the closing followed
-an install during a session and names no start. Decided by the person on
-30 October 2026, the roadmap entry of that date on the install: the run of
-29 October 2026 closed the issue in the session through this program,
-whose comment named a start that did not happen. The comment is text for
-the tracker; the one under --after-install stands in the words the person
-approved on 20 November 2026, decision (15) of the roadmap entry of that
-date on the handover by surface, and until that day it read "after an
-install typed in the session", which did not hold where the command ran in
-a terminal outside Claude Code, the usual case in the graphical panel and
-under Windows; the comment at a start has no approved wording.
+issue, whichever comes first: the in-flight query of start-work, the
+readiness query of build-work step 2, and the question on the rule for the
+classifier of auto mode in build-work and in plan-work,
+shared/install-issues-read.md. And with --after-install, inside a session:
+where the person, after their no to the handover of a task's tool, ran the
+command in the same session after all - typed in Claude Code with ! where
+the handover gave it so, or typed in the terminal the handover named for the
+surface and the system, with their word here that it ran -, build-work step
+3 point 7 and "The task itself", the run reads the result with
+bin/devloop-tool-state --installed and then runs this program, which closes
+the issue as at a start where the search path finds the tool; the one
+difference is the comment, which then says that the closing followed an
+install during a session and names no start, since none happened, and no
+install typed in the session, since the command may have run in a terminal
+outside Claude Code, the usual case in the graphical panel and under
+Windows. The comment is text for the tracker; the one under --after-install
+stands in the wording docs/rationale.md holds under "##
+`bin/devloop-install-issues`"; the comment at a start has no approved
+wording.
 
 Which issues. The open issues of the project labelled raised-here and
 needs-human, read with gh issue list, whose body carries the two lines every
@@ -96,70 +86,59 @@ shutil.which, as that program finds it, and called in DIR, each call with 60
 seconds, or with what is left of the ninety-five seconds of the whole call
 where that is less, below.
 
-How a command that does not answer is ended, since 14 November 2026, the
-roadmap entry of that date on gh under the bound. Every command this
-program runs - gh, and bash with bin/devloop-tool-state - runs under
-bin/devloop-bounded, the program beside this one, as
-bin/devloop-auto-mode-question runs gh since that day and for the reasons
-its head gives: a command that has not ended at its limit is ended with
-everything it started, its process group sent SIGTERM and, where something
-of it stands a second later, SIGKILL, the bound back at most two seconds
-after the limit with exit 124 and its line, read here as no answer within
-the seconds of that limit; the output goes to two files and through no
-pipe, and the input is empty, so that the call is back with the bound on
-every system; what the bound does not reach its head says, the block of
-milestone 12 on Windows with Git Bash in docs/defects.md among it. The
-limits of a command: gh 60 seconds a call. bin/devloop-tool-state bounds its
-own queries with sixty seconds each and holds, since 15 November 2026,
-ninety-five over its whole call, a query that does not answer leaving its
-line not read there, and this program's limit for it lies above what that
-takes: 72 seconds under --build, which with one TOOL asks at most one
-query, sixty seconds and the two its bound may take to return, and ten for
-the program itself; 107 seconds under --installed, the ninety-five of that
-program's whole call, the two and the ten, where it was 134 until that day,
-124 seconds for the two queries of go and the ten. Over them stands the
-limit of this program's own call, the next paragraph: a command has its own
-limit, or what is left of the call's ninety-five seconds where that is
-less, which under --installed it always is. So that program's own bound
-ends a query before this program's ends that program wherever that much of
-the call is left, and it prints its line not read; where less is left,
-this program's bound may end it first, and the answer is not decided with
-the seconds that were left. Where this program's bound fires, the bound of
-that program, which stands in the group this one's bound ends, ends its own
-command first, bin/devloop-bounded on a bound inside a bound.
+How a command that does not answer is ended. Every command this program runs
+- gh, and bash with bin/devloop-tool-state - runs under bin/devloop-bounded,
+the program beside this one, as bin/devloop-auto-mode-question runs gh and
+for the reasons its head gives: a command that has not ended at its limit is
+ended with everything it started, its process group sent SIGTERM and, where
+something of it stands a second later, SIGKILL, the bound back at most two
+seconds after the limit with exit 124 and its line, read here as no answer
+within the seconds of that limit; the output goes to two files and through
+no pipe, and the input is empty, so that the call is back with the bound on
+every system; what the bound does not reach its head says. The limits of a
+command: gh 60 seconds a call. bin/devloop-tool-state bounds its own queries
+with sixty seconds each and holds ninety-five over its whole call, a query
+that does not answer leaving its line not read there, and this program's
+limit for it lies above what that takes: 72 seconds under --build, which
+with one TOOL asks at most one query, sixty seconds and the two its bound
+may take to return, and ten for the program itself; 107 seconds under
+--installed, the ninety-five of that program's whole call, the two and the
+ten. Over them stands the limit of this program's own call, the next
+paragraph: a command has its own limit, or what is left of the call's
+ninety-five seconds where that is less, which under --installed it always
+is. So that program's own bound ends a query before this program's ends that
+program wherever that much of the call is left, and it prints its line not
+read; where less is left, this program's bound may end it first, and the
+answer is not decided with the seconds that were left. Where this program's
+bound fires, the bound of that program, which stands in the group this one's
+bound ends, ends its own command first, bin/devloop-bounded on a bound
+inside a bound.
 
-The limit over the whole call, since 15 November 2026, the roadmap entry of
-that date on a limit over the whole call. The program holds ninety-five
-seconds over its call, counted from its start, as bin/devloop-arm and
+The limit over the whole call. The program holds ninety-five seconds over
+its call, counted from its start, as bin/devloop-arm and
 bin/devloop-start-conditions hold theirs: no command starts once fewer than
-ten of them are left, and one that starts has its own limit, or what is
-left where that is less. So the program ends inside the 120 seconds of a
-Bash call, the limit of the call the texts start it in, however many issues
-it reads and however slowly each command answers: the last command is back
-at most two seconds after the ninety-five, the two its bound may take. A
+ten of them are left, and one that starts has its own limit, or what is left
+where that is less. So the program ends inside the 120 seconds of a Bash
+call, the limit of the call the texts start it in, however many issues it
+reads and however slowly each command answers: the last command is back at
+most two seconds after the ninety-five, the two its bound may take. A
 command that is not started answers as one that did not answer: issues: not
 decided, with the command and the message "no time left within the 95
 seconds of this call", the words of bin/devloop-arm, after the groups read
 until then; an issue closed before that stays closed, and the next start
-reads the others again. Until that day every command had its own limit and
-the whole call none, the list and up to four commands for every issue, a
-hundred issues at most: measured on 15 November 2026 at 6f92a5d on macOS
-and in alpine:3.22 with a stand-in for gh whose list answers after 50
-seconds, whose first blocking relation after 55 and whose second not at
-all, the program was back after 167 and 165 seconds.
+reads the others again. A limit for each command alone does not hold the
+call inside those 120 seconds: the program runs the list and up to four
+commands for every issue, a hundred issues at most.
 
-Until 14 November 2026 every command ran through
-subprocess.run with a timeout of sixty seconds, which ends the one process
-it started: what the command had started ran on, under
-bin/devloop-tool-state its bound with the query, until that bound's own
-sixty seconds; and the two limits being the same number, this program's
-fired first and ended with issues: not decided where the tool state program
-would have printed its line a moment later. Measured on 14 November 2026 on
-macOS and in alpine:3.22 with a stand-in for the project's Playwright that
-starts a sleep and waits in a second one: back after 60.011 and 60.025
-seconds with no answer within 60 seconds and exit 2, and, this program's
-limit set to one second, the bound of the tool state program and both
-sleeps standing for the rest of its sixty.
+Each command runs under the bound and under no timeout of subprocess.run:
+such a timeout ends the one process it started, and what the command started
+runs on, under bin/devloop-tool-state its bound with the query, until that
+bound's own sixty seconds, docs/skill-conventions.md, "Environment
+constraints, measured", the point "At a timeout `subprocess.run` of CPython
+ends the one process it started". And the limit for bin/devloop-tool-state
+lies above that program's own, since with the two at the same number this
+program's fires first and ends with issues: not decided where the tool state
+program would print its line a moment later.
 
 What is read. For each issue, bin/devloop-tool-state --build TOOL, the
 program beside this one run with bash in DIR, whose first line is the
@@ -205,72 +184,58 @@ argument it does not know.
 It needs python3, bash, git and gh, and nothing else. gh, and bash for the
 call of bin/devloop-tool-state, are looked up on PATH on every system, and
 where PATH holds none, that command is not started and the message is the
-system's for a file that is not there, naming it, since 14 November 2026.
-On macOS and Linux bash is looked up for that call alone, the bound running
-by its first line, /bin/bash, so that with no bash on PATH the calls of gh
-before it run all the same. Under Windows bash runs the bound of every
-command, and where PATH holds none, no command is started and the message
-names bash, since 15 November 2026; from 14 November 2026 until then the
-bare name bash went into the command line there, every call of gh was
-started all the same, and the message was [WinError 2] with the text of
-Windows, naming nothing, as the head of bin/devloop-auto-mode-question says
-with the lines of CPython; and until 15 November 2026 this head said of
-every system that nothing is started where PATH holds no gh or no bash.
-The self-test runs
-every outcome against a stand-in for gh that answers from scripted files, as
-the self-test of bin/devloop-auto-mode-question does - the stand-in first on
-the path, a launcher of sh on macOS and Linux and of cmd on Windows, the
-configuration of gh pointing at an empty directory, no token in the
-environment - and against the real bin/devloop-tool-state beside this
-program, with a tool that stands on the self-test's own path and one that
-does not, one installed by a stand-in for go into a folder the search path
-does not reach, and a browser in a project without its package, which the
-program cannot read; nothing of it reaches GitHub, and the settings of this
-machine are not touched. The cases of a command that does not answer, since
-14 November 2026: the stand-in for gh, a stand-in for the project's
-Playwright under --build and the stand-in for go under --installed each
-start a second process and stand with it, each writing a mark into a file
-of its own, for a minute at most; the self-test loads this program in an
-interpreter of its own, sets the limit of that call to a few seconds there
-and calls it, so that no setting of the environment moves a limit in
-operation, and holds the answer to the message with those seconds, to the
-files standing still once the program has returned, and to the call being
-back no later than those seconds and two after a call that is answered at
-once. A call through the loader that is answered at once, or that starts
-nothing, has ten seconds, STEP, the fewest a command starts with in
-operation, since 25 November 2026, the second part of order (5) of
-milestone 12: in operation the limit of a command is never below those
-ten, so that such a case red under a few seconds on a machine that is
-held up says nothing of operation, and one red under ten does; the few
-seconds stand where a command does not answer alone, and the comparison
-of the two calls reads how long each took and no limit of the first.
-Until then such a call had the few seconds as well, and on 22 November
-2026 the case under --build went red once in the run of the workflow's
-steps, not answered within its three. In the case of a few seconds of
-the whole call left, below, the two calls of gh, which are answered at
-once, had those few as well until the addendum of 25 November 2026 to
-that part, the self-test's clock standing at the ninety-five less the
-few before the first command; since that addendum no command that is
-answered at once starts with fewer than ten seconds in any case here.
-The cases on the limit over the whole call, since 15 November 2026:
-where DEVLOOP_ISSUES_CLOCK names a file, the self-test's loader puts that
-file in the place of the program's clock, the seconds since its start, and
-the stand-in for gh adds to it the seconds a case gives an answer, as the
+system's for a file that is not there, naming it. On macOS and Linux bash is
+looked up for that call alone, the bound running by its first line,
+/bin/bash, so that with no bash on PATH the calls of gh before it run all
+the same. Under Windows bash runs the bound of every command, and where PATH
+holds none, no command is started and the message names bash, where a start
+with the bare name bash in the command line gives [WinError 2] with the text
+of Windows, naming nothing, as the head of bin/devloop-auto-mode-question
+says with the lines of CPython. The self-test runs every outcome against a
+stand-in for gh that answers from scripted files, as the self-test of
+bin/devloop-auto-mode-question does - the stand-in first on the path, a
+launcher of sh on macOS and Linux and of cmd on Windows, the configuration
+of gh pointing at an empty directory, no token in the environment - and
+against the real bin/devloop-tool-state beside this program, with a tool
+that stands on the self-test's own path and one that does not, one installed
+by a stand-in for go into a folder the search path does not reach, and a
+browser in a project without its package, which the program cannot read;
+nothing of it reaches GitHub, and the settings of this machine are not
+touched. The cases of a command that does not answer: the stand-in for gh, a
+stand-in for the project's Playwright under --build and the stand-in for go
+under --installed each start a second process and stand with it, each
+writing a mark into a file of its own, for a minute at most; the self-test
+loads this program in an interpreter of its own, sets the limit of that call
+to a few seconds there and calls it, so that no setting of the environment
+moves a limit in operation, and holds the answer to the message with those
+seconds, to the files standing still once the program has returned, and to
+the call being back no later than those seconds and two after a call that is
+answered at once. A call through the loader that is answered at once, or
+that starts nothing, has ten seconds, STEP, the fewest a command starts with
+in operation: in operation the limit of a command is never below those ten,
+so that such a case red under a few seconds on a machine that is held up
+says nothing of operation, and one red under ten does; the few seconds stand
+where a command does not answer alone, and the comparison of the two calls
+reads how long each took and no limit of the first. No command that is
+answered at once starts with fewer than ten seconds in any case here, the
+two calls of gh in the case of a few seconds of the whole call left, below,
+among them. The cases on the limit over the whole call: where
+DEVLOOP_ISSUES_CLOCK names a file, the self-test's loader puts that file in
+the place of the program's clock, the seconds since its start, and the
+stand-in for gh adds to it the seconds a case gives an answer, as the
 stand-in of bin/devloop-arm does, so that the cases wait for nothing; the
 loader alone reads that variable, and no setting of the environment moves
 the clock in operation. A call of gh and a call of the tool state program
-are not started with nine of the ninety-five seconds left, and every
-command of an issue is started with ten; and the tool state program,
-started with a few seconds left, the fewest a command starts with set to
-those few by the loader, has those and not its 72: the clock of that case
-starts at 0 and the blocking relation of its issue takes the ninety-five
-less those few on it, as the list does in the case of
-bin/devloop-auto-mode-question, so that the two calls of gh before the
-tool state program start with the ninety-five left and have their sixty.
-And no bash on PATH:
-under Windows no command started and the message naming bash; on macOS and
-Linux gh called and the tool state program not started, the message naming
-bash.
+are not started with nine of the ninety-five seconds left, and every command
+of an issue is started with ten; and the tool state program, started with a
+few seconds left, the fewest a command starts with set to those few by the
+loader, has those and not its 72: the clock of that case starts at 0 and the
+blocking relation of its issue takes the ninety-five less those few on it,
+as the list does in the case of bin/devloop-auto-mode-question, so that the
+two calls of gh before the tool state program start with the ninety-five
+left and have their sixty. And no bash on PATH: under Windows no command
+started and the message naming bash; on macOS and Linux gh called and the
+tool state program not started, the message naming bash.
 """
 
 import errno
@@ -291,7 +256,7 @@ SECONDS = 60
 # the limits for bin/devloop-tool-state, above what that program takes: under --build one query, sixty seconds and the two its bound may take to return, and ten for the program itself; under --installed the ninety-five seconds of that program's whole call, the two and the ten, more than this program's own call ever has left
 BUILD_SECONDS = 72
 INSTALLED_SECONDS = 107
-# the limit over the whole call and the fewest seconds of it a command starts with, as bin/devloop-arm holds them, since 15 November 2026
+# the limit over the whole call and the fewest seconds of it a command starts with, as bin/devloop-arm holds them
 LIMIT = 95
 STEP = 10
 BEGAN = time.monotonic()
@@ -430,11 +395,10 @@ def tool_line(tool, d):
 def folder_line(tool, command, d):
     """The first line of bin/devloop-tool-state --installed COMMAND TOOL,
     the folder the command's installer writes to, read where the search
-    path does not reach the tool, since the entry of 28 October 2026 on the
-    handover steps: (line, failure), the line only where it says found at,
-    None where it says not found or not read or the program refuses the
-    command or the tool, and failure the command and the message where the
-    program did not answer."""
+    path does not reach the tool: (line, failure), the line only where it
+    says found at, None where it says not found or not read or the program
+    refuses the command or the tool, and failure the command and the
+    message where the program did not answer."""
     env = dict(os.environ)
     env["CLAUDE_PROJECT_DIR"] = d
     out, shown, err, rr = run(["bash", TOOL_STATE, "--installed", command, tool], d, env, INSTALLED_SECONDS)
@@ -509,7 +473,7 @@ def read(d, after_install=False):
         if not stands:
             print("closed: no")
             continue
-        # the comment names when devloop closed: at a start, or after an install during a session, --after-install, since 30 October 2026, in the words approved on 20 November 2026
+        # the comment names when devloop closed: at a start, or after an install during a session, --after-install, in the wording docs/rationale.md holds under "## `bin/devloop-install-issues`"
         comment = ("devloop closed this issue %s, the tool standing on this machine now: %s"
                    % ("after an install during a session" if after_install else "at the start of a session", line))
         out, shown, err, _ = run(["gh", "issue", "close", str(number), "--comment", comment], d)

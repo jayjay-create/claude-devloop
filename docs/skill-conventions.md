@@ -1227,8 +1227,11 @@ run described — it does not see; that half is held by reading, under the third
 rule of "A field is not an answer to a question it was not asked" for every
 change. The comments of the hooks under `hooks/`, of
 `bin/devloop-command-reader`, the whole file with its head, its self-test and
-its awk program, and of `bin/devloop-bounded` and `bin/devloop-tool-state`,
-each with its head and the names of the cases of its self-test, carry no date
+its awk program, of `bin/devloop-bounded` and `bin/devloop-tool-state`,
+each with its head and the names of the cases of its self-test, and of
+`bin/devloop-install-issues`, `bin/devloop-auto-mode-question` and
+`bin/devloop-install-note`, each with its head, its docstrings where it is
+written in Python and the names of the cases of its self-test, carry no date
 and no history either: a comment says what the code does and why, names an
 approved wording by the place where `docs/rationale.md` holds it, and names a
 measurement by its point under "Environment constraints, measured" in this
@@ -1236,8 +1239,9 @@ file. A date that
 belongs to what the code does is no history and stays, such as the day in
 `hooks/pre-tool-use-identity-guard.sh` that decides whether the run adds the
 note for an old account. The approved wording of a text a hook has the run give
-a user stands in `docs/rationale.md` under the hook's file. No step and no check
-reads the dates in these comments; they are held by reading.
+a user stands in `docs/rationale.md` under the hook's file, and that of a text a
+program under `bin/` gives a user itself under the program's file. No step and
+no check reads the dates in these comments; they are held by reading.
 
 **The person approves a text to a user before the build, and no text to
 Claude.** Before a build the person approves only a text from which an action
@@ -1613,7 +1617,17 @@ tells CRLF from LF, red where an input carries none or the comparison does not
 tell them apart. Measured on `windows-latest` on 18 November 2026, in the green
 run of that step: under Git Bash `grep -c` with a carriage return as its
 pattern counted 0 in a file whose bytes carry 4, and a reading taken up as the
-step takes up every reading kept its carriage return. A place added later is
+step takes up every reading kept its carriage return. Measured on
+`windows-latest`, the roadmap entry "The install programs keep a file's line
+ending and say pip is not read" of 25 November 2026, in the job hooks on every
+system with GNU Awk 5.4.1: under Git Bash this awk reads a file without the
+carriage return before each line feed and writes what it prints as it stands,
+and `head` and `tail` read the bytes as they stand; of a file at CRLF that put
+of `bin/devloop-install-note` had appended the heading to, the five lines awk
+had read out of the file and printed back ended on LF alone, and the two it
+printed with a carriage return of its own on CRLF. So put sets the file
+together from `head`, `printf` and `tail`, and awk prints two numbers and no
+byte of a line. A place added later is
 held to the rule by that step only where the step is given a case for it, and a
 step of the job `stock-take`, the check `main` requires, finds a place without
 one: every line under `hooks/`, `bin/`, `skills/` and `shared/` that reads a
@@ -3458,6 +3472,34 @@ look of `bin/devloop-bounded` reads `/proc/self/mounts` once for a bound, and
 where that line carries `hidepid=` among its options, where the table holds no
 such line or where it cannot be read, the look goes by what kill said, the side
 on which no process loses its second.
+
+**At a timeout `subprocess.run` of CPython ends the one process it started, and
+what that process started runs on.** Read in `Lib/subprocess.py` of CPython at
+the tags v3.14.7 and v3.12.16 and measured on macOS with Python 3.14.7 and in a
+container of `alpine:3.22` with Python 3.12.16, the roadmap entry "A gh that
+does not answer ends with all it started, two ends split", of 14 November 2026.
+The reading: at a timeout `subprocess.run` ends the one process it started,
+lines 555 to 571 and 548 to 564, by SIGKILL to its one number on macOS and under
+Linux, lines 2244 and 2203, and by TerminateProcess under Windows, lines 1707
+and 1673, where it then reads the output to its end without a limit, lines 566
+and 559. Measured at `21fa71f`, before the build of that entry, which put every
+command of `bin/devloop-auto-mode-question` and `bin/devloop-install-issues`
+under `bin/devloop-bounded`: each program loaded in an interpreter of its own,
+its limit set to one second and its main called, `gh` a stand-in that starts
+`sleep 7383 &` and waits in `sleep 7385`, the first was back after 1.047 and
+1.032 seconds and the second after 1.004 and 1.005, each with "no answer within
+1 seconds" and exit 2, both sleeps found by pgrep at the return and three
+seconds later. And with `gh` answering and the query under
+`bin/devloop-tool-state --build playwright:webkit` a stand-in that starts
+`sleep 7387 &` and waits in `sleep 7389`, `bin/devloop-install-issues` was back
+after 1.270 and 1.008 seconds with the same message, the bound of the tool state
+program with its watchdog and both sleeps found at the return and three seconds
+later, and none of them 64 seconds later, that bound having fired. So the two
+programs run each command under `bin/devloop-bounded`, which ends a command
+that has not ended at its limit with its process group, and the output of a
+command goes to two files and through no pipe, its input empty, so that the
+call is back with the bound on every system, whatever a process that outlived
+the bound holds.
 
 ## Who may invoke a skill
 
