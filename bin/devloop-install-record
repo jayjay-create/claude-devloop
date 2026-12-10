@@ -3,7 +3,9 @@
 # docs/agents/environment.md as it stands on the default branch as last
 # fetched, refs/remotes/origin/<default>, never as it stands in the working
 # tree. The install guard and the session-start hook both read the record
-# through this program, so that the two cannot disagree about it.
+# through this program, so that the two cannot disagree about it;
+# bin/devloop-tool-state reads it for its line on the record, and
+# setup-project where it asks whether a record stands.
 # See docs/skill-conventions.md, "The install guard reads a record".
 #
 # With --dependency, the same reading of the section "## Dependency

@@ -5,9 +5,12 @@
 # that a setup landed: read off the tree, a setup broken off after the write
 # and before the merge would count as set up in the next session. The
 # session-start hook reads the state through this program without --fetch, so
-# that no network is reached at the start of a session; the skills that act
-# on the answer - start-work step 1, plan-work and untangle-idea before their
-# first write, setup-project before its refresh - read it with --fetch.
+# that no network is reached at the start of a session, and so does
+# hooks/subagent-start-install.sh at the start of a subagent; the skills that
+# act on the answer - start-work step 1, plan-work and untangle-idea before
+# their first write, setup-project before its refresh - read it with --fetch.
+# bin/devloop-install-note takes the default branch off the ref line, and the
+# shared texts on a change set aside read the set-aside lines.
 # See docs/skill-conventions.md, "The setup state is read off the default
 # branch".
 #

@@ -5,8 +5,11 @@
 # moved to the background and goes on running there, not ended, and nothing
 # here has measured that; a skill that repeats it would then start a second
 # one beside the first. GNU timeout does this and is not on a stock macOS.
-# bin/devloop-setup-state bounds its fetch through this program, and
-# bin/devloop-start-conditions every query to GitHub. See
+# bin/devloop-setup-state bounds its fetch through this program,
+# bin/devloop-arm, bin/devloop-start-conditions and
+# bin/devloop-auto-mode-question every call of gh, bin/devloop-tool-state
+# every query of a vendor or an installer, and bin/devloop-install-issues
+# every command it runs. See
 # docs/skill-conventions.md, "Environment constraints, measured", the point
 # "A command that reaches the time limit of its call".
 #
