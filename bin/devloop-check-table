@@ -3,7 +3,8 @@
 # none of the four forms a status has: filled, empty, skipped (state): <the
 # state that keeps the class off>, skipped (user): <the user's reason>. The
 # two table guards under hooks/ read the table through this program, so that
-# the two cannot disagree about what a form is.
+# the two cannot disagree about what a form is, and bin/devloop-start-conditions
+# reads the forms through it for start condition 1.
 # See docs/skill-conventions.md, "The `checks.md` parsers are shell scripts".
 #
 # Usage: devloop-check-table [FILE]

@@ -1,12 +1,7 @@
 #!/bin/bash
 # Prints one line that says on which surface of Claude Code this call runs,
 # on which system, and by which situation a command is handed over to the
-# person there, since 20 November 2026, the second part of order (4) of
-# milestone 12: decision (5) of the roadmap entry of 20 November 2026 on the
-# handover by surface, and decisions (3), (4), (8) and (12) of that entry for
-# the third field. Until that day every text and every hook handed a command
-# that asks nothing over as typed in Claude Code with ! in front, on every
-# surface and every system, and nothing read where the session runs.
+# person there.
 #
 # Usage: devloop-surface
 #        devloop-surface --self-test
@@ -15,14 +10,15 @@
 #   surface: SURFACE | system: SYSTEM | handover: HANDOVER
 #
 # SURFACE, read off the environment variable CLAUDE_CODE_ENTRYPOINT, the same
-# on a hook, on an insert line and in the Bash tool, measured on 9 November
-# 2026, the roadmap entry of that date on the surface reading. Claude Code
-# keeps a value its environment carries, claude-vscode and claude-desktop
-# among them, but for two: a cli becomes sdk-cli on the condition on which
-# Claude Code sets sdk-cli and not cli where no value stands, and local_agent
-# is written local-agent; without a value it sets mcp,
-# claude-code-github-action, sdk-cli or cli. Read in the program of Claude
-# Code 2.1.329 on 20 November 2026, the function unchanged against 2.1.328.
+# on a hook, on an insert line and in the Bash tool, docs/skill-conventions.md,
+# "Environment constraints, measured", the point "Claude Code names the
+# surface it runs on in one environment variable". Claude Code keeps a value
+# its environment carries, claude-vscode and claude-desktop among them, but
+# for two: a cli becomes sdk-cli on the condition on which Claude Code sets
+# sdk-cli and not cli where no value stands, and local_agent is written
+# local-agent; without a value it sets mcp, claude-code-github-action, sdk-cli
+# or cli. Read in the program of Claude Code 2.1.329, the function unchanged
+# against 2.1.328.
 #   terminal         cli: Claude Code in a terminal
 #   terminal-vscode  cli, and TERM_PROGRAM reads vscode: the terminal of VS
 #                    Code, a claude typed there and the extension's setting
@@ -68,11 +64,10 @@
 # The line carries the words above and nothing read: a value of the variable
 # that is none of the three is not printed, since the line lands in the text
 # of every skill and in the messages of four hooks. No setting of Claude Code
-# is read, decision (1) of that entry: respondToBashCommands and defaultShell
-# hold in files and sources a program cannot read. TERM_PROGRAM is read for
-# the third part of the order, whose steps for the search path differ in the
-# terminal of VS Code, decision (6); for the forms that terminal is a
-# terminal.
+# is read: respondToBashCommands and defaultShell hold in files and sources a
+# program cannot read. TERM_PROGRAM is read for the steps for the search
+# path, shared/path-steps.md, which differ in the terminal of VS Code; for
+# the forms that terminal is a terminal.
 #
 # Exit 2 with one line on stderr on an argument. It needs bash and uname and
 # nothing else.
@@ -80,17 +75,16 @@
 # stands first on the search path of the self-test's own calls and nowhere
 # else, and one case without the stand-in, which names the system the
 # self-test runs on as bash's OSTYPE has it; it prints one line per case and
-# exits 1 at the first that does not come out as this head says. Since 27
-# November 2026 the case without the stand-in is left out, with a line that
-# says so and why, where the environment variable DEVLOOP_UNAME_STAND_IN is
-# set and not empty: whoever starts the self-test behind a stand-in for uname
-# of their own says so by that variable, as scripts/devloop-run-workflow does
-# in its second run of the step of the self-tests, where uname -s answers as
-# Git Bash; the case holds the answer of uname against OSTYPE, a second
-# source that no stand-in for uname answers, so that behind one it would be
-# red by construction and not for a fault. The count of the last line is one
-# lower then. The variable is read in the self-test alone, by no other path
-# of this program.
+# exits 1 at the first that does not come out as this head says. The case
+# without the stand-in is left out, with a line that says so and why, where
+# the environment variable DEVLOOP_UNAME_STAND_IN is set and not empty:
+# whoever starts the self-test behind a stand-in for uname of their own says
+# so by that variable, as scripts/devloop-run-workflow does in its second run
+# of the step of the self-tests, where uname -s answers as Git Bash; the case
+# holds the answer of uname against OSTYPE, a second source that no stand-in
+# for uname answers, so that behind one it would be red by construction and
+# not for a fault. The count of the last line is one lower then. The variable
+# is read in the self-test alone, by no other path of this program.
 set -u
 
 selftest() {
@@ -173,7 +167,7 @@ claude-desktop" -;                 expect "a value of two lines: the surface unk
     *) here=unknown ;;
   esac
   case "$here" in windows) goes=windows ;; unknown) goes=unknown ;; *) goes=terminal ;; esac
-  # left out, with a line, where DEVLOOP_UNAME_STAND_IN is set and not empty, since 27 November 2026: the call that started this self-test says by that variable that uname is answered by a stand-in of its own, as scripts/devloop-run-workflow does in its second run of the step of the self-tests, and such a stand-in answers uname and not OSTYPE, so that the two sources differ there by construction and not for a fault
+  # left out, with a line, where DEVLOOP_UNAME_STAND_IN is set and not empty: the call that started this self-test says by that variable that uname is answered by a stand-in of its own, as scripts/devloop-run-workflow does in its second run of the step of the self-tests, and such a stand-in answers uname and not OSTYPE, so that the two sources differ there by construction and not for a fault
   if [ -n "${DEVLOOP_UNAME_STAND_IN:-}" ]; then
     echo "left out behind a stand-in for uname: no stand-in: the system this self-test runs on, $here, since DEVLOOP_UNAME_STAND_IN says that uname is answered by a stand-in of the call that started this self-test, and bash's OSTYPE, the second source this case holds the answer of uname against, is answered by none"
   else
@@ -202,7 +196,7 @@ case "$(uname -s 2>/dev/null)" in
   MINGW*|MSYS*|CYGWIN*|Windows*) SYSTEM=windows ;;
   *) SYSTEM=unknown ;;
 esac
-# the system before the surface, point 1 of decision (8)
+# the system before the surface, as the head says under HANDOVER
 case "$SYSTEM/$SURFACE" in
   windows/*) HANDOVER=windows ;;
   unknown/*|*/unknown) HANDOVER=unknown ;;

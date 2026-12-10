@@ -1225,13 +1225,10 @@ A step of the job `stock-take` in `.github/workflows/stock-take.yml`, the check
 History written without a date — "until then", an entry named by its subject, a
 run described — it does not see; that half is held by reading, under the third
 rule of "A field is not an answer to a question it was not asked" for every
-change. The comments of the hooks under `hooks/`, of
-`bin/devloop-command-reader`, the whole file with its head, its self-test and
-its awk program, of `bin/devloop-bounded` and `bin/devloop-tool-state`,
-each with its head and the names of the cases of its self-test, and of
-`bin/devloop-install-issues`, `bin/devloop-auto-mode-question` and
-`bin/devloop-install-note`, each with its head, its docstrings where it is
-written in Python and the names of the cases of its self-test, carry no date
+change. The comments of the hooks under `hooks/` and of every program under
+`bin/`, each program with its head, its docstrings where it is written in
+Python and the names of the cases of its self-test, the awk program of
+`bin/devloop-command-reader` included, carry no date
 and no history either: a comment says what the code does and why, names an
 approved wording by the place where `docs/rationale.md` holds it, and names a
 measurement by its point under "Environment constraints, measured" in this
@@ -2202,8 +2199,8 @@ where the output says that a tool of the chain was not found, the message says
 that the check did not run and found nothing, which tool is missing, and that
 what closes it — the directory on the PATH the runner uses, or the target
 calling the tool by the path the installer wrote to — belongs in the
-repository. The shapes it reads, with the measurement behind them, the head of
-that program says.
+repository. The shapes it reads, the head of that program says, and the
+measurement behind them the point "Where a tool of a recipe is missing" below.
 
 **The setup state is read off the default branch, and the working tree decides
 one thing beside it.** One program answers every place that asks whether a
@@ -3229,7 +3226,20 @@ entry "Conditions 6 and 7 at the mark, the rule asked after a refusal, titles."
 of 22 October 2026 gives the same page as saying that the classifier reads no
 `autoMode` from a project's `.claude/settings.json` or
 `.claude/settings.local.json`. So the rule devloop enters for auto mode stands
-in `~/.claude/settings.json`, and it can stand there alone.
+in `~/.claude/settings.json`, and it can stand there alone. In the reading of 9
+October 2026 the page says under "Override the block and allow rules" that
+`autoMode.allow` holds "exceptions to soft block rules" as "an array of prose
+descriptions, read as natural-language rules", and notes that "to keep the
+built-in rules while adding your own, include the literal string `"$defaults"`
+in the array", the roadmap entry "The open findings on the install guard,
+eight, measured on this machine…". And the settings page of Claude Code, read
+on 9 October 2026 under "Configuration directories", says "To keep the
+home-directory files somewhere else, set `CLAUDE_CONFIG_DIR`; Claude Code then
+stores your settings, session history, and plugins there instead", the roadmap
+entry "Step 8 of `setup-checks`: a reading before the question, the question
+field by field…": so `bin/devloop-auto-mode-rule` reads and writes
+`settings.json` under `CLAUDE_CONFIG_DIR` where that is set and under
+`~/.claude` otherwise.
 
 **A global update of npm updates the packages installed globally, under each of
 its four aliases.** Read on 13 October 2026 at
@@ -3501,6 +3511,58 @@ command goes to two files and through no pipe, its input empty, so that the
 call is back with the bound on every system, whatever a process that outlived
 the bound holds.
 
+**Where a tool of a recipe is missing, make names the word itself where it
+executes it, and a shell names it with 127 where the recipe goes through one.**
+Measured on 21 October 2026 with GNU Make 3.81, the make of macOS, the roadmap
+entry "Milestone 3, part 4, built as the person decided on 20 and 21 October
+2026…": a recipe `govulnchk-nothere ./...`, no shell metacharacter, make
+executes the word itself and prints `make: govulnchk-nothere: No such file or
+directory` and `make: *** [vuln] Error 1`, exit 2, no 127 anywhere, the same
+for a path; `govulnchk-nothere ./... && true`, through the shell, `/bin/sh:
+govulnchk-nothere: command not found` and `Error 127`, with `SHELL=/bin/bash`
+the same with `/bin/bash:`, with `SHELL=/bin/zsh` `zsh:1: command not found:
+govulnchk-nothere` and `Error 127`, and with `SHELL=/bin/dash` `/bin/dash: 1:
+govulnchk-nothere: not found` and `Error 127`; `govulnchk-nothere ./... | cat`,
+the shell's line and make exit 0, the pipe's status being `cat`'s, which
+nothing in the hooks can read as red. Other causes: `sh -c "exit 1"`, `Error 1`
+and no such line; `cat missing.txt`, `cat: missing.txt: No such file or
+directory`; `cd /nowhere && ls`, `/bin/sh: line 0: cd: /nowhere: No such file
+or directory`; `make -f missing.mk`, `make: missing.mk: No such file or
+directory` with `No rule to make target`. The shells alone: `/bin/sh -c
+govulnchk-nothere` exits 127 with `command not found`, `/bin/dash` with `not
+found`. So `bin/devloop-missing-tool` reads two shapes: a shell naming the word
+it could not run, with 127 in the output or as the runner's exit, and make
+naming the word itself, which GNU Make 3.81 ends with `Error 1`, unless `No
+rule to make target` stands beside it.
+
+**Claude Code names the surface it runs on in one environment variable, the
+same on a hook, on an insert line and in the Bash tool.** Measured on 9
+November 2026 on the person's Mac, the roadmap entry "Surface reading measured,
+machines for the closing runs decided.", by a probe that writes one line from a
+hook on SessionStart, from an insert line of a skill and from a call of the
+tool `Bash`: `claude` in the Terminal of macOS under Claude Code 2.1.321,
+`CLAUDE_CODE_ENTRYPOINT=cli` on the hook, on the insert line and in `Bash`,
+`TERM_PROGRAM=Apple_Terminal`; `claude` in the built-in terminal of VS Code
+1.135.0, `cli` on all three ways and `TERM_PROGRAM=vscode`; the extension for
+VS Code with "Use Terminal", `cli` on all three ways; the graphical panel of
+the extension, `CLAUDE_CODE_ENTRYPOINT=claude-vscode` on all three ways and
+`TERM_PROGRAM=vscode`; a local session of the desktop app,
+`CLAUDE_CODE_ENTRYPOINT=claude-desktop` on all three ways and no
+`TERM_PROGRAM`. None of the eleven pages of the vendor read for that entry
+names the variable: it is the vendor's and undocumented, and where the vendor
+changes it, the measurement is to be made again. Read in the program of Claude
+Code 2.1.329 on 20 November 2026 and held against 2.1.328, the roadmap entry "A
+handover follows the surface and the system, read by one program": the
+function, the same in 2.1.328 but for its name, writes a `local_agent` that
+stands in the environment as `local-agent`; turns a `cli` that stands there
+into `sdk-cli` on the condition on which it sets `sdk-cli` and not `cli` where
+no value stands; and without a value sets `mcp` where its arguments carry `mcp
+serve` and `claude-code-github-action` under `CLAUDE_CODE_ACTION`, before it
+sets `sdk-cli` or `cli`; `claude-vscode` and `claude-desktop` stay as the
+environment has them. So `bin/devloop-surface` reads the surface off that
+variable, and `TERM_PROGRAM` for `cli` alone, the graphical panel carrying
+`TERM_PROGRAM=vscode` as well.
+
 ## Who may invoke a skill
 
 Two states, no third.
@@ -3664,17 +3726,28 @@ nothing a program runs, and so has a section of its own, outside the heading
 
 ## Before a push, the branch is audited
 
-Every branch of an order gets its audit before the push, as the last part of
-the order, in a session of Claude Code that did not build it. That session
-reads the diff of the branch, its code and its texts, and it searches the whole
-repository, with several patterns for each subject, for every place that a
-change or a decision of the branch makes wrong. What it finds in a document it
-mends in one commit that changes nothing but `docs/`, so that the runs recorded
-on the branch count. Where the branch adds no run to `docs/stock-take.tsv`, no
-run of the branch stands before that commit, and the same commit mends a
-comment line of a program under `hooks/`, `bin/`, `scripts/` or `.github/` as
-well, so long as every file it changes, read without its comment lines, stands
-as before the commit. At any other error in the code it stops and reports.
+A branch of an order gets its audit before the push, as the last part of the
+order, in a session of Claude Code that did not build it, where the branch
+changes behaviour, a line of code under `hooks/`, `bin/`, `scripts/` or
+`.github/` that is no comment or a text the model loads under `skills/`,
+`shared/` or `output-styles/`, or where it rewrites blocks of
+`docs/defects.md` or paragraphs of `docs/plan.md` in numbers, each weighed
+against the entries. That session reads the diff of the branch, its code and
+its texts, and it searches the whole repository, with several patterns for
+each subject, for every place that a change or a decision of the branch makes
+wrong. What it finds in a document it mends in one commit that changes nothing
+but `docs/`, so that the runs recorded on the branch count. Where the branch
+adds no run to `docs/stock-take.tsv`, no run of the branch stands before that
+commit, and the same commit mends a comment line of a program under `hooks/`,
+`bin/`, `scripts/` or `.github/` as well, so long as every file it changes,
+read without its comment lines, stands as before the commit. At any other
+error in the code it stops and reports. A branch that changes comments and a
+few places under `docs/` alone, its code shown unchanged by a comparison
+without the comment lines, gets no audit of its own: the check of the branch
+against the code before the merge reads every place it changes, holds every
+sentence it adds under `docs/` against the entry that sentence names and
+searches the repository as an audit does, and what it finds goes into the
+patch of the merge; an audit there would read the same places a second time.
 Before a milestone gets its line "Done on", an audit holds the whole of what
 the milestone covers against the plan. No audit is an order of its own after a
 merge, and none is made at a handover of the chat; an order that is itself an

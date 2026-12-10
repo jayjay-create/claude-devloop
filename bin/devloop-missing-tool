@@ -1,22 +1,18 @@
 #!/bin/bash
 # Reads the output of a check target that failed and says whether it failed
 # because a tool of the chain is not found on the search path the chain runs
-# under, since 21 October 2026: hooks/stop-checks.sh and
-# hooks/post-tool-use-checks.sh, which run the chain, read every failure
-# through this program, so that the two cannot disagree about what a missing
-# tool looks like. It answers the should of the roadmap entry of 30 September
-# 2026 on devloop-test-s, whose chain went red on govulncheck and gosec not
-# found on the PATH make runs under and was got past in the session: a red
-# from a tool not on the PATH is read as that, and named.
+# under: hooks/stop-checks.sh and hooks/post-tool-use-checks.sh, which run
+# the chain, read every failure through this program, so that the two cannot
+# disagree about what a missing tool looks like. A red from a tool not on the
+# PATH is read as that, and named: the check did not run and found nothing.
 #
 # Usage: devloop-missing-tool EXIT < the output of the target
 #        devloop-missing-tool --self-test
 # EXIT is the status the runner ended with.
 #
 # Exit 0 and the name of the tool on one line where the output says a tool is
-#   missing, in one of two shapes, measured on 21 October 2026 with GNU Make
-#   3.81 on macOS and the shells of that machine, the roadmap entry of that
-#   date on milestone 3, part 4:
+#   missing, in one of two shapes, docs/skill-conventions.md, "Environment
+#   constraints, measured", the point "Where a tool of a recipe is missing":
 #   (a) a shell naming the word it could not run - "sh: X: command not
 #   found", "/bin/bash: X: command not found", "/bin/sh: X: No such file or
 #   directory" for a path, with "line N" behind the shell where it prints

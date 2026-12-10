@@ -3,59 +3,56 @@
 # docs/agents/environment.md as it stands on the default branch as last
 # fetched, refs/remotes/origin/<default>, never as it stands in the working
 # tree. The install guard and the session-start hook both read the record
-# through this program, so that the two cannot disagree about it.
+# through this program, so that the two cannot disagree about it;
+# bin/devloop-tool-state reads it for its line on the record, and
+# setup-project where it asks whether a record stands.
 # See docs/skill-conventions.md, "The install guard reads a record".
 #
-# With --dependency, since 22 October 2026, the same reading of the section
-# "## Dependency permission" of the same file, the record on whether the run
-# may add check tools to the project's packages - start condition 7 of the
-# mode with nobody there, where the install record is condition 6. The guard
-# on the mark, hooks/pre-tool-use-mark-guard.sh, reads both conditions
-# through this program when the mark is written - since 25 October 2026 by
-# way of bin/devloop-start-conditions, which the skills read the start
-# conditions with too - so that the hook and the install guard read one
-# record one way. Under --dependency the keys are
+# With --dependency, the same reading of the section "## Dependency
+# permission" of the same file, the record on whether the run may add check
+# tools to the project's packages - start condition 7 of the mode with nobody
+# there, where the install record is condition 6. The guard on the mark,
+# hooks/pre-tool-use-mark-guard.sh, reads both conditions through this
+# program when the mark is written - by way of bin/devloop-start-conditions,
+# which the skills read the start conditions with too - so that the hook and
+# the install guard read one record one way. Under --dependency the keys are
 # dependency-tools and dependency-answered, there are no place and no route
 # lines, and the causes on the section name it - the section missing, or
 # its key line missing - and the cause on the key's value names the key,
 # dependency-tools; the causes on the directory, the repository, the default
 # branch, its ref and the file are those of the install record, word for
-# word. Until 23 October 2026 this head said every cause named the section.
+# word.
 #
-# With --unattended, since 5 November 2026, decision (8) of the roadmap entry
-# of that date on the sorting into the milestones, the same reading of the
-# section "## Unattended mode" of the same file, the record of the answer to
-# whether work may run in this repository with nobody there, which
-# setup-checks step 8 writes: the keys are unattended-mode and
-# unattended-answered, there are no place and no route lines, the reason
-# line a no carries is not printed, and the causes are formed as under
-# --dependency. The guard on the mark reads it through this program at a
-# write of the mark in auto mode, before the start conditions, and blocks
-# the write where the record does not say yes - a section, a line or a
-# value missing, or a value that is no yes - so that the hook blocks exactly
-# where shared/mode-set-up.md refuses; the record is no start condition, so
-# it is read here and not in bin/devloop-start-conditions.
+# With --unattended, the same reading of the section "## Unattended mode" of
+# the same file, the record of the answer to whether work may run in this
+# repository with nobody there, which setup-checks step 8 writes: the keys
+# are unattended-mode and unattended-answered, there are no place and no
+# route lines, the reason line a no carries is not printed, and the causes
+# are formed as under --dependency. The guard on the mark reads it through
+# this program at a write of the mark in auto mode, before the start
+# conditions, and blocks the write where the record does not say yes - a
+# section, a line or a value missing, or a value that is no yes - so that the
+# hook blocks exactly where shared/mode-set-up.md refuses; the record is no
+# start condition, so it is read here and not in
+# bin/devloop-start-conditions.
 #
-# With --language, since 6 November 2026, decided by the person that day,
-# the roadmap entry of that date on the language recorded, the same reading
-# of the section "## Language" of the same file: the language the setup of
-# the project ran in with the person, which setup-project step 6 writes at a
-# first setup and its refresh where none stands on the main branch, as the
-# language's English name, ASCII, one line. The keys are language and
-# language-recorded; the value is a name a language can have - ASCII
-# letters, spaces and hyphens, opening with a letter, at most 40 characters,
-# since 6 November 2026, the roadmap entry of that date on the language
-# signals: the line below lands in the context of every session, and the
-# record is written by the setup in that form, so any other value is no
-# language and its own cause, not quoted, since the hook's line would carry
-# it into the context otherwise; 40 holds every multi-word English name of
-# a language, the longest in use under 30, and bounds the line -; there are
-# no place and no route lines. The causes on the directory, the repository,
-# the default branch, its ref and the file are those of the install record,
-# word for word; the cause on the section says that the setup recorded no
-# language, the cause on the line that the section carries no language
-# line, and the cause on the value that the line carries no name of a
-# language. On exit 0:
+# With --language, the same reading of the section "## Language" of the same
+# file: the language the setup of the project ran in with the person, which
+# setup-project step 6 writes at a first setup and its refresh where none
+# stands on the main branch, as the language's English name, ASCII, one line.
+# The keys are language and language-recorded; the value is a name a language
+# can have - ASCII letters, spaces and hyphens, opening with a letter, at
+# most 40 characters: the line below lands in the context of every session,
+# and the record is written by the setup in that form, so any other value is
+# no language and its own cause, not quoted, since the hook's line would
+# carry it into the context otherwise; 40 holds every multi-word English name
+# of a language, the longest in use under 30, and bounds the line -; there
+# are no place and no route lines. The causes on the directory, the
+# repository, the default branch, its ref and the file are those of the
+# install record, word for word; the cause on the section says that the setup
+# recorded no language, the cause on the line that the section carries no
+# language line, and the cause on the value that the line carries no name of
+# a language. On exit 0:
 #   ref: origin/<default>
 #   language: <the value>
 #   recorded: <the date the record carries, or none>
@@ -74,44 +71,41 @@
 #   answered: <the date the record carries, or none>
 # On exit 1 one line, "cause: <which of the causes it was>", and nothing else;
 # each cause is one whole clause without a label and a colon of its own, so
-# that the install guard can join it behind "because", since 21 October 2026.
+# that the install guard can join it behind "because".
 # Exit 2 on an option it does not know or on more than one directory. The one
 # directory argument is the project directory; without it, CLAUDE_PROJECT_DIR,
 # and without that the current directory.
 #
-# With --line, since 28 October 2026, the one line the two hooks give the run
-# as context - hooks/session-start.sh at the start of every session and
+# With --line, the one line the two hooks give the run as context -
+# hooks/session-start.sh at the start of every session and
 # hooks/subagent-start-install.sh at the start of every subagent - formed off
 # this program's own reading above, so that the line has one source and
-# neither hook carries a copy of it; the roadmap entry of 28 October 2026 on
-# the hook on SubagentStart. One line, exit 0 in both forms:
+# neither hook carries a copy of it. One line, exit 0 in both forms:
 #   [InstallRecord] tools: yes|no | places: <the places, or none> | routes: <the routes, or none> | answered: <the date> | read off origin/<default> as last fetched, not off the working tree
 #   [InstallRecord] none: <the cause> | every install outside the repository is blocked and handed to the person until a record has landed on the default branch
 # Under a no the places and the routes read none, whatever the record
-# carries, since 20 October 2026: they do nothing under a no, the guard
-# blocking on install-tools: no before it reads a place; a record written
-# under a no since that day carries none (shared/install-record.md), and an
-# older one that carries them is not amended. --line beside --dependency or
-# --unattended is refused with 2: neither record has a line of its own, and
-# so is --dependency beside --unattended, one section per call. With
-# --language --line, since 6 November 2026, the one line of the session-start
-# hook on the language, formed off this program's own reading under
-# --language, exit 0 in both forms:
+# carries: they do nothing under a no, the guard blocking on install-tools:
+# no before it reads a place; a record under a no is written without them
+# (shared/install-record.md), and one that carries them keeps them, not
+# amended. --line beside --dependency or --unattended is refused with 2:
+# neither record has a line of its own, and so is --dependency beside
+# --unattended, one section per call. With --language --line, the one line of
+# the session-start hook on the language, formed off this program's own
+# reading under --language, exit 0 in both forms:
 #   [Language] <the value> | recorded: <the date> | the language the setup of this project ran in with the person, read off origin/<default> as last fetched, not off the working tree
 #   [Language] none: <the cause> | no language is recorded for this project
 # --language beside --dependency or --unattended is refused with 2, as the
 # two are beside each other.
 #
-# A record with CRLF line endings is read as the same record with LF, since
-# 17 November 2026, order (2) of milestone 12: git show gives the blob as it
-# is stored, and where the file was committed with CRLF and without
-# conversion every line of it ends on a carriage return, a heading among
-# them, which is compared as a whole line. So the carriage return is taken
-# off the end of each line before the section is looked for, in every form
-# of the call; a carriage return anywhere else in a line stays. Until then
-# such a record read as a file without its section, measured that day on
-# macOS and under Alpine: every form answered with the cause on the section,
-# and the install guard blocked under a record that says yes.
+# A record with CRLF line endings is read as the same record with LF: git
+# show gives the blob as it is stored, and where the file was committed with
+# CRLF and without conversion every line of it ends on a carriage return, a
+# heading among them, which is compared as a whole line. So the carriage
+# return is taken off the end of each line before the section is looked for,
+# in every form of the call; a carriage return anywhere else in a line stays.
+# Left on, the carriage return makes of such a record a file without its
+# section: every form would answer with the cause on the section, and the
+# install guard would block under a record that says yes.
 set -u
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 HEADING='## Install permission'
@@ -143,9 +137,9 @@ if [ -n "$BAD" ]; then
 fi
 PROJECT_DIR="${PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}}"
 
-# The line of the session-start hook on the language, since 6 November 2026,
-# formed off this program's own reading under --language, as the install
-# line below is formed off the reading of the install record.
+# The line of the session-start hook on the language, formed off this
+# program's own reading under --language, as the install line below is
+# formed off the reading of the install record.
 if [ "$LINE" = yes ] && [ "$KEY" = language ]; then
   RECORD=$("$SELF" --language "$PROJECT_DIR" 2>&1)
   RC=$?
@@ -158,8 +152,7 @@ if [ "$LINE" = yes ] && [ "$KEY" = language ]; then
 fi
 
 # The line of the hooks, formed off this program's own reading: the record
-# read as above, then one line as the head says. Until 28 October 2026 the
-# session-start hook formed it itself, lines 75 to 84 of that hook at f183050.
+# read as above, then one line as the head says.
 if [ "$LINE" = yes ]; then
   RECORD=$("$SELF" "$PROJECT_DIR" 2>&1)
   if [ $? -eq 0 ]; then
@@ -196,7 +189,7 @@ git rev-parse --verify --quiet "$REF" >/dev/null 2>&1 || { echo "cause: the defa
 CONTENT=$(git show "$REF:$FILE" 2>/dev/null) || { echo "cause: there is no $FILE on origin/$DEFAULT as last fetched"; exit 1; }
 # A carriage return at a line's end is taken off before anything is compared,
 # so that a record committed with CRLF reads as the same record with LF; the
-# head says why and since when.
+# head says why.
 CONTENT=$(printf '%s\n' "$CONTENT" | sed $'s/\r$//')
 # The language's section missing: its own cause, since the setup writes the
 # record without a question where something shows the language; the line
