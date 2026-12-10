@@ -704,8 +704,8 @@ ROADMAP = "docs/roadmap.md"
 ARCHIVE = re.compile(r"^docs/roadmap-archive-(\d+)\.md$")
 PLAN = "docs/plan.md"
 MILESTONES_HEADING = "## The milestones, in this order"
-# the heading until 5 November 2026, read so that the plan at a branch point
-# before that day gives its milestones and their Done lines, section F
+# the second heading the milestones are read under, so that a plan under it
+# at a branch point gives its milestones and their Done lines, section F
 MILESTONES_HEADINGS = (MILESTONES_HEADING, "## Twelve milestones, in this order")
 BLOCK_FIELDS = ("Wrong", "Should", "Found", "Fix", "Status", "Note", "Trigger",
                 "Bench", "Cost")
@@ -716,9 +716,9 @@ NOT_STATED_MARK = "not stated"
 NOT_YET_SORTED = "## Not yet sorted"
 WITHOUT_MILESTONE = "## Without a milestone"
 # the mark of section D on a built defect whose case cannot be brought
-# about, since 5 November 2026: a Status the tool takes only where it
-# computes Built, never walked and the decision line stands once in the file
-# named, the lines that quote the form left out of that count
+# about: a Status the tool takes only where it computes Built, never walked
+# and the decision line stands once in the file named, the lines that quote
+# the form left out of that count
 FORCED_PREFIX = "Built, never walked, cannot be forced"
 FORCED_FORM = re.compile(
     r'^Built, never walked, cannot be forced: decided in `([^`]+)` at "([^"]+)"\.$')
@@ -864,7 +864,7 @@ class Git:
 
     def version_commit(self, version):
         """The commit that introduced the version into plugin.json, asked
-        once per version and not once per run, since 5 November 2026."""
+        once per version and not once per run."""
         if version not in self.versions:
             self.versions[version] = version_commit(self.root, version)
         return self.versions[version]
@@ -1554,13 +1554,13 @@ def branch_point(root):
 
 
 def hold_milestones_reached(root, files, res):
-    """Section F, the check of a reached milestone, since 5 November 2026:
-    where this branch adds the line "Done on" under a milestone of
-    docs/plan.md, no block of that milestone's section is open or carries
-    "not stated", and no open block stands outside the section of a
-    milestone not yet reached; open means neither Walked nor Closed nor
-    marked with the form of section D. Fills res.done and res.done_errors;
-    the states of res.defects are read, so this runs after them."""
+    """Section F, the check of a reached milestone: where this branch adds
+    the line "Done on" under a milestone of docs/plan.md, no block of that
+    milestone's section is open or carries "not stated", and no open block
+    stands outside the section of a milestone not yet reached; open means
+    neither Walked nor Closed nor marked with the form of section D. Fills
+    res.done and res.done_errors; the states of res.defects are read, so
+    this runs after them."""
     now = plan_milestones(files)
     reached = sorted((n for n, done in now.items() if done), key=int)
     res.done = {"reached": reached, "added": [], "note": None}
@@ -1608,13 +1608,13 @@ def hold_milestones_reached(root, files, res):
 
 
 def walked_on_branch(root, res, table_rel, defects_rel, only):
-    """Section F, since 5 November 2026: every thing and every block that
-    is Walked in the working tree, was not Walked at the branch point and
-    has no run this branch adds to the table, so that a change which makes
-    an old run count is read before the merge. The branch point is read in
-    a worktree of its own, with the same tool, and compared by name; a run
-    the branch adds is a run record among the lines git diff adds to the
-    table. Fills res.walked_on_branch."""
+    """Section F: every thing and every block that is Walked in the
+    working tree, was not Walked at the branch point and has no run this
+    branch adds to the table, so that a change which makes an old run
+    count is read before the merge. The branch point is read in a worktree
+    of its own, with the same tool, and compared by name; a run the branch
+    adds is a run record among the lines git diff adds to the table. Fills
+    res.walked_on_branch."""
     base, why = branch_point(root)
     if base is None:
         res.walked_on_branch = {"note": "%s, so the states are not held "
@@ -2586,7 +2586,7 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                         and not g.is_ancestor(vc, origin_main):
                     # the version is this branch's own: the run's row
                     # against the last change to every line of the thing,
-                    # since 14 October 2026 - section C of the header
+                    # section C of the header
                     b = g.blame_file(table_rel).get(rec.lineno)
                     row = None if b is None or b[0] is None else b[0]
                     for h in sorted(per_hash, key=lambda h: -per_hash[h][0]):
@@ -3088,8 +3088,8 @@ def selftest():
         write(root, "skills/alpha/LOGIC.md",
               "# Alpha\n\nIf the extra file says so, do that too.\n\n" + fourth)
         # zeta: two units whose every line repeats, so none can carry an
-        # anchor; theta: lines for notes written wrongly and for the kinds
-        # that left the list; misc: a directory the tool classifies nowhere;
+        # anchor; theta: lines for notes written wrongly and for kinds not
+        # on the list; misc: a directory the tool classifies nowhere;
         # two shared files for rejected records
         write(root, "skills/zeta/SKILL.md",
               "# Zeta\n\n## Same\n\nsame text\n\n## Same\n\nsame text\n")
@@ -3106,10 +3106,10 @@ def selftest():
         write(root, "shared/note.md",
               "When somebody writes in German, answer in German.\n")
         write(root, "shared/inserted.md", "Inserted text, first wording.\n")
-        # an output style, a unit file outside skills/ and shared/ since 15
-        # October 2026: its first unit holds the frontmatter, a line with a
-        # search word covered as part of the straight path and one no record
-        # covers; its second unit a straight path of the wrong kind
+        # an output style, a unit file outside skills/ and shared/: its
+        # first unit holds the frontmatter, a line with a search word
+        # covered as part of the straight path and one no record covers; its
+        # second unit a straight path of the wrong kind
         write(root, "output-styles/style.md",
               "---\nname: t\nforce-for-plugin: true\n---\n\n# Style\n\n"
               "Where a skill says to say it, say it as text of the message.\n"
@@ -3457,8 +3457,8 @@ def selftest():
             thing("alpha / Alpha / third form where the mode reaches", A,
                   "it rains, carry on with the ordinary", ev=False,
                   note="calls beta; " + NOBODY_NONE),
-            # green: a thing in code, of a kind that stays, under hooks/ and
-            # under bin/; red: one of a kind that left the list, twice, and
+            # green: a thing in code, of a kind on the list, under hooks/
+            # and under bin/; red: one of a kind not on the list, twice, and
             # one whose site lies under none of the seven directories
             thing(GUARD, "hooks/guard.sh", "echo blocked >&2", kind="hook outcome"),
             thing(PROG, "bin/prog", "echo usage >&2", kind="program outcome"),
@@ -3479,8 +3479,8 @@ def selftest():
             thing("hooks/guard.sh / guard / unit part in a file without units",
                   "hooks/guard.sh", "[ -d docs/agents ] || exit 0",
                   kind="hook outcome", ev=False),
-            # red: a defect as a row of the table, which the blocks of
-            # docs/defects.md replaced on 2 November 2026; a finding likewise
+            # red: a defect as a row of the table, the defects standing in
+            # docs/defects.md; a finding likewise
             thing("docs/roadmap.md / Known gaps / a defect as a row", R,
                   "A defect measured on 2026-01-06", kind="defect", ev=False),
             rec(type="finding", file=G,
@@ -3499,7 +3499,7 @@ def selftest():
                   "If the sky is blue, say that it is blue", ev=False),
             # red: two things with one name
             thing(GREY, A, "the sky is grey, say that", ev=False),
-            # red: unknown type; unknown kind; a reason that left the list, on
+            # red: unknown type; unknown kind; a reason not on the list, on
             # a line of the roadmap, under none of the three directories
             rec(type="thang", file=A, anchor="The third unit, stable", note="rationale"),
             rec(type="not-a-thing", file=R, anchor="A run of alpha without a version",
@@ -3717,10 +3717,10 @@ def selftest():
         corrected = 'Closed, corrected in the document: `%s` carries "%s".'
         left = 'Closed, left on purpose: decided in `%s` at "%s".'
         forced = 'Built, never walked, cannot be forced: decided in `%s` at "%s".'
-        # the defects of the self-test, as blocks of docs/defects.md since 2
-        # November 2026: green, one per state, one per closing reason, one
-        # under a milestone and one without; red, every way a block is
-        # rejected, and the closings of 20 October 2026 whose proofs fail
+        # the defects of the self-test, as blocks of docs/defects.md: green,
+        # one per state, one per closing reason, one under a milestone and
+        # one without; red, every way a block is rejected, and the closings
+        # whose proofs fail
         defects_text = "".join([
             "# Defects of the fixture\n\nAn introduction, which the tool "
             "does not read.\n\n    ### not a block: an indented line of "
@@ -3807,9 +3807,9 @@ def selftest():
                   "read here."),
             block(DEF_SAYS, "A run of the first unit after it changed.",
                   anchor(STYLE, "A second unit of the style."), "Walked"),
-            # the closed defects of 20 October 2026: green, one per reason,
-            # the lapsed one naming the commit that removed its text; red,
-            # every way a proof fails
+            # the closed defects: green, one per reason, the lapsed one
+            # naming the commit that removed its text; red, every way a
+            # proof fails
             block(DEF_LAPSED, "A defect closed as lapsed.", FIX_NONE,
                   lapsed % (A, "say nothing about the weather",
                             ", removed at `%s`" % c2[:7])),
@@ -3869,10 +3869,10 @@ def selftest():
                   corrected % (DEFECTS, "the same words twice over"),
                   Note="the same words twice over"),
             # the form of section D for a built defect whose case cannot be
-            # forced, since 5 November 2026: green on a block the tool
-            # computes Built, never walked, its decision line standing once;
-            # red where the tool computes another state, where the line is
-            # not found, and where the Status opens like the form and is not it
+            # forced: green on a block the tool computes Built, never
+            # walked, its decision line standing once; red where the tool
+            # computes another state, where the line is not found, and where
+            # the Status opens like the form and is not it
             block(DEF_FORCED, "A defect answered by a check.",
                   anchor("skills/zeta/SKILL.md", "# Zeta"),
                   forced % (R, "the case does not arise, decided here for the "
@@ -4114,7 +4114,7 @@ def selftest():
                   "### 1. First (build)\n\nText.\n\n### 2. Second (build)\n\n"
                   "Text.\n\n### 3. Third (text)\n\nDone on 1 February 2026, "
                   "pull request #1.\n")
-        # at the branch point under the heading of before 5 November 2026
+        # at the branch point under "## Twelve milestones, in this order"
         write(branched, "docs/plan.md", g_plan.replace(
             "## The milestones, in this order",
             "## Twelve milestones, in this order"))
@@ -4534,8 +4534,7 @@ def selftest():
              err("no thing named 'alpha / Alpha / nowhere' and no defect with "
                  "that title"),
              counts(GREY, "2026-01-11"))
-        case("a reason not on the list, no defect among them since 2 November "
-             "2026",
+        case("a reason not on the list, no defect among them",
              err("reason 'prose' is not on the list: part of, rationale, "
                  "quoted, template")
              and err("reason 'no defect' is not on the list"),
@@ -4586,8 +4585,6 @@ def selftest():
                  "not carry"),
              states.get(NOBODY_T) == "Undetermined"
              and not any(BLUE in e for e in errors))
-        # the case "a finding without its should part" went on 2 November
-        # 2026 with the type finding: a finding is a block of docs/defects.md
         case("a name carrying the separator of the note forms",
              err("carries '; ', which the note forms use"),
              states.get(BLUE) is not None)
@@ -4637,8 +4634,8 @@ def selftest():
                  "walked" % DEF_NOT_BUILT)
              and reason(DEF_NOT_BUILT, "2026-01-11") == "the thing is not built",
              counts(DEF_CHECK, "2026-01-11"))
-        # the repairs of 23 September 2026: a run on a rejected thing is
-        # rejected with it, and every message the tool can produce has a case
+        # a run on a rejected thing is rejected with it, and every message
+        # the tool can produce has a case
         covered = {(f, n) for f, ns in res.covered_lines.items() for n in ns}
         rmap = files_of(root, "docs/roadmap.md")
 
@@ -4862,8 +4859,7 @@ def selftest():
              and (asserted.append(res_shallow.refused) or True),
              res.refused is None)
         # the report's own lines, which the count of messages below does not
-        # read: python3 -m trace --count --missing over the self-test found
-        # these three never reached on 23 September 2026
+        # read
         case("the report of a table with no root",
              "SKILLS THE UNATTENDED MODE REACHES: not computed, no root"
              in render(res_no_root),
@@ -4891,12 +4887,8 @@ def selftest():
              err("'same text' in skills/zeta/SKILL.md: found more than once, on "
                  "lines 5 and 9, so it is not an anchor"),
              states.get(GUARD) is not None)
-        # the seven cases on a status word of the roadmap broken over a line
-        # break went on 2 November 2026 with the reading of the roadmap's
-        # status lines: the defects stand in docs/defects.md, and the tool
-        # reads no line of "Known gaps" for them any more
-        # the fifth state of 20 October 2026: a defect closed on a line of
-        # the roadmap, its proof read on every run, the closed listed apart
+        # the fifth state: a defect closed, its proof read on every run, the
+        # closed listed apart
         report = render(res)
         closed_block = report.split("CLOSED DEFECTS", 1)[1].split("\n\n", 1)[0]
         states_block = report.split("STATES, by file and kind", 1)[1].split(
@@ -4989,10 +4981,10 @@ def selftest():
              in report,
              states.get(DEF_FURTHER) == "Recorded, not built"
              and DEF_FURTHER not in closed_block and DEF_FURTHER in states_block)
-        # the defects as blocks of docs/defects.md, since 2 November 2026:
-        # every way a block is rejected, the four states off Fix, the state
-        # the block says against the one computed, the sections against the
-        # plan, and the report's lists
+        # the defects as blocks of docs/defects.md: every way a block is
+        # rejected, the four states off Fix, the state the block says
+        # against the one computed, the sections against the plan, and the
+        # report's lists
         case("a block without a required field",
              err("the field Should is missing"),
              states.get(DEF_NOT_BUILT) == "Recorded, not built")
@@ -5174,7 +5166,7 @@ def selftest():
              and "  ## Not yet sorted: 1 (Recorded, not built 1)\n"
              in render(res_clean))
         # the form of section D for a built defect whose case cannot be
-        # forced, since 5 November 2026
+        # forced
         forced_d = [d for d in res.defects if d["name"] == DEF_FORCED]
         decided_at = rline("the case does not arise, decided here for the self-test")
         case("the form 'Built, never walked, cannot be forced': taken where the "
@@ -5207,8 +5199,8 @@ def selftest():
         # where a record stands: the table carries the branches of the texts
         # the model loads and, of the code, what a session alone shows; the
         # search set is the lines of those texts and of nothing else
-        case("a thing of a kind that left the list, check command or named "
-             "skill: rejected; one of a kind that stays for code, under "
+        case("a thing of a kind not on the list, check command or named "
+             "skill: rejected; one of a kind on the list for code, under "
              "hooks/ and under bin/: taken",
              err("unknown kind 'check command'")
              and err("unknown kind 'named skill'"),
@@ -5263,7 +5255,8 @@ def selftest():
              "the section of a milestone not yet reached; green for a walked, "
              "a closed and a cannot-be-forced block there, for a block under a "
              "milestone not yet reached, and where no Done line is added, the "
-             "branch point read under the heading of before 5 November 2026",
+             "branch point read under the heading '## Twelve milestones, in "
+             "this order'",
              has(res_d_red, "milestone 1 is reached on this branch, and the "
                  "block %r in its section is open: Recorded, not built" % GD_OPEN)
              and has(res_d_red, "milestone 1 is reached on this branch, and the "
