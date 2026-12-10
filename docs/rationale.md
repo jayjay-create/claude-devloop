@@ -3325,6 +3325,4 @@ The rules of this file carry their own reasons.
   wordings and blocks recorded": "devloop closed this issue after an install
   during a session, the tool standing on this machine now: <the line>". The
   comment of a closing at the start of a session has no approved wording and
-  stays as the program writes it. Why the comment names no start and no install
-  typed in the session stands at the point on `--after-install` under
-  `shared/install-issues-read.md`.
+  stays as the program writes it.

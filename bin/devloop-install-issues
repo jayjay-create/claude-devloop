@@ -31,10 +31,11 @@ PATH, that the issue therefore stays open, and the steps that put the folder
 on their search path, shared/install-issues-read.md, in the wording
 docs/rationale.md holds under "## `shared/install-issues-read.md`". The
 issue stays open in that case: the search path alone says whether the work
-can use the tool. The handover says to the person that where they install
-the tool later, devloop closes the issue at the next start and builds the
-task, in the wording docs/rationale.md holds under "##
-`shared/install-tool.md`".
+can use the tool. The handover says to the person that where they type the
+command later after all, here with ! or in a terminal with their word here,
+devloop closes the issue at once and builds the task, and where they install
+the tool another way, at the next start, in the wording docs/rationale.md
+holds under "## `shared/install-tool.md`".
 
 Usage
     devloop-install-issues [DIR]

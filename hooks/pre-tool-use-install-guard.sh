@@ -222,8 +222,9 @@ away_of() {
 # "| " and the command reading it as words_of writes it, then each command
 # reading that one's output the same way - "| grep -v warn | tail -5" - and
 # nothing where no command reads it; the reader prints | and |& alike, so
-# both are written |; for the sentence behind context f on what cut the
-# output
+# both are written |; for the sentence on what cut the output, behind the
+# context the fact hook gives where an install did not stand alone in its
+# call
 pipe_of() {
   local L id pipe cur="$1" next out=""
   while :; do

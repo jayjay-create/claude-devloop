@@ -816,13 +816,6 @@ their section.
 - Fix: none
 - Status: Recorded, not built
 
-### the comment over pipe_of in hooks/pre-tool-use-install-guard.sh names a context of the fact hook by the letter f, which no file but the roadmap explains
-- Wrong: `hooks/pre-tool-use-install-guard.sh` line 225 at `152a916`, in the comment over `pipe_of`, reads "both are written |; for the sentence behind context f on what cut the", and line 226 "output"; the letter is that of a text of a roadmap entry and stands for the context `hooks/post-tool-use-install-fact.sh` gives the run where an install did not stand alone in its call, which the head of that hook describes without a letter; the paragraph "The texts devloop loads carry no date and no history" of `docs/skill-conventions.md` has the comments of the hooks carry no history; the names of four cases of the self-test of `bin/devloop-install-note` carried "context f" and "the second sentence of e" at `152a916` and carry no letter, so that no code names what the letter stands for; read off the code
-- Should: the comment over `pipe_of` says what the pipe is noted for without the letter: for the sentence on what cut the output, behind the context the fact hook gives where an install did not stand alone in its call.
-- Found: #287
-- Fix: none
-- Status: Recorded, not built
-
 ## Milestone 13
 
 ### a rule in the run's own memory closes the arming route the skills allow
