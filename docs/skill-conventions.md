@@ -3627,10 +3627,14 @@ the order, in a session of Claude Code that did not build it. That session
 reads the diff of the branch, its code and its texts, and it searches the whole
 repository, with several patterns for each subject, for every place that a
 change or a decision of the branch makes wrong. What it finds in a document it
-mends in a commit that changes nothing but `docs/`, so that the runs recorded
-on the branch count; at an error in the code it stops and reports. Before a
-milestone gets its line "Done on", an audit holds the whole of what the
-milestone covers against the plan. No audit is an order of its own after a
+mends in one commit that changes nothing but `docs/`, so that the runs recorded
+on the branch count. Where the branch adds no run to `docs/stock-take.tsv`, no
+run of the branch stands before that commit, and the same commit mends a
+comment line of a program under `hooks/`, `bin/`, `scripts/` or `.github/` as
+well, so long as every file it changes, read without its comment lines, stands
+as before the commit. At any other error in the code it stops and reports.
+Before a milestone gets its line "Done on", an audit holds the whole of what
+the milestone covers against the plan. No audit is an order of its own after a
 merge, and none is made at a handover of the chat; an order that is itself an
 audit is checked at the merge. What an audit after the merge found, the branch
 it read had mostly caused itself, and after the merge every such finding costs

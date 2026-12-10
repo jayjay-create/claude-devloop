@@ -9,12 +9,13 @@
 # project, with every such tool named so far, and again where a tool
 # becomes known only after the round; build-work with --build before the
 # build subagent starts, with every tool the task needs;
-# bin/devloop-install-issues at the start of a run, with --build for the
-# tool of every open issue on a missing install and beside it with
-# --installed where the search path does not reach a command's tool; and
-# with --installed a run reads what an install handed to the person has
-# done, in build-work step 3 point 7, in setup-project and in
-# setup-checks.
+# bin/devloop-install-issues, at the start of a run and with
+# --after-install inside a session, with --build for the tool of every
+# open issue on a missing install and beside it with --installed where the
+# search path does not reach a command's tool; and with --installed a run
+# reads what an install handed to the person has done, in build-work step
+# 3 point 7, in setup-project, in setup-checks and after a block of the
+# install guard, whose message names the call.
 #
 # Usage: devloop-tool-state --planning TOOL ...
 #        devloop-tool-state --build TOOL ...
@@ -667,7 +668,7 @@ OTHERS
   expect "the shell of the bound cannot run the program and says so with its own path before it: the path of the bound and the line number taken off, the home directory written ~" 1 "yq: not read, because brew --prefix did not answer: ~/bin/brew: Permission denied (on $DAY)"
   rm "$T/home/bin/brew"; mv "$T/bin/brew.away" "$T/bin/brew"
 
-  # under Windows a folder in the form of Windows is read as the folder it names: the answers in the forms the installers give under the bash of Git for Windows, docs/skill-conventions.md, "Environment constraints, measured", the point "That no run has met a form", backslashes, a drive letter, blanks and parentheses, the home directory in the form of Windows as well; no such folder stands on the machine of the self-test, so each line says not found at the folder in the one form
+  # under Windows a folder in the form of Windows is read as the folder it names: the answers in the form of Windows that the installers give under the bash of Git for Windows, docs/skill-conventions.md, "Environment constraints, measured", the point "That no run has met a form", and beside them a folder with blanks and parentheses and the home directory in the form of Windows; no such folder stands on the machine of the self-test, so each line says not found at the folder in the one form
   WINHOME='HOME=C:\Users\devloop-probe'
   NOTFOUND="a copy elsewhere on the search path does not count (on $DAY)"
   fresh; SYS=MINGW64_NT-10.0-26100; ans npm d 0 'C:\npm\prefix'; run --installed 'npm install -g devloop-selftest-present' devloop-selftest-present
