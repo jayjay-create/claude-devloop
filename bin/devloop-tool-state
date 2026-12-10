@@ -1,18 +1,21 @@
 #!/bin/bash
-# Reads, for each tool a piece of work needs outside the project, whether it
-# stands on this machine, and prints one line per tool and one on the
-# install record, since 27 October 2026, decision (3) of the roadmap entry
-# of that date on this program: the planning of two closing runs of 26
-# October 2026 said nothing of a tool that was missing, and one wrote that a
-# tool was installed without having read the machine, new defect 4 of the
-# roadmap entry of 27 October 2026 on the three closing runs. So a program
-# reads the machine, and a run says of a tool only what this program
-# printed. At the tip of the branch that brings it, plan-work calls it: once
-# in a round of Stage 1 before anything is said of a tool, and again where a
-# tool becomes known after the round. The call of build-work before the
-# start of the build subagent, and its read at the next start for an open
-# issue that blocks a task on a missing install, come with the part on the
-# build, and the forms --build and --installed below carry them.
+# Reads, for each tool a piece of work needs outside the project, whether
+# it stands on this machine, and prints one line per tool and one on the
+# install record. A planning that says nothing of a tool that is missing,
+# or that writes that a tool is installed without having read the machine,
+# is what this program is there to rule out: a program reads the machine,
+# and a run says of a tool only what this program printed. plan-work calls
+# it with --planning before anything is said of a tool outside the
+# project, with every such tool named so far, and again where a tool
+# becomes known only after the round; build-work with --build before the
+# build subagent starts, with every tool the task needs;
+# bin/devloop-install-issues, at the start of a run and with
+# --after-install inside a session, with --build for the tool of every
+# open issue on a missing install and beside it with --installed where the
+# search path does not reach a command's tool; and with --installed a run
+# reads what an install handed to the person has done, in build-work step
+# 3 point 7, in setup-project, in setup-checks and after a block of the
+# install guard, whose message names the call.
 #
 # Usage: devloop-tool-state --planning TOOL ...
 #        devloop-tool-state --build TOOL ...
@@ -26,18 +29,18 @@
 # command that lands outside the repository, named as it is called - yq,
 # mmdc - read on the search path with command -v: the search path answers
 # whether a tool stands there for use. Or a browser for tests, named
-# VENDOR:NAME - playwright:webkit, playwright:chromium, playwright:firefox,
-# puppeteer:chrome, puppeteer:firefox, puppeteer:chrome-headless-shell,
-# cypress:binary, the one thing Cypress downloads - read in the folder the
-# vendor names for this system under "Whether it worked is read off the
-# result" in shared/backed-command.md, or in the folder a setting of the
-# vendor names where one is set. A browser counts as found only in the
-# version the project's test tool needs, and only a package in the
-# project's own node_modules says which, since 28 October 2026: for
-# Playwright its dry run names the version and the folder of that version,
-# node_modules/.bin/playwright install --dry-run NAME, the project's own
-# command run in the project - on Windows under Git Bash the shell script
-# npm, pnpm and yarn write beside the .cmd - which honours
+# VENDOR:NAME - playwright:webkit, playwright:chromium,
+# playwright:firefox, puppeteer:chrome, puppeteer:firefox,
+# puppeteer:chrome-headless-shell, cypress:binary, the one thing Cypress
+# downloads - read in the folder the vendor names for this system under
+# "Whether it worked is read off the result" in shared/backed-command.md,
+# or in the folder a setting of the vendor names where one is set. A
+# browser counts as found only in the version the project's test tool
+# needs, and only a package in the project's own node_modules says which:
+# for Playwright its dry run names the version and the folder of that
+# version, node_modules/.bin/playwright install --dry-run NAME, the
+# project's own command run in the project - on Windows under Git Bash the
+# shell script npm, pnpm and yarn write beside the .cmd - which honours
 # PLAYWRIGHT_BROWSERS_PATH itself; for Cypress the version is the one of
 # node_modules/cypress in the project and the folder <cache>/<version>,
 # the cache CYPRESS_CACHE_FOLDER where it is set; for Puppeteer, where
@@ -46,41 +49,39 @@
 # puppeteer-core for the build of the browser and @puppeteer/browsers for
 # its folder under the cache, PUPPETEER_CACHE_DIR where it is set, and
 # refuses a module whose real path lies outside the project's
-# node_modules. Measured on 28 October 2026 on Linux, in a directory
-# without node_modules and with a global Playwright on the search path,
-# npx --no-install playwright install --dry-run webkit answered for the
-# project with the global package's version, and node resolves a module
-# from the directories above the project, from NODE_PATH and from its
-# global folders as well; so a package elsewhere on this machine answers
-# for nothing here. A Playwright installed with pip into a virtual
-# environment, or a package in a sub-directory of the project, is not
-# read, the line naming the path looked at. The vendors' configuration
-# files are not read. Where the project has no package of the vendor to
-# say which version it needs, and on a system for which the shared text
-# names no folder, with no setting of the vendor
-# set, the line says neither found nor not found but not read, with the
-# cause: a run says of the browser that it could not be read and why, in
-# the person's language and not in the program's words - the wording
-# approved on 28 October 2026 stands in the roadmap entry of 27 October
-# 2026 on this program - nothing is handed over and no issue is raised on
-# a thing nobody read, "In doubt, a run with nobody there is not blocked"
-# in docs/skill-conventions.md, and under a yes the vendor's own install
-# leaves a browser that stands already as it stands. Under Windows the
-# shared text names the folders since 28 November 2026, part 3b of order
-# (5) of milestone 12, read from the vendors' sources at their newest
-# release that day and measured on windows-latest on 26 November 2026, the
-# roadmap entry of that date: Cypress under Cypress/Cache in the folder
-# LOCALAPPDATA names, cachedir('Cypress') in cli/lib/util.ts of Cypress at
-# v16.4.0 and index.js of the package cachedir at v2.4.0, and under
-# AppData/Local in the home directory where LOCALAPPDATA names none;
-# Puppeteer under .cache/puppeteer in the home directory,
-# packages/puppeteer/src/getConfiguration.ts at puppeteer-v25.19.0; the home
-# directory there the one Node gives, USERPROFILE where the environment
-# carries it and the home directory of this program otherwise. Until that
-# day Windows was among the systems with no folder, and the line said not
-# read there for Cypress and for Puppeteer. Where under Windows the folder
-# is no absolute path, LOCALAPPDATA or USERPROFILE naming none, the line
-# says not read with that cause.
+# node_modules. A package elsewhere on this machine answers for nothing
+# here: npx --no-install falls back to a package outside the project, a
+# global Playwright on the search path answering for the project with its
+# own version, docs/skill-conventions.md, "Environment constraints,
+# measured", the point "Playwright's own dry run says what a browser
+# download fetches", and node resolves a module from the directories above
+# the project, from NODE_PATH and from its global folders as well. A
+# Playwright installed with pip into a virtual environment, or a package
+# in a sub-directory of the project, is not read, the line naming the path
+# looked at. The vendors' configuration files are not read. Where the
+# project has no package of the vendor to say which version it needs, and
+# on a system for which the shared text names no folder, with no setting
+# of the vendor set, the line says neither found nor not found but not
+# read, with the cause: a run says of the browser that it could not be
+# read and why, in the person's language and not in the program's words,
+# in the wording docs/rationale.md holds under "##
+# `skills/cut-into-tasks/SKILL.md`", "### After creating"; nothing is
+# handed over and no issue is raised on a thing nobody read, "In doubt, a
+# run with nobody there is not blocked" in docs/skill-conventions.md, and
+# under a yes the vendor's own install leaves a browser that stands
+# already as it stands. Under Windows the shared text names the folders as
+# the vendors' sources name them, docs/skill-conventions.md, "Environment
+# constraints, measured", the point "The install guard reads a record":
+# Cypress under Cypress/Cache in the folder LOCALAPPDATA names,
+# cachedir('Cypress') in cli/lib/util.ts of Cypress at v16.4.0 and
+# index.js of the package cachedir at v2.4.0, and under AppData/Local in
+# the home directory where LOCALAPPDATA names none; Puppeteer under
+# .cache/puppeteer in the home directory,
+# packages/puppeteer/src/getConfiguration.ts at puppeteer-v25.19.0; the
+# home directory there the one Node gives, USERPROFILE where the
+# environment carries it and the home directory of this program otherwise.
+# Where under Windows the folder is no absolute path, LOCALAPPDATA or
+# USERPROFILE naming none, the line says not read with that cause.
 #
 # One line per TOOL, in the order given, each ending with the day it was
 # read, so that the line can stand in a spec as it is:
@@ -115,94 +116,76 @@
 # Windows, where npm puts its commands; $(go env GOBIN), or bin under the
 # first folder of $(go env GOPATH) where GOBIN is empty, for go, GOPATH a
 # list parted by a semicolon on Windows and by a colon elsewhere; pnpm bin
-# -g; yarn global bin;
-# bun pm bin -g; pipx environment --value PIPX_BIN_DIR; uv tool dir --bin
-# for uv tool;
-# the EXECUTABLE DIRECTORY of gem environment; and for cargo, which has no
-# query, $CARGO_INSTALL_ROOT/bin, $CARGO_HOME/bin or ~/.cargo/bin as cargo
+# -g; yarn global bin; bun pm bin -g; pipx environment --value
+# PIPX_BIN_DIR; uv tool dir --bin for uv tool; the EXECUTABLE DIRECTORY of
+# gem environment; and for cargo, which has no query,
+# $CARGO_INSTALL_ROOT/bin, $CARGO_HOME/bin or ~/.cargo/bin as cargo
 # documents them. The installer is the first word of COMMAND after any
-# VAR=value, taken by its name without its path, since 26 November 2026,
-# part 3a of order (5) of milestone 12: until that day a brew, npm, pnpm,
-# yarn, bun, go, pipx, uv, gem or cargo written with its path was none of
-# the ten, and the line said so. The query asks the program the search path
-# finds for that name, where COMMAND writes it bare or with that very path,
-# character for character, and asks nothing where it writes another path
-# or sets PATH before the installer, the rule of the install guard, by the
-# decision of that day in docs/plan.md under milestone 12: COMMAND reaches
-# this program from the text of an issue as well, through
-# bin/devloop-install-issues at the start of a run, and a program named
-# there is not started for being named. The line then says that the query
-# was not asked and why. On Windows a folder is read in one form, whichever it is written
-# in - C:\x\y, C:/x/y, c:\x\y and /c/x/y name one folder - since the same
-# day: the answer of an installer or a vendor, CYPRESS_CACHE_FOLDER,
-# PUPPETEER_CACHE_DIR, CARGO_INSTALL_ROOT and CARGO_HOME, the installer
-# written with its path and the home directory, and since 28 November 2026
-# LOCALAPPDATA and USERPROFILE, on which the folder of a browser hangs
-# there; measured that day on
-# windows-latest with the bash of Git for Windows, where every installer
-# asked answers in the form of Windows, gem environment with slashes and
-# the others with backslashes, the roadmap entry of that date. A browser
-# TOOL is read as above, the folder being the
-# vendor's, whatever COMMAND says. The tool stands where TOOL, or on
-# Windows TOOL.exe, TOOL.cmd or TOOL.bat, exists in the folder. The folder
-# line first, and no record line:
+# VAR=value, taken by its name without its path. The query asks the
+# program the search path finds for that name, where COMMAND writes it
+# bare or with that very path, character for character, and asks nothing
+# where it writes another path or sets PATH before the installer, the rule
+# of the install guard: COMMAND reaches this program from the text of an
+# issue as well, through bin/devloop-install-issues at the start of a run,
+# and a program named there is not started for being named. The line then
+# says that the query was not asked and why. On Windows a folder is read
+# in one form, whichever it is written in - C:\x\y, C:/x/y, c:\x\y and
+# /c/x/y name one folder: the answer of an installer or a vendor,
+# CYPRESS_CACHE_FOLDER, PUPPETEER_CACHE_DIR, CARGO_INSTALL_ROOT and
+# CARGO_HOME, the installer written with its path and the home directory,
+# and LOCALAPPDATA and USERPROFILE, on which the folder of a browser hangs
+# there; under the bash of Git for Windows every installer asked answers
+# in the form of Windows, gem environment with slashes and the others with
+# backslashes, docs/skill-conventions.md, "Environment constraints,
+# measured", the point "That no run has met a form". A browser TOOL is
+# read as above, the folder being the vendor's, whatever COMMAND says. The
+# tool stands where TOOL, or on Windows TOOL.exe, TOOL.cmd or TOOL.bat,
+# exists in the folder. The folder line first, and no record line:
 #   TOOL: found at FOLDER/TOOL, the folder INSTALLER writes to, read off QUERY (on YYYY-MM-DD)
 #   TOOL: not found at FOLDER/TOOL, the folder INSTALLER writes to, read off QUERY; a copy elsewhere on the search path does not count (on YYYY-MM-DD)
 #   TOOL: not read, because CAUSE (on YYYY-MM-DD)
-# then, for a command and since 28 October 2026, a second line, the
-# search-path line as --build prints it, found at PATH or not found on the
-# search path: the build and the checks call a tool through the search path,
-# and go install puts a tool into ~/go/bin, which often stands on no search
-# path, so that a command can have installed and the build still not find
-# the tool; the run says so where the first line says found and the second
-# not found, build-work step 3 point 7, the roadmap entry of 28 October 2026
-# on the hook on SubagentStart. For a browser the one line stays: the
+# then, for a command, a second line, the search-path line as --build
+# prints it, found at PATH or not found on the search path: the build and
+# the checks call a tool through the search path, and go install puts a
+# tool into ~/go/bin, which often stands on no search path, so that a
+# command can have installed and the build still not find the tool; the
+# run says so where the first line says found and the second not found,
+# build-work step 3 point 7. For a browser the one line stays: the
 # vendor's folder is where the test tool looks.
-# pip is not read, since 25 November 2026, the second part of order (5) of
-# milestone 12, in the forms the install guard reads as pip - pip and pip3,
-# bare or by a path, an interpreter python, with a number as well, bare or
-# by a path, followed by -m pip, and uv pip: the folder depends on --user
-# and on the interpreter, for uv pip on the environment it installs into,
-# as docs/pip/environments.md of uv says at 0.13.10, "uv will search for a
-# virtual environment in the following order", and the line says not read
-# with that cause. Until that day the line said of pip and of python that
-# they are none of the installers this program reads, and for uv pip, as
-# for every command whose first word is uv, the program asked uv tool dir
-# --bin and looked for the tool in the folder of uv tool. Since that day it
-# asks uv tool dir --bin for uv tool alone, and any other form of uv is
-# not read, the line naming the form.
+# pip is not read, in the forms the install guard reads as pip - pip and
+# pip3, bare or by a path, an interpreter python, with a number as well,
+# bare or by a path, followed by -m pip, and uv pip: the folder depends on
+# --user and on the interpreter, for uv pip on the environment it installs
+# into, as docs/pip/environments.md of uv says at 0.13.10, "uv will search
+# for a virtual environment in the following order", and the line says not
+# read with that cause. uv tool dir --bin is asked for uv tool alone, and
+# any other form of uv is not read, the line naming the form.
 # The carriage return at the end of a line that an installer or a vendor
-# prints is taken off, since the same day, in the output of every query
-# and in the line read off its stderr, at the one place every query goes
-# through: a command substitution takes off the line feed alone, so that
-# until then a folder printed with CRLF, as a program under Windows may
-# print it, ended in a carriage return and the tool was looked for under
-# that folder.
+# prints is taken off, in the output of every query and in the line read
+# off its stderr, at the one place every query goes through: a command
+# substitution takes off the line feed alone, so that a folder printed
+# with CRLF, as a program under Windows may print it, would end in a
+# carriage return and the tool be looked for under that folder.
 #
 # Every query of a vendor or an installer runs under bin/devloop-bounded,
-# and the program holds a limit over its whole call, ninety-five seconds, as
-# bin/devloop-arm and bin/devloop-start-conditions hold theirs, since 15
-# November 2026, the roadmap entry of that date on a limit over the whole
-# call: a query has sixty seconds, or what is left of the ninety-five where
-# that is less, and none starts once fewer than ten of them are left. So
-# the program ends inside the 120 seconds of a Bash call, the limit of the
+# and the program holds a limit over its whole call, ninety-five seconds,
+# as bin/devloop-arm and bin/devloop-start-conditions hold theirs: a query
+# has sixty seconds, or what is left of the ninety-five where that is
+# less, and none starts once fewer than ten of them are left. So the
+# program ends inside the 120 seconds of a Bash call, the limit of the
 # call the texts start it in, however many queries it asks - one for every
 # TOOL that is a browser of Playwright or of Puppeteer under --build and
 # --planning, two of go under --installed, GOBIN and then GOPATH where
 # GOBIN is empty - and whatever each of them does: the last query is back
-# at most two seconds after the ninety-five, the two its bound may take.
-# Until that day every query had sixty seconds and the call no limit, and
-# the sentence here said that the program so ends inside the 120 seconds:
-# measured on 15 November 2026 at 6f92a5d on macOS and in alpine:3.22,
-# three browsers of a Playwright that does not answer brought --build back
-# after 181 and 180 seconds. A query that does not answer leaves its line
-# not read, with the query and its message, never found, the message
-# naming the seconds the query had; one that is not started answers as one
-# that did not answer, "no time left within the 95 seconds of this call",
-# the words of bin/devloop-start-conditions; one not on the path answers
-# "is not on PATH". The read of the install record under --build stands
-# outside the limit: bin/devloop-install-record asks git alone and nothing
-# over a network. The program fetches nothing and asks GitHub nothing; the
+# at most two seconds after the ninety-five, the two its bound may take. A
+# query that does not answer leaves its line not read, with the query and
+# its message, never found, the message naming the seconds the query had;
+# one that is not started answers as one that did not answer, "no time
+# left within the 95 seconds of this call", the words of
+# bin/devloop-start-conditions; one not on the path answers "is not on
+# PATH". The read of the install record under --build stands outside the
+# limit: bin/devloop-install-record asks git alone and nothing over a
+# network. The program fetches nothing and asks GitHub nothing; the
 # default branch it does not resolve itself.
 # Exit 0: every TOOL found, under --installed in the folder and on the
 # search path both. 1: one or more not found or not read; the record line
@@ -235,10 +218,11 @@
 # and no GNU tool; .github/workflows/stock-take.yml runs it with every
 # self-test under bin/ on four systems.
 set -u
-# npm prefix -g is asked with npm_config_logs_max=0, since 31 October 2026, as
-# the install guard asks it: npm writes a debug log under ~/.npm/_logs at every
-# command unless logs-max is 0, and a program that only reads writes nothing
-# outside the project; the variable reaches npm alone
+# npm prefix -g is asked with npm_config_logs_max=0, as the install guard asks
+# it: npm writes a debug log under ~/.npm/_logs at every command unless logs-max
+# is 0, docs/skill-conventions.md, "Environment constraints, measured", the
+# point "npm writes a debug log at every command", and a program that only reads
+# writes nothing outside the project; the variable reaches npm alone
 export npm_config_logs_max=0
 me=devloop-tool-state
 
@@ -261,9 +245,8 @@ selftest() {
   # gh does. Where the case gives call N seconds, $T/s/LABEL.N.t, it adds
   # them to the self-test's clock, $T/s/clock, before it answers, as the
   # stand-in for gh of bin/devloop-arm does. On the path stand the
-  # installers, node, and - as a global
-  # package would put them there, since 28 October 2026 - npx, playwright
-  # and cypress, which no case may see asked; the project's own
+  # installers, node, and - as a global package would put them there - npx,
+  # playwright and cypress, which no case may see asked; the project's own
   # node_modules/.bin/playwright is the same stand-in under the label
   # project-playwright, put there by pw below.
   cat > "$T/standin.sh" <<'IN'
@@ -550,7 +533,7 @@ FFmpeg (playwright ffmpeg v1013)
   fresh; run --installed '/usr/bin/python3.12 -m pip install devloop-selftest-present' devloop-selftest-present
   expect "installed by an interpreter named by a path, -m pip behind it: not read" 1 "devloop-selftest-present: not read, because /usr/bin/python3.12 $PYCAUSE"
   fresh; run --installed 'python3 -m venv devloop-selftest-present' devloop-selftest-present
-  expect "an interpreter without -m pip behind it: none of the installers, as before" 1 "devloop-selftest-present: not read, because this program reads the folder of brew, npm, pnpm, yarn, bun, go, pipx, uv, gem and cargo off the installer, and 'python3' is none of them (on $DAY)"
+  expect "an interpreter without -m pip behind it: none of the installers" 1 "devloop-selftest-present: not read, because this program reads the folder of brew, npm, pnpm, yarn, bun, go, pipx, uv, gem and cargo off the installer, and 'python3' is none of them (on $DAY)"
   fresh; ans uv d 0 "$T/home/x"; folder "$T/home/x" devloop-selftest-present; run --installed 'uv pip install --system devloop-selftest-present' devloop-selftest-present
   calls "installed by uv pip: not read, the folder depending on the environment, uv tool dir --bin not asked"
   expect "installed by uv pip: not read, the folder depending on the environment, uv tool dir --bin not asked" 1 "devloop-selftest-present: not read, because uv pip installs into a folder that depends on the environment, the virtual environment uv finds or the one --python or --system names, which this program does not read (on $DAY)"
@@ -685,7 +668,7 @@ OTHERS
   expect "the shell of the bound cannot run the program and says so with its own path before it: the path of the bound and the line number taken off, the home directory written ~" 1 "yq: not read, because brew --prefix did not answer: ~/bin/brew: Permission denied (on $DAY)"
   rm "$T/home/bin/brew"; mv "$T/bin/brew.away" "$T/bin/brew"
 
-  # under Windows a folder in the form of Windows is read as the folder it names: the answers as measured on windows-latest on 26 November 2026, backslashes, a drive letter, blanks and parentheses, the home directory in the form of Windows as well; no such folder stands on the machine of the self-test, so each line says not found at the folder in the one form
+  # under Windows a folder in the form of Windows is read as the folder it names: the answers in the form of Windows that the installers give under the bash of Git for Windows, docs/skill-conventions.md, "Environment constraints, measured", the point "That no run has met a form", and beside them a folder with blanks and parentheses and the home directory in the form of Windows; no such folder stands on the machine of the self-test, so each line says not found at the folder in the one form
   WINHOME='HOME=C:\Users\devloop-probe'
   NOTFOUND="a copy elsewhere on the search path does not count (on $DAY)"
   fresh; SYS=MINGW64_NT-10.0-26100; ans npm d 0 'C:\npm\prefix'; run --installed 'npm install -g devloop-selftest-present' devloop-selftest-present
@@ -719,7 +702,7 @@ OTHERS
   expect "under Windows CYPRESS_CACHE_FOLDER in the form of Windows: read as /d/..." 1 "cypress:binary: not found: nothing stands at /d/devloop-selftest-cy/13.6.0, the folder of Cypress 13.6.0 as the project's Cypress needs it (on $DAY)"
   fresh; SYS=MINGW64_NT-10.0-26100; pkg puppeteer-core; WITH='PUPPETEER_CACHE_DIR=C:/devloop-selftest-pp'; ans node d 0 "$(printf '156.0.1\n%s' 'C:\devloop-selftest-pp\chrome\win64-156.0.1\chrome-win64\chrome.exe')"; run --planning puppeteer:chrome
   expect "under Windows PUPPETEER_CACHE_DIR with slashes and the answer of node with backslashes: one folder, the build's folder under it" 1 "puppeteer:chrome: not found: nothing stands at /c/devloop-selftest-pp/chrome/win64-156.0.1, the folder of chrome 156.0.1 as the project's Puppeteer needs it (on $DAY)"
-  # the folder of a browser under Windows where no setting names one, since 28 November 2026: Cypress under Cypress/Cache in the folder LOCALAPPDATA names, under AppData/Local in the home directory where it names none, Puppeteer under .cache/puppeteer in the home directory, the home directory the one USERPROFILE names where it is set
+  # the folder of a browser under Windows where no setting names one: Cypress under Cypress/Cache in the folder LOCALAPPDATA names, under AppData/Local in the home directory where it names none, Puppeteer under .cache/puppeteer in the home directory, the home directory the one USERPROFILE names where it is set
   fresh; SYS=MINGW64_NT-10.0-26100; pkg cypress 13.6.0; folder "$T/home/AppData/Local/Cypress/Cache/13.6.0" Cypress; run --planning cypress:binary
   expect "under Windows cypress with no setting and no LOCALAPPDATA: Cypress/Cache under AppData/Local in the home directory, found" 0 "cypress:binary: found at ~/AppData/Local/Cypress/Cache/13.6.0, Cypress 13.6.0 as the project's Cypress needs it (on $DAY)"
   fresh; SYS=MINGW64_NT-10.0-26100; pkg cypress 13.6.0; WITH="$WINHOME LOCALAPPDATA=C:\\Users\\devloop-probe\\AppData\\Local USERPROFILE=C:\\Users\\devloop-probe"; run --planning cypress:binary
@@ -764,14 +747,14 @@ OTHERS
 HERE=$(cd "$(dirname "$0")" && pwd)
 BOUNDED=$HERE/devloop-bounded
 BOUND=60
-# the limit over the whole call and the fewest seconds of it a query starts with, as bin/devloop-arm and bin/devloop-start-conditions hold theirs, since 15 November 2026
+# the limit over the whole call and the fewest seconds of it a query starts with, as bin/devloop-arm and bin/devloop-start-conditions hold theirs
 LIMIT=95
 STEP=10
 DAY=$(date +%Y-%m-%d)
 SYSTEM=${DEVLOOP_TOOL_STATE_SYSTEM:-$(uname -s)}
 WIN=""
 case $SYSTEM in MINGW*|MSYS*|CYGWIN*|Windows*) WIN=yes ;; esac
-# Under Windows a folder is read as the folder it names, in whatever form it is written, since 26 November 2026, part 3a of order (5) of milestone 12, as the install guard reads it and with its lines: C:\x\y, C:/x/y, c:\x\y and /c/x/y name one folder, held in the last form, the one Git Bash gives a path in itself, so that the home directory at its opening is written ~ and the tool is looked for where the search-path line names it; text alone and no call of cygpath, the reasons at norm in hooks/pre-tool-use-install-guard.sh; on every other system the path stands as it is
+# Under Windows a folder is read as the folder it names, in whatever form it is written, as the install guard reads it and with its lines: C:\x\y, C:/x/y, c:\x\y and /c/x/y name one folder, held in the last form, the one Git Bash gives a path in itself, so that the home directory at its opening is written ~ and the tool is looked for where the search-path line names it; text alone and no call of cygpath, the reasons at norm in hooks/pre-tool-use-install-guard.sh; on every other system the path stands as it is
 UPPER=ABCDEFGHIJKLMNOPQRSTUVWXYZ
 LOWER=abcdefghijklmnopqrstuvwxyz
 # norm PATH: NORM, under Windows the path in that form - every backslash a slash, a drive letter and its colon at the opening /LETTER, where the path ends there or a slash follows, and the letter small
@@ -784,10 +767,10 @@ norm() {
   case $NORM in /?|/?/*) d=${NORM#/}; d=${d%%/*}; r=${UPPER%%"$d"*}; [ "${#r}" -eq 26 ] || NORM="/${LOWER:${#r}:1}${NORM#/?}" ;; esac
 }
 [ -z "$WIN" ] || [ -z "${HOME:-}" ] || { norm "$HOME"; HOME=$NORM; }
-# NODEHOME and LOCALDATA, under Windows alone, since 28 November 2026, part 3b of order (5) of milestone 12: the two folders the default of a browser for tests hangs on there, as the vendors' sources name it, the head above. NODEHOME, the home directory as Node gives it under Windows, USERPROFILE where the environment carries it, doc/api/os.md of Node at v26.13.1, and the home directory of this program otherwise; LOCALDATA, the folder LOCALAPPDATA names, and AppData/Local under NODEHOME where it names none; both in the one form of norm
+# NODEHOME and LOCALDATA, under Windows alone: the two folders the default of a browser for tests hangs on there, as the vendors' sources name it, the head above. NODEHOME, the home directory as Node gives it under Windows, USERPROFILE where the environment carries it, doc/api/os.md of Node at v26.13.1, and the home directory of this program otherwise; LOCALDATA, the folder LOCALAPPDATA names, and AppData/Local under NODEHOME where it names none; both in the one form of norm
 NODEHOME=""; LOCALDATA=""
 [ -z "$WIN" ] || { NODEHOME=${HOME:-}; [ -z "${USERPROFILE:-}" ] || { norm "$USERPROFILE"; NODEHOME=${NORM%/}; }; LOCALDATA=$NODEHOME/AppData/Local; [ -z "${LOCALAPPDATA:-}" ] || { norm "$LOCALAPPDATA"; LOCALDATA=${NORM%/}; }; }
-# node resolves from the project and from nothing else that answers: the lookup starts at the project's puppeteer where one stands in its node_modules, else at the project, and a module whose real path lies outside the project's node_modules is refused with exit 3, since 28 October 2026
+# node resolves from the project and from nothing else that answers: the lookup starts at the project's puppeteer where one stands in its node_modules, else at the project, and a module whose real path lies outside the project's node_modules is refused with exit 3
 PUPPETEER_JS='const fs=require("fs"),path=require("path");const name=process.argv[1],cache=process.argv[2],proj=fs.realpathSync(process.argv[3]);const inside=path.join(proj,"node_modules")+path.sep;const within=p=>fs.realpathSync(p).startsWith(inside);const home=process.env.HOME;const show=p=>home&&p.startsWith(home+path.sep)?"~"+p.slice(home.length):p;const from=[proj];try{const d=path.dirname(require.resolve("puppeteer/package.json",{paths:[proj]}));if(within(d))from.unshift(d)}catch(e){}const need=id=>{const p=require.resolve(id,{paths:from});if(!within(p)){process.stderr.write(id+" resolved outside the project'"'"'s node_modules, at "+show(p)+"\n");process.exit(3)}return require(p)};const r=need("puppeteer-core/internal/revisions.js").PUPPETEER_REVISIONS;const b=need("@puppeteer/browsers");const id=r[name]||"";console.log(id);console.log(id&&b.computeExecutablePath({browser:name,buildId:id,cacheDir:cache}));'
 WAY="a tool that is missing is handed to the person as a backed command with both ways before anything is built against a stand-in, build-work step 3 point 7"
 
@@ -836,7 +819,7 @@ tick() { if [ -n "${DEVLOOP_TOOL_STATE_CLOCK:-}" ]; then read -r NOW <"$DEVLOOP_
 # ask LABEL COMMAND...: the query under the bound, with BOUND seconds or with what is left of LIMIT where that is less; OUT its output, RC its exit code and FAIL the clause of a line that it did not answer, empty where it answered: its first line on stderr that is no stack frame, else its output, else the code it ended with. Where fewer than STEP seconds of LIMIT are left the query is not started and answers as one that did not answer, in the words of bin/devloop-start-conditions. The carriage return at the end of every line is taken off here, in the output and in the line read off stderr, for every query at once: the command substitution takes off the line feed alone
 ask() {
   local label=$1 err secs; shift
-  # an installer that installed_line found is not to be asked is not started: the clause says that the query was not asked and why, since 26 November 2026
+  # an installer that installed_line found is not to be asked is not started: the clause says that the query was not asked and why
   [ -z "$NOTASKED" ] || { OUT=; RC=1; FAIL="$label was not asked: $NOTASKED"; return; }
   tick; secs=$((LIMIT - NOW))
   if [ "$secs" -lt "$STEP" ]; then
@@ -847,7 +830,7 @@ ask() {
   OUT=$("$BOUNDED" "$secs" "$@" 2>"$T/err"); RC=$?
   OUT=${OUT//$CR$NL/$NL}; OUT=${OUT%$CR}
   err=$(sed $'s/\r$//' "$T/err" | grep -v -e '^ ' -e '^$' -e '^node:' -e '^Require stack' | head -n 1)
-  # a line the shell of the bound writes itself, of a program it cannot run say, carries the path of this program's own bound before it, a path under the home directory of whoever installed devloop, on a line a spec may carry: the path of the bound and its line number are taken off, and the home directory is written ~, since 26 November 2026
+  # a line the shell of the bound writes itself, of a program it cannot run say, carries the path of this program's own bound before it, a path under the home directory of whoever installed devloop, on a line a spec may carry: the path of the bound and its line number are taken off, and the home directory is written ~
   case $err in "$BOUNDED: line "*) err=${err#"$BOUNDED: line "}; err=${err#*: } ;; esac
   [ -z "${HOME:-}" ] || [ "$HOME" = / ] || err=${err//"$HOME"\//$TILDE/}
   FAIL=""
@@ -859,7 +842,7 @@ ask() {
 }
 # stands_at FOLDER TOOL: the path of the tool in the folder, TOOL.exe, TOOL.cmd and TOOL.bat on Windows counting as well; nothing where none stands
 stands_at() { local x; for x in "" ${WIN:+.exe .cmd .bat}; do [ -e "$1/$2$x" ] && { printf '%s' "$1/$2$x"; return; }; done; }
-# cache SETTING_NAME DARWIN_FOLDER LINUX_FOLDER VENDOR WINDOWS_FOLDER: CACHE the vendor's cache folder, the setting where it is set, else the folder shared/backed-command.md names for this system, under macOS and Linux a folder under the home directory and under Windows, since 28 November 2026, the folder handed over whole, built on NODEHOME or LOCALDATA; empty, with CAUSE set, where neither names one, and under Windows where the folder is no absolute path, LOCALAPPDATA or USERPROFILE naming none
+# cache SETTING_NAME DARWIN_FOLDER LINUX_FOLDER VENDOR WINDOWS_FOLDER: CACHE the vendor's cache folder, the setting where it is set, else the folder shared/backed-command.md names for this system, under macOS and Linux a folder under the home directory and under Windows the folder handed over whole, built on NODEHOME or LOCALDATA; empty, with CAUSE set, where neither names one, and under Windows where the folder is no absolute path, LOCALAPPDATA or USERPROFILE naming none
 cache() {
   local set; eval "set=\${$1:-}"
   CACHE=""; CAUSE=""
@@ -885,7 +868,7 @@ browser_line() {
   CAUSE=""; FAIL=""
   case $vendor in
     playwright)
-      # the project's own command and never npx, which falls back to a package outside the project, since 28 October 2026
+      # the project's own command and never npx, which falls back to a package outside the project, docs/skill-conventions.md, "Environment constraints, measured", the point "Playwright's own dry run says what a browser download fetches"
       [ -e node_modules/.bin/playwright ] || CAUSE="the project has no Playwright package to say which version of $name it needs, no node_modules/.bin/playwright"
       [ -n "$CAUSE" ] || ask "node_modules/.bin/playwright install --dry-run $name" node_modules/.bin/playwright install --dry-run "$name"
       [ -n "$CAUSE" ] || [ -z "$FAIL" ] || CAUSE="the project's Playwright did not say which version of $name it needs: $FAIL"
@@ -897,7 +880,7 @@ browser_line() {
       [ -n "$CAUSE" ] || cache CYPRESS_CACHE_FOLDER Library/Caches/Cypress .cache/Cypress Cypress "$LOCALDATA/Cypress/Cache"
       [ -n "$CAUSE" ] || { folder=$CACHE/$version; probe=$folder; version="Cypress $version"; } ;;
     puppeteer)
-      # only where the project holds the package: node would resolve a module from the directories above the project, NODE_PATH and its global folders as well, since 28 October 2026
+      # only where the project holds the package: node would resolve a module from the directories above the project, NODE_PATH and its global folders as well
       [ -e node_modules/puppeteer-core/package.json ] || [ -e node_modules/puppeteer/package.json ] || CAUSE="the project has no Puppeteer package to say which build of $name it needs, neither node_modules/puppeteer-core nor node_modules/puppeteer"
       [ -n "$CAUSE" ] || cache PUPPETEER_CACHE_DIR .cache/puppeteer .cache/puppeteer Puppeteer "$NODEHOME/.cache/puppeteer"
       [ -n "$CAUSE" ] || ask "node, asked for the build of $name and its folder under $(tilde "$CACHE")," node -e "$PUPPETEER_JS" "$name" "$CACHE" "$PWD"
@@ -914,7 +897,7 @@ browser_line() {
 read_tool() { case $1 in *:*) browser_line "${1%%:*}" "${1#*:}" ;; *) tool_line "$1" ;; esac; }
 # has_flag FLAG... -- WORD...: whether one of the flags stands among the words
 has_flag() { local f w; f=" "; while [ "$1" != -- ]; do f="$f$1 "; shift; done; shift; for w in "$@"; do case $f in *" $w "*) return 0 ;; esac; done; return 1; }
-# path_line: the last line of OUT that is a path, one that carries a slash; under Windows one that carries a backslash as well, every backslash read as a slash, since 26 November 2026: measured that day on windows-latest, pnpm bin -g, yarn global bin and bun pm bin -g answer a folder written with backslashes alone, and until then such an answer gave no folder
+# path_line: the last line of OUT that is a path, one that carries a slash; under Windows one that carries a backslash as well, every backslash read as a slash: pnpm bin -g, yarn global bin and bun pm bin -g answer there a folder written with backslashes alone, docs/skill-conventions.md, "Environment constraints, measured", the point "That no run has met a form"
 path_line() { local o=$OUT; [ -z "$WIN" ] || o=${o//\\//}; printf '%s\n' "$o" | grep '/' | tail -n 1; }
 # installed_line COMMAND TOOL: the line of --installed, the folder read off the installer named by the command's first word after any VAR=value; pip in the forms the install guard reads as pip is not read, the folder depending on --user and on the interpreter, and uv is read off uv tool dir --bin for uv tool alone
 installed_line() {
@@ -927,7 +910,7 @@ installed_line() {
   set -- $1
   while [ $# -gt 0 ]; do case $1 in *=*) shift ;; *) break ;; esac; done
   installer=${1:-}
-  # name, the installer without its path, for each of the ten as for pip and python and as the install guard takes every program, since 26 November 2026, part 3a of order (5) of milestone 12, until then a brew, npm, pnpm, yarn, bun, go, pipx, uv, gem or cargo written with its path was none of the ten; prog, what a query asks: the program the search path finds for that name, where the command writes it bare or with that very path, character for character, a ~ or $HOME at its opening expanded and both in the one form of norm under Windows; NOTASKED, why a query asks nothing: the command writes another path, or sets PATH before the installer - the rule of the install guard, its asked()
+  # name, the installer without its path, for each of the ten as for pip and python and as the install guard takes every program; prog, what a query asks: the program the search path finds for that name, where the command writes it bare or with that very path, character for character, a ~ or $HOME at its opening expanded and both in the one form of norm under Windows; NOTASKED, why a query asks nothing: the command writes another path, or sets PATH before the installer - the rule of the install guard, its asked()
   norm "$installer"; prog=$NORM
   name=${prog##*/}
   case $prog in '~/'*) prog=$HOME${prog#\~} ;; '$HOME/'*) prog=$HOME${prog#\$HOME} ;; '${HOME}/'*) prog=$HOME${prog#\$\{HOME\}} ;; esac
@@ -963,7 +946,7 @@ installed_line() {
   [ -n "$p" ] && { say "$tool: found at $(tilde "$p"), the folder $name writes to, read off $q"; return; }
   say "$tool: not found at $(tilde "$dir/$tool"), the folder $name writes to, read off $q; a copy elsewhere on the search path does not count"; bad
 }
-# installed_lines COMMAND TOOL: the folder line, then the search-path line, since 28 October 2026
+# installed_lines COMMAND TOOL: the folder line, then the search-path line
 installed_lines() { installed_line "$1" "$2"; tool_line "$2"; }
 # record_line: the line on the install record under --build, read through bin/devloop-install-record
 record_line() {

@@ -1225,12 +1225,14 @@ A step of the job `stock-take` in `.github/workflows/stock-take.yml`, the check
 History written without a date — "until then", an entry named by its subject, a
 run described — it does not see; that half is held by reading, under the third
 rule of "A field is not an answer to a question it was not asked" for every
-change. The comments of the hooks under `hooks/` and of
+change. The comments of the hooks under `hooks/`, of
 `bin/devloop-command-reader`, the whole file with its head, its self-test and
-its awk program, carry no date and no history either: a comment says what the
-code does and why, names an approved wording by the place where
-`docs/rationale.md` holds it, and names a measurement by its point under
-"Environment constraints, measured" in this file. A date that
+its awk program, and of `bin/devloop-bounded` and `bin/devloop-tool-state`,
+each with its head and the names of the cases of its self-test, carry no date
+and no history either: a comment says what the code does and why, names an
+approved wording by the place where `docs/rationale.md` holds it, and names a
+measurement by its point under "Environment constraints, measured" in this
+file. A date that
 belongs to what the code does is no history and stays, such as the day in
 `hooks/pre-tool-use-identity-guard.sh` that decides whether the run adds the
 note for an old account. The approved wording of a text a hook has the run give
@@ -1974,7 +1976,11 @@ under its directory, the folder of a global `npm` is the prefix itself, and
 on windows-latest with the installers themselves, by a workflow of its own, the
 roadmap entry "The guard reads a folder of Windows and asks only the installer
 on PATH": a global `semver` stood as `semver`, `semver.cmd` and `semver.ps1` in
-the folder `npm prefix -g` names, with no `bin` under it; `pwd` and `HOME` gave
+the folder `npm prefix -g` names, with no `bin` under it; every installer asked
+answered in the form of Windows, `go env GOPATH`, `npm prefix -g`, `yarn global
+bin`, `pipx environment --value PIPX_BIN_DIR`, `pnpm bin -g`, `bun pm bin -g`,
+`uv tool dir --bin` and the interpreter asked through `sysconfig` with
+backslashes and `gem environment` with slashes; `pwd` and `HOME` gave
 a path in the form of Git Bash under the bash of Git for Windows; and `gem
 environment` answered every line with CRLF. That `command -v` and that one form
 meet in one text under Git Bash, two cases of the step of the job hooks on
@@ -2916,7 +2922,15 @@ lands, and downloads nothing.** Measured on 24 October 2026 with Playwright
 1.64.1, the roadmap entry "Install rules reach the build subagent, backed by
 kind, run alone.": `npx --no-install playwright install --dry-run webkit`
 printed `WebKit 27.2 (playwright webkit v2370)` with the install location
-`~/Library/Caches/ms-playwright/webkit-2370` and FFmpeg beside it.
+`~/Library/Caches/ms-playwright/webkit-2370` and FFmpeg beside it. Which
+package answers it, measured on 28 October 2026 on a Linux machine, the roadmap
+entry "Tool state read by one program, the planning saying only what it read."
+in its addendum of that day: in an empty directory without `node_modules` and
+with a global Playwright on the search path, `npx --no-install` fell back to
+the package outside the project, and the dry run named the version of that
+package, WebKit 26.6 (playwright webkit v2359). So `bin/devloop-tool-state`
+runs the project's own `node_modules/.bin/playwright install --dry-run` and
+never `npx`, and where that command is absent its line says not read.
 
 **On Windows with Git Bash the PowerShell tool is on by default, and a hook on
 the matcher `Bash` never fires for it.** The vendor's tools reference under
@@ -3316,6 +3330,135 @@ manual decodes. The reader follows the manual, which reads a word as more than
 that bash runs, never as less, so that a guard blocks where it need not and
 never passes what that bash would run as an install.
 
+**Claude Code ends a hook that runs past its limit with SIGTERM to the hook's
+process group and SIGKILL to that group five seconds later.** Read in its
+program at 2.1.321 with `grep -a -c`, the roadmap entry "The bound ends a
+process group, its self-tests run under Windows too", of 10 November 2026: the
+program holds the message "hook process did not exit after SIGTERM and then
+SIGKILL" and the kill of a negative number followed by SIGKILL after 5000 ms.
+That SIGKILL reaches the hook's group alone: a command that stands in a group of
+its own under the hook and ignores SIGTERM stands on after it. So
+`bin/devloop-bounded`, which starts its command in a process group of its own,
+ends that group itself where it is ended, by SIGTERM and, through a helper, what
+of the group stands after that by SIGKILL, and exits once the command is reaped.
+
+**git asks a transport it does not know by name with `-G` first and waits for
+it, and what a transport prints git reads as the answer.** Measured for the
+roadmap entry "The bound ends a process group, its self-tests run under Windows
+too", of 10 November 2026, on a Mac with git 2.50.1 and in `alpine:3.22` with
+git 2.49.1, once with busybox 1.37.0 and once with GNU coreutils 9.7, each fetch
+run with `GIT_TRACE=1` and the processes under git listed one second in, and
+read in git-for-windows/git at `v2.56.0.windows.4`: git asks a transport it does
+not know by name with `-G` first, input and output on /dev/null, and waits for
+it, `connect.c` lines 1412 to 1425, and only then starts it for the fetch, the
+host and the command appended; `GIT_SSH_VARIANT=simple` leaves that first call
+out. GNU tail and the tail of busybox refuse `-G` and end, so that the second
+call comes; there GNU tail, given three files, prints the header "==> /dev/null
+<==", which git reads as the answer and ends on with 128, and the tail of
+busybox prints no header beside a file it cannot open and stands; the tail of
+macOS takes `-G` for a file and stands in the first call already. A transport
+`sh -c "sleep 7337" --` ran as one `sleep 7337` with git as its parent on the
+Mac and in `alpine:3.22`, bash 3.2 and the ash of busybox each exec'ing into the
+one command of `-c`. Under Windows git hands a child its three standard handles
+and no other, `compat/mingw.c` lines 2234 to 2292 and 2355 to 2373, and in the
+call with `-G` these are three handles of NUL, `run-command.c` lines 917 to 932.
+So the self-tests of `bin/devloop-bounded` and `bin/devloop-setup-state` fetch
+over two transports that take no argument and print nothing: on every system one
+process under git, under `GIT_SSH_VARIANT=simple`, so that git starts it once,
+for the fetch itself; and on macOS, Linux and Alpine a shell that waits for its
+sleep and that no shell can exec away, `sh -c "sleep 7337 & wait" --` in the
+first of the two, which git asks with `-G` first.
+
+**A process that has ended and that nobody has reaped is found by `kill` with
+the signal 0 to its group under Linux, and not on macOS or under Windows with
+Git Bash.** Measured for the roadmap entry "The bound waits for no zombie,
+bash's line stays out of stderr", of 13 November 2026: on a Mac under macOS
+26.6.2, with a zombie alone in its group, kill with the signal 0 to the group
+fails, read in `bsd/kern/kern_sig.c` line 1715 of xnu-12377.121.6; under Linux
+that kill succeeds, measured in a container of `alpine:3.22` with bash 5.2.37
+and busybox 1.37.0; and for Windows with Git Bash it is read in
+`winsup/cygwin/signal.cc` lines 363 to 364 and `pinfo.cc` lines 597 to 599 of
+git-for-windows/msys2-runtime at 5a1665c8, kill to a group passing over every
+process that has exited. So Linux alone counts a process that has ended. Where
+nobody reaps, such a process stays: after the runs fifteen zombies stood in the
+container kept by `tail -f /dev/null` and none in the one started with `docker
+run --init`. So the look of `bin/devloop-bounded` at a process group reads
+`/proc/<number>/stat` under Linux, where `/proc/self/stat` names the shell by
+the number bash knows it by, and the group stands where a process of it is in no
+state Z or X, or is a zombie with more than one entry under `task`; on macOS and
+under Windows with Git Bash the look is that kill.
+
+**Under job control bash can write a line of its own to the shell's stderr at a
+fork, "child setpgid (N to N): Operation not permitted", and on macOS it does
+though the process group is made.** Measured for the roadmap entry "The bound
+waits for no zombie, bash's line stays out of stderr", of 13 November 2026, on a
+Mac without load, macOS 26.6.2 with xnu-12377.161.14 and bash 3.2.57, in a bash
+started with `--noprofile --norc`, the stderr of every run read for a line the
+command does not write: the line stood in 10 of 20000 runs of
+`bin/devloop-bounded 60 sh -c 'exit 3'` and in 11 of 20000 runs of the bound
+over a script whose interpreter is missing, every exit code 3 and 127; and in
+20000 runs more, in which the command looked with ps once its stderr held
+something, 4 of 14 lines named the command itself and 10 the process after it,
+the watchdog, the command standing in a process group of its own in every one of
+the 14, and the process the line names as well. Where bash prints it: `jobs.c`
+lines 1746 to 1747 of bash 3.2.57, in `make_child`, in the child after the fork
+and before the command's redirections, the parent making the same call for the
+child at line 1817 and not reading its result; Apple's own build of that bash is
+not read. Why the call fails, measured: both calls made at once after each of
+40000 forks, the child's failed with EPERM twice and the parent's twice, the
+parent's with ESRCH nine times, and the child led its group after every one, so
+that the call that loses the race fails though the group is made. Not read:
+`bsd/kern/kern_prot.c` lines 608 to 610 and `bsd/kern/kern_proc.c` lines 2982 to
+3062 of xnu-12377.121.6, the nearest published source, give a process that calls
+for itself EPERM only where it leads a session, and the kernel of that Mac is
+not published. So at each of its two starts under job control
+`bin/devloop-bounded` points the shell's stderr to `/dev/null` while it forks,
+so that what bash writes there itself reaches nobody, and the command has its
+caller's stderr back before it starts.
+
+**Under hidepid Linux keeps from a shell the `/proc` entry of a process of the
+shell's own user that `kill` reaches.** Read in four files of gregkh/linux at
+the tag v7.0.14 and measured in a container of `alpine:3.22` whose `uname -r`
+prints 7.0.14-linuxkit, the roadmap entry "Under hidepid the bound looks by kill
+alone, its head set right", of 13 November 2026. The values: `fs/proc/root.c`
+lines 52 to 58 take four, given as a number, lines 70 to 75, or by name, "off",
+"noaccess", "invisible" and "ptraceable", lines 77 to 84; measured in the
+container, a mount with 0, 1, 2 and 4 gives the four in that order, and one with
+3 is refused, "Invalid argument". The table of mounts: `fs/proc/inode.c` lines
+179 to 180, so that the options of the mount carry `hidepid=` under every value
+but off and not under off; measured, `hidepid=noaccess`, `hidepid=invisible`,
+`hidepid=ptraceable` and no word. What is kept from the shell, `fs/proc/base.c`:
+`has_pid_permissions`, lines 745 to 762, answers under ptraceable what
+`ptrace_may_access(task, PTRACE_MODE_READ_FSCREDS)` answers, lines 754 to 755;
+under a value below the one asked for, true, lines 757 to 758; for a member of
+the group the mount names with gid=, true, lines 759 to 760; and else what
+`ptrace_may_access` answers, line 761. `proc_pid_readdir` leaves a process out
+of the listing where that answer is false at the level of invisible, lines 3602
+to 3603. Whatever is opened under an entry passes `proc_pid_permission`, lines
+765 to 792, which asks at the level of noaccess and returns ENOENT under
+invisible, lines 779 to 787, and EPERM else, line 789; under ptraceable the
+lookup of the entry itself fails, lines 3527 to 3529. When a process of the same
+user is turned away, `kernel/ptrace.c`, `__ptrace_may_access`, lines 290 to 357:
+a thread of the caller's own process passes, lines 311 to 312; else the caller's
+fsuid has to equal the target's euid, suid and uid and its fsgid the target's
+egid, sgid and gid, lines 330 to 336, or the caller hold CAP_SYS_PTRACE in the
+target's user namespace, lines 337 to 338, EPERM else, line 340; then the target
+has to be dumpable or the caller hold that capability, lines 353 to 354 with
+`task_still_dumpable` at lines 275 to 287. Measured in the container for a user
+that is not root and a python3 of that user after `prctl(PR_SET_DUMPABLE, 0)`:
+listed and its stat not to be opened, "Operation not permitted", under noaccess;
+not listed, "No such file or directory", under invisible and ptraceable; listed
+and read without hidepid; reached by kill with the signal 0 under all four; a
+python3 left dumpable listed and read under all four; and for root the one that
+is not dumpable listed and read under all four. Which mount decides: the last
+line of the table that mounts a file system of type proc on `/proc`, the mount
+that lies on top, measured with a second proc mounted over the first, each way
+round, the table listing the later mount last and the shell seeing by it. So the
+look of `bin/devloop-bounded` reads `/proc/self/mounts` once for a bound, and
+where that line carries `hidepid=` among its options, where the table holds no
+such line or where it cannot be read, the look goes by what kill said, the side
+on which no process loses its second.
+
 ## Who may invoke a skill
 
 Two states, no third.
@@ -3484,10 +3627,14 @@ the order, in a session of Claude Code that did not build it. That session
 reads the diff of the branch, its code and its texts, and it searches the whole
 repository, with several patterns for each subject, for every place that a
 change or a decision of the branch makes wrong. What it finds in a document it
-mends in a commit that changes nothing but `docs/`, so that the runs recorded
-on the branch count; at an error in the code it stops and reports. Before a
-milestone gets its line "Done on", an audit holds the whole of what the
-milestone covers against the plan. No audit is an order of its own after a
+mends in one commit that changes nothing but `docs/`, so that the runs recorded
+on the branch count. Where the branch adds no run to `docs/stock-take.tsv`, no
+run of the branch stands before that commit, and the same commit mends a
+comment line of a program under `hooks/`, `bin/`, `scripts/` or `.github/` as
+well, so long as every file it changes, read without its comment lines, stands
+as before the commit. At any other error in the code it stops and reports.
+Before a milestone gets its line "Done on", an audit holds the whole of what
+the milestone covers against the plan. No audit is an order of its own after a
 merge, and none is made at a handover of the chat; an order that is itself an
 audit is checked at the merge. What an audit after the merge found, the branch
 it read had mostly caused itself, and after the merge every such finding costs
