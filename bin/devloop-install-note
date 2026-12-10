@@ -57,10 +57,11 @@
 #   A file with CRLF line endings is read as the same file with LF: the line
 #   that stands already, the heading and a blank line are each compared without
 #   the carriage return at their end, where git checked the file out with CRLF
-#   or it was committed so, since such a file otherwise gets the heading a
-#   second time, at its end, and a line that stands already a second time,
+#   or it was committed so; such a file otherwise gets the heading a second
+#   time, at its end, and a line that stands already a second time.
 #   docs/skill-conventions.md, "Environment constraints, measured", the point
-#   "A file of the project is read with CRLF as with LF". And put writes every
+#   "A file of the project is read with CRLF as with LF" names this place among
+#   those that read CRLF otherwise than LF. And put writes every
 #   line it adds with the line ending the file carries: the ending is read
 #   once, before the first write, off the file's first line - CRLF where that
 #   line ends in a carriage return before its line feed, LF otherwise, in an
