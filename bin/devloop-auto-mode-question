@@ -3,31 +3,29 @@
 classifier of auto mode is put at a start with --auto, and the record of the
 refusals that bring it.
 
-Since 22 October 2026, the roadmap entry of that date on the question after a
-refusal of auto mode. The question of text 4 of the roadmap entry of 9 October
-2026 - may devloop enter the rule for the classifier into the person's
+The question - may devloop enter the rule for the classifier into the person's
 settings - is put at a first setup after the yes to the unattended mode, in
-setup-checks step 8, and otherwise only at a start with --auto, with the
-person there, where two things hold together: the rule does not stand in
-their settings, or the settings cannot be read for it, and the project
-carries an open issue for an install that auto mode refused in a run without
-them. Nothing is stored on a no: while such an issue is open the question
-comes at every start with --auto, and once the issue is closed it ends with
+setup-checks step 8, and otherwise only where a run is about to go alone with
+the person there - at a start with --auto, and in plan-work on an answer that
+sends the run alone as on the flag - and two things hold together: the rule
+does not stand in their settings, or the settings cannot be read for it, and
+the project carries an open issue for an install that auto mode refused in a
+run without them. Nothing is stored on a no: while such an issue is open the
+question comes at every such start, and once the issue is closed it ends with
 no further step. A refusal counts where auto mode refused, with a verdict of
-its classifier, a command the install guard reads as an install by one of
-the ways the rule names, in the spelling the rule writes - since 23 October
-2026 brew install, go install, npm install -g, pnpm add -g, yarn global add,
-bun add -g, cargo install, gem install, pipx install, uv tool install, pip
-install in every form the guard reads as pip, playwright install, cypress
-install, puppeteer browsers install, until that day the five tools and three
-browsers of the rule's earlier wording - and nothing on the command stays
-the person's under every answer; a denial whose input carries no reason, or
-an empty one, names no verdict; hooks/pre-tool-use-install-guard.sh decides
-that at the event PermissionDenied with its own reading and records it
-through this program.
-The rule can stand in the person's settings alone: the page "Configure auto
-mode" of Claude Code, read on 22 October 2026, says the classifier does not
-read autoMode from a project's .claude/settings.json or settings.local.json.
+its classifier, a command the install guard reads as an install by one of the
+ways the rule names, in the spelling the rule writes - brew install, go
+install, npm install -g, pnpm add -g, yarn global add, bun add -g, cargo
+install, gem install, pipx install, uv tool install, pip install in every form
+the guard reads as pip, playwright install, cypress install, puppeteer
+browsers install - and nothing on the command stays the person's under every
+answer; a denial whose input carries no reason, or an empty one, names no
+verdict; hooks/pre-tool-use-install-guard.sh decides that at the event
+PermissionDenied with its own reading and records it through this program.
+The rule can stand in the person's settings alone: the classifier does not
+read autoMode from a project's .claude/settings.json or settings.local.json,
+docs/skill-conventions.md, "Environment constraints, measured", the point "The
+classifier of auto mode reads `autoMode` from the person's own settings".
 
 Usage
     devloop-auto-mode-question [DIR]
@@ -57,9 +55,7 @@ question ends with the issue. One line per refusal: the time in UTC, the
 way, the call's id and the command as the JSON carried it, separated by
 tabs. The path and the form of the line live here, and they have one other
 reader: the job hooks on every system in .github/workflows/stock-take.yml
-reads the record of its throwaway project and holds the line to its form,
-since 22 October 2026; until 23 October 2026 this head said they lived here
-and nowhere else.
+reads the record of its throwaway project and holds the line to its form.
 
 What decides the question. First the rule, bin/devloop-auto-mode-rule read
 beside this program, run with the interpreter running this one: exit 0, the
@@ -80,37 +76,30 @@ it concerns a check class otherwise, since such an issue is recorded as a
 blocker of no task. gh is called in DIR, as the skills call it, each call
 with 60 seconds, or with what is left of the ninety-five seconds of the
 whole call where that is less, below.
-The title and the body of an issue are read with CRLF as with LF, since 25
-November 2026, the second part of order (5) of milestone 12: every carriage
-return in them is read as a line feed before a command is looked for, as
-bin/devloop-install-issues reads a body. Until then a command recorded
-over several lines, which carries line feeds alone, stood in no issue
-whose text carries CRLF.
+The title and the body of an issue are read with CRLF as with LF: every
+carriage return in them is read as a line feed before a command is looked for,
+as bin/devloop-install-issues reads a body, so that a command recorded over
+several lines, which carries line feeds alone, is found in an issue whose text
+carries CRLF.
 
-The limit over the whole call, since 15 November 2026, the roadmap entry of
-that date on a limit over the whole call. The program holds ninety-five
-seconds over its call, counted from its start, as bin/devloop-arm and
-bin/devloop-start-conditions hold theirs: a call of gh has its sixty
-seconds, or what is left of the ninety-five where that is less, and none
-starts once fewer than ten of them are left. So the program ends inside the
-120 seconds of a Bash call, the limit of the call the texts start it in,
-however many issues carry a recorded command and however slowly gh answers
-for each: the last call is back at most two seconds after the ninety-five,
-the two its bound may take. A call that is not started answers as one that
-did not answer: not decided, with the command and the message "no time left
-within the 95 seconds of this call", the words of bin/devloop-arm; one that
-had less than sixty seconds and did not answer within them says "no answer
-within N seconds" with the seconds it had. What the rule program and git
-take, both asked before gh and neither over a network, counts on the same
-clock and stands under no bound. Until that day every call had sixty
-seconds and the whole call no limit, the list and one call for every issue
-found, a hundred and one at most: measured on 15 November 2026 at 6f92a5d
-on macOS and in alpine:3.22 with a stand-in for gh whose list answers after
-50 seconds, whose first blocking relation after 55 and whose second not at
-all, the program was back after 166 and 165 seconds.
+The limit over the whole call. The program holds ninety-five seconds over its
+call, counted from its start, as bin/devloop-arm and
+bin/devloop-start-conditions hold theirs: a call of gh has its sixty seconds,
+or what is left of the ninety-five where that is less, and none starts once
+fewer than ten of them are left. So the program ends inside the 120 seconds of
+a Bash call, the limit of the call the texts start it in, however many issues
+carry a recorded command and however slowly gh answers for each: the last call
+is back at most two seconds after the ninety-five, the two its bound may take.
+A call that is not started answers as one that did not answer: not decided,
+with the command and the message "no time left within the 95 seconds of this
+call", the words of bin/devloop-arm; one that had less than sixty seconds and
+did not answer within them says "no answer within N seconds" with the seconds
+it had. What the rule program and git take, both asked before gh and neither
+over a network, counts on the same clock and stands under no bound. Sixty
+seconds a call alone do not hold the program inside those 120 seconds: it asks
+the list and one call for every issue found, a hundred and one at most.
 
-How a gh that does not answer is ended, since 14 November 2026, the roadmap
-entry of that date on gh under the bound. Each call of gh runs under
+How a gh that does not answer is ended. Each call of gh runs under
 bin/devloop-bounded, the program beside this one, as bin/devloop-arm and
 bin/devloop-start-conditions run it, with its sixty seconds, or with what is
 left of the ninety-five seconds of the whole call where that is less, the
@@ -118,33 +107,28 @@ paragraph above: a gh that has not ended by then is ended with everything it
 started, its process group sent SIGTERM and, where something of it stands a
 second later, SIGKILL, and the bound is back at most two seconds after those
 seconds with exit 124 and its line, which this program reads as no answer
-within the seconds the call had. Until 16 November 2026 this paragraph gave
-every call the 60 seconds and the message "no answer within 60 seconds", as
-it stood since 14 November 2026, where a call has what is left of the
-ninety-five since 15 November 2026.
+within the seconds the call had.
 gh's output goes to two files and through no pipe, and its input
 is empty, so that a process the bound does not reach holds nothing this
 program waits for: the call is back with the bound on every system. What
 the bound does not reach its head says: a process that left gh's process
 group on purpose, and under Windows with Git Bash a process that a process
-of Git Bash under gh started and that the runtime's walk does not look for,
-the block of milestone 12 on that limit in docs/defects.md. On macOS and
-Linux the bound is run by its first line; a process started from Python on
-Windows runs no script so, and bash, found on PATH, the one of Git Bash
-where this program runs under it, runs the bound there, the call one
-command line with every word in double quotes: the runtime of Git Bash
-takes a command line that comes from a Windows program apart itself and
-expands a pattern in a word that stands without quotes, braces among them,
-and gh api is handed {owner} and {repo}; not measured here, the job hooks
-on every system measures it with the self-test. Until that day each call
-ran through subprocess.run with a timeout of sixty seconds, which ends the
-one process it started, by SIGKILL on macOS and Linux and by
-TerminateProcess under Windows, Lib/subprocess.py lines 555 to 571 of
-CPython 3.14.7 and 548 to 564 of 3.12.16: what gh had started ran on,
-measured on 11 and 14 November 2026 on macOS and in alpine:3.22 with a
-stand-in for gh that starts a sleep and waits in a second one, both found
-after the call had returned; and under Windows the output was then read to
-its end without a limit, for as long as a process gh had started held it.
+of Git Bash under gh started and that the runtime's walk does not look for. On
+macOS and Linux the bound is run by its first line; a process started from
+Python on Windows runs no script so, and bash, found on PATH, the one of Git
+Bash where this program runs under it, runs the bound there, the call one
+command line with every word in double quotes: the runtime of Git Bash takes a
+command line that comes from a Windows program apart itself and expands a
+pattern in a word that stands without quotes, braces among them, and gh api is
+handed {owner} and {repo}; not measured here, the job hooks on every system
+measures it with the self-test. The bound, and no timeout of subprocess.run:
+such a timeout ends the one process it started, by SIGKILL on macOS and Linux
+and by TerminateProcess under Windows, Lib/subprocess.py lines 555 to 571 of
+CPython 3.14.7 and 548 to 564 of 3.12.16, and what gh started runs on,
+docs/skill-conventions.md, "Environment constraints, measured", the point "At
+a timeout `subprocess.run` of CPython ends the one process it started"; and
+under Windows the output is then read to its end without a limit, for as long
+as a process gh started holds it.
 
 On exit 0, one line per key, in this order:
     question: yes
@@ -164,71 +148,60 @@ then command: <the command that did not answer> and message: <what came
 back>. record prints one line, recorded in <path>: <way>, or not recorded:
 <reason>.
 
-It needs python3, bash, git and gh, and nothing else; bash since 14 November
-2026, for the bound. gh is looked up on PATH as
-a shell looks a command up, through shutil.which: on Windows with the
-extensions of PATHEXT, so that gh.exe and a gh.cmd beside it are found
-alike, where a bare name handed to subprocess alone is found there as
-gh.exe and as nothing else; where PATH holds no gh, nothing is started and
-the message is the system's for a file that is not there, naming gh, since
-14 November 2026; until then the name went through as it was, and the error
-of the start named it on macOS and Linux and named nothing under Windows:
-there the message read [WinError 2] with the text of Windows for a file
-that is not found, _winapi.CreateProcess raising the error with no file
-name, Modules/_winapi.c lines 1418 to 1421 of CPython 3.14.7, where on
-macOS and Linux the start adds the name, Lib/subprocess.py lines 1981 to
-1990; until 15 November 2026 this head said of every system that the error
-of the start named it. bash is looked up on PATH under Windows alone, where
-it runs the bound, above; on macOS and Linux the bound runs by its first
-line, /bin/bash, whatever PATH holds. Where PATH holds no bash under
-Windows, no call of gh is started and the message is the one for gh, naming
-bash, since 15 November 2026; from 14 November 2026 until then the bare
-name bash went into the command line there, the call was started all the
-same, and the message was that [WinError 2], naming nothing. The self-test
-runs every outcome against a
-stand-in for gh that answers from scripted files, as the self-test of
-bin/devloop-arm does: the stand-in comes first on the path, the
-configuration of gh points at an empty directory, no token stands in the
-environment, and nothing of it reaches GitHub; the settings of this machine
-are not touched, CLAUDE_CONFIG_DIR pointing under the test's own directory.
-The stand-in is a Python program, run by the interpreter running the
-self-test, behind the launcher the system runs off PATH - gh, a line of sh,
-on macOS and Linux, and gh.cmd, a line of cmd, on Windows - so that the
-self-test runs on every system, and the program finds the stand-in there as
-it finds gh in operation, through the one lookup; the addendum of 22 October
-2026 to the roadmap entry of that day on the question after a refusal. Until
-that addendum the stand-in was a shell script, which a process started from
-Python does not find on Windows, and the self-test refused there with exit 2.
-The case of a gh that does not answer, since 14 November 2026: the
-stand-in starts a second process and stands with it, each writing a mark
-into a file of its own twenty times a second, for thirty seconds at most;
-the self-test loads this program in an interpreter of its own, sets the
-limit to three seconds there, five on Windows, and calls it, so that no
-setting of the environment moves the limit in operation, and holds the
-answer to the message with those seconds, to both files standing still
-once the program has returned, and to the call being back no later than
-those seconds and two after a call the stand-in answers at once.
+It needs python3, bash, git and gh, and nothing else; bash for the bound. gh
+is looked up on PATH as a shell looks a command up, through shutil.which: on
+Windows with the extensions of PATHEXT, so that gh.exe and a gh.cmd beside it
+are found alike, where a bare name handed to subprocess alone is found there
+as gh.exe and as nothing else; where PATH holds no gh, nothing is started and
+the message is the system's for a file that is not there, naming gh: the error
+of a start with the bare name names it on macOS and Linux and names nothing
+under Windows, where the message reads [WinError 2] with the text of Windows
+for a file that is not found, _winapi.CreateProcess raising the error with no
+file name, Modules/_winapi.c lines 1418 to 1421 of CPython 3.14.7, where on
+macOS and Linux the start adds the name, Lib/subprocess.py lines 1981 to 1990.
+bash is looked up on PATH under Windows alone, where it runs the bound, above;
+on macOS and Linux the bound runs by its first line, /bin/bash, whatever PATH
+holds. Where PATH holds no bash under Windows, no call of gh is started and
+the message is the one for gh, naming bash, where a start with the bare name
+bash in the command line gives that [WinError 2], naming nothing. The
+self-test runs every outcome against a stand-in for gh that answers from
+scripted files, as the self-test of bin/devloop-arm does: the stand-in comes
+first on the path, the configuration of gh points at an empty directory, no
+token stands in the environment, and nothing of it reaches GitHub; the
+settings of this machine are not touched, CLAUDE_CONFIG_DIR pointing under the
+test's own directory. The stand-in is a Python program, run by the interpreter
+running the self-test, behind the launcher the system runs off PATH - gh, a
+line of sh, on macOS and Linux, and gh.cmd, a line of cmd, on Windows - so
+that the self-test runs on every system, and the program finds the stand-in
+there as it finds gh in operation, through the one lookup; a shell script in
+its place a process started from Python does not find on Windows. The case of
+a gh that does not answer: the stand-in starts a second process and stands
+with it, each writing a mark into a file of its own twenty times a second, for
+thirty seconds at most; the self-test loads this program in an interpreter of
+its own, sets the limit to three seconds there, five on Windows, and calls it,
+so that no setting of the environment moves the limit in operation, and holds
+the answer to the message with those seconds, to both files standing still
+once the program has returned, and to the call being back no later than those
+seconds and two after a call the stand-in answers at once.
 A call through the loader that gh answers at once, or that starts nothing,
-has ten seconds, STEP, the fewest a call of gh starts with in operation,
-since 25 November 2026, the second part of order (5) of milestone 12: in
-operation the limit of a call is never below those ten, so that such a
-case red under a few seconds on a machine that is held up says nothing of
-operation, and one red under ten does; the few seconds stand where gh does
-not answer alone, and the comparison of the two calls reads how long each
-took and no limit of the first. Until then such a call had the few
-seconds as well.
-The cases on the limit over the whole call, since 15 November 2026: where
-DEVLOOP_QUESTION_CLOCK names a file, the self-test's loader puts that file
-in the place of the program's clock, the seconds since its start, and the
-stand-in adds to it the seconds a case gives an answer, as the stand-in of
-bin/devloop-arm does, so that the cases wait for nothing; the loader alone
-reads that variable, and no setting of the environment moves the clock in
-operation. A call is not started with nine of the ninety-five seconds left
-and is started with ten; and a call that starts with a few seconds left,
-the fewest a call starts with set to those few by the loader, does not
-answer and is ended after them and not after its sixty. And no bash on
-PATH: under Windows no call started and the message naming bash; on macOS
-and Linux, where bash is not looked up, the question decided as with one.
+has ten seconds, STEP, the fewest a call of gh starts with in operation: in
+operation the limit of a call is never below those ten, so that such a case
+red under a few seconds on a machine that is held up says nothing of
+operation, and one red under ten does; the few seconds stand where gh does not
+answer alone, and the comparison of the two calls reads how long each took and
+no limit of the first.
+The cases on the limit over the whole call: where DEVLOOP_QUESTION_CLOCK names
+a file, the self-test's loader puts that file in the place of the program's
+clock, the seconds since its start, and the stand-in adds to it the seconds a
+case gives an answer, as the stand-in of bin/devloop-arm does, so that the
+cases wait for nothing; the loader alone reads that variable, and no setting
+of the environment moves the clock in operation. A call is not started with
+nine of the ninety-five seconds left and is started with ten; and a call that
+starts with a few seconds left, the fewest a call starts with set to those few
+by the loader, does not answer and is ended after them and not after its
+sixty. And no bash on PATH: under Windows no call started and the message
+naming bash; on macOS and Linux, where bash is not looked up, the question
+decided as with one.
 """
 
 import ast
@@ -249,7 +222,7 @@ BOUNDED = os.path.join(HERE, "devloop-bounded")
 FILE = "devloop-auto-mode-denials"
 LABELS = ["raised-here", "needs-human"]
 SECONDS = 60
-# the limit over the whole call and the fewest seconds of it a call of gh starts with, as bin/devloop-arm holds them, since 15 November 2026
+# the limit over the whole call and the fewest seconds of it a call of gh starts with, as bin/devloop-arm holds them
 LIMIT = 95
 STEP = 10
 BEGAN = time.monotonic()
@@ -862,10 +835,10 @@ def selftest():
         else:
             ok = False
             print("FAIL an issue named twice")
-        # the earlier wording of the rule standing, since 23 October 2026: read
-        # ends with 1, so that the question comes again, here after a refusal
-        # by a way the earlier wording did not name; the wording read off the
-        # rule program's source, which nothing here imports
+        # the earlier wording of the rule standing: read ends with 1, so that
+        # the question comes again, here after a refusal by a way the earlier
+        # wording did not name; the wording read off the rule program's source,
+        # which nothing here imports
         with open(RULE, encoding="utf-8") as f:
             earlier = [ast.literal_eval(node.value) for node in ast.parse(f.read()).body
                        if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "EARLIER" for t in node.targets)][0]

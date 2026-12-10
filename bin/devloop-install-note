@@ -2,16 +2,14 @@
 # Carries what an install the guard let through under a yes will have done,
 # from hooks/pre-tool-use-install-guard.sh, which reads the command and where
 # it lands at PreToolUse, to hooks/post-tool-use-install-fact.sh, which reads
-# it back once the call has run, since 21 October 2026: a note under the
-# system's temporary directory, keyed by the session and the tool call, so
-# that the hook reads no command and resolves no place itself, the guard's
-# reading being the one reading. And it writes the line of an install into
-# docs/agents/environment.md, since 24 October 2026, defect 4 of the roadmap
-# entry of that day on the six closing runs: the hook calls it for an
-# install it saw go through, and the run for a command the person ran on a
-# handover, which no hook sees, so that one program holds where the line
-# goes and how it reads. The path of the note and the form of the line live
-# here and nowhere else.
+# it back once the call has run: a note under the system's temporary directory,
+# keyed by the session and the tool call, so that the hook reads no command and
+# resolves no place itself, the guard's reading being the one reading. And it
+# writes the line of an install into docs/agents/environment.md: the hook calls
+# it for an install it saw go through, and the run for an install the hook's
+# message hands it and for a command the person ran on a handover, which no
+# hook sees, so that one program holds where the line goes and how it reads.
+# The path of the note and the form of the line live here and nowhere else.
 # See docs/skill-conventions.md, "What an install did is written by a hook".
 #
 # Usage: devloop-install-note write SESSION TOOL_USE_ID   < the facts
@@ -21,17 +19,16 @@
 #        devloop-install-note --self-test
 # The facts on stdin, for write: one per line, its fields separated by the
 # unit separator, byte 31 - the folder the install lands in; the command as
-# its words ran, without its redirections; and since 24 October 2026, the
-# person's decision of that day on point 8, "alone" where the install stood
+# its words ran, without its redirections; "alone" where the install stood
 # alone in its call, the one command at the top level of the call and none
-# reading its output, or "not alone"; and the redirections that sent its
-# output away, as written, empty where none; and since the order of that day
-# on the rest of part A the pipe that read its output, "| " and each command
-# reading it as its words ran, "| tail -5", empty where none. A fact without
-# the third field counts as not alone. The two ids are kept to letters,
-# digits, dot, hyphen and underscore; the note is
-# $TMPDIR/devloop-install-note-SESSION-TOOL_USE_ID, under /tmp where TMPDIR
-# is unset.
+# reading its output, or "not alone", the call's exit counting as the install's
+# only where it stood alone, as the head of hooks/post-tool-use-install-fact.sh
+# says; the redirections that sent its output away, as written, empty where
+# none; and the pipe that read its output, "| " and each command reading it as
+# its words ran, "| tail -5", empty where none. A fact without the third field
+# counts as not alone. The two ids are kept to letters, digits, dot, hyphen and
+# underscore; the note is $TMPDIR/devloop-install-note-SESSION-TOOL_USE_ID,
+# under /tmp where TMPDIR is unset.
 #
 # write: exit 0 with the note written, a note of the same key replaced; exit 0
 #   with nothing written where an id is empty after the keeping, or stdin
@@ -39,8 +36,7 @@
 # take: exit 0 and one line per fact, its five fields as above separated by
 #   the unit separator, the third "not alone" wherever it is not "alone", the
 #   note removed; exit 1 and nothing printed where no note stands for the key,
-#   or an id is empty. Until 24 October 2026 it printed each fact as its line,
-#   and four fields until the order of that day on the rest of part A.
+#   or an id is empty.
 # drop: exit 0, the note removed where it stands.
 # put: the line of one install written into docs/agents/environment.md of the
 #   working tree the current directory lies in, under the heading
@@ -57,59 +53,52 @@
 #   tree stands on the default branch - read off bin/devloop-setup-state's
 #   ref line, which resolves it as the branch guard does - where nothing of a
 #   run may change, or where docs/agents/environment.md is missing in the
-#   working tree. Until 24 October 2026 the fact hook wrote the line itself.
-#   A file with CRLF line endings is read as the same file with LF, since 17
-#   November 2026, order (2) of milestone 12: the line that stands already,
-#   the heading and a blank line are each compared without the carriage
-#   return at their end, where git checked the file out with CRLF or it was
-#   committed so. Until then such a file got the heading a second time, at
-#   its end, and a line that stood already again, measured that day on macOS
-#   and under Alpine. And put writes every line it adds with the line ending
-#   the file carries, since 25 November 2026, the second part of order (5)
-#   of milestone 12: the ending is read once, before the first write, off
-#   the file's first line - CRLF where that line ends in a carriage return
-#   before its line feed, LF otherwise, in an empty file and in one without
-#   a line feed as well - and with it put writes the end of a last line that
-#   has none, the blank line before the heading, the heading, the blank line
-#   of an empty section and the line of the install; a line that stands
-#   stays as it stands. The first line decides, since a file put wrote into
-#   until that day carries both endings, and its first line stands as git
-#   checked it out or as it was committed. Until that day put wrote what it
-#   added with LF into a file at CRLF as well, so that the file carried both
-#   endings in the working tree.
-#   The command is written as it reads, every backslash as it stands, since
-#   25 November 2026, the same part: printf writes the line, and it reaches
-#   no awk. Until then it went to awk through -v, and awk read \n, \t or a
-#   doubled backslash of the command as another character, so that the line
-#   stood as another text than the command and a second call wrote it again.
-#   And put sets the file together from head, printf and tail, since 25
-#   November 2026, the second addendum to the same part, decided by the
-#   person on that day: awk reads the file for two numbers alone, the line
-#   the new one goes after and whether its section is empty, and writes no
-#   line of it; head copies the lines up to that number, printf writes the
-#   blank line of an empty section and the line of the install, and tail
-#   copies the lines after them, so that no byte of a line that stands goes
-#   through awk. Until then awk wrote every line of the file. Under Git
-#   Bash awk reads a file without the carriage return before each line
-#   feed, measured on 25 November 2026 with GNU Awk 5.4.1 in run 45610760999
-#   of the checks of pull request #269, the job hooks on every system under
-#   windows-latest: of a file at CRLF put had written into, every line that
-#   stood ended on LF alone and the two lines awk printed with a carriage
-#   return of its own on CRLF, where head and tail had read the ending of
-#   the first line as CRLF. So awk wrote a file at CRLF back at LF there,
-#   read at the code for the versions before that day and not measured with
-#   them; the step on line endings did not see it, since it holds the file
-#   without its carriage returns.
+#   working tree.
+#   A file with CRLF line endings is read as the same file with LF: the line
+#   that stands already, the heading and a blank line are each compared without
+#   the carriage return at their end, where git checked the file out with CRLF
+#   or it was committed so, since such a file otherwise gets the heading a
+#   second time, at its end, and a line that stands already a second time,
+#   docs/skill-conventions.md, "Environment constraints, measured", the point
+#   "A file of the project is read with CRLF as with LF". And put writes every
+#   line it adds with the line ending the file carries: the ending is read
+#   once, before the first write, off the file's first line - CRLF where that
+#   line ends in a carriage return before its line feed, LF otherwise, in an
+#   empty file and in one without a line feed as well - and with it put writes
+#   the end of a last line that has none, the blank line before the heading,
+#   the heading, the blank line of an empty section and the line of the
+#   install; a line that stands stays as it stands, and a file at CRLF does not
+#   come to carry both endings in the working tree. The first line decides,
+#   since a file can carry both endings, and its first line stands as git
+#   checked it out or as it was committed.
+#   The command is written as it reads, every backslash as it stands: printf
+#   writes the line, and it reaches no awk, which reads \n, \t or a doubled
+#   backslash of a text handed to it through -v as another character, so that
+#   the line would stand as another text than the command and a second call
+#   would write it again.
+#   And put sets the file together from head, printf and tail: awk reads the
+#   file for two numbers alone, the line the new one goes after and whether its
+#   section is empty, and writes no line of it; head copies the lines up to
+#   that number, printf writes the blank line of an empty section and the line
+#   of the install, and tail copies the lines after them, so that no byte of a
+#   line that stands goes through awk. Under Git Bash awk reads a file without
+#   the carriage return before each line feed and writes what it prints as it
+#   stands, where head and tail read the bytes as they stand,
+#   docs/skill-conventions.md, "Environment constraints, measured", the point
+#   "A file of the project is read with CRLF as with LF": an awk that wrote the
+#   lines of the file would write a file at CRLF back at LF there, read at the
+#   code and not measured; the step on line endings does not see that, since it
+#   holds the file without its carriage returns.
 # Exit 2 with one line on stderr: an action it does not know, not exactly the
 # two ids behind write, take or drop, or not a folder and a command behind put.
 # --self-test runs every outcome under a temporary directory of its own as
 # TMPDIR, prints one line per case and exits 1 at the first that does not
-# come out as this head says; since 24 October 2026 it also feeds the install
-# guard and the fact hook, in a throwaway project whose record on a local bare
-# origin says yes, a call for each form of the line and each of the three
-# cases of the person's decision of that day on point 8, and reads the
-# section after each, and feeds the guard, under a record saying no, the call
-# of put a run types with an install command in it.
+# come out as this head says; it also feeds the install guard and the fact
+# hook, in a throwaway project whose record on a local bare origin says yes, a
+# call for each form of the line and for each of three installs, one alone in
+# its call with its output seen, one alone with its output sent away and one
+# not alone, and reads the section after each, and feeds the guard, under a
+# record saying no, the call of put a run types with an install command in it.
 set -u
 US=$(printf '\037')
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -276,7 +265,7 @@ stands already: - \`$k\` installed into /opt/x/bin"
   e=$'\r\n'
   wrote "put into a file at CRLF whose last line has no line feed, without the heading: the line end that completes it with CRLF" "# Environment${e}${e}Run make." "# Environment${e}${e}Run make.${e}${e}${HEADING}${e}${e}${A}${e}"
   wrote "put into a file at CRLF whose last line has no line feed, the heading standing: the line end that completes it with CRLF" "# Environment${e}${e}${HEADING}${e}${e}${B}" "# Environment${e}${e}${HEADING}${e}${e}${B}${e}${A}${e}"
-  wrote "put into a file whose first line ends on CRLF and whose later lines on LF, as put left one until then: what it adds with CRLF, every line that stands as it stood" "# Environment${e}${e}Run make.${e}"$'\n'"${HEADING}"$'\n\n'"${B}"$'\n' "# Environment${e}${e}Run make.${e}"$'\n'"${HEADING}"$'\n\n'"${B}"$'\n'"${A}${e}"
+  wrote "put into a file whose first line ends on CRLF and whose later lines on LF: what it adds with CRLF, every line that stands as it stood" "# Environment${e}${e}Run make.${e}"$'\n'"${HEADING}"$'\n\n'"${B}"$'\n' "# Environment${e}${e}Run make.${e}"$'\n'"${HEADING}"$'\n\n'"${B}"$'\n'"${A}${e}"
   wrote "put into a file whose first line ends on LF and a later one on CRLF: what it adds with LF" $'# Environment\n\nRun make.\r\n' $'# Environment\n\nRun make.\r\n\n'"${HEADING}"$'\n\n'"${A}"$'\n'
   wrote "put into an empty file: the heading, the blank line and the line with LF" "" "${HEADING}"$'\n\n'"${A}"$'\n'
   wrote "put into a file without a line feed: what it adds with LF" "Run make." $'Run make.\n\n'"${HEADING}"$'\n\n'"${A}"$'\n'
@@ -291,18 +280,15 @@ stands already: - \`$k\` installed into /opt/x/bin"
   # The folder npm puts a global tool in under --prefix $L, as the guard reads
   # it: $L itself under Windows, bin under $L on every other system. It is set
   # here once, and every expectation below that names this folder takes it
-  # from here, since 26 November 2026, the second addendum to part 3a of order
-  # (5) of milestone 12: the guard reads the prefix itself under Windows since
-  # 0.197.0, and until that day the expectations named bin under $L on every
-  # system, red on windows-latest at the first of them. Windows is read as
-  # the guard reads it, uname -s opening with MINGW, MSYS or CYGWIN, so that
-  # the same cases hold behind a stand-in for uname on the three other
-  # systems. The text of a command a case hands the hook stays as it stands.
+  # from here. Windows is read as the guard reads it, uname -s opening with
+  # MINGW, MSYS or CYGWIN, so that the same cases hold behind a stand-in for
+  # uname on the three other systems. The text of a command a case hands the
+  # hook stays as it stands.
   NPMDIR="$L/bin"; uname -s 2>/dev/null | grep -qE '^(MINGW|MSYS|CYGWIN)' && NPMDIR="$L"
   out=$(cd "$P" && git checkout -q -b work 2>&1) || { echo "FAIL no branch in the throwaway project"; exit 1; }
   hook PostToolUse "npm install -g --prefix $L alpha" t10
-  expect "an install alone, its output seen: the line, as today" 0 "[InstallFact] written into $FILE under \\\"$HEADING\\\", on this branch, by the hook and not by you: - \`npm install -g --prefix $L alpha\` installed into $NPMDIR"
-  absent "sent away" "an install alone, its output seen: the line, as today"
+  expect "an install alone, its output seen: the line" 0 "[InstallFact] written into $FILE under \\\"$HEADING\\\", on this branch, by the hook and not by you: - \`npm install -g --prefix $L alpha\` installed into $NPMDIR"
+  absent "sent away" "an install alone, its output seen: the line"
   hook PostToolUse "npm install -g --prefix $L beta 2>&1" t11
   expect "an install alone, 2>&1 behind it: the line without the redirection, its output seen" 0 "by the hook and not by you: - \`npm install -g --prefix $L beta\` installed into $NPMDIR"
   absent "sent away" "an install alone, 2>&1 behind it: the line without the redirection, its output seen"
@@ -313,14 +299,14 @@ stands already: - \`$k\` installed into /opt/x/bin"
   hook PostToolUse "npm install -g --prefix $L epsilon 2>/dev/null" t14
   expect "an install alone, its error output sent away: the redirection named" 0 "installed into $NPMDIR. The output of this install was sent away (2>/dev/null)"
   hook PostToolUse "npm install -g --prefix $L zeta 2>&1 | tail -5; ls $L/bin" t15
-  expect "an install not alone, a pipe behind it and a command after it: no line, context f and the sentence on the pipe" 0 "[InstallFact] not written: \`npm install -g --prefix $L zeta\` did not stand alone in its call, so the call's exit may not be the install's, and this hook cannot tell whether it went through. Read whether the tool stands in $NPMDIR; where it does, write its line with " "/bin/devloop-install-note put '$NPMDIR' 'npm install -g --prefix $L zeta'. Run the next install alone in its call. The output of this install was cut by \`| tail -5\`, so what the package manager did besides is not known from it: say so in the report.\"}}" '"hookEventName":"PostToolUse"'
-  absent "sent away" "an install not alone, a pipe behind it and a command after it: no line, context f and the sentence on the pipe"
+  expect "an install not alone, a pipe behind it and a command after it: no line, the context on not alone and the sentence on the pipe" 0 "[InstallFact] not written: \`npm install -g --prefix $L zeta\` did not stand alone in its call, so the call's exit may not be the install's, and this hook cannot tell whether it went through. Read whether the tool stands in $NPMDIR; where it does, write its line with " "/bin/devloop-install-note put '$NPMDIR' 'npm install -g --prefix $L zeta'. Run the next install alone in its call. The output of this install was cut by \`| tail -5\`, so what the package manager did besides is not known from it: say so in the report.\"}}" '"hookEventName":"PostToolUse"'
+  absent "sent away" "an install not alone, a pipe behind it and a command after it: no line, the context on not alone and the sentence on the pipe"
   hook PostToolUse "cd $P && npm install -g --prefix $L eta" t16
-  expect "an install with a command before it: not alone, since the reader does not tell ; && and || apart, context f without a sentence on the output" 0 "[InstallFact] not written: \`npm install -g --prefix $L eta\` did not stand alone in its call, so the call's exit may not be the install's" "/bin/devloop-install-note put '$NPMDIR' 'npm install -g --prefix $L eta'. Run the next install alone in its call.\"}}"
-  absent "The output of this install" "an install with a command before it: not alone, since the reader does not tell ; && and || apart, context f without a sentence on the output"
+  expect "an install with a command before it: not alone, since the reader does not tell ; && and || apart, the context on not alone without a sentence on the output" 0 "[InstallFact] not written: \`npm install -g --prefix $L eta\` did not stand alone in its call, so the call's exit may not be the install's" "/bin/devloop-install-note put '$NPMDIR' 'npm install -g --prefix $L eta'. Run the next install alone in its call.\"}}"
+  absent "The output of this install" "an install with a command before it: not alone, since the reader does not tell ; && and || apart, the context on not alone without a sentence on the output"
   hook PostToolUse "cd $P && npm install -g --prefix $L lambda >/dev/null 2>&1" t30
-  expect "an install not alone, its output sent away and no pipe reading it: context f and the second sentence of e" 0 "'npm install -g --prefix $L lambda'. Run the next install alone in its call. The output of this install was sent away (>/dev/null 2>&1), so what the package manager did besides is not known from it: say so in the report.\"}}"
-  absent "cut by" "an install not alone, its output sent away and no pipe reading it: context f and the second sentence of e"
+  expect "an install not alone, its output sent away and no pipe reading it: the context on not alone and the sentence on the output sent away" 0 "'npm install -g --prefix $L lambda'. Run the next install alone in its call. The output of this install was sent away (>/dev/null 2>&1), so what the package manager did besides is not known from it: say so in the report.\"}}"
+  absent "cut by" "an install not alone, its output sent away and no pipe reading it: the context on not alone and the sentence on the output sent away"
   hook PostToolUse "npm install -g --prefix $L mu 2>/dev/null | grep -v warn | tail -2" t31
   expect "an install not alone, its error output sent away and a pipe of two reading the rest: the sentence on the whole pipe alone" 0 "'npm install -g --prefix $L mu'. Run the next install alone in its call. The output of this install was cut by \`| grep -v warn | tail -2\`, so what the package manager did besides is not known from it: say so in the report.\"}}"
   absent "sent away" "an install not alone, its error output sent away and a pipe of two reading the rest: the sentence on the whole pipe alone"
@@ -329,7 +315,7 @@ stands already: - \`$k\` installed into /opt/x/bin"
   hook PostToolUseFailure "npm install -g --prefix $L iota" t18
   expect "an install alone in a call that failed: nothing written, nothing said" 0; [ -z "$out" ] || { echo "FAIL an install alone in a call that failed printed something"; printf '%s\n' "$out"; exit 1; }
   hook PostToolUse "npm install -g --prefix $L gamma >/dev/null" t32
-  expect "an install alone whose line stands already, its output sent away: the second sentence of e alone" 0 '{"hookSpecificOutput":{"hookEventName":"PostToolUse","additionalContext":"The output of this install was sent away (>/dev/null), so what the package manager did besides is not known from it: say so in the report."}}'
+  expect "an install alone whose line stands already, its output sent away: the sentence on the output sent away alone" 0 '{"hookSpecificOutput":{"hookEventName":"PostToolUse","additionalContext":"The output of this install was sent away (>/dev/null), so what the package manager did besides is not known from it: say so in the report."}}'
   hook PostToolUse "npm install -g --prefix $L alpha" t33
   expect "an install alone whose line stands already, its output seen: nothing said" 0; [ -z "$out" ] || { echo "FAIL an install alone whose line stands already printed something"; printf '%s\n' "$out"; exit 1; }
   count 0 "the notes taken by the hook, none left"
@@ -399,12 +385,12 @@ if [ "$ACTION" = put ]; then
   fi
   # A file with CRLF line endings is read as the same file with LF: every
   # line is compared without the carriage return at its end, the line that
-  # stands already, the heading, a blank line; the head says since when.
+  # stands already, the heading, a blank line.
   if sed $'s/\r$//' "$FILE" | grep -qxF -- "$LINE"; then echo "stands already: $LINE"; exit 0; fi
   # The line ending the file carries, read once, before the first write, off
   # its first line: CRLF where that line ends in a carriage return before its
   # line feed, LF otherwise, in an empty file and in one without a line feed
-  # as well. Every line put adds ends on it; the head says since when.
+  # as well. Every line put adds ends on it.
   EOL=$'\n'
   [ "$(head -n 1 "$FILE" | tail -c 2; printf x)" != $'\r\nx' ] || EOL=$'\r\n'
   # The file's last line given its line end where it has none, whether the
@@ -426,10 +412,10 @@ if [ "$ACTION" = put ]; then
   # where the section is empty, 0 where it is not. head and tail copy the
   # lines that stand, and printf writes between them the blank line of an
   # empty section and the line of the install, which reaches no awk, so that
-  # every backslash of the command stands as it reads; the head says since
-  # when and why. Each step runs where the one before it ended with 0, so
-  # that a file cut short never takes the place of the one that stands. The
-  # heading is fixed text and goes to awk with -v.
+  # every backslash of the command stands as it reads; the head says why.
+  # Each step runs where the one before it ended with 0, so that a file cut
+  # short never takes the place of the one that stands. The heading is fixed
+  # text and goes to awk with -v.
   AT=$(awk -v h="$HEADING" '
     { sub(/\r$/, ""); lines[NR] = $0 }
     END {
