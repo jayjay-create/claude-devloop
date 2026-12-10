@@ -698,7 +698,7 @@ KNOWN_GAPS = "## Known gaps"
 DEFECTS = "docs/defects.md"
 ROADMAP = "docs/roadmap.md"
 # an archive of the roadmap, docs/roadmap.md as it stood at the branch point
-# of the order that archived it, byte for byte, never changed: read for the
+# of the branch that archived it, byte for byte, never changed: read for the
 # heads a Found names, the lines a record points at and the proofs of
 # closings, and for nothing else (section F)
 ARCHIVE = re.compile(r"^docs/roadmap-archive-(\d+)\.md$")
