@@ -1236,9 +1236,7 @@ file. A date that
 belongs to what the code does is no history and stays, such as the day in
 `hooks/pre-tool-use-identity-guard.sh` that decides whether the run adds the
 note for an old account. The approved wording of a text a hook has the run give
-a user stands in `docs/rationale.md` under the hook's file; a wording the head
-of a program under `bin/` names, which the run says and not the program, stands
-there under the loaded text that has the run say it. No step and no check
+a user stands in `docs/rationale.md` under the hook's file. No step and no check
 reads the dates in these comments; they are held by reading.
 
 **The person approves a text to a user before the build, and no text to
@@ -1980,9 +1978,9 @@ roadmap entry "The guard reads a folder of Windows and asks only the installer
 on PATH": a global `semver` stood as `semver`, `semver.cmd` and `semver.ps1` in
 the folder `npm prefix -g` names, with no `bin` under it; every installer asked
 answered in the form of Windows, `go env GOPATH`, `npm prefix -g`, `yarn global
-bin`, `pipx environment --value PIPX_BIN_DIR`, `pnpm bin -g`, `bun pm bin -g`
-and `uv tool dir --bin` with backslashes and `gem environment` with slashes;
-`pwd` and `HOME` gave
+bin`, `pipx environment --value PIPX_BIN_DIR`, `pnpm bin -g`, `bun pm bin -g`,
+`uv tool dir --bin` and the interpreter asked through `sysconfig` with
+backslashes and `gem environment` with slashes; `pwd` and `HOME` gave
 a path in the form of Git Bash under the bash of Git for Windows; and `gem
 environment` answered every line with CRLF. That `command -v` and that one form
 meet in one text under Git Bash, two cases of the step of the job hooks on
