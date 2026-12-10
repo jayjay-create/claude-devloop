@@ -1,10 +1,10 @@
 #!/bin/bash
 # Reads the state of a pull request and arms GitHub's auto-merge on it in one
-# call, so that nothing lies between the reading and the arming: the roadmap
-# entry of 16 October 2026 on the two runs of that day, defect 5, records a
-# run that read BLOCKED in one call and armed in the next, the required check
-# having gone green in between, and GitHub refused. Since 17 October 2026, the
-# roadmap entry of that day on arming past the gate; build-work step 6 says
+# call, so that nothing lies between the reading and the arming: a required
+# check can go green between a reading of BLOCKED in one call and the arming
+# in the next, and GitHub then refuses the arming, docs/skill-conventions.md,
+# "Environment constraints, measured", the point "A required check can be
+# through before the arming that follows a reading". build-work step 6 says
 # what a run does with each answer, and docs/skill-conventions.md, "Arming
 # auto-merge is allowed; merging is not", why the arming is this mutation.
 #
@@ -32,10 +32,7 @@
 # once more three seconds later, no value once more - and the value that
 # follows decides: on CLEAN, HAS_HOOKS, UNSTABLE or a second UNKNOWN the gate
 # and the rollup as above, the rollup asked once more where it did not
-# answer. Until the addendum of 17 October 2026 to the roadmap entry of that
-# day on arming past the gate it read once and ended with refused: on UNKNOWN
-# and on no value, and an UNKNOWN after another value counted on from the
-# UNKNOWN before it.
+# answer.
 # Every call to gh runs under bin/devloop-bounded with ten seconds, and none
 # starts once fewer than ten of the call's ninety-five seconds are left, so
 # that the call stays under the 100 seconds build-work step 6 gives a call
@@ -254,7 +251,7 @@ GH
   calls "the rollup without an answer twice: no answer, nothing armed" pr state protection rules rollup state rollup
   expect "the rollup without an answer twice: no answer, nothing armed" 7 "rollup: did not answer: gh api graphql (statusCheckRollup of #7): HTTP 502: Bad Gateway (https://api.github.com/graphql)" "no answer: the rollup did not answer twice; nothing armed"
 
-  # the reading after a refusal, as the loop reads, since the addendum of 17 October 2026
+  # the reading after a refusal, as the loop reads
   fresh; states BLOCKED UNKNOWN CLEAN; refused; done_; run 7
   calls "after a refusal UNKNOWN, then CLEAN: read again three seconds later, past its gate" pr state arm state state protection rules rollup
   expect "after a refusal UNKNOWN, then CLEAN: read again three seconds later, past its gate" 3 "read after the refusal at 0s: UNKNOWN" "read after the refusal at 3s: CLEAN" "past its gate: every required check has completed and nothing is outstanding at CLEAN, after GitHub refused the arming at BLOCKED; nothing armed"
@@ -519,8 +516,7 @@ while tick; [ "$NOW" -lt "$WINDOW" ]; do
     continue
   fi
   EMPTY=0
-  # A row of UNKNOWN ends at any other value, as the head says; until the
-  # addendum of 17 October 2026 the count ran on across one.
+  # A row of UNKNOWN ends at any other value, as the head says.
   [ "$S" = UNKNOWN ] || UNKNOWNS=0
   echo "read $n at ${NOW}s: $S"
   case $S in

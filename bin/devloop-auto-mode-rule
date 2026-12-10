@@ -2,32 +2,32 @@
 """devloop-auto-mode-rule: the rule for the classifier of auto mode, read or
 entered in the user's settings file.
 
-The rule is the wording decided on 23 October 2026, the roadmap entry of that
-date, in English, word for word, one entry of the list autoMode.allow in the
-settings file of the user: ~/.claude/settings.json, or settings.json under
-CLAUDE_CONFIG_DIR where that is set - the settings page of Claude Code,
-"Configuration directories", read on 9 October 2026: "To keep the
-home-directory files somewhere else, set CLAUDE_CONFIG_DIR; Claude Code then
-stores your settings, session history, and plugins there instead." The page
-"Configure auto mode", read the same day, gives autoMode.allow as an array of
-prose descriptions read as natural-language rules, with the literal string
-"$defaults" keeping the built-in rules beside them. Until 23 October 2026 the
-rule was text 4 of the roadmap entry of 9 October 2026, which named five
-command-line tools and three browser installers; that wording stands below as
-the earlier one. Where it stands word for word under autoMode.allow, the rule
-counts as not standing, since the new one allows more, and write replaces it
-in its place, without a second entry beside it.
+The rule stands in English, word for word, in the wording docs/rationale.md
+holds under "## `bin/devloop-auto-mode-rule`", as one entry of the list
+autoMode.allow in the settings file of the user: ~/.claude/settings.json, or
+settings.json under CLAUDE_CONFIG_DIR where that is set - the settings page
+of Claude Code, "Configuration directories": "To keep the home-directory
+files somewhere else, set CLAUDE_CONFIG_DIR; Claude Code then stores your
+settings, session history, and plugins there instead." The page "Configure
+auto mode" gives autoMode.allow as an array of prose descriptions read as
+natural-language rules, with the literal string "$defaults" keeping the
+built-in rules beside them; docs/skill-conventions.md, "Environment
+constraints, measured", the point "The classifier of auto mode reads
+`autoMode` from the person's own settings". An earlier wording of the rule,
+which names five command-line tools and three browser installers, stands
+below as EARLIER. Where it stands word for word under autoMode.allow, the
+rule counts as not standing, since the rule allows more than it, and write
+replaces it in its place, without a second entry beside it.
 
 The ways of the rule are the commands its list names: the eleven routes whose
 place the install guard, hooks/pre-tool-use-install-guard.sh, asks on the
 machine, the names a record can carry under install-route, and the three
-browser installers, each in the spelling the rule writes; decided on 23
-October 2026. The self-test holds three sets equal - the ways in the wording
-of the rule, the routes and browser installers in the source of the guard,
-and the ways the guard records under PermissionDenied when it runs - so that
-a way added in one place and missing in another makes it red. The other forms
-the guard reads as an install are no ways of the rule, and auto mode judges
-them by itself.
+browser installers, each in the spelling the rule writes. The self-test holds
+three sets equal - the ways in the wording of the rule, the routes and
+browser installers in the source of the guard, and the ways the guard records
+under PermissionDenied when it runs - so that a way added in one place and
+missing in another makes it red. The other forms the guard reads as an
+install are no ways of the rule, and auto mode judges them by itself.
 
 Usage
     bin/devloop-auto-mode-rule read     says whether the rule stands; writes
@@ -39,14 +39,13 @@ Usage
                                         step 8, or at a start with --auto after
                                         a refusal of auto mode, which
                                         bin/devloop-auto-mode-question decides
-                                        since 22 October 2026 - and never
-                                        without it. Exit 0 where it stands
-                                        afterwards, 2 where nothing was written
+                                        - and never without it. Exit 0 where it
+                                        stands afterwards, 2 where nothing was
+                                        written
     bin/devloop-auto-mode-rule --self-test
                                         every outcome of read and write once,
                                         under a CLAUDE_CONFIG_DIR of its own,
-                                        and the ways held equal; since 23
-                                        October 2026
+                                        and the ways held equal
 
 What write does. Where the file or the list is missing, the list is created,
 with "$defaults" before the rule; where a list stands, the rule is appended to
@@ -63,31 +62,25 @@ its permissions. A link to a file that does not exist yet, in a directory that
 does, has the file made there, and the link stays. Where that directory does
 not exist either, nothing is written and no directory is made, since one could
 stand in the way of a repository yet to be fetched to that place; the reason is
-printed, and the answer is the one for a refused write. Until 10 October 2026
-the temporary file was made beside the link and moved over the link itself,
-which left a plain file in its place and the file it pointed to unchanged,
-measured that day, the addendum of the roadmap entry of 9 October 2026; the
-changelog of Claude Code names such links as a setup it serves, under 2.1.181,
-a relative link under a linked ~/.claude, and under 2.1.247, a link managed by
-nix, home-manager or stow. A hard link is not kept, as before: the other name
-keeps the old content. Reading follows a link as any open does. Where the file
-is not valid JSON, holds a key twice, autoMode is not an object or
-autoMode.allow is not a list, nothing is written and the reason is printed,
-exit 2; the same where the write itself is refused. Both ways print one line on
-stdout and exit as above.
+printed, and the answer is the one for a refused write. A temporary file made
+beside the link and moved over the link itself would leave a plain file in
+its place and the file it points to unchanged; the changelog of Claude Code
+names such links as a setup it serves, under 2.1.181, a relative link under a
+linked ~/.claude, and under 2.1.247, a link managed by nix, home-manager or
+stow. A hard link is not kept: the other name keeps the old content. Reading
+follows a link as any open does. Where the file is not valid JSON, holds a
+key twice, autoMode is not an object or autoMode.allow is not a list, nothing
+is written and the reason is printed, exit 2; the same where the write itself
+is refused. Both ways print one line on stdout and exit as above.
 
 It needs python3 and nothing else; the self-test needs git and bash as well,
 for the guard it runs. On a Mac, python3 comes with the Command
 Line Tools that bring git, so a machine this plugin runs on has it, and the
 stock-take tool and the check under "Before you change anything, run this" in
-docs/skill-conventions.md rest on it already; jq is not on a Mac by default.
-Measured on 9 October 2026 with HOME in a throwaway directory, the roadmap
-entry of that day, and on 10 October 2026 through links, its addendum of that
-day. The self-test, since 23 October 2026, runs every outcome on every system
-the job hooks on every system in .github/workflows/stock-take.yml runs on; a
-symbolic link where the system lets it make one, and a line saying so where
-it does not; until that day four of the outcomes ran there inside the
-self-test of bin/devloop-auto-mode-question and the rest on this Mac alone.
+docs/skill-conventions.md rest on it as well; jq is not on a Mac by default.
+The self-test runs every outcome on every system the job hooks on every
+system in .github/workflows/stock-take.yml runs on; a symbolic link where the
+system lets it make one, and a line saying so where it does not.
 """
 
 import json
@@ -111,7 +104,7 @@ RULE = (
     "installs to a place the permission does not name."
 )
 # The earlier wordings, each of which counts as no rule and is replaced by
-# write: text 4 of the roadmap entry of 9 October 2026, until 23 October 2026.
+# write.
 EARLIER = (
     "Installing a tool that the current task needs is allowed in a repository "
     "set up with devloop: a command-line tool with brew install, go install, "

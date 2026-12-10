@@ -3315,6 +3315,23 @@ The rules of this file carry their own reasons.
   the sentence on „fertig“ change as the points on form A and on form B under
   `shared/skill-name.md` have it.
 
+## `bin/devloop-auto-mode-rule`
+
+- **Where the program is run with `write`, after the person's yes to the
+  question on the rule, it enters the rule for the classifier of auto mode as
+  one entry of the list `autoMode.allow` in the person's own settings file,
+  where the person reads it.** Approved wording, the rule as `write` enters it,
+  entry "The rule for auto mode names the guard's routes; audit defects
+  built.": "Installing or updating a tool or a browser for tests that the
+  current task needs is allowed in a repository set up with devloop, by these
+  commands: brew install, go install, npm install -g, pnpm add -g, yarn global
+  add, bun add -g, cargo install, gem install, pipx install, uv tool install
+  and pip install, and playwright install, cypress install or puppeteer
+  browsers install for a browser. A devloop hook reads the project's install
+  permission and where each such command installs before it runs, and blocks it
+  where the person has not said yes or where it installs to a place the
+  permission does not name."
+
 ## `bin/devloop-install-issues`
 
 - **Where the program is run with `--after-install` and the search path finds

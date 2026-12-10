@@ -2,18 +2,15 @@
 # Reads the start conditions of the mode with nobody there that a program can
 # read - conditions 1, 2, 3, 5, 6 and 7 of build-work under "Unattended
 # mode" - and prints one line for each, and one for condition 4, which only a
-# hook's input carries. Since 25 October 2026, decision (5) of the roadmap
-# entry of 24 October 2026 on install lines written by one program: the
-# closing runs read the conditions whole in none of the three runs that met
-# them, which the decision of 20 October 2026 had left to the model. So one
-# call reads them: build-work calls it at the start of the build with the
-# range, plan-work before the question on the mode without it, and the guard
-# on the mark, hooks/pre-tool-use-mark-guard.sh, calls it without the range
-# when the mark is written in auto mode and blocks the write where 1, 2, 5, 6
-# or 7 does not hold or is not established; the record of the mode itself,
-# unattended-mode under ## Unattended mode, is no start condition and is read
-# by the guard through bin/devloop-install-record --unattended, since 5
-# November 2026, not here.
+# hook's input carries. One call reads them, so that they are read whole and
+# are not left to the model to read one by one: build-work calls it at the
+# start of the build with the range, plan-work before the question on the
+# mode without it, and the guard on the mark,
+# hooks/pre-tool-use-mark-guard.sh, calls it without the range when the mark
+# is written in auto mode and blocks the write where 1, 2, 5, 6 or 7 does not
+# hold or is not established; the record of the mode itself, unattended-mode
+# under ## Unattended mode, is no start condition and is read by the guard
+# through bin/devloop-install-record --unattended, not here.
 #
 # Usage: devloop-start-conditions [NUMBER ...]
 #   in the project's directory: CLAUDE_PROJECT_DIR, and without it the
@@ -24,7 +21,7 @@
 # It fetches nothing. The main branch is read as last fetched,
 # refs/remotes/origin/<default>, the default branch resolved exactly as
 # bin/devloop-setup-state resolves it; GitHub is read through gh.
-# One line per condition, 1 to 7 in order, in the wording (g) of that entry:
+# One line per condition, 1 to 7 in order:
 #   condition <N> holds
 #   condition <N> does not hold, because <cause>
 #   condition <N> is not established, because <the query> did not answer: <message>
@@ -58,10 +55,9 @@
 #      gate; it does not hold where auto-merge is off or both answered and
 #      neither found one; it is not established otherwise, where a query it
 #      needed did not answer.
-#   6, 7  bin/devloop-install-record, without and with --dependency, read as
-#      the guard on the mark read the two until 25 October 2026: it does not
-#      hold where the record does not say yes, with the reader's cause where
-#      it gave one.
+#   6, 7  bin/devloop-install-record, without and with --dependency: it does
+#      not hold where the record does not say yes, with the reader's cause
+#      where it gave one.
 # Every call to gh runs under bin/devloop-bounded with ten seconds, and none
 # starts once fewer than ten of the program's ninety-five seconds are left,
 # so that the program ends inside the 120 seconds of a Bash call and inside
@@ -522,8 +518,7 @@ else
 fi
 
 # Conditions 6 and 7, through the install record's reader, the second with
-# --dependency, read as hooks/pre-tool-use-mark-guard.sh read them until 25
-# October 2026, with its words.
+# --dependency.
 for C in 6 7; do
   if [ "$C" = 6 ]; then
     RECORD=$("$HERE/devloop-install-record" "$PROJECT_DIR" 2>&1); RC=$?
