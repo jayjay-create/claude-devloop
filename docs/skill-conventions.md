@@ -3726,17 +3726,28 @@ nothing a program runs, and so has a section of its own, outside the heading
 
 ## Before a push, the branch is audited
 
-Every branch of an order gets its audit before the push, as the last part of
-the order, in a session of Claude Code that did not build it. That session
-reads the diff of the branch, its code and its texts, and it searches the whole
-repository, with several patterns for each subject, for every place that a
-change or a decision of the branch makes wrong. What it finds in a document it
-mends in one commit that changes nothing but `docs/`, so that the runs recorded
-on the branch count. Where the branch adds no run to `docs/stock-take.tsv`, no
-run of the branch stands before that commit, and the same commit mends a
-comment line of a program under `hooks/`, `bin/`, `scripts/` or `.github/` as
-well, so long as every file it changes, read without its comment lines, stands
-as before the commit. At any other error in the code it stops and reports.
+A branch of an order gets its audit before the push, as the last part of the
+order, in a session of Claude Code that did not build it, where the branch
+changes behaviour, a line of code under `hooks/`, `bin/`, `scripts/` or
+`.github/` that is no comment or a text the model loads under `skills/`,
+`shared/` or `output-styles/`, or where it rewrites blocks of
+`docs/defects.md` or paragraphs of `docs/plan.md` in numbers, each weighed
+against the entries. That session reads the diff of the branch, its code and
+its texts, and it searches the whole repository, with several patterns for
+each subject, for every place that a change or a decision of the branch makes
+wrong. What it finds in a document it mends in one commit that changes nothing
+but `docs/`, so that the runs recorded on the branch count. Where the branch
+adds no run to `docs/stock-take.tsv`, no run of the branch stands before that
+commit, and the same commit mends a comment line of a program under `hooks/`,
+`bin/`, `scripts/` or `.github/` as well, so long as every file it changes,
+read without its comment lines, stands as before the commit. At any other
+error in the code it stops and reports. A branch that changes comments and a
+few places under `docs/` alone, its code shown unchanged by a comparison
+without the comment lines, gets no audit of its own: the check of the branch
+against the code before the merge reads every place it changes, holds every
+sentence it adds under `docs/` against the entry that sentence names and
+searches the repository as an audit does, and what it finds goes into the
+patch of the merge; an audit there would read the same places a second time.
 Before a milestone gets its line "Done on", an audit holds the whole of what
 the milestone covers against the plan. No audit is an order of its own after a
 merge, and none is made at a handover of the chat; an order that is itself an

@@ -860,7 +860,7 @@ one reference, the entry after which the wording reads so.
   the rule lets the classifier pass the installs the guard already holds to the
   record, and it can stand only in the person's settings. Entry "The rule for
   auto mode names the guard's routes; audit defects built.". The wording of the
-  rule is quoted under `shared/install-not-through.md`. Approved wording at the
+  rule stands under `bin/devloop-auto-mode-rule`. Approved wording at the
   setup: the question „Darf ich in deiner Datei `~/.claude/settings.json` eine
   Regel eintragen, damit der Auto-Modus Installationen in devloop-Projekten
   nicht von sich aus blockiert?“; yes „Ja, eintragen“ with „Ich trage die Regel
@@ -2441,15 +2441,8 @@ The rules of this file carry their own reasons.
   routes the guard reads as an install and the ways the question counts are held
   equal by one self-test. Case: an audit found the rule naming five tools and
   three browser installers, entry "Six entries held against the code: lines
-  corrected, defects recorded.". Approved wording of the rule: "Installing or
-  updating a tool or a browser for tests that the current task needs is allowed
-  in a repository set up with devloop, by these commands: brew install, go
-  install, npm install -g, pnpm add -g, yarn global add, bun add -g, cargo
-  install, gem install, pipx install, uv tool install and pip install, and
-  playwright install, cypress install or puppeteer browsers install for a
-  browser. A devloop hook reads the project's install permission and where each
-  such command installs before it runs, and blocks it where the person has not
-  said yes or where it installs to a place the permission does not name."
+  corrected, defects recorded.". The wording of the rule stands under
+  `bin/devloop-auto-mode-rule`.
 - **Only the installer's own error gets up to three attempts; an attempt
   followed by one that goes through is not said; where all three fail, the
   third's message is given, and an earlier one only where it names something in
