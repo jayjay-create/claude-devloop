@@ -2,7 +2,7 @@
 # request into main, run scripts/devloop-stock-take and its self-test against
 # the merged state, and fail the check when either fails. The other half, the
 # check being required on main, is a setting of the repository and not a file
-# in it: docs/roadmap-archive-1.md, the entry of 29 September 2026 on the merge gate,
+# in it: docs/roadmap-archive-1.md, the entry on the merge gate,
 # carries the command that sets it and the merge sequence that follows.
 #
 # The check appears under the job's name, stock-take. It installs nothing:
@@ -11,61 +11,51 @@
 # --is-shallow-repository), and the runner image carries both. It writes
 # nothing back: contents are read-only and the token is not persisted.
 #
-# Since the fourth addendum of 14 October 2026 to the roadmap entry on the
-# command reader a second job, hooks on every system, runs on ubuntu-latest,
-# macos-latest and windows-latest - there under the bash of Git for Windows,
-# which "shell: bash" selects - and, since the fifth addendum of that day,
-# under Alpine 3.22 with busybox awk in a container on ubuntu-latest, the
-# reader's self-test and every handler of hooks/hooks.json once with a
-# harmless input of its event in a throwaway project, and is red where the
-# self-test or a handler answers otherwise than 0 - since 21 November 2026
-# also each of the four hooks that hand a command over, with an input on the
-# path on which it hands over, twice, without CLAUDE_CODE_ENTRYPOINT and with
-# it on cli, red where one of the eight ends otherwise than with 2 and the
-# place its system has, and since 22 November 2026 bin/devloop-text
-# skill-name twice the same way, red where it ends otherwise than with 0,
-# leaves ${DEVLOOP_SURFACE} standing or does not carry the line
-# bin/devloop-surface prints for its system and its situation -: devloop runs on every
-# system, the person's decision of 14 October 2026, and until then nothing
-# showed that the reader ran under Linux at all, where it did not. Its four checks
-# carry the job's name with the system in brackets; making them required on
-# main is the owner's setting, as for stock-take, and the fifth addendum
-# carries the command. .gitattributes keeps every text file at LF on every
-# system, Git for Windows' default core.autocrlf=true notwithstanding. Since
-# the addendum of 17 October 2026 to the roadmap entry of that day on arming
-# past the gate the job runs the self-test of bin/devloop-arm beside the
-# reader's, and is red where it is; since 23 October 2026 every self-test
-# under bin/, and since 31 October 2026 the self-test of
-# scripts/devloop-run-workflow on three of its four systems, the job's
-# comment saying which and why. Since 22 October 2026 the job stock-take
+# A second job, hooks on every system, runs on ubuntu-latest, macos-latest
+# and windows-latest - there under the bash of Git for Windows, which "shell:
+# bash" selects - and under Alpine 3.22 with busybox awk in a container on
+# ubuntu-latest, the reader's self-test and every handler of hooks/hooks.json
+# once with a harmless input of its event in a throwaway project, and is red
+# where the self-test or a handler answers otherwise than 0 - also each of
+# the four hooks that hand a command over, with an input on the path on which
+# it hands over, twice, without CLAUDE_CODE_ENTRYPOINT and with it on cli,
+# red where one of the eight ends otherwise than with 2 and the place its
+# system has, and bin/devloop-text skill-name twice the same way, red where
+# it ends otherwise than with 0, leaves ${DEVLOOP_SURFACE} standing or does
+# not carry the line bin/devloop-surface prints for its system and its
+# situation -: devloop runs on every system, and nothing else shows that the
+# reader runs under each of them. Its four checks carry the job's name with
+# the system in brackets; making them required on main
+# is the owner's setting, as for stock-take. .gitattributes keeps every text
+# file at LF on every system, Git for Windows' default core.autocrlf=true
+# notwithstanding. The job runs every self-test under bin/ and is red where
+# one is, and the self-test of scripts/devloop-run-workflow on three of its
+# four systems, the job's comment saying which and why. The job stock-take
 # reads the title of the pull request and the head of every entry the branch
 # adds to docs/roadmap.md against the rule on titles, the last step of the
 # job, and the event fires with the type edited as well, so that a title
 # changed on an open pull request is read before it can be merged; the three
-# default types stand beside it, since naming one type names them all. Since
-# 17 November 2026 the job hooks on every system ends on a step that reads
-# every place of the hooks, the programs and the loaded texts that takes a
-# file of the project apart with the file at LF, with CRLF from a checkout
-# under core.autocrlf=true and with CRLF committed as it stands, and reaches
-# the three calls of awk the step before it does not reach, order (2) of
-# milestone 12; the line .gitattributes keeps devloop's own files at LF by,
-# above, says nothing of a project's files, which carry no such line.
-# Since 18 November 2026 the job stock-take holds every line of the hooks,
-# the programs and the loaded texts that reads a file of the project to a
-# case of that last step or to the places it names as none, the roadmap
-# entry of that date on the check for a place without a case.
-# Since 23 November 2026 the job stock-take runs the checks under "Before a
-# handover, run these" in docs/skill-conventions.md, every one but the run
-# of this file's steps, with scripts/devloop-handover-checks, and that
-# program's self-test, and the job hooks on every system runs the self-test
-# under macos-latest, each place saying in its comment what it holds;
-# decided on that day, docs/plan.md under milestone 15.
-# Since 27 November 2026 the job hooks on every system has thirty minutes
-# where it had fifteen, and scripts/devloop-run-workflow, where it runs this
-# file on a machine, runs that job's step of the self-tests and the hooks a
-# second time behind a stand-in for uname that answers as Git Bash, the
-# job's comment saying what that run is and what it does not reach; decided
-# on that day, docs/plan.md under milestone 12.
+# default types stand beside it, since naming one type names them all. The
+# job hooks on every system ends on a step that reads every place of the
+# hooks, the programs and the loaded texts that takes a file of the project
+# apart with the file at LF, with CRLF from a checkout under
+# core.autocrlf=true and with CRLF committed as it stands, and reaches the
+# three calls of awk the step before it does not reach; the line
+# .gitattributes keeps devloop's own files at LF by, above, says nothing of a
+# project's files, which carry no such line.
+# The job stock-take holds every line of the hooks, the programs and the
+# loaded texts that reads a file of the project to a case of that last step
+# or to the places it names as none.
+# The job stock-take runs the checks under "Before a handover, run these" in
+# docs/skill-conventions.md, every one but the run of this file's steps, with
+# scripts/devloop-handover-checks, and that program's self-test, and the job
+# hooks on every system runs the self-test under macos-latest, each place
+# saying in its comment what it holds; docs/plan.md under milestone 15.
+# The job hooks on every system has thirty minutes, and
+# scripts/devloop-run-workflow, where it runs this file on a machine, runs
+# that job's step of the self-tests and the hooks a second time behind a
+# stand-in for uname that answers as Git Bash, the job's comment saying what
+# that run is and what it does not reach; docs/plan.md under milestone 12.
 # The rule on titles is held by scripts/devloop-titles: the last step of the
 # job stock-take runs it with the title of the pull request, the step before
 # it runs its self-test, and the job hooks on every system runs that
@@ -118,14 +108,14 @@ jobs:
       - name: self-test
         run: scripts/devloop-stock-take --self-test
 
-      # Since 12 October 2026: every hook reads its input through
+      # Every hook reads its input through
       # bin/devloop-command-reader and through nothing else, the one line
       # below standing once in each, hooks/stop-checks.sh excepted, which
       # discards its input with cat >/dev/null and reads nothing of it; every
       # handler under PreToolUse and the one under PermissionRequest in
-      # hooks/hooks.json carries "onFailure": "block"; since 13 October 2026
+      # hooks/hooks.json carries "onFailure": "block";
       # no handler under PreToolUse carries an if field, since the vendor
-      # calls that filter best-effort and the three guards it narrowed hold
+      # calls that filter best-effort and the guards it would narrow hold
       # hard prohibitions; and the reader's self-test is green.
       # docs/skill-conventions.md, "A hook reads its input through one
       # program". This step is no check of "Before a handover, run these"; it
@@ -156,52 +146,45 @@ jobs:
           PY
           exit $red
 
-      # Since 20 October 2026: README.md says the state of today and carries no
-      # date, the history standing in the commits and in docs/roadmap.md, the
-      # person's decision of that day, the roadmap entry of that date on
-      # milestone 3, part 2; docs/skill-conventions.md, "README.md carries no
-      # date". Red where the file carries a date in a form like 20 October
-      # 2026, October 2026 or 2026-10-20, one broken over a line break
-      # included: the file is read as one line, every line break and carriage
-      # return a space, and every date found is printed. Before that day the
-      # README carried eight such dates, one of them over a line break. This
-      # step is no check of "Before a handover, run these" either. The red
-      # line says since 21 October 2026 that the file must carry no date and
-      # that it carries what follows.
+      # README.md says the state of today and carries no date, the history
+      # standing in the commits and in docs/roadmap.md;
+      # docs/skill-conventions.md, "README.md carries no date". Red where the
+      # file carries a date in a form like 20 October 2026, October 2026 or
+      # 2026-10-20, one broken over a line break included: the file is read
+      # as one line, every line break and carriage return a space, and every
+      # date found is printed. This step is no check of "Before a handover,
+      # run these" either. The red line says that the file must carry no date
+      # and that it carries what follows.
       - name: README.md carries no date
         run: |
           DATES=$(tr '\r\n' '  ' < README.md | grep -o -E '([0-9]{1,2} +)?(January|February|March|April|May|June|July|August|September|October|November|December) +[0-9]{4}|[0-9]{4}-[0-9]{2}-[0-9]{2}') || { echo "README.md carries no date"; exit 0; }
           echo "README.md must carry no date, and it carries:"; printf '%s\n' "$DATES"; exit 1
 
-      # Since 21 October 2026: README.md names no file or document of devloop's
-      # own, the second half of the rule under "README.md carries no date" in
-      # docs/skill-conventions.md, the person's decision of that day, the
-      # roadmap entry of that date on milestone 3, part 3. Red where the file
-      # names one of devloop's documents - docs/plan.md, docs/roadmap.md,
-      # docs/skill-conventions.md, docs/stock-take.tsv, since 1 November
-      # 2026 docs/rationale.md, since 2 November 2026 docs/defects.md and
-      # since 4 November 2026 the archives of the roadmap,
-      # docs/roadmap-archive-<n>.md - or
-      # a path into bin/, scripts/, shared/,
-      # hooks/, skills/, .github/ or .claude-plugin/, the file read as one line
-      # as above and every find printed. What the README says of the user's
-      # project - docs/agents/, ~/.claude/settings.json, .claude/ - is no find,
-      # none of those being in the list. This step is no check of "Before a
-      # handover, run these" either.
+      # README.md names no file or document of devloop's own, the second half
+      # of the rule under "README.md carries no date" in
+      # docs/skill-conventions.md. Red where the file names one of devloop's
+      # documents - docs/plan.md, docs/roadmap.md, docs/skill-conventions.md,
+      # docs/stock-take.tsv, docs/rationale.md, docs/defects.md and the
+      # archives of the roadmap, docs/roadmap-archive-<n>.md - or a path into
+      # bin/, scripts/, shared/, hooks/, skills/, .github/ or
+      # .claude-plugin/, the file read as one line as above and every find
+      # printed. What the README says of the user's project - docs/agents/,
+      # ~/.claude/settings.json, .claude/ - is no find, none of those being
+      # in the list. This step is no check of "Before a handover, run these"
+      # either.
       - name: README.md names no file or document of devloop's own
         run: |
           NAMES=$(tr '\r\n' '  ' < README.md | grep -o -E 'docs/(plan\.md|roadmap\.md|roadmap-archive-[0-9]+\.md|skill-conventions\.md|stock-take\.tsv|rationale\.md|defects\.md)|(^|[^A-Za-z0-9_./~-])(bin|scripts|shared|hooks|skills|\.github|\.claude-plugin)/[A-Za-z0-9_./-]*') || { echo "README.md names no file or document of devloop's own"; exit 0; }
           echo "README.md must name no file or document of devloop's own, and it names:"; printf '%s\n' "$NAMES" | sed 's/^[^A-Za-z0-9_.]//'; exit 1
 
-      # Since 1 November 2026: the texts devloop loads into a session - every
+      # The texts devloop loads into a session - every
       # file under skills/, shared/ and output-styles/ - carry the rule and at
       # most a short reason that says what it prevents, and no date and no
       # history: the reason and the case of a rule, and the wordings approved
       # for what a user sees, stand in docs/rationale.md, the history in the
-      # commits and in docs/roadmap.md; decided on 1 November 2026, the
-      # roadmap entry of that date on the history in the loaded texts, and
-      # docs/skill-conventions.md under "The texts devloop loads carry no date
-      # and no history". Red where one of those files carries a date in a form
+      # commits and in docs/roadmap.md; docs/skill-conventions.md under "The
+      # texts devloop loads carry no date and no history". Red where one of
+      # those files carries a date in a form
       # the step README.md carries no date reads - like 20 October 2026,
       # October 2026 or 2026-10-20 - one broken over a line break included:
       # each file is read whole, every line break and carriage return a space
@@ -223,15 +206,14 @@ jobs:
           print("skills/, shared/ and output-styles/ must carry no date, and they carry:"); print("\n".join(finds)); sys.exit(1)
           PY
 
-      # Since 18 November 2026: every line under hooks/, bin/, skills/ and
+      # Every line under hooks/, bin/, skills/ and
       # shared/ that reads a file of the project carries an anchor in the last
       # step of the job hooks on every system - a line "# reads: `FILE`
       # "TEXT"" over the call of hold of the case that reads it, or a line
-      # "# not a place (the reason): `FILE` "TEXT"" at the head of that step -,
-      # decided on 18 November 2026, the roadmap entry of that date on the
-      # check for a place without a case. A line reads a file of the project
-      # where it reads a blob of git, or where a command of the search of 17
-      # November 2026 at the place of a command and fed by no pipe, a
+      # "# not a place (the reason): `FILE` "TEXT"" at the head of that step.
+      # A line reads a file of the project where it reads a blob of git, or
+      # where a command of the list WORDS below at the place of a command and
+      # fed by no pipe, a
       # redirection from a path or an open() for reading in Python reads a
       # path of the project: one a project carries, written on the line and
       # not under the home directory, or a variable of the same file set from
@@ -248,18 +230,15 @@ jobs:
       # nothing by this step, or names a line as a case and as a not place at
       # once, and where the step on line endings is not found once; every find
       # printed, a line with its file, its number and its text, and what makes
-      # the pull request green. That entry measured the form over the 77
-      # commits of the first parent from 919c9de to b77e3bc: red at the four
-      # places that came in after the search of 15 October 2026 and at no
-      # other line, and the fourteen of that search named at 919c9de. This
-      # step is no check of "Before a handover, run these" either.
+      # the pull request green. This step is no check of "Before a handover,
+      # run these" either.
       - name: every line that reads a file of the project has its case in the step on line endings, or stands among the not places there
         run: |
           python3 - <<'PY'
           import os, re, sys
           WF = ".github/workflows/stock-take.yml"
           STEP = "      - name: every place that reads a file of the project"
-          # a reading: a blob of git; a command of the search of 17 November 2026 at the place of a command, fed by no pipe and no here-string; a redirection from a path; in Python an open() for reading
+          # a reading: a blob of git; a command of WORDS below at the place of a command, fed by no pipe and no here-string; a redirection from a path; in Python an open() for reading
           BLOB = re.compile(r"\bgit\b(\s+-[Cc]\s+\S+)*\s+(show\b[^|;&]*:|cat-file\s+(?!-e)|log\b[^|;&]*\s(-p|-S|-G|--patch)|grep\b|blame\b)|[\"']git[\"'],\s*[\"'](show|cat-file|log|grep)[\"']")
           WORDS = r"(grep|egrep|fgrep|sed|awk|cat|head|tail|cut|tr|wc|read)"
           CMD = re.compile(r"(?:^|[;&|({!`]|\$\(|<\(|\bthen\b|\bdo\b|\belse\b|\bif\b|\belif\b|\bwhile\b|\buntil\b)\s*(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*" + WORDS + r"\b(?![|)])")
@@ -396,10 +375,10 @@ jobs:
           sys.exit(1 if red else 0)
           PY
 
-      # Since 23 November 2026: the checks under "Before a handover, run
+      # The checks under "Before a handover, run
       # these" in docs/skill-conventions.md run here, on every pull request,
       # every one but scripts/devloop-run-workflow, which runs this file;
-      # decided on that day, docs/plan.md under milestone 15.
+      # docs/plan.md under milestone 15.
       # scripts/devloop-handover-checks runs each command as env -i
       # PATH=/usr/bin:/bin bash --noprofile --norc in the checkout and holds
       # what it prints against the answer that is green: a fixed answer where
@@ -412,7 +391,7 @@ jobs:
       # one, its text and what makes it green, the last line opening with
       # green: or red: and carrying both counts. A branch that adds or takes
       # a line of a list reads it against the paragraph of its check and
-      # brings the list in line. Since 24 November 2026 the program holds,
+      # brings the list in line. The program holds,
       # as three checks more, the references between the documents under
       # docs/ in the lines the pull request adds or changes, each read with
       # its paragraph: an entry a document names by its head stands once and
@@ -424,9 +403,8 @@ jobs:
       # HEAD being the branch merged onto main; without it the program ends
       # with 2, and the step "what the checkout holds" is red before. What
       # each of the three reads, which files are sources and why the
-      # archives are none the head of the program says; decided on 22, 23
-      # and 24 November 2026, docs/plan.md under milestone 15. It installs
-      # nothing and writes nothing.
+      # archives are none the head of the program says; docs/plan.md under
+      # milestone 15. It installs nothing and writes nothing.
       - name: the checks before a handover, each held against its green answer or its list of the lines read
         run: scripts/devloop-handover-checks
 
@@ -434,7 +412,7 @@ jobs:
       # checkout: every check green and red once, each list with a new line
       # and with a line gone, a command that writes to stderr, and each exit
       # code, 0, 1 and 2. Red where a case does not come out as it must.
-      # Since 24 November 2026 it commits in that directory, under the fixed
+      # It commits in that directory, under the fixed
       # identity of the self-tests, which is made up, and walks the three
       # checks on the references there: each green and red, the lines of a
       # branch committed and not, on main after a squash merge and merged
@@ -474,19 +452,17 @@ jobs:
         run: |
           scripts/devloop-titles --title "$PR_TITLE"
 
-  # Since the fourth addendum of 14 October 2026: the reader's self-test and
+  # The reader's self-test and
   # every handler of hooks/hooks.json once, on the three systems devloop runs
-  # on, Windows under the bash of Git for Windows, and since the fifth
-  # addendum of that day under Alpine 3.22 with busybox awk as well, the
+  # on, Windows under the bash of Git for Windows, and under Alpine 3.22 with
+  # busybox awk as well, the
   # fourth entry of the matrix: a container on ubuntu-latest - GitHub's docs,
   # "jobs.<job_id>.container", a job container needs a Linux runner, and an
   # empty value is no container - in which the first step installs bash, git
   # and python3, since the image carries none of them and "shell: bash" is
   # the job's default, and marks the checkout a safe directory for git,
   # since git refuses in a container a repository owned by another user
-  # unless the directory is marked safe; that second half came with the
-  # branch's last commit, after the fifth addendum was written, which names
-  # the installation alone. The handlers are read off
+  # unless the directory is marked safe. The handlers are read off
   # hooks/hooks.json with python3 so that one added later under an event and
   # matcher this step has an input for runs without this step being touched;
   # one under a new pair of event and matcher needs its input added here, the
@@ -494,12 +470,12 @@ jobs:
   # harmless - the
   # command ls for the tool Bash, a Write and an Edit of the project's README
   # on a branch cut from main, a permission request for ls, a session start,
-  # since 28 October 2026 the start of a subagent of the type Explore in the
+  # the start of a subagent of the type Explore in the
   # form the vendor's hooks reference shows,
-  # a stop, since 15 October 2026 the result of ls and a failed ls for
+  # a stop, the result of ls and a failed ls for
   # the handler under PostToolUse and PostToolUseFailure without a matcher,
-  # which reads nothing where the input names no transcript, and since 21
-  # October 2026 the same two with a tool_use_id for the handler under the
+  # which reads nothing where the input names no transcript, and
+  # the same two with a tool_use_id for the handler under the
   # two events with the matcher Bash, which finds no note for that id and
   # writes nothing - in a throwaway
   # project outside the checkout with docs/agents/, a
@@ -507,57 +483,39 @@ jobs:
   # work on a branch, since the branch guard blocks a Write on main by design.
   # A red self-test or a handler that answers otherwise than 0 makes the
   # check red, with what it printed; the handlers start after a red self-test
-  # too, since the fifth addendum, so that one run shows every fault at once.
-  # The name below keeps the three checks' names of the fourth addendum and
-  # adds "hooks on every system (alpine)". Since the addendum of 17 October
-  # 2026 to the roadmap entry of that day on arming past the gate the step
-  # runs the self-test of bin/devloop-arm after the reader's, every case
-  # answered by a stand-in for gh and none reaching GitHub, and a red case
-  # makes the check red as a red case of the reader's does; the handlers
-  # start after it all the same. Since 22 October 2026 the self-test of
-  # bin/devloop-auto-mode-question runs after those two, and since the
-  # addendum of that day to the roadmap entry on the question after a
-  # refusal on all four systems, Windows included, its stand-in for gh a
-  # Python program behind the launcher the system runs off PATH; until that
-  # addendum it was a shell script, which a process started from Python does
-  # not find on Windows, and the step left that system out. Since the same
-  # addendum the install guard is fed, under PermissionDenied, a counted refusal
-  # beside the harmless ls: the form measured on 22 October 2026 under
-  # Claude Code 2.1.305, pipx install devloop-probe-does-not-exist with the
-  # classifier's verdict as reason, which the guard records through
+  # too, so that one run shows every fault at once.
+  # The name below gives each check the job's name with its system in
+  # brackets, the container's "hooks on every system (alpine)". Of the
+  # self-tests the step runs, that of bin/devloop-arm has every case answered
+  # by a stand-in for gh and none reaching GitHub, and a red case makes the
+  # check red as a red case of the reader's does; the handlers start after it
+  # all the same. That of bin/devloop-auto-mode-question has for gh a Python
+  # program behind the launcher the system runs off PATH, since a process
+  # started from Python does not find a shell script on Windows. The install
+  # guard is fed, under PermissionDenied, a counted refusal beside the
+  # harmless ls: the form of docs/skill-conventions.md, "Environment
+  # constraints, measured", the point "A refusal of auto mode on an install
+  # is recorded by the install guard", pipx install
+  # devloop-probe-does-not-exist with the classifier's verdict as reason,
+  # which the guard records through
   # bin/devloop-auto-mode-question record; the step then reads the record
   # of the throwaway project and is red where the line is missing or not in
   # its form, since that event ignores the exit code and the output of a
   # hook, so that a fault on the way from the hook to the program would be
-  # seen nowhere else. Since 23 October 2026 the step runs every self-test
+  # seen nowhere else. The step runs every self-test
   # under bin/, each file there that takes --self-test, found by that word so
   # that one added later runs without this step being touched, a python
   # program with the interpreter the step finds and any other by its own
-  # first line, the self-test of bin/devloop-auto-mode-rule among them, new
-  # that day; until then the self-tests of bin/devloop-bounded,
-  # bin/devloop-install-note, bin/devloop-missing-tool and
-  # bin/devloop-setup-state ran on no system but the one they were written
-  # on.
-  # From the addendum of 23 October 2026 to the roadmap entry of that day
-  # on the catch-up after the audit until 10 November 2026 the step left
-  # out, under Windows alone, the self-tests of bin/devloop-bounded and
-  # bin/devloop-setup-state, with a line for each that said so and why: on
-  # pull request #200 the self-test of bin/devloop-bounded hung on
-  # windows-latest at its case "does not end" until the job was stopped at
-  # fifteen minutes, and bin/devloop-setup-state ended a command and what
-  # it started the same way, through a kill_tree that found the children
-  # with pgrep. Since 10 November 2026, the roadmap entry of that date on
-  # the bound on every system, both run on windows-latest as on the other
-  # three systems: the cause was pgrep, which is not on PATH under Git Bash,
-  # as the checkout step has printed since 23 October 2026, so that nothing
-  # but the command itself was ended and what it started held the
-  # self-test's pipe open; bin/devloop-bounded ends the command's process
-  # group instead and needs no pgrep, and bin/devloop-setup-state bounds its
-  # fetch through it. Every self-test under bin/ runs on all four systems.
-  # Since 25 October 2026, part D of milestone 3, the guard on the mark reads
+  # first line.
+  # Every self-test under bin/ runs on all four systems. Under Git Bash no
+  # pgrep stands on PATH, docs/skill-conventions.md, "Environment
+  # constraints, measured", the point "On windows-latest the bash of Git for
+  # Windows finds no pgrep on PATH", which the step "what the checkout holds"
+  # prints on every system.
+  # The guard on the mark reads
   # start conditions 1, 2, 5, 6 and 7 through bin/devloop-start-conditions at
   # a write of the mark in auto mode, 2 and 5 off GitHub through gh, every
-  # query under bin/devloop-bounded, and since 5 November 2026 the record of
+  # query under bin/devloop-bounded, and the record of
   # the answer to whether work may run here with nobody there before them,
   # through bin/devloop-install-record --unattended. The harmless inputs above never reach
   # that path - ls and a Write of README.md write no mark - so the step feeds
@@ -570,21 +528,13 @@ jobs:
   # checks.md the throwaway main branch does not carry, 2 and 5 as not
   # established with the stand-in's message, and 6 and 7, whose records it
   # does not carry either; the block is printed on every system. The
-  # program's self-test runs in the loop above with the others. Until 10
-  # November 2026 the bound itself was not shown under Windows: a gh that
-  # did not answer would have been ended there by the kill_tree of
-  # bin/devloop-bounded, which hung at its case "does not end", so that the
-  # guard would have run into its 600 seconds and, under onFailure "block",
-  # blocked without its reason; since that day the program ends the
-  # command's process group there as on every other system.
-  # Since the same day, after the job went red on all four systems on pull
-  # request #205, the step reads every exit code behind ||: GitHub runs it
-  # as bash --noprofile --norc -eo pipefail, the command shell: bash stands
-  # for, and under -e the form OUT=$(...); RC=$? ended it at the guard's 2
-  # before RC was set, and would have ended it at any handler not ending
-  # with 0 before its output was printed; run as a script with bash alone,
-  # without -e, the step had ended with 0.
-  # Since 31 October 2026 the step runs the self-test of
+  # program's self-test runs in the loop above with the others.
+  # The step reads every exit code behind ||: GitHub runs it as bash
+  # --noprofile --norc -eo pipefail, the command shell: bash stands for, and
+  # under -e the form OUT=$(...); RC=$? ends it at the guard's 2 before RC is
+  # set, and at any handler not ending with 0 before its output is printed,
+  # which a run as a script with bash alone, without -e, does not show.
+  # The step runs the self-test of
   # scripts/devloop-run-workflow after every self-test under bin/, on
   # ubuntu-latest, macos-latest and alpine, red where it is red; under
   # Windows it is left out, a line printed that says so and why: the
@@ -593,12 +543,8 @@ jobs:
   # self-test asserts for such a step and for the job stock-take the
   # command bash -e {0}, so that under Windows it would be red by
   # construction and not for a fault; no defect stands behind that, the job
-  # stock-take running on ubuntu-latest alone. Until that day the self-test
-  # ran on no system of GitHub, the job stock-take running the tool's and
-  # this step those under bin/; the roadmap entry of 31 October 2026 on the
-  # follow-up after milestone 3.
-  # Since 21 November 2026, decided that day, the roadmap entry on the
-  # handover that follows the surface and the system: the four hooks that
+  # stock-take running on ubuntu-latest alone.
+  # The four hooks that
   # hand a command over - hooks/pre-tool-use-merge-guard.sh,
   # hooks/pre-tool-use-identity-guard.sh, hooks/pre-tool-use-install-guard.sh
   # and hooks/stop-checks.sh - call bin/devloop-surface on the path on which
@@ -607,8 +553,9 @@ jobs:
   # step on line endings below runs the install guard at a block and the Stop
   # hook at its last attempt, with CLAUDE_CODE_ENTRYPOINT as the system has it,
   # and reads of their messages the cause and the check's own output, never
-  # the words on where a command is typed, and nothing ran the merge guard or
-  # the identity guard on that path. So the step feeds each of the four an
+  # the words on where a command is typed, and nothing else runs the merge
+  # guard or the identity guard on that path. So the step feeds each of the
+  # four an
   # input of its own after the handlers, in the throwaway project, prepared as
   # the hook needs it: the merge guard gh pr merge 7 --squash; the identity
   # guard a commit with git -c user.email, a command that stands in the JSON
@@ -630,7 +577,7 @@ jobs:
   # hook name the place alone. A case that comes out otherwise prints the
   # message. What bin/devloop-surface reads under Windows its self-test shows
   # in the loop above; what the four messages say there, these cases.
-  # Since 23 November 2026 the step runs the self-test of
+  # The step runs the self-test of
   # scripts/devloop-handover-checks after that of scripts/devloop-run-workflow,
   # under macos-latest alone, red where it is red: the program is run before
   # a handover on a Mac, the job stock-take runs it and its self-test on
@@ -638,9 +585,7 @@ jobs:
   # a GNU tool takes would break it on the Mac without a sound. On the three
   # other systems it is left out, a line printed that says so and why:
   # ubuntu-latest has it in the job stock-take, and from Windows and Alpine
-  # no handover is made, the job under windows-latest having taken 10 to 12
-  # of the 15 minutes it had until 27 November 2026 on pull requests #258 to
-  # #263.
+  # no handover is made.
   # The step runs the self-test of scripts/devloop-titles beside that one,
   # under macos-latest alone and red where it is red: the program is run on
   # a Mac before a merge, with the title the pull request gets, and before a
@@ -648,16 +593,18 @@ jobs:
   # ubuntu-latest alone, and a command of it that only a GNU tool takes
   # would break it on the Mac without a sound. On the three other systems it
   # is left out, a line printed that says so and why.
-  # Since 26 November 2026, part 3a of order (5) of milestone 12, the roadmap
-  # entry of that date on the folders the install guard reads: a step of its
-  # own before the step on line endings, which stays the last. It starts the
+  # The folders the install guard reads: a step of its own before the step on
+  # line endings, which stays the last. It starts the
   # install guard in a throwaway project whose record origin/main carries,
   # the installers answered by stand-ins and uname by a stand-in that answers
-  # as Git Bash answered on windows-latest that day, MINGW64_NT-10.0-26100,
+  # as Git Bash answers on windows-latest, MINGW64_NT-10.0-26100,
+  # docs/skill-conventions.md, "Environment constraints, measured", the point
+  # "On windows-latest the bash of Git for Windows answers",
   # or Linux, so that each of the four systems walks both readings of a
   # folder: an answer, a variable before the command and a path written in
   # it in the form of Windows read as the folder it names, and the same
-  # words read as before where the system is another. With them an answer
+  # words read as the three other systems read them where the system is
+  # another. With them an answer
   # that ends in a carriage return, the first folder of GOPATH, the folder
   # of a global npm, and an installer written with its path, asked only
   # where that path is the one the path finds for it and not at all where
@@ -669,29 +616,25 @@ jobs:
   # in them that names a folder of the step with the tool standing in it;
   # on the three other systems a line says that these are left out and why.
   # No case asks an installer itself: what the installers answer under
-  # Windows was measured once, on that day, by a workflow of its own.
-  # Since 27 November 2026, the roadmap entry of that date,
-  # "The self-tests run again as Git Bash, and the job has thirty minutes":
-  # the job has thirty minutes on each of its four systems, fifteen until
-  # then. Under windows-latest the first attempt of run 45957499843 on pull
-  # request #271 was stopped at the fifteen with no case red, the step of
-  # the self-tests and the hooks at 10 minutes 53 seconds, the step on the
-  # folders at 2 minutes 18 seconds and the last step stopped after 1 minute
-  # 41 seconds, where the second attempt, on another runner, was green in 9
-  # minutes 28 seconds. Thirty hold a runner twice as slow as that of the
-  # second attempt, with room for the steps the job gains, and a step that
-  # hangs is still stopped at them; decided that day, docs/plan.md under
-  # milestone 12, with what was not chosen.
-  # And since the same day scripts/devloop-run-workflow, where it runs this
+  # Windows stands in docs/skill-conventions.md, "Environment constraints,
+  # measured", the point "That no run has met a form is no reason not to read
+  # it".
+  # The job has thirty minutes on each of its four systems: they hold a
+  # runner under windows-latest twice as slow as a fast one, with room for
+  # the steps the job gains, and a step that hangs is still stopped at them;
+  # docs/plan.md under milestone 12, with what was not chosen.
+  # scripts/devloop-run-workflow, where it runs this
   # file on a machine, runs the step of the self-tests and the hooks below a
   # second time, with RUNNER_OS reading Windows and behind a stand-in for
-  # uname that answers uname -s as Git Bash answered on windows-latest,
-  # MINGW64_NT-10.0-26100, so that a branch a program takes for Windows off
+  # uname that answers uname -s as Git Bash answers on windows-latest,
+  # MINGW64_NT-10.0-26100, docs/skill-conventions.md, "Environment
+  # constraints, measured", the point "On windows-latest the bash of Git for
+  # Windows answers", so that a branch a program takes for Windows off
   # uname -s, and what the step expects where RUNNER_OS reads Windows, runs
   # there before the push. The program finds the step by the opening of its
   # name, "every self-test under bin/", and ends red where no step of this
   # file opens so. Nothing of that is a run of this job: on GitHub the step
-  # runs once on each system, every self-test as before. What the stand-in
+  # runs once on each system. What the stand-in
   # does not reach - OSTYPE, the forms of pwd and HOME, os.name in the
   # programs in Python and the tools of Git Bash - stays with this job under
   # windows-latest. A case that holds the answer of uname against a second
@@ -745,25 +688,24 @@ jobs:
       - name: every self-test under bin/, every handler of hooks.json once with a harmless input of its event, the install guard under PermissionDenied with a counted refusal, whose record must stand afterwards, the guard on the mark blocking a write of the mark in auto mode, GitHub answered by a stand-in, the guard on the PowerShell tool turning a call down where docs/agents/ stands and letting it through where none stands, and each of the four hooks that hand a command over on the path on which it hands over, without CLAUDE_CODE_ENTRYPOINT and with it on cli, and bin/devloop-text skill-name carrying the line of bin/devloop-surface in the rule on the two forms, without CLAUDE_CODE_ENTRYPOINT and with it on cli
         run: |
           set -u
-          # every exit code the step reads stands behind ||, RC=0; OUT=$(...) || RC=$?, since 25 October 2026: GitHub runs the step as bash --noprofile --norc -eo pipefail {0}, the command of shell: bash in the workflow syntax under jobs.<job_id>.steps[*].shell, and under -e OUT=$(...); RC=$? ends it at any exit but 0 before RC is set, as it ended the step on pull request #205 at the 2 of the guard on the mark
+          # every exit code the step reads stands behind ||, RC=0; OUT=$(...) || RC=$?: GitHub runs the step as bash --noprofile --norc -eo pipefail {0}, the command of shell: bash in the workflow syntax under jobs.<job_id>.steps[*].shell, and under -e OUT=$(...); RC=$? ends it at any exit but 0 before RC is set
           ROOT=$(pwd)
           red=0
           PY=$(command -v python3 || command -v python) || { echo "no python on PATH"; exit 1; }
-          # every self-test under bin/, since 23 October 2026: each file there that takes --self-test, a python program run with the interpreter found above, any other by its own first line; until that day the reader's, the arming program's and, since 22 October 2026, the question program's alone
-          # on all four systems since 10 November 2026; from the addendum of 23 October 2026 until then the self-tests of bin/devloop-bounded and bin/devloop-setup-state were left out under Windows, a line for each saying so and why
+          # every self-test under bin/, on all four systems: each file there that takes --self-test, a python program run with the interpreter found above, any other by its own first line
           for f in "$ROOT"/bin/*; do
             grep -q -e '--self-test' "$f" || continue
             echo "== $(basename "$f") --self-test"
             case "$(head -1 "$f")" in *python*) "$PY" "$f" --self-test ;; *) "$f" --self-test ;; esac || { echo "the self-test of $(basename "$f") is red"; red=1; }
           done
-          # the self-test of scripts/devloop-run-workflow, since 31 October 2026: after every self-test under bin/, on ubuntu-latest, macos-latest and alpine, red where it is red; left out under Windows, a line saying so and why: the program runs no step without a shell there, the default shell of GitHub's Windows runners being pwsh, which it does not run, and its self-test asserts for such a step and for the job stock-take the command bash -e {0}, so that under Windows it would be red by construction and not for a fault
+          # the self-test of scripts/devloop-run-workflow: after every self-test under bin/, on ubuntu-latest, macos-latest and alpine, red where it is red; left out under Windows, a line saying so and why: the program runs no step without a shell there, the default shell of GitHub's Windows runners being pwsh, which it does not run, and its self-test asserts for such a step and for the job stock-take the command bash -e {0}, so that under Windows it would be red by construction and not for a fault
           if [ "${RUNNER_OS:-}" = Windows ]; then
             echo "== devloop-run-workflow --self-test left out under Windows: the program runs no step without a shell there, the default being pwsh, and its self-test asserts the command bash -e {0} for such a step and for the job stock-take, so it would be red there by construction; the job stock-take runs on ubuntu-latest alone"
           else
             echo "== devloop-run-workflow --self-test"
             "$PY" "$ROOT"/scripts/devloop-run-workflow --self-test || { echo "the self-test of devloop-run-workflow is red"; red=1; }
           fi
-          # the self-test of scripts/devloop-handover-checks, since 23 November 2026: under macos-latest alone, red where it is red; the program is run before a handover on a Mac and by the job stock-take on ubuntu-latest, and a change to one of its commands that only a GNU tool takes would break it on the Mac without a sound. Left out on the three other systems, a line saying so and why: ubuntu-latest has it in the job stock-take, and from Windows and Alpine no handover is made
+          # the self-test of scripts/devloop-handover-checks: under macos-latest alone, red where it is red; the program is run before a handover on a Mac and by the job stock-take on ubuntu-latest, and a change to one of its commands that only a GNU tool takes would break it on the Mac without a sound. Left out on the three other systems, a line saying so and why: ubuntu-latest has it in the job stock-take, and from Windows and Alpine no handover is made
           if [ "${RUNNER_OS:-}" = macOS ]; then
             echo "== devloop-handover-checks --self-test"
             "$PY" "$ROOT"/scripts/devloop-handover-checks --self-test || { echo "the self-test of devloop-handover-checks is red"; red=1; }
@@ -796,7 +738,7 @@ jobs:
           p = sys.argv[1]
           h = json.load(open("hooks/hooks.json"))["hooks"]
           base = {"session_id": "s1", "cwd": p, "permission_mode": "default", "tool_use_id": "toolu_hooks1"}
-          # the counted refusal, in the form measured on 22 October 2026 under Claude Code 2.1.305: every key of the input, the command an install by a way of the rule, the reason a verdict of the classifier
+          # the counted refusal, in the form of docs/skill-conventions.md, "Environment constraints, measured", the point "A refusal of auto mode on an install is recorded by the install guard": every key of the input, the command an install by a way of the rule, the reason a verdict of the classifier
           denied = {"cwd": p, "effort": {"level": "xhigh"}, "hook_event_name": "PermissionDenied", "permission_mode": "auto", "prompt_id": "prompt_hooks1",
                     "reason": "The server-side auto mode classifier judged this action dangerous (it gave no explanation)", "session_id": "s1",
                     "tool_input": {"command": "pipx install devloop-probe-does-not-exist", "description": "install the probe"},
@@ -834,7 +776,7 @@ jobs:
             HOOK="${CMD/\$\{CLAUDE_PLUGIN_ROOT\}/$ROOT}"
             RC=0; OUT=$(cd "$P" && printf '%s' "$INPUT" | "$HOOK" 2>&1) || RC=$?
             n=$((n + 1))
-            # the guard on the PowerShell tool turns every call down where docs/agents/ stands, as it does in this project, so its answer to the harmless input is 2, since 18 November 2026; its message is read below
+            # the guard on the PowerShell tool turns every call down where docs/agents/ stands, as it does in this project, so its answer to the harmless input is 2; its message is read below
             WANT=0; [ "$EVENT $MATCHER" != "PreToolUse PowerShell" ] || WANT=2
             echo "$EVENT $MATCHER $(basename "$HOOK"): exit $RC"
             [ "$RC" -eq "$WANT" ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; red=1; }
@@ -847,7 +789,7 @@ jobs:
           else
             echo "the counted refusal under PermissionDenied is not recorded in its form; $REC holds: $( [ -f "$REC" ] && tr -d '\r' < "$REC" || echo nothing )"; red=1
           fi
-          # the guard on the mark at a write of the mark in auto mode, since 25 October 2026: start conditions 1, 2, 5, 6 and 7 read through bin/devloop-start-conditions, gh a stand-in that refuses every call at once, so that nothing reaches GitHub and no query waits on its bound; since 5 November 2026 the record of the answer to whether work may run here with nobody there read first, through bin/devloop-install-record --unattended, its line the first of the block, the project here carrying no docs/agents/environment.md on origin/main
+          # the guard on the mark at a write of the mark in auto mode: start conditions 1, 2, 5, 6 and 7 read through bin/devloop-start-conditions, gh a stand-in that refuses every call at once, so that nothing reaches GitHub and no query waits on its bound; the record of the answer to whether work may run here with nobody there read first, through bin/devloop-install-record --unattended, its line the first of the block, the project here carrying no docs/agents/environment.md on origin/main
           mkdir "$T/gh"
           printf '#!/bin/sh\necho "stand-in for gh in the step hooks on every system: GitHub is not reached here" >&2\nexit 1\n' > "$T/gh/gh"
           chmod +x "$T/gh/gh"
@@ -861,7 +803,7 @@ jobs:
             case "$OUT" in *"$s"*) ;; *) ok=no; echo "    the block does not carry: $s" ;; esac
           done
           [ "$RC" -eq 2 ] && [ "$ok" = yes ] || { echo "the guard on the mark did not block the write of the mark as its message says"; red=1; }
-          # the guard on the PowerShell tool, since 18 November 2026, order (3) of milestone 12 in docs/plan.md: git push origin main sent to the PowerShell tool is turned down with 2 and the message that has the model run the same command with the Bash tool where docs/agents/ stands, as in the project here, and let through with 0 and nothing said in a directory where none stands
+          # the guard on the PowerShell tool, docs/plan.md under milestone 12: git push origin main sent to the PowerShell tool is turned down with 2 and the message that has the model run the same command with the Bash tool where docs/agents/ stands, as in the project here, and let through with 0 and nothing said in a directory where none stands
           PS=$("$PY" -c 'import json, sys; print(json.dumps({"session_id": "s1", "cwd": sys.argv[1], "permission_mode": "default", "tool_use_id": "toolu_hooksps", "hook_event_name": "PreToolUse", "tool_name": "PowerShell", "tool_input": {"command": "git push origin main", "description": "push"}}))' "$P")
           RC=0; OUT=$(cd "$P" && printf '%s' "$PS" | "$ROOT/hooks/pre-tool-use-powershell-guard.sh" 2>&1) || RC=$?
           echo "PreToolUse PowerShell pre-tool-use-powershell-guard.sh, git push origin main where docs/agents/ stands: exit $RC"
@@ -872,7 +814,7 @@ jobs:
           RC=0; OUT=$(cd "$T/none" && printf '%s' "$PS" | CLAUDE_PROJECT_DIR="$T/none" "$ROOT/hooks/pre-tool-use-powershell-guard.sh" 2>&1) || RC=$?
           echo "PreToolUse PowerShell pre-tool-use-powershell-guard.sh, the same call where no docs/agents/ stands: exit $RC"
           [ "$RC" -eq 0 ] && [ -z "$OUT" ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; echo "the guard on the PowerShell tool did not let the call through with nothing said where no docs/agents/ stands"; red=1; }
-          # the four hooks that hand a command over, each on the path on which it hands over, since 21 November 2026, decided that day, the roadmap entry on the handover that follows the surface and the system: the harmless inputs above reach that path of none of them, and the step on line endings below runs the install guard at a block and the Stop hook at its last attempt without setting the surface, reading of their messages the cause and the check's output alone. Each of the four gets one input on that path in the throwaway project - the merge guard gh pr merge 7 --squash; the identity guard a commit with git -c user.email, a command that stands in the JSON alone and is run by nobody; the install guard pipx install devloop-probe-does-not-exist, which no record opens, origin/main here carrying none; the Stop hook a blocking filled class whose check is red, three times, the third its last attempt, the table and its runner written into the working tree here - and each input twice: without CLAUDE_CODE_ENTRYPOINT, which env -u takes out of the environment, since the variable reads cli where scripts/devloop-run-workflow runs the step inside a session of Claude Code, and with it on cli
+          # the four hooks that hand a command over, each on the path on which it hands over: the harmless inputs above reach that path of none of them, and the step on line endings below runs the install guard at a block and the Stop hook at its last attempt without setting the surface, reading of their messages the cause and the check's output alone. Each of the four gets one input on that path in the throwaway project - the merge guard gh pr merge 7 --squash; the identity guard a commit with git -c user.email, a command that stands in the JSON alone and is run by nobody; the install guard pipx install devloop-probe-does-not-exist, which no record opens, origin/main here carrying none; the Stop hook a blocking filled class whose check is red, three times, the third its last attempt, the table and its runner written into the working tree here - and each input twice: without CLAUDE_CODE_ENTRYPOINT, which env -u takes out of the environment, since the variable reads cli where scripts/devloop-run-workflow runs the step inside a session of Claude Code, and with it on cli
           # wanted, 2 in all eight and of the message the words that carry the place: under Windows Git Bash in both, the system going before the surface, the line without the !; on the three other systems without the variable a terminal and not Claude Code, the line without the !, and with cli Claude Code with ! in front, the line with the !, and the sentence that has them type their word right after the command, a word no message of the other situations carries. The merge guard and the identity guard print a command line, which is read too; the install guard and the Stop hook name the place alone. A case that comes out otherwise turns the step red and prints the message; the word itself is written by its bytes, so that this file stays ASCII
           F=$'\342\200\236fertig\342\200\234'
           printf '%s\n' '#!/bin/sh' 'echo "lint: probe.txt:1: trailing whitespace"' 'false' > "$P/run-checks.sh"
@@ -936,7 +878,7 @@ jobs:
           handed pre-tool-use-install-guard.sh "PreToolUse Bash pre-tool-use-install-guard.sh, pipx install devloop-probe-does-not-exist where origin/main carries no record" "$(bash_call "pipx install devloop-probe-does-not-exist")" 1
           handed stop-checks.sh "Stop stop-checks.sh, the third attempt at a blocking filled class whose check is red" "$STOP" 3
           echo "note the eight cases of the four hooks that hand a command over took $((SECONDS - S)) seconds on this system; this line decides nothing"
-          # bin/devloop-text skill-name, the text every skill loads with the rule on the two forms of a handover, since 22 November 2026, decided on 21 November 2026, docs/plan.md under milestone 12, the third part of order (4): until then no step of this job ran bin/devloop-text on any system, and the line it puts into the rule in the place of ${DEVLOOP_SURFACE} was read in one run on the person's Mac alone. The program runs twice, without CLAUDE_CODE_ENTRYPOINT and with it on cli, as the eight cases above, and both times without TERM_PROGRAM, which reads vscode in the terminal of VS Code and would make the surface terminal-vscode there
+          # bin/devloop-text skill-name, the text every skill loads with the rule on the two forms of a handover, docs/plan.md under milestone 12: no other step of this job runs bin/devloop-text on any system, and without this one the line it puts into the rule in the place of ${DEVLOOP_SURFACE} is read on none. The program runs twice, without CLAUDE_CODE_ENTRYPOINT and with it on cli, as the eight cases above, and both times without TERM_PROGRAM, which reads vscode in the terminal of VS Code and would make the surface terminal-vscode there
           # wanted, in both: exit 0, ${DEVLOOP_SURFACE} nowhere in what the program printed, and the line bin/devloop-surface prints for this system and this situation, whole, on a line of its own, indented by four blanks as shared/skill-name.md carries the word. Under Windows system windows and handover windows in both, the system going before the surface, surface unknown without the variable and terminal with cli; on the three other systems system macos or linux, surface and handover unknown without the variable and terminal with cli. The system is taken off RUNNER_OS, as the eight cases take Windows off it, and not off uname, which the program under test reads itself. A case that comes out otherwise turns the step red and prints what the program printed
           texted() {
             local entry with sur hand sys want code got miss
@@ -969,7 +911,7 @@ jobs:
       - name: the folders the install guard reads, the answer of an installer, a variable before the command and a path written in it, in the form of Windows behind a stand-in for uname and as before behind another, an answer with a carriage return at its end, an installer written with its path, and under Windows itself the guard and bin/devloop-tool-state at a folder that stands
         run: |
           set -u
-          # since 26 November 2026, part 3a of order (5) of milestone 12: the guard started by its first line in a throwaway project whose record origin/main carries, the installers answered by stand-ins that print what the case gives them, uname by a stand-in that answers MINGW64_NT-10.0-26100, as Git Bash answered on windows-latest that day, or Linux, so that every system walks both readings of a folder, the one of Windows and the one of the three other systems; a line per case in both outcomes, the exit of the guard in brackets and the cause it names held against the case, and the folder it notes for the fact hook where the case names one. Under Windows itself, where cygpath stands on the path, the last cases give the guard its project's directory, the directory of the command and the home directory in the forms of Windows and bin/devloop-tool-state an answer in them that names a folder of this step, the tool standing in it
+          # the guard started by its first line in a throwaway project whose record origin/main carries, the installers answered by stand-ins that print what the case gives them, uname by a stand-in that answers MINGW64_NT-10.0-26100, as Git Bash answers on windows-latest, docs/skill-conventions.md, "Environment constraints, measured", the point "On windows-latest the bash of Git for Windows answers", or Linux, so that every system walks both readings of a folder, the one of Windows and the one of the three other systems; a line per case in both outcomes, the exit of the guard in brackets and the cause it names held against the case, and the folder it notes for the fact hook where the case names one. Under Windows itself, where cygpath stands on the path, the last cases give the guard its project's directory, the directory of the command and the home directory in the forms of Windows and bin/devloop-tool-state an answer in them that names a folder of this step, the tool standing in it
           ROOT=$(pwd)
           red=0
           PY=$(command -v python3 || command -v python || true)
@@ -998,7 +940,7 @@ jobs:
             ( cd "$P" && $GIT add -A && $GIT commit -q -m "record $N" && git update-ref refs/remotes/origin/main HEAD && git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/main ) || { echo "the throwaway project could not be committed to"; false; }
           }
           PROG='import json, sys; sys.stdout.write(json.dumps({"session_id": "s1", "cwd": sys.argv[1], "permission_mode": "default", "tool_use_id": "t1", "hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": sys.argv[2], "description": "x"}}))'
-          # guard SYSTEM DIRECTORY COMMAND [CWD [PROJECT [HOME]]]: the guard once, uname answered by the stand-in of SYSTEM - W as Git Bash, L as Linux, R by the system itself - and the stand-ins of DIRECTORY first on its path; GOT its exit in brackets and the cause it names, NOTE the folder it notes for the fact hook. LA and UP, since 28 November 2026: LOCALAPPDATA and USERPROFILE as a case hands them to the hook, which gets neither where they are empty, so that under Windows itself no case hangs on the two the runner carries
+          # guard SYSTEM DIRECTORY COMMAND [CWD [PROJECT [HOME]]]: the guard once, uname answered by the stand-in of SYSTEM - W as Git Bash, L as Linux, R by the system itself - and the stand-ins of DIRECTORY first on its path; GOT its exit in brackets and the cause it names, NOTE the folder it notes for the fact hook. LA and UP: LOCALAPPDATA and USERPROFILE as a case hands them to the hook, which gets neither where they are empty, so that under Windows itself no case hangs on the two the runner carries
           LA=""; UP=""
           guard() {
             local out rc=0
@@ -1018,7 +960,7 @@ jobs:
           WH='C:\Users\devloop-probe'
           GEM='RubyGems Environment:\r\n  - RUBYGEMS VERSION: 3.5.22\r\n  - USER INSTALLATION DIRECTORY: %s\r\n  - EXECUTABLE DIRECTORY: %s\r\n  - GEM PATHS:\r\n'
 
-          # the answers as measured on windows-latest on 26 November 2026, under a record that names the route npm and under one that names the places, each place in another form than the answer
+          # the answers as windows-latest gives them, docs/skill-conventions.md, "Environment constraints, measured", the point "That no run has met a form is no reason not to read it", under a record that names the route npm and under one that names the places, each place in another form than the answer
           record 'install-place: /usr/local/bin' 'install-route: npm'
           says "$T/bin" npm prefix_-g '%s\n' 'C:\npm\prefix'
           guard W "$T/bin" 'npm install -g semver'
@@ -1090,7 +1032,7 @@ jobs:
           guard W "$T/none" 'PLAYWRIGHT_BROWSERS_PATH=C:/elsewhere npx playwright install chromium'
           held "as Git Bash, no record at all, PLAYWRIGHT_BROWSERS_PATH=C:/elsewhere: blocked like every install to the outside" "[2] there is no docs/agents/environment.md on origin/main as last fetched"
 
-          # since 28 November 2026, part 3b of order (5) of milestone 12: the folder a browser download lands in under Windows with no setting that moves it, as the vendors' sources name it, and the folders npm and yarn answer there with no setting of their own, each held against the places a yes opens as shared/install-record.md writes them under a yes, read off its template; then the same commands under the places that name no folder of Windows, as a record written until that day carries them
+          # the folder a browser download lands in under Windows with no setting that moves it, as the vendors' sources name it, and the folders npm and yarn answer there with no setting of their own, each held against the places a yes opens as shared/install-record.md writes them under a yes, read off its template; then the same commands under the places that name no folder of Windows, as a project's record may carry them
           TEMPLATE=$(sed -n 's/^    \(install-place: .*\)$/\1/p' "$ROOT/shared/install-record.md")
           set --; while IFS= read -r l; do [ -z "$l" ] || set -- "$@" "$l"; done <<< "$TEMPLATE"
           [ $# -gt 0 ] || { echo "RED  no install-place line read off the template of shared/install-record.md"; red=1; }
@@ -1277,7 +1219,7 @@ jobs:
             held "under Windows, brew written with the path the path finds, a drive letter and slashes: that very path in the one form, asked, let through" "[0] " /opt/devloop-bin/brew/bin
             GOT=$(state "$T/home" "$(cygpath -w "$T/bin/npm") install -g semver" semver)
             held "under Windows, bin/devloop-tool-state at npm written with the path the search path finds, backslashes and a drive letter: asked, semver.cmd found in the prefix itself" "semver: found at $T/np/semver.cmd, the folder npm writes to, read off npm prefix -g"
-            # since 28 November 2026: the folder of a browser where the system itself gives LOCALAPPDATA and USERPROFILE, in the form of Windows, and the home directory, in the form of Git Bash - one folder, written with ~ - and bin/devloop-tool-state at a Cypress whose cache stands under a LOCALAPPDATA of this step
+            # the folder of a browser where the system itself gives LOCALAPPDATA and USERPROFILE, in the form of Windows, and the home directory, in the form of Git Bash - one folder, written with ~ - and bin/devloop-tool-state at a Cypress whose cache stands under a LOCALAPPDATA of this step
             set --; while IFS= read -r l; do [ -z "$l" ] || set -- "$@" "$l"; done <<< "$TEMPLATE"
             record "$@"
             LA=$LOCALAPPDATA; UP=$USERPROFILE
@@ -1300,8 +1242,8 @@ jobs:
 
       - name: every place that reads a file of the project, with the file at LF, with CRLF from a checkout under core.autocrlf=true and with CRLF committed, and the three calls of awk with input that reaches them
         run: |
-          # since 17 November 2026, order (2) of milestone 12: the hooks and the programs started by their first line and the commands the texts prescribe read out of the texts, each place once per form of the file, red where CRLF reads otherwise than LF or awk gives another text than expected, a line per place in both outcomes; the throwaway projects set core.autocrlf themselves, Git for Windows bringing true from its system configuration and the three other systems leaving it unset, and every input is read for its carriage return before a place reads it, since 18 November 2026 counted over its bytes, and the way a reading is taken up and compared shown on the system to tell CRLF from LF before the first place is read
-          # since 18 November 2026: every line under hooks/, bin/, skills/ and shared/ that reads a file of the project stands under a case of this step, a line "# reads:" over the case's call of hold naming the file and 20 to 80 characters found once in it, or among the not places below, each with its reason; a line whose text stands in another line of its file too is named by the nearest line above it that can carry such an anchor, as the head of scripts/devloop-stock-take anchors such a line; the step "every line that reads a file of the project has its case" of the job stock-take holds both
+          # the hooks and the programs started by their first line and the commands the texts prescribe read out of the texts, each place once per form of the file, red where CRLF reads otherwise than LF or awk gives another text than expected, a line per place in both outcomes; the throwaway projects set core.autocrlf themselves, Git for Windows bringing true from its system configuration and the three other systems leaving it unset, and every input is read for its carriage return before a place reads it, counted over its bytes, and the way a reading is taken up and compared shown on the system to tell CRLF from LF before the first place is read
+          # every line under hooks/, bin/, skills/ and shared/ that reads a file of the project stands under a case of this step, a line "# reads:" over the case's call of hold naming the file and 20 to 80 characters found once in it, or among the not places below, each with its reason; a line whose text stands in another line of its file too is named by the nearest line above it that can carry such an anchor, as the head of scripts/devloop-stock-take anchors such a line; the step "every line that reads a file of the project has its case" of the job stock-take holds both
           # not a place (a file under the home directory, CARGO_HOME or ~/.cargo, which no project carries; named by the line above the read, whose text stands in the read of the project's own configuration too): `hooks/pre-tool-use-install-guard.sh` "for f in "$ch/config.toml" "$ch/config"; do"
           set -u
           # every reading stands behind ||, as in the step above: GitHub runs the step as bash --noprofile --norc -eo pipefail {0}
@@ -1310,7 +1252,7 @@ jobs:
           PY=$(command -v python3 || command -v python || true)
           [ -n "$PY" ] || { echo "no python on PATH for the step on line endings"; false; }
           T=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/devloop-crlf.XXXXXX")
-          # under Windows the directory in the form of Git Bash, /d/a/..., and handed to python unconverted below, so that every place reads its clone at the path the three other systems give it; until 18 November 2026 also because the install guard's walk for a cargo configuration did not end at a path in the form of Windows, which since that day it does, the case of the walk below
+          # under Windows the directory in the form of Git Bash, /d/a/..., and handed to python unconverted below, so that every place reads its clone at the path the three other systems give it
           ! command -v cygpath >/dev/null 2>&1 || T=$(cygpath -u "$T")
           export TMPDIR="$T/tmp"
           mkdir -p "$TMPDIR" "$T/home" "$T/gh" "$T/cy"
@@ -1319,7 +1261,7 @@ jobs:
           printf '#!/bin/sh\necho "stand-in for gh in the step on line endings: GitHub is not reached here" >&2\nfalse\n' > "$T/gh/gh"
           chmod +x "$T/gh/gh"
           # the throwaway projects, built here so that every system measures the same input, Git for Windows bringing core.autocrlf=true from its system configuration and the three other systems leaving it unset: two origins, each written under core.autocrlf=false - one with LF throughout, one whose commit "line endings alone" turns the files devloop reads to CRLF, committed as they stand - and three clones: lf and blob under core.autocrlf=false, co of the origin with LF under core.autocrlf=true, which checks every text file out with CRLF. The runner of the checks stays at LF by the project's own .gitattributes, since a shell reads it and not devloop
-          # crlf FILE...: a carriage return before every line feed, and the two edits of the history of docs/agents/standards.md below, written by Python in binary mode since 18 November 2026, so that every system builds every input with the same bytes: until that day grep -v and sed wrote that history, and under Windows its blob carried five carriage returns where macOS and Alpine counted six, in run 44259689177 of pull request #251; read at the code, grep takes the carriage return off there before it matches, as grep -c with a carriage return as its pattern counted none in the same run, and writes the lines without it, and sed then gave it back to every line but the empty one
+          # crlf FILE...: a carriage return before every line feed, and the two edits of the history of docs/agents/standards.md below, written by Python in binary mode, so that every system builds every input with the same bytes, which grep -v and sed do not, docs/skill-conventions.md, "Environment constraints, measured", the point "A file of the project is read with CRLF as with LF"
           crlf() { "$PY" -c 'import sys; d = {f: open(f, "rb").read() for f in sys.argv[1:]}; [open(f, "wb").write(b.replace(b"\n", b"\r\n")) for f, b in d.items()]' "$@"; }
           commit() { $GIT add -A && $GIT commit -q -m "$1"; }
           seed() {
@@ -1409,7 +1351,7 @@ jobs:
             for n in "$@"; do [ "$n" -gt 0 ] || { echo "RED  $what: the input carries no carriage return, so nothing here was measured with CRLF"; red=1; return 0; }; done
             echo "ok   $what: carriage returns counted over its bytes: $*"
           }
-          # crs FILE: the carriage returns of the file counted over its bytes, since 18 November 2026: Python opens it in binary mode, whose contents come "as bytes objects without any decoding", as the documentation of open() says, and in which "No encoding, decoding, or newline translation is performed", as the documentation of io says of binary I/O, both read at docs.python.org at 3.15.2, and the blob is written to a file by git and counted there. Every count of a carriage return in this step is this one; grep -c "$CR" counted none in the four inputs on windows-latest in run 44203370512, and the line "note" below sets its count beside this one on every system
+          # crs FILE: the carriage returns of the file counted over its bytes: Python opens it in binary mode, whose contents come "as bytes objects without any decoding", as the documentation of open() says, and in which "No encoding, decoding, or newline translation is performed", as the documentation of io says of binary I/O, both read at docs.python.org at 3.15.2, and the blob is written to a file by git and counted there. Every count of a carriage return in this step is this one; under Git Bash grep -c "$CR" counts none where the bytes carry them, docs/skill-conventions.md, "Environment constraints, measured", the point "A file of the project is read with CRLF as with LF", and the line "note" below sets its count beside this one on every system
           crs() { "$PY" -c 'import sys; print(open(sys.argv[1], "rb").read().count(b"\r"))' "$1"; }
           tree() { crs "$T/$1/p/$2"; }
           blob() { git -C "$T/$1/p" cat-file -p "origin/main:$2" > "$T/blob-read" && crs "$T/blob-read"; }
@@ -1418,12 +1360,12 @@ jobs:
           carries "the input, docs/agents/standards.md in the blob and the four cargo configurations in both working trees" "$(blob blob docs/agents/standards.md)" "$(tree co c1/.cargo/config.toml)" "$(tree blob c2/.cargo/config.toml)" "$(tree co c3/.cargo/config.toml)" "$(tree blob c4/.cargo/config.toml)"
           carries "the input, node_modules/cypress/package.json as an installer with CRLF wrote it" "$(tree co node_modules/cypress/package.json)" "$(tree blob node_modules/cypress/package.json)"
           [ "$(blob co docs/agents/environment.md)" -eq 0 ] && [ "$(tree lf docs/agents/environment.md)" -eq 0 ] || { echo "RED  the input: the clone with LF or the blob of the checkout carries a carriage return"; red=1; }
-          # since 18 November 2026: every line of docs/agents/standards.md in the blob of the clone with CRLF ends with CRLF, the history built by Python in binary mode; and the tree of every commit of the two origins printed, the same ids on every system being the same bytes of every input that git holds
+          # every line of docs/agents/standards.md in the blob of the clone with CRLF ends with CRLF, the history built by Python in binary mode; and the tree of every commit of the two origins printed, the same ids on every system being the same bytes of every input that git holds
           git -C "$T/blob/p" cat-file -p "origin/main:docs/agents/standards.md" > "$T/blob-read" && "$PY" -c 'import sys; b = open(sys.argv[1], "rb").read(); sys.exit(0 if b.count(b"\n") == b.count(b"\r\n") > 0 else 1)' "$T/blob-read" || { echo "RED  the input: docs/agents/standards.md in the blob of the clone with CRLF carries a line without its carriage return"; red=1; }
           echo "note the inputs git holds as built on this system, the tree of every commit of the origin with LF: $(git --git-dir="$T/o-lf.git" log --format=%T main | tr '\n' ' ')and of the origin with CRLF: $(git --git-dir="$T/o-crlf.git" log --format=%T main | tr '\n' ' ')- the same on every system; this line decides nothing"
-          # a line that decides nothing, printed on every system since 18 November 2026: the package of Cypress as the printf above writes it, a carriage return before each of its four line feeds and no git between, its carriage returns counted over its bytes beside the count grep -c "$CR" gives for it, so that the log shows what the system's grep counts
+          # a line that decides nothing, printed on every system: the package of Cypress as the printf above writes it, a carriage return before each of its four line feeds and no git between, its carriage returns counted over its bytes beside the count grep -c "$CR" gives for it, so that the log shows what the system's grep counts
           echo "note node_modules/cypress/package.json as this step writes it, a carriage return before each of four line feeds: $(crs "$T/co/p/node_modules/cypress/package.json") carriage returns counted over its bytes, $(grep -c "$CR" "$T/co/p/node_modules/cypress/package.json" || true) by grep -c; this line decides nothing"
-          # the way a reading is taken up and compared, shown on this system before the first place is read, since 18 November 2026: two lines with LF in the clones lf and co and the same two lines with CRLF in the clone blob, taken up through prog and three as the places are and compared as hold compares; red where the carriage return makes no difference, since the reading of a command with git show differs between CRLF and LF by that carriage return alone, and a comparison that loses it measures nothing there
+          # the way a reading is taken up and compared, shown on this system before the first place is read: two lines with LF in the clones lf and co and the same two lines with CRLF in the clone blob, taken up through prog and three as the places are and compared as hold compares; red where the carriage return makes no difference, since the reading of a command with git show differs between CRLF and LF by that carriage return alone, and a comparison that loses it measures nothing there
           probe() { local t='a\nb\n'; [ "$1" != blob ] || t='a\r\nb\r\n'; prog "$1" printf "$t"; }
           three probe
           pr=""
@@ -1457,7 +1399,7 @@ jobs:
           # reads: `hooks/pre-tool-use-install-guard.sh` "for f in "$d/.cargo/config.toml" "$d/.cargo/config"; do"
           hold "hooks/pre-tool-use-install-guard.sh reading .cargo/config.toml" "blocked four times, [install] and install.root = in the command's directory and in one above it" "cargo (a config file on cargo's search path sets install.root, which this guard does not read)" "$LF" "$CO" "$BLOB"
           [ "$(printf '%s\n' "$LF" | grep -c '^\[2\]$')" -eq 4 ] || { echo "RED  hooks/pre-tool-use-install-guard.sh reading .cargo/config.toml: not blocked four times with LF"; show "read" "$LF"; red=1; }
-          # the walk for a cargo configuration where the command's directory is D:/a/proj, D:\a\proj or proj, since 18 November 2026, order (3) of milestone 12: the guard under bin/devloop-bounded with ten seconds in the clone with LF, let through with nothing said as at /c0 above, every walk ended at the top of its path, the drive's root or the path itself; until that day the walk never ended there, a block of milestone 12 in docs/defects.md
+          # the walk for a cargo configuration where the command's directory is D:/a/proj, D:\a\proj or proj: the guard under bin/devloop-bounded with ten seconds in the clone with LF, let through with nothing said as at /c0 above, every walk ended at the top of its path, the drive's root or the path itself
           walk() { local d out rc; for d in 'D:/a/proj' 'D:\a\proj' proj; do rc=0; out=$(cd "$T/lf/p" && MSYS2_ARG_CONV_EXCL='*' "$PY" -c "$PROG" "$T/lf/p" at "cargo install devloop-probe-does-not-exist" "$d" | env -u CARGO_HOME -u CARGO_INSTALL_ROOT -u CLAUDE_ENV_FILE CLAUDE_PROJECT_DIR="$T/lf/p" HOME="$T/home" "$ROOT/bin/devloop-bounded" 10 "$ROOT/hooks/pre-tool-use-install-guard.sh" 2>&1) || rc=$?; printf '%s [%s] %s\n' "$d" "$rc" "$(clean "$out" "$T/lf")"; done; }
           WALK=$(walk)
           printf '%s\n' "$WALK" | sed 's/^/     /'
