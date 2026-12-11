@@ -391,7 +391,9 @@ jobs:
       # one, its text and what makes it green, the last line opening with
       # green: or red: and carrying both counts. A branch that adds or takes
       # a line of a list reads it against the paragraph of its check and
-      # brings the list in line. The program holds,
+      # brings the list in line. One check has no command: the program
+      # reads the comments under hooks/, bin/, scripts/ and .github/ itself
+      # and holds every date in them against its list. The program holds,
       # as three checks more, the references between the documents under
       # docs/ in the lines the pull request adds or changes, each read with
       # its paragraph: an entry a document names by its head stands once and
@@ -410,8 +412,10 @@ jobs:
 
       # The self-test of that program, in a throwaway directory outside the
       # checkout: every check green and red once, each list with a new line
-      # and with a line gone, a command that writes to stderr, and each exit
-      # code, 0, 1 and 2. Red where a case does not come out as it must.
+      # and with a line gone, a command that writes to stderr, each exit
+      # code, 0, 1 and 2, and what the check on the dates in comments reads
+      # as a comment and what it does not. Red where a case does not come
+      # out as it must.
       # It commits in that directory, under the fixed
       # identity of the self-tests, which is made up, and walks the three
       # checks on the references there: each green and red, the lines of a

@@ -101,7 +101,8 @@ carries no comment, and a name the working tree holds no file for.
   language and the name of a case of a self-test among them.
 - In every other file: every line whose first character behind blanks is a
   #, and on a line of code what stands behind a # that begins a comment
-  there. A comment that opens with #! is none. A line that opens with # is
+  there. A comment that opens with #! is none, on a line of its own and
+  behind code, here and in a program in Python. A line that opens with # is
   read inside a heredoc and inside a string over several lines too: a
   program cannot tell a heredoc of test data from one that carries a
   program, the awk program of bin/devloop-command-reader and the stand-ins
@@ -116,13 +117,15 @@ carries no comment, and a name the working tree holds no file for.
   character behind it, and the body of a heredoc, from the line behind
   <<WORD, <<-WORD or either with WORD in single quotes, in double quotes or
   behind a backslash, to the line that carries WORD alone between blanks,
-  is no code, <<< opening none.
+  is no code, <<< opening none. A WORD without quotes is a name of
+  letters, digits and underscores that opens with no digit, and is read no
+  further than that name goes.
 - In a workflow, a file that ends on .yml or .yaml: the lines of every run:
-  block written as a block scalar are read as shell so, each block by
-  itself, and on every other line what stands behind a # behind a blank is a
-  comment, as YAML reads it; that such a # stands inside a quoted value the
-  program does not see, and a line of that kind with a date goes into the
-  list.
+  block written as a block scalar, nothing but blanks behind its indicator
+  on the line of the key, are read as shell so, each block by itself, and
+  on every other line what stands behind a # behind a blank is a comment,
+  as YAML reads it; that such a # stands inside a quoted value the program
+  does not see, and a line of that kind with a date goes into the list.
 The comments of consecutive lines are one text, what stands behind the # of
 each joined by one blank, and a docstring is one text with a blank for every
 line break, so that a date broken over a line break is found. A date is what
@@ -143,7 +146,10 @@ line on stderr, which is red. What the check does not see: history written
 without a date; a date in a string of a program in Python; a date on a line
 of test data that does not open with #; a comment behind code in the body of
 a heredoc; a command in backticks, which is read as the text around it is;
-and a case inside $( ), the ) of whose pattern closes the bracket early.
+a case inside $( ), the ) of whose pattern closes the bracket early; and a
+comment behind code below a << that shifts a number by a name, in $(( ))
+or (( )), which is read as a heredoc that opens with that name for its
+WORD and ends where a line carries the name alone.
 
 The heads a branch adds. One check, titles: the head of every point a branch
 adds to docs/roadmap.md follows the rule on titles, "A title says what
@@ -209,7 +215,7 @@ milestone 15, where the reasons stand with what was not chosen.
   too, and where the paragraph names no file.
 
 Which files are read. The sources are the files under docs/ but two kinds:
-the lists under docs/handover-checks/, which carry what commands print, and
+the lists under docs/handover-checks/, which carry what checks print, and
 the archives of the roadmap. An archive never changes, "An archive of the
 roadmap never changes" in docs/skill-conventions.md, so a reference in one
 could never be mended, and the check roadmap-names reads none either. An
