@@ -1238,8 +1238,11 @@ belongs to what the code does is no history and stays, such as the day in
 `hooks/pre-tool-use-identity-guard.sh` that decides whether the run adds the
 note for an old account. The approved wording of a text a hook has the run give
 a user stands in `docs/rationale.md` under the hook's file, and that of a text a
-program under `bin/` gives a user itself under the program's file. No step and
-no check reads the dates in these comments; they are held by reading.
+program under `bin/` gives a user itself under the program's file. The check
+`comment-dates` of `scripts/devloop-handover-checks` holds the dates in these
+comments, a date that belongs to what the code does standing in its list;
+history written without a date, the names of the cases of a self-test and
+every other string of a program in Python are held by reading.
 
 **The person approves a text to a user before the build, and no text to
 Claude.** Before a build the person approves only a text from which an action
@@ -4123,6 +4126,26 @@ line read so and found sound stands in
 
 What it prints today that file holds; where it prints nothing, the phrasings
 stay, so that a second statement of the finish in those words still prints.
+
+No comment under `hooks/`, `bin/`, `scripts/` and `.github/` carries a date but
+one that belongs to what the code does: `comment-dates`. A comment is read by
+whoever changes the code under it, and a date in it is the mark of history,
+which a comment does not carry, "The texts devloop loads carry no date and no
+history" above; of that rule the date is the part a program can find. The
+check has no command: the program reads the comments itself, and what it takes
+for a comment and for a date its head says. Every line it prints needs an eye
+on it, and the question to ask of each is whether the date says when something
+was decided, measured or changed, which goes out of the comment, or whether
+the code itself works with that date or names it as an example of a form it
+reads. A line read so and found to belong to what the code does stands in
+`docs/handover-checks/comment-dates.txt`, its reason above it. A line of the
+other kind the check prints, for a line on which a quote, a bracket or a
+heredoc opens that is closed nowhere below it, says that the reading of that
+file has lost its place: the file is mended, or, where the file is right and
+the program reads it wrong, the line goes into the list with that reason. What
+the check does not see is held by reading: history written without a date, the
+names of the cases of a self-test, and every other string of a program in
+Python, a program in another language among them.
 
 The three checks that follow hold the references between the documents under
 `docs/`. None has a command: the program reads the documents itself. What each
