@@ -598,7 +598,7 @@ def plan(wf, system):
             if step.get("run") is None:
                 rec["skip"] = "no run: block (uses: %s)" % step.get("uses") if step.get("uses") else "no run: block"
             elif name in EXCLUDED:
-                rec["skip"] = "left out by the order of 31 October 2026"
+                rec["skip"] = "left out as a step on the runner itself, which prints the runner's tools and checkout or installs into its container"
             elif "if" in step:
                 rec["red"] = "carries an if: field, %s, which this program does not evaluate" % step["if"]
             else:
@@ -1262,7 +1262,7 @@ def selftest():
         case("a sh step runs as sh -e {0}", "/ a sh step, as sh -e {0} (the step)" in out and "sh-ran" in out, out)
         case("a heredoc with blank lines and a hash line reaches the shell whole", "heredoc 2" in out, out)
         case("uses: without run: not run", "uses: actions/checkout@v7: not run, no run: block (uses: actions/checkout@v7)" in out, out)
-        case("the two names left out, before and with an if:", "what the checkout holds: not run, left out by the order" in out and "under Alpine alone: not run, left out by the order" in out and "never run here" not in out, out)
+        case("the two names left out, before and with an if:", "what the checkout holds: not run, left out as a step on the runner itself" in out and "under Alpine alone: not run, left out as a step on the runner itself" in out and "never run here" not in out, out)
         case("a step under an if: not run and red", "under a condition: not run, carries an if: field, matrix.system == 'alpine'" in out and "under a condition: carries an if:" in out.rstrip().split("\n")[-1], out)
         case("a matrix job said to run once here", "== job with-bash: a matrix of 2 systems on GitHub; here once" in out, out)
         case("the job's defaults.run.shell: with pipefail the same pipe fails", "with-bash / a pipe with pipefail, as bash --noprofile --norc -eo pipefail {0} (the job's defaults.run.shell)" in out and out.split("with-bash / a pipe with pipefail")[1].split("== ")[0].strip().endswith("-- exit 1"), out)
@@ -1276,9 +1276,9 @@ def selftest():
                  "three-started" in out and left == [] and "as GitHub stops the job;" not in out,
                  "pgrep is not on PATH or did not answer" if left is None else "started: %s; still found: %s" % ("three-started" in out, left))
         else:
-            print("left out under Windows: that a step past the job's timeout is ended with everything it started, since this program ends there the step's one process and nothing it started, as before; its step past the timeout is a sleep of thirty seconds there")
+            print("left out under Windows: that a step past the job's timeout is ended with everything it started, since this program ends there the step's one process and nothing it started; its step past the timeout is a sleep of thirty seconds there")
         last = out.rstrip().split("\n")[-1]
-        case("the last line counts the red steps and those not run by design", last.startswith("red: 6 of 12 steps run did not end with 0 or did not run here (") and "not run by design: no run: block (uses: actions/checkout@v7): 1; left out by the order of 31 October 2026: 2" in last, last)
+        case("the last line counts the red steps and those not run by design", last.startswith("red: 6 of 12 steps run did not end with 0 or did not run here (") and "not run by design: no run: block (uses: actions/checkout@v7): 1; left out as a step on the runner itself, which prints the runner's tools and checkout or installs into its container: 2" in last, last)
         p = subprocess.run([sys.executable, me, "--list", wf], env=env, capture_output=True, text=True, timeout=60)
         case("--list prints the plan and runs nothing", p.returncode == 0 and p.stdout.rstrip().endswith("listed, nothing run") and "green-ran" not in p.stdout and "plain / green: runs as bash -e {0} (none given)" in p.stdout, p.stdout[-300:])
         green_wf = os.path.join(T, "green.yml")
@@ -1369,7 +1369,7 @@ def selftest():
                  "pgrep is not on PATH or did not answer" if left is None else "exit %s; still found: %s; %s" % (p.returncode, left, p.stdout))
         else:
             print("left out under Windows: that this program, ended by a signal while a step runs, ends the step and what the steps before it left behind, and that a step past the timeout which runs this program one level down is ended with the step of that one, since it starts a step in no session of its own there and takes no signal in hand")
-            print("left out under Windows: that a step which ends in time counts with its own exit code after five seconds at most where a process it left holds its output, that what the steps of a job left behind is ended at the job's end, what is said where ps does not answer then, a shell that cannot be started and a step that ends its holder, since this program runs a step there as before, with no holder, and looks for nothing a step left behind; left so on purpose, docs/plan.md under milestone 12, the decision of 16 November 2026 on the program under Windows")
+            print("left out under Windows: that a step which ends in time counts with its own exit code after five seconds at most where a process it left holds its output, that what the steps of a job left behind is ended at the job's end, what is said where ps does not answer then, a shell that cannot be started and a step that ends its holder, since this program runs a step there with no holder and looks for nothing a step left behind; left so on purpose: no skill, no hook, no program under bin/ and no README.md starts this program, it is a check before a handover that runs under Windows by hand alone, and building this there takes a job object of Windows over ctypes that a run under Windows alone can measure")
         # the second run: the step whose name opens with SECOND_RUN run once more behind a stand-in for uname, so that what a program does for Windows off uname -s runs on the machine before the push. First in the plan, where the system is a word handed in, Windows among them; then run, in the file the program takes by default under its root, here the throwaway directory, its block asking uname and running the self-test of bin/devloop-surface, whose last case holds the answer of uname against bash's OSTYPE
         named = SECOND_RUN + ", in the self-test"
         second = "jobs:\n  g:\n    runs-on: ubuntu-latest\n    defaults:\n      run:\n        shell: bash\n    steps:\n      - name: %s\n        run: |\n          echo \"os=$RUNNER_OS uname=$(uname -s) machine=$(uname -m) ostype=$OSTYPE\"\n          \"$SELFTEST_SURFACE\" --self-test\n      - name: the step after it\n        run: echo after-it\n" % named

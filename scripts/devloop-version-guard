@@ -22,6 +22,6 @@ BASE_V=$(git show "$BASE:.claude-plugin/plugin.json" 2>/dev/null | version)
 [ -n "$TREE" ] && [ -n "$HEAD_V" ] && [ -n "$BASE_V" ] || exit 0
 [ "$TREE" != "$HEAD_V" ] && [ "$HEAD_V" != "$BASE_V" ] || exit 0
 cat >&2 <<MSG
-Blocked: this branch already raised the version, from $BASE_V where it left origin/main to $HEAD_V at HEAD, and the working tree now carries $TREE. A squash merge lands one version, the one the branch ends on, and every run recorded under $HEAD_V would then name a version main never carried - the nineteen runs of pull request #141 went that way on 29 September 2026. Put $HEAD_V back into .claude-plugin/plugin.json and record this order's runs under it: the version goes up once per branch, not once per order.
+Blocked: this branch already raised the version, from $BASE_V where it left origin/main to $HEAD_V at HEAD, and the working tree now carries $TREE. A squash merge lands one version, the one the branch ends on, and every run recorded under $HEAD_V would then name a version main never carried. Put $HEAD_V back into .claude-plugin/plugin.json and record this order's runs under it: the version goes up once per branch, not once per order.
 MSG
 exit 2
