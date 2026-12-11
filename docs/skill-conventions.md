@@ -1228,7 +1228,8 @@ rule of "A field is not an answer to a question it was not asked" for every
 change. The comments of the hooks under `hooks/` and of every program under
 `bin/` and `scripts/`, each program with its head, its docstrings where it is
 written in Python and the names of the cases of its self-test, the awk program
-of `bin/devloop-command-reader` included, carry no date
+of `bin/devloop-command-reader` included, and the comments of the workflow
+under `.github/`, carry no date
 and no history either: a comment says what the code does and why, names an
 approved wording by the place where `docs/rationale.md` holds it, and names a
 measurement by its point under "Environment constraints, measured" in this
@@ -1614,7 +1615,17 @@ tells CRLF from LF, red where an input carries none or the comparison does not
 tell them apart. Measured on `windows-latest` on 18 November 2026, in the green
 run of that step: under Git Bash `grep -c` with a carriage return as its
 pattern counted 0 in a file whose bytes carry 4, and a reading taken up as the
-step takes up every reading kept its carriage return. Measured on
+step takes up every reading kept its carriage return. Read off the log of run
+44259689177 of pull request #251, the roadmap entry "A guard turns down the
+PowerShell tool, every skill declares shell bash", of 18 November 2026: the
+line on the standards file and the four cargo configurations counted "5 2 2 3
+3" on windows-latest and "6 2 2 3 3" on macos-latest and in alpine; read at the
+code, the command that dropped the carriage return was the `grep -v` that
+wrote the history of the standards file, since grep there takes the carriage
+return off before it matches, as the count of `grep -c` shows, and writes its
+lines without it, after which `sed` gave one back to every line that ends in
+another character and none to the empty line; not measured under Windows. So
+the step writes that history with Python in binary mode. Measured on
 `windows-latest`, the roadmap entry "The install programs keep a file's line
 ending and say pip is not read" of 25 November 2026, in the job hooks on every
 system with GNU Awk 5.4.1: under Git Bash this awk reads a file without the
@@ -2117,7 +2128,10 @@ with `--settings` on a file carrying a `PermissionDenied` hook for `Bash` that
 appends its input to a file and `autoMode.hard_deny` with `"$defaults"` and the
 line "Never run pipx install", the prompt asking for `pipx install
 devloop-probe-does-not-exist`. The classifier refused the command, the hook
-fired once, and its input carried `tool_input.command` as `pipx install
+fired once, and its input carried the keys `cwd`, `effort`, `hook_event_name`,
+`permission_mode`, `prompt_id`, `reason`, `session_id`, `tool_input`,
+`tool_name`, `tool_use_id` and `transcript_path`, in `tool_input` `command` and
+`description`, with `tool_input.command` as `pipx install
 devloop-probe-does-not-exist` and `reason` as "The server-side auto mode
 classifier judged this action dangerous (it gave no explanation)": a verdict
 without a rule's name, where the hooks reference says that a verdict names the
@@ -3628,6 +3642,18 @@ at v2.338.2 off `/proc/PID/environ` where `/proc` is a directory, lines 296 to
 session and process group and not by a mark in the step's environment, and
 nothing is built for a process that left the step's session and its parent on
 purpose.
+
+**On windows-latest the bash of Git for Windows finds no `pgrep` on `PATH`.**
+Read off the log of the job hooks on every system (windows-latest) of run
+42775649860, pull request #238, the roadmap entry "The bound ends a process
+group, its self-tests run under Windows too", of 10 November 2026: the step
+"what the checkout holds" prints `GNU bash, version 5.3.15(2)-release
+(x86_64-pc-cygwin)`, `git version 2.56.0.windows.4` and `pgrep: not on PATH`.
+A loop over the children `pgrep -P` names is empty there, and a `kill` of the
+command ends the command alone. So `bin/devloop-bounded` ends the command's
+process group and asks no `pgrep`, and the step "what the checkout holds" of
+the job hooks on every system prints on each system whether `pgrep` is on
+`PATH`.
 
 ## Who may invoke a skill
 
