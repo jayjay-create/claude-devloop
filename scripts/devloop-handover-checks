@@ -114,8 +114,9 @@ carries no comment, and a name the working tree holds no file for.
   For that the file is read as shell from its first line on: quotes, $( ),
   ${ } and ( ) are followed across the lines, a backslash takes the
   character behind it, and the body of a heredoc, from the line behind
-  <<WORD, <<'WORD', <<"WORD", <<\WORD or <<-WORD to the line that carries
-  WORD alone between blanks, is no code, <<< opening none.
+  <<WORD, <<-WORD or either with WORD in single quotes, in double quotes or
+  behind a backslash, to the line that carries WORD alone between blanks,
+  is no code, <<< opening none.
 - In a workflow, a file that ends on .yml or .yaml: the lines of every run:
   block written as a block scalar are read as shell so, each block by
   itself, and on every other line what stands behind a # behind a blank is a
