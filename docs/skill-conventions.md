@@ -1241,8 +1241,9 @@ a user stands in `docs/rationale.md` under the hook's file, and that of a text a
 program under `bin/` gives a user itself under the program's file. The check
 `comment-dates` of `scripts/devloop-handover-checks` holds the dates in these
 comments, a date that belongs to what the code does standing in its list;
-history written without a date, the names of the cases of a self-test and
-every other string of a program in Python are held by reading.
+history written without a date, the names of the cases of a self-test, every
+other string of a program in Python and a comment behind code in the body of a
+heredoc are held by reading.
 
 **The person approves a text to a user before the build, and no text to
 Claude.** Before a build the person approves only a text from which an action
@@ -4144,8 +4145,10 @@ heredoc opens that is closed nowhere below it, says that the reading of that
 file has lost its place: the file is mended, or, where the file is right and
 the program reads it wrong, the line goes into the list with that reason. What
 the check does not see is held by reading: history written without a date, the
-names of the cases of a self-test, and every other string of a program in
-Python, a program in another language among them.
+names of the cases of a self-test, every other string of a program in Python,
+a program in another language among them, and a comment behind code in the
+body of a heredoc, the awk program of `bin/devloop-command-reader` among
+those; the head of the program names all of it.
 
 The three checks that follow hold the references between the documents under
 `docs/`. None has a command: the program reads the documents itself. What each
