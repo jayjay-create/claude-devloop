@@ -89,40 +89,22 @@ asked for such a step.
 
 The shell, from the file and from GitHub's docs. For every step the shell is
 the step's own shell: field, else the job's defaults.run.shell, else the
-workflow's defaults.run.shell, else none. GitHub's page "Workflow syntax for
-GitHub Actions" (docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax;
-the reading stands in docs/skill-conventions.md,
-"Environment constraints, measured", the point
-"GitHub runs a step without a shell as") says under
-jobs.<job_id>.steps[*].shell: "You can
-override the default shell settings in the runner's operating system and the
-job's default using the shell keyword", and gives for each shell the command
-run internally - with no shell given, on Linux and macOS, bash -e {0}, "The
-default shell on non-Windows platforms. Note that this runs a different
-command to when bash is specified explicitly. If bash is not found in the
-path, this is treated as sh."; for bash, bash --noprofile --norc -eo pipefail
-{0}, "The default shell on non-Windows platforms with a fallback to sh. When
-specifying a bash shell on Windows, the bash shell included with Git for
-Windows is used."; for sh, sh -e {0}, "The fallback behavior for non-Windows
-platforms if no shell is provided and bash is not found in the path."; for
-pwsh, pwsh -command ". '{0}'", "This is the default shell used on Windows";
-for python, python {0}. Under "Exit codes and error action preference": "By
-default, fail-fast behavior is enforced using set -e for both sh and bash",
-and "When shell: bash is specified, -o pipefail is also applied to enforce
-early exit from pipelines." Under jobs.<job_id>.defaults.run: "Use
-jobs.<job_id>.defaults.run to provide default shell and working-directory to
-all run steps in the job", and under defaults.run, "a default setting defined
-in a job will override a default setting that has the same name defined in a
-workflow". So a run: block of the job stock-take, which sets no shell, ends
-at the first command that fails and not at a failing command inside a
-pipeline, and one of the job hooks on every system, whose defaults.run.shell
-is bash, ends at either. {0} is the path of a file holding the block: GitHub
-writes the block
-into a temporary file and runs the command on it; here the file lies in a
-directory mktemp makes outside the repository, removed at the end. A shell
-this program does not run - cmd, powershell, or one it does not know - makes
-the step red with a line saying so; a custom shell, a command carrying {0}, is
-run as written.
+workflow's defaults.run.shell, else none, and it runs with the command that
+GitHub's page "Workflow syntax for GitHub Actions"
+(docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+gives for it, docs/skill-conventions.md, "Environment constraints, measured",
+the point "GitHub runs a step without a shell as": with no shell given, on
+Linux and macOS, bash -e {0}, or sh -e {0} where bash is not on the path; for
+bash, bash --noprofile --norc -eo pipefail {0}; for sh, sh -e {0}; for pwsh,
+pwsh -command ". '{0}'"; for python, python {0}. So a run: block of the job
+stock-take, which sets no shell, ends at the first command that fails and not
+at a failing command inside a pipeline, and one of the job hooks on every
+system, whose defaults.run.shell is bash, ends at either. {0} is the path of a
+file holding the block: GitHub writes the block into a temporary file and runs
+the command on it; here the file lies in a directory mktemp makes outside the
+repository, removed at the end. A shell this program does not run - cmd,
+powershell, or one it does not know - makes the step red with a line saying
+so; a custom shell, a command carrying {0}, is run as written.
 
 The environment. A step gets the environment this program was started in,
 and on top of it the env: maps of the workflow, the job and the step, the
