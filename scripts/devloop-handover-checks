@@ -28,12 +28,10 @@ prints one line on stderr that says why, and no such last line.
 
 What a check is. One call of check() below: a name, the sentence that says
 what it holds, and for all but three its command and the answer that is
-green. The command is the
-one of the command block the section carried for the check, word for word
-but for two, decided on 23 November 2026: default-branch counts in a second
+green. Of the commands, default-branch counts in a second
 line the files that carry the opening line of the block it checksums, since
 four checksums of nothing are one line too; locked-skills prints every place
-that names a locked skill, grep -n, where the block printed every file,
+that names a locked skill, grep -n, and not every file,
 grep -l, since a second place in a file its list carries would otherwise go
 unseen. The run of the workflow's steps, scripts/devloop-run-workflow, is
 none of them: it runs the workflow that runs this program. The check titles
@@ -97,9 +95,8 @@ read, some of those being longer than the rule allows and staying as they
 are. Where the program cannot answer, there being no origin/main or no
 commit HEAD shares with it, it says so on stderr and the check is red.
 
-The references between the documents. Three checks, decided on 22, 23 and 24
-November 2026, docs/plan.md under milestone 15, where the reasons stand with
-what was not chosen.
+The references between the documents. Three checks, docs/plan.md under
+milestone 15, where the reasons stand with what was not chosen.
 - entry-heads: an entry that a document names by its head stands exactly
   once. An entry is a line of docs/roadmap.md, or of an archive of it,
   docs/roadmap-archive-<n>.md, that opens with "- **" at the margin, with
