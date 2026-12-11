@@ -1226,9 +1226,9 @@ History written without a date — "until then", an entry named by its subject, 
 run described — it does not see; that half is held by reading, under the third
 rule of "A field is not an answer to a question it was not asked" for every
 change. The comments of the hooks under `hooks/` and of every program under
-`bin/`, each program with its head, its docstrings where it is written in
-Python and the names of the cases of its self-test, the awk program of
-`bin/devloop-command-reader` included, carry no date
+`bin/` and `scripts/`, each program with its head, its docstrings where it is
+written in Python and the names of the cases of its self-test, the awk program
+of `bin/devloop-command-reader` included, carry no date
 and no history either: a comment says what the code does and why, names an
 approved wording by the place where `docs/rationale.md` holds it, and names a
 measurement by its point under "Environment constraints, measured" in this
@@ -3562,6 +3562,72 @@ sets `sdk-cli` or `cli`; `claude-vscode` and `claude-desktop` stay as the
 environment has them. So `bin/devloop-surface` reads the surface off that
 variable, and `TERM_PROGRAM` for `cli` alone, the graphical panel carrying
 `TERM_PROGRAM=vscode` as well.
+
+**On windows-latest the bash of Git for Windows answers `uname -s` with
+`MINGW64_NT-10.0-26100`.** Measured on 26 November 2026 in two runs on
+windows-latest, image windows-2025-vs2026 in version 20261116.315.1, under the
+bash of Git for Windows, GNU bash 5.3.15, by a workflow of its own, the roadmap
+entry "The guard reads a folder of Windows and asks only the installer on
+PATH": `uname -s` answers MINGW64_NT-10.0-26100. So the stand-in for `uname`
+behind which `scripts/devloop-run-workflow` runs the step of the self-tests a
+second time answers `uname -s` with that text, the roadmap entry "The
+self-tests run again as Git Bash, and the job has thirty minutes".
+
+**GitHub runs a step without a shell as `bash -e {0}` on Linux and macOS, and a
+step under `shell: bash` with `-o pipefail` as well.** Read on 31 October 2026
+on GitHub's page "Workflow syntax for GitHub Actions" at docs.github.com, the
+roadmap entry "Sixteen entries held, milestone 3 reached, the workflow steps
+run here.": under `jobs.<job_id>.steps[*].shell`, "You can override the default
+shell settings in the runner's operating system and the job's default using
+the shell keyword", and the table — with no shell, on Linux and macOS, `bash
+-e {0}`, "The default shell on non-Windows platforms. Note that this runs a
+different command to when bash is specified explicitly. If bash is not found
+in the path, this is treated as sh."; for `bash`, `bash --noprofile --norc
+-eo pipefail {0}`, "The default shell on non-Windows platforms with a
+fallback to sh. When specifying a bash shell on Windows, the bash shell
+included with Git for Windows is used."; for `sh`, `sh -e {0}`; for `pwsh`,
+`pwsh -command ". '{0}'"`, "This is the default shell used on Windows"; for
+`python`, `python {0}` — and under "Exit codes and error action preference",
+"By default, fail-fast behavior is enforced using set -e for both sh and
+bash" and "When shell: bash is specified, -o pipefail is also applied to
+enforce early exit from pipelines"; under `jobs.<job_id>.defaults.run`, "Use
+jobs.<job_id>.defaults.run to provide default shell and working-directory to
+all run steps in the job", and under `defaults.run`, "a default setting
+defined in a job will override a default setting that has the same name
+defined in a workflow". So `scripts/devloop-run-workflow` runs every `run:`
+block with the shell the file gives the step, the step's `shell:`, else the
+job's `defaults.run.shell`, else the workflow's, else none: the job
+`stock-take` runs as `bash -e {0}` and `hooks on every system` as `bash
+--noprofile --norc -eo pipefail {0}`.
+
+**On macOS a process is shown the environment of no program of the system while
+System Integrity Protection is on, and under Linux `/proc/PID/environ` gives
+it.** Measured on 15 November 2026 on the person's Mac, macOS 26.6.2 with
+System Integrity Protection on, Python 3.14.7, and in `alpine:3.22` with Python
+3.12.16, the roadmap entry "A step counts by its own exit, what it left ends
+with its job": a process started through python3 after a fork, setsid and a
+second fork with a mark in its environment, and another process of the same
+user reading whether the mark stands in that environment. On macOS the mark
+was not found for a sleep of the system, by sysctl with KERN_PROCARGS2, which
+answered with the two arguments and no string behind them, by `ps e -p PID -o
+command` and by `ps -E -ww -o command= -p PID`; for a bash of the system the
+same; for a python3 that is no program of the system it was found by all
+three. In `alpine:3.22`, read off `/proc/PID/environ`, it was found for the
+sleep, the bash and the python3. Why macOS does not show it, read in
+`bsd/kern/kern_sysctl.c` of xnu at xnu-12377.121.6, lines 1480 to 1499: the
+kernel leaves the environment out of its answer unless the process read is the
+reader itself, is not restricted by its code signature, System Integrity
+Protection is off or the reader carries the entitlement
+com.apple.private.read-environment-variables, line 1346; restricted is the flag
+CS_RESTRICT, `bsd/kern/kern_cs.c` lines 1738 to 1742, and csops showed it set
+for the sleep and the bash and not set for the python3. GitHub's runner reads
+the environment of another process in `src/Runner.Common/ProcessExtensions.cs`
+at v2.338.2 off `/proc/PID/environ` where `/proc` is a directory, lines 296 to
+316, and otherwise off the output of `ps e -p PID -o command`, lines 319 to
+354. So `scripts/devloop-run-workflow` ties a process to its step by parent,
+session and process group and not by a mark in the step's environment, and
+nothing is built for a process that left the step's session and its parent on
+purpose.
 
 ## Who may invoke a skill
 

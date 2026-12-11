@@ -56,7 +56,9 @@ Then it prints one line on stderr that says why, and nothing on stdout.
 Where it runs. As the last step of the job stock-take in
 .github/workflows/stock-take.yml, with the title of the pull request; as the
 check titles of scripts/devloop-handover-checks, without a title; and by
-hand before a merge, with the title the pull request is given. It needs
+hand before a merge, with the title the pull request is given. Its self-test
+runs in the step before that last one, and under macos-latest in the step of
+the job hooks on every system that runs the self-tests under bin/. It needs
 python3 and git and no GNU tool, and nothing of the environment but a path
 that holds git: it runs on macOS as on ubuntu-latest, and in what env -i
 PATH=/usr/bin:/bin leaves.
