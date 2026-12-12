@@ -391,7 +391,9 @@ jobs:
       # one, its text and what makes it green, the last line opening with
       # green: or red: and carrying both counts. A branch that adds or takes
       # a line of a list reads it against the paragraph of its check and
-      # brings the list in line. The program holds,
+      # brings the list in line. One check has no command: the program
+      # reads the comments under hooks/, bin/, scripts/ and .github/ itself
+      # and holds every date in them against its list. The program holds,
       # as three checks more, the references between the documents under
       # docs/ in the lines the pull request adds or changes, each read with
       # its paragraph: an entry a document names by its head stands once and
@@ -410,8 +412,10 @@ jobs:
 
       # The self-test of that program, in a throwaway directory outside the
       # checkout: every check green and red once, each list with a new line
-      # and with a line gone, a command that writes to stderr, and each exit
-      # code, 0, 1 and 2. Red where a case does not come out as it must.
+      # and with a line gone, a command that writes to stderr, each exit
+      # code, 0, 1 and 2, and what the check on the dates in comments reads
+      # as a comment and what it does not. Red where a case does not come
+      # out as it must.
       # It commits in that directory, under the fixed
       # identity of the self-tests, which is made up, and walks the three
       # checks on the references there: each green and red, the lines of a
@@ -908,7 +912,7 @@ jobs:
           rm -rf "$T"
           exit "$red"
 
-      - name: the folders the install guard reads, the answer of an installer, a variable before the command and a path written in it, in the form of Windows behind a stand-in for uname and as before behind another, an answer with a carriage return at its end, an installer written with its path, and under Windows itself the guard and bin/devloop-tool-state at a folder that stands
+      - name: the folders the install guard reads, the answer of an installer, a variable before the command and a path written in it, in the form of Windows behind a stand-in for uname and in that of the three other systems behind another, an answer with a carriage return at its end, an installer written with its path, and under Windows itself the guard and bin/devloop-tool-state at a folder that stands
         run: |
           set -u
           # the guard started by its first line in a throwaway project whose record origin/main carries, the installers answered by stand-ins that print what the case gives them, uname by a stand-in that answers MINGW64_NT-10.0-26100, as Git Bash answers on windows-latest, docs/skill-conventions.md, "Environment constraints, measured", the point "On windows-latest the bash of Git for Windows answers", or Linux, so that every system walks both readings of a folder, the one of Windows and the one of the three other systems; a line per case in both outcomes, the exit of the guard in brackets and the cause it names held against the case, and the folder it notes for the fact hook where the case names one. Under Windows itself, where cygpath stands on the path, the last cases give the guard its project's directory, the directory of the command and the home directory in the forms of Windows and bin/devloop-tool-state an answer in them that names a folder of this step, the tool standing in it
@@ -966,10 +970,10 @@ jobs:
           guard W "$T/bin" 'npm install -g semver'
           held "as Git Bash, the record naming the route npm, npm prefix -g answering C:\\npm\\prefix: let through, the folder the prefix itself in the form of Git Bash" "[0] " /c/npm/prefix
           guard L "$T/bin" 'npm install -g semver'
-          held "as Linux, the same answer: no absolute path, blocked as not answered, as before" "[2] where it lands cannot be read here; npm (npm prefix -g did not answer)"
+          held "as Linux, the same answer: no absolute path, blocked as not answered" "[2] where it lands cannot be read here; npm (npm prefix -g did not answer)"
           says "$T/bin" npm prefix_-g '%s\n' /opt/devloop-probe/npm
           guard L "$T/bin" 'npm install -g semver'
-          held "as Linux, npm prefix -g answering a folder: let through, the folder bin under the prefix, as before" "[0] " /opt/devloop-probe/npm/bin
+          held "as Linux, npm prefix -g answering a folder: let through, the folder bin under the prefix" "[0] " /opt/devloop-probe/npm/bin
           record 'install-place: c:\npm\prefix' 'install-place: C:/Program Files (x86)/pipx_bin' 'install-place: /c/hostedtoolcache/windows/Ruby/3.3.13/x64/bin' 'install-place: C:\Users\devloop-probe\.local\bin' 'install-place: ~/.bun/bin' 'install-place: ~/go/bin' 'install-place: D:/cy-elsewhere' 'install-place: /opt/devloop-probe/go/bin' 'install-place: /opt/devloop-probe/gems/bin'
           says "$T/bin" npm prefix_-g '%s\n' 'C:\npm\prefix'
           guard W "$T/bin" 'npm install -g semver'
@@ -977,13 +981,13 @@ jobs:
           guard W "$T/bin" 'npm install -g --prefix C:/npm-elsewhere semver'
           held "as Git Bash, --prefix C:/npm-elsewhere on npm: an absolute path outside the project, the prefix itself, blocked as a place the record does not name" "[2] it lands in /c/npm-elsewhere, which the record does not name"
           guard L "$T/bin" 'npm install -g --prefix C:/npm-elsewhere semver'
-          held "as Linux, the same command: a relative path inside the project, which opens nothing, as before" "[0] " ""
+          held "as Linux, the same command: a relative path inside the project, which opens nothing" "[0] " ""
           guard W "$T/bin" 'npm install -g --prefix C:npm-elsewhere semver'
           held "as Git Bash, --prefix C:npm-elsewhere, a drive letter and a colon with no slash behind them: no path inside the project, blocked" "[2] it lands in C:npm-elsewhere, which the record does not name"
           guard W "$T/bin" 'cd C:/elsewhere && npm install -g --prefix tools semver'
           held "as Git Bash, cd C:/elsewhere before an install to a relative path: the cd leaves the project, blocked" "[2] it lands in tools, which the record does not name"
           guard L "$T/bin" 'cd C:/elsewhere && npm install -g --prefix tools semver'
-          held "as Linux, the same command: a cd to a relative path, the install inside the project, as before" "[0] " ""
+          held "as Linux, the same command: a cd to a relative path, the install inside the project" "[0] " ""
           says "$T/bin" yarn global_bin '%s\n' 'yarn global v1.22' 'C:\npm\prefix\bin'
           guard W "$T/bin" 'yarn global add json5'
           held "as Git Bash, yarn global bin answering C:\\npm\\prefix\\bin: under the place the record names, let through" "[0] " /c/npm/prefix/bin
@@ -1013,11 +1017,11 @@ jobs:
           held "as Git Bash, go env GOPATH answering two folders parted by a semicolon: bin under the first, let through" "[0] " "~/go/bin"
           says "$T/bin" go env_GOPATH '%s\n' /opt/devloop-probe/go:/opt/devloop-other/go
           guard L "$T/bin" 'go install example.invalid/x@latest'
-          held "as Linux, go env GOPATH answering two folders parted by a colon: bin under the first, as before" "[0] " /opt/devloop-probe/go/bin
+          held "as Linux, go env GOPATH answering two folders parted by a colon: bin under the first" "[0] " /opt/devloop-probe/go/bin
           guard W "$T/none" 'PLAYWRIGHT_BROWSERS_PATH=C:/pw-elsewhere npx playwright install chromium'
           held "as Git Bash, PLAYWRIGHT_BROWSERS_PATH=C:/pw-elsewhere: an absolute path outside the project, blocked as a place the record does not name" "[2] it lands in /c/pw-elsewhere, which the record does not name"
           guard L "$T/none" 'PLAYWRIGHT_BROWSERS_PATH=C:/pw-elsewhere npx playwright install chromium'
-          held "as Linux, the same command: a relative path inside the project, as before" "[0] " ""
+          held "as Linux, the same command: a relative path inside the project" "[0] " ""
           guard W "$T/none" 'PLAYWRIGHT_BROWSERS_PATH=C:pw-elsewhere npx playwright install chromium'
           held "as Git Bash, PLAYWRIGHT_BROWSERS_PATH=C:pw-elsewhere, no slash behind the colon: not read, blocked" "[2] where it lands cannot be read here; playwright (where it puts things is not read off this machine by this guard)"
           guard W "$T/none" 'CYPRESS_CACHE_FOLDER=D:/cy-elsewhere npx cypress install'
@@ -1027,7 +1031,7 @@ jobs:
           guard W "$T/none" 'C:/devloop-probe/python -m pip install pyfiglet'
           held "as Git Bash, an interpreter written C:/devloop-probe/python before -m pip: outside the project, another path than the one the path finds, not asked" "[2] where it lands cannot be read here; C:/devloop-probe/python -m pip (not asked: the command writes python with a path that is not the one this hook's PATH finds for it)"
           guard L "$T/none" 'C:/devloop-probe/python -m pip install pyfiglet'
-          held "as Linux, the same command: an interpreter by a relative path inside the project, as before" "[0] " ""
+          held "as Linux, the same command: an interpreter by a relative path inside the project" "[0] " ""
           record
           guard W "$T/none" 'PLAYWRIGHT_BROWSERS_PATH=C:/elsewhere npx playwright install chromium'
           held "as Git Bash, no record at all, PLAYWRIGHT_BROWSERS_PATH=C:/elsewhere: blocked like every install to the outside" "[2] there is no docs/agents/environment.md on origin/main as last fetched"
@@ -1071,7 +1075,7 @@ jobs:
           guard W "$T/none" 'LOCALAPPDATA=tools/local npx cypress install' "$P" "$P" "$WH"
           held "as Git Bash, LOCALAPPDATA=tools/local before cypress install: a folder inside the project, which opens nothing" "[0] " ""
           guard L "$T/none" 'LOCALAPPDATA=D:/pw-elsewhere npx playwright install chromium'
-          held "as Linux, the same variable before playwright install, LOCALAPPDATA and USERPROFILE reaching the hook: none of the three read there, the folder of Linux, as before" "[0] " "~/.cache/ms-playwright"
+          held "as Linux, the same variable before playwright install, LOCALAPPDATA and USERPROFILE reaching the hook: none of the three read there, the folder of Linux" "[0] " "~/.cache/ms-playwright"
           says "$T/bin" npm prefix_-g '%s\n' 'C:\Users\devloop-probe\AppData\Roaming\npm'
           guard W "$T/bin" 'npm install -g semver' "$P" "$P" "$WH"
           held "as Git Bash, no route in the record, npm prefix -g answering AppData\\Roaming\\npm under the home directory: a place the template names, let through" "[0] " "~/AppData/Roaming/npm"
@@ -1111,7 +1115,7 @@ jobs:
           OTHER="with a path that is not the one this hook's PATH finds for it)"
           record 'install-place: /opt/devloop-named'
           guard L "$T/bin" 'brew install yq'
-          held "brew written bare: the one the path finds asked, blocked as a place the record does not name, as before" "[2] it lands in /opt/devloop-bin/brew/bin, which the record does not name"
+          held "brew written bare: the one the path finds asked, blocked as a place the record does not name" "[2] it lands in /opt/devloop-bin/brew/bin, which the record does not name"
           record 'install-place: /opt/devloop-bin' 'install-place: /opt/devloop-named' 'install-place: /opt/devloop-home'
           while IFS='|' read -r words folder route <&3; do
             guard L "$T/bin" "$T/bin/$words"
@@ -1154,7 +1158,7 @@ jobs:
           [ -e "$T/home/pbin/log" ] || { echo "RED  brew written \$HOME/pbin/brew, the path the path finds: it was asked nothing"; red=1; }
           rm -f "$T/home/pbin/log"
           guard L "$T/bin" "$T/named/npm install -g --prefix /opt/devloop-named/x semver"
-          held "npm written with the path of another installation and --prefix on the line: the place is written in the command, nothing to ask, let through as before" "[0] " /opt/devloop-named/x/bin
+          held "npm written with the path of another installation and --prefix on the line: the place is written in the command, nothing to ask, let through" "[0] " /opt/devloop-named/x/bin
           quiet "npm written with the path of another installation and --prefix on the line"
           SETS="[2] where it lands cannot be read here; brew (not asked: the command sets PATH, and which brew that PATH finds is not read by this guard)"
           while IFS='|' read -r words name <&3; do
@@ -1178,7 +1182,7 @@ jobs:
           ln -s "$T/py/python3" "$T/venv/bin/python3" 2>/dev/null || cp "$T/py/python3" "$T/venv/bin/python3"
           record 'install-place: /opt/devloop-py/bin'
           guard L "$T/py" 'python3 -m pip install pyfiglet'
-          held "an interpreter written bare before -m pip: the one the path finds asked, let through under the record that names its folder, as before" "[0] "
+          held "an interpreter written bare before -m pip: the one the path finds asked, let through under the record that names its folder" "[0] "
           rm -f "$T/py/log"; guard L "$T/py" "$T/py/python3 -m pip install pyfiglet"
           held "an interpreter written with the path the path finds: asked as the one written bare is, let through" "[0] "
           [ -e "$T/py/log" ] || { echo "RED  an interpreter written with the path the path finds: it was asked nothing"; red=1; }

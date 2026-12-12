@@ -1,0 +1,32 @@
+# The lines the check "comment-dates" of scripts/devloop-handover-checks
+# prints, each read against the paragraph of that check under "Before a
+# handover, run these" in docs/skill-conventions.md and found right: a date
+# that belongs to what the code does. One a line, FILE:DATE, as the program
+# prints it with the line number taken out, and above each group its reason.
+# The program is red on a line it prints that does not stand here, and on a
+# line that stands here and that it prints no more.
+
+# The day the identity guard holds created_at of an account against, to
+# decide whether the run adds the note for an old account.
+hooks/pre-tool-use-identity-guard.sh:18 July 2017
+
+# The three forms of a date the rule on titles refuses, named in the head of
+# the program that holds the rule.
+scripts/devloop-titles:20 October 2026
+scripts/devloop-titles:October 2026
+scripts/devloop-titles:2026-10-20
+
+# Two texts that carry the form of a date and are no day of the calendar,
+# in the docstring of calendar_day, which tells the two apart.
+scripts/devloop-stock-take:2026-02-30
+scripts/devloop-stock-take:2026-13-45
+
+# The same three forms, named in the comment before the step "README.md
+# carries no date" and in the one before the step "skills/, shared/ and
+# output-styles/ carry no date", which read them.
+.github/workflows/stock-take.yml:20 October 2026
+.github/workflows/stock-take.yml:October 2026
+.github/workflows/stock-take.yml:2026-10-20
+.github/workflows/stock-take.yml:20 October 2026
+.github/workflows/stock-take.yml:October 2026
+.github/workflows/stock-take.yml:2026-10-20
