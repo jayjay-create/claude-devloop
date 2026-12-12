@@ -153,7 +153,10 @@ line on stderr, which is red. What the check does not see: history written
 without a date; a date in a string of a program in Python; a date on a line
 of test data that does not open with #; a comment behind code in the body of
 a heredoc; a command in backticks, which is read as the text around it is;
-and a case inside $( ), the ) of whose pattern closes the bracket early.
+a case inside $( ), the ) of whose pattern closes the bracket early; and a
+<< inside $[ ], the old form of $(( )) that bash computes and sh does not,
+which is read as a heredoc that opens with the name behind it and ends
+where a line carries that name alone.
 
 The heads a branch adds. One check, titles: the head of every point a branch
 adds to docs/roadmap.md follows the rule on titles, "A title says what
