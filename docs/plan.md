@@ -2941,9 +2941,15 @@ there is one, otherwise written at the first task that draws anything, from the
 variant the person chose; its path goes to the build subagent as that of
 `standards.md` does. **The check**: a target in an existing check class, not a
 tenth class, that goes red on a raw value where a recorded name should stand.
-The sixth file moves every place that counts five: `README.md`, `setup-project`
-in three places, and the pointer block it writes into `CLAUDE.md`. Design
-galleries stay out, by the roadmap's "Decisions taken against".
+The sixth file moves every place that counts five, and those places are named
+by the search that finds them, run when this is built, and by no list here:
+
+    grep -rn -i -E '\bfive\b' README.md skills shared bin hooks docs/skill-conventions.md docs/plan.md | grep -i -E 'file|document|docs/agents'
+
+The pointer block `setup-project` writes into `CLAUDE.md` lists the five paths
+and counts nothing, so the search does not find it, and the sixth file moves
+it as well. Design galleries stay out, by the roadmap's "Decisions taken
+against".
 
 Ends on the interface bench from milestone 4: the file read out of its
 stylesheet, a raw value planted on purpose turning the check red and green
