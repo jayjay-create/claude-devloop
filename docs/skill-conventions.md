@@ -1243,7 +1243,10 @@ program under `bin/` gives a user itself under the program's file. The check
 comments, a date that belongs to what the code does standing in its list;
 history written without a date, the names of the cases of a self-test, every
 other string of a program in Python and a comment behind code in the body of a
-heredoc are held by reading.
+heredoc are held by reading. What a hook, a program or a step of the workflow
+prints and the names of the steps of the workflow carry no date and no history
+either, but a date that belongs to what the code does; the check holds the
+comments alone, and these too are held by reading.
 
 **The person approves a text to a user before the build, and no text to
 Claude.** Before a build the person approves only a text from which an action
