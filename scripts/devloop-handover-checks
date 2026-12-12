@@ -119,7 +119,12 @@ carries no comment, and a name the working tree holds no file for.
   behind a backslash, to the line that carries WORD alone between blanks,
   is no code, <<< opening none. A WORD without quotes is a name of
   letters, digits and underscores that opens with no digit, and is read no
-  further than that name goes.
+  further than that name goes. Inside $(( )) and (( )) a << shifts a
+  number and opens no heredoc, inside a bracket of theirs neither. A ((,
+  behind a $ or without one, is that arithmetic where the ) that closes
+  its inner bracket stands right before another ), as bash decides it;
+  where it stands before anything else, and for ( ( with a blank between,
+  it is two brackets, and a << inside them opens a heredoc.
 - In a workflow, a file that ends on .yml or .yaml: the lines of every run:
   block written as a block scalar, nothing but blanks behind its indicator
   on the line of the key, are read as shell so, each block by itself, and
@@ -128,7 +133,9 @@ carries no comment, and a name the working tree holds no file for.
   does not see, and a line of that kind with a date goes into the list.
 The comments of consecutive lines are one text, what stands behind the # of
 each joined by one blank, and a docstring is one text with a blank for every
-line break, so that a date broken over a line break is found. A date is what
+line break, so that a date broken over a line break is found; in both a tab
+is read as a blank, so that a date is found whole where a tab stands between
+its parts, on one line or behind a line break. A date is what
 the step "skills/, shared/ and output-styles/ carry no date" of
 .github/workflows/stock-take.yml finds, the expression DATE below: a month
 written out and a year of four digits, with a day before them or without, or
@@ -146,10 +153,7 @@ line on stderr, which is red. What the check does not see: history written
 without a date; a date in a string of a program in Python; a date on a line
 of test data that does not open with #; a comment behind code in the body of
 a heredoc; a command in backticks, which is read as the text around it is;
-a case inside $( ), the ) of whose pattern closes the bracket early; and a
-comment behind code below a << that shifts a number by a name, in $(( ))
-or (( )), which is read as a heredoc that opens with that name for its
-WORD and ends where a line carries the name alone.
+and a case inside $( ), the ) of whose pattern closes the bracket early.
 
 The heads a branch adds. One check, titles: the head of every point a branch
 adds to docs/roadmap.md follows the rule on titles, "A title says what
@@ -280,6 +284,7 @@ TOOLS = ("bash", "python3", "git", "grep", "sed", "awk", "cat", "cksum", "sort",
 LISTS = "docs/handover-checks"
 PARAGRAPH = 'the paragraph of this check under "Before a handover, run these" in docs/skill-conventions.md'
 STDERR = "the command wrote this to stderr, and a command that printed an error has not answered. Green: it runs without one and prints what is green"
+UNREAD = "the check has no command and says this itself, and a check that has not read every comment has not answered. Green: git lists the files under hooks/, bin/, scripts/ and .github/, and python3 reads every program in Python under them as a program"
 NEW = 'new, the list %s does not carry it. Green: the line is read against %s; where it holds, it goes into the list as "%s", and where it does not, the file is mended'
 GONE = "gone, the list %s carries it and the check prints it no more. Green: the change that took it is read against %s, and the line leaves the list"
 NUMBER = re.compile(r"^([^:]+):[0-9]+:")
@@ -798,16 +803,16 @@ def references(root, path=PATH, everything=False):
 
 # ------------------------------------------------------ the dates in comments
 
-def behind_code(lines, first=1):
-    """Lines read as shell, the first of them numbered first: the line and the column of every # that begins a comment, and the line on which a quote, a bracket or a heredoc opens that is closed nowhere below it, 0 where nothing is left open."""
-    out, stack, waiting, body = [], [], [], False
+def behind_code(lines, first=1, apart=()):
+    """Lines read as shell, the first of them numbered first: the line and the column of every # that begins a comment, and the line on which a quote, a bracket or a heredoc opens that is closed nowhere below it, 0 where nothing is left open. A (( is read as arithmetic, its inner bracket and every bracket inside that standing on the stack as "((", until that inner bracket closes: before a ) it was arithmetic, and before anything else the lines are read once more with that (( as two brackets, its place in apart."""
+    out, stack, waiting, body, pairs = [], [], [], False, []
     for n, line in enumerate(lines, first):
         if body:
             if line.strip() == waiting[0][0]:
                 waiting.pop(0)
                 body = bool(waiting)
             continue
-        i = 0
+        i, bracket = 0, None
         while i < len(line):
             c, two, top = line[i], line[i:i + 2], stack[-1][0] if stack else ""
             if top in ("'", "$'"):
@@ -820,6 +825,7 @@ def behind_code(lines, first=1):
             elif two in ("$(", "${"):
                 stack.append((two[1], n))
                 i += 1
+                bracket = i
             elif c == '"':
                 if top == '"':
                     stack.pop()
@@ -830,13 +836,24 @@ def behind_code(lines, first=1):
                     stack.append(("$'" if line[i - 1:i] == "$" else "'", n))
                 elif c == "}" and top == "{" or c == ")" and top == "(":
                     stack.pop()
+                elif c == ")" and top == "((":
+                    stack.pop()
+                    if stack[-1][0] == "(":
+                        if line[i + 1:i + 2] != ")":
+                            return behind_code(lines, first, apart + (pairs[-1],))
+                        stack.pop()
+                        pairs.pop()
+                        i += 1
                 elif top != "{":
                     if c == "(":
-                        stack.append(("(", n))
+                        pair = top == "(" and bracket == i - 1 and (n, i) not in apart
+                        pairs += [(n, i)] * pair
+                        stack.append(("((" if pair or top == "((" else "(", n))
+                        bracket = i
                     elif c == "#" and (i == 0 or line[i - 1] in WORD_OPENS):
                         out.append((n, i))
                         break
-                    elif c == "<" and HEREDOC.match(line, i):
+                    elif c == "<" and top != "((" and HEREDOC.match(line, i):
                         opened = HEREDOC.match(line, i)
                         waiting.append((opened.group(1) or opened.group(2) or opened.group(3), n))
                         i = opened.end() - 1
@@ -930,7 +947,7 @@ def comment_dates(root, path=PATH):
             starts = [0]
             for n, part in text[:-1]:
                 starts.append(starts[-1] + len(part) + 1)
-            found += [(text[bisect.bisect_right(starts, m.start()) - 1][0], " ".join(m.group(0).split())) for m in DATE.finditer(" ".join(part for n, part in text))]
+            found += [(text[bisect.bisect_right(starts, m.start()) - 1][0], " ".join(m.group(0).split())) for m in DATE.finditer(" ".join(part for n, part in text).replace("\t", " "))]
         out += ["%s:%d:%s" % (rel, n, what) for n, what in sorted(found, key=lambda find: find[0])]
     return out, err
 
@@ -942,7 +959,7 @@ def judge(root, c, path=PATH):
         return references(root, path)[0][c["key"]] if held is None else held
     out, err = answer(root, c, path) if c["command"] else comment_dates(root, path)
     where, green = c["where"], c["green"]
-    finds = [(where, "stderr: " + l.strip(), STDERR) for l in err]
+    finds = [(where, "stderr: " + l.strip(), STDERR if c["command"] else UNREAD) for l in err]
     if c["kind"] == "list":
         name = "%s/%s.txt" % (LISTS, c["key"])
         left = collections.Counter(read_list(root, name))
@@ -1135,6 +1152,8 @@ def selftest_in(T):
         # an entry in docs/roadmap.md under a head the archive carries
         swap(T, ROADMAP, "\n\n## Decisions taken against", "\n- **%s** Again.\n\n## Decisions taken against" % GATE)
 
+    # what git says where it finds no repository, asked here in the throwaway directory while it is empty: the case that takes the repository of the fixture away holds the line of its find against it
+    lost = subprocess.run([shutil.which("git", path=PATH), "ls-files"], cwd=T, env={"PATH": PATH}, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     cases = [
         # the check, red or new or gone, the case, the change to the green fixture, what a find of the check must carry
         ("registered", "red", "a directory under skills/ that plugin.json does not name", lambda: put(T, "skills/more-work/SKILL.md", skill("more-work", [])), "present but unregistered: ['more-work']"),
@@ -1172,7 +1191,7 @@ def selftest_in(T):
         ("comment-dates", "new", "a date in a comment line of a hook", lambda: put(T, HOOK, "#!/bin/sh\n# decided on %s\n" % DATED), "%s:2: %s | new, the list" % (HOOK, DATED)),
         ("comment-dates", "new", "a date in a comment of the workflow, the find with its file and its line", lambda: put(T, WORKFLOW, "jobs:\n  a:\n    steps:\n      # held since %s\n      - name: one\n        run: echo one\n" % DATED), "%s:4: %s | new, the list" % (WORKFLOW, DATED)),
         ("comment-dates", "gone", "a line of the list that the check prints no more", lambda: put(T, LISTS + "/comment-dates.txt", get(T, LISTS + "/comment-dates.txt") + "%s:%s\n" % (HOOK, DATED)), "%s: %s | gone, the list" % (HOOK, DATED)),
-        ("comment-dates", "red", "no repository for git to list the files of: what git says, on stderr", lambda: shutil.rmtree(os.path.join(T, ".git")), "stderr: git ls-files --cached --others --exclude-standard ended with "),
+        ("comment-dates", "red", "no repository for git to list the files of: what git says, on stderr, the whole line of the find and its reason", lambda: shutil.rmtree(os.path.join(T, ".git")), "hooks/, bin/, scripts/ and .github/: stderr: git ls-files --cached --others --exclude-standard ended with %d: %s | %s" % (lost.returncode, " ".join(lost.stderr.decode("utf-8", "replace").split()), UNREAD)),
         ("titles", "red", "a head the branch adds with 73 characters", lambda: more(T, ROADMAP, "- **%s** Rejected." % WIDE), 'docs/roadmap.md:19: the head carries 73 characters where 72 is the most: %s | the check prints this line. Green: one line for every head the branch adds' % WIDE),
         ("titles", "red", "a head the branch adds with a date, a version number and the person, across a line break", lambda: more(T, ROADMAP, "- **Decided by the person on 20 October 2026,\n  under 0.157.0.** Rejected."), 'docs/roadmap.md:19: the head carries a date, 20 October 2026; a version number, 0.157.0; the words "the person", the person: Decided by the person on 20 October 2026, under 0.157.0. | the check prints this line'),
         ("titles", "red", "no origin/main, so that scripts/devloop-titles cannot answer: its line on stderr", lambda: tgit(T, "update-ref", "-d", "refs/remotes/origin/main"), "docs/roadmap.md: stderr: devloop-titles cannot answer: origin/main is not here"),
@@ -1242,11 +1261,15 @@ def selftest_in(T):
     case("titles: a head that stood before the branch, longer than the rule allows, is not read, with --all as without: the head the branch adds is the one line, and the check is green in both runs", len(LONG) > 72 and not err and out[:-1] == ["docs/roadmap.md:21: the head passes: " + WIDE[:-1]] and "ok   titles: " + by_key["titles"]["says"] in lines and "ok   titles: " + by_key["titles"]["says"] in run(T)[1])
 
     # the dates in comments: what the program reads as a comment and what it does not, each case one file put into the green fixture and held against the lines the check prints for that file
-    def printed(rel, text, taken=False):
+    def printed(rel, text, how=""):
+        # how git holds the file: "tracked" in its index, "taken" in its index and no more in the working tree, "ignored" named by a .gitignore beside it, and without one of the three not tracked yet
         fixture(T)
         put(T, rel, text)
-        if taken:
+        if how == "ignored":
+            put(T, os.path.dirname(rel) + "/.gitignore", os.path.basename(rel) + "\n")
+        if how in ("tracked", "taken"):
             tgit(T, "add", rel)
+        if how == "taken":
             os.remove(os.path.join(T, rel))
         try:
             out, err = comment_dates(T)
@@ -1255,12 +1278,34 @@ def selftest_in(T):
             return ["raised %r" % e]
         return [l for l in out if l.startswith(rel + ":")] + err
 
+    def found(rel, text):
+        # the finds of the check for one file put into the green fixture, each as the program prints it: the place, the text and what makes it green
+        fixture(T)
+        put(T, rel, text)
+        try:
+            return ["%s: %s | %s" % find for find in judge(T, by_key["comment-dates"])]
+        except Exception as e:
+            return ["raised %r" % e]
+
+    def refused(source):
+        # what python3 says of a source it does not read as a program: tokenize is asked first and ast behind it, as python_texts() asks them
+        try:
+            list(tokenize.generate_tokens(io.StringIO(source).readline))
+            ast.parse(source)
+        except (SyntaxError, tokenize.TokenError, ValueError) as e:
+            return e
+
     opening, year = DATED.rsplit(" ", 1)
     sh, py, wf = "#!/bin/sh\n", "#!/usr/bin/env python3\n", "jobs:\n  a:\n    steps:\n"
-    for name, rel, text, want in (
+    for name, rel, text, want, *how in (
         ("a date broken over two comment lines is one text, found on the line it begins on, the second of three", HOOK, sh + "# The gate,\n# decided on %s\n# %s, and held\n" % (opening, year), [(3, DATED)]),
         ("the comments of two lines with a line of code between them are two texts", HOOK, sh + "# decided on %s\nexit 0\n# %s lines\n" % (opening, year), []),
+        ("a date broken over two comment lines, the second going on behind a tab, is found on the line it begins on", HOOK, sh + "# decided on %s\n#\t%s, held\n" % (opening, year), [(2, DATED)]),
+        ("a tab between the day and the month of a date on one line: the date is found whole, the tab one blank", HOOK, sh + "exit 0 # since %s\n" % DATED.replace(" ", "\t", 1), [(2, DATED)]),
         ("a date in a comment behind code", HOOK, sh + "exit 0 # since %s\n" % DATED, [(2, DATED)]),
+        ("a # right behind a tab or one of ; & | ( ) < > opens a word and begins a comment, as bash reads each", HOOK, sh + "exit 0\t# since %s\ntrue;# since %s\ntrue &# since %s\ntrue |# since %s\ncat\n(# since %s\ntrue)# since %s\ncat <# since %s\ncat ># since %s\n" % ((DATED,) * 8), [(n, DATED) for n in (2, 3, 4, 5, 7, 8, 9, 10)]),
+        ("an apostrophe in a comment line at the margin opens no quote: the comment behind code under it is read", HOOK, sh + "# it's the gate\nexit 0 # since %s\n" % DATED, [(3, DATED)]),
+        ("an apostrophe in a comment behind code opens no quote: the comment behind code under it is read", HOOK, sh + "exit 0 # it's since %s\nexit 0 # after %s\n" % (DATED, DATED), [(2, DATED), (3, DATED)]),
         ("a comment behind the end of a string that opens a line above, the # of ${x#y} inside the string beginning none", HOOK, sh + 'FACTS="$FACTS\n$IID${EXTRA#bindir=}" ;; # --bindir, since %s\n' % DATED, [(3, DATED)]),
         ("a # behind a blank in single quotes begins no comment", HOOK, sh + "run 12 'a # %s'\n" % DATED, []),
         ("a # behind a blank in double quotes begins no comment, the name of a case of a self-test in shell", HOOK, sh + 'expect "a # of %s" 0\n' % DATED, []),
@@ -1274,25 +1319,55 @@ def selftest_in(T):
         ('a comment behind a "$( )" that has closed is read', HOOK, sh + 'x="$(echo "a")" # since %s\n' % DATED, [(2, DATED)]),
         ("brackets inside $( ) do not close it: a comment behind them, still inside it and inside double quotes, is read", HOOK, sh + 'x="$( (cd / && ls) # since %s\n)"\n' % DATED, [(2, DATED)]),
         ("a line of a heredoc that does not open with # is no code and no comment", HOOK, sh + "cat <<EOF\nissue #7 of %s\nEOF\n" % DATED, []),
+        ("<<-WORD opens a heredoc, which ends at WORD behind a tab: the # behind a blank on a line of its body begins no comment", HOOK, sh + "cat <<-EOF\n\tissue #7 of %s\n\tEOF\nexit 0 # since %s\n" % (DATED, DATED), [(5, DATED)]),
+        ("<<'WORD', WORD in single quotes, opens a heredoc: the # behind a blank on a line of its body begins no comment", HOOK, sh + "cat <<'EOF'\nissue #7 of %s\nEOF\nexit 0 # since %s\n" % (DATED, DATED), [(5, DATED)]),
+        ('<<"WORD", WORD in double quotes, opens a heredoc: the # behind a blank on a line of its body begins no comment', HOOK, sh + 'cat <<"EOF"\nissue #7 of %s\nEOF\nexit 0 # since %s\n' % (DATED, DATED), [(5, DATED)]),
+        ("<<WORD with WORD behind a backslash opens a heredoc: the # behind a blank on a line of its body begins no comment", HOOK, sh + "cat <<\\EOF\nissue #7 of %s\nEOF\nexit 0 # since %s\n" % (DATED, DATED), [(5, DATED)]),
+        ("<< WORD, a blank or a tab between the two, opens a heredoc: the # behind a blank on a line of its body begins no comment", HOOK, sh + "cat << EOF\nissue #7 of %s\nEOF\ncat <<\tEOF\nissue #8 of %s\nEOF\nexit 0 # since %s\n" % (DATED, DATED, DATED), [(8, DATED)]),
+        ("two heredocs opened on one line: the body of the second begins behind the end of the first and is no code either", HOOK, sh + "cat <<A; cat <<B\nissue #7 of %s\nA\nissue #8 of %s\nB\nexit 0 # since %s\n" % (DATED, DATED, DATED), [(7, DATED)]),
+        ("a heredoc that ends nowhere below it: a line for the line it opens on", HOOK, sh + "cat <<EOF\nnever closed\n", [(2, UNCLOSED)]),
         ("a line of a heredoc that opens with # is read, and behind the heredoc the code again", HOOK, sh + "cat <<'EOF'\n# set on %s\nEOF\nexit 0 # since %s\n" % (DATED, DATED), [(3, DATED), (5, DATED)]),
         ("a line that opens with # inside a string over several lines is read", HOOK, sh + "ENV='## Install permission\n# answered on %s'\n" % DATED, [(3, DATED)]),
         ("a line that opens with #! is no comment, in a heredoc too: the comment under it is a text of its own", HOOK, sh + "cat > stand-in <<'EOF'\n#!/usr/bin/python3\n# %s is the month\nEOF\n" % DATED[3:], [(4, DATED[3:])]),
+        ("in the body of a heredoc a line that opens with # behind a tab or behind blanks is read, and one that opens with #! behind a tab is no comment", HOOK, sh + "cat <<-EOF\n\t#! not read, %s\n\t# set on %s\n  # and on %s\n\tEOF\n" % (DATED, DATED, DATED), [(4, DATED), (5, DATED)]),
         ("<<< opens no heredoc: the line behind it is code", HOOK, sh + 'read -r a <<< "$b"\nexit 0 # since %s\n' % DATED, [(3, DATED)]),
+        ("a << inside $(( )) shifts a number and opens no heredoc: the comment behind code under it is read, above a line that carries the name alone", HOOK, sh + "x=$(( 1 << shift ))\necho a # since %s\nshift\nexit 0 # after %s\n" % (DATED, DATED), [(3, DATED), (5, DATED)]),
+        ("a << inside (( )) opens no heredoc either", HOOK, sh + "(( x = 1 << shift ))\necho a # since %s\nshift\n" % DATED, [(3, DATED)]),
+        ("a << inside a bracket inside $(( )) opens no heredoc either", HOOK, sh + "x=$(( (1 << shift) + 1 ))\necho a # since %s\nshift\n" % DATED, [(3, DATED)]),
+        ("( ( with a blank between is two brackets, closed by )) too, as bash reads it: a << inside them opens a heredoc", HOOK, sh + "( ( cat <<EOF\nissue #7 of %s\nEOF\n)) # since %s\n" % (DATED, DATED), [(5, DATED)]),
+        ("a $(( whose inner bracket closes before a blank is a command in $( ) with a bracket in it, as bash reads it: the << inside opens a heredoc", HOOK, sh + "x=$((cat <<EOF\nissue #7 of %s\nEOF\n) | wc -l) # since %s\n" % (DATED, DATED), [(5, DATED)]),
+        ("of three brackets in a row the first is a bracket of its own where the second closes before a blank, and the two behind it are arithmetic: the << inside opens no heredoc", HOOK, sh + "(((1 << shift)) | cat)\necho a # since %s\nshift\n" % DATED, [(3, DATED)]),
         ("a quote that opens and is closed nowhere below it: a line for the line it opens on", HOOK, sh + 'echo "never closed\nexit 0\n', [(2, UNCLOSED)]),
         ("hooks/hooks.json is not read", NO_COMMENT, "{}\n# set on %s\n" % DATED, []),
         ("a date in a comment of a program in Python", PROGRAM, py + "x = 1  # since %s\n" % DATED, [(2, DATED)]),
         ("a date in the docstring of a class, and one broken over a line break in the docstring of a function", PROGRAM, py + '"""A module."""\n\n\nclass C:\n    """Held since %s."""\n\n    def f(self):\n        """Decided on %s\n        %s."""\n' % (DATED, opening, year), [(6, DATED), (9, DATED)]),
+        ("a date in the docstring of a module", PROGRAM, py + '"""Held since %s."""\n' % DATED, [(2, DATED)]),
+        ("a date in the docstring of an async function", PROGRAM, py + 'async def f():\n    """Held since %s."""\n' % DATED, [(3, DATED)]),
+        ("a date broken over a line break in a docstring, its second line indented with a tab, is found on the line it begins on", PROGRAM, py + 'def f():\n\t"""Decided on %s\n\t%s."""\n' % (opening, year), [(3, DATED)]),
         ("a string of a program in Python that is no docstring is not read, a line in it that opens with # neither", PROGRAM, py + 'X = """\n# set on %s\n"""\n' % DATED, []),
         ("the name of a case of a self-test in Python is a string and not read", PROGRAM, py + 'case("the gate as decided on %s", True)\n' % DATED, []),
         ("a docstring ends where its string ends: a comment behind it on its line is read once", PROGRAM, py + '"""A module."""  # since %s\n' % DATED, [(2, DATED)]),
         ("a comment behind a key of the workflow", WORKFLOW, wf + "      - name: one # since %s\n        run: echo one\n" % DATED, [(4, DATED)]),
         ("in a run: block of the workflow, behind an empty line of it too, a # in double quotes begins no comment, and a comment behind a string over two lines is read", WORKFLOW, wf + '      - name: one\n        run: |\n          echo one\n\n          echo "a # of %s"\n          x="a\n          b" # since %s\n' % (DATED, DATED), [(10, DATED)]),
         ("behind a run: block the lines of the workflow are keys again, where an apostrophe opens no quote", WORKFLOW, wf + "      - name: one\n        run: |\n          echo one\n      - name: it's the second # since %s\n        run: echo two\n" % DATED, [(7, DATED)]),
+        ("a # behind a tab on a line of the workflow that is a key begins a comment", WORKFLOW, wf + "      - name: one\t# since %s\n        run: echo one\n" % DATED, [(4, DATED)]),
+        ("a run: block right behind the dash of its step is read as shell: of two # behind a blank on a line of it the one in double quotes begins no comment", WORKFLOW, wf + '      - run: |\n          echo "a # of %s" # since %s\n' % (DATED, DATED), [(5, DATED)]),
+        ("a run: block written with > is read as shell", WORKFLOW, wf + '      - name: one\n        run: >\n          echo "a # of %s" # since %s\n' % (DATED, DATED), [(6, DATED)]),
+        ("a run: block whose indicator carries a -, a + or a digit is read as shell", WORKFLOW, wf + "".join('      - name: one\n        run: |%s\n          echo "a # of %s" # since %s\n' % (sign, DATED, DATED) for sign in "-+2"), [(6, DATED), (9, DATED), (12, DATED)]),
+        ("a heredoc in a run: block ends at its WORD behind the indentation of the block", WORKFLOW, wf + "      - name: one\n        run: |\n          cat <<EOF\n          issue #7 of %s\n          EOF\n          exit 0 # since %s\n" % (DATED, DATED), [(9, DATED)]),
+        ("a workflow in a file that ends on .yaml is read as one: an apostrophe on a line that is a key opens no quote", WORKFLOW[:-3] + "yaml", wf + "      - name: it's one # since %s\n        run: echo one\n" % DATED, [(4, DATED)]),
+        ("a file git tracks is read", HOOK, sh + "# decided on %s\n" % DATED, [(2, DATED)], "tracked"),
+        ("a file that a .gitignore beside it takes out is not read", HOOK, sh + "# decided on %s\n" % DATED, [], "ignored"),
     ):
-        case("comment-dates: %s" % name, printed(rel, text) == ["%s:%d:%s" % (rel, n, what) for n, what in want])
-    case("comment-dates: a name git lists that the working tree holds no file for is not read", printed(HOOK, sh + "# decided on %s\n" % DATED, taken=True) == [])
-    got = printed(PROGRAM, py + "def f(:\n")
-    case("comment-dates: a program in Python that python3 does not read as one: said on stderr with the program", len(got) == 1 and got[0].startswith("%s: python3 does not read it as a program, so that its comments are not read: " % PROGRAM))
+        case("comment-dates: %s" % name, printed(rel, text, *how) == ["%s:%d:%s" % (rel, n, what) for n, what in want])
+    case("comment-dates: a name git lists that the working tree holds no file for is not read", printed(HOOK, sh + "# decided on %s\n" % DATED, "taken") == [])
+    for name, text, error in (
+        ("a program in Python that python3 does not read as one: said on stderr with the program, the whole line of the find and its reason", py + "def f(:\n", tokenize.TokenError),
+        ("a program in Python that tokenize reads and ast refuses with a SyntaxError: said on stderr as well", py + "x = = 1\n", SyntaxError),
+        ("a program in Python with a null byte, which tokenize refuses or, where tokenize reads it, ast with a ValueError: said on stderr as well", py + "x = 1\0\n", (tokenize.TokenError, ValueError)),
+    ):
+        said = refused(text)
+        case("comment-dates: %s" % name, isinstance(said, error) and found(PROGRAM, text) == ["hooks/, bin/, scripts/ and .github/: stderr: %s: python3 does not read it as a program, so that its comments are not read: %s | %s" % (PROGRAM, said, UNREAD)])
 
     # the references: what the lines of a branch are, each situation the program decides, and the switch
     def reads(change=None, everything=False):
