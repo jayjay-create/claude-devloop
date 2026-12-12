@@ -2864,8 +2864,10 @@ findings"; reviewing agents that committed to the branch; a change to the
 check chain landed unreviewed on the standalone route; a finding announced as
 filed that was not filed; the glossary staying empty while the work coined
 terms; a second review round that cannot read a change to the test
-scaffolding; a lens checked against a decision it was not given; the `!`
-channel the guards do not see. One member has left the list: the same failure
+scaffolding; a lens checked against a decision it was not given. Two members
+have left the list. The `!` channel the guards do not see is built,
+`shared/command-does-not-answer.md` under "A guard is answered, not got
+around", and the tool reads it as built and not walked. And the same failure
 picture three times out of the review, with no counter and `record-lessons`
 locked against being called, was built on 26 September 2026 at the close of
 the review — `shared/rule-not-written-down.md`, inserted in `review-changes`
@@ -2942,9 +2944,11 @@ variant the person chose; its path goes to the build subagent as that of
 `standards.md` does. **The check**: a target in an existing check class, not a
 tenth class, that goes red on a raw value where a recorded name should stand.
 The sixth file moves every place that counts five, and those places are named
-by the search that finds them, run when this is built, and by no list here:
+by reading every line the search below returns, run when this is built, and
+by no list here, since a count and the word for what it counts can stand on
+two lines:
 
-    grep -rn -i -E '\bfive\b' README.md skills shared bin hooks docs/skill-conventions.md docs/plan.md | grep -i -E 'file|document|docs/agents'
+    grep -rn -i -E '\bfive\b' README.md skills shared bin hooks scripts output-styles .github docs/skill-conventions.md docs/rationale.md docs/plan.md
 
 The pointer block `setup-project` writes into `CLAUDE.md` lists the five paths
 and counts nothing, so the search does not find it, and the sixth file moves

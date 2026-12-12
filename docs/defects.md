@@ -1261,7 +1261,7 @@ their section.
 
 ### plan-work stops with nobody there where a draft fails an item of the list it was drafted against, where a second drafting round and a named pair of items that cannot both hold should decide instead
 - Wrong: where a draft fails an item of the list it was drafted against, `plan-work` stops with nobody there, under "With nobody there" where the design choice leaves nothing standing or takes away the draft the comparison recommended; there is a written rule and the run followed it, and the rule is what is wrong; that nobody was there rests on the account of the order that recorded the run alone, the stop read off the Stage 3 comment of the planning issue and the amendment of a story in its body
-- Should: the stop of `plan-work` falls away, and its text says instead: where one draft fails an item and others pass, its drafting agent runs again with the failed items named, until a draft carries them; where every draft fails the same item, a second drafting round runs first, given that item and the verdicts against it; only where that second round fails the same item may the item be treated as unsatisfiable, and not by an agent that drafted it: an agent that has not drafted holds the item against the other items of the list and names the two that cannot both hold; with the pair named, the part of the work hanging on the item is cut out of the scope and filed as an issue carrying both names, and the rest is planned and built; the run never goes back to the person in the middle, Stage 1 being theirs; only where the named pair takes the whole of the work, nothing being left to cut out, does it end, as a report, at a place of its own in the list under "## Unattended mode" of `build-work`; the line of Stage 3 letting the person knowingly take a draft that failed an item, the line of its checking step that no agent decides what follows from a failed item, and the cost of the mode said in Stage 1 change in the same change, as the fifth of the five sentences of `docs/plan.md` requires
+- Should: the stop of `plan-work` falls away, and its text says instead: where one draft fails an item and others pass, its drafting agent runs again with the failed items named and the new draft is checked again, until it carries them or an item comes back that an earlier round of that draft named; a draft at which an item comes back leaves, and the comparison is made over the drafts that carry every item, not taken from a comparison made before; where every draft fails the same item, or no draft that carries every item is left, a second drafting round runs first, given the items that failed and the verdicts against them; only where that second round leaves no draft that carries every item may an item be treated as unsatisfiable, and not by an agent that drafted it: an agent that has not drafted holds each item that failed in that round against the other items of the list and names the two that cannot both hold, and no run calls an item unsatisfiable without that second round and that named pair; with the pair named, the part of the work hanging on the item is cut out of the scope and filed as an issue carrying both names, and the rest is planned and built; the run never goes back to the person in the middle, Stage 1 being theirs; only where the named pair takes the whole of the work, nothing being left to cut out, does it end, as a report, at a place of its own in the list under "## Unattended mode" of `build-work`; the line of Stage 3 letting the person knowingly take a draft that failed an item, the line of its checking step that no agent decides what follows from a failed item, and the cost of the mode said in Stage 1 change in the same change, as the fifth of the five sentences of `docs/plan.md` requires
 - Found: The two runs of milestone 3 on 3 and 4 October 2026 under 0.126.0, both with the person there: the record saying yes in `devloop-test-u`, the record saying no in `devloop-test-v`; the guard read against a landed record under both answers, the install with nobody there not reached, and fifteen defects read off them; 4 October 2026, version 0.127.0.
 - Fix: none
 - Status: Recorded, not built
@@ -2577,7 +2577,7 @@ their section.
 
 ### a finding announced as filed is not always filed and nothing checks that a promised issue exists
 - Wrong: a run said it would file a point as an issue and the issue list did not grow, the skill and the step it stood in not being kept with the case; `build-work` step 4 and `review-changes` under "What happens to a finding" send a finding to an issue, step 5 of `build-work` shows what was filed, and no step of either reads the tracker for an issue the run said it filed.
-- Should: no finding stays in the conversation, `shared/finding-not-in-conversation.md`: a finding the run says it files stands in an issue.
+- Should: no finding stays in the conversation, `shared/finding-not-in-conversation.md`: a finding the run says it files stands in an issue; what step 5 of `skills/build-work/SKILL.md` names as filed is read off the tracker by a program, as `bin/devloop-install-issues` reads issues with `gh issue list`, and a finding named as filed that the tracker does not carry is filed then.
 - Found: A finding announced as filed is not always filed.
 - Fix: none
 - Status: Recorded, not built
@@ -2591,7 +2591,7 @@ their section.
 - Cost: `docs/roadmap-archive-1.md` "A fix costs one sentence in the build stage — a term this task introduced goes"
 
 ### a run split its findings into fixed and filed without naming the criterion
-- Wrong: after the review a run announced that it would fix the obvious defects and file the rest as issues and named no criterion for the split; `build-work` step 4 and `review-changes` under "What happens to a finding" carried the criterion, fix where the fix is obvious and revisits nothing decided, file where fixing would revisit a design decision, change an interface or exceed the task, and no sentence that the run says it.
+- Wrong: after the review a run announced that it would fix the obvious defects and file the rest as issues and named no criterion for the split; `build-work` step 4 and `review-changes` under "What happens to a finding" carried then as now the criterion, fix where the fix is obvious and revisits nothing decided, file where fixing would revisit a design decision, change an interface or exceed the task, and then no sentence that the run says it.
 - Should: the run says per finding which of the two halves of the written criterion it falls under and why, or that its object is the check table, and not that it is mechanical, small or routine; it says so where the findings reach the person, at the close of the task with them there and in the pull request body with nobody there, and not as the split is made: `shared/criterion.md`, inserted in `build-work` step 4 and in `review-changes` under "What happens to a finding".
 - Found: A run split its findings into fixed and filed without saying what separates them, and that was measured on 30 August 2026.
 - Fix: `shared/criterion.md` "each finding is announced under"
@@ -2633,7 +2633,7 @@ their section.
 - Status: Built, never walked
 
 ### every review finding fixed on the spot on a criterion invented as it went, a test decision of the task among them
-- Wrong: an unattended run fixed every review finding on the spot and raised none as an issue, calling them all mechanical, among them a missing byte-for-byte regression test the task's own test decisions had asked for; `build-work` step 4 and `review-changes` under "What happens to a finding" carried the written criterion, and the run invented one beside it.
+- Wrong: an unattended run fixed every review finding on the spot and raised none as an issue, calling them all mechanical, among them a missing byte-for-byte regression test the task's own test decisions had asked for; `build-work` step 4 and `review-changes` under "What happens to a finding" carried then as now the written criterion, and the run invented one beside it.
 - Should: the criterion for the split is the written one, said per finding with the half it falls under and why and not as mechanical, small or routine, `shared/criterion.md` in `build-work` step 4 and in `review-changes` under "What happens to a finding"; and a finding against something the task's own issue asked for, a condition it names or a test decision it carries, is never fixed silently: it is fixed and named as a finding against the task's own terms at the close, on a line of its own in `build-work` step 5, and with nobody there in the pull request body.
 - Found: Every review finding fixed on the spot, none raised as an issue, on a criterion invented as it went, measured on 6 and 7 September 2026.
 - Fix: `shared/criterion.md` "and goes to the check setup — not that it is mechanical, small or routine"
@@ -2641,7 +2641,7 @@ their section.
 
 ### a review ran a check the chain does not carry, once, for one change
 - Wrong: a review read a change with Go's race detector, a check that none of the nine classes decided in that project's `docs/agents/checks.md` carries, so the check ran once, for one change, and will not run again; `review-changes` says nowhere what a lens does with a check it ran outside the chain.
-- Should: a check worth running belongs in the chain: where a review runs a check the chain does not carry, the check goes into `docs/agents/checks.md`, through `setup-checks`, which alone writes that file, or the report of the review names that the chain lacks it; either is a result, and silence is not.
+- Should: a check worth running belongs in the chain: where a review runs a check the chain does not carry, the check goes into `docs/agents/checks.md`, through `setup-checks`, which alone writes that file, or the report of the review, in `skills/review-changes/SKILL.md` under "The report, said to nobody", names that the chain lacks it; either is a result, and silence is not.
 - Found: A review ran a check the chain does not carry, measured on 6 September 2026 in `devloop-test-o`.
 - Fix: none
 - Status: Recorded, not built
@@ -2684,7 +2684,7 @@ their section.
 
 ### a reviewing lens committed to the branch, filed an issue, summarised the lenses and put the landing question
 - Wrong: the test-quality lens committed to the branch itself, switching locks over to a deferred call, and asked whether the work should land; the spec lens opened an issue and summarised all three lenses. The review ran against a diff pinned at one commit, the branch stood on another at its end and the summary went out over the first, so code no lens had read reached the gate inside a review that came back clean, and the landing question was put twice. `review-changes` forbids the summary, "never merged, ranked against each other, or reduced to a single verdict", and anything about what happens next, "Then stop, and stop means all three of these"; that a lens commits it forbids nowhere.
-- Should: where a lens changes something, the review counts as not having run and is repeated against the new state, not amended, reason: a report that went out over the earlier commit says something untrue about the branch; no lens sums up the others; and the landing question is put at exactly one place, at the end of the whole review, by the step of `skills/build-work/SKILL.md` that owns the gate.
+- Should: where a lens changes something, the review counts as not having run and is repeated against the new state, ordered from `skills/build-work/SKILL.md` step 4, which runs the review, not amended, reason: a report that went out over the earlier commit says something untrue about the branch; no lens sums up the others, as `skills/review-changes/SKILL.md` has it; and the landing question is put at exactly one place, at the end of the whole review, by the step of `skills/build-work/SKILL.md` that owns the gate.
 - Found: Reviewing agents built, measured on 11 September 2026 in `devloop-test-o` on task 47.
 - Fix: none
 - Status: Recorded, not built
@@ -2711,15 +2711,15 @@ their section.
 - Status: Recorded, not built
 
 ### a change to the check targets landed unreviewed on setup-checks' standalone route, step 7 opening its own pull request
-- Wrong: `setup-checks`, called on its own, changed four check targets and two documentation files and landed them unread: its step 7 opens a pull request of its own and arms it, and no step of the skill reviews the diff, while a call for a single class from a build skips step 7 and the diff reaches the review of `build-work` step 4 on the build's branch. Unattended the check chain stands in for the person at the gate, and on this route the chain changes without anything reading the change.
+- Wrong: `setup-checks`, called on its own, changed four check targets and two documentation files and landed them with no review: its step 7 opens a pull request of its own and arms it, and no step of the skill reviews the diff, while a call for a single class from a build skips step 7 and the diff reaches the review of `build-work` step 4 on the build's branch. Unattended the check chain stands in for the person at the gate, and on this route the chain changes without anything reading the change.
 - Should: a change to the check targets themselves goes through the diff review like any other change, on the route of `skills/setup-checks/SKILL.md` step 7 too.
 - Found: A change to the check chain itself went to the main branch unreviewed, measured on 12 September 2026 in `devloop-test-o` on issue 49.
 - Fix: none
 - Status: Recorded, not built
 
 ### setup-project step 8 lands the control documents it wrote with no review, whether the rule holds there undecided
-- Wrong: `setup-project` step 8 lands the control documents the skill wrote, the first `docs/agents/checks.md` among them, with no review, and whether a change there goes through the diff review is not decided: at that moment there is no check suite to review against, and `docs/agents/standards.md` is written in the same change; read off the text.
-- Should: not stated
+- Wrong: `setup-project` step 8 lands the control documents the skill wrote, the first `docs/agents/checks.md` among them, with no review, and does not say that it does or why; read off the text.
+- Should: `skills/setup-project/SKILL.md` step 8 says that the setup lands with no review, and why: a setup never runs without the person, the targets it writes stand without a decision about any check class, `check`, `test-one` and `fmt-write` failing and saying what is not configured, and a check class gets its command only from `setup-checks`, whose change to the check targets has to go through the diff review on every route, that of `skills/setup-checks/SKILL.md` step 7 included.
 - Found: A change to the check chain itself went to the main branch unreviewed, measured on 12 September 2026 in `devloop-test-o` on issue 49.
 - Fix: none
 - Status: Recorded, not built
@@ -2733,14 +2733,14 @@ their section.
 
 ### the review fixes were made in the orchestrating run and no line says who fixes a finding
 - Wrong: a run made three review fixes itself in the orchestrating run and ran the second round over the fix-up commit; `build-work` step 4 says under "Fix now" which findings are fixed and nothing of who fixes them, while step 3 hands the work to "a subagent with a fresh context", so a fix made in the orchestrating run stands under neither.
-- Should: not stated
+- Should: `skills/build-work/SKILL.md` step 4 says who fixes a finding that goes the first way, fix now: a new subagent with a fresh context, handed the finding and what step 3 hands its subagent, which fixes it test-first and runs everything `docs/agents/checks.md` lists, as step 3 says in its points 2 and 6, and not the orchestrating run; the second round of step 4 reads its commits.
 - Found: The unattended run put the landing question to the user, measured on 13 September 2026 in `devloop-test-o`.
 - Fix: none
 - Status: Recorded, not built
 
 ### standards.md records the state at setup and asserts it as the state now, the one writer being the skill nothing calls
 - Wrong: `docs/agents/standards.md` of a project said, two dozen merges in, that there was no code from which rules could be derived, over a thousand lines of Go standing in the repository: the sentence was written at setup and no later step went back to it, the review reading the file and never writing it, the build subagent handed its path, and its one writer, `record-lessons`, a skill nothing calls.
-- Should: the close of the review writes the file: a finding whose rule neither `docs/agents/standards.md`, a command `docs/agents/checks.md` runs nor the task's own issue carries becomes one rule there in the same change as the fix, and the line written at setup that says the file holds no rules yet goes with the first rule written: `shared/rule-not-written-down.md`, inserted in `review-changes` under "What happens to a finding" and in `build-work` step 4.
+- Should: the close of the review writes the file: a finding whose rule neither `docs/agents/standards.md`, a command `docs/agents/checks.md` runs nor the task's own issue carries, and for which a sentence can be written that names a situation the project's code will meet again and what is done in it, becomes one rule there in the same change as the fix, and the line written at setup that says the file holds no rules yet goes with the first rule written: `shared/rule-not-written-down.md`, inserted in `review-changes` under "What happens to a finding" and in `build-work` step 4.
 - Found: The first planning run alone, measured on 14 September 2026 in `devloop-test-o` — the first run on 0.100.0, six findings, and two places where the wording is the user's to settle before anything is built.
 - Fix: `shared/rule-not-written-down.md` "setup saying no rules have been recorded yet, that"
 - Status: Built, never walked
@@ -2761,7 +2761,7 @@ their section.
 
 ### the standards lens has no fixed baseline of structural smells and no hard-versus-judgement distinction
 - Wrong: the list of the standards lens in `review-changes`, "Beyond it, look for: dead code, duplicated logic," and on, carries three structural smells, dead code, duplicated logic and functions doing several things, and is otherwise behavioural; it has no fixed baseline of structural smells, and "A documented project rule always beats a general one" settles which rule wins and not whether a finding is a hard violation or a judgement call; read against the standards axis of Matt Pocock's `code-review` skill, twelve smells from Fowler's "Refactoring" as a fixed baseline, the repository overriding and each a judgement call.
-- Should: not stated
+- Should: the standards lens of `skills/review-changes/SKILL.md` carries a fixed baseline, the twelve smells from Fowler's "Refactoring" that Matt Pocock's `code-review` skill lists, the whole list in the brief of the lens, since a lens is given only its own lens and the diff; a finding against a rule `docs/agents/standards.md` writes down is a violation, and a smell of the baseline is a judgement, named with the lines it stands on quoted; a rule of `docs/agents/standards.md` overrides the baseline where the two meet, and a smell a command of `docs/agents/checks.md` already enforces is not reported; at most five such judgements are reported per review, and they go as issues labelled `raised-here`; and before it is built, the baseline is read against the runs `docs/roadmap.md` and its archive record for what it would have changed and what it would have broken, his repository pinned at a commit, and that reading keeps or changes the cap of five, the number of Nits per review in the example `REVIEW.md` of Anthropic's Code Review, `code.claude.com/docs/en/code-review-customize`.
 - Found: Matt Pocock's skill set read in full against this one on 14 September 2026, and it divides into three defects he names that this set has, one he names that it does not, seven mechanisms of his missing at named sites here, and four places where this set is further on.
 - Fix: none
 - Status: Recorded, not built
@@ -2789,14 +2789,14 @@ their section.
 
 ### the main run of project z filled the end-to-end class and changed the types target itself, records 1885 and 2463, calling setup-checks nowhere and naming the check setup in the bodies
 - Wrong: the main run filled the end-to-end class and changed the `types` target itself, called `setup-checks` nowhere and named the check setup in the bodies of its pull requests all the same; `build-work` and `shared/checks-owner.md` said then as now that both go to `setup-checks`.
-- Should: a state that has ended and a check target the task changes go to `setup-checks` for the class, on the task's branch, before the review: `skills/build-work/SKILL.md` step 3 at "the main run calls `setup-checks` for that class" and step 4 at "the third way above, to `setup-checks` for that class, on this branch", and `shared/checks-owner.md`.
+- Should: a check target the task changes goes to `setup-checks` for its class on the task's branch before step 4 reads the diff, `skills/build-work/SKILL.md` step 3 at "the main run calls `setup-checks` for that class"; a state that has ended goes to `setup-checks` for its class on this branch when step 4 reads the check table after the findings, step 4 at "the third way above, to `setup-checks` for that class, on this branch"; the second round of step 4 reads what `setup-checks` committed; and `shared/checks-owner.md` says that both go to `setup-checks`.
 - Found: The two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off their session logs and the projects, and where milestone 3 stands under the criterion the person decided that day, in place of the one of 12 October 2026: every defect that concerns the milestone listed in three groups, and the milestone not reached; defects 1, 3, b, c and i held, defect a held at every place under one reading and not under another, 13 held but for one point, 14 held at one place and not at the other, 5 and 9 of the entry of 16 October 2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October 2026 on the loose issues met again; of the six rows of the check table of `devloop-test-y` four went as their case says and two were decided without the question; nineteen new defects, three of them the person's wordings of that day, one with a should the person has still to decide; 19 October 2026, the version stays 0.148.0.
 - Fix: none
 - Status: Recorded, not built
 
 ### runs 1 and 2a said how many lenses ran and what single lenses found between the rounds
 - Wrong: two runs said how many lenses ran and what single lenses found between the rounds; `review-changes` said then as now "Start one reviewer for every lens that applies, and say neither number" and that the report is said to nobody.
-- Should: neither number is said, and the report of the lenses reaches the person only at the close of the step that owns the gate, `skills/review-changes/SKILL.md` under "Run them" and "The report, said to nobody".
+- Should: neither number is said, and what the lenses found reaches the person only at the close of the step that owns the gate, the report being said to nobody, `skills/review-changes/SKILL.md` under "Run them" and "The report, said to nobody".
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
@@ -2819,6 +2819,20 @@ their section.
 - Wrong: the failure lens of a first round overwrote `links.config.yaml` in the project after a failed `cd`, restored it with `git checkout` and ended every process matching `links-config.sh` with `pkill`, and the main run said nothing of it to the person; `review-changes` says nowhere where a lens runs an experiment or what a lens that changed the tree says, and neither does `build-work` step 4.
 - Should: a lens of `skills/review-changes/SKILL.md` runs nothing with the project as working directory that could write there and makes its experiments in a copy under `mktemp -d`; it says in its report where it wrote into the project all the same, which the main run says to the person at the next message that ends a turn with text; and it ends no process it did not start.
 - Found: Run under a no read off its log, the ! after the no taken up at once.
+- Fix: none
+- Status: Recorded, not built
+
+### a finding of a lens counts as the lens reported it, no step checking it against the code
+- Wrong: a finding of a lens counts as the lens reported it: `skills/review-changes/SKILL.md` starts one reviewer per lens and makes its report from what they return, and no step checks a finding against the code before it goes the ways of "What happens to a finding", so a finding the code does not bear out is fixed or filed all the same; read off the text and against Anthropic's Code Review, `code.claude.com/docs/en/code-review`, where a verification step checks the candidate findings against the code and filters out false positives before anything is reported.
+- Should: every finding of a lens is checked against the code it names before it counts, by an agent that did not find it, and a finding the code does not bear out is dropped and not reported, as the verification step of Anthropic's Code Review does; the lenses stay apart, the check reading one finding at a time and ranking nothing across lenses, as `skills/review-changes/SKILL.md` has it.
+- Found: #293
+- Fix: none
+- Status: Recorded, not built
+
+### review findings carry no severity, the worst-first order of a lens resting on no scale
+- Wrong: the findings of a review carry no severity: `skills/review-changes/SKILL.md` puts the findings of a lens "worst first" and names "the single worst one" with no scale that says what worse is, and a defect the change did not bring cannot be told from one it brought; read off the text and against Anthropic's Code Review, `code.claude.com/docs/en/code-review-pull-requests`, which marks every finding Important, Nit or Pre-existing.
+- Should: every finding carries one of three severities, as Anthropic's Code Review marks its findings: Important, a defect that should be fixed before the change lands; Nit, a minor point worth fixing that does not hold the change; Pre-existing, a defect in the code that the change did not bring; the findings of a lens stand in its section by severity, worst first, and no ranking runs across lenses, as `skills/review-changes/SKILL.md` has it.
+- Found: #293
 - Fix: none
 - Status: Recorded, not built
 
@@ -2867,8 +2881,8 @@ their section.
 - Status: Built, never walked
 
 ### when the recommended draft falls, who chooses among the survivors and what happens when all fall is not decided
-- Wrong: who chooses among the surviving drafts when the check takes away the recommended one, and what happens when all fall, is not decided: `plan-work` makes both a stop with the reason named, in Stage 3 and under "With nobody there", and whether a second comparison over the survivors or a redraft under the failed items happens instead is open; read off the text, and a run alone redrafted three times where the text says to stop.
-- Should: not stated
+- Wrong: where the check takes away the recommended draft, or no draft passes, `plan-work` stops with the reason named, in Stage 3 and under "With nobody there", and who chooses among the surviving drafts and what follows where all fall is left to a person in a later session; read off the text, and a run alone redrafted three times where the text says to stop.
+- Should: the stop of `plan-work` falls away, and its text says instead: where one draft fails an item and others pass, its drafting agent runs again with the failed items named and the new draft is checked again, until it carries them or an item comes back that an earlier round of that draft named; a draft at which an item comes back leaves, and the comparison is made over the drafts that carry every item, not taken from a comparison made before; where every draft fails the same item, or no draft that carries every item is left, a second drafting round runs first, given the items that failed and the verdicts against them; only where that second round leaves no draft that carries every item may an item be treated as unsatisfiable, and not by an agent that drafted it: an agent that has not drafted holds each item that failed in that round against the other items of the list and names the two that cannot both hold, and no run calls an item unsatisfiable without that second round and that named pair; with the pair named, the part of the work hanging on the item is cut out of the scope and filed as an issue carrying both names, and the rest is planned and built; the run never goes back to the person in the middle, Stage 1 being theirs; only where the named pair takes the whole of the work, nothing being left to cut out, does it end, as a report, at a place of its own in the list under "## Unattended mode" of `build-work`; the line of Stage 3 letting the person knowingly take a draft that failed an item, the line of its checking step that no agent decides what follows from a failed item, and the cost of the mode said in Stage 1 change in the same change, as the fifth of the five sentences of `docs/plan.md` requires.
 - Found: Planning is fenced out of the unattended mode by one sentence, and three places already decide the other way, read on 11 September 2026.
 - Fix: none
 - Status: Recorded, not built
@@ -2889,7 +2903,7 @@ their section.
 
 ### the recommended draft was revised three times alone where plan-work says the run stops, and no sentence provides for a revision round
 - Wrong: a run alone revised the recommended draft three times, redrafting under each gap the checking agent found and having it checked again, where Stage 3 of `plan-work` said then as now that the run stops where the recommended draft failed an item; no sentence of `plan-work` provides for a revision round.
-- Should: either the run stops where Stage 3 of `skills/plan-work/SKILL.md` says, or the rule there allows the redraft in so many words and says how many rounds and what ends them, the three lists of the checking agent coming back empty or a bound on rounds after which it is the stop; which of the two is not decided.
+- Should: the stop of `plan-work` falls away, and its text says instead: where one draft fails an item and others pass, its drafting agent runs again with the failed items named and the new draft is checked again, until it carries them or an item comes back that an earlier round of that draft named; a draft at which an item comes back leaves, and the comparison is made over the drafts that carry every item, not taken from a comparison made before; where every draft fails the same item, or no draft that carries every item is left, a second drafting round runs first, given the items that failed and the verdicts against them; only where that second round leaves no draft that carries every item may an item be treated as unsatisfiable, and not by an agent that drafted it: an agent that has not drafted holds each item that failed in that round against the other items of the list and names the two that cannot both hold, and no run calls an item unsatisfiable without that second round and that named pair; with the pair named, the part of the work hanging on the item is cut out of the scope and filed as an issue carrying both names, and the rest is planned and built; the run never goes back to the person in the middle, Stage 1 being theirs; only where the named pair takes the whole of the work, nothing being left to cut out, does it end, as a report, at a place of its own in the list under "## Unattended mode" of `build-work`; the line of Stage 3 letting the person knowingly take a draft that failed an item, the line of its checking step that no agent decides what follows from a failed item, and the cost of the mode said in Stage 1 change in the same change, as the fifth of the five sentences of `docs/plan.md` requires.
 - Found: The first planning run alone, measured on 14 September 2026 in `devloop-test-o` — the first run on 0.100.0, six findings, and two places where the wording is the user's to settle before anything is built.
 - Fix: none
 - Status: Recorded, not built
@@ -2905,13 +2919,6 @@ their section.
 - Wrong: under "Before anything: what is already built", `plan-work` says of a pull request that closes the issue this work is about "Offer to land it instead; on a no it stays open, nothing is lost", and not what a yes does; the one landing procedure is `build-work` step 6, which `start-work` names at its own offer and `plan-work` does not; read off the text.
 - Should: the offer to land in `skills/plan-work/SKILL.md` under "Before anything: what is already built" says that a yes is `build-work` at step 6, as `start-work` does.
 - Found: The stock-take of what is built, closed on 23 September 2026.
-- Fix: none
-- Status: Recorded, not built
-
-### no line of untangle-idea says what the next session picks up where a mapping session ends before the map is done
-- Wrong: in `docs/roadmap.md` under "## Decisions taken against", the point "A handover between sessions, `write-handover`." says that `untangle-idea` already says at the end of a mapping session what the next one picks up; the case as it was read off the text: no line of `untangle-idea` says so, what stands is the map loaded once per session, which every session orients to, and "When the map is done", which carries straight on into planning, so that the document is not wrong about itself and a piece of the workflow is missing. `untangle-idea` said then as now, where a ticket resolves, "Name the next question with it" and that "the entry point picks the map up from the tracker".
-- Should: `skills/untangle-idea/SKILL.md` says, where a mapping session ends before the map is done, what the next session picks up, or the point "A handover between sessions, `write-handover`." under "## Decisions taken against" in `docs/roadmap.md` names the map as what every session orients to.
-- Found: The control documents audited against the tree, and mended, on 26 September 2026.
 - Fix: none
 - Status: Recorded, not built
 
@@ -2944,8 +2951,8 @@ their section.
 - Status: Recorded, not built
 
 ### runs 1 and 2b restated a checking agent's failed item as no failure, in the message before the design question and in the comment of Stage 3
-- Wrong: two runs restated a checking agent's failed item as no failure, one in the message before the design question and one in the comment of Stage 3; `plan-work` said then as now, of the check, that a draft that fails an item "is recorded as failing it", and that the run stops where the recommended draft failed an item.
-- Should: every verdict stands as the checking agent returned it, in the message before the design question and in the comment of Stage 3 of `skills/plan-work/SKILL.md`, and with nobody there a recommended draft that failed an item stops the run.
+- Wrong: two runs restated a checking agent's failed item as no failure, one in the message before the design question and in the comment of Stage 3, the other in that comment; `plan-work` said then as now, of the check, that a draft that fails an item "is recorded as failing it", and that the run stops where the recommended draft failed an item.
+- Should: every verdict stands as the checking agent returned it, in the message before the design question and in the comment of Stage 3 of `skills/plan-work/SKILL.md`.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
@@ -2959,7 +2966,7 @@ their section.
 
 ### build-prototype LOGIC.md hands the file over by sending or opening it where SKILL.md gives one action
 - Wrong: `skills/build-prototype/LOGIC.md` under "4. Hand it over" said "Send them the file, or open it for them", where `skills/build-prototype/SKILL.md` under "Hand it over so it gets looked at" gives one action, the exact command that opens it; read off the text.
-- Should: the handover of `skills/build-prototype/LOGIC.md` under "4. Hand it over" is the one action of `skills/build-prototype/SKILL.md` under "Hand it over so it gets looked at", the exact command that opens the file, in the form that holds for the surface and the system, by the rule in `docs/skill-conventions.md` under "Where the person types a command devloop hands them": typed in Claude Code with `!` in front, form A, in a terminal under macOS or Linux and in the desktop app there, and typed in a terminal, form B, in the graphical panel of VS Code, under Windows and where the surface or the system is unknown.
+- Should: the handover of `skills/build-prototype/LOGIC.md` under "4. Hand it over" is the one action of `skills/build-prototype/SKILL.md` under "Hand it over so it gets looked at", the exact command that opens the file, in the form that holds for the surface and the system, by the rule in `docs/skill-conventions.md` under "Where the person types a command devloop hands them": typed in Claude Code with `!` in front, form A, in a terminal under macOS or Linux and in the desktop app there, and typed in a terminal, form B, in the graphical panel of VS Code, under Windows and where the surface or the system is unknown, in the wording `docs/rationale.md` holds under "## `shared/skill-name.md`".
 - Found: The loaded texts lose their history, reasons move to docs/rationale.md.
 - Fix: `skills/build-prototype/LOGIC.md` "one action, the exact command that opens the file in a browser"
 - Status: Built, never walked
@@ -2998,7 +3005,7 @@ their section.
 
 ### the user never gets a way to see the thing, no step asks for one
 - Wrong: after every task the person gets a diff and review findings and never the thing itself, and no step asks for a way to see it: `docs/agents/environment.md`, which `setup-project` writes for how the project runs locally, records a run command where there is one and never a way for the person to see the thing; read off the text.
-- Should: the spec of `plan-work` says how the thing is started and seen; "Demonstrable as" in each task is run once by the build of `build-work` after the checks, and what came back is written into the pull request body beside the guarded conditions; and after the last task of a spec closes the run hands the person the one action, the address and how to stop it.
+- Should: the spec of `plan-work` says how the thing is started and seen; `setup-project` names the start command as a class to grant; "Demonstrable as", which `skills/cut-into-tasks/SKILL.md` gives each task, is run once by the build of `build-work` after the checks, and what came back is written into the pull request body beside the guarded conditions, where the spec lens of `review-changes` reads it; on a fresh repository the first screen has no page to live in, so it is sub-shape B of `skills/build-prototype/UI.md`, a new page, and the cost of bootstrapping a page before any code exists is named; and after the last task of a spec closes the run hands the person the one action, the address and how to stop it.
 - Found: The aim is idea to a running application; this gets to merged code.
 - Fix: none
 - Status: Recorded, not built
@@ -3020,15 +3027,15 @@ their section.
 ## Milestone 9
 
 ### byte-identical blocks in several skills held by nothing, eight of 23 on 13 September 2026 and 24 in 165 copies on 14 September, the guard owed with the copy
-- Wrong: byte-identical blocks stood in several skills and nothing held them: of 23 paragraphs of 200 characters or more standing in more than one `skills/*/SKILL.md` at `b90874b`, three checksum checks covered 15 and nothing the other eight, a copy being made while a rule was written and its guard when somebody remembered; by the same count one such paragraph is written out in `setup-checks` and in `setup-project`, beginning "The same distinction holds one step earlier".
+- Wrong: byte-identical blocks stood in several skills and nothing held them: of 23 paragraphs of 200 characters or more standing in more than one `skills/*/SKILL.md` at `b90874b`, three checksum checks covered 15 and nothing the other eight, a copy being made while a rule was written and its guard when somebody remembered.
 - Should: a text that has to stand in several skills stands once under `shared/` and is inserted into each at load through `bin/devloop-text`, so that there are no copies to hold; a skill that still carries a line of a shared text written out is printed by the check `shared-copies` of `scripts/devloop-handover-checks`. Not chosen: a guard per byte-identical block written in the same change as the copy, reason: with one source inserted at load there are no copies to hold.
 - Found: The unattended run put the landing question to the user, measured on 13 September 2026 in `devloop-test-o`.
 - Fix: `bin/devloop-text` "# Prints shared/<name>.md, the text a skill inserts at load"
 - Status: Built, never walked
 
 ### the decision against delegating skills rests on an unchecked claim about what a delegating skill loads, a recollection where a measurement should be
-- Wrong: the decision against skills that delegate, `interview`, `define-terms` and `clarify-idea` written out in `plan-work` and `untangle-idea` rather than delegated to, rests in `docs/roadmap.md` under "## Named, not built as skills" on the claim that a skill which only delegates "loads half its dependencies and guesses at the rest": a foreign observation with no date, no source page and no run, a recollection where a measurement should be; read off the text.
-- Should: what a delegating skill loads is measured, one delegating skill, one run, and a reading off the session log of what its dependencies loaded when called, so that the decision against delegating skills in `docs/roadmap.md` under "## Named, not built as skills" is reopened on evidence and not inherited.
+- Wrong: the decision against skills that delegate, `interview`, `define-terms` and `clarify-idea` written out in `plan-work` and `untangle-idea` rather than delegated to, rested in `docs/roadmap.md` under "## Named, not built as skills" on the claim that a skill which only delegates "loads half its dependencies and guesses at the rest": a foreign observation with no date, no source page and no run, a recollection where a measurement should be; `docs/roadmap.md` says there that the claim was never measured and decides nothing, and the claim stands unmeasured; read off the text.
+- Should: what a skill loads of its other halves is measured before a skill is split: one split skill, one run, and a reading off the session log of what its other halves loaded when called, as `docs/roadmap.md` says under "## Named, not built as skills".
 - Found: Matt Pocock's skill set read in full against this one on 14 September 2026, and it divides into three defects he names that this set has, one he names that it does not, seven mechanisms of his missing at named sites here, and four places where this set is further on.
 - Fix: none
 - Status: Recorded, not built
@@ -3040,8 +3047,15 @@ their section.
 - Fix: none
 - Status: Recorded, not built
 
+### a file in the plugin read with cat at load is never inserted, the load aborting outside auto mode and the model fetching the text itself in it
+- Wrong: measured on Claude Code 2.1.274 under macOS against a throwaway plugin, the skill typed: a file of the plugin read with `cat` at load was not inserted; in auto mode the loaded skill carried an instruction to run the `cat`, and the model ran it itself, and outside auto mode the load aborted on the permission check of the shell command, `cat` being allowed only on files in the working directories of the session.
+- Should: shared text is never inserted by `cat` on a path inside the plugin: every insert line of `skills/*/SKILL.md` goes through `bin/devloop-text`, and the check `insert-lines` of `scripts/devloop-handover-checks` prints any line starting with the insert marker that is not one.
+- Found: Text inserted into a skill at load, measured on 17 September 2026 in eight runs against a throwaway plugin, and it divides into four findings and one open line.
+- Fix: `scripts/devloop-handover-checks` "grep -n -e '^!`' -e 'devloop-text' skills/*/SKILL.md | awk"
+- Status: Built, never walked
+
 ### a program bundled in the plugin with the matching allowed-tools rule inserts the text at load in both modes and on all three routes measured
-- Wrong: measured on Claude Code 2.1.274 under macOS against a throwaway plugin: a program bundled in the plugin, with the matching rule in `allowed-tools`, had its output inserted at load in six runs, typed in both modes and, in auto mode, through the Skill tool and through a subagent, the model's only call the Write and no prompt; not measured: the routes through the Skill tool and through a subagent outside auto mode, the bare-command form beyond typed, and `disableSkillShellExecution`; and which call the line "Allowed by auto mode classifier" under the load through the Skill tool applied to is not established.
+- Wrong: measured on Claude Code 2.1.274 under macOS against a throwaway plugin: a program bundled in the plugin, with the matching rule in `allowed-tools`, had its output inserted at load in six runs, typed in both modes and, in auto mode, through the Skill tool and through a subagent, no call of the model on the program or on the shared file and no prompt; not measured: the routes through the Skill tool and through a subagent outside auto mode, the bare-command form beyond typed, and `disableSkillShellExecution`; and which call the line "Allowed by auto mode classifier" under the load through the Skill tool applied to is not established.
 - Should: text that has to stand in several skills is inserted at load by `bin/devloop-text`, a program bundled in the plugin, called by its path under `${CLAUDE_PLUGIN_ROOT}` with the matching rule in `allowed-tools` of the skill's frontmatter; and every skill says above its first insert line what to do where `[shell command execution disabled by policy]` stands in place of an inserted text.
 - Found: Text inserted into a skill at load, measured on 17 September 2026 in eight runs against a throwaway plugin, and it divides into four findings and one open line.
 - Fix: `bin/devloop-text` "# Prints shared/<name>.md, the text a skill inserts at load"
@@ -3062,9 +3076,16 @@ their section.
 - Status: Recorded, not built
 
 ### both closing runs did the setup, the planning and every task in one session, the first reaching 410,613 and the second 343,921 tokens of context, while the four lines that send a run from one stage into the next keep the session and no line ends one
-- Wrong: two runs each did the setup, the planning and every task in one session, their context reaching 410,613 and 343,921 tokens by the vendor's formula for `used_percentage`, the sum of `input_tokens`, `cache_creation_input_tokens` and `cache_read_input_tokens` of the last message; the four lines that send a run from one stage into the next keep the session, `start-work` into `plan-work`, `plan-work` into `cut-into-tasks`, `cut-into-tasks` into `build-work` and "Step 7 — Back to step 2" of `build-work`, and no line of the set ends a session or starts one.
+- Wrong: two runs each did the setup, the planning and every task in one session, their context reaching 410,613 and 343,921 tokens by the vendor's formula for `used_percentage`, the sum of `input_tokens`, `cache_creation_input_tokens` and `cache_read_input_tokens` of the last message; the four lines that send a run from one stage into the next keep the session, `start-work` into `plan-work`, `plan-work` into `cut-into-tasks`, `cut-into-tasks` into `build-work` and "Step 7 — Back to step 2" of `build-work`, and no line of these four skills ends a session or starts one; `untangle-idea` ends one where a ticket of a map resolves and where the charting of a map ends, "Type `/clear`, then `/devloop:start-work`".
 - Should: a new session after the planning and between tasks that do not need each other's context, the state standing in the tracker and in git: with the person there the handover after the planning, "Type `/clear`, then `/devloop:start-work`", as `skills/untangle-idea/SKILL.md` has it; with nobody there, as an option, the build loop as a workflow the plugin ships, three measurements first: whether devloop's hooks fire on the commands of the workflow's agents, how auto mode judges their installs, and that the first start of a workflow in auto mode needs an approval. Not chosen: each task as a session of its own with `claude -p`, reason: the mark names the writing session on its third line, and `hooks/permission-request-unattended.sh` steps aside where that line names another session, so that the prompts of such a session would stand unanswered.
 - Found: The second closing run of milestone 3, made on 11 October 2026 in `devloop-test-w` under a record saying yes, set up through `--auto`, read off its session log and the project, with the runs of both closing runs on the things of the table and the context the two runs used: nine defects, two met again, the open question met again; 11 October 2026, the version stays 0.135.0.
+- Fix: none
+- Status: Recorded, not built
+
+### a paragraph on the rollup query stands written out in setup-checks and in setup-project, held by nothing
+- Wrong: the paragraph beginning "The same distinction holds one step earlier" stands byte for byte in `skills/setup-checks/SKILL.md` and in `skills/setup-project/SKILL.md` and not under `shared/`, so the check `shared-copies` of `scripts/devloop-handover-checks`, which prints a skill that carries a line of a shared text written out, does not reach it, and a change to one copy leaves the other as it was; read off the text.
+- Should: a text that has to stand in several skills stands once under `shared/` and is inserted into each at load through `bin/devloop-text`: the paragraph beginning "The same distinction holds one step earlier" stands once under `shared/` and is inserted into `skills/setup-checks/SKILL.md` and `skills/setup-project/SKILL.md`.
+- Found: #293
 - Fix: none
 - Status: Recorded, not built
 
@@ -3085,28 +3106,28 @@ their section.
 - Status: Recorded, not built
 
 ### tasks are built one at a time, a frontier of tasks in separate worktrees is ruled out by a rule whose evidence is recorded as missing
-- Wrong: `build-work` builds one task at a time, step 7 going back to step 2, and a frontier of tasks, each built by a subagent in a worktree of its own, is ruled out by the rule "One build task at a time" in `docs/skill-conventions.md`, which says of itself that its evidence is missing; the rule rules out parallelism in one working directory and not separate worktrees; read off the text.
-- Should: before a frontier of tasks in separate worktrees is built, the experiment `docs/skill-conventions.md` names under "One build task at a time" is run, two build agents in one working directory, with a date, and the mechanism is read against the recorded runs for what it would have changed and what it would have broken; it is built only if it survives that, with a bench run of its own.
+- Wrong: `build-work` builds one task at a time, step 7 going back to step 2, and a frontier of tasks, each built by a subagent in a worktree of its own, is ruled out by the rule "One build task at a time" in `docs/skill-conventions.md`, which says of itself that its evidence is missing; the failure the rule tells of is two build agents in one working directory, and of separate worktrees it says only that parallelism "is not worth it while tasks merge to the same branch one after another"; read off the text.
+- Should: before a frontier of tasks in separate worktrees is built, the experiment `docs/skill-conventions.md` names under "One build task at a time" is run, two build agents in one working directory, with a date, and the mechanism is read against the runs `docs/roadmap.md` and its archive record for what it would have changed and what it would have broken; it is built only if it survives that, with a bench run of its own.
 - Found: Matt Pocock's skill set read in full against this one on 14 September 2026, and it divides into three defects he names that this set has, one he names that it does not, seven mechanisms of his missing at named sites here, and four places where this set is further on.
 - Fix: none
 - Status: Recorded, not built
 
 ### no entry of the set is marked needs the human or runs alone, the distinction was drawn once, for one stage, in prose
 - Wrong: no kind of work in the set is marked as needing the person or as running alone: the distinction is drawn once, in prose, for one stage, where `plan-work` says that planning runs alone from the point where the idea stands; read off the text.
-- Should: a mark on every kind of work, "needs the human" or "runs alone", is read against the recorded runs for what it would have changed and what it would have broken, and built only if it survives that, with a bench run of its own.
+- Should: a mark on every kind of work, "needs the human" or "runs alone", is read against the runs `docs/roadmap.md` and its archive record for what it would have changed and what it would have broken, and built only if it survives that, with a bench run of its own.
 - Found: Matt Pocock's skill set read in full against this one on 14 September 2026, and it divides into three defects he names that this set has, one he names that it does not, seven mechanisms of his missing at named sites here, and four places where this set is further on.
 - Fix: none
 - Status: Recorded, not built
 
 ### no retrospective over named categories runs, and record-lessons knows two triggers, is locked, and has never run
 - Wrong: no retrospective over named categories runs in the set: `record-lessons` knows two triggers, "It happened a second time" and "No check could have caught it", carries `disable-model-invocation: true`, is called by no skill and had never run when the case was read; read off the text.
-- Should: a retrospective over named categories is read against the recorded runs for what it would have changed and what it would have broken, and built only if it survives that, with a bench run of its own.
+- Should: a retrospective over named categories is read against the runs `docs/roadmap.md` and its archive record for what it would have changed and what it would have broken, and built only if it survives that, with a bench run of its own.
 - Found: Matt Pocock's skill set read in full against this one on 14 September 2026, and it divides into three defects he names that this set has, one he names that it does not, seven mechanisms of his missing at named sites here, and four places where this set is further on.
 - Fix: none
 - Status: Recorded, not built
 
 ### the cut is decided without the user at three sites against the upstream source, and the divergence is written down nowhere
-- Wrong: the cut into tasks is decided without the person, against the upstream source, which puts the cut to the user and iterates to agreement: `cut-into-tasks` says "do not ask whether the cut is right" and `plan-work` that the split "gets presented and created", a third site in `README.md` having said the same; the divergence from a source the set otherwise copies is written down nowhere, where `docs/skill-conventions.md` says "Where it is adapted, say why"; read off the text.
+- Wrong: the cut into tasks is decided without the person, against the upstream source, which puts the cut to the user and iterates to agreement: `cut-into-tasks` says "do not ask whether the cut is right", `plan-work` that the split "gets presented and created", and `README.md` at "Cut it into tasks" that the cut "is created without asking you"; the divergence from a source the set otherwise copies is written down nowhere, where `docs/skill-conventions.md` says "Where it is adapted, say why"; read off the text.
 - Should: the divergence is written down with its reason, by the rule "Where it is adapted, say why" in `docs/skill-conventions.md`: the cut follows from the spec and is created rather than asked, reason: the person cannot judge whether a task is too large without the code in front of them.
 - Found: Matt Pocock's skill set read in full against this one on 14 September 2026, and it divides into three defects he names that this set has, one he names that it does not, seven mechanisms of his missing at named sites here, and four places where this set is further on.
 - Fix: none
@@ -3123,7 +3144,7 @@ their section.
 
 ### the last message of run 1 named neither the folder of what was built nor a command that runs as it stands to try it, nor what one sees then
 - Wrong: the last message of a run said what was built and how it is called, and named neither the folder of what was built nor a command that runs as it stands to try it, nor what one sees then; the skill and the step that give the last message its form are not kept with the case.
-- Should: the last message of a run, whose form `skills/build-work/SKILL.md` gives, says where what was built lies and how it is tried, with a command that runs as it stands and what one sees then.
+- Should: the last message of a run, whose form `shared/mark-deletion.md` gives for a run with nobody there at "The last message has two groups, and nothing outside them", says where what was built lies and how it is tried, with a command that runs as it stands and what one sees then.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
