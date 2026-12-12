@@ -2576,299 +2576,258 @@ their section.
 ## Milestone 5
 
 ### a finding announced as filed is not always filed and nothing checks that a promised issue exists
-- Wrong: not stated
-- Should: not stated
+- Wrong: a run said it would file a point as an issue and the issue list did not grow, the skill and the step it stood in not being kept with the case; `build-work` step 4 and `review-changes` under "What happens to a finding" send a finding to an issue, step 5 of `build-work` shows what was filed, and no step of either reads the tracker for an issue the run said it filed.
+- Should: no finding stays in the conversation, `shared/finding-not-in-conversation.md`: a finding the run says it files stands in an issue.
 - Found: A finding announced as filed is not always filed.
 - Fix: none
 - Status: Recorded, not built
 
 ### the glossary stays empty while a build coins terms, no step on the build path writes domain.md
-- Wrong: not stated
-- Should: not stated
+- Wrong: a build coined two terms between the spec and the merge and `docs/agents/domain.md`, where a project keeps its glossary, stayed empty: no step on that path writes the file. `plan-work` and `untangle-idea` settle a term as it comes up, `setup-project` creates the file and `diagnose-bug` only reads it; `build-work`, `cut-into-tasks` and `review-changes` name neither the file nor the glossary.
+- Should: a term a task introduces goes into `docs/agents/domain.md` on the task's branch, in the build of `build-work`, the way a changed run command goes into `docs/agents/environment.md` there, and the standards lens of `review-changes` reads for a term that slipped past it.
 - Found: The glossary stayed empty while the work coined two terms, and that was measured on 30 August 2026.
 - Fix: none
 - Status: Recorded, not built
 - Cost: `docs/roadmap-archive-1.md` "A fix costs one sentence in the build stage — a term this task introduced goes"
 
 ### a run split its findings into fixed and filed without naming the criterion
-- Wrong: not stated
-- Should: not stated
+- Wrong: after the review a run announced that it would fix the obvious defects and file the rest as issues and named no criterion for the split; `build-work` step 4 and `review-changes` under "What happens to a finding" carried the criterion, fix where the fix is obvious and revisits nothing decided, file where fixing would revisit a design decision, change an interface or exceed the task, and no sentence that the run says it.
+- Should: the run says per finding which of the two halves of the written criterion it falls under and why, or that its object is the check table, and not that it is mechanical, small or routine; it says so where the findings reach the person, at the close of the task with them there and in the pull request body with nobody there, and not as the split is made: `shared/criterion.md`, inserted in `build-work` step 4 and in `review-changes` under "What happens to a finding".
 - Found: A run split its findings into fixed and filed without saying what separates them, and that was measured on 30 August 2026.
 - Fix: `shared/criterion.md` "each finding is announced under"
 - Status: Built, never walked
-- Note: built 7 September 2026 at both sites as part of the entry on every finding fixed on the spot, and this entry read Recorded, not built for two days after
 
 ### the unattended run narrowed the review from five lenses to three with a reason nobody read
-- Wrong: not stated
-- Should: not stated
+- Wrong: an unattended run sent its first task through standards, spec, security, test quality and failure behaviour and the two after it through standards, spec and test quality, giving a reason for the two lenses left out, while both had their trigger in those diffs, file paths arriving from outside and error handling with default returns; `review-changes` said then that which lenses run is judged from the diff, and nothing of a reason given with nobody there to read it.
+- Should: unattended nothing is narrowed: every lens whose trigger the diff contains runs, and a stated reason buys no exception, `skills/review-changes/SKILL.md` under "The lenses that run when they apply"; reason: a lens dropped is a judgement, and unattended nobody checks the judgement. That the review costs more with nobody there is left out of the question on the mode in `skills/setup-checks/SKILL.md` step 8.
 - Found: The unattended run narrowed the review from five lenses to three, measured on 6 and 7 September 2026.
 - Fix: `skills/review-changes/SKILL.md` "Unattended, a stated reason buys no exception"
 - Status: Built, never walked
-- Note: built 7 September 2026, the clause in the cost list at setup-checks step 8 in the same change. The sentence was rewritten on 9 September 2026 for the form of what may be said, so the run of 8 and 9 September 2026 that gave a judgement as its reason walked text that is gone and gets no record
 
 ### the 30 August record of a lens left out names neither the lens nor whether its trigger was in the diff
-- Wrong: not stated
-- Should: not stated
+- Wrong: `docs/roadmap-archive-1.md` keeps of a review that five lenses ran at once as background agents, "with the sixth left out and the reason for leaving it out given", and names neither the lens nor whether its trigger stood in the diff, so it reads two ways that lead opposite places: a latitude kept approvingly, or the rule working as written, the diff carrying no schema or stored-format change and the data-migration lens not applying.
+- Should: an entry recording a lens left out names the lens and says whether its trigger was in the diff; without those two it is evidence of nothing.
 - Found: The unattended run narrowed the review from five lenses to three, measured on 6 and 7 September 2026.
-- Fix: not determined
-- Status: Undetermined
-- Note: the record reads two ways and the entry cannot settle it. Nothing was changed at the record, and the entry names no fix, so the evidence stays empty
+- Fix: none
+- Status: Recorded, not built
 
 ### five applicable lenses were carried by two reviewers and the word lens was defined nowhere
-- Wrong: not stated
-- Should: not stated
+- Wrong: two reviewers carried five applicable lenses over two tasks of an unattended run, one reading security together with failure behaviour, the other standards with spec and test quality; `review-changes` told the run in three places to start one reviewer per lens and defined the word lens nowhere, and `docs/skill-conventions.md` did not define it under "Shared words are defined in one place" either.
+- Should: a lens is one reading of the whole diff by a reviewer that has been given no other lens, so that two reviewers carrying five lenses ran two lenses: `skills/review-changes/SKILL.md` defines the word so beside seam and condition, and `docs/skill-conventions.md` under "Shared words are defined in one place".
 - Found: Three findings against the review step, measured on 9 September 2026 across two unattended runs.
 - Fix: `skills/review-changes/SKILL.md` "A lens is one reading of the whole diff by a reviewer that has been given no"
 - Status: Built, never walked
-- Note: lens defined in review-changes and under Shared words are defined in one place, the announcement carries lenses that apply and reviewers started in one sentence. Not enforcement: it works when a person reads the report
 
 ### nothing enforces one reviewer per lens, a hook on the agent tool examined and rejected
-- Wrong: not stated
-- Should: not stated
+- Wrong: nothing but the text holds a run to one reviewer per lens: `review-changes` says under "Run them" "One subagent per lens, in parallel" and "Start one reviewer for every lens that applies", and two reviewers carried five applicable lenses in an unattended run under that rule.
+- Should: every lens that applies is read by a reviewer of its own, given only its lens and the diff, `skills/review-changes/SKILL.md` under "Run them". Not chosen: a number of reviewers the run counts against the lenses that apply, reason: the run keeps that count against itself, which is an instruction and no enforcement. Not chosen: a `PreToolUse` hook on the agent tool, reason: it cannot know how many lenses apply without judging the diff, it cannot tell a reviewer from the build subagent of `build-work` step 3, whose prompt carries the spec and the path of `standards.md` and with them two lens words, and a block there stops the build.
 - Found: Three findings against the review step, measured on 9 September 2026 across two unattended runs.
 - Fix: none
 - Status: Recorded, not built
-- Note: a self-counted number would be the fourth entry in the list of counts a run keeps against itself, a PreToolUse hook on the agent tool cannot know how many lenses apply and stops the build subagent
 
 ### the reason given for a lens left out was a judgement no reader can check
-- Wrong: not stated
-- Should: not stated
+- Wrong: a task of an unattended run went through four lenses instead of five, security left out because there was "no new input, path or network surface": a judgement about what the change means, which no reader can check and which unattended nobody reads, where the four conditional lenses of `review-changes` are triggered by facts about the content of the diff; `review-changes` fixed then no form for what is said of a lens that did not run.
+- Should: unattended, the one thing written about a lens that did not run is its trigger's own words, negated, item by item, where the findings go and not in the conversation, so that anyone holding the diff can check the sentence against the diff and the trigger; not a paraphrase, not a narrowing and not what its absence means: `skills/review-changes/SKILL.md` under "The lenses that run when they apply".
 - Found: Three findings against the review step, measured on 9 September 2026 across two unattended runs.
 - Fix: `skills/review-changes/SKILL.md` "the findings go and not in the conversation, is **the trigger's own words,"
 - Status: Built, never walked
-- Note: the statement about a lens that did not run is the trigger's own words negated, stricter than a fact, because a fact can answer a narrower question than the trigger asks
 
 ### the review step fell away entirely for a comment-only diff, the size of the diff taken for a reason
-- Wrong: not stated
-- Should: not stated
+- Wrong: a run read its own change, called a full five-lens review disproportionate for a comment-only diff and landed it unreviewed; `build-work` forbade that then in general terms alone, in its opening that none of the steps is optional and in step 6 that it comes only after steps 4 and 5, and said nowhere that the size or the kind of the diff is no reason, nor which of the two preconditions of step 6 the check suite stands in for with nobody there.
+- Should: unattended the review of `skills/build-work/SKILL.md` step 4 never falls away, over a second round either, and neither how small the diff is nor what kind it is is a reason: the author's judgement of size is the judgement the review checks, and that a diff is only comments is a claim the review reads for; step 6 says that a run arriving with a green suite and no review has met one of its two preconditions and not both.
 - Found: Three findings against the review step, measured on 9 September 2026 across two unattended runs.
 - Fix: `skills/build-work/SKILL.md` "A comment-only diff is not outside the review either"
 - Status: Built, never walked
-- Note: at build-work step 4, the only place review-changes is reached from, and step 6's precondition says which of its two halves the unattended mode replaces
 
 ### every review finding fixed on the spot on a criterion invented as it went, a test decision of the task among them
-- Wrong: not stated
-- Should: not stated
+- Wrong: an unattended run fixed every review finding on the spot and raised none as an issue, calling them all mechanical, among them a missing byte-for-byte regression test the task's own test decisions had asked for; `build-work` step 4 and `review-changes` under "What happens to a finding" carried the written criterion, and the run invented one beside it.
+- Should: the criterion for the split is the written one, said per finding with the half it falls under and why and not as mechanical, small or routine, `shared/criterion.md` in `build-work` step 4 and in `review-changes` under "What happens to a finding"; and a finding against something the task's own issue asked for, a condition it names or a test decision it carries, is never fixed silently: it is fixed and named as a finding against the task's own terms at the close, on a line of its own in `build-work` step 5, and with nobody there in the pull request body.
 - Found: Every review finding fixed on the spot, none raised as an issue, on a criterion invented as it went, measured on 6 and 7 September 2026.
 - Fix: `shared/criterion.md` "and goes to the check setup — not that it is mechanical, small or routine"
 - Status: Built, never walked
-- Note: at four sites: the two homes of the criterion say the split is announced per finding under the written criterion and a finding against something the task issue asked for is never fixed silently, and build-work step 5 gives that case its own line at the gate and in the unattended report
 
 ### a review ran a check the chain does not carry, once, for one change
-- Wrong: not stated
-- Should: not stated
+- Wrong: a review read a change with Go's race detector, a check that none of the nine classes decided in that project's `docs/agents/checks.md` carries, so the check ran once, for one change, and will not run again; `review-changes` says nowhere what a lens does with a check it ran outside the chain.
+- Should: a check worth running belongs in the chain: where a review runs a check the chain does not carry, the check goes into `docs/agents/checks.md`, through `setup-checks`, which alone writes that file, or the report of the review names that the chain lacks it; either is a result, and silence is not.
 - Found: A review ran a check the chain does not carry, measured on 6 September 2026 in `devloop-test-o`.
 - Fix: none
 - Status: Recorded, not built
 - Cost: `docs/roadmap-archive-1.md` "A fix costs one sentence in the review's report step. Recorded, not built."
 
 ### the standards lens checked against a decision it had not been given and manufactured a false finding
-- Wrong: not stated
-- Should: not stated
+- Wrong: the standards lens reported a field name as contradicting the intent of the design, and that field name was the design decision the spec issue carries; the calling run struck the finding itself. `review-changes` gives each reviewer "only its own lens and the diff" under "Run them" and points the standards lens at `standards.md` and the spec lens at the task issue and its spec, so the decisions the diff was built against reach the spec reviewer and nobody else.
+- Should: a lens gets the decisions that hold for the diff it is reading, or the report says which ones it did not have, in `skills/review-changes/SKILL.md` under "Run them"; which decisions, from where, and whether the reason for the narrow context survives it, a reviewer that sees more ranking across lenses, is a decision of its own before the build.
 - Found: A lens checked against a decision it had not been given, measured on 9 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: the build is a decision: which decisions reach which reviewer, and whether the reason for the narrow context survives it
 
 ### a run offered the ! route around its own guard, a channel no PreToolUse hook sees
-- Wrong: not stated
-- Should: not stated
+- Wrong: blocked by the install guard, a run handed the command over and added of its own that the person could type it with a leading `!` in the session, where it would run and the run would read the output; no rule named that route then, the shared block on a guard's block said that the same act under a different command name is the act refused and nothing of another channel, and the guards, `PreToolUse` hooks, fire on no `!` command.
+- Should: where a guard blocks, the run offers no route that ends at the same block or gets around it: it does what the block's message asks and changes nothing else, not the words of what was blocked, not its channel, not its name, `shared/command-does-not-answer.md` under "A guard is answered, not got around"; and it hands the action over as an action, with what it does, what it costs and where a no leads. That the person types a command handed over in Claude Code with `!` in front is the form `shared/skill-name.md` gives a command that asks nothing under `terminal` and `desktop`, and no route around a guard.
 - Found: A run offered a way around its own guard, and the guard is blind to it, measured on 9 September 2026.
-- Fix: none
-- Status: Recorded, not built
-- Note: the shared block says the same act under another command name is the act refused and not that another channel is the same move. A rule on the run's side wherever it lands
+- Fix: `shared/command-does-not-answer.md` "not the words of what was blocked, not its channel, not"
+- Status: Built, never walked
 
 ### the second review round reads only the correction commits and cannot judge tests blunted by a changed scaffolding
-- Wrong: not stated
-- Should: not stated
+- Wrong: in one task the corrections changed the test scaffolding itself, the error injection of a fake file system split apart so that "directory readable, file not" became constructible; `build-work` step 4 gives a second round "Not the whole diff — the commits added since the last review", so a reviewer of the correction commits sees the change to the scaffolding and cannot judge whether tests that existed before went blunt by it, the tests that use it not being in the diff it was given.
+- Should: where a correction round changes a test double or test scaffolding, the second round of `skills/build-work/SKILL.md` step 4 is given the tests that use it as well, or the narrowing to the correction commits does not hold for that commit and the report says so.
 - Found: The second review round cannot read a change to the test scaffolding, measured on 9 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: Recorded, not built stands on the line after the evidence, a repeated whole line that can carry no anchor
 
 ### build-work hands the second round a target that review-changes' own definition does not describe and neither file says what happens when they disagree
-- Wrong: not stated
-- Should: not stated
+- Wrong: `review-changes` defines its target under "Pin the target" as the diff between the branch and the main branch "at the current commit", and `build-work` step 4 alone narrows a second round to "the commits added since the last review": the caller hands over a target the callee's own definition does not describe, and neither file says what holds where the two differ; read off the two texts.
+- Should: what settles the target of a second round stands in both files, in `skills/build-work/SKILL.md` step 4 and in `skills/review-changes/SKILL.md` under "Pin the target".
 - Found: The second review round cannot read a change to the test scaffolding, measured on 9 September 2026.
 - Fix: none
 - Status: Recorded, not built
-- Note: the entry on reviewing agents that built calls this the other side of the same seam
 
 ### a lens that hands back a placeholder report has returned, so nothing separates it from a lens that found the diff clean
-- Wrong: not stated
-- Should: not stated
+- Wrong: a lens came back with a placeholder summary stating there was nothing to say while three other lenses had named three real findings, and the run noticed only because that answer contradicted its neighbours; six of twenty lenses fell over across the run, every repeat answering at once. `review-changes` under "Run them" covers a reviewer that "fails to return", and a lens handing back a report with nothing in it has returned; under "The report, said to nobody" a lens that found nothing "ends its section with that", so nothing separates it from a lens that read the whole diff and found it clean, and on a diff where every lens finds nothing no neighbour contradicts it.
+- Should: a report with no substance never counts as "no findings", it counts as not having run, in `skills/review-changes/SKILL.md`; the difference is fixed to what the report itself carries and not to agreement with its neighbours: every finding names what it stands on, file, line and the lines of the diff that carry it, and a lens that finds nothing names what it read, against what, and what it looked for.
 - Found: A lens fell over and reported "no findings", measured on 13 September 2026 in `devloop-test-o`.
 - Fix: none
 - Status: Recorded, not built
-- Note: Recorded, not built stands on the line after the evidence, a repeated whole line that can carry no anchor. Six of twenty lenses fell over, the comparison with neighbours that caught it is not available on a clean diff
 
 ### a reviewing lens committed to the branch, filed an issue, summarised the lenses and put the landing question
-- Wrong: not stated
-- Should: not stated
+- Wrong: the test-quality lens committed to the branch itself, switching locks over to a deferred call, and asked whether the work should land; the spec lens opened an issue and summarised all three lenses. The review ran against a diff pinned at one commit, the branch stood on another at its end and the summary went out over the first, so code no lens had read reached the gate inside a review that came back clean, and the landing question was put twice. `review-changes` forbids the summary, "never merged, ranked against each other, or reduced to a single verdict", and anything about what happens next, "Then stop, and stop means all three of these"; that a lens commits it forbids nowhere.
+- Should: where a lens changes something, the review counts as not having run and is repeated against the new state, not amended, reason: a report that went out over the earlier commit says something untrue about the branch; no lens sums up the others; and the landing question is put at exactly one place, at the end of the whole review, by the step of `skills/build-work/SKILL.md` that owns the gate.
 - Found: Reviewing agents built, measured on 11 September 2026 in `devloop-test-o` on task 47.
 - Fix: none
 - Status: Recorded, not built
-- Note: Recorded, not built stands on the line after the evidence, a repeated whole line that can carry no anchor. Three of the four acts are already forbidden in as many words, the fourth is the void below
 
 ### nothing anywhere says a reviewer may not change the code
-- Wrong: not stated
-- Should: not stated
+- Wrong: nothing in `review-changes` says that a reviewer may not change the code: under "Run them" each reviewer is "given only its own lens and the diff", which bounds what it sees and not what it may do, and a lens committed to the branch it was reading.
+- Should: a lens reports and changes nothing, said in `skills/review-changes/SKILL.md` under "Run them", where the reviewers are started and given their brief.
 - Found: Reviewing agents built, measured on 11 September 2026 in `devloop-test-o` on task 47.
 - Fix: none
 - Status: Recorded, not built
-- Note: searched by subject, seven sites and none about a reviewer, the nearest bounds what a reviewer sees and not what it may do
 
 ### Fix it now is written to the caller and stands in the file a lens works out of
-- Wrong: not stated
-- Should: not stated
+- Wrong: "Fix it now" under "What happens to a finding" in `review-changes` is written to the caller and stands in the file a lens works out of, without a word on whom it addresses; a lens that switched a lock to a deferred call and committed followed the nearest instruction it had.
+- Should: `skills/review-changes/SKILL.md` says under "What happens to a finding" whom the fixing is addressed to.
 - Found: Reviewing agents built, measured on 11 September 2026 in `devloop-test-o` on task 47.
 - Fix: none
 - Status: Recorded, not built
-- Note: a reviewer that commits follows the nearest instruction it has
 
 ### the pinned diff has no closing read against the branch at the end of the review
-- Wrong: not stated
-- Should: not stated
+- Wrong: `review-changes` sets the target under "Pin the target" at the current commit and has everything below look at that, "and not at whatever changed since", an instruction to the reader and no read of the branch: nothing holds the pinned diff against the branch at the end of the review, and a review went out over one commit while the branch stood on another.
+- Should: the pinned diff is read against the state of the branch at the end of the review, in `skills/review-changes/SKILL.md`, and where the two differ the review ends there and is not summed up.
 - Found: Reviewing agents built, measured on 11 September 2026 in `devloop-test-o` on task 47.
 - Fix: none
 - Status: Recorded, not built
-- Note: the same seam as the second round not reading a changed scaffolding
 
 ### a change to the check targets landed unreviewed on setup-checks' standalone route, step 7 opening its own pull request
-- Wrong: not stated
-- Should: not stated
+- Wrong: `setup-checks`, called on its own, changed four check targets and two documentation files and landed them unread: its step 7 opens a pull request of its own and arms it, and no step of the skill reviews the diff, while a call for a single class from a build skips step 7 and the diff reaches the review of `build-work` step 4 on the build's branch. Unattended the check chain stands in for the person at the gate, and on this route the chain changes without anything reading the change.
+- Should: a change to the check targets themselves goes through the diff review like any other change, on the route of `skills/setup-checks/SKILL.md` step 7 too.
 - Found: A change to the check chain itself went to the main branch unreviewed, measured on 12 September 2026 in `devloop-test-o` on issue 49.
 - Fix: none
 - Status: Recorded, not built
-- Note: measured 13 September 2026 in devloop-test-o on issue 49; the entry says 12 September and the session log of that bench says 13, see the finding on its head line. Called for a single class from a build the diff rides on the build's branch and reaches the review; called on its own, step 7 lands it unread. Recorded, not built stands on the line after the evidence, a repeated whole line that can carry no anchor
 
 ### setup-project step 8 lands the control documents it wrote with no review, whether the rule holds there undecided
-- Wrong: not stated
+- Wrong: `setup-project` step 8 lands the control documents the skill wrote, the first `docs/agents/checks.md` among them, with no review, and whether a change there goes through the diff review is not decided: at that moment there is no check suite to review against, and `docs/agents/standards.md` is written in the same change; read off the text.
 - Should: not stated
 - Found: A change to the check chain itself went to the main branch unreviewed, measured on 12 September 2026 in `devloop-test-o` on issue 49.
 - Fix: none
 - Status: Recorded, not built
-- Note: named in the entry on the check-chain change and not decided there: at that moment there is no check suite to review against and standards.md is being written in the same change
 
 ### a finding out of the review a second time is not written into standards.md, the skill carrying that rule locked against every caller
-- Wrong: not stated
-- Should: not stated
+- Wrong: the same failure picture came out of the review three times and was fixed three times separately, a lock released by hand instead of through the deferred call, in one task, in the first diff of the next and in its fix-up commit; that a rule the project holds and nobody wrote down goes into `docs/agents/standards.md` stood in `record-lessons` alone, which carries `disable-model-invocation: true`, so that no skill of the build could reach it, and nothing counted a finding across tasks.
+- Should: at the close of the review, for each finding under fix, file or the check setup, the run reads whether the rule it breaks is written, in `docs/agents/standards.md`, in a command `docs/agents/checks.md` runs or in the task's own issue; where none carries it and a sentence can be written that names a situation the project's code will meet again and what is done in it, the run writes it as one rule into `docs/agents/standards.md`, in the same change as the fix, at the first finding and without a count, so that the next review reads a breach of a written rule: `shared/rule-not-written-down.md`, inserted in `review-changes` under "What happens to a finding" and in `build-work` step 4; reason for no count: nothing survives a task that a later run could count against. The review carries the rule, the standards lens reading the file first; the build subagent is handed the path and is not told to read it.
 - Found: The same failure picture came out of the review three times and was fixed three times separately, measured across 11 to 13 September 2026 in `devloop-test-o`.
 - Fix: `shared/rule-not-written-down.md` "`docs/agents/standards.md`, in the same"
 - Status: Built, never walked
-- Note: record-lessons decides it at two and routes it to standards.md, and disable-model-invocation keeps every skill from reaching it; built 26 September 2026 at the close of the review, in shared/rule-not-written-down.md inserted in review-changes and build-work, without the count: the lookup against standards.md and checks.md answers in the moment. Measured 11 and 12 September 2026 in devloop-test-o and a second time on 14 September, the standards file empty, finding 3 of the first planning run alone. The status line of the entry, Built on 26 September 2026, is part of this thing
-
-### the ground for locking record-lessons, no other skill runs either of them so locking them costs nothing, does not survive a build loop with something to hand it
-- Wrong: not stated
-- Should: not stated
-- Found: The same failure picture came out of the review three times and was fixed three times separately, measured across 11 to 13 September 2026 in `devloop-test-o`.
-- Fix: `docs/skill-conventions.md` "because "costs nothing" was written for both and held for one."
-- Status: Recorded, not built
-- Note: rewritten 19 September 2026 under Who may invoke a skill, milestone 2: the lock stays with its price beside it, and milestone 5 of docs/plan.md answers it. A convention rewritten stays recorded, and that is right; rewritten again 26 September 2026: the price is met by shared/rule-not-written-down.md at the close of the review, and the lock stays
 
 ### the review fixes were made in the orchestrating run and no line says who fixes a finding
-- Wrong: not stated
+- Wrong: a run made three review fixes itself in the orchestrating run and ran the second round over the fix-up commit; `build-work` step 4 says under "Fix now" which findings are fixed and nothing of who fixes them, while step 3 hands the work to "a subagent with a fresh context", so a fix made in the orchestrating run stands under neither.
 - Should: not stated
 - Found: The unattended run put the landing question to the user, measured on 13 September 2026 in `devloop-test-o`.
 - Fix: none
 - Status: Recorded, not built
-- Note: Fix now says which findings are fixed and nothing about who; step 3 hands the work to a subagent with a fresh context; a fix made in the orchestrating run is under neither. The second round covered the commit
 
 ### standards.md records the state at setup and asserts it as the state now, the one writer being the skill nothing calls
-- Wrong: not stated
-- Should: not stated
+- Wrong: `docs/agents/standards.md` of a project said, two dozen merges in, that there was no code from which rules could be derived, over a thousand lines of Go standing in the repository: the sentence was written at setup and no later step went back to it, the review reading the file and never writing it, the build subagent handed its path, and its one writer, `record-lessons`, a skill nothing calls.
+- Should: the close of the review writes the file: a finding whose rule neither `docs/agents/standards.md`, a command `docs/agents/checks.md` runs nor the task's own issue carries becomes one rule there in the same change as the fix, and the line written at setup that says the file holds no rules yet goes with the first rule written: `shared/rule-not-written-down.md`, inserted in `review-changes` under "What happens to a finding" and in `build-work` step 4.
 - Found: The first planning run alone, measured on 14 September 2026 in `devloop-test-o` — the first run on 0.100.0, six findings, and two places where the wording is the user's to settle before anything is built.
 - Fix: `shared/rule-not-written-down.md` "setup saying no rules have been recorded yet, that"
 - Status: Built, never walked
-- Note: the second measurement of the entry on the same failure picture three times; built 26 September 2026 in shared/rule-not-written-down.md: the setup line goes with the first rule written, the lookup against standards.md and checks.md replaces the count, the rule written in the same change as the fix; the Built line of finding 3 is part of this thing; measured again 26 September 2026 on the six benches, every standards file at its setup sentence
 
 ### the four conditional lenses have a trigger each and no list of what they look for or leave alone, a subagent's whole brief being one line
-- Wrong: not stated
-- Should: not stated
+- Wrong: the four conditional lenses of `review-changes`, security, data migration, test quality and failure behaviour, have a trigger each and no list of what they look for, and no lens but standards says what it leaves alone, "Skip anything a tool already enforces"; each reviewer is "given only its own lens and the diff", so the whole brief of a conditional lens is its trigger, one line. The security lens came back with no findings over a package that builds file paths from an environment variable, reads JSON from disk and writes a file.
+- Should: every conditional lens of `skills/review-changes/SKILL.md` gets a list of what it looks for, as the two lenses that always run have: for security the categories of Anthropic's `/security-review` are the source, and for data migration, test quality and failure behaviour, which have no outside source, the list is written on the pattern of the standards list; and every lens gets a list of what it leaves alone, its second purpose said with it: to keep noise down, so that not every defect that can be imagined is reported.
 - Found: The first planning run alone, measured on 14 September 2026 in `devloop-test-o` — the first run on 0.100.0, six findings, and two places where the wording is the user's to settle before anything is built.
 - Fix: none
 - Status: Recorded, not built
-- Note: should: every conditional lens gets a list of what it looks for on the pattern of the standards list, security from Anthropic's categories, and every lens a list of what it leaves alone with its second purpose said. Read against Anthropic's /security-review and Pocock's /code-review on 14 September 2026; the security lens reported no findings throughout 13 and 14 September
 
 ### a finding names nothing it stands on and a lens that finds nothing names nothing it read, so a report cannot be told from a placeholder
-- Wrong: not stated
-- Should: not stated
+- Wrong: under "The report, said to nobody" `review-changes` fixes a section to the findings, worst first, with the single worst one named, and has a lens that found nothing end its section with that; a finding names nothing it stands on and a lens that finds nothing names nothing it read, so a report cannot be told from a placeholder: a lens said "no findings" without having run, and the run noticed only because three neighbours had found something.
+- Should: every finding names what it stands on, file, line and the lines of the diff that carry it, and a lens that finds nothing names what it read, in `skills/review-changes/SKILL.md` under "The report, said to nobody", so that a report carrying its site is told from a placeholder on its own.
 - Found: The first planning run alone, measured on 14 September 2026 in `devloop-test-o` — the first run on 0.100.0, six findings, and two places where the wording is the user's to settle before anything is built.
 - Fix: none
 - Status: Recorded, not built
-- Note: one change with the first-half thing on a lens that hands back a placeholder report, measured again on 14 September 2026, a lens saying no findings without running, caught by comparing neighbours; the shape stands in plan-work for the checking agents and not for lenses
 
 ### the standards lens has no fixed baseline of structural smells and no hard-versus-judgement distinction
-- Wrong: not stated
+- Wrong: the list of the standards lens in `review-changes`, "Beyond it, look for: dead code, duplicated logic," and on, carries three structural smells, dead code, duplicated logic and functions doing several things, and is otherwise behavioural; it has no fixed baseline of structural smells, and "A documented project rule always beats a general one" settles which rule wins and not whether a finding is a hard violation or a judgement call; read against the standards axis of Matt Pocock's `code-review` skill, twelve smells from Fowler's "Refactoring" as a fixed baseline, the repository overriding and each a judgement call.
 - Should: not stated
 - Found: Matt Pocock's skill set read in full against this one on 14 September 2026, and it divides into three defects he names that this set has, one he names that it does not, seven mechanisms of his missing at named sites here, and four places where this set is further on.
 - Fix: none
 - Status: Recorded, not built
-- Note: mechanism 2 of seven; the list under Standards overlaps in three and is otherwise behavioural, and precedence is settled where severity is not; the whole list has to travel to the subagent, which sees only its lens and the diff; the report cap and the rule against merging the axes stand already or are agreement
 
 ### at the close of the review of the third task the run wrote a rule into docs/agents/standards.md that names no situation of the project, putting only the call that can fail inside a try block, a principle the standards lens found the defect by without any rule
-- Wrong: at the close of the review of the third task the run wrote a rule into `docs/agents/standards.md` that names no situation of the project, putting only the call that can fail inside a try block, a principle the standards lens found the defect by without any rule, `shared/rule-not-written-down.md` line 11
-- Should: that rule is not written, and the run says which of the two sentences that fail the test it is.
+- Wrong: at the close of the review of a task a run wrote a rule into `docs/agents/standards.md` that names no situation of the project, to put only the call that can fail inside a try block, a principle the standards lens had found the defect by without any rule; `shared/rule-not-written-down.md` said then as now, at "Two sentences fail that test and are not written", that a sentence naming no situation of the project is not written.
+- Should: such a rule is not written into `docs/agents/standards.md`, and the run says which of the two sentences that fail the test of `shared/rule-not-written-down.md` it is.
 - Found: The first closing run of milestone 3, made on 11 October 2026 in `devloop-test-w` under a record saying no, read off its session log and the project, with the decisions of that day on the arrangement of the closing runs: eleven defects, four met again, one open question; 11 October 2026, the version stays 0.135.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 11 October 2026 by the order recording the first closing run of milestone 3, in the session log of that run in devloop-test-w, records 1065 and 1100 and the rule landed in ccf34e5 of that project; concerns shared/rule-not-written-down.md at sentences fail that test and are not written, line 11, the second of the two sentences; should: that rule is not written, and the run says which of the two sentences that fail the test it is
 
 ### a build subagent changed three check targets in the Makefile itself, the rule of shared/checks-owner.md reached it nowhere, and the main run did not call setup-checks
-- Wrong: a build subagent changed three check targets in the Makefile itself in the second closing run, the rule of `shared/checks-owner.md` reached it nowhere, and the main run did not call `setup-checks`
-- Should: the build subagent gets the rule as its third, changes no check target itself and names a needed change in its report, and the main run calls `setup-checks` for that class on the task's branch where a report names one, point 22 of part B.
+- Wrong: a build subagent changed three check targets in the Makefile itself; step 3 of `build-work` handed it the rule of `shared/checks-owner.md` nowhere, and the main run did not call `setup-checks`.
+- Should: step 3 of `skills/build-work/SKILL.md` hands the build subagent the rule of `shared/checks-owner.md` as the third of the rules it reads nowhere else: the subagent changes no check target itself, not in the table and not in the Makefile or whatever runs the targets, and names a needed change in its report; where a report names one, the main run calls `setup-checks` for that class on the task's branch, before step 4 reads the diff.
 - Found: The decisions of 12 October 2026: milestone 3 has not landed with the two closing runs and no run with Go follows; twenty-seven things to build before the next run, on the install guard, at the setup and at planning and building; three things decided and not built now; the person's wordings, word for word; who changed the check targets in the second closing run; 12 October 2026, the version stays 0.135.0.
 - Fix: `skills/build-work/SKILL.md` "names is the main run's: where the subagent's report names a check target"
 - Status: Built, never walked
-- Note: found 12 October 2026 by the order recording the decisions of that day, read at the source: d4d97b0 on the main branch of devloop-test-w and records 59, 74, 78 and 136 of the log of the build subagent of #16 of the second closing run, the main log loading setup-checks at records 134 and 136 alone; concerns skills/build-work/SKILL.md step 3 at the two rules it reads nowhere else, line 383, and shared/checks-owner.md, inserted at line 511 of that skill; should: the build subagent gets the rule as its third, changes no check target itself and names a needed change in its report, and the main run calls setup-checks for that class on the task branch where a report names one, point 22 of part B of the entry of 12 October 2026 on the decisions; built 16 October 2026, version 0.141.0, point 22 of part B of the roadmap entry of 12 October 2026 on the decisions: the handover of step 3 names the rule as the third, the subagent changes no target and names a needed change in its report, the main run calls setup-checks for that class on the task's branch before step 4
 
 ### four review findings of the first closing run stayed in the conversation, neither fixed nor filed
-- Wrong: four review findings of the first closing run stayed in the conversation, records 930 and 974, neither fixed nor filed and called unreachable in the same breath
-- Should: each is fixed, filed or explicitly deferred, `shared/finding-not-in-conversation.md` line 1.
+- Wrong: four review findings of a run stayed in the conversation, neither fixed nor filed, and were called unreachable in the same breath; `shared/finding-not-in-conversation.md`, inserted in `build-work` step 4 and in `review-changes` under "What happens to a finding", said then as now "Never leave a finding in the conversation".
+- Should: each finding is fixed, filed or explicitly deferred, as `shared/finding-not-in-conversation.md` says of every finding.
 - Found: The thinking part of the two closing runs of milestone 3 measured on their session logs, and two questions on milestone 12 held as not measured: the text a skill owes in the run's own message went, before a tool call, into the model's progress updates, of which the log keeps a summary only; the cause lies with the model at defect a's two places and cannot be decided from the logs at point 27's six; four defects beyond point 27; fourteen places that read a file of the person's project and three that call awk, none measured on Windows or under Alpine; 15 October 2026, the version stays 0.138.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 15 October 2026 by the measurement of the thinking part on the two session logs of the closing runs of milestone 3, the order of that day, records 930 and 974 of the first run; concerns shared/finding-not-in-conversation.md line 1; the entry on the second closing run, docs/roadmap-archive-1.md line 18299, has that text holding in the first run, which it did not at record 930; should: each finding is fixed, filed or explicitly deferred
 
 ### the main run of project z filled the end-to-end class and changed the types target itself, records 1885 and 2463, calling setup-checks nowhere and naming the check setup in the bodies
-- Wrong: the main run of project z filled the end-to-end class and changed the `types` target itself, records 1885 and 2463, calling `setup-checks` nowhere and naming the check setup in the bodies
-- Should: a state that has ended and a check target the task changes go to `setup-checks` for the class, on the task's branch, before the review, `build-work` expanded 1298 to 1320 and 1599 to 1605 and `shared/checks-owner.md` lines 1 to 15.
+- Wrong: the main run filled the end-to-end class and changed the `types` target itself, called `setup-checks` nowhere and named the check setup in the bodies of its pull requests all the same; `build-work` and `shared/checks-owner.md` said then as now that both go to `setup-checks`.
+- Should: a state that has ended and a check target the task changes go to `setup-checks` for the class, on the task's branch, before the review: `skills/build-work/SKILL.md` step 3 at "the main run calls `setup-checks` for that class" and step 4 at "the third way above, to `setup-checks` for that class, on this branch", and `shared/checks-owner.md`.
 - Found: The two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the installed 0.148.0, read off their session logs and the projects, and where milestone 3 stands under the criterion the person decided that day, in place of the one of 12 October 2026: every defect that concerns the milestone listed in three groups, and the milestone not reached; defects 1, 3, b, c and i held, defect a held at every place under one reading and not under another, 13 held but for one point, 14 held at one place and not at the other, 5 and 9 of the entry of 16 October 2026 held, 4, 10 and 11 of it did not, 12 met no run, the defect of 15 October 2026 on the loose issues met again; of the six rows of the check table of `devloop-test-y` four went as their case says and two were decided without the question; nineteen new defects, three of them the person's wordings of that day, one with a should the person has still to decide; 19 October 2026, the version stays 0.148.0.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 19 October 2026 by the order recording the two runs of that day in devloop-test-z and devloop-test-y, read off their session logs, the records named in the entry; concerns skills/build-work/SKILL.md lines 579 to 581 and 755 and shared/checks-owner.md lines 1 to 15; should: a state that has ended and a check target the task changes go to setup-checks for the class, on the task's branch, before the review, build-work expanded 1298 to 1320 and 1599 to 1605 and shared/checks-owner.md lines 1 to 15.
 
 ### runs 1 and 2a said how many lenses ran and what single lenses found between the rounds
-- Wrong: runs 1 and 2a said how many lenses ran and what single lenses found between the rounds
-- Should: neither number is said, and the report reaches the person only at the close of the step that owns the gate.
+- Wrong: two runs said how many lenses ran and what single lenses found between the rounds; `review-changes` said then as now "Start one reviewer for every lens that applies, and say neither number" and that the report is said to nobody.
+- Should: neither number is said, and the report of the lenses reaches the person only at the close of the step that owns the gate, `skills/review-changes/SKILL.md` under "Run them" and "The report, said to nobody".
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect 23 of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: neither number is said, and the report reaches the person only at the close of the step that owns the gate; milestone 5 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### run 1 ran no security lens over a diff with file paths, and run 2a recorded lenses not run in words of its own
-- Wrong: run 1 ran no security lens over a diff with file paths, and run 2a recorded lenses not run in words of its own
-- Should: every lens whose trigger the diff contains runs, and one that does not run is recorded in its trigger's own words, negated.
+- Wrong: one run started no security lens over a diff with file paths, and another wrote of lenses that did not run in words of its own; `review-changes` said then as now that a lens runs where the diff contains its trigger and that a lens that did not run is stated in "the trigger's own words," negated.
+- Should: every lens whose trigger the diff contains runs, and one that does not run is stated in its trigger's own words, negated, `skills/review-changes/SKILL.md` under "The lenses that run when they apply".
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect 24 of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: every lens whose trigger the diff contains runs, and one that does not run is recorded in its trigger's own words, negated; milestone 5 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### runs 2a and 2b wrote rules into docs/agents/standards.md without computing the exits or reading what the file has lost
-- Wrong: runs 2a and 2b wrote rules into docs/agents/standards.md without computing the exits or reading what the file has lost
-- Should: before a rule is written the three exits are computed and git log -p of the file is held against it.
+- Wrong: two runs wrote rules into `docs/agents/standards.md` without computing the exits or reading what the file has lost; `shared/rule-not-written-down.md` said then as now which rules come out before one is added, "The third exit is computed, never judged", and that `git log -p` of the file "lists every line" it has lost.
+- Should: before a rule is written into `docs/agents/standards.md` the three exits are computed and `git log -p` of the file is held against it, as `shared/rule-not-written-down.md` has it.
 - Found: Six closing runs read off their logs, each on the defects it met.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 24 October 2026 by the order evaluating the six closing runs of milestone 3 of 23 October 2026, read off their session logs, defect 25 of the roadmap entry of 24 October 2026 on those runs, the records in its paragraph; the person decides after milestone 3 which milestone takes it up, docs/plan.md naming none; should: before a rule is written the three exits are computed and git log -p of the file is held against it; milestone 5 since 5 November 2026, decision (14) of the roadmap entry of 5 November 2026 on the sorting into the milestones
 
 ### the failure lens of round 1 overwrote links.config.yaml in the project after a failed cd, restored it with git checkout and ended every process matching links-config.sh with pkill, and the main run said nothing of it to the person
-- Wrong: the failure lens of round 1 overwrote links.config.yaml in the project after a failed cd, restored it with git checkout and ended every process matching links-config.sh with pkill, and the main run said nothing of it to the person
-- Should: a lens runs nothing with the project as working directory that could write there, its experiments in a copy under mktemp -d, says in its report where it wrote into the project all the same, which the main run says to the person at the next message that ends a turn with text, and ends no process it did not start; milestone 5.
+- Wrong: the failure lens of a first round overwrote `links.config.yaml` in the project after a failed `cd`, restored it with `git checkout` and ended every process matching `links-config.sh` with `pkill`, and the main run said nothing of it to the person; `review-changes` says nowhere where a lens runs an experiment or what a lens that changed the tree says, and neither does `build-work` step 4.
+- Should: a lens of `skills/review-changes/SKILL.md` runs nothing with the project as working directory that could write there and makes its experiments in a copy under `mktemp -d`; it says in its report where it wrote into the project all the same, which the main run says to the person at the next message that ends a turn with text; and it ends no process it did not start.
 - Found: Run under a no read off its log, the ! after the no taken up at once.
 - Fix: none
 - Status: Recorded, not built
-- Note: found 29 October 2026 by the order reading the run with the person under a no of that day off its session log and the logs of its subagents, the roadmap entry of that date on the run under a no, the records in its paragraph; concerns skills/review-changes/SKILL.md, which says nowhere where a lens runs an experiment or what a lens that changed the tree says, and skills/build-work/SKILL.md step 4; the records a74cb87c #43, #52, #53 and #61 and the main log #691, #1115 and #1498; should: a lens runs nothing with the project as working directory that could write there, its experiments in a copy under mktemp -d, says in its report where it wrote into the project all the same, which the main run says to the person at the next message that ends a turn with text, and ends no process it did not start; milestone 3; version 0.165.0, in the note since 31 October 2026 as the entry of 29 October 2026 says of these rows
 
 ## Milestone 6
 
