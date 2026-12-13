@@ -737,13 +737,6 @@ which milestone it stands and what holds for a run on it stand in
 - Fix: none
 - Status: Recorded, not built
 
-### a fix standing in a workflow under .github/ could carry no state, the tool rejecting an evidence there as neither a shipped directory nor docs/
-- Wrong: `scripts/devloop-stock-take` rejected an evidence under `.github/` as neither a shipped directory nor docs/, so a fix standing in a workflow could carry no state and its defect kept reading as recorded while the file stood on disk; the self-test of the tool builds no workflow, so the rule that `.github/` is shipped has no case of its own there, read off the self-test.
-- Should: `scripts/devloop-stock-take` reads `.github/` as a shipped directory, so that a fix standing in a workflow is built and carries a state; reason: a workflow is a program the platform runs on every pull request, as a hook is one the harness runs on every tool call.
-- Found: The consistency audit before the handover, run on 30 September 2026 against `f4f4dc9`, the tree at 0.120.1, and its fourteen disagreements mended the same day, version 0.121.0.
-- Fix: `scripts/devloop-stock-take` "SHIPPED = ("skills", "shared", "output-styles", "hooks", "bin", "scripts","
-- Status: Built, never walked
-
 ### milestone 3 of the plan carries a measurement record, which the opening of the plan says it holds none of
 - Wrong: the section "### 3. Informed permission to install (build)" of `docs/plan.md` carries versions, dates, benches and what its runs walked, where the opening of that file says "This is the plan and not a measurement record".
 - Should: `docs/plan.md` holds no measurement record: the record that stands under "### 3. Informed permission to install (build)" stands in the entries of `docs/roadmap.md` and its archives that carry it already, the section keeps what it covers and what ends it, and the move passes over every line of the file that names a version or a date.
