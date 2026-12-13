@@ -1298,7 +1298,24 @@ says or a measurement in a session, keeps the block in the list. A finding in th
 code, the skills, the shared texts, the hooks, the programs or the workflow
 gets a block in every case; a finding in a document that the same branch
 corrects gets none, because such a block would read as not built where nothing
-is left to do. A milestone counts as reached only when no block in its section
+is left to do. A block stands under the milestone its subject touches that
+carries no line "Done on" in `docs/plan.md`, and where no such milestone
+touches it — a block on the tools devloop is developed with, the programs
+under `scripts/`, the workflow under `.github/` and the checks under "##
+Before you change anything, run this" and "## Before a handover, run these",
+or one whose subject only a later branch takes away, such as a sentence of
+`docs/plan.md` — under the first milestone under "## The milestones, in this
+order" there that carries none, because a gap in a check lets errors through
+into the texts of every milestone and is closed before the next line "Done
+on". The sections stand in the order the plan gives its milestones. A block
+keeps its title wherever it stands and however its text changes, since runs
+and other places name it by the title, and a block whose `Found` is the head
+of an entry keeps it. `Trigger`, `Bench` and `Cost` name how the defect could
+be walked. A run stands on a block only where the block's `Fix` lies under
+`hooks/`, `bin/`, `scripts/` or `.github/`, and leaves `docs/stock-take.tsv`
+with its block. That the case of a built defect cannot be forced, the mark
+section D of the header of `scripts/devloop-stock-take` gives, the person
+decides. A milestone counts as reached only when no block in its section
 is open or carries `not stated`, and no open block stands outside the section
 of a milestone not yet reached, which the tool holds where a branch adds the
 line "Done on" to a milestone of `docs/plan.md`. And the order that works on a
