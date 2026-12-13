@@ -816,6 +816,41 @@ their section.
 - Fix: none
 - Status: Recorded, not built
 
+### devloop's own repository is not set up with devloop, the hooks stay inert here
+- Wrong: devloop's own repository carries no `docs/agents/`, so every hook that leaves at `[ -d "docs/agents" ] || exit 0`, `hooks/pre-tool-use-branch-guard.sh` among them, does nothing while the plugin itself is worked on, and the guard on the main branch does not hold there; read off the repository.
+- Should: not stated
+- Found: devloop's own repository is not set up with devloop.
+- Fix: none
+- Status: Recorded, not built
+
+### the check over the installed copy was red by construction at the moment it was read
+- Wrong: the command in `docs/skill-conventions.md` that holds the installed copy against the working tree read the version out of the working tree's `.claude-plugin/plugin.json`, compared against the cache directory of exactly that version and stood among the checks before a handover; every change that lands raises that number, so the directory did not exist from the bump until the plugin was updated after the merge, and the check was red exactly when it was read, answering `No such file or directory` rather than a difference, measured three times in one day.
+- Should: the check over the installed copy in `docs/skill-conventions.md` stands where its answer can go either way, under "## Before you change anything, run this", at the start of the work, where it matters that nobody works against a stale installed copy, and it reads the version from the installed side, not from the working tree.
+- Found: The check over the installed copy could not be green where it stood, measured on 9 September 2026.
+- Fix: `docs/skill-conventions.md` "P=~/.claude/plugins/cache/jayjay-create/devloop/"
+- Status: Built, never walked
+
+### a fix standing in a workflow under .github/ could carry no state, the tool rejecting an evidence there as neither a shipped directory nor docs/
+- Wrong: `scripts/devloop-stock-take` rejected an evidence under `.github/` as neither a shipped directory nor docs/, so a fix standing in a workflow could carry no state and its defect kept reading as recorded while the file stood on disk; the self-test of the tool builds no workflow, so the rule that `.github/` is shipped has no case of its own there, read off the self-test.
+- Should: `scripts/devloop-stock-take` reads `.github/` as a shipped directory, so that a fix standing in a workflow is built and carries a state; reason: a workflow is a program the platform runs on every pull request, as a hook is one the harness runs on every tool call.
+- Found: The consistency audit before the handover, run on 30 September 2026 against `f4f4dc9`, the tree at 0.120.1, and its fourteen disagreements mended the same day, version 0.121.0.
+- Fix: `scripts/devloop-stock-take` "SHIPPED = ("skills", "shared", "output-styles", "hooks", "bin", "scripts","
+- Status: Built, never walked
+
+### milestone 3 of the plan carries a measurement record, which the opening of the plan says it holds none of
+- Wrong: the section "### 3. Informed permission to install (build)" of `docs/plan.md` carries versions, dates, benches and what its runs walked, where the opening of that file says "This is the plan and not a measurement record".
+- Should: `docs/plan.md` holds no measurement record: the record that stands under "### 3. Informed permission to install (build)" stands in the entries of `docs/roadmap.md` and its archives that carry it already, the section keeps what it covers and what ends it, and the move passes over every line of the file that names a version or a date.
+- Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
+- Fix: none
+- Status: Recorded, not built
+
+### the check for an either-or question does not find the labels question of setup-project
+- Wrong: the check `offers` of `scripts/devloop-handover-checks`, which holds that no sentence tells a run "to put a question as an either-or", finds its lines by five wordings, `Ask whether`, `offer to`, `Offer to`, `on a yes` and `offering the next`, and none by the shape of an either-or; it did not find question 5 of `setup-project`, "map onto the existing ones, or add ours alongside", an either-or in other words and a question the skill carries no more.
+- Should: the check `offers` of `scripts/devloop-handover-checks` finds an either-or by its shape, two answers joined by "or" after a word that asks, and prints that line.
+- Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
+- Fix: `skills/setup-project/SKILL.md` "5. **Where glossary and decision records live** — only if something"
+- Status: Built, never walked
+
 ## Milestone 13
 
 ### a rule in the run's own memory closes the arming route the skills allow
@@ -3150,232 +3185,6 @@ their section.
 - Status: Recorded, not built
 
 ## Milestone 15
-
-### devloop's own repository is not set up with devloop, the hooks stay inert here
-- Wrong: not stated
-- Should: not stated
-- Found: devloop's own repository is not set up with devloop.
-- Fix: none
-- Status: Recorded, not built
-
-### this entry claimed a sentence at Pin the target that was never written, a Built line written from the intent
-- Wrong: not stated
-- Should: not stated
-- Found: Three findings against the review step, measured on 9 September 2026 across two unattended runs.
-- Fix: none
-- Status: Recorded, not built
-- Note: read on 14 September 2026, git log -S over the file is empty. Corrected in the entry itself
-
-### rewriting the resumption sentence dropped the site out of the handover check that finds sites by wording
-- Wrong: not stated
-- Should: not stated
-- Found: An install command handed to the user without being backed, measured on 6 September 2026 in `devloop-test-o`.
-- Fix: `scripts/devloop-handover-checks` "'picks up as soon as\|picks up once\|picks up the moment\|carry on when"
-- Status: Built, never walked
-- Note: picks up once added to the pattern, and the rule written beside the check that a line vanishing from its output is read as a question
-
-### devloop-test-l stood as the standing bench for the stock-take after its pull request had merged
-- Wrong: not stated
-- Should: not stated
-- Found: Sixteen false statements in these two documents, and that was measured on 7 September 2026.
-- Fix: none
-- Status: Recorded, not built
-- Note: one of sixteen false statements measured 7 September 2026, corrected where it sat
-
-### devloop-test-l stood as the only bench with a platform gate after devloop-test-o had one
-- Wrong: not stated
-- Should: not stated
-- Found: Sixteen false statements in these two documents, and that was measured on 7 September 2026.
-- Fix: none
-- Status: Recorded, not built
-
-### environment.md was said to read nothing to run yet in every project when four of six carried a run command
-- Wrong: not stated
-- Should: not stated
-- Found: Sixteen false statements in these two documents, and that was measured on 7 September 2026.
-- Fix: none
-- Status: Recorded, not built
-
-### a paragraph opened with nothing has yet run against the three-case refusal and recorded two walked refusals nine lines down
-- Wrong: not stated
-- Should: not stated
-- Found: Sixteen false statements in these two documents, and that was measured on 7 September 2026.
-- Fix: none
-- Status: Recorded, not built
-
-### the base check, the stage-boundary questions and the control documents' writer stood as reasoned about only when all three had run
-- Wrong: not stated
-- Should: not stated
-- Found: Sixteen false statements in these two documents, and that was measured on 7 September 2026.
-- Fix: none
-- Status: Recorded, not built
-
-### a line reference into build-work drifts, by seventy-seven lines on 7 September and again by 9 September
-- Wrong: not stated
-- Should: not stated
-- Found: Sixteen false statements in these two documents, and that was measured on 7 September 2026.
-- Fix: none
-- Status: Recorded, not built
-- Note: corrected in the round of sixteen and wrong again two commits later, corrected again in the round of five
-
-### a skill was named as spawning parallel agents that has never been built
-- Wrong: not stated
-- Should: not stated
-- Found: Sixteen false statements in these two documents, and that was measured on 7 September 2026.
-- Fix: none
-- Status: Recorded, not built
-- Note: corrected in the round of sixteen, the entry does not name the corrected line
-
-### the check over the installed copy was red by construction at the moment it was read
-- Wrong: not stated
-- Should: not stated
-- Found: The check over the installed copy could not be green where it stood, measured on 9 September 2026.
-- Fix: `docs/skill-conventions.md` "P=~/.claude/plugins/cache/jayjay-create/devloop/"
-- Status: Built, never walked
-- Note: moved under Before you change anything, run this, reads the version from installed_plugins.json and diffs the skills and hooks trees. The three red runs at 0.95.0, 0.96.0 and 0.97.0 walked the old check, which is gone, and get no record
-
-### the entry's own count of what a repair touches was three files where the walkthrough found twelve
-- Wrong: not stated
-- Should: not stated
-- Found: Planning is fenced out of the unattended mode by one sentence, and three places already decide the other way, read on 11 September 2026.
-- Fix: none
-- Status: Recorded, not built
-
-### a build that lands part of a Should owes the entry a line saying which part in the same change, a label with two values cannot say this half
-- Wrong: not stated
-- Should: not stated
-- Found: A design question was put in the build stage, measured on 13 September 2026 in `devloop-test-o` on issue 51.
-- Fix: none
-- Status: Recorded, not built
-- Note: the rule stands nowhere but in this entry; the same shape from the other side is the first-half thing on the entry on the split with no criterion reading Recorded, not built after a later entry had built it
-
-### the case behind Works with nothing else installed, a second plugin's hooks running beside every test for a day unnoticed, has no dated entry in the roadmap
-- Wrong: not stated
-- Should: not stated
-- Found: The conventions read against their cases, on 19 September 2026.
-- Fix: not determined
-- Status: Undetermined
-- Note: it stands only in the convention's own text, and a reader checking the rewrite against its case later has that sentence and nothing else; the entry names no fix, so the evidence stays empty
-
-### the check on names in the roadmap prints every name under "Named, not built as skills" and can never be silent
-- Wrong: the command prints every backticked lower-case name in docs/roadmap.md that is not a directory under skills/, 129 lines on 23 September 2026, the twenty-two names under "Named, not built as skills" among them, so it can never be silent and the sentence above it is not what it checks
-- Should: subtract the names of that table as well, so that a line printed is a name the sentence forbids, and the section says that silence is green.
-- Found: The stock-take of what is built, closed on 23 September 2026.
-- Fix: `scripts/devloop-handover-checks` "for m in sorted(n) if len(m)>=6 and e(x,m)<=2]"
-- Status: Built, never walked
-- Note: finding of the stock-take, concerns docs/skill-conventions.md at | tr -d '`' | sort -u) <(ls skills/ | sort)
-
-### Run E is dated 19 September 2026 where its session log begins on 18 September
-- Wrong: not stated
-- Should: not stated
-- Found: The stock-take of what is built, closed on 23 September 2026.
-- Fix: `docs/skill-conventions.md` "**A run's date is copied from the session log of that run, not from memory.**"
-- Status: Recorded, not built
-- Note: finding of the stock-take, concerns docs/roadmap-archive-1.md at **Run E, 19 September 2026, plugin 0.105.0, against the regrouping.** The
-
-### the setup-checks measurement in devloop-test-o is dated 12 September 2026 where its log shows 13 September
-- Wrong: not stated
-- Should: not stated
-- Found: The stock-take of what is built, closed on 23 September 2026.
-- Fix: `docs/skill-conventions.md` "**A run's date is copied from the session log of that run, not from memory.**"
-- Status: Recorded, not built
-- Note: finding of the stock-take, concerns docs/roadmap-archive-1.md at measured on 12 September 2026 in `devloop-test-o` on issue 49.** `setup-checks`
-
-### a run keyed to a rejected thing is dropped from the output while its anchor still covers its line
-- Wrong: not stated
-- Should: not stated
-- Found: The stock-take of what is built, closed on 23 September 2026.
-- Fix: `scripts/devloop-stock-take` "rec.errors.append("the thing named %r is rejected (line %d), ""
-- Status: Built, never walked
-- Note: finding of the stock-take, concerns scripts/devloop-stock-take at if t is None:
-
-### a fix standing in a workflow under .github/ could carry no state, the tool rejecting an evidence there as neither a shipped directory nor docs/
-- Wrong: the tool reads `.github/` as shipped and the workflow's lines as the search set since 30 September 2026, version 0.121.0, and the defect of the merge gate reads walked.
-- Should: not stated
-- Found: The consistency audit before the handover, run on 30 September 2026 against `f4f4dc9`, the tree at 0.120.1, and its fourteen disagreements mended the same day, version 0.121.0.
-- Fix: `scripts/devloop-stock-take` "SHIPPED = ("skills", "shared", "output-styles", "hooks", "bin", "scripts","
-- Status: Built, never walked
-- Note: finding of 29 September 2026 on the merge gate, in the table until 30 September 2026; mended 30 September 2026, version 0.121.0: .github/ is a shipped directory, a workflow's outcomes are things of kind program outcome and its lines the search set, the header's A, D and E; the self-test builds no workflow, so the rule has no case of its own there; since 15 October 2026 output-styles/ stands among the shipped directories as well
-
-### the first asking of question 4 stood in devloop-test-p on 30 September 2026 in three entries, a thing name and two notes, where the logs place it in devloop-test-q on 29 September 2026
-- Wrong: the first asking of question 4 stood in the wrong bench on the wrong day in three entries, a thing name and two notes, mended in all seven.
-- Should: not stated
-- Found: The consistency audit before the handover, run on 30 September 2026 against `f4f4dc9`, the tree at 0.120.1, and its fourteen disagreements mended the same day, version 0.121.0.
-- Fix: none
-- Status: Recorded, not built
-- Note: finding of the audit of 30 September 2026, mended 30 September 2026, concerns the entries of 29 and 30 September 2026 above and two notes of this table at devloop-test-p; the session logs under ~/.claude/projects/ open at 20:33 UTC for p under 0.117.2 with the question skipped, 21:49 UTC for q under 0.118.0 with the three-tab form, 23:18 UTC for r under 0.119.0 with the two-tab form, all on 29 September 2026; seven places corrected
-
-### the tool's header, Registering a skill and Working on devloop itself said nothing of the workflow and the required check main has stood behind since 29 September 2026
-- Wrong: the header names the workflow and the required check since 30 September 2026, and the conventions and the README say the same under their headings.
-- Should: not stated
-- Found: The consistency audit before the handover, run on 30 September 2026 against `f4f4dc9`, the tree at 0.120.1, and its fourteen disagreements mended the same day, version 0.121.0.
-- Fix: `scripts/devloop-stock-take` "The tool runs with its self-test on every pull request into main, as two"
-- Status: Built, never walked
-- Note: finding of the audit of 30 September 2026, mended 30 September 2026, concerns scripts/devloop-stock-take at It runs where the table is used, docs/skill-conventions.md under Registering a skill, README.md under Working on devloop itself; the README says it there and nowhere else, the gate being a setting on this repository
-
-### the note of the widget defect said the question had been put once, before that build, where it has been put twice since
-- Wrong: the note says three times, once before and twice after, with the benches, and its evidence is this line, the table being where the mend stands.
-- Should: not stated
-- Found: The consistency audit before the handover, run on 30 September 2026 against `f4f4dc9`, the tree at 0.120.1, and its fourteen disagreements mended the same day, version 0.121.0.
-- Fix: none
-- Status: Recorded, not built
-- Note: finding of the audit of 30 September 2026, mended 30 September 2026, concerns docs/stock-take.tsv at the note of the widget defect; the mend stands in the table, so the evidence is this line
-
-### milestone 3 of the plan carries a measurement record, which the opening of the plan says it holds none of
-- Wrong: milestone 3 of `docs/plan.md`, not landed, carries versions, dates, benches and what its runs walked, where the opening of that file and the roadmap entry of 19 September 2026 say the plan holds no measurement record; what should hold is that the record stands in the roadmap entries that carry it already and milestone 3 keeps what it covers and what ends it, moved by an order of its own that passes over every line of the file naming a version or a date.
-- Should: not stated
-- Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
-- Fix: none
-- Status: Recorded, not built
-- Note: found 4 October 2026 by the consistency audit of that day, section 3.1 of its report; concerns docs/plan.md, its opening at This is the plan and not a measurement record, and milestone 3 at The two runs above ran on 30 September 2026, both attended and at both halves of both runs on a bench, against the roadmap entry of 19 September 2026 at the plan holds neither; the sentence on records rewritten in milestone 3 on 4 October 2026 is another such line; should: the record stands in the roadmap entries and milestone 3 keeps what it covers and what ends it, moved by an order of its own passing over every line of the plan naming a version or a date; grep -n 'not a measurement record' docs/roadmap.md docs/stock-take.tsv came back without a match
-
-### the conventions say three shared words carry real weight and define four
-- Wrong: `docs/skill-conventions.md` says three shared words carry real weight and defines four, the count left behind when the lens was added; what should hold is that the sentence counts four or counts nothing.
-- Should: not stated
-- Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
-- Fix: none
-- Status: Recorded, not built
-- Note: found 4 October 2026 by the consistency audit of that day, section 7.2 of its report; concerns docs/skill-conventions.md under Shared words are defined in one place at Three carry real weight here., over four definitions, a seam, a condition, a class and a lens; should: the sentence counts four or counts nothing; grep -n 'carry real weight' docs/roadmap.md docs/stock-take.tsv came back without a match
-
-### the check for an either-or question does not find the labels question of setup-project
-- Wrong: the check under "Before a handover, run these" that says it looks for a question put as an either-or does not find question 5 of `setup-project`, "map onto the existing ones, or add ours alongside"; what should hold is that the check finds an either-or by its shape, two answers joined by "or" after a word that asks, and prints that line.
-- Should: not stated
-- Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
-- Fix: `skills/setup-project/SKILL.md` "5. **Where glossary and decision records live** — only if something"
-- Status: Built, never walked
-- Note: found 4 October 2026 by the consistency audit of that day, section 5.8 of its report; concerns docs/skill-conventions.md under Before a handover, run these at put a question as an either-or and its command, which prints in setup-project only offer to create one and Offer to switch it on, against skills/setup-project/SKILL.md at Then ask: map onto the existing ones, or add ours alongside.; taken instead of a marking or a hook by the corrected docs/roadmap.md / Known gaps / no sentence of the set says that a question about how this workflow runs carries no recommendation, whatever the command behind it touches; should: the check finds an either-or by its shape and prints that line; searched across the lines of Known gaps for either-or|either or|map onto, finding I of 30 September 2026 alone; built 16 October 2026, version 0.140.0, point 9, the question and its example gone of part B of the roadmap entry of 12 October 2026, the roadmap entry of 16 October 2026
-
-### the head of the entry on the two October runs says all fifteen defects were read off the runs
-- Wrong: the head of the entry of 4 October 2026 on the two runs says its fifteen defects were read off them, where defects 13 and 14 were read off the files and the tool; what should hold is that the head says what the defects were read off, or counts only those the runs carry.
-- Should: not stated
-- Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
-- Fix: none
-- Status: Recorded, not built
-- Note: found 4 October 2026 by the consistency audit of that day, section 6.1 of its report; concerns the head of the entry of 4 October 2026 on the two runs at and fifteen defects read off them, against its defect 13, read off the tool and the files, and its defect 14, read off two files; should: the head says what the defects were read off, or counts only those the runs carry
-
-### status lines and record names of the entry on the two October runs drop the mark of the order's account
-- Wrong: the status lines and record names of the entry of 4 October 2026 on the two runs drop the mark its own rule asks for where they state what only the order's account carries, which stands after this entry's corrections in the status lines of defects 5 and 6 and in the names of both; what should hold is that they carry the mark, as the bodies and the notes do.
-- Should: not stated
-- Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
-- Fix: none
-- Status: Recorded, not built
-- Note: found 4 October 2026 by the consistency audit of that day, section 6.2 of its report; concerns the entry of 4 October 2026 on the two runs at What only the runs' own account carries stands here as this order's account, against the status lines of its defects 4, 5, 6 and 15, the head of its defect 2, and the names docs/roadmap.md / Known gaps / a gh call whose title is several unquoted words hangs waiting for input, and a hung command ends a run with nobody there and docs/roadmap.md / Known gaps / body-through-file names no place for the body file, and both runs wrote it inside .git/; the corrections of 4 October 2026 rewrote the head of 2 and the status lines of 4 and 15 with the mark; should: the status lines of 5 and 6 and their names carry the mark, as the bodies and the notes do
-
-### the defect on the cost list and the description was answered since 5 October 2026 while its evidence stood on the status line and the entry did not name it
-- Wrong: not stated
-- Should: not stated
-- Found: The consistency audit of 7 October 2026 before the handover, ordered on 6 October 2026, read against the entry beside it: the entry of 5 October 2026 with its eight addenda held against itself, its records and the code at `03c78af`, three statements of it corrected in place, five notes of the table corrected, four findings, and the five things the order settled, three built and two recorded; 7 October 2026, version 0.130.0.
-- Fix: none
-- Status: Recorded, not built
-- Note: finding of the consistency audit of 7 October 2026, the third; repaired 7 October 2026, version 0.130.0, by the addendum of that day; the evidence of that defect on setup-checks step 8 the same day
-
-### the finding of 23 September 2026 on the first route with nobody there was answered since 5 October 2026 while its evidence stood on the status line and the entry did not name it
-- Wrong: not stated
-- Should: not stated
-- Found: The consistency audit of 7 October 2026 before the handover, ordered on 6 October 2026, read against the entry beside it: the entry of 5 October 2026 with its eight addenda held against itself, its records and the code at `03c78af`, three statements of it corrected in place, five notes of the table corrected, four findings, and the five things the order settled, three built and two recorded; 7 October 2026, version 0.130.0.
-- Fix: none
-- Status: Recorded, not built
-- Note: finding of the consistency audit of 7 October 2026, the fourth; repaired 7 October 2026, version 0.130.0, by the addendum of that day; the evidence of that thing on With nobody there of setup-checks the same day
 
 ### whether milestone 3 landed with the two closing runs has more than one answer and the plan says both halves
 - Wrong: whether milestone 3 landed with the two closing runs is the person's to decide, and the plan says both halves.
