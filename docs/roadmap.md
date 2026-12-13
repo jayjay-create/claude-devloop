@@ -16572,13 +16572,13 @@ stops holding — the reason is the point, not the verdict.
   without a setup here, by the job `hooks on every system` of
   `.github/workflows/stock-take.yml` on every pull request into `main`, on
   four systems, every handler of `hooks/hooks.json` once and every self-test
-  under `bin/`; and `main` stands behind the required check `stock-take`,
-  while `scripts/devloop-version-guard`, which `.claude/settings.json` of
-  this repository runs after every Edit, Write, MultiEdit and Bash, holds one
-  version per branch. Reopen if a fault of a hook passes that job and shows
-  only in a repository set up with devloop, or a change reaches `main` past
-  the required check — a condition derived from the reason, the decision
-  naming none.
+  under `bin/`; and `main` stands behind five required checks, `stock-take`
+  and the four of that job, while `scripts/devloop-version-guard`, which
+  `.claude/settings.json` of this repository runs after every Edit, Write,
+  MultiEdit and Bash, holds one version per branch. Reopen if a fault of a
+  hook passes that job and shows only in a repository set up with devloop,
+  or a change reaches `main` past the required checks — a condition derived
+  from the reason, the decision naming none.
 
 ## Names that were rejected
 

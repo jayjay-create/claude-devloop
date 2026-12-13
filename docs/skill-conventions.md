@@ -1279,7 +1279,7 @@ A run's date is the day its session log opens, read in the log's own timezone
 and written out; a date set down from recollection, or from the paragraph the
 record was written under, is the neighbour's date and not the run's. Two dated
 measurements in `docs/roadmap-archive-1.md`, held against the logs of the runs
-they record, stood each on the wrong day: one run dated the day after its log
+they record, stand each on the wrong day: one run dated the day after its log
 begins, one the day before.
 
 **A defect is a block in `docs/defects.md`, the list of the open work.** Every
