@@ -1294,7 +1294,13 @@ person decided to leave unbuilt; one a run that counts has walked; and one with
 its `Fix` in the code that a case of a self-test or of a step run on every pull
 request into `main` brings about and that would turn red were its `Should` not
 to hold. A `Should` that asks more than such a case can show, a wording the run
-says or a measurement in a session, keeps the block in the list. A finding in the
+says or a measurement in a session, keeps the block in the list. A block whose
+`Fix` stands in this file under "## Before you change anything, run this" or
+under "## Before a handover, run these" is done once the text there says what
+its `Should` asks and, where the `Should` asks how a check behaves when it is
+run, only once an order has run the check so and its pull request shows that,
+because the tool counts such a place as built while no run can stand on the
+block and no case of a test reads the text. A finding in the
 code, the skills, the shared texts, the hooks, the programs or the workflow
 gets a block in every case; a finding in a document that the same branch
 corrects gets none, because such a block would read as not built where nothing

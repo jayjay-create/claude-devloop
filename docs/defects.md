@@ -737,20 +737,6 @@ which milestone it stands and what holds for a run on it stand in
 - Fix: none
 - Status: Recorded, not built
 
-### devloop's own repository is not set up with devloop, the hooks stay inert here
-- Wrong: devloop's own repository carries no `docs/agents/`, so every hook that leaves at `[ -d "docs/agents" ] || exit 0`, `hooks/pre-tool-use-branch-guard.sh` among them, does nothing while the plugin itself is worked on, and the guard on the main branch does not hold there; read off the repository.
-- Should: not stated
-- Found: devloop's own repository is not set up with devloop.
-- Fix: none
-- Status: Recorded, not built
-
-### the check over the installed copy was red by construction at the moment it was read
-- Wrong: the command in `docs/skill-conventions.md` that holds the installed copy against the working tree read the version out of the working tree's `.claude-plugin/plugin.json`, compared against the cache directory of exactly that version and stood among the checks before a handover; every change that lands raises that number, so the directory did not exist from the bump until the plugin was updated after the merge, and the check was red exactly when it was read, answering `No such file or directory` rather than a difference, measured three times in one day.
-- Should: the check over the installed copy in `docs/skill-conventions.md` stands where its answer can go either way, under "## Before you change anything, run this", at the start of the work, where it matters that nobody works against a stale installed copy, and it reads the version from the installed side, not from the working tree.
-- Found: The check over the installed copy could not be green where it stood, measured on 9 September 2026.
-- Fix: `docs/skill-conventions.md` "P=~/.claude/plugins/cache/jayjay-create/devloop/"
-- Status: Built, never walked
-
 ### a fix standing in a workflow under .github/ could carry no state, the tool rejecting an evidence there as neither a shipped directory nor docs/
 - Wrong: `scripts/devloop-stock-take` rejected an evidence under `.github/` as neither a shipped directory nor docs/, so a fix standing in a workflow could carry no state and its defect kept reading as recorded while the file stood on disk; the self-test of the tool builds no workflow, so the rule that `.github/` is shipped has no case of its own there, read off the self-test.
 - Should: `scripts/devloop-stock-take` reads `.github/` as a shipped directory, so that a fix standing in a workflow is built and carries a state; reason: a workflow is a program the platform runs on every pull request, as a hook is one the harness runs on every tool call.
@@ -764,20 +750,6 @@ which milestone it stands and what holds for a run on it stand in
 - Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
 - Fix: none
 - Status: Recorded, not built
-
-### the check for an either-or question does not find the labels question of setup-project
-- Wrong: the check `offers` of `scripts/devloop-handover-checks`, which holds that no sentence tells a run "to put a question as an either-or", finds its lines by five wordings, `Ask whether`, `offer to`, `Offer to`, `on a yes` and `offering the next`, and none by the shape of an either-or; it did not find question 5 of `setup-project`, "map onto the existing ones, or add ours alongside", an either-or in other words and a question the skill carries no more.
-- Should: the check `offers` of `scripts/devloop-handover-checks` finds an either-or by its shape, two answers joined by "or" after a word that asks, and prints that line.
-- Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
-- Fix: `skills/setup-project/SKILL.md` "5. **Where glossary and decision records live** — only if something"
-- Status: Built, never walked
-
-### the session of the audit of 18 October 2026 ran an output style older than the installed copy while the check before any change printed nothing
-- Wrong: a session carried under the heading "# Output Style: devloop:devloop" the text of `output-styles/devloop.md` of an older cached copy while a later version was installed and equal to the working tree, and the command under "## Before you change anything, run this" in `docs/skill-conventions.md` printed nothing; the section said there that silence means what runs in this session is what is about to change, and when Claude Code read that style was not measured. That Claude Code reads a plugin's style files at start out of the installed copy the section says today as well.
-- Should: `docs/skill-conventions.md` says under "## Before you change anything, run this" what the silence of the check shows and what it does not, and what happens before a run so that the session carries the installed copy, what is measured with its date and the rest as not measured.
-- Found: The consistency audit of 18 October 2026 before the handover, read against the eleven entries since the catch-up of 14 October 2026 and the code at `786b71f`: thirty-three disagreements, nineteen mended — nine in the documents, three dated entries' line numbers corrected in place and seven said right here — three rows of the table brought to the tool's rule and eleven recorded; the two points of the order answered; 18 October 2026, the version stays 0.147.0.
-- Fix: `docs/skill-conventions.md` "**So the session's own style is read too, before a skill is exercised.** The"
-- Status: Built, never walked
 
 ### the self-test of scripts/devloop-run-workflow reads two of the three runner variables and never produces the shell that could not be started
 - Wrong: the self-test of `scripts/devloop-run-workflow` reads two of the three variables the program sets for a step: its case "the workflow's env and the step's env reach the step, with RUNNER_OS and GITHUB_WORKSPACE" reads `RUNNER_OS` and `GITHUB_WORKSPACE` and not `RUNNER_TEMP`; and no case produced "the shell could not be started", an outcome the program prints; read off the code.
