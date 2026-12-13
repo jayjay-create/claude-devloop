@@ -1935,13 +1935,16 @@ The rules of this file carry their own reasons.
 ### When this repository is the workflow
 
 - **A lesson about something missing or known to be broken goes into
-  `docs/defects.md` as a block, under its milestone or under "Without a
-  milestone", in the block's form.** The defects of devloop stand in one file
-  the stock-take tool reads, and a lesson written into `docs/roadmap.md` would
-  stand where the tool no longer looks. Case: the roadmap had three tasks at
-  once, the list of the defects, the log of the runs and the place of the
-  reasons, and the defects left it for a file of their own, entry "The defects
-  move to docs/defects.md, read by the stock-take tool.".
+  `docs/defects.md` as a block, in the block's form, under the milestone its
+  subject touches that carries no line "Done on" in `docs/plan.md`, or where
+  no such milestone touches it under the first milestone of the plan's order
+  that carries none.** The defects of devloop stand in one file the stock-take
+  tool reads, and a gap in a check lets errors through into the texts of every
+  milestone, so it is closed before the next line "Done on". Case: a block on
+  a gap in the checks, the handover checks reading each skill's `SKILL.md`
+  alone, stood under the last milestone of the plan, so that every milestone
+  before it would have got its line "Done on" with the gap open, pull request
+  #294.
 
 ## `shared/arming-command.md`
 

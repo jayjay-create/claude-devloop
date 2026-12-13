@@ -1279,7 +1279,7 @@ A run's date is the day its session log opens, read in the log's own timezone
 and written out; a date set down from recollection, or from the paragraph the
 record was written under, is the neighbour's date and not the run's. Two dated
 measurements in `docs/roadmap-archive-1.md`, held against the logs of the runs
-they record, stood each on the wrong day: one run dated the day after its log
+they record, stand each on the wrong day: one run dated the day after its log
 begins, one the day before.
 
 **A defect is a block in `docs/defects.md`, the list of the open work.** Every
@@ -1294,11 +1294,34 @@ person decided to leave unbuilt; one a run that counts has walked; and one with
 its `Fix` in the code that a case of a self-test or of a step run on every pull
 request into `main` brings about and that would turn red were its `Should` not
 to hold. A `Should` that asks more than such a case can show, a wording the run
-says or a measurement in a session, keeps the block in the list. A finding in the
+says or a measurement in a session, keeps the block in the list. A block whose
+`Fix` stands in this file under "## Before you change anything, run this" or
+under "## Before a handover, run these" is done once the text there says what
+its `Should` asks and, where the `Should` asks how a check behaves when it is
+run, only once an order has run the check so and its pull request shows that,
+because the tool counts such a place as built while no run can stand on the
+block and no case of a test reads the text. A finding in the
 code, the skills, the shared texts, the hooks, the programs or the workflow
 gets a block in every case; a finding in a document that the same branch
 corrects gets none, because such a block would read as not built where nothing
-is left to do. A milestone counts as reached only when no block in its section
+is left to do. A block stands under the milestone its subject touches that
+carries no line "Done on" in `docs/plan.md`, and where no such milestone
+touches it — a block on the tools devloop is developed with, the programs
+under `scripts/`, the workflow under `.github/` and the checks under "##
+Before you change anything, run this" and "## Before a handover, run these",
+or one whose subject only a later branch takes away, such as a sentence of
+`docs/plan.md` — under the first milestone under "## The milestones, in this
+order" there that carries none, because a gap in a check lets errors through
+into the texts of every milestone and is closed before the next line "Done
+on". The sections stand in the order the plan gives its milestones. A block
+keeps its title wherever it stands and however its text changes, since runs
+and other places name it by the title, and a block whose `Found` is the head
+of an entry keeps it. `Trigger`, `Bench` and `Cost` name how the defect could
+be walked. A run stands on a block only where the block's `Fix` lies under
+`hooks/`, `bin/`, `scripts/` or `.github/`, and leaves `docs/stock-take.tsv`
+with its block. That the case of a built defect cannot be forced, the mark
+section D of the header of `scripts/devloop-stock-take` gives, the person
+decides. A milestone counts as reached only when no block in its section
 is open or carries `not stated`, and no open block stands outside the section
 of a milestone not yet reached, which the tool holds where a branch adds the
 line "Done on" to a milestone of `docs/plan.md`. And the order that works on a

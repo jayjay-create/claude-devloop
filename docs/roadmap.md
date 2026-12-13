@@ -16562,6 +16562,23 @@ stops holding — the reason is the point, not the verdict.
   it continues at, as "Picking up an interrupted plan" in `plan-work` holds,
   and since the settled answers are posted after every round, only a session
   that ends inside the first round leaves the issue empty.
+- **Setting up devloop's own repository with devloop.** `setup-project` run
+  here would write the five files under `docs/agents/`, and the hooks that
+  leave where that directory is missing, the guard on the main branch among
+  them, would act on the work on the plugin itself. Rejected because this
+  repository is a plugin and no product: the five files are written for a
+  product, and no program under `scripts/` and no step of the workflow reads
+  them; the hooks could then hold up the work on devloop itself; they are run
+  without a setup here, by the job `hooks on every system` of
+  `.github/workflows/stock-take.yml` on every pull request into `main`, on
+  four systems, every handler of `hooks/hooks.json` once and every self-test
+  under `bin/`; and `main` stands behind five required checks, `stock-take`
+  and the four of that job, while `scripts/devloop-version-guard`, which
+  `.claude/settings.json` of this repository runs after every Edit, Write,
+  MultiEdit and Bash, holds one version per branch. Reopen if a fault of a
+  hook passes that job and shows only in a repository set up with devloop,
+  or a change reaches `main` past the required checks — a condition derived
+  from the reason, the decision naming none.
 
 ## Names that were rejected
 
