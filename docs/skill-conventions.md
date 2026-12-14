@@ -3889,11 +3889,12 @@ outside the repository; the branch is deleted after the run, and the file
 stands in no commit of main. What the run measured enters the repository
 through the order it was made for, as a run with its number. A pull request
 would run all five checks `main` requires where the run under Windows alone
-measures, and would leave a closed pull request behind; the measurement for
-part 3a of order (5) of milestone 12 ran on a branch of its own, runs
-45784957955 and 45787008409. It is a rule for whoever writes an order and
-nothing a program runs, and so has a section of its own, outside the heading
-"Before a handover, run these".
+measures, and would leave a closed pull request behind; the measurement of
+what the installers answer under windows-latest, made for the order by which
+the install guard reads a folder of Windows in whatever form it is written,
+ran on a branch of its own, runs 45784957955 and 45787008409. It is a rule
+for whoever writes an order and nothing a program runs, and so has a section
+of its own, outside the heading "Before a handover, run these".
 
 ## Before a push, the branch is audited
 

@@ -298,14 +298,14 @@ which milestone it stands and what holds for a run on it stand in
 
 ### run 2 read the folders for browsers only around the npm install and only ~/.cache/puppeteer, none around brew install htmlq
 - Wrong: a run read the folders for browsers only around the npm install and only ~/.cache/puppeteer, none around brew install htmlq
-- Should: before and after every install the run reads the three folders named for this system and the one a vendor's setting names, and the report names what came into them.
+- Should: where the install guard lets an install through under a yes, it holds what stands in the three folders named for this system and the one a vendor's setting names, the fact hook reads them after the install and tells the run what came into them, and the report names it.
 - Found: Three closing runs of the pass read off their logs, each on what it met.
 - Fix: none
 - Status: Recorded, not built
 
 ### run 2 ran brew install htmlq on main before cutting the task's branch, so the fact hook wrote no line and the run wrote it through the program, and the pull request says the hook wrote it
 - Wrong: a run ran brew install htmlq on main before cutting the task's branch, so the fact hook wrote no line and the run wrote it through the program, and the pull request says the hook wrote it
-- Should: an install of a task runs on the task's branch, after the cut, so that the hook writes the line, and the report says who wrote it.
+- Should: an install of a task runs on the task's branch, after the cut, so that the hook writes the line, the main run installs nothing for a task itself, and the report says who wrote it.
 - Found: Three closing runs of the pass read off their logs, each on what it met.
 - Fix: none
 - Status: Recorded, not built
@@ -409,7 +409,7 @@ which milestone it stands and what holds for a run on it stand in
 - Status: Built, never walked
 
 ### every command guard matches the tool Bash alone, while on Windows with Git Bash the PowerShell tool is on by default for claude.ai accounts and takes the shell commands
-- Wrong: `hooks/hooks.json` registers every command guard under `PreToolUse` with the matcher `Bash` alone, and the install guard under `PermissionDenied` the same; the vendor's tools reference says under "PowerShell tool" that on "Windows with Git Bash installed: the tool is on by default for claude.ai and Console accounts" and that "when the tool is enabled, Claude treats PowerShell as the primary shell", and the hooks reference under the PowerShell input of PreToolUse that "a hook that matches only `Bash` never fires there"; so on Windows with Git Bash under a claude.ai account the install guard, the branch guard, the merge guard, the identity guard, the mark guard and the table guard see none of the shell commands the model runs, and `docs/plan.md` names the guard for PowerShell under milestone 12 for Windows without Git Bash alone
+- Wrong: `hooks/hooks.json` registers every command guard under `PreToolUse` with the matcher `Bash` alone, and the install guard under `PermissionDenied` the same; the vendor's tools reference says under "PowerShell tool" that on "Windows with Git Bash installed: the tool is on by default for claude.ai and Console accounts" and that "when the tool is enabled, Claude treats PowerShell as the primary shell", and the hooks reference under the PowerShell input of PreToolUse that "a hook that matches only `Bash` never fires there"; so on Windows with Git Bash under a claude.ai account the install guard, the branch guard, the merge guard, the identity guard, the mark guard and the table guard see none of the shell commands the model runs, and `docs/plan.md` named the guard for PowerShell under milestone 12 for Windows without Git Bash alone
 - Should: every shell command the model runs on Windows with Git Bash passes the command guards as a Bash command does on macOS, and what they read of it is measured in this milestone on Windows with Git Bash under a claude.ai account; Windows without Git Bash does not count.
 - Found: Blocks on systems and surfaces held to the code, eight Shoulds filled.
 - Fix: `hooks/hooks.json` ""matcher": "PowerShell","
@@ -438,7 +438,7 @@ which milestone it stands and what holds for a run on it stand in
 
 ### README.md says nothing of where devloop runs, where it runs where Claude Code runs on the person's own computer and not in cloud sessions
 - Wrong: `README.md` says nothing of the surfaces devloop runs on and nothing of cloud sessions, `grep -n -i -E 'cloud|desktop|vs code|terminal' README.md` finding the terminal in the install steps alone at `c5a773c`, while a cloud session, including one in the browser at claude.ai/code, does not load the plugins in the local settings and does not read `~/.claude/settings.json`, where the rule for the classifier of auto mode stands, `bin/devloop-auto-mode-rule` at "the settings file of the user: ~/.claude/settings.json", read at the vendor's pages on plugins and on hooks
-- Should: `README.md` says that devloop runs where Claude Code runs on the person's own computer, in the terminal, in the extension for VS Code and in the desktop app, and not in cloud sessions, in a wording the person approves before the build.
+- Should: `README.md` says where devloop runs: where Claude Code runs on the person's own computer, in the terminal, in the extension for VS Code and in the desktop app, and in cloud sessions once milestone 12 covers them, in a wording the person approves before the build.
 - Found: Install blocks held to the code, systems and surfaces decided.
 - Fix: none
 - Status: Recorded, not built
@@ -681,13 +681,6 @@ which milestone it stands and what holds for a run on it stand in
 - Fix: none
 - Status: Recorded, not built
 
-### the head of scripts/devloop-run-workflow says of OSTYPE in the second run more than holds, the self-test of bin/devloop-bounded red under Linux with no condition and no branch brought to run
-- Wrong: the head of `scripts/devloop-run-workflow`, under "The second run", says that with OSTYPE reading msys under Linux the self-test of `bin/devloop-bounded` "would be red by construction", where the decision in `docs/plan.md` under milestone 12 on the case left out and OSTYPE names the condition, that nobody reaps an orphaned process, as the comment of `bin/devloop-bounded` above its case "does not end, all of it ended on the SIGTERM" does; and it says that OSTYPE "would bring no branch to run", where the last case of the self-test of `bin/devloop-surface` reads windows off OSTYPE, so that OSTYPE reading msys would run that case in its form for Windows, as the decision in the plan says.
-- Should: the head of `scripts/devloop-run-workflow` says of OSTYPE in the second run what the decision in `docs/plan.md` says: red by construction under Linux where nobody reaps an orphaned process, no branch of a program brought to run, and of the self-tests the one case left out.
-- Found: The self-tests run again as Git Bash, and the job has thirty minutes
-- Fix: none
-- Status: Recorded, not built
-
 ### the install guard holds scoop for a system package manager and blocks scoop install under every answer, where scoop installs without administrator rights into a folder of its own
 - Wrong: `hooks/pre-tool-use-install-guard.sh` reads scoop among the system package managers, its line 622 at `63a7884`, `scoop) case "$V1" in install|update|add|use|tap) item "sys:$NAME" "" ;; esac ;;`, and blocks such an install under every answer with the cause of its line 1288, "a system package manager: each package decides where it lands, and it needs root, so it stays the user's under every answer". Shown on macOS at `63a7884` behind a stand-in for uname that answers MINGW64_NT-10.0-26100, under a record that says yes: `scoop install example-tool` ended with 2 and "where it lands cannot be read here; scoop (a system package manager: each package decides where it lands, and it needs root, so it stays the user's under every answer)". The block of the system package managers rests on their owning no directory of their own and needing root. Neither holds for scoop, read raw at v0.6.0 of ScoopInstaller/Scoop. `README.md` says that scoop "Eliminates [User Account Control]" prompts, its line 38, has it installed "from a regular (non-admin) PowerShell terminal", line 58, "to its default location", `C:\Users\<YOUR USERNAME>\scoop`, lines 67 to 69, and writes `sudo scoop install 7zip git openssh --global` for a global install, line 49. `lib/core.ps1` forms the folder at its line 1375, `$scoopdir = $env:SCOOP, (get_config ROOT_PATH), "$PSScriptRoot\..\..\..\..", "$([System.Environment]::GetFolderPath('UserProfile'))\scoop" | Where-Object { $_ } | Select-Object -First 1 | Get-AbsolutePath`, four members of which the third, the folder four levels above the script itself, is never empty, so that with neither the variable nor the setting the folder is the one scoop itself stands in; `basedir` and `shimdir`, lines 366 and 368, put the programs into `shims` under it; `$globaldir`, line 1378, is `scoop` under the folder of the common application data; and `libexec/scoop-install.ps1` ends a global install without administrator rights, lines 62 to 64, "ERROR: you need admin rights to install global apps", `--global` and `-g` read at its lines 46 and 49
 - Should: the install guard treats scoop as it treats Homebrew: it reads where scoop installs on this machine, in the order scoop itself takes, `~/scoop` stands among the places a yes opens and the refresh of `setup-project` adds the place, and `scoop install` with `--global` or `-g` stays blocked under every answer; whether the guard asks scoop itself or reads the variable and the setting is decided by the order that builds this block, by a measurement of the time under Windows, scoop starting PowerShell at every call from Git Bash.
@@ -758,13 +751,6 @@ which milestone it stands and what holds for a run on it stand in
 - Fix: none
 - Status: Recorded, not built
 
-### docs/plan.md names a line of two files outside the repository under milestone 12, where its head lets it name a line of an archive alone
-- Wrong: `docs/plan.md` under "### 12. Every operating system, every surface (build)", in the sentence that opens "Reason: a number comes back on macOS only once the counter has run through 99999 numbers", names `bsd/sys/proc_internal.h` "line 767 of xnu-12377.121.6" and `include/linux/threads.h` "line 28 at v7.0.14", where its head says "A reference below names a file and a section, never a line" and takes out a line of an archive of the roadmap alone, which `scripts/devloop-handover-checks` holds under `plan-lines`; run with `--all` the program is red on the two lines, and so is a branch that changes their paragraph. What stands at the two lines of the two files was not read, the sentence itself giving the two values, 99999 and 32768.
-- Should: the sentence of `docs/plan.md` under "### 12. Every operating system, every surface (build)" that names `bsd/sys/proc_internal.h` and `include/linux/threads.h` names each of the two files at its version and what it defines there, and no line.
-- Found: The checks before a handover hold the references between the documents
-- Fix: none
-- Status: Recorded, not built
-
 ### no program holds that a branch was audited before its push or a milestone's area before its line Done on
 - Wrong: `docs/skill-conventions.md` under "Before a push, the branch is audited" asks for the audit, before its push, of a branch of an order that changes behaviour or rewrites blocks of `docs/defects.md` or paragraphs of `docs/plan.md` in numbers, in a session of Claude Code that did not build it, and for an audit of what a milestone covers before its line "Done on"; no program reads whether either stood, neither `scripts/devloop-handover-checks` nor `scripts/devloop-stock-take` nor a step of the workflow, so that an order written without the audit, or a line "Done on" added without it, passes every check. What an audit leaves on the branch for a program to read, that section does not say.
 - Should: a program that runs on every pull request is red where a branch of which `docs/skill-conventions.md` asks an audit under "## Before a push, the branch is audited", and that is not itself an audit, was pushed without its audit, and where a branch adds a line "Done on" to a milestone of `docs/plan.md` without the audit of what the milestone covers
@@ -783,6 +769,13 @@ which milestone it stands and what holds for a run on it stand in
 - Wrong: `scripts/devloop-stock-take` counts a string inside a dict that a message picks its ending from as a fragment, "matched inside a message" (the docstring of `message_templates`), so that a case that reads the ending under one head asserts it under every head; four of the five endings of `check_forced`, "the file cannot be read", "longer than 80 characters", "shorter than 20 characters and not a whole line" and "carries leading or trailing whitespace", carry the wording of the reasons of an anchor of a line of the table, and the count takes them as asserted whether or not a case reads them under "cannot be forced: ". Read off the code.
 - Should: `scripts/devloop-stock-take` counts the ending of a message as asserted only where a case reads it with the head of that message, so that an ending that stands under several heads is asserted for each head on its own.
 - Found: #295
+- Fix: none
+- Status: Recorded, not built
+
+### the cases of the job hooks on every system read of a hook's message the exit, the place, the command line and the word typed after the command, and not the request to say here once the command is through
+- Wrong: the step of the job hooks on every system in `.github/workflows/stock-take.yml` that runs the merge guard, the identity guard, the install guard and the Stop hook on the path on which each hands a command over reads of a message the exit, the words on the place, the command line and the word typed after the command; the request to say here once the command is through and their word as what releases, which the four messages carry, no case reads, read off the text.
+- Should: a case of the step of the job hooks on every system in `.github/workflows/stock-take.yml` that runs the four hooks that hand a command over holds each message whole on all four systems: beside the exit, the place, the command line and the word typed after the command, the request to say here once the command is through and their word as what releases.
+- Found: #296
 - Fix: none
 - Status: Recorded, not built
 
