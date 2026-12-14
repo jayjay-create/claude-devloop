@@ -1339,6 +1339,7 @@ A new block is written by these rules:
 
 1. `Should` says what must hold, in the present tense and in full, and names
    the file it speaks of; the name of a skill alone stands for its `SKILL.md`.
+   A place without a commit it names by its text, as the `Wrong` does.
    It leaves out every date, "since" and "until then" as a time, an earlier
    form or an earlier wording, the name of an entry of the roadmap, the number
    or the letter of a decision, a run, a project, the number of a record, a
@@ -1350,9 +1351,10 @@ A new block is written by these rules:
 2. An approved wording the `Should` names by the place where
    `docs/rationale.md` holds it, in the form: in the wording
    `docs/rationale.md` holds under "## `<file>`", and, where the section of
-   the file has several points, "### <heading of the point>" with it. Where
-   `docs/rationale.md` does not hold the wording, the `Should` carries it word
-   for word, without the day it was approved. A `Should` is a text to Claude,
+   the file carries headings of the third level, the "### <heading>" the
+   wording stands under with it. Where `docs/rationale.md` does not hold the
+   wording, the `Should` carries it word for word, without the day it was
+   approved. A `Should` is a text to Claude,
    and its own wording is not approved.
 3. `Wrong` says what goes wrong, as a case at an exact place: in the past
    tense where the text says something else today, in the present tense where
