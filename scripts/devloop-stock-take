@@ -232,8 +232,16 @@ Three record types.
   record of it.
   A run that names neither a thing nor a defect is rejected, and a run on
   a rejected thing or block is rejected with it. A run on anything that is
-  not built - Undetermined, Recorded, not built, or a defect Closed - is a
-  broken record, because what is not built cannot be walked.
+  not built - Undetermined or Recorded, not built - is a broken record,
+  because what is not built cannot be walked. A run on a block whose Fix
+  is built and does not lie under hooks/, bin/, scripts/ or .github/ - a
+  Fix under skills/, shared/ or output-styles/, or under one of the two
+  check headings of docs/skill-conventions.md - is a broken record too:
+  no run stands on such a block. The run of a text stands on the thing
+  that stands on the line of the Fix, one of the lines section D gives
+  that thing; under a check heading no thing stands, since no line of
+  docs/ is one, and a block whose Fix lies there is done as
+  docs/skill-conventions.md says.
   A run's commit resolves in this repository and is an ancestor of
   origin/main, because a commit that stands on a branch alone is gone
   after a squash merge; without origin/main it cannot be checked, and the
@@ -323,7 +331,7 @@ anything else in the note by "; ", and any other opening is rejected:
 D. HOW STATES ARE COMPUTED
 
 For a thing off its evidence; for a defect off the Fix of its block, which
-is its evidence, and off the closing its Status carries.
+is its evidence.
 
 - Undetermined: the evidence is empty, or a defect's Fix is "not
   determined".
@@ -346,56 +354,43 @@ is its evidence, and off the closing its Status carries.
   nearest heading of the second level above it, and never claimed.
   Evidence anywhere else carries no state, and the record or the block is
   rejected.
-- Walked: built, and at least one of its runs counts.
+- Walked: built, and at least one of its runs counts. A block the tool
+  computes Walked is a broken record whatever its Status says: it is done,
+  and it leaves the list with its runs (section F).
 - Built, never walked: built, and no run counts. The runs that do not count
   are listed under RUNS THAT DO NOT COUNT, each with the reason.
-- Closed: the Status of a defect's block carries a closing, and the tool
-  has confirmed its proof on this run. A closing stands whole on one line
-  in one of these forms, FILE a path from the repository root and TEXT
-  without a double quote:
-    Closed, lapsed: `FILE` no longer carries "TEXT", removed at `COMMIT`.
-    Closed, lapsed: `FILE` no longer carries "TEXT".
-    Closed, corrected in the document: `FILE` carries "TEXT".
-    Closed, left on purpose: decided in `FILE` at "TEXT".
-  Lapsed: what the defect describes is gone or works otherwise, and its
-  should has no object. The proof is a text of 20 to 80 characters with no
-  whitespace at either end that stood in the file and stands there no
-  more: the tool reads that the file is there and does not carry it, that
-  the file carried it at some commit of this history, and, where a commit
-  is named, that it resolves, that the file at that commit does not carry
-  the text and that the file at its first parent does.
-  Corrected in the document: the wrong sentence itself was the defect and
-  has been put right where it stood. The proof is the corrected sentence,
-  read as an anchor found exactly once.
-  Left on purpose: the repository says, with a reason, that it is not
-  built. The proof is the line that decides it, read as an anchor found
-  exactly once.
-  Where the file of a proof is docs/roadmap.md, an archive of it or
-  docs/defects.md, the lines that carry a closing form quoting the same
-  text are left out of the count, because a Status quotes its own proof. A
-  path that leads out of the repository reads as no file. A Status that
-  opens with Closed and carries none of the forms, or a proof the tool
-  cannot confirm, rejects the block with what failed, and the defect is
-  not closed. A closed defect is Closed whatever its Fix says, is listed
-  under CLOSED DEFECTS and in no list of open ones, and cannot be walked:
-  a run on it is a broken record.
 - Built, never walked, cannot be forced: no further state but a mark on a
   defect that is Built, never walked, for a case nobody can bring about.
-  The Status carries it whole on one line:
+  The Status carries it whole on one line, FILE a path from the repository
+  root and TEXT without a double quote:
     Built, never walked, cannot be forced: decided in `FILE` at "TEXT".
-  FILE and TEXT name the line that decides so, read as the proof of a
-  closing left on purpose is read. The tool takes the form only where it
-  computes Built, never walked, and rejects the block where it computes
-  another state, where the Status opens like the form and is not it, and
-  where the decision line is not found exactly once. A block with the form
-  is not open for the check of a reached milestone (section F); it is
-  listed under DEFECTS BUILT WHOSE CASE CANNOT BE FORCED and beside its
-  Fix in the list of its section.
+  FILE and TEXT name the line that decides so, read as an anchor found
+  exactly once (section C). Where FILE is docs/roadmap.md, an archive of
+  it or docs/defects.md, the lines that quote the same text are left out
+  of the count, because a Status carries the text beside the line it
+  names, and an entry of the roadmap carries it beside the decision: the
+  lines that carry the form with that text, and the lines that carry it in
+  one of the three forms of a closing, the first with or without its
+  commit:
+    Closed, lapsed: `FILE` no longer carries "TEXT", removed at `COMMIT`.
+    Closed, corrected in the document: `FILE` carries "TEXT".
+    Closed, left on purpose: decided in `FILE` at "TEXT".
+  A path that leads out of the repository reads as no file. The tool takes
+  the form only where it computes Built, never walked, and rejects the
+  block where it computes another state, where the Status opens like the
+  form and is not it, and where the decision line is not found exactly
+  once. A block with the form is not open for the check of a reached
+  milestone (section F); it is listed under DEFECTS BUILT WHOSE CASE
+  CANNOT BE FORCED and beside its Fix in the list of its section.
 
-A block names its state in its Status - one of the first four states in
-their words above, a closing, or the form - and the tool rejects a block
-whose Status names another state than it computes: the block records a
-fact, the Fix, and the state is read off the fact and never off the block.
+A defect that is done has no state: its block leaves the list, and git
+keeps it. A Status that opens with "Closed", or carries one of the three
+forms of a closing, rejects the block.
+
+A block names its state in its Status - one of the four states in their
+words above, or the form - and the tool rejects a block whose Status names
+another state than it computes: the block records a fact, the Fix, and the
+state is read off the fact and never off the block.
 
 A repair moves the evidence onto the line that carries it, in the change
 that brings the repair.
@@ -455,14 +450,14 @@ first line of text below it.
 F. THE DEFECTS, docs/defects.md
 
 Every open defect is one block of docs/defects.md: a heading
-"### <title>" and under it one field per physical line, "- Wrong: ",
-"- Should: ", "- Found: ", "- Fix: " and "- Status: " in every block,
-"- Note: ", "- Trigger: ", "- Bench: " and "- Cost: " where there is
-something to say. The lines before the first heading of the second level
-are an introduction the tool does not read. A heading of the second level
-is "## Milestone <number>", the number one of the milestones of
-docs/plan.md, "## Without a milestone" or "## Not yet sorted". The
-milestones are the headings "### <number>. " under "## The milestones, in
+"### <title>" and under it one field per physical line, in this order:
+"- Wrong: ", "- Should: ", "- Found: ", "- Fix: " and "- Status: " in
+every block, and behind them "- Trigger: ", "- Bench: " and "- Cost: "
+where there is something to say. The lines before the first heading of
+the second level are an introduction the tool does not read. A heading of
+the second level is "## Milestone <number>", the number one of the
+milestones of docs/plan.md, and nothing else. The milestones are the
+headings "### <number>. " under "## The milestones, in
 this order" in docs/plan.md, or under "## Twelve milestones, in this
 order", which the tool reads as well, so that a plan under that heading at
 a branch point gives its milestones too.
@@ -492,26 +487,32 @@ The fields.
   determined", where nobody has read whether anything is. It points at no
   line of docs/roadmap.md, of an archive or of docs/defects.md, where no
   repair stands, and at no file that section D reads no state off.
-- Status carries the state in the words of section D, a closing, or the
-  form for a case that cannot be forced.
+- Status carries the state in the words of section D, or the form for a
+  case that cannot be forced.
 - Trigger, Bench and Cost carry anchors in the form of Fix, in any file.
-- Note is free text.
+- A block carries no Note: the reason of a demand stands as "reason: ..."
+  in its Should.
 
 The tool rejects, as a broken record with the line of docs/defects.md: a
-block without one of the five required fields; a field twice; a line under
-a block that is no field, which a field broken over two lines is; a
-non-empty line under a section heading before its first block; a heading
-of the second level in none of the three forms; a block under a milestone
-the plan does not carry; a title, a Found, a Fix, a Trigger, a Bench, a
-Cost or a Status that breaks its rule above; and a block whose Status
-names another state than the tool computes. Where docs/defects.md cannot
-be read at all, that is one broken record, because the defects stand
-nowhere else. A run on a rejected block is rejected with it.
+block without one of the five required fields; a field twice; a field
+that stands behind one the order above puts it before; a line "- Note: ";
+a line under a block that is no field, which a field broken over two
+lines is; a non-empty line under a section heading before its first
+block; a heading of the second level that is not "## Milestone <number>";
+a block under a milestone the plan does not carry; a title, a Found, a
+Fix, a Trigger, a Bench, a Cost or a Status that breaks its rule above; a
+Status that opens with "Closed" or carries a form of a closing (section
+D), because a block that is done leaves the list and git keeps it; a
+block the tool computes Walked, because it is done and leaves the list
+with its runs; and a block whose Status names another state than the tool
+computes. Where docs/defects.md cannot be read at all, that is one broken
+record, because the defects stand nowhere else. A run on a rejected block
+is rejected with it, and a run on a block whose Fix does not lie in the
+code is rejected with the line of docs/stock-take.tsv (section C).
 
 The report shows the blocks by section, under DEFECTS of docs/defects.md,
-the states counted per section and every block that is not closed with the
-Fix that decided its state, and the blocks under "## Not yet sorted" in a
-list of their own.
+the states counted per section and every block with the Fix that decided
+its state.
 
 A reached milestone is held against the blocks. A milestone is reached
 where its section of docs/plan.md carries a line that opens with "Done on"
@@ -522,8 +523,8 @@ reached, and then the tool is red, with the block's line and title, for
 every block of that milestone's section that is open, for every block
 there that carries "not stated", and for every open block outside the
 section of a milestone not yet reached. Open means neither Walked nor
-Closed nor marked as a case that cannot be forced. A Done line that stood
-at the branch point is not held again. Without origin/main, or without a
+marked as a case that cannot be forced. A Done line that stood at the
+branch point is not held again. Without origin/main, or without a
 commit HEAD and origin/main share, the tool says in one line that no Done
 line is held against a branch point. The report names the milestones
 reached and those this branch reaches under MILESTONES OF docs/plan.md
@@ -547,8 +548,9 @@ An archive of the roadmap never changes, and no branch adds one. An
 archive is a file docs/roadmap-archive-<n>.md, docs/roadmap.md as it stood
 at the branch point of the branch that archived it. The tool reads an
 archive as it reads the roadmap: for the heads a Found names, for the lines
-an anchor of a record or of a block points at, and for the proofs of
-closings. A Fix points at none, and no line of one is in the search set.
+an anchor of a record or of a block points at, and for the decision line
+of a case that cannot be forced. A Fix points at none, and no line of one
+is in the search set.
 The archives are held against the branch point, git merge-base HEAD
 origin/main, each file compared as git's blob, read with git hash-object,
 so that a checkout which converts line endings is no change: an archive
@@ -589,10 +591,18 @@ LIMITS
   template -, on which side of a skill's boundary a call stands, and
   whether a run met a defect's case is read by whoever writes the record:
   the tool holds the form of the record and nothing of that judgement.
-- A closing's proof shows that a text is absent from a file and once stood
-  in it, that a sentence stands in a file once, or that a line stands; not
-  that the text was the defect's place, that the corrected sentence is
-  right, or that the line decides what the block says it does.
+- The form for a case that cannot be forced shows that its decision line
+  stands once in the file named; not that the line decides what the block
+  says it does.
+- A block whose Fix lies in a text reads Built, never walked however many
+  runs count on the thing that stands on the line of its Fix: the tool
+  rejects a run on such a block and does not join the block to that
+  thing. That such a block is walked, and leaves the list, is read by
+  whoever takes it out.
+- The order of the fields is held from one field to the next: a field is
+  named where the order puts it before the one read last, so a block with
+  several fields out of place is named once for each such step and not
+  once for each field.
 - A condition phrased without any of the search words is caught only by
   the headings, the items, the list heads and the table rows, not with
   certainty.
@@ -682,10 +692,12 @@ KINDS = (
 )
 DEFECT = "defect"
 SOURCES = ("entry", "log", "none")
-STATES = ("Undetermined", "Recorded, not built", "Built, never walked", "Walked",
-          "Closed")
+STATES = ("Undetermined", "Recorded, not built", "Built, never walked", "Walked")
 SHIPPED = ("skills", "shared", "output-styles", "hooks", "bin", "scripts",
            ".github")
+# the code among the shipped directories: a run stands on a block only where
+# its Fix lies under one of these, section C
+CODE_TOPS = ("hooks", "bin", "scripts", ".github")
 RECORDED_IN = ("docs", "README.md")
 ZERO_HASH = "0" * 40
 REASONS = ("part of", "rationale", "quoted", "template")
@@ -699,22 +711,21 @@ DEFECTS = "docs/defects.md"
 ROADMAP = "docs/roadmap.md"
 # an archive of the roadmap, docs/roadmap.md as it stood at the branch point
 # of the branch that archived it, byte for byte, never changed: read for the
-# heads a Found names, the lines a record points at and the proofs of
-# closings, and for nothing else (section F)
+# heads a Found names, the lines a record points at and the decision line of
+# a case that cannot be forced, and for nothing else (section F)
 ARCHIVE = re.compile(r"^docs/roadmap-archive-(\d+)\.md$")
 PLAN = "docs/plan.md"
 MILESTONES_HEADING = "## The milestones, in this order"
 # the second heading the milestones are read under, so that a plan under it
 # at a branch point gives its milestones and their Done lines, section F
 MILESTONES_HEADINGS = (MILESTONES_HEADING, "## Twelve milestones, in this order")
-BLOCK_FIELDS = ("Wrong", "Should", "Found", "Fix", "Status", "Note", "Trigger",
-                "Bench", "Cost")
+# the fields of a block, in the order they stand in under its heading
+BLOCK_FIELDS = ("Wrong", "Should", "Found", "Fix", "Status", "Trigger", "Bench",
+                "Cost")
 REQUIRED_FIELDS = ("Wrong", "Should", "Found", "Fix", "Status")
 FIX_NONE = "none"
 FIX_UNDETERMINED = "not determined"
 NOT_STATED_MARK = "not stated"
-NOT_YET_SORTED = "## Not yet sorted"
-WITHOUT_MILESTONE = "## Without a milestone"
 # the mark of section D on a built defect whose case cannot be brought
 # about: a Status the tool takes only where it computes Built, never walked
 # and the decision line stands once in the file named, the lines that quote
@@ -737,14 +748,15 @@ BOLD_PARA_HEAD = re.compile(r"^\*\*")
 TABLE_ROW = re.compile(r"^\s*\|")
 TABLE_SEPARATOR = re.compile(r"^\s*\|?\s*:?-{3,}")
 ENTRY_HEAD = re.compile(r"^- \*\*")
+# the three forms of a closing, section D, each with the text it quotes as
+# its one group: a line of the roadmap, of an archive or of docs/defects.md
+# that carries one quotes the text it names and is left out of a count over
+# that file, and a Status that carries one rejects its block
 CLOSED_FORMS = (
-    ("lapsed", re.compile(
-        r'Closed, lapsed: `([^`]+)` no longer carries "([^"]+)"'
-        r'(?:, removed at `([0-9a-f]{7,40})`)?\.')),
-    ("corrected in the document", re.compile(
-        r'Closed, corrected in the document: `([^`]+)` carries "([^"]+)"\.')),
-    ("left on purpose", re.compile(
-        r'Closed, left on purpose: decided in `([^`]+)` at "([^"]+)"\.')),
+    re.compile(r'Closed, lapsed: `[^`]+` no longer carries "([^"]+)"'
+               r'(?:, removed at `[0-9a-f]{7,40}`)?\.'),
+    re.compile(r'Closed, corrected in the document: `[^`]+` carries "([^"]+)"\.'),
+    re.compile(r'Closed, left on purpose: decided in `[^`]+` at "([^"]+)"\.'),
 )
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 FENCE = re.compile(r"^ {0,3}(```|~~~)")
@@ -1064,8 +1076,8 @@ def find_anchor(files, rel, anchor, skip=()):
     """(status, lineno). status: ok, missing, multiple, no-file, too-long,
     too-short, whitespace. For multiple, the lines it stands on in place of
     the line. The lines numbered in skip are left out of the count: the
-    closing lines of docs/roadmap.md, of its archives and of
-    docs/defects.md, which quote the text they name."""
+    lines of docs/roadmap.md, of its archives and of docs/defects.md that
+    quote the text they name, closing_lines()."""
     if anchor != anchor.strip():
         return "whitespace", None
     if len(anchor) > 80:
@@ -1114,13 +1126,12 @@ def calendar_day(text):
 
 
 def closing_of(line):
-    """(reason, file, text, commit or None) where the line carries one of
-    the three closing forms of section D, else None."""
-    for reason, rx in CLOSED_FORMS:
+    """The text the line quotes where it carries one of the three closing
+    forms of section D, else None."""
+    for rx in CLOSED_FORMS:
         m = rx.search(line)
         if m:
-            g = m.groups()
-            return reason, g[0], g[1], (g[2] if len(g) > 2 else None)
+            return m.group(1)
     return None
 
 
@@ -1134,8 +1145,7 @@ def closing_lines(files, rel, text):
         return set()
     out = set()
     for i, l in enumerate(got[1], 1):
-        c = closing_of(l)
-        if c is not None and c[2] == text:
+        if closing_of(l) == text:
             out.add(i)
             continue
         m = FORCED_QUOTE.search(l)
@@ -1145,8 +1155,8 @@ def closing_lines(files, rel, text):
 
 
 def proof_anchor(files, rel, text):
-    """find_anchor for the proof of a closing or of the form of a defect
-    that cannot be forced: over docs/roadmap.md, its archives and
+    """find_anchor for the decision line of the form of a defect that
+    cannot be forced: over docs/roadmap.md, its archives and
     docs/defects.md the lines that quote the text are left out of the
     count, and a path leading outside the repository reads as no file."""
     if rel.startswith("/") or ".." in rel.split("/"):
@@ -1158,10 +1168,11 @@ def proof_anchor(files, rel, text):
 
 def check_forced(root, files, blk, rel, text):
     """The decision line of the form "Built, never walked, cannot be
-    forced", read as the proof of a closing left on purpose is read: an
-    anchor found exactly once in the file, the lines that quote the form
-    left out. Returns the line where it stands, or None with the failure in
-    the block's errors."""
+    forced": an anchor found exactly once in the file, the lines that quote
+    it left out, since the Status carries the text beside the line it
+    names and an entry of the roadmap carries it beside the decision.
+    Returns the line where it stands, or None with the failure in the
+    block's errors."""
     found, at = proof_anchor(files, rel, text)
     if found == "ok":
         return at
@@ -1178,74 +1189,6 @@ def check_forced(root, files, blk, rel, text):
                           "on %s, so it is not an anchor"
                           % (text, rel, lines_named(at)))
     return None
-
-
-def check_closing(root, files, rec, closing):
-    """The proof of a closing, read with the tool's own means for anchors
-    and with git; every failure goes to the record's errors. Over
-    docs/roadmap.md, its archives and docs/defects.md the closing lines
-    that quote the text are left out of the count, since the entry that
-    closed the defect carries the proof beside the decision it names, and
-    the block carries it in its Status."""
-    reason, rel, text, commit = closing
-    found, at = proof_anchor(files, rel, text)
-    if reason == "lapsed":
-        if len(text) < 20:
-            rec.errors.append("closed as lapsed: %r is shorter than 20 "
-                              "characters and shows no place" % text)
-            return
-        if found in ("ok", "multiple"):
-            rec.errors.append("closed as lapsed: %r stands in %s still, on %s"
-                              % (text, rel, lines_named(
-                                  at if found == "multiple" else [at])))
-            return
-        if found != "missing":
-            rec.errors.append("closed as lapsed: %r in %s: %s" % (text, rel, {
-                "no-file": "the file cannot be " "read",
-                "too-long": "longer than 80 " "characters",
-                "whitespace": "carries leading or trailing " "whitespace",
-            }[found]))
-            return
-        stood = git(root, "log", "--format=%H", "-S" + text, "--", rel,
-                    check=False).split()
-        if not stood:
-            rec.errors.append("closed as lapsed: %r never stood in %s on "
-                              "this history" % (text, rel))
-            return
-        if commit is None:
-            return
-        removed = resolve(root, commit)
-        why = None
-        if removed is None:
-            why = "unresolved"
-        elif text in git(root, "show", "%s:%s" % (removed, rel), check=False):
-            why = "still"
-        elif text not in git(root, "show", "%s^:%s" % (removed, rel),
-                             check=False):
-            why = "parent"
-        if why is not None:
-            rec.errors.append("closed as lapsed names %s as the commit that "
-                              "removed %r from %s, but %s"
-                              % (commit, text, rel, {
-                                  "unresolved": "it does not resolve here",
-                                  "still": "the file carries the text at "
-                                           "that commit",
-                                  "parent": "the file did not carry the text "
-                                            "before it",
-                              }[why]))
-        return
-    if found == "multiple":
-        rec.errors.append("closed as %s: %r in %s: found more than once, on "
-                          "%s, so it is not an anchor"
-                          % (reason, text, rel, lines_named(at)))
-    elif found != "ok":
-        rec.errors.append("closed as %s: %r in %s: %s" % (reason, text, rel, {
-            "missing": "not " "found",
-            "no-file": "the file cannot be " "read",
-            "too-long": "longer than 80 " "characters",
-            "too-short": "shorter than 20 characters and not a whole " "line",
-            "whitespace": "carries leading or trailing " "whitespace",
-        }[found]))
 
 
 def head_files(root):
@@ -1374,9 +1317,9 @@ class Block:
         self.errors = []
         self.anchors = {}          # field -> (file, lineno) where resolved
         self.fix = None            # None, FIX_NONE, FIX_UNDETERMINED or (file, lineno)
-        self.closing = None        # the confirmed closing, section D
         self.forced = None         # (file, lineno) of the decision line, where the
         #                            Status carries the form "cannot be forced"
+        self.last = None           # the field read last, for the order of the fields
 
     def value(self, field):
         got = self.fields.get(field)
@@ -1387,7 +1330,9 @@ def read_defects(files, rel=DEFECTS):
     """(blocks, sections, errors). Every non-empty line of docs/defects.md
     belongs to the introduction before the first heading of the second
     level, is such a heading, is a block heading, or is a field line of the
-    block above it; any other line is an error with its number."""
+    block above it; any other line is an error with its number, and so are
+    a heading of the second level that names no milestone, a line "- Note: "
+    and a field the order puts before the one read last."""
     blocks, sections, errors = [], [], []
     got = files.get(rel)
     if got is None:
@@ -1400,12 +1345,10 @@ def read_defects(files, rel=DEFECTS):
             section = l.rstrip()
             sections.append((i, section))
             block = None
-            if section != NOT_YET_SORTED and section != WITHOUT_MILESTONE \
-                    and not MILESTONE_SECTION.match(section):
-                errors.append((i, "heading %r is none of '## Milestone "
-                               "<number>', %r and %r" % (section,
-                                                         WITHOUT_MILESTONE,
-                                                         NOT_YET_SORTED)))
+            if not MILESTONE_SECTION.match(section):
+                errors.append((i, "heading %r is not '## Milestone <number>', "
+                               "the one form of a heading of the second "
+                               "level" % section))
             continue
         if section is None:
             continue
@@ -1420,6 +1363,10 @@ def read_defects(files, rel=DEFECTS):
         if block is None:
             errors.append((i, "a line under a section heading that opens no "
                            "block"))
+        elif m and m.group(1) == "Note":
+            errors.append((i, "the block %r carries a Note; a block carries "
+                           "none, and the reason of a demand stands as "
+                           "'reason: ...' in its Should" % block.title))
         elif not m or m.group(1) not in BLOCK_FIELDS:
             errors.append((i, "not a field line of the block %r; a field is "
                            "one of %s and stands on one physical line"
@@ -1428,6 +1375,13 @@ def read_defects(files, rel=DEFECTS):
             errors.append((i, "the block %r carries %s twice"
                            % (block.title, m.group(1))))
         else:
+            if block.last is not None and BLOCK_FIELDS.index(m.group(1)) \
+                    < BLOCK_FIELDS.index(block.last):
+                errors.append((i, "the block %r carries %s behind %s; the "
+                               "fields stand in the order %s"
+                               % (block.title, m.group(1), block.last,
+                                  ", ".join(BLOCK_FIELDS))))
+            block.last = m.group(1)
             block.fields[m.group(1)] = (i, m.group(2).strip())
     return blocks, sections, errors
 
@@ -1558,7 +1512,7 @@ def hold_milestones_reached(root, files, res):
     the line "Done on" under a milestone of docs/plan.md, no block of that
     milestone's section is open or carries "not stated", and no open block
     stands outside the section of a milestone not yet reached; open means
-    neither Walked nor Closed nor marked with the form of section D. Fills
+    neither Walked nor marked with the form of section D. Fills
     res.done and res.done_errors; the states of res.defects are read, so
     this runs after them."""
     now = plan_milestones(files)
@@ -1579,7 +1533,7 @@ def hold_milestones_reached(root, files, res):
         return
 
     def is_open(d):
-        return d["state"] not in ("Walked", "Closed") and d["forced"] is None
+        return d["state"] != "Walked" and d["forced"] is None
     sections = {"## Milestone %s" % n: n for n in added}
     for d in sorted(res.defects, key=lambda d: d["rec"].lineno):
         n = sections.get(d["section"])
@@ -2122,8 +2076,8 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                               "directory nor docs/ or README.md"
                               % rec["evidence_file"])
     # the defects: every block of docs/defects.md, its fields, its anchors,
-    # its closing where it carries one, read here before the runs so that a
-    # run on a rejected block is rejected with it
+    # the form of its Status, read here before the runs so that a run on a
+    # rejected block is rejected with it
     blocks, res.sections, block_errors = read_defects(files, defects_rel)
     res.defect_errors.extend(block_errors)
     heads = roadmap_heads(files, root)
@@ -2262,19 +2216,15 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                 at = check_forced(root, files, blk, m.group(1), m.group(2))
                 if at is not None:
                     blk.forced = (m.group(1), at)
-        elif status is not None and status not in STATES[:4]:
-            closing = closing_of(status)
-            if closing is None or not status.startswith("Closed, "):
-                blk.errors.append("Status %r is none of %s, none of the "
-                                  "three closing forms of section D and not "
-                                  "the form '%s'"
-                                  % (status, ", ".join(STATES[:4]),
-                                     FORCED_PREFIX))
-            else:
-                n = len(blk.errors)
-                check_closing(root, files, blk, closing)
-                if len(blk.errors) == n:
-                    blk.closing = closing
+        elif status is not None and (status.startswith("Closed")
+                                     or closing_of(status) is not None):
+            # the list holds the open work alone, so no Status closes a block
+            blk.errors.append("Status %r opens with 'Closed' or carries a "
+                              "form of a closing: a block that is done "
+                              "leaves the list, and git keeps it" % status)
+        elif status is not None and status not in STATES:
+            blk.errors.append("Status %r is none of %s and not the form '%s'"
+                              % (status, ", ".join(STATES), FORCED_PREFIX))
     block_by_title = {}
     for blk in blocks:
         block_by_title.setdefault(blk.title, blk)
@@ -2488,21 +2438,20 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                                            rec.anchors["evidence_anchor"][1])
         else:
             t["state"] = "Undetermined"
-        t["closing"] = None
         things_by_name[t["name"]] = t
         res.things.append(t)
         if rec.parts[2] == STRAIGHT and is_unit_file(rec.site()[0]):
             u = files.unit_at(*rec.site())
             valid_sp.add((rec.site()[0], u["start"]))
-    # the defects: a state per block, computed by section D off its Fix and
-    # its closing, the lines a run is held against being the Fix line alone
+    # the defects: a state per block, computed by section D off its Fix,
+    # the lines a run is held against being the Fix line alone
     for blk in blocks:
         if blk.errors:
             continue
         d = {"rec": blk, "name": blk.title, "kind": DEFECT,
              "site": (DEFECTS, blk.lineno), "evidence": None, "state": None,
              "runs": [], "range": {}, "section": blk.section,
-             "closing": blk.closing, "block": True, "forced": blk.forced,
+             "block": True, "forced": blk.forced,
              "not_stated": any(blk.value(f) == NOT_STATED_MARK
                                for f in ("Wrong", "Should"))}
         if blk.fix == FIX_NONE:
@@ -2513,8 +2462,6 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
             d["evidence"] = blk.fix
             d["state"] = classify_location(files, blk.fix[0], blk.fix[1])
             d["range"] = {blk.fix: "fix"}
-        if blk.closing is not None:
-            d["state"] = "Closed"
         things_by_name[blk.title] = d
         res.defects.append(d)
     # runs
@@ -2531,6 +2478,23 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
             res.broken.append((rec.lineno, "a run on %r, which is %s and "
                                "cannot be walked" % (t["name"], t["state"])))
             r["reason"] = "the thing is not built"
+            continue
+        if t.get("block") and not under(t["evidence"][0], CODE_TOPS):
+            # a Fix in a text, or under a check heading of the conventions:
+            # no run stands on such a block. What a run walks in a text is
+            # the thing that stands on the line of the Fix, and the run is
+            # recorded on the thing; under a check heading no thing stands,
+            # and docs/skill-conventions.md says when such a block is done
+            res.broken.append((rec.lineno, "a run on the block %r, whose Fix "
+                               "lies in %s and not under %s: no run stands "
+                               "on such a block; the run of a text stands on "
+                               "the thing that stands on the line of the "
+                               "Fix, and a block whose Fix lies under a "
+                               "check heading of docs/skill-conventions.md "
+                               "is done as that file says"
+                               % (t["name"], t["evidence"][0],
+                                  dirs_named(CODE_TOPS))))
+            r["reason"] = "the Fix of the block does not lie in the code"
             continue
         # the last change of every line the thing stands on
         uncommitted = None
@@ -2640,10 +2604,16 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
                                           % (d["name"], FORCED_PREFIX,
                                              d["state"])))
                 d["forced"] = None
-        elif d["closing"] is None and said != d["state"]:
+        elif d["state"] != "Walked" and said != d["state"]:
             res.defect_errors.append((d["rec"].lineno, "the block %r says %r, "
                                       "and the tool computes %s" % (
                                           d["name"], said, d["state"])))
+        if d["state"] == "Walked":
+            # whatever its Status says: the list holds the open work alone
+            res.defect_errors.append((d["rec"].lineno, "the block %r is "
+                                      "walked, a run on it counting: it is "
+                                      "done and leaves the list with its runs"
+                                      % d["name"]))
     for t in res.things:
         if t["state"] == "Built":
             t["state"] = ("Walked" if any(r["counts"] for r in t["runs"])
@@ -2746,29 +2716,11 @@ def render(res):
         out.append("  %s: %d%s" % (section, len(ds),
                                    " (" + counted + ")" if counted else ""))
         for d in sorted(ds, key=lambda d: d["rec"].lineno):
-            if d["state"] == "Closed":
-                continue
             fix = ("%s:%d" % d["evidence"]) if d["evidence"] \
                 else d["rec"].fix
             if d["forced"]:
                 fix += "; cannot be forced, decided in %s:%d" % d["forced"]
             out.append("    %-22s %s  (%s)" % (d["state"], d["name"], fix))
-    out.append("")
-    closed = [d for d in res.defects if d["state"] == "Closed"]
-    out.append("CLOSED DEFECTS (reason and proof, in no list of open things): %d"
-               % len(closed))
-    for d in sorted(closed, key=lambda d: d["name"]):
-        reason, rel, text, commit = d["closing"]
-        out.append("  " + d["name"])
-        out.append("    %s: %s %r%s  (%s:%d)" % (
-            reason, rel, text, ", removed at " + commit if commit else "",
-            DEFECTS, d["rec"].lineno))
-    out.append("")
-    unsorted = [d for d in res.defects if d["section"] == NOT_YET_SORTED]
-    out.append("DEFECTS UNDER %s (not yet sorted into a milestone): %d"
-               % (NOT_YET_SORTED, len(unsorted)))
-    for d in unsorted:
-        out.append("  " + d["name"])
     out.append("")
     unstated = [d for d in res.defects if d["not_stated"]]
     out.append("DEFECTS WITH %r IN Wrong OR Should: %d"
@@ -3122,7 +3074,9 @@ def selftest():
         write(root, "docs/skill-conventions.md",
               "# Conventions\n\n## Before a handover, run these\n\n"
               "One check, silent when green:\n\n"
-              "## Something else\n\nText.\n")
+              "## Something else\n\nText.\n\n"
+              "## Before you change anything, run this\n\n"
+              "One command, before the first change:\n")
         roadmap_c1 = (
               "# Roadmap\n\n## Known gaps\n\n"
               "- **A defect measured on 2026-01-06, on the first version.**\n"
@@ -3173,11 +3127,26 @@ def selftest():
               "# Plan\n\n## The milestones, in this order\n\n"
               "### 1. First (build)\n\nText.\n\n### 2. Second (text)\n\n"
               "Text.\n\n## Open\n\n### 9. Not a milestone heading here\n")
+        # a plan of one milestone, for the repositories below whose blocks
+        # stand under it
+        plan_one = ("# Plan\n\n## The milestones, in this order\n\n"
+                    "### 1. First (build)\n\nText.\n")
         # a program whose lines hold if and exit: no line of a hook or of a
         # program is in the search set, and none needs a record
         write(root, "bin/prog",
               "#!/bin/sh\nif [ -z \"$1\" ]; then\n  echo usage >&2\n  exit 2\n"
               "fi\necho \"$1\"\n")
+        # one file under each directory of the code, a line of each the Fix
+        # of a block: a run stands on a block there and nowhere else
+        FIX_LINES = {
+            "hooks/fix.sh": "echo a repair that stands in a hook",
+            "bin/fix": "echo a repair that stands in a program under bin",
+            "scripts/fix": "echo a repair that stands in a program under scripts",
+            ".github/workflows/fix.yml": "name: a repair that stands in a workflow",
+        }
+        for rel, line in FIX_LINES.items():
+            write(root, rel, line + "\n" if rel.endswith(".yml")
+                  else "#!/bin/sh\n" + line + "\n")
         run_git(root, "add", "-A")
         run_git(root, "commit", "-q", "-m", "c1", date="2026-01-01T12:00:00+0100")
         c1 = run_git(root, "rev-parse", "HEAD")
@@ -3197,71 +3166,19 @@ def selftest():
         run_git(root, "add", "-A")
         run_git(root, "commit", "-q", "-m", "c2", date="2026-01-05T12:00:00+0100")
         c2 = run_git(root, "rev-parse", "HEAD")
-        # c2b changes nothing: a commit behind c2, before which the text c2
-        # removed did not stand, for a lapsed closing to name wrongly
-        run_git(root, "commit", "-q", "--allow-empty", "-m", "c2b",
-                date="2026-01-07T12:00:00+0100")
-        c2b = run_git(root, "rev-parse", "HEAD")
-        # c3 raises the version and adds the entries of the closed defects to
-        # the roadmap, behind the entries of c1, which keep their blame: a
-        # lapsed closing names c2, which removed its text, c1, at which the
-        # text still stands, and c2b, before which it did not stand. The
-        # entries stand at the branch point, origin/main, so that the branch
-        # leaves the section "## Known gaps" as it stood there
+        # c3 raises the version and adds an entry to the roadmap, behind the
+        # entries of c1, which keep their blame: the entry carries a decision
+        # line and, below it, a closing line that quotes the same text, so
+        # that the decision line of a case that cannot be forced is found
+        # once only with the quoting line left out of the count. The entry
+        # stands at the branch point, origin/main, so that the branch leaves
+        # the section "## Known gaps" as it stood there
         closings = "".join([
-            "- **A defect closed as lapsed.**\n",
-            "  Closed, lapsed: `skills/alpha/SKILL.md` no longer carries "
-            "\"say nothing about the weather\", removed at `%s`.\n" % c2[:7],
-            "- **A defect closed as lapsed whose text stands in the file "
-            "again.**\n",
-            "  Closed, lapsed: `skills/alpha/SKILL.md` no longer carries "
-            "\"If the sky is blue, say that it is blue today\".\n",
-            "- **A defect closed as lapsed naming a commit that does not "
-            "resolve.**\n",
-            "  Closed, lapsed: `skills/alpha/SKILL.md` no longer carries "
-            "\"Unless it rains, carry on with the ordinary work.\", removed at "
-            "`deadbee`.\n",
-            "- **A defect closed as lapsed naming a commit at which the text "
-            "still stands.**\n",
-            "  Closed, lapsed: `skills/alpha/SKILL.md` no longer carries "
-            "\"say nothing about the weather\", removed at `%s`.\n" % c1[:7],
-            "- **A defect closed as lapsed naming a commit before which the "
-            "text did not stand.**\n",
-            "  Closed, lapsed: `skills/alpha/SKILL.md` no longer carries "
-            "\"say nothing about the weather\", removed at `%s`.\n" % c2b[:7],
-            "- **A defect closed as lapsed whose text never stood in the "
-            "file.**\n",
-            "  Closed, lapsed: `skills/alpha/SKILL.md` no longer carries "
-            "\"a text that never stood in this file at all\".\n",
-            "- **A defect closed as lapsed with a text too short.**\n",
-            "  Closed, lapsed: `skills/alpha/SKILL.md` no longer carries "
-            "\"weather words\".\n",
-            "- **A defect closed as lapsed naming a file that cannot be "
-            "read.**\n",
-            "  Closed, lapsed: `skills/nowhere/SKILL.md` no longer carries "
-            "\"a text in a file that is not there at all\".\n",
-            "- **A defect closed as corrected in the document.**\n",
-            "  Closed, corrected in the document: `docs/skill-conventions.md` "
-            "carries \"One check, silent when green:\".\n",
-            "- **A defect closed as corrected whose sentence does not "
-            "stand.**\n",
-            "  Closed, corrected in the document: `docs/skill-conventions.md` "
-            "carries \"A sentence that stands nowhere in the file\".\n",
-            "- **A defect closed as corrected whose sentence stands twice.**\n",
-            "  Closed, corrected in the document: `skills/zeta/SKILL.md` "
-            "carries \"same text\".\n",
             "- **A defect closed as left on purpose.**\n",
             "  Left as it is: the case does not arise, decided here for the "
             "self-test.\n",
             "  Closed, left on purpose: decided in `docs/roadmap.md` at \"the "
             "case does not arise, decided here for the self-test\".\n",
-            "- **A defect closed as left on purpose whose decision line is "
-            "gone.**\n",
-            "  Closed, left on purpose: decided in `docs/roadmap.md` at \"a "
-            "decision line that is not there\".\n",
-            "- **A defect closed in none of the three forms.**\n",
-            "  Closed, for a reason not on the list: nothing to read here.\n",
-            "- **A run on a closed defect.**\n",
         ])
         write(root, "docs/roadmap.md", roadmap_c1.replace(
             "- **A defect answered by the output style.**\n\n## Decisions",
@@ -3308,7 +3225,6 @@ def selftest():
         DEF_NOT_BUILT = "a defect"
         DEF_UNDET = "a defect nobody has read"
         DEF_M1 = "a defect under milestone 1"
-        DEF_NONE_M = "a defect without a milestone"
         DEF_SAYS = "a block saying a state the tool does not compute"
         NOTE_SP = "shared/note.md / whole file / straight path"
         STYLE = "output-styles/style.md"
@@ -3320,23 +3236,23 @@ def selftest():
         ELSEWHERE = "a defect with evidence elsewhere"
         MISSING = "alpha / Alpha / missing anchor"
         FOURTH = "alpha / " + fourth_head + " / straight path"
-        CLOSED = ""
-        DEF_LAPSED = CLOSED + "a defect closed as lapsed"
-        DEF_STILL = CLOSED + "closed as lapsed, the text standing in the file again"
-        DEF_UNRESOLVED = CLOSED + "closed as lapsed naming a commit that does not resolve"
-        DEF_STILL_AT = CLOSED + "closed as lapsed naming a commit at which the text still stands"
-        DEF_PARENT = CLOSED + "closed as lapsed naming a commit before which the text did not stand"
-        DEF_NEVER = CLOSED + "closed as lapsed, the text never in the file"
-        DEF_SHORT = CLOSED + "closed as lapsed with a text too short"
-        DEF_NOFILE = CLOSED + "closed as lapsed naming a file that cannot be read"
-        DEF_CORRECTED = CLOSED + "a defect closed as corrected in the document"
-        DEF_CORR_MISSING = CLOSED + "closed as corrected, the sentence not standing"
-        DEF_CORR_TWICE = CLOSED + "closed as corrected, the sentence standing twice"
-        DEF_LEFT = CLOSED + "a defect closed as left on purpose"
-        DEF_LEFT_MISSING = CLOSED + "closed as left on purpose, the decision line gone"
-        DEF_NOFORM = CLOSED + "closed in none of the three forms"
-        DEF_IN_DEFECTS = "a defect closed as corrected in the defects file"
-        DEF_IN_DEFECTS_TWICE = "closed as corrected, the sentence standing twice in the defects file"
+        DEF_CLOSED = "a block whose Status opens with Closed and carries no form"
+        DEF_LAPSED = "a block whose Status carries the closing form lapsed"
+        DEF_CORRECTED = "a block whose Status carries the closing form corrected in the document"
+        DEF_LEFT = "a block whose Status carries the closing form left on purpose"
+        DEF_NOTE = "a block carrying a Note"
+        DEF_ORDER = "a block whose Found stands before its Should"
+        DEF_TEXT_SKILLS = "a defect answered in a skill, with a run on it"
+        DEF_TEXT_SHARED = "a defect answered in a shared text, with a run on it"
+        DEF_TEXT_STYLE = "a defect answered in the output style, with a run on it"
+        DEF_CHECK_FIRST = "a defect answered by the command before a change, with a run on it"
+        DEF_CHECK_HANDOVER = "a defect answered by a check before a handover, with a run on it"
+        DEF_HOOKS = "a defect answered in a hook, with a run that does not count"
+        DEF_BIN = "a defect answered in a program under bin, with a run that does not count"
+        DEF_SCRIPTS = "a defect answered in a program under scripts, with a run that does not count"
+        DEF_GITHUB = "a defect answered in a workflow, with a run that does not count"
+        DEF_WALKED = "a defect answered in a hook and walked by a run that counts"
+        DEF_FORCED_IN_DEFECTS = "a defect built whose case cannot be forced, decided in the defects file"
         DEF_FORCED = "a defect built whose case cannot be forced"
         DEF_FORCED_RECORDED = "a defect recorded and not built with the form of one that cannot be forced"
         DEF_FORCED_GONE = "a defect with the form of one that cannot be forced, the decision line gone"
@@ -3557,12 +3473,36 @@ def selftest():
             # red: a run on a name no thing carries
             run("alpha / Alpha / nowhere", "2026-01-06",
                 "A run on a thing nobody recorded", version="0.1.0"),
-            # green: a run on the defect answered by a check; red: a run on
-            # a defect that is recorded and not built
-            run(DEF_CHECK, "2026-01-11", "A run on the defect answered by a check",
-                version="0.2.0"),
+            # red: a run on a defect that is recorded and not built; a run on
+            # a block whose Fix is built and does not lie in the code, one
+            # under each of the two check headings of the conventions, one
+            # in a skill, one in a shared text and one in the output style
             run(DEF_NOT_BUILT, "2026-01-11", "A run on the defect that is not built",
                 version="0.2.0"),
+            run(DEF_CHECK_HANDOVER, "2026-01-11",
+                "A run on the defect answered by a check", version="0.2.0"),
+            run(DEF_CHECK_FIRST, "2026-01-11",
+                "A run on the defect answered by a check", version="0.2.0"),
+            run(DEF_TEXT_SKILLS, "2026-01-11",
+                "A run on the defect answered by a check", version="0.2.0"),
+            run(DEF_TEXT_SHARED, "2026-01-11",
+                "A run on the defect answered by a check", version="0.2.0"),
+            run(DEF_TEXT_STYLE, "2026-01-11",
+                "A run on the defect answered by a check", version="0.2.0"),
+            # green: a run on a block whose Fix lies in the code, one under
+            # each of its four directories, of source none so that it is
+            # taken and does not count; red: one under a version that holds
+            # the Fix line, which counts, so that its block is walked
+            run(DEF_HOOKS, "2026-01-11",
+                "A run on the defect answered by a check", source="none"),
+            run(DEF_BIN, "2026-01-11",
+                "A run on the defect answered by a check", source="none"),
+            run(DEF_SCRIPTS, "2026-01-11",
+                "A run on the defect answered by a check", source="none"),
+            run(DEF_GITHUB, "2026-01-11",
+                "A run on the defect answered by a check", source="none"),
+            run(DEF_WALKED, "2026-01-11",
+                "A run on the defect answered by a check", version="0.2.0"),
             # not-a-thing, green: part of; rationale
             rec(type="not-a-thing", file=A, anchor="Unless it rains, carry on",
                 note="part of: " + BLUE),
@@ -3687,9 +3627,6 @@ def selftest():
                   note="outcome with nobody there not stated yet"),
             thing("shared/lines.md / whole file / a root outside skills", LINES,
                   "Fixture line 01 for a record", kind="shared text", note=ROOT),
-            # a run on a closed defect, a block of docs/defects.md below
-            run(DEF_LAPSED, "2026-01-11", "A run on a closed defect.",
-                version="0.2.0"),
         ] + early_rows
         table = os.path.join(root, "docs", "stock-take.tsv")
         write(root, "docs/stock-take.tsv", "\n".join(rows) + "\n")
@@ -3704,7 +3641,7 @@ def selftest():
                 out.append("- Fix: " + fix)
             if status is not None:
                 out.append("- Status: " + status)
-            for k in ("Note", "Trigger", "Bench", "Cost"):
+            for k in ("Trigger", "Bench", "Cost"):
                 if k in extra:
                     out.append("- %s: %s" % (k, extra[k]))
             return "\n".join(out) + "\n"
@@ -3717,10 +3654,21 @@ def selftest():
         corrected = 'Closed, corrected in the document: `%s` carries "%s".'
         left = 'Closed, left on purpose: decided in `%s` at "%s".'
         forced = 'Built, never walked, cannot be forced: decided in `%s` at "%s".'
+        IN_DEFECTS = "the case does not arise, decided in a block of this file"
+        # the Status of the four blocks that a closing rejects
+        closes = {
+            DEF_CLOSED: "Closed, for a reason not on the list: nothing to "
+                        "read here.",
+            DEF_LAPSED: "Recorded, not built. " + lapsed % (
+                A, "say nothing about the weather", ""),
+            DEF_CORRECTED: "Recorded, not built. " + corrected % (
+                CONV, "One check, silent when green:"),
+            DEF_LEFT: "Recorded, not built. " + left % (
+                R, "a decision that stands in no line"),
+        }
         # the defects of the self-test, as blocks of docs/defects.md: green,
-        # one per state, one per closing reason, one under a milestone and
-        # one without; red, every way a block is rejected, and the closings
-        # whose proofs fail
+        # one per state a block stands in, under two milestones of the plan;
+        # red, every way a block is rejected
         defects_text = "".join([
             "# Defects of the fixture\n\nAn introduction, which the tool "
             "does not read.\n\n    ### not a block: an indented line of "
@@ -3728,22 +3676,24 @@ def selftest():
             "## Milestone 1\n\n",
             block(DEF_M1, "A defect measured on 2026-01-06, on the first "
                   "version.", FIX_NONE, "Recorded, not built"),
-            "## Without a milestone\n\n",
-            block(DEF_NONE_M, "A run of alpha on 2026-01-11, on the second "
-                  "version.", FIX_NONE, "Recorded, not built"),
             "## Milestone 9\n\n",
             block("a defect under a milestone the plan does not number",
                   "A run of the check after its line changed, on the first "
                   "version.", FIX_NONE, "Recorded, not built"),
+            # red: three headings of the second level that name no milestone
             "## Something else\n\nA line under a heading that opens no "
             "block.\n\n",
+            "## Without a milestone\n\n",
             "## Not yet sorted\n\n",
-            # green: the four states, Found read across a line break,
-            # Trigger, Bench and Cost as anchors
+            "## Milestone 2\n\n",
+            # green: the three states a block stands in, Found read across a
+            # line break, Trigger, Bench and Cost as anchors behind the five
+            # required fields
             block(DEF_NOT_BUILT, "A defect measured on 2026-01-06, on the "
                   "first version.", FIX_NONE, "Recorded, not built"),
             block(DEF_CHECK, "A head that wraps.",
-                  anchor(CONV, "One check, silent when green:"), "Walked",
+                  anchor(CONV, "One check, silent when green:"),
+                  "Built, never walked",
                   Trigger=anchor(R, "A defect answered by a check."),
                   Bench=anchor(A, "## Third"),
                   Cost=anchor(R, "A run on the defect answered by a check.")),
@@ -3766,10 +3716,16 @@ def selftest():
                   "Recorded, not built"),
             block("a block with a wrapped field", "A run on the shared note.",
                   FIX_NONE, "Recorded, not built",
-                  wrong="a wrong that goes on\n  over a second line",
-                  Note="a note").replace("- Note: a note\n",
-                                         "- Note: a note\n- Foo: bar\n"
-                                         "- Note: a note again\n"),
+                  wrong="a wrong that goes on\n  over a second line")
+            + "- Foo: bar\n- Status: Recorded, not built\n",
+            # red: a line Note under a block; a field the order puts before
+            # the one above it
+            block(DEF_NOTE, "A run on the shared note.", FIX_NONE,
+                  "Recorded, not built") + "- Note: a note\n",
+            block(DEF_ORDER, "A run on the shared note.", FIX_NONE,
+                  "Recorded, not built").replace(
+                      "- Should: s\n- Found: A run on the shared note.\n",
+                      "- Found: A run on the shared note.\n- Should: s\n"),
             block("a block whose Fix is in no form", "A run on the shared "
                   "note.", "nonsense", "Recorded, not built"),
             # red: a Fix pointing at the roadmap or at the defects file; one
@@ -3798,85 +3754,75 @@ def selftest():
                   "nowhere.", FIX_NONE, "Recorded, not built"),
             block("a block whose Found names a head standing twice",
                   "A head that stands twice.", FIX_NONE, "Recorded, not built"),
-            # red: a Status in none of the forms, twice; a state the tool
-            # does not compute
+            # red: a Status that is no state; one that opens with Closed and
+            # carries no form of a closing; one per form of a closing, each
+            # behind the words of a state, so that the form alone rejects
+            # it; a state the tool does not compute
             block("a block whose Status is no state", "A run of the first "
                   "unit before it changed.", FIX_NONE, "Half built"),
-            block(DEF_NOFORM, "A defect closed in none of the three forms.",
-                  FIX_NONE, "Closed, for a reason not on the list: nothing to "
-                  "read here."),
+            block(DEF_CLOSED, "A run of the first unit before it changed.",
+                  FIX_NONE, closes[DEF_CLOSED]),
+            block(DEF_LAPSED, "A run of the first unit before it changed.",
+                  FIX_NONE, closes[DEF_LAPSED]),
+            block(DEF_CORRECTED, "A run of the first unit before it changed.",
+                  FIX_NONE, closes[DEF_CORRECTED]),
+            block(DEF_LEFT, "A run of the first unit before it changed.",
+                  FIX_NONE, closes[DEF_LEFT]),
             block(DEF_SAYS, "A run of the first unit after it changed.",
                   anchor(STYLE, "A second unit of the style."), "Walked"),
-            # the closed defects: green, one per reason, the lapsed one
-            # naming the commit that removed its text; red, every way a
-            # proof fails
-            block(DEF_LAPSED, "A defect closed as lapsed.", FIX_NONE,
-                  lapsed % (A, "say nothing about the weather",
-                            ", removed at `%s`" % c2[:7])),
-            block(DEF_STILL, "A defect closed as lapsed whose text stands in "
-                  "the file again.", FIX_NONE,
-                  lapsed % (A, "If the sky is blue, say that it is blue today",
-                            "")),
-            block(DEF_UNRESOLVED, "A defect closed as lapsed naming a commit "
-                  "that does not resolve.", FIX_NONE,
-                  lapsed % (A, "Unless it rains, carry on with the ordinary "
-                            "work.", ", removed at `deadbee`")),
-            block(DEF_STILL_AT, "A defect closed as lapsed naming a commit at "
-                  "which the text still stands.", FIX_NONE,
-                  lapsed % (A, "say nothing about the weather",
-                            ", removed at `%s`" % c1[:7])),
-            block(DEF_PARENT, "A defect closed as lapsed naming a commit "
-                  "before which the text did not stand.", FIX_NONE,
-                  lapsed % (A, "say nothing about the weather",
-                            ", removed at `%s`" % c2b[:7])),
-            block(DEF_NEVER, "A defect closed as lapsed whose text never stood "
-                  "in the file.", FIX_NONE,
-                  lapsed % (A, "a text that never stood in this file at all",
-                            "")),
-            block(DEF_SHORT, "A defect closed as lapsed with a text too "
-                  "short.", FIX_NONE, lapsed % (A, "weather words", "")),
-            block(DEF_NOFILE, "A defect closed as lapsed naming a file that "
-                  "cannot be read.", FIX_NONE,
-                  lapsed % ("skills/nowhere/SKILL.md",
-                            "a text in a file that is not there at all", "")),
-            block(DEF_CORRECTED, "A defect closed as corrected in the "
-                  "document.", FIX_NONE,
-                  corrected % (CONV, "One check, silent when green:")),
-            block(DEF_CORR_MISSING, "A defect closed as corrected whose "
-                  "sentence does not stand.", FIX_NONE,
-                  corrected % (CONV, "A sentence that stands nowhere in the "
-                               "file")),
-            block(DEF_CORR_TWICE, "A defect closed as corrected whose sentence "
-                  "stands twice.", FIX_NONE,
-                  corrected % ("skills/zeta/SKILL.md", "same text")),
-            block(DEF_LEFT, "A defect closed as left on purpose.", FIX_NONE,
-                  left % (R, "the case does not arise, decided here for the "
-                          "self-test")),
-            block(DEF_LEFT_MISSING, "A defect closed as left on purpose whose "
-                  "decision line is gone.", FIX_NONE,
-                  left % (R, "a decision line that is not there")),
-            # a proof standing in this file, in the Note of another block:
-            # found once with the Status that quotes it left out; found
-            # twice where two Notes carry it
-            block(DEF_IN_DEFECTS, "A run of the second unit before its insert "
-                  "changed.", FIX_NONE,
-                  corrected % (DEFECTS, "a corrected sentence that stands in "
-                               "one note"),
-                  Note="a corrected sentence that stands in one note, and "
-                       "the same words twice over"),
-            block(DEF_IN_DEFECTS_TWICE, "A run of the third unit, which never "
-                  "changed.", FIX_NONE,
-                  corrected % (DEFECTS, "the same words twice over"),
-                  Note="the same words twice over"),
+            # a run on a block, section C. Red: the Fix under each of the
+            # two check headings of the conventions, in a skill, in a shared
+            # text and in the output style, each under a run; and a Fix in a
+            # hook under a run that counts, so that the block is walked.
+            # Green: the Fix under each of the four directories of the
+            # code, under a run that does not count
+            block(DEF_CHECK_FIRST, "A defect answered by a check.",
+                  anchor(CONV, "One command, before the first change:"),
+                  "Built, never walked"),
+            block(DEF_CHECK_HANDOVER, "A defect answered by a check.",
+                  anchor(CONV, "One check, silent when green:"),
+                  "Built, never walked"),
+            block(DEF_TEXT_STYLE, "A defect answered by a check.",
+                  anchor(STYLE, "Plain prose of the style, deciding nothing."),
+                  "Built, never walked"),
+            block(DEF_TEXT_SKILLS, "A defect answered by a check.",
+                  anchor("skills/zeta/SKILL.md", "# Zeta"),
+                  "Built, never walked"),
+            block(DEF_TEXT_SHARED, "A defect answered by a check.",
+                  anchor("shared/inserted.md", "Inserted text, second wording."),
+                  "Built, never walked"),
+            block(DEF_HOOKS, "A defect answered by a check.",
+                  anchor("hooks/fix.sh", FIX_LINES["hooks/fix.sh"]),
+                  "Built, never walked"),
+            block(DEF_BIN, "A defect answered by a check.",
+                  anchor("bin/fix", FIX_LINES["bin/fix"]),
+                  "Built, never walked"),
+            block(DEF_SCRIPTS, "A defect answered by a check.",
+                  anchor("scripts/fix", FIX_LINES["scripts/fix"]),
+                  "Built, never walked"),
+            block(DEF_GITHUB, "A defect answered by a check.",
+                  anchor(".github/workflows/fix.yml",
+                         FIX_LINES[".github/workflows/fix.yml"]),
+                  "Built, never walked"),
+            block(DEF_WALKED, "A defect answered by a check.",
+                  anchor("hooks/fix.sh", FIX_LINES["hooks/fix.sh"]),
+                  "Built, never walked"),
             # the form of section D for a built defect whose case cannot be
             # forced: green on a block the tool computes Built, never
-            # walked, its decision line standing once; red where the tool
-            # computes another state, where the line is not found, and where
-            # the Status opens like the form and is not it
+            # walked, its decision line standing once, in the roadmap with
+            # the closing line that quotes it left out, and in this file, in
+            # the Should of the block, with the Status that quotes it left
+            # out; red where the tool computes another state, where the line
+            # is not found, and where the Status opens like the form and is
+            # not it
             block(DEF_FORCED, "A defect answered by a check.",
                   anchor("skills/zeta/SKILL.md", "# Zeta"),
                   forced % (R, "the case does not arise, decided here for the "
                             "self-test")),
+            block(DEF_FORCED_IN_DEFECTS, "A defect answered by a check.",
+                  anchor("skills/zeta/SKILL.md", "# Zeta"),
+                  forced % (DEFECTS, IN_DEFECTS),
+                  should=IN_DEFECTS + ", and so it is left as it is"),
             block(DEF_FORCED_RECORDED, "A defect answered by a check.", FIX_NONE,
                   forced % (R, "the case does not arise, decided here for the "
                             "self-test")),
@@ -3895,7 +3841,7 @@ def selftest():
         # a clean defects file, one green block, for the tables over one
         # skill
         write(root, "docs/clean-defects.md",
-              "# Defects\n\n## Not yet sorted\n\n"
+              "# Defects\n\n## Milestone 1\n\n"
               + block(DEF_NOT_BUILT, "A defect measured on 2026-01-06, on the "
                       "first version.", FIX_NONE, "Recorded, not built"))
         clean_defects = os.path.join(root, "docs", "clean-defects.md")
@@ -3986,7 +3932,7 @@ def selftest():
         F_NEVER = "a block whose Found names a run under a version never introduced"
         F_FIRST = "a block whose Found names a run under the first version of a branch"
         write(root, "docs/found-defects.md", "".join(
-            ["# Defects\n\n## Not yet sorted\n\n"] + [
+            ["# Defects\n\n## Milestone 1\n\n"] + [
                 block(title, found, FIX_NONE, "Recorded, not built")
                 for title, found in (
                     (F_PULL, "#274"),
@@ -4016,7 +3962,7 @@ def selftest():
                 run(GREY, day, "A run of alpha on 2026-01-11, on the second",
                     version="0.2.0") for day in DAYS]) + "\n")
         write(root, "docs/days-defects.md", "".join(
-            ["# Defects\n\n## Not yet sorted\n\n"] + [
+            ["# Defects\n\n## Milestone 1\n\n"] + [
                 block(F_DAY % day, "run of %s under 0.2.0" % day, FIX_NONE,
                       "Recorded, not built") for day in DAYS]))
         res_days = collect(analyse(root,
@@ -4073,7 +4019,8 @@ def selftest():
             "\t".join(COLUMNS),
             thing("eta / Eta / straight path", "skills/eta/SKILL.md", "# Eta",
                   note=ROOT)]) + "\n")
-        write(squash, "docs/defects.md", "# Defects\n\n## Not yet sorted\n\n"
+        write(squash, "docs/plan.md", plan_one)
+        write(squash, "docs/defects.md", "# Defects\n\n## Milestone 1\n\n"
               + block(F_SQUASH, "run of 2026-05-02 under 0.2.0", FIX_NONE,
                       "Recorded, not built"))
 
@@ -4102,7 +4049,9 @@ def selftest():
         def gblock(title):
             return block(title, G_HEAD, FIX_NONE, "Recorded, not built")
         write(branched, "docs/defects.md",
-              "# Defects\n\n## Not yet sorted\n\n" + gblock(G_BLOCK))
+              "# Defects\n\n## Milestone 2\n\n" + gblock(G_BLOCK))
+        # a hook, for the Fix of a block a run stands on
+        write(branched, "hooks/eta.sh", "#!/bin/sh\n[ -d docs/agents ] || exit 0\n")
         g_table = os.path.join(branched, "docs", "stock-take.tsv")
         write(branched, "docs/stock-take.tsv", "\n".join([
             "\t".join(COLUMNS),
@@ -4126,42 +4075,46 @@ def selftest():
 
         # a milestone this branch declares reached, section F: the plan of
         # the working tree gains a Done line under milestone 1; the blocks
-        # of its section open, with not stated, walked, with the form and
-        # closed, one open under milestone 2, one closed under milestone 3
-        # and one open under no milestone
+        # of its section open, with not stated and walked by a run that
+        # counts, and with the form; one open under milestone 2; and under
+        # milestone 3, reached at the branch point, one with the form and
+        # one open. Without the Done line the table carries no run, so that
+        # no block is walked and nothing is red
         GD_OPEN = "a block open under the milestone the branch reaches"
         GD_NS = "a block walked under that milestone with not stated"
         GD_FORCED = "a block built under that milestone whose case cannot be forced"
-        GD_CLOSED = "a block closed under that milestone"
         GD_LATER = "a block open under a milestone not yet reached"
-        GD_THIRD = "a block closed under the milestone reached before"
-        GD_OUTSIDE = "a block open under no milestone"
+        GD_THIRD = "a block under the milestone reached before whose case cannot be forced"
+        GD_OUTSIDE = "a block open under the milestone reached before"
         ETA_LINE = anchor("skills/eta/SKILL.md", "# Eta")
         d_table = os.path.join(branched, "docs", "done.tsv")
-        write(branched, "docs/done.tsv", "\n".join([
-            "\t".join(COLUMNS),
-            thing("eta / Eta / straight path", "skills/eta/SKILL.md", "# Eta",
-                  note=ROOT),
-            run(GD_NS, "2026-02-02", G_HEAD, version="0.1.0")]) + "\n")
         d_blocks = "".join(["# Defects\n\n"] + [
             "## Milestone 1\n\n", gblock(GD_OPEN),
-            block(GD_NS, G_HEAD, ETA_LINE, "Walked", should=NOT_STATED_MARK),
+            block(GD_NS, G_HEAD,
+                  anchor("hooks/eta.sh", "[ -d docs/agents ] || exit 0"),
+                  "Built, never walked", should=NOT_STATED_MARK),
             block(GD_FORCED, G_HEAD, ETA_LINE, forced % (R, G_HEAD)),
-            block(GD_CLOSED, G_HEAD, FIX_NONE, left % (R, G_HEAD)),
             "## Milestone 2\n\n", gblock(GD_LATER),
             "## Milestone 3\n\n",
-            block(GD_THIRD, G_HEAD, FIX_NONE, left % (R, G_HEAD)),
-            "## Without a milestone\n\n", gblock(GD_OUTSIDE)])
+            block(GD_THIRD, G_HEAD, ETA_LINE, forced % (R, G_HEAD)),
+            gblock(GD_OUTSIDE)])
 
-        def done_state(plan_text):
+        def done_state(plan_text, walked):
+            write(branched, "docs/done.tsv", "\n".join([
+                "\t".join(COLUMNS),
+                thing("eta / Eta / straight path", "skills/eta/SKILL.md",
+                      "# Eta", note=ROOT)] + (
+                          [run(GD_NS, "2026-02-02", G_HEAD, version="0.1.0")]
+                          if walked else [])) + "\n")
             write(branched, "docs/plan.md", plan_text)
             write(branched, "docs/defects.md", d_blocks)
             write(branched, "docs/roadmap.md", g_roadmap)
             return collect(analyse(branched, d_table))
         res_d_red = done_state(g_plan.replace(
             "### 1. First (build)\n\n",
-            "### 1. First (build)\n\nDone on 2 February 2026, pull request #2.\n\n"))
-        res_d_green = done_state(g_plan)
+            "### 1. First (build)\n\nDone on 2 February 2026, pull request #2.\n\n"),
+            True)
+        res_d_green = done_state(g_plan, False)
         gd_open_line = [i for i, l in enumerate(files_of(branched, "docs/defects.md"), 1)
                         if ("### " + GD_OPEN) in l][0]
         os.remove(os.path.join(branched, "docs", "done.tsv"))
@@ -4184,6 +4137,7 @@ def selftest():
         run_git(arch, "init", "-q", "-b", "main")
         write(arch, ".claude-plugin/plugin.json", plugin("0.1.0"))
         write(arch, "skills/eta/SKILL.md", "# Eta\n")
+        write(arch, "docs/plan.md", plan_one)
         run_git(arch, "add", "-A")
         run_git(arch, "commit", "-q", "-m", "a0", date="2026-03-01T12:00:00+0100")
         a0 = run_git(arch, "rev-parse", "HEAD")
@@ -4203,27 +4157,38 @@ def selftest():
                      "at \"%s\".\n  %s.\n  %s.\n"
                      % (AH_ARCHIVE, AH_BOTH, A_DECIDED, A_DECIDED, A_TWICE,
                         A_TWICE))
+        # behind them, on lines 11 to 14: a text and the closing form
+        # lapsed that quotes it with its commit, and a text on a line of
+        # its own and beside a closing that names another text
+        A_LAPSED = "an archived line a later change took away, as decided"
+        A_BESIDE = "an archived text beside the closing of another line"
+        A_OTHER = "the other line, the one that closing names"
+        a_archive += "  %s.\n  %s\n  %s.\n  %s. %s\n" % (
+            A_LAPSED, lapsed % ("skills/eta/SKILL.md", A_LAPSED,
+                                ", removed at `0123abc`"),
+            A_BESIDE, A_BESIDE, corrected % (ROADMAP, A_OTHER))
         AD_ARCHIVE = "a defect found by an archived entry"
         AD_ROADMAP = "a defect found by an entry of the roadmap"
-        AD_LEFT = "a defect closed as left on purpose, decided in an archived entry"
+        AD_FORCED = "a defect built whose case cannot be forced, decided in an archived entry"
         AD_BOTH = "a defect whose Found names a head standing in both files"
         AD_NOWHERE = "a defect whose Found names a head standing in neither file"
         AD_FIX = "a defect whose Fix points at an archive"
-        AD_LEFT_TWICE = "closed as left on purpose on a text standing twice in the archive"
-        AD_LEFT_GONE = "closed as left on purpose on a text the archive does not carry"
+        AD_FORCED_TWICE = "a case that cannot be forced on a text standing twice in the archive"
+        AD_FORCED_GONE = "a case that cannot be forced on a text the archive does not carry"
+        A_ETA = anchor("skills/eta/SKILL.md", "# Eta")
         a_green_blocks = "".join([
-            "# Defects\n\n## Not yet sorted\n\n",
+            "# Defects\n\n## Milestone 1\n\n",
             block(AD_ARCHIVE, AH_ARCHIVE, FIX_NONE, "Recorded, not built",
                   Trigger='`%s` "Left as it is: %s"' % (ARCH1, A_DECIDED)),
             block(AD_ROADMAP, AH_ROADMAP, FIX_NONE, "Recorded, not built"),
-            block(AD_LEFT, AH_ARCHIVE, FIX_NONE, left % (ARCH1, A_DECIDED))])
+            block(AD_FORCED, AH_ARCHIVE, A_ETA, forced % (ARCH1, A_DECIDED))])
         a_red_blocks = a_green_blocks + "".join([
             block(AD_BOTH, AH_BOTH, FIX_NONE, "Recorded, not built"),
             block(AD_NOWHERE, AH_NOWHERE, FIX_NONE, "Recorded, not built"),
             block(AD_FIX, AH_ARCHIVE, '`%s` "%s"' % (ARCH1, AH_ARCHIVE),
                   "Recorded, not built"),
-            block(AD_LEFT_TWICE, AH_ARCHIVE, FIX_NONE, left % (ARCH1, A_TWICE)),
-            block(AD_LEFT_GONE, AH_ARCHIVE, FIX_NONE, left % (ARCH1, A_GONE))])
+            block(AD_FORCED_TWICE, AH_ARCHIVE, A_ETA, forced % (ARCH1, A_TWICE)),
+            block(AD_FORCED_GONE, AH_ARCHIVE, A_ETA, forced % (ARCH1, A_GONE))])
         write(arch, "docs/roadmap.md", a_roadmap)
         write(arch, ARCH1, a_archive)
         write(arch, "docs/defects.md", a_green_blocks)
@@ -4266,6 +4231,46 @@ def selftest():
             return collect(analyse(arch, a_table))
         res_a_green = arch_state()
         a_green_heads = roadmap_heads(Files(arch), arch)
+        # blocks read in a state of their own, so that the other states
+        # keep their counts. The form of a case that cannot be forced: the
+        # decision line quoted by a closing form lapsed with its commit,
+        # and standing beside a closing that names another text; named in
+        # a file outside the repository that carries it, through ".." and
+        # from the root of the file system; and each further reason it is
+        # no anchor for, a whole line shorter than 20 characters taken
+        # beside them. And a block with two fields behind a later one
+        OUTSIDE = "outside-the-repository.md"
+        A_OUT = "a decision that stands in a file outside the repository"
+        A_LONG = ("a decision line of more than eighty characters, which is "
+                  "too long to be the anchor of any line")
+        write(tmp, OUTSIDE, A_OUT + ".\n")
+        AD_FORCED_LAPSED = "a case that cannot be forced whose text a lapsed closing quotes with its commit"
+        AD_FORCED_BESIDE = "a case that cannot be forced on a text beside the closing of another line"
+        AD_FORCED_DOTS = "a case that cannot be forced decided in a file a path reaches through two dots"
+        AD_FORCED_ROOT = "a case that cannot be forced decided in a file named from the root of the file system"
+        AD_FORCED_NO_FILE = "a case that cannot be forced decided in a file that is not there"
+        AD_FORCED_LONG = "a case that cannot be forced on a text longer than an anchor"
+        AD_FORCED_SHORT = "a case that cannot be forced on a short text that is not a whole line"
+        AD_FORCED_WHOLE = "a case that cannot be forced on a short text that is a whole line"
+        AD_FORCED_BLANK = "a case that cannot be forced on a text that opens with a blank"
+        AD_ORDER_TWO = "a block whose Fix stands before its Wrong and its Should"
+        res_a_blocks = arch_state(a_green_blocks + "".join(
+            block(title, AH_ARCHIVE, A_ETA, forced % at) for title, at in (
+                (AD_FORCED_LAPSED, (ARCH1, A_LAPSED)),
+                (AD_FORCED_BESIDE, (ARCH1, A_BESIDE)),
+                (AD_FORCED_DOTS, ("../" + OUTSIDE, A_OUT)),
+                (AD_FORCED_ROOT, (os.path.join(tmp, OUTSIDE), A_OUT)),
+                (AD_FORCED_NO_FILE, ("docs/nowhere.md", A_DECIDED)),
+                (AD_FORCED_LONG, (ARCH1, A_LONG)),
+                (AD_FORCED_SHORT, (ROADMAP, "Known gaps")),
+                (AD_FORCED_WHOLE, (ROADMAP, KNOWN_GAPS)),
+                (AD_FORCED_BLANK, (ARCH1, " " + A_DECIDED)))) + block(
+                    AD_ORDER_TWO, AH_ARCHIVE, FIX_NONE,
+                    "Recorded, not built").replace(
+                        "- Wrong: w\n- Should: s\n- Found: %s\n- Fix: %s\n"
+                        % (AH_ARCHIVE, FIX_NONE),
+                        "- Found: %s\n- Fix: %s\n- Wrong: w\n- Should: s\n"
+                        % (AH_ARCHIVE, FIX_NONE)))
         res_a_changed = arch_state(
             a_red_blocks, a_archive + "A line added to the archive.\n")
         res_a_removed = arch_state(archive1=None)
@@ -4324,7 +4329,7 @@ def selftest():
         write(gapless, ".claude-plugin/plugin.json", plugin("0.1.0"))
         write(gapless, "skills/eta/SKILL.md", "# Eta\n")
         write(gapless, "docs/roadmap.md", "# Roadmap\n\nNothing yet.\n")
-        write(gapless, "docs/defects.md", "# Defects\n\n## Not yet sorted\n\n")
+        write(gapless, "docs/defects.md", "# Defects\n")
         write(gapless, "docs/stock-take.tsv", "\n".join([
             "\t".join(COLUMNS),
             thing(ETA_SP, "skills/eta/SKILL.md", "# Eta", note=ROOT)]) + "\n")
@@ -4348,7 +4353,7 @@ def selftest():
         run_git(ends, "config", "core.autocrlf", "false")
         write(ends, ".claude-plugin/plugin.json", plugin("0.1.0"))
         write(ends, "skills/eta/SKILL.md", "# Eta\n")
-        write(ends, "docs/defects.md", "# Defects\n\n## Not yet sorted\n\n")
+        write(ends, "docs/defects.md", "# Defects\n")
         write(ends, "docs/stock-take.tsv", "\n".join([
             "\t".join(COLUMNS),
             thing(ETA_SP, "skills/eta/SKILL.md", "# Eta", note=ROOT)]) + "\n")
@@ -4388,7 +4393,8 @@ def selftest():
         # branch cut there; then the working tree without the part-of
         # record and with the block's Fix moved onto an older line, both
         # Walked now without a run the branch adds, and the same with a run
-        # the branch adds for each
+        # the branch adds for each. The block's Fix stands in a hook, where
+        # a run stands on a block
         walk = os.path.join(tmp, "walk")
         os.makedirs(walk)
         run_git(walk, "init", "-q", "-b", "main")
@@ -4399,13 +4405,15 @@ def selftest():
         # the line stands in a script of the skill: under skills/, where a
         # not-a-thing record may stand, and in no unit file
         W_FILE = "skills/eta/w.sh"
+        WH_FILE, W_KEPT = "hooks/w.sh", "echo a line the first commit wrote"
         WD = "a block whose Fix the branch moves onto an older line"
+        write(walk, "docs/plan.md", plan_one)
         write(walk, "docs/roadmap.md", "# Roadmap\n\n## Known gaps\n\n- **%s**\n"
               % W_HEAD)
 
         def w_defects(fix, status):
-            return "# Defects\n\n## Not yet sorted\n\n" + block(WD, W_HEAD, fix,
-                                                               status)
+            return "# Defects\n\n## Milestone 1\n\n" + block(WD, W_HEAD, fix,
+                                                            status)
 
         def w_table(part_of, extra=()):
             rows = [thing(ETA_SP, "skills/eta/SKILL.md", "# Eta", note=ROOT),
@@ -4416,14 +4424,16 @@ def selftest():
                                 anchor=part_of, note="part of: " + ETA_SP))
             return "\n".join(["\t".join(COLUMNS)] + rows + list(extra)) + "\n"
         write(walk, W_FILE, "#!/bin/sh\n" + W_OLD + "\n")
+        write(walk, WH_FILE, "#!/bin/sh\n" + W_OLD + "\n" + W_KEPT + "\n")
         write(walk, "docs/defects.md",
-              w_defects(anchor(W_FILE, W_OLD), "Built, never walked"))
+              w_defects(anchor(WH_FILE, W_OLD), "Built, never walked"))
         write(walk, "docs/stock-take.tsv", w_table(W_OLD))
         run_git(walk, "add", "-A")
         run_git(walk, "commit", "-q", "-m", "w1", date="2026-04-01T12:00:00+0100")
         write(walk, W_FILE, "#!/bin/sh\n" + W_NEW + "\n")
+        write(walk, WH_FILE, "#!/bin/sh\n" + W_NEW + "\n" + W_KEPT + "\n")
         write(walk, "docs/defects.md",
-              w_defects(anchor(W_FILE, W_NEW), "Built, never walked"))
+              w_defects(anchor(WH_FILE, W_NEW), "Built, never walked"))
         write(walk, "docs/stock-take.tsv", w_table(W_NEW))
         run_git(walk, "add", "-A")
         run_git(walk, "commit", "-q", "-m", "w2", date="2026-04-02T12:00:00+0100")
@@ -4434,7 +4444,7 @@ def selftest():
         res_w_clean = collect(analyse(walk, wtab))
         write(walk, "docs/stock-take.tsv", w_table(None))
         write(walk, "docs/defects.md",
-              w_defects(anchor("skills/eta/SKILL.md", "# Eta"), "Walked"))
+              w_defects(anchor(WH_FILE, W_KEPT), "Walked"))
         res_w_red = collect(analyse(walk, wtab))
         write(walk, "docs/stock-take.tsv", w_table(None, [
             run(ETA_SP, "2026-04-03", W_HEAD, commit=w2[:7]),
@@ -4628,12 +4638,12 @@ def selftest():
              not any("third form where nothing reaches" in e for e in errors))
         case("a defect answered a section further on than the check headings",
              states.get(DEF_FURTHER) == "Recorded, not built",
-             states.get(DEF_CHECK) == "Walked")
+             states.get(DEF_CHECK) == "Built, never walked")
         case("a run on a defect that is recorded and not built",
              err("a run on %r, which is Recorded, not built and cannot be "
                  "walked" % DEF_NOT_BUILT)
              and reason(DEF_NOT_BUILT, "2026-01-11") == "the thing is not built",
-             counts(DEF_CHECK, "2026-01-11"))
+             counts(GREY, "2026-01-11"))
         # a run on a rejected thing is rejected with it, and every message
         # the tool can produce has a case
         covered = {(f, n) for f, ns in res.covered_lines.items() for n in ns}
@@ -4887,100 +4897,33 @@ def selftest():
              err("'same text' in skills/zeta/SKILL.md: found more than once, on "
                  "lines 5 and 9, so it is not an anchor"),
              states.get(GUARD) is not None)
-        # the fifth state: a defect closed, its proof read on every run, the
-        # closed listed apart
-        report = render(res)
-        closed_block = report.split("CLOSED DEFECTS", 1)[1].split("\n\n", 1)[0]
-        states_block = report.split("STATES, by file and kind", 1)[1].split(
-            "\nCLOSED DEFECTS", 1)[0]
-        case("a defect closed as lapsed: its text gone from the file, or "
-             "standing there still",
-             err("closed as lapsed: 'If the sky is blue, say that it is blue "
-                 "today' stands in skills/alpha/SKILL.md still, on line 3")
-             and states.get(DEF_STILL) is None,
-             states.get(DEF_LAPSED) == "Closed" and DEF_LAPSED in closed_block)
-        case("a defect closed as lapsed naming the commit that removed the "
-             "text: confirmed, or not resolving, or the text standing at it, "
-             "or not standing before it",
-             err("closed as lapsed names deadbee as the commit that removed "
-                 "'Unless it rains, carry on with the ordinary work.' from "
-                 "skills/alpha/SKILL.md, but it does not resolve here")
-             and err("names %s as the commit that removed 'say nothing about "
-                     "the weather' from skills/alpha/SKILL.md, but the file "
-                     "carries the text at that commit" % c1[:7])
-             and err("names %s as the commit that removed 'say nothing about "
-                     "the weather' from skills/alpha/SKILL.md, but the file "
-                     "did not carry the text before it" % c2b[:7])
-             and states.get(DEF_UNRESOLVED) is None
-             and states.get(DEF_STILL_AT) is None
-             and states.get(DEF_PARENT) is None,
-             states.get(DEF_LAPSED) == "Closed"
-             and "removed at %s" % c2[:7] in closed_block)
-        case("a defect closed as lapsed with a text that never stood in the "
-             "file",
-             err("closed as lapsed: 'a text that never stood in this file at "
-                 "all' never stood in skills/alpha/SKILL.md on this history")
-             and states.get(DEF_NEVER) is None,
-             states.get(DEF_LAPSED) == "Closed")
-        case("a defect closed as lapsed with a text too short to show a place",
-             err("closed as lapsed: 'weather words' is shorter than 20 "
-                 "characters and shows no place")
-             and states.get(DEF_SHORT) is None,
-             states.get(DEF_LAPSED) == "Closed")
-        case("a defect closed as lapsed naming a file that cannot be read",
-             err("closed as lapsed: 'a text in a file that is not there at "
-                 "all' in skills/nowhere/SKILL.md: the file cannot be read")
-             and states.get(DEF_NOFILE) is None,
-             states.get(DEF_LAPSED) == "Closed")
-        case("a defect closed as corrected in the document: the sentence "
-             "found once, or not at all, or twice",
-             err("closed as corrected in the document: 'A sentence that "
-                 "stands nowhere in the file' in docs/skill-conventions.md: "
-                 "not found")
-             and err("closed as corrected in the document: 'same text' in "
-                     "skills/zeta/SKILL.md: found more than once, on lines 5 "
-                     "and 9, so it is not an anchor")
-             and states.get(DEF_CORR_MISSING) is None
-             and states.get(DEF_CORR_TWICE) is None,
-             states.get(DEF_CORRECTED) == "Closed"
-             and DEF_CORRECTED in closed_block)
-        case("a defect closed with its proof in docs/defects.md: the sentence "
-             "found once with the Status that quotes it left out of the "
-             "count, or found twice",
-             err("closed as corrected in the document: 'the same words twice "
-                 "over' in docs/defects.md: found more than once, on lines")
-             and states.get(DEF_IN_DEFECTS_TWICE) is None,
-             states.get(DEF_IN_DEFECTS) == "Closed")
-        case("a defect closed as left on purpose: the decision line found "
-             "with the roadmap's closing line that quotes it left out of the "
-             "count, or gone",
-             err("closed as left on purpose: 'a decision line that is not "
-                 "there' in docs/roadmap.md: not found")
-             and states.get(DEF_LEFT_MISSING) is None,
-             states.get(DEF_LEFT) == "Closed" and DEF_LEFT in closed_block)
-        case("a Status in none of the four states and none of the three "
-             "closing forms",
+        # a Status that closes a block: the list holds the open work alone
+        def closed(title):
+            return err("Status %r opens with 'Closed' or carries a form of a "
+                       "closing: a block that is done leaves the list, and "
+                       "git keeps it" % closes[title]) \
+                and states.get(title) is None
+        case("a Status that opens with Closed and carries no form of a "
+             "closing: rejected, a block that is done leaving the list",
+             closed(DEF_CLOSED),
+             states.get(DEF_NOT_BUILT) == "Recorded, not built")
+        case("a Status that carries the closing form lapsed behind the words "
+             "of a state: rejected",
+             closed(DEF_LAPSED),
+             states.get(DEF_NOT_BUILT) == "Recorded, not built")
+        case("a Status that carries the closing form corrected in the "
+             "document behind the words of a state: rejected",
+             closed(DEF_CORRECTED),
+             states.get(DEF_NOT_BUILT) == "Recorded, not built")
+        case("a Status that carries the closing form left on purpose behind "
+             "the words of a state: rejected",
+             closed(DEF_LEFT),
+             states.get(DEF_NOT_BUILT) == "Recorded, not built")
+        case("a Status that is none of the four states and not the form",
              err("Status 'Half built' is none of Undetermined, Recorded, not "
-                 "built, Built, never walked, Walked, none of the three "
-                 "closing forms of section D and not the form 'Built, never "
-                 "walked, cannot be forced'")
-             and err("Status 'Closed, for a reason not on the list: nothing to "
-                     "read here.' is none of")
-             and states.get(DEF_NOFORM) is None,
-             states.get(DEF_LAPSED) == "Closed"
-             and states.get(STYLE_DEF) == "Built, never walked")
-        case("a run on a closed defect",
-             err("a run on %r, which is Closed and cannot be walked" % DEF_LAPSED)
-             and reason(DEF_LAPSED, "2026-01-11") == "the thing is not built",
-             counts(DEF_CHECK, "2026-01-11"))
-        case("closed defects counted apart and listed in their own list, a "
-             "defect answered by a convention alone staying recorded",
-             "CLOSED DEFECTS (reason and proof, in no list of open things): 4\n"
-             in report and DEF_LAPSED not in states_block
-             and "  %-22s %d\n    %-20s %d\n" % ("Closed", 4, "defect", 4)
-             in report,
-             states.get(DEF_FURTHER) == "Recorded, not built"
-             and DEF_FURTHER not in closed_block and DEF_FURTHER in states_block)
+                 "built, Built, never walked, Walked and not the form 'Built, "
+                 "never walked, cannot be forced'"),
+             states.get(STYLE_DEF) == "Built, never walked")
         # the defects as blocks of docs/defects.md: every way a block is
         # rejected, the four states off Fix, the state the block says
         # against the one computed, the sections against the plan, and the
@@ -4989,7 +4932,8 @@ def selftest():
              err("the field Should is missing"),
              states.get(DEF_NOT_BUILT) == "Recorded, not built")
         case("two blocks with one title",
-             err("the title 'a defect' stands on line 37 already"),
+             err("the title 'a defect' stands on line %d already"
+                 % (files_of(root, DEFECTS).index("### " + DEF_NOT_BUILT) + 1)),
              states.get(DEF_CHECK) is not None)
         case("a title carrying ' / ', which is the name of a thing",
              err("the title 'alpha / Alpha / blue sky' carries ' / ', which "
@@ -5002,22 +4946,56 @@ def selftest():
              "twice",
              err("not a field line of the block 'a block with a wrapped "
                  "field'; a field is one of Wrong, Should, Found, Fix, Status, "
-                 "Note, Trigger, Bench, Cost and stands on one physical line")
-             and err("the block 'a block with a wrapped field' carries Note "
+                 "Trigger, Bench, Cost and stands on one physical line")
+             and err("the block 'a block with a wrapped field' carries Status "
                      "twice"),
-             states.get(DEF_CHECK) == "Walked")
-        case("a heading in none of the three forms, and a line under a "
-             "heading that opens no block",
-             err("heading '## Something else' is none of '## Milestone "
-                 "<number>', '## Without a milestone' and '## Not yet sorted'")
+             states.get(DEF_CHECK) == "Built, never walked")
+        case("a line Note under a block: rejected with where the reason of a "
+             "demand stands, and not as a line that is no field",
+             err("the block %r carries a Note; a block carries none, and the "
+                 "reason of a demand stands as 'reason: ...' in its Should"
+                 % DEF_NOTE)
+             and not any("not a field line of the block %r" % DEF_NOTE in e
+                         for e in derrors),
+             not any("carries a Note" in e and "%r" % DEF_CHECK in e
+                     for e in derrors))
+        case("a field the order puts before the one above it, Should behind "
+             "Found: rejected, the order named; Trigger, Bench and Cost "
+             "behind the five required fields: taken",
+             err("the block %r carries Should behind Found; the fields stand "
+                 "in the order Wrong, Should, Found, Fix, Status, Trigger, "
+                 "Bench, Cost" % DEF_ORDER),
+             not any("the fields stand in the order" in e
+                     and "%r" % DEF_CHECK in e for e in derrors)
+             and states.get(DEF_CHECK) == "Built, never walked")
+        case("a block with two fields behind a later one, Wrong and Should "
+             "behind Fix: named once, for the one step back in the order, "
+             "and not once for each field; a block with its fields in the "
+             "order: not named",
+             has(res_a_blocks, "the block %r carries Wrong behind Fix; the "
+                 "fields stand in the order Wrong, Should, Found, Fix, "
+                 "Status, Trigger, Bench, Cost" % AD_ORDER_TWO)
+             and len([m for m in messages_of(res_a_blocks)
+                      if "the block %r carries" % AD_ORDER_TWO in m]) == 1,
+             not any("the fields stand in the order" in m
+                     and "%r" % AD_FORCED in m
+                     for m in messages_of(res_a_blocks)))
+        case("a heading of the second level that is not '## Milestone "
+             "<number>', '## Without a milestone' and '## Not yet sorted' "
+             "among them, and a line under a heading that opens no block",
+             all(err("heading %r is not '## Milestone <number>', the one "
+                     "form of a heading of the second level" % h)
+                 for h in ("## Something else", "## Without a milestone",
+                           "## Not yet sorted"))
              and err("a line under a section heading that opens no block"),
              [h for _, h in res.sections][:2] == ["## Milestone 1",
-                                                   "## Without a milestone"])
+                                                   "## Milestone 9"]
+             and not any("heading '## Milestone" in e for e in derrors))
         case("a block under a milestone the plan does not number",
              err("stands under '## Milestone 9', and 9 is no milestone under "
                  "'## The milestones, in this order' in docs/plan.md"),
              states.get(DEF_M1) == "Recorded, not built"
-             and states.get(DEF_NONE_M) == "Recorded, not built")
+             and states.get(DEF_NOT_BUILT) == "Recorded, not built")
         case("a Fix that is none, not determined, an anchor, or in no form",
              err("Fix 'nonsense' is not `FILE` \"TEXT\", none or not "
                  "determined"),
@@ -5028,7 +5006,7 @@ def selftest():
         case("a Fix pointing at docs/roadmap.md or at docs/defects.md",
              err("Fix points at docs/roadmap.md, where no repair stands")
              and err("Fix points at docs/defects.md, where no repair stands"),
-             states.get(DEF_CHECK) == "Walked")
+             states.get(DEF_CHECK) == "Built, never walked")
         case("a Fix not found, or found more than once",
              err("Fix 'this text stands nowhere' in skills/alpha/SKILL.md: not "
                  "found")
@@ -5046,7 +5024,7 @@ def selftest():
                  "docs/roadmap.md: 'A head that stands nowhere.'")
              and err("Found names a head standing 2 times under '## Known "
                      "gaps' in docs/roadmap.md: 'A head that stands twice.'"),
-             states.get(DEF_CHECK) == "Walked")
+             states.get(DEF_CHECK) == "Built, never walked")
         # the two forms of a Found that is no head of an entry
         f_states = {d["name"]: d["state"] for d in res_found.defects}
         case("a Found of the form #<number>, the pull request that brings the "
@@ -5128,14 +5106,107 @@ def selftest():
                  "compute' says 'Walked', and the tool computes Built, never "
                  "walked")
              and states.get(DEF_SAYS) == "Built, never walked",
-             not any("the block %r says" % DEF_CHECK in e for e in derrors)
-             and not any("the block %r says" % DEF_LAPSED in e for e in derrors))
+             not any("the block %r says" % DEF_CHECK in e for e in derrors))
         case("a run on a defect held against its Fix line alone",
              not counts(GREY, "2026-01-06"),
-             counts(DEF_CHECK, "2026-01-11")
-             and any(r["thing"]["name"] == DEF_CHECK and r["counts"]
-                     and list(r["thing"]["range"]) == [(CONV, 5)]
+             counts(DEF_WALKED, "2026-01-11")
+             and any(r["thing"]["name"] == DEF_WALKED and r["counts"]
+                     and list(r["thing"]["range"]) == [("hooks/fix.sh", 2)]
                      for r in res.runs))
+        # a run on a block, section C: rejected where the Fix is built and
+        # does not lie in the code, taken where it lies under one of the
+        # four directories of the code
+        D_RUN = "2026-01-11"
+
+        def text_run(title, rel):
+            return err("a run on the block %r, whose Fix lies in %s and not "
+                       "under %s: no run stands on such a block; the run of "
+                       "a text stands on the thing that stands on the line "
+                       "of the Fix, and a block whose Fix lies under a check "
+                       "heading of docs/skill-conventions.md is done as that "
+                       "file says" % (title, rel, dirs_named(CODE_TOPS))) \
+                and reason(title, D_RUN) == ("the Fix of the block does not "
+                                             "lie in the code") \
+                and states.get(title) == "Built, never walked"
+
+        def code_run(title):
+            return reason(title, D_RUN) == ("the version of the run is not "
+                                            "recorded") \
+                and states.get(title) == "Built, never walked"
+
+        def unbuilt_run():
+            return err("a run on %r, which is Recorded, not built and cannot "
+                       "be walked" % DEF_NOT_BUILT)
+        case("a run on a block whose Fix stands in a skill: rejected, the "
+             "block built and never walked; a run on the thing in the skill: "
+             "counted",
+             text_run(DEF_TEXT_SKILLS, "skills/zeta/SKILL.md"),
+             counts(BLUE, "2026-01-12"))
+        case("a run on a block whose Fix stands in a shared text: rejected",
+             text_run(DEF_TEXT_SHARED, "shared/inserted.md"),
+             counts(BLUE, "2026-01-12"))
+        case("a run on a block whose Fix stands in the output style: rejected",
+             text_run(DEF_TEXT_STYLE, STYLE),
+             counts(BLUE, "2026-01-12"))
+        case("a run on a block whose Fix stands under the check heading '## "
+             "Before you change anything, run this' of the conventions: "
+             "rejected",
+             text_run(DEF_CHECK_FIRST, CONV),
+             counts(BLUE, "2026-01-12"))
+        case("a run on a block whose Fix stands under the check heading '## "
+             "Before a handover, run these' of the conventions: rejected",
+             text_run(DEF_CHECK_HANDOVER, CONV),
+             counts(BLUE, "2026-01-12"))
+        case("a run on a block whose Fix lies under hooks/: taken; a run on a "
+             "block that is not built: rejected",
+             unbuilt_run(),
+             code_run(DEF_HOOKS))
+        case("a run on a block whose Fix lies under bin/: taken; a run on a "
+             "block that is not built: rejected",
+             unbuilt_run(),
+             code_run(DEF_BIN))
+        case("a run on a block whose Fix lies under scripts/: taken; a run on a "
+             "block that is not built: rejected",
+             unbuilt_run(),
+             code_run(DEF_SCRIPTS))
+        # read by its absence from the rejections, so that the case below
+        # alone turns red where a workflow is not shipped
+        case("a run on a block whose Fix lies under .github/: not rejected as "
+             "a run on a text; a run on a block that is not built: rejected",
+             unbuilt_run(),
+             not any(e.startswith("a run on the block %r, whose Fix"
+                                  % DEF_GITHUB) for e in errors))
+        case("a Fix in a workflow under .github/: built, its block carrying "
+             "a state; a Fix under a directory the tool classifies nowhere: "
+             "rejected",
+             err("Fix under misc/elsewhere.md is neither a shipped directory "
+                 "nor docs/ or README.md"),
+             states.get(DEF_GITHUB) == "Built, never walked")
+        case("a block walked by a run that counts: rejected as done, leaving "
+             "the list with its runs, and not as a block that says another "
+             "state; a block under a run that does not count: taken",
+             err("the block %r is walked, a run on it counting: it is done "
+                 "and leaves the list with its runs" % DEF_WALKED)
+             and states.get(DEF_WALKED) == "Walked"
+             and not any("the block %r says" % DEF_WALKED in e for e in derrors),
+             states.get(DEF_HOOKS) == "Built, never walked"
+             and not any("the block %r is walked" % DEF_HOOKS in e
+                         for e in derrors))
+        case("a block whose Status says Walked, walked by a run that counts: "
+             "rejected as done all the same, and not as a block that says "
+             "another state; the block saying Built, never walked under a "
+             "run that does not count: taken",
+             has(res_w_red, "the block %r is walked, a run on it counting: it "
+                 "is done and leaves the list with its runs" % WD)
+             and any(d["name"] == WD and d["state"] == "Walked"
+                     and d["rec"].value("Status") == "Walked"
+                     for d in res_w_red.defects)
+             and not any("the block %r says" % WD in m
+                         for m in messages_of(res_w_red)),
+             any(d["name"] == WD and d["state"] == "Built, never walked"
+                 for d in res_w_clean.defects)
+             and not any("the block %r" % WD in m
+                         for m in messages_of(res_w_clean)))
         case("Trigger, Bench and Cost read as anchors, the roadmap allowed",
              err("Fix points at docs/roadmap.md"),
              (R, rline("A defect answered by a check.")) in covered
@@ -5145,29 +5216,29 @@ def selftest():
                  "stand nowhere else"),
              not has(res, "cannot be read, and the defects stand nowhere else"))
         report = render(res)
-        case("the report: the defects by section with their states counted, "
-             "the blocks not yet sorted and the blocks with 'not stated' "
-             "listed",
+        case("the report: the defects by section with their states counted "
+             "and the blocks with 'not stated' listed; no state and no list "
+             "for a defect that is done, and none for blocks under no "
+             "milestone",
              "  ## Milestone 1: 1 (Recorded, not built 1)\n    %-22s %s  (none)"
              % ("Recorded, not built", DEF_M1) in report
-             and "\n  ## Not yet sorted: " in report
-             and ("DEFECTS UNDER ## Not yet sorted (not yet sorted into a "
-                  "milestone): ") in report
-             and "\n  " + DEF_NOT_BUILT + "\n" in report.split(
-                 "DEFECTS UNDER", 1)[1].split("\n\n", 1)[0]
+             and "\n  ## Milestone 2: " in report
              and "\nDEFECTS WITH 'not stated' IN Wrong OR Should: " in report
              and "\n  " + DEF_UNDET + "\n" in report.split(
                  "DEFECTS WITH 'not stated'", 1)[1].split("\n\n", 1)[0] + "\n",
-             "\n  " + DEF_M1 + "\n" not in report.split(
-                 "DEFECTS UNDER", 1)[1].split("\n\n", 1)[0] + "\n"
-             and "\n  " + DEF_CHECK + "\n" not in report.split(
+             "\n  " + DEF_CHECK + "\n" not in report.split(
                  "DEFECTS WITH 'not stated'", 1)[1].split("\n\n", 1)[0] + "\n"
              and "DEFECTS of docs/defects.md, by section" in render(res_clean)
-             and "  ## Not yet sorted: 1 (Recorded, not built 1)\n"
-             in render(res_clean))
+             and "  ## Milestone 1: 1 (Recorded, not built 1)\n"
+             in render(res_clean)
+             and not any(gone in r for r in (report, render(res_clean))
+                         for gone in ("CLOSED DEFECTS", "DEFECTS UNDER",
+                                      "\n  Closed ")))
         # the form of section D for a built defect whose case cannot be
         # forced
         forced_d = [d for d in res.defects if d["name"] == DEF_FORCED]
+        forced_list = report.split("DEFECTS BUILT WHOSE CASE CANNOT BE FORCED",
+                                   1)[1].split("\n\n", 1)[0] + "\n"
         decided_at = rline("the case does not arise, decided here for the self-test")
         case("the form 'Built, never walked, cannot be forced': taken where the "
              "tool computes Built, never walked and the decision line stands "
@@ -5192,10 +5263,26 @@ def selftest():
              and not any(DEF_FORCED in e for e in derrors)
              and len(forced_d) == 1 and forced_d[0]["forced"] == (R, decided_at)
              and "DEFECTS BUILT WHOSE CASE CANNOT BE FORCED (the form of section "
-                 "D, decided by the person; not open): 1\n  %s  (decided in "
-                 "docs/roadmap.md:%d)\n" % (DEF_FORCED, decided_at) in report
+                 "D, decided by the person; not open): %d\n"
+                 % len([d for d in res.defects if d["forced"]]) in report
+             and "\n  %s  (decided in docs/roadmap.md:%d)\n"
+                 % (DEF_FORCED, decided_at) in forced_list
              and "  %s  (skills/zeta/SKILL.md:1; cannot be forced, decided in "
                  "docs/roadmap.md:%d)\n" % (DEF_FORCED, decided_at) in report)
+        in_defects_at = files_of(root, DEFECTS).index(
+            "- Should: " + IN_DEFECTS + ", and so it is left as it is") + 1
+        case("the decision line of a case that cannot be forced standing in "
+             "docs/defects.md: found once, the Status that quotes it left out "
+             "of the count; standing twice in the roadmap: red",
+             err("cannot be forced: 'A head that stands twice.' in "
+                 "docs/roadmap.md: found more than once"),
+             states.get(DEF_FORCED_IN_DEFECTS) == "Built, never walked"
+             and not any("%r" % DEF_FORCED_IN_DEFECTS in e for e in derrors)
+             and any(d["name"] == DEF_FORCED_IN_DEFECTS
+                     and d["forced"] == (DEFECTS, in_defects_at)
+                     for d in res.defects)
+             and "\n  %s  (decided in docs/defects.md:%d)\n"
+                 % (DEF_FORCED_IN_DEFECTS, in_defects_at) in forced_list)
         # where a record stands: the table carries the branches of the texts
         # the model loads and, of the code, what a session alone shows; the
         # search set is the lines of those texts and of nothing else
@@ -5252,8 +5339,9 @@ def selftest():
         # a milestone this branch declares reached, section F
         case("a milestone this branch declares reached: red for an open block "
              "and for 'not stated' in its section and for an open block outside "
-             "the section of a milestone not yet reached; green for a walked, "
-             "a closed and a cannot-be-forced block there, for a block under a "
+             "the section of a milestone not yet reached; not held as open, "
+             "a walked block, red as done, and a cannot-be-forced block, in "
+             "the section and outside it; green for a block under a "
              "milestone not yet reached, and where no Done line is added, the "
              "branch point read under the heading '## Twelve milestones, in "
              "this order'",
@@ -5262,12 +5350,15 @@ def selftest():
              and has(res_d_red, "milestone 1 is reached on this branch, and the "
                      "block %r in its section carries 'not stated'" % GD_NS)
              and has(res_d_red, "milestone 1 is reached on this branch, and the "
-                     "open block %r stands under '## Without a milestone', "
+                     "open block %r stands under '## Milestone 3', "
                      "outside the section of a milestone not yet reached"
                      % GD_OUTSIDE)
+             and has(res_d_red, "the block %r is walked, a run on it "
+                     "counting: it is done and leaves the list with its runs"
+                     % GD_NS)
              and len(res_d_red.done_errors) == 3
              and not any(t in e for _, e in res_d_red.done_errors
-                         for t in (GD_LATER, GD_FORCED, GD_CLOSED, GD_THIRD))
+                         for t in (GD_LATER, GD_FORCED, GD_THIRD))
              and exit_code(res_d_red) == 2
              and res_d_red.done == {"reached": ["1", "3"], "added": ["1"],
                                     "note": None, "base": g1}
@@ -5333,21 +5424,84 @@ def selftest():
         case("a Fix pointing at an archive of the roadmap",
              aerr("Fix points at docs/roadmap-archive-1.md, where no repair "
                   "stands"),
-             states.get(DEF_CHECK) == "Walked")
-        case("a defect closed as left on purpose, decided in an archived "
-             "entry: the decision line found once, the archive's closing line "
-             "that quotes it left out of the count; a text standing twice, or "
-             "not at all, in the archive: red; a run and a Trigger pointing "
-             "at a line of the archive",
-             aerr("closed as left on purpose: %r in docs/roadmap-archive-1.md: "
-                  "found more than once, on lines 9 and 10, so it is not an "
-                  "anchor" % A_TWICE)
-             and aerr("closed as left on purpose: %r in "
-                      "docs/roadmap-archive-1.md: not found" % A_GONE),
-             a_states.get(AD_LEFT) == "Closed"
+             states.get(DEF_CHECK) == "Built, never walked")
+        case("a built defect whose case cannot be forced, decided in an "
+             "archived entry: the decision line found once, the archive's "
+             "closing line that quotes it left out of the count; a text "
+             "standing twice, or not at all, in the archive: red; a run and a "
+             "Trigger pointing at a line of the archive",
+             aerr("cannot be forced: %r in docs/roadmap-archive-1.md: found "
+                  "more than once, on lines 9 and 10, so it is not an anchor"
+                  % A_TWICE)
+             and aerr("cannot be forced: %r in docs/roadmap-archive-1.md: not "
+                      "found" % A_GONE),
+             a_states.get(AD_FORCED) == "Built, never walked"
+             and any(d["name"] == AD_FORCED and d["forced"] == (ARCH1, 7)
+                     for d in res_a_green.defects)
              and all(r["counts"] for r in res_a_green.runs)
              and len(res_a_green.runs) == 1
              and not res_a_green.broken_count())
+        b_forced = {d["name"]: d["forced"] for d in res_a_blocks.defects}
+        b_messages = messages_of(res_a_blocks)
+
+        def not_forced(title, rel, text, why):
+            """The block rejected with this reason for its decision line,
+            and with no other message."""
+            return has(res_a_blocks, "cannot be forced: %r in %s: %s"
+                       % (text, rel, why)) \
+                and title not in b_forced \
+                and len([m for m in b_messages
+                         if "%r in %s: " % (text, rel) in m]) == 1
+        case("a closing line of the form lapsed that carries its commit and "
+             "quotes the decision line of a case that cannot be forced: left "
+             "out of the count, the line found once; a text standing twice "
+             "outside a closing line: red",
+             aerr("cannot be forced: %r in docs/roadmap-archive-1.md: found "
+                  "more than once" % A_TWICE),
+             b_forced.get(AD_FORCED_LAPSED) == (ARCH1, 11)
+             and not any("%r" % A_LAPSED in m for m in b_messages))
+        case("a closing line that names another text than the decision line "
+             "of a case that cannot be forced and carries that text beside "
+             "its form: counted, so that the text stands twice; a closing "
+             "line that quotes the text itself: left out of the count",
+             not_forced(AD_FORCED_BESIDE, ARCH1, A_BESIDE,
+                        "found more than once, on lines 13 and 14, so it is "
+                        "not an anchor"),
+             b_forced.get(AD_FORCED) == (ARCH1, 7))
+        case("the decision line of a case that cannot be forced named in a "
+             "file outside the repository that carries it, through '..' or "
+             "from the root of the file system: read as no file; named in a "
+             "file of the repository: found",
+             not_forced(AD_FORCED_DOTS, "../" + OUTSIDE, A_OUT,
+                        "the file cannot be read")
+             and not_forced(AD_FORCED_ROOT, os.path.join(tmp, OUTSIDE), A_OUT,
+                            "the file cannot be read")
+             and A_OUT in files_of(arch, "../" + OUTSIDE)[0]
+             and A_OUT in files_of(arch, os.path.join(tmp, OUTSIDE))[0],
+             b_forced.get(AD_FORCED) == (ARCH1, 7))
+        case("the decision line of a case that cannot be forced named in a "
+             "file that is not there: rejected, the file cannot be read; in "
+             "a file that is there: found",
+             not_forced(AD_FORCED_NO_FILE, "docs/nowhere.md", A_DECIDED,
+                        "the file cannot be read"),
+             b_forced.get(AD_FORCED) == (ARCH1, 7))
+        case("the decision line of a case that cannot be forced longer than "
+             "80 characters: rejected; one of fewer: found",
+             len(A_LONG) > 80
+             and not_forced(AD_FORCED_LONG, ARCH1, A_LONG,
+                            "longer than 80 characters"),
+             len(A_DECIDED) <= 80 and b_forced.get(AD_FORCED) == (ARCH1, 7))
+        case("the decision line of a case that cannot be forced shorter than "
+             "20 characters and not a whole line: rejected; a whole line of "
+             "that length: found",
+             not_forced(AD_FORCED_SHORT, ROADMAP, "Known gaps",
+                        "shorter than 20 characters and not a whole line"),
+             b_forced.get(AD_FORCED_WHOLE) == (ROADMAP, 3))
+        case("the decision line of a case that cannot be forced with a blank "
+             "before it: rejected; the same text without the blank: found",
+             not_forced(AD_FORCED_BLANK, ARCH1, " " + A_DECIDED,
+                        "carries leading or trailing whitespace"),
+             b_forced.get(AD_FORCED) == (ARCH1, 7))
         case("an archive that stood at the branch point, changed, removed or "
              "renamed: red with its name; unchanged: green",
              has(res_a_changed, "the archive docs/roadmap-archive-1.md is not "

@@ -1287,6 +1287,7 @@ open defect of this set stands there as one block, in the form the header of
 `scripts/devloop-stock-take` gives in its section F; the tool reads the blocks,
 computes every state itself — "Never assert state — query it" above — and goes
 red where a block breaks the form or names another state than it computes. A
+block carries no line `Note`, and no field of it carries history. A
 new block names in `Found` the pull request that brings it or the run in which
 the defect showed, and a block that is done leaves the list. Done is a block
 whose case can no longer arise, what it names being gone or corrected; one the
@@ -1317,9 +1318,14 @@ on". The sections stand in the order the plan gives its milestones. A block
 keeps its title wherever it stands and however its text changes, since runs
 and other places name it by the title, and a block whose `Found` is the head
 of an entry keeps it. `Trigger`, `Bench` and `Cost` name how the defect could
-be walked. A run stands on a block only where the block's `Fix` lies under
-`hooks/`, `bin/`, `scripts/` or `.github/`, and leaves `docs/stock-take.tsv`
-with its block. That the case of a built defect cannot be forced, the mark
+be walked. A run stands on a block only where the block's `Fix` lies in the
+code, under `hooks/`, `bin/`, `scripts/` or `.github/`, and leaves
+`docs/stock-take.tsv` with its block; the tool rejects a run on a block whose
+`Fix` lies anywhere else. A block with its `Fix` in a text under `skills/`,
+`shared/` or `output-styles/` counts as walked when a run that counts stands on
+a behaviour, a thing of `docs/stock-take.tsv`, to whose lines the line of the
+`Fix` belongs by section D of the header of `scripts/devloop-stock-take`.
+That the case of a built defect cannot be forced, the mark
 section D of the header of `scripts/devloop-stock-take` gives, the person
 decides. A milestone counts as reached only when no block in its section
 is open or carries `not stated`, and no open block stands outside the section
@@ -1328,6 +1334,49 @@ line "Done on" to a milestone of `docs/plan.md`. And the order that works on a
 milestone reads the
 blocks of its section against the code before it builds: read for every block
 at once, the reading would be done twice and be stale by the build.
+
+A new block is written by these rules:
+
+1. `Should` says what must hold, in the present tense and in full, and names
+   the file it speaks of; the name of a skill alone stands for its `SKILL.md`.
+   A place without a commit it names by its text, as the `Wrong` does.
+   It leaves out every date, "since" and "until then" as a time, an earlier
+   form or an earlier wording, the name of an entry of the roadmap, the number
+   or the letter of a decision, a run, a project, the number of a record, a
+   version of devloop, a pull request, "replaces …", "recorded …" and the name
+   of the milestone. It keeps "since" as a reason, "reason: …",
+   "not chosen: …", a reference to an order in `docs/plan.md` without its
+   date, a date or a version of devloop that decides what a demand holds for,
+   which projects for one, and a "replaces …" that is itself the demand.
+2. An approved wording the `Should` names by the place where
+   `docs/rationale.md` holds it, in the form: in the wording
+   `docs/rationale.md` holds under "## `<file>`", and, where the section of
+   the file carries headings of the third level, the "### <heading>" the
+   wording stands under with it. Where `docs/rationale.md` does not hold the
+   wording, the `Should` carries it word for word, without the day it was
+   approved. A `Should` is a text to Claude,
+   and its own wording is not approved.
+3. `Wrong` says what goes wrong, as a case at an exact place: in the past
+   tense where the text says something else today, in the present tense where
+   the case stands so today, and, where one part still stands so and another
+   does not, each part in its own tense. It names no day, no run, no project,
+   no number of a record, no version of devloop, no pull request and no entry,
+   and it does not say what is built. The values that make the defect stay,
+   the versions of other programs and a place given by line numbers at a
+   commit among them. A place without a commit the `Wrong` names by its text:
+   a heading, a step, the opening of a paragraph, in a program a string that
+   stands there once. It names the file of the place, or the skill in whose
+   `SKILL.md` the place lies. How well the case is established stands in the
+   `Wrong`: one that tells what a run did says it by that, and so does one in
+   the present tense with quotes that stand; any other names what the case
+   was found by, "read off the text" or "measured by feeding the hook its
+   JSON" for instance, and "no run met it" only where a place says so.
+4. Where a later block narrows the `Should` of an earlier one, the `Should`
+   of the earlier block asks the whole of what the two demand.
+5. Before a `Should` is written, the repository is searched for a short piece
+   of its subject, the archives of the roadmap included. Where the `Should`
+   contradicts a point under "## Decisions taken against" in
+   `docs/roadmap.md`, or a later decision, the decision holds.
 
 **An archive of the roadmap never changes.** An archive,
 `docs/roadmap-archive-<n>.md`, is `docs/roadmap.md` as it stood when it was
