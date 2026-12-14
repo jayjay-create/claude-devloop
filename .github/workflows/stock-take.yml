@@ -55,7 +55,7 @@
 # scripts/devloop-run-workflow, where it runs this file on a machine, runs
 # that job's step of the self-tests and the hooks a second time behind a
 # stand-in for uname that answers as Git Bash, the job's comment saying what
-# that run is and what it does not reach; docs/plan.md under milestone 12.
+# that run is and what it does not reach.
 # The rule on titles is held by scripts/devloop-titles: the last step of the
 # job stock-take runs it with the title of the pull request, the step before
 # it runs its self-test, and the job hooks on every system runs that
@@ -625,8 +625,11 @@ jobs:
   # it".
   # The job has thirty minutes on each of its four systems: they hold a
   # runner under windows-latest twice as slow as a fast one, with room for
-  # the steps the job gains, and a step that hangs is still stopped at them;
-  # docs/plan.md under milestone 12, with what was not chosen.
+  # the steps the job gains, and a step that hangs is still stopped at them.
+  # One limit for all four and none for windows-latest alone, since
+  # scripts/devloop-run-workflow reads timeout-minutes as a number and
+  # resolves no expression of the matrix; one job and not several, since
+  # every further job is a check the owner has to make required on main.
   # scripts/devloop-run-workflow, where it runs this
   # file on a machine, runs the step of the self-tests and the hooks below a
   # second time, with RUNNER_OS reading Windows and behind a stand-in for
@@ -807,7 +810,7 @@ jobs:
             case "$OUT" in *"$s"*) ;; *) ok=no; echo "    the block does not carry: $s" ;; esac
           done
           [ "$RC" -eq 2 ] && [ "$ok" = yes ] || { echo "the guard on the mark did not block the write of the mark as its message says"; red=1; }
-          # the guard on the PowerShell tool, docs/plan.md under milestone 12: git push origin main sent to the PowerShell tool is turned down with 2 and the message that has the model run the same command with the Bash tool where docs/agents/ stands, as in the project here, and let through with 0 and nothing said in a directory where none stands
+          # the guard on the PowerShell tool: git push origin main sent to the PowerShell tool is turned down with 2 and the message that has the model run the same command with the Bash tool where docs/agents/ stands, as in the project here, and let through with 0 and nothing said in a directory where none stands
           PS=$("$PY" -c 'import json, sys; print(json.dumps({"session_id": "s1", "cwd": sys.argv[1], "permission_mode": "default", "tool_use_id": "toolu_hooksps", "hook_event_name": "PreToolUse", "tool_name": "PowerShell", "tool_input": {"command": "git push origin main", "description": "push"}}))' "$P")
           RC=0; OUT=$(cd "$P" && printf '%s' "$PS" | "$ROOT/hooks/pre-tool-use-powershell-guard.sh" 2>&1) || RC=$?
           echo "PreToolUse PowerShell pre-tool-use-powershell-guard.sh, git push origin main where docs/agents/ stands: exit $RC"
@@ -882,7 +885,7 @@ jobs:
           handed pre-tool-use-install-guard.sh "PreToolUse Bash pre-tool-use-install-guard.sh, pipx install devloop-probe-does-not-exist where origin/main carries no record" "$(bash_call "pipx install devloop-probe-does-not-exist")" 1
           handed stop-checks.sh "Stop stop-checks.sh, the third attempt at a blocking filled class whose check is red" "$STOP" 3
           echo "note the eight cases of the four hooks that hand a command over took $((SECONDS - S)) seconds on this system; this line decides nothing"
-          # bin/devloop-text skill-name, the text every skill loads with the rule on the two forms of a handover, docs/plan.md under milestone 12: no other step of this job runs bin/devloop-text on any system, and without this one the line it puts into the rule in the place of ${DEVLOOP_SURFACE} is read on none. The program runs twice, without CLAUDE_CODE_ENTRYPOINT and with it on cli, as the eight cases above, and both times without TERM_PROGRAM, which reads vscode in the terminal of VS Code and would make the surface terminal-vscode there
+          # bin/devloop-text skill-name, the text every skill loads with the rule on the two forms of a handover: no other step of this job runs bin/devloop-text on any system, and without this one the line it puts into the rule in the place of ${DEVLOOP_SURFACE} is read on none. The program runs twice, without CLAUDE_CODE_ENTRYPOINT and with it on cli, as the eight cases above, and both times without TERM_PROGRAM, which reads vscode in the terminal of VS Code and would make the surface terminal-vscode there
           # wanted, in both: exit 0, ${DEVLOOP_SURFACE} nowhere in what the program printed, and the line bin/devloop-surface prints for this system and this situation, whole, on a line of its own, indented by four blanks as shared/skill-name.md carries the word. Under Windows system windows and handover windows in both, the system going before the surface, surface unknown without the variable and terminal with cli; on the three other systems system macos or linux, surface and handover unknown without the variable and terminal with cli. The system is taken off RUNNER_OS, as the eight cases take Windows off it, and not off uname, which the program under test reads itself. A case that comes out otherwise turns the step red and prints what the program printed
           texted() {
             local entry with sur hand sys want code got miss

@@ -16580,6 +16580,26 @@ stops holding — the reason is the point, not the verdict.
   or a change reaches `main` past the required checks — a condition derived
   from the reason, the decision naming none.
 
+- **Bringing devloop into a project's cloud threads through its plugins.**
+  A plugin entered in the project's settings loads in the cloud threads of a
+  project, the vendor's projects page under "What threads pick up from your
+  repositories" and "Get skills, plugins, connectors, and tools into
+  threads". Rejected because whether its hooks run there the pages do not
+  say, and a cloud session reads no `~/.claude/settings.json`, where the rule
+  for the run without the person stands: a protection that is only partly
+  there and whose missing parts do not show is worse than a plain boundary.
+  Reopen where the vendor changes what cloud sessions load.
+
+- **Switching the PowerShell tool off in the project's settings.** Besides
+  the guard that turns every call of the PowerShell tool down,
+  `"CLAUDE_CODE_USE_POWERSHELL_TOOL": "0"` in the env block of the project's
+  `.claude/settings.local.json`, written after a question at setup, would
+  keep the model from seeing the tool. Rejected because it costs one question
+  more at setup, one file more that devloop writes and checks, and the tool
+  off in the project for the person's own work too, for a problem that is not
+  measured, that the model tries PowerShell despite the rule at the session's
+  start. Reopen where the closing run under Windows counts such calls.
+
 ## Names that were rejected
 
 Kept so nobody re-proposes them: `plan-feature` and `build-feature` (the pair

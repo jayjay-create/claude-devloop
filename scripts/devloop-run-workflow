@@ -66,12 +66,17 @@ the steps of the file that ran. One line before it says what the run is and
 what it does not reach. The stand-in answers uname and nothing else: OSTYPE,
 the forms of pwd and HOME, os.name in the programs written in Python and the
 tools of Git Bash stay those of this system, and what hangs on them stays
-with the job under windows-latest. OSTYPE is not set, docs/plan.md under
-milestone 12: bin/devloop-bounded takes its look at
-/proc off OSTYPE, and with msys there under Linux its self-test would be red
-by construction; and the one program that takes Windows off OSTYPE,
+with the job under windows-latest. OSTYPE is not set: bin/devloop-bounded
+takes its look at /proc off OSTYPE, and with msys there under Linux its look
+is kill with the signal 0 alone, so that its case
+"does not end, all of it ended on the SIGTERM" would be red by construction
+wherever nobody reaps an orphaned process, the watchdog waiting a second out
+there, and for no fault of the program; and OSTYPE would bring no branch of a
+program to run, since the one program that takes Windows off OSTYPE,
 bin/devloop-command-reader, names its system in its self-test through
-DEVLOOP_READER_OS, so that OSTYPE would bring no branch to run. A case of a
+DEVLOOP_READER_OS, and of the self-tests it would bring one case alone into
+its form for Windows, the last of bin/devloop-surface, which is left out
+below. A case of a
 self-test that holds the answer of uname against a second source of the
 system would be red behind the stand-in by construction and not for a fault;
 so the second run sets DEVLOOP_UNAME_STAND_IN, to what the stand-in answers,
@@ -215,7 +220,8 @@ the reader itself, is not restricted by its code signature, System
 Integrity Protection is off or the reader carries an entitlement of
 Apple's, bsd/kern/kern_sysctl.c lines 1480 to 1499 of xnu-12377.121.6, and
 the sleep and the bash of the system carry CS_RESTRICT, the same point. That
-limit is left on purpose, docs/plan.md under milestone 12, and nothing is
+limit is left on purpose, since a mark in the step's environment would miss
+on macOS the plainest case, a sleep or a bash of the system, and nothing is
 built for it. Where ps does not answer, the holder's
 process group alone is ended, and where something still stands after the
 five seconds, the line of the step says so behind "as GitHub stops the job"
@@ -239,7 +245,10 @@ Under Windows none of this is built: a step runs under no holder,
 at the timeout its one process is ended and nothing it started, the program
 then waits for the step's output to close, a step that has ended is counted
 once its output has closed, and nothing a step left behind is looked for;
-that is left on purpose, docs/plan.md under milestone 12.
+that is left on purpose, since no skill, hook or program under bin/ starts
+this program, it runs under Windows by hand alone, and holding a step with
+everything it starts would take a job object of Windows that only a machine
+under Windows could measure.
 
 The file is read by this program's own reader of the YAML the workflows of
 this repository are written in: mappings and sequences by indentation, a
