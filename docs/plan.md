@@ -886,20 +886,21 @@ sessions of the desktop app, since whoever shuts devloop out of the panel shuts
 out whoever uses VS Code as it opens.
 
 devloop does not reach cloud sessions yet, the cloud threads of a project
-included. A cloud session loads a plugin only where it is added to the person's
-claude.ai account, the vendor's page on installing plugins under "Install a
-plugin", the tab "Cloud session", and claude.ai installs no plugin that has a
-directory `bin/` at its top, the vendor's page on plugin components under
-"Executables". And a cloud session reads no `~/.claude/settings.json`, where
-the rule for the run without the person stands, the vendor's hooks reference
-under "Hook locations", while the classifier of auto mode reads no `autoMode`
-from a project's settings, `docs/skill-conventions.md`, "Environment
-constraints, measured", the point "The classifier of auto mode reads `autoMode`
-from the person's own settings". Two orders under (5) below take devloop
-towards cloud sessions, since a plugin that runs only on the person's own
-computer falls behind the plugins that run there as well; after the second the
-person decides whether this milestone covers cloud sessions. `README.md` is to
-say where devloop runs, which (6) writes.
+included. A cloud session in an environment Anthropic runs loads a plugin only
+where it is added to the person's claude.ai account, the vendor's page on
+installing plugins under "Install a plugin", the tab "Cloud session", and
+claude.ai installs no plugin that has a directory `bin/` at its top, the
+vendor's page on plugin components under "Executables". And a cloud session
+reads no `~/.claude/settings.json`, where the rule for the run without the
+person stands, the vendor's hooks reference under "Hook locations", while the
+classifier of auto mode reads no `autoMode` from a project's settings,
+`docs/skill-conventions.md`, "Environment constraints, measured", the point
+"The classifier of auto mode reads `autoMode` from the person's own settings".
+Two orders under (5) below take devloop towards cloud sessions, since a plugin
+that runs only on the person's own computer falls behind the plugins that run
+there as well; after the second the person decides whether this milestone
+covers cloud sessions. `README.md` is to say where devloop runs, which (6)
+writes.
 
 A command typed with `!` under macOS or Linux that Claude Code runs in
 PowerShell, which takes `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` and `defaultShell`
@@ -1019,19 +1020,20 @@ from Git Bash.
 
 Then, beside the six parts of (5), two orders towards cloud sessions. First
 devloop's programs move out of `bin/` into a directory of another name, since
-claude.ai refuses a plugin with a directory `bin/` at its top; the skills, the
-texts and the hooks call each program by its full path under
-`${CLAUDE_PLUGIN_ROOT}`, so nothing rests on that directory putting them on the
-search path. Then a measurement in a cloud session: whether devloop, added to
-the person's claude.ai account, loads there with its hooks; whether the server
-that reviews the actions of auto mode in a cloud session, the vendor's page on
-permission modes under "Server-side classifier review", blocks an install
-without the rule; and, where it does, whether a rule that the setup script of
-the cloud environment writes into `~/.claude/settings.json` on the cloud
-machine takes effect, the vendor's page on cloud environments under "Setup
-scripts". The rule stands only together with devloop's hooks, since its wording
-tells the classifier that a devloop hook checks each such install,
-`docs/rationale.md` under `bin/devloop-auto-mode-rule`.
+claude.ai refuses a plugin with a directory `bin/` at its top; the skills and
+the texts call each program by its full path under `${CLAUDE_PLUGIN_ROOT}`, the
+hooks and the programs by the path from their own directory, so nothing rests
+on that directory putting them on the search path. Then a measurement in a
+cloud session: whether devloop, added to the person's claude.ai account, loads
+there with its hooks; whether the server that reviews the actions of auto mode
+in a cloud session, the vendor's page on permission modes under "Server-side
+classifier review", blocks an install without the rule; and, where it does,
+whether a rule that the setup script of the cloud environment writes into
+`~/.claude/settings.json` on the cloud machine takes effect, the vendor's page
+on cloud environments under "Setup scripts". The rule stands only together with
+devloop's hooks, since its wording tells the classifier that a devloop hook
+checks each such install, `docs/rationale.md` under
+`bin/devloop-auto-mode-rule`.
 
 Then the blocks on the install guard, on `bin/devloop-tool-state` and on the
 fact hook, the block on scoop among them, and with them the block on the

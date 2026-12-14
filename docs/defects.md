@@ -436,7 +436,7 @@ which milestone it stands and what holds for a run on it stand in
 - Fix: none
 - Status: Recorded, not built
 
-### README.md says nothing of where devloop runs
+### README.md says nothing of where devloop runs, where it runs where Claude Code runs on the person's own computer and not in cloud sessions
 - Wrong: `README.md` says nothing of the surfaces devloop runs on and nothing of cloud sessions, `grep -n -i -E 'cloud|desktop|vs code|terminal' README.md` finding the terminal in the install steps alone at `c5a773c`, while a cloud session, including one in the browser at claude.ai/code, does not load the plugins in the local settings and does not read `~/.claude/settings.json`, where the rule for the classifier of auto mode stands, `bin/devloop-auto-mode-rule` at "the settings file of the user: ~/.claude/settings.json", read at the vendor's pages on plugins and on hooks
 - Should: `README.md` says where devloop runs: where Claude Code runs on the person's own computer, in the terminal, in the extension for VS Code and in the desktop app, and in cloud sessions once milestone 12 covers them, in a wording the person approves before the build.
 - Found: Install blocks held to the code, systems and surfaces decided.
