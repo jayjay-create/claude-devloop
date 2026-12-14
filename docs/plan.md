@@ -861,11 +861,12 @@ said"; "Every offer says where a no leads"; "Never assert state — query it".
 
 Covers: milestone 3 closes on the person's Mac in the terminal, and this
 milestone brings the hooks, the programs and the guards into a form that runs
-on each system and each surface of Claude Code that counts; it does not reach
-cloud sessions. A guard for the PowerShell tool is part of it: every command
-guard stands on the tool `Bash` alone in `hooks/hooks.json`, and a hook that
-matches `Bash` alone never fires for the PowerShell tool, which is on by
-default on Windows with Git Bash.
+on each system and each surface of Claude Code that counts; whether it takes
+devloop into cloud sessions, the person decides after the measurement in (5). A
+guard for the PowerShell tool is part of it: every command guard stands on the
+tool `Bash` alone in `hooks/hooks.json`, and a hook that matches `Bash` alone
+never fires for the PowerShell tool, which is on by default on Windows with Git
+Bash.
 And it brings the commands that keep a machine awake under Linux and under
 Windows, which `setup-checks` step 8 names for macOS alone, `caffeinate`.
 
@@ -884,15 +885,21 @@ terminal —, the graphical panel of the extension for VS Code and the local
 sessions of the desktop app, since whoever shuts devloop out of the panel shuts
 out whoever uses VS Code as it opens.
 
-Cloud sessions devloop does not reach, the cloud threads of a project included:
-a cloud session does not load the plugins installed locally and does not read
-`~/.claude/settings.json`, where the rule for the run without the person
-stands, the vendor's plugins page and its hooks reference on what a cloud
-session loads and reads, and a protection that is only partly there and whose
-missing parts do not show is worse than a plain boundary. `README.md` is to say
-that devloop runs where Claude Code runs on the person's own computer — the
-terminal, the extension for VS Code, the desktop app — and not in cloud
-sessions, which (6) writes.
+devloop does not reach cloud sessions yet, the cloud threads of a project
+included. A cloud session loads a plugin only where it is added to the person's
+claude.ai account, the vendor's page on installing plugins under "Install a
+plugin", the tab "Cloud session", and claude.ai installs no plugin that has a
+directory `bin/` at its top, the vendor's page on plugin components under
+"Executables". And a cloud session reads no `~/.claude/settings.json`, where
+the rule for the run without the person stands, the vendor's hooks reference
+under "Hook locations", while the classifier of auto mode reads no `autoMode`
+from a project's settings, `docs/skill-conventions.md`, "Environment
+constraints, measured", the point "The classifier of auto mode reads `autoMode`
+from the person's own settings". Two orders under (5) below take devloop
+towards cloud sessions, since a plugin that runs only on the person's own
+computer falls behind the plugins that run there as well; after the second the
+person decides whether this milestone covers cloud sessions. `README.md` is to
+say where devloop runs, which (6) writes.
 
 A command typed with `!` under macOS or Linux that Claude Code runs in
 PowerShell, which takes `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` and `defaultShell`
@@ -909,7 +916,7 @@ that runs on every push, and with its run in `docs/stock-take.tsv` for every
 branch of the texts the model loads and for what the code does that only a real
 session shows. The runs, the closing runs of (7):
 one per system in the terminal — macOS, Linux, Alpine and Windows with
-Git Bash —, the cases of milestone 3 included: the skills loaded, the mark
+Git Bash —, the cases of milestone 3 included: the guards read, the mark
 written by the run and an install under a yes;
 under a no, the unwanted side: on the person's Mac a command that asks nothing
 handed over in form A, under Linux with `sudo apt install` a command that asks
@@ -967,8 +974,9 @@ once the counter has run through the numbers there are, on macOS 99999, which
 Linux by default 32768, which `include/linux/threads.h` of Linux at v7.0.14
 defines as `PID_MAX_DEFAULT`, 0x8000, for a kernel not built with
 `CONFIG_BASE_SMALL` and 0x1000 for one that is, so that no run of the milestone
-meets the case between two listings 0.05 seconds apart, and a forced run cannot
-be made on macOS.
+meets the case between two listings 0.05 seconds apart; a forced run would take
+a small limit of numbers in a namespace of its own under Linux and is not built,
+and it cannot be made on macOS.
 
 The case of the block on the fifteen minutes of the job hooks on every system
 cannot be forced, since GitHub chooses the runner a job gets and
@@ -1009,18 +1017,40 @@ unchanged; the form in which `VIRTUAL_ENV` reaches a hook under Windows; and,
 for the block on scoop, where scoop installs and how long a call of it takes
 from Git Bash.
 
+Then, beside the six parts of (5), two orders towards cloud sessions. First
+devloop's programs move out of `bin/` into a directory of another name, since
+claude.ai refuses a plugin with a directory `bin/` at its top; the skills, the
+texts and the hooks call each program by its full path under
+`${CLAUDE_PLUGIN_ROOT}`, so nothing rests on that directory putting them on the
+search path. Then a measurement in a cloud session: whether devloop, added to
+the person's claude.ai account, loads there with its hooks; whether the server
+that reviews the actions of auto mode in a cloud session, the vendor's page on
+permission modes under "Server-side classifier review", blocks an install
+without the rule; and, where it does, whether a rule that the setup script of
+the cloud environment writes into `~/.claude/settings.json` on the cloud
+machine takes effect, the vendor's page on cloud environments under "Setup
+scripts". The rule stands only together with devloop's hooks, since its wording
+tells the classifier that a devloop hook checks each such install,
+`docs/rationale.md` under `bin/devloop-auto-mode-rule`.
+
 Then the blocks on the install guard, on `bin/devloop-tool-state` and on the
-fact hook, the block on scoop among them, in several orders whose sequence the
-person lays down when they arise.
+fact hook, the block on scoop among them, and with them the block on the
+folders `shared/backed-command.md` names under Windows, since the guard and
+`bin/devloop-tool-state` read the same folders, in several orders whose
+sequence the person lays down when they arise.
 
 Then the fourth part of (5), the texts and git: the question that says
 „installiert nichts“ where the run may install nothing; `brew search`; the
 planning that reads the tool records itself beside its call; the install of a
 task on its branch, after the cut; and git missing, too old or without a name
 or an address before the first commit. The fifth part, the check for new
-versions, a workflow of its own that runs once a week and is none of the checks
-`main` requires. The sixth part examines the sandbox of Claude Code and
-reports.
+versions, a workflow of its own that runs once a week at a minute that is no
+full hour and is none of the checks `main` requires, since GitHub can delay a
+scheduled run at the start of every hour and drop queued runs under high load;
+in a public repository GitHub disables a scheduled workflow after 60 days
+without activity in the repository, GitHub's page "Events that trigger
+workflows" under `schedule`. The sixth part examines the sandbox of Claude Code
+and reports.
 
 (6) The texts users read: the README on Windows, on the places where devloop
 runs and on the lowest version of Claude Code devloop supports, which is the

@@ -298,14 +298,14 @@ which milestone it stands and what holds for a run on it stand in
 
 ### run 2 read the folders for browsers only around the npm install and only ~/.cache/puppeteer, none around brew install htmlq
 - Wrong: a run read the folders for browsers only around the npm install and only ~/.cache/puppeteer, none around brew install htmlq
-- Should: before and after every install the run reads the three folders named for this system and the one a vendor's setting names, and the report names what came into them.
+- Should: where the install guard lets an install through under a yes, it holds what stands in the three folders named for this system and the one a vendor's setting names, the fact hook reads them after the install and tells the run what came into them, and the report names it.
 - Found: Three closing runs of the pass read off their logs, each on what it met.
 - Fix: none
 - Status: Recorded, not built
 
 ### run 2 ran brew install htmlq on main before cutting the task's branch, so the fact hook wrote no line and the run wrote it through the program, and the pull request says the hook wrote it
 - Wrong: a run ran brew install htmlq on main before cutting the task's branch, so the fact hook wrote no line and the run wrote it through the program, and the pull request says the hook wrote it
-- Should: an install of a task runs on the task's branch, after the cut, so that the hook writes the line, and the report says who wrote it.
+- Should: an install of a task runs on the task's branch, after the cut, so that the hook writes the line, the main run installs nothing for a task itself, and the report says who wrote it.
 - Found: Three closing runs of the pass read off their logs, each on what it met.
 - Fix: none
 - Status: Recorded, not built
@@ -436,9 +436,9 @@ which milestone it stands and what holds for a run on it stand in
 - Fix: none
 - Status: Recorded, not built
 
-### README.md says nothing of where devloop runs, where it runs where Claude Code runs on the person's own computer and not in cloud sessions
+### README.md says nothing of where devloop runs
 - Wrong: `README.md` says nothing of the surfaces devloop runs on and nothing of cloud sessions, `grep -n -i -E 'cloud|desktop|vs code|terminal' README.md` finding the terminal in the install steps alone at `c5a773c`, while a cloud session, including one in the browser at claude.ai/code, does not load the plugins in the local settings and does not read `~/.claude/settings.json`, where the rule for the classifier of auto mode stands, `bin/devloop-auto-mode-rule` at "the settings file of the user: ~/.claude/settings.json", read at the vendor's pages on plugins and on hooks
-- Should: `README.md` says that devloop runs where Claude Code runs on the person's own computer, in the terminal, in the extension for VS Code and in the desktop app, and not in cloud sessions, in a wording the person approves before the build.
+- Should: `README.md` says where devloop runs: where Claude Code runs on the person's own computer, in the terminal, in the extension for VS Code and in the desktop app, and in cloud sessions once milestone 12 covers them, in a wording the person approves before the build.
 - Found: Install blocks held to the code, systems and surfaces decided.
 - Fix: none
 - Status: Recorded, not built

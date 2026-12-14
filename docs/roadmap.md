@@ -16580,16 +16580,6 @@ stops holding — the reason is the point, not the verdict.
   or a change reaches `main` past the required checks — a condition derived
   from the reason, the decision naming none.
 
-- **Bringing devloop into a project's cloud threads through its plugins.**
-  A plugin entered in the project's settings loads in the cloud threads of a
-  project, the vendor's projects page under "What threads pick up from your
-  repositories" and "Get skills, plugins, connectors, and tools into
-  threads". Rejected because whether its hooks run there the pages do not
-  say, and a cloud session reads no `~/.claude/settings.json`, where the rule
-  for the run without the person stands: a protection that is only partly
-  there and whose missing parts do not show is worse than a plain boundary.
-  Reopen where the vendor changes what cloud sessions load.
-
 - **Switching the PowerShell tool off in the project's settings.** Besides
   the guard that turns every call of the PowerShell tool down,
   `"CLAUDE_CODE_USE_POWERSHELL_TOOL": "0"` in the env block of the project's
