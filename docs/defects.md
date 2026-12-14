@@ -778,13 +778,13 @@ which milestone it stands and what holds for a run on it stand in
 - Found: #274
 - Fix: none
 - Status: Recorded, not built
+
 ### the count of the tool's messages takes an ending a message picks from a dict as asserted wherever a case reads its wording, under whatever head
-- Wrong: `scripts/devloop-stock-take` counts a string inside a dict that a message picks its ending from as a fragment, "matched inside a message" (the docstring of `message_templates`), so that a case that reads the ending under one head asserts it under every head; the four endings of `check_forced`, "the file cannot be read", "longer than 80 characters", "shorter than 20 characters and not a whole line" and "carries leading or trailing whitespace", carry the wording of the reasons of an anchor of a line of the table, and the count takes them as asserted whether or not a case reads them under "cannot be forced: ". Read off the code.
+- Wrong: `scripts/devloop-stock-take` counts a string inside a dict that a message picks its ending from as a fragment, "matched inside a message" (the docstring of `message_templates`), so that a case that reads the ending under one head asserts it under every head; four of the five endings of `check_forced`, "the file cannot be read", "longer than 80 characters", "shorter than 20 characters and not a whole line" and "carries leading or trailing whitespace", carry the wording of the reasons of an anchor of a line of the table, and the count takes them as asserted whether or not a case reads them under "cannot be forced: ". Read off the code.
 - Should: `scripts/devloop-stock-take` counts the ending of a message as asserted only where a case reads it with the head of that message, so that an ending that stands under several heads is asserted for each head on its own.
 - Found: #295
 - Fix: none
 - Status: Recorded, not built
-
 
 ## Milestone 13
 
