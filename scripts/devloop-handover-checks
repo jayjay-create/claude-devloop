@@ -80,7 +80,9 @@ What is green. Two kinds of answer.
   line of the list that the command prints no more is gone; either is red and
   printed, and the branch that changed it reads it against the paragraph of
   its check and brings the list in line. In such a file a line that starts
-  with # and an empty line are no line of the list.
+  with # and an empty line are no line of the list. The lists stand under
+  docs/ and not in the root directory, which holds the parts of the plugin:
+  they are records of the development, as docs/stock-take.tsv is.
 In both kinds a line on stderr is red: a command that printed an error has
 not answered, and silence behind an error is how a check comes to look as if
 it passed. A check on the references is green where it finds no break in the
@@ -173,8 +175,7 @@ read, some of those being longer than the rule allows and staying as they
 are. Where the program cannot answer, there being no origin/main or no
 commit HEAD shares with it, it says so on stderr and the check is red.
 
-The references between the documents. Three checks, docs/plan.md under
-milestone 15, where the reasons stand with what was not chosen.
+The references between the documents. Three checks.
 - entry-heads: an entry that a document names by its head stands exactly
   once. An entry is a line of docs/roadmap.md, or of an archive of it,
   docs/roadmap-archive-<n>.md, that opens with "- **" at the margin, with

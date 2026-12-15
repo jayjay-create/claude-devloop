@@ -16589,6 +16589,33 @@ stops holding — the reason is the point, not the verdict.
   off in the project for the person's own work too, for a problem that is not
   measured, that the model tries PowerShell despite the rule at the session's
   start. Reopen where the closing run under Windows counts such calls.
+- **A query of pipx's folder that writes no log file.** The install guard and
+  `bin/devloop-tool-state` ask `pipx environment --value PIPX_BIN_DIR` at
+  every call, and pipx writes a file into its log folder each time; a query
+  that writes nothing, or the folder read off `PIPX_BIN_DIR` and pipx's
+  documented default without a call, would end that. Rejected because devloop
+  reads the folder an installer writes to off the installer itself and assumes
+  none, and pipx bounds that log folder itself, at eleven files after twelve
+  calls and no more, where no switch of pipx turns the log off without
+  changing the query. Reopen where pipx lets the log be turned off for a call,
+  or where its log folder grows without a bound.
+- **A register of the decisions, `docs/decisions.md`.** One record per
+  decision with its number, its date, its subject, the decision, the reason,
+  what was not chosen and where it takes effect, with
+  `docs/skill-conventions.md` and `docs/plan.md` carrying the number of each
+  record. Rejected because a decision stands where it acts, with its reason in
+  one sentence and without a date, and a register would hold each one in a
+  second place. Reopen where a decision is taken that acts at no place a rule,
+  a comment or the plan could carry it.
+- **A check on the counts and the quoted places of the documents.**
+  `scripts/devloop-handover-checks`, which holds the references between the
+  documents under `docs/`, would hold as well every count a document states
+  and every quote it gives behind a file name. Rejected because a check holds
+  only the counts written in the form it reads and so rests on the memory of
+  whoever writes, and of the quotes behind a file name so many stand elsewhere
+  than in the file named, or in an older wording of it, that the check would
+  be red from its first day. Reopen where the counts stand in one form a
+  program reads and a quote behind a file name stands in the file it names.
 
 ## Names that were rejected
 
