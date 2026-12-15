@@ -848,8 +848,8 @@ carries both: a check class goes `skipped` with the reason, the task becomes an
 issue carrying the exact command. Nothing outside the named kinds changes
 hands: it stays the person's.
 
-**The second kind is a browser for tests, the plan's "driver for an
-interface".** It covers the browsers Playwright, Cypress and Puppeteer download
+**The second kind is a browser for tests.** It covers the browsers Playwright,
+Cypress and Puppeteer download
 for tests through the commands that name the act — `playwright install` in
 every form the vendor documents, `cypress install`, `puppeteer browsers
 install` — into the vendor's default place for the system the guard runs on,

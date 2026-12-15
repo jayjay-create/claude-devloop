@@ -115,16 +115,18 @@ the defects `docs/skill-conventions.md` under "A defect is a block in
 Done on 19 September 2026, pull request #128. What it rewrote stands in
 `docs/skill-conventions.md`: its opening paragraph, "Works with nothing else
 installed", "The install guard matches the outcome as well as the verb, and is
-still a tripwire" and "Who may invoke a skill".
+still a tripwire" and "Who may invoke a skill". The claims it marked as without
+evidence stand there under "Writing long files" and in `docs/roadmap.md` under
+"Named, not built as skills".
 
 ### 3. Informed permission to install (build)
 
 Done on 31 October 2026, pull request #216. What it built stands in
-`docs/skill-conventions.md` under "The install guard matches the outcome as
-well as the verb, and is still a tripwire", "The install guard reads a record
-and passes only what the record names", "Runtimes are not a kind the
-permission may cover" and "The first kind is a tool, not a tool for a check
-class", in the heads of `hooks/pre-tool-use-install-guard.sh` and
+`docs/skill-conventions.md` under "Works with nothing else installed" and,
+under "Environment constraints, measured", in the points "The install guard
+matches the outcome as well as the verb, and is still a tripwire" and "The
+install guard reads a record and passes only what the record names", in the
+heads of `hooks/pre-tool-use-install-guard.sh` and
 `hooks/post-tool-use-install-fact.sh`, and in `docs/rationale.md` under
 `bin/devloop-auto-mode-rule`.
 
@@ -362,23 +364,21 @@ when their order arises.
 
 Covers: the question at the end of Stage 1 and in `setup-checks` step 8 with
 its fields and the record it writes; the seven start conditions, read by one
-program at the question and at the build; the mark, its guard and its
-deletion; the build step with its subagent, the proof that a check guards
-its condition and the exit codes it reads; the merge — the arming, the two
-gate queries, the three refusal cases, the wait inside one answer, the
-branch deletion, the handover with the person there, and the two open
-measurements under "Open" below, whether `Duration` predicts the platform's
-time and whether the failure signature after arming is stable; a command
-that does not answer, a refusal of the classifier or of a safety check, the
-bound on a call; what the run does with nobody there at a red or diverged
-base, at a failed fast-forward, at a question inside a task, in
-`diagnose-bug` and `build-prototype`, and in its last message; the answer
-Claude Code sends by itself when `askUserQuestionTimeout` runs out, which
-turns a run with the person there into one with nobody there; and
-`build-work` step 2 with the person there: once the spec is closed the run
-offers a loose issue and takes it on a yes, where clause 3 of its order,
-"With the spec closed, take it", stays for the run with nobody there, the
-wording of the offer approved by the person before it is built.
+program at the question and at the build; the mark, its guard and its deletion;
+the build step with its subagent, the proof that a check guards its condition
+and the exit codes it reads; the merge — the arming, the two gate queries, the
+three refusal cases, the wait inside one answer, the branch deletion, the
+handover with the person there, and the two open measurements under "Open"
+below, whether `Duration` predicts the platform's time and whether the failure
+signature after arming is stable; a command that does not answer, a refusal of
+the classifier or of a safety check, the bound on a call; what the run does
+with nobody there at a red or diverged base, at a failed fast-forward, at a
+question inside a task, in `diagnose-bug` and `build-prototype`, and in its
+last message; the answer Claude Code sends by itself when
+`askUserQuestionTimeout` runs out, as its page "All settings" says under that
+setting, which turns a run with the person there into one with nobody there;
+and `build-work` step 2 with the person there, the offer of a loose issue once
+the spec is closed.
 
 Ends with every branch of the code this milestone builds held by a test case
 that runs on every push, and with its run in `docs/stock-take.tsv` for every
@@ -398,13 +398,17 @@ second GitHub account invited as a collaborator with write access and without
 admin rights — a condition the person establishes —, through `setup-checks` up
 to the end of its step 8 and answering yes, meeting the second case of the
 block of this section on the record saying no where the protection is refused
-once it is set: a collaborator may push and merge pull requests, allowing
-auto-merge for the repository is the owner's, and the reading before the
-question needs no special rights, so the question comes, and on the yes the
-switch of auto-merge is refused or reads back false and the record says no with
-that reading as its reason; public, since a private repository under the plan
-Free answers the reading before the question with 403; which sentence of step 8
-the run meets, the run shows.
+once it is set: a collaborator may push and merge pull requests and allowing
+auto-merge for the repository is the owner's, as GitHub's page "Permission
+levels for a personal account repository" says under "Collaborator access for a
+repository owned by a personal account", "Create, merge, and close pull
+requests", and under "Owner access for a repository owned by a personal
+account", "Allow or disallow auto-merge for pull requests", and the reading
+before the question needs no special rights, so the question comes, and on the
+yes the switch of auto-merge is refused or reads back false and the record says
+no with that reading as its reason; public, since a private repository under
+the plan Free answers the reading before the question with 403; which sentence
+of step 8 the run meets, the run shows.
 
 Why here: directly after milestone 12 and before milestone 4. The runs of
 milestones 8, 9 and 11 build and merge; on a repaired loop with nobody there
@@ -414,7 +418,7 @@ second variable in each.
 
 ### 14. The setup and the text with the person there (build)
 
-Covers: `setup-project`'s questions and steps from step 0 to step 8 and its
+Covers: `setup-project`'s questions and steps from step 0 to step 9 and its
 refresh; `setup-checks`' steps 1 to 7 and 9 with the check table, the red
 proof and the skipped reasons; the planning issue's record and the pick-up of
 an interrupted plan; the guards other than the install guard, the hooks that
@@ -573,7 +577,7 @@ runs a target, needs nothing. `setup-project` names the start command as a
 class to grant. `start-work`'s promise — "code that is built, checked and
 merged" — moves with the aim, and so do the three lines that say what the set
 does today: the descriptions in `.claude-plugin/plugin.json` and
-`.claude-plugin/marketplace.json`, "from idea to merged, reviewed code", and
+`.claude-plugin/marketplace.json`, "From idea to merged, reviewed code", and
 `start-work`'s own description line, "from idea to merged", which the
 roadmap's table repeats. After the last task of a spec closes, the run
 starts the thing, reads the proof, and hands over the one action, the address
@@ -621,7 +625,8 @@ the runs the roadmap records, to see what it would have changed and what it
 would have broken. The grilling mechanism is milestone 6's and is not counted
 here. Then only what survives, each with its bench run; the worktree mechanism
 first needs the experiment "One build task at a time" names — two build agents
-in one working directory, with its run in `docs/stock-take.tsv`.
+in one working directory, measured and standing at that rule under "Environment
+constraints, measured" in `docs/skill-conventions.md`.
 
 Recommended: the counter-check here, the builds after milestone 11, unless the
 counter-check shows one standing on the road. If they stay here, each survivor
@@ -629,7 +634,9 @@ ends with its own run, so that milestone 11 has one variable.
 
 Ends with a verdict on each of the six standing in this plan or in the rule it
 changes, and the survivors built, every branch of their code held by a test
-case that runs on every push and each with its run in `docs/stock-take.tsv`.
+case that runs on every push, and with its run in `docs/stock-take.tsv` for
+every branch of their texts the model loads and for what their code does that
+only a real session shows.
 
 ### 11. From an idea to the running thing (build and run)
 
