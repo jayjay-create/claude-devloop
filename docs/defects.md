@@ -730,24 +730,10 @@ which milestone it stands and what holds for a run on it stand in
 - Fix: none
 - Status: Recorded, not built
 
-### milestone 3 of the plan carries a measurement record, which the opening of the plan says it holds none of
-- Wrong: the section "### 3. Informed permission to install (build)" of `docs/plan.md` carries versions, dates, benches and what its runs walked, where the opening of that file says "This is the plan and not a measurement record".
-- Should: `docs/plan.md` holds no measurement record: the record that stands under "### 3. Informed permission to install (build)" stands in the entries of `docs/roadmap.md` and its archives that carry it already, the section keeps what it covers and what ends it, and the move passes over every line of the file that names a version or a date.
-- Found: The consistency audit of 4 October 2026, read against the entry beside it: two counts on its fifteen defects, those fifteen corrected there in place, and twenty defects of its own; 4 October 2026, version 0.128.0.
-- Fix: none
-- Status: Recorded, not built
-
 ### the self-test of scripts/devloop-run-workflow reads two of the three runner variables and never produces the shell that could not be started
 - Wrong: the self-test of `scripts/devloop-run-workflow` reads two of the three variables the program sets for a step: its case "the workflow's env and the step's env reach the step, with RUNNER_OS and GITHUB_WORKSPACE" reads `RUNNER_OS` and `GITHUB_WORKSPACE` and not `RUNNER_TEMP`; and no case produced "the shell could not be started", an outcome the program prints; read off the code.
 - Should: the self-test of `scripts/devloop-run-workflow` produces every outcome once, the shell that could not be started among them, and holds that each of the three variables the program sets for a step, `GITHUB_WORKSPACE`, `RUNNER_OS` and `RUNNER_TEMP`, reaches the step.
 - Found: Four entries held, rationale points completed, two questions answered.
-- Fix: none
-- Status: Recorded, not built
-
-### docs/plan.md names the entry on the aim by its head without the period the head ends on
-- Wrong: `docs/plan.md` under "The aim" names the entry of `docs/roadmap-archive-1.md` on the aim as "The aim is idea to a running application; this gets to merged code", where its head ends on a period and `scripts/devloop-handover-checks` holds under `entry-heads` that a quote behind the word entry that opens as a head is that head whole; run with `--all` the program is red on the place, and so is a branch that changes its paragraph.
-- Should: `docs/plan.md` under "The aim" quotes the head of the entry on the aim whole, with the period it ends on.
-- Found: The checks before a handover hold the references between the documents
 - Fix: none
 - Status: Recorded, not built
 

@@ -50,7 +50,8 @@
 # docs/skill-conventions.md, every one but the run of this file's steps, with
 # scripts/devloop-handover-checks, and that program's self-test, and the job
 # hooks on every system runs the self-test under macos-latest, each place
-# saying in its comment what it holds; docs/plan.md under milestone 15.
+# saying in its comment what it holds; why, the paragraph "One program holds
+# them, on every pull request and by itself." under that heading says.
 # The job hooks on every system has thirty minutes, and
 # scripts/devloop-run-workflow, where it runs this file on a machine, runs
 # that job's step of the self-tests and the hooks a second time behind a
@@ -378,7 +379,8 @@ jobs:
       # The checks under "Before a handover, run
       # these" in docs/skill-conventions.md run here, on every pull request,
       # every one but scripts/devloop-run-workflow, which runs this file;
-      # docs/plan.md under milestone 15.
+      # why, the paragraph "One program holds them, on every pull request and
+      # by itself." under that heading says.
       # scripts/devloop-handover-checks runs each command as env -i
       # PATH=/usr/bin:/bin bash --noprofile --norc in the checkout and holds
       # what it prints against the answer that is green: a fixed answer where
@@ -405,8 +407,8 @@ jobs:
       # HEAD being the branch merged onto main; without it the program ends
       # with 2, and the step "what the checkout holds" is red before. What
       # each of the three reads, which files are sources and why the
-      # archives are none the head of the program says; docs/plan.md under
-      # milestone 15. It installs nothing and writes nothing.
+      # archives are none the head of the program says. It installs nothing
+      # and writes nothing.
       - name: the checks before a handover, each held against its green answer or its list of the lines read
         run: scripts/devloop-handover-checks
 
