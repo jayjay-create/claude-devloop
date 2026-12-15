@@ -395,19 +395,7 @@ jobs:
       # a line of a list reads it against the paragraph of its check and
       # brings the list in line. One check has no command: the program
       # reads the comments under hooks/, bin/, scripts/ and .github/ itself
-      # and holds every date in them against its list. The program holds,
-      # as three checks more, the references between the documents under
-      # docs/ in the lines the pull request adds or changes, each read with
-      # its paragraph: an entry a document names by its head stands once and
-      # a head the branch adds stands nowhere else, a letter or number of a
-      # decision given to an entry named so stands in that entry, and
-      # docs/plan.md names no line of a file but of an archive of the
-      # roadmap. The lines of the branch are those the checkout carries
-      # beyond git merge-base HEAD origin/main, which is origin/main here,
-      # HEAD being the branch merged onto main; without it the program ends
-      # with 2, and the step "what the checkout holds" is red before. What
-      # each of the three reads, which files are sources and why the
-      # archives are none the head of the program says. It installs nothing
+      # and holds every date in them against its list. It installs nothing
       # and writes nothing.
       - name: the checks before a handover, each held against its green answer or its list of the lines read
         run: scripts/devloop-handover-checks
@@ -419,10 +407,7 @@ jobs:
       # as a comment and what it does not. Red where a case does not come
       # out as it must.
       # It commits in that directory, under the fixed
-      # identity of the self-tests, which is made up, and walks the three
-      # checks on the references there: each green and red, the lines of a
-      # branch committed and not, on main after a squash merge and merged
-      # onto main as here, an archive the branch adds, and the switch --all.
+      # identity of the self-tests, which is made up.
       - name: the self-test of the checks before a handover
         run: scripts/devloop-handover-checks --self-test
 
