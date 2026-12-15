@@ -122,10 +122,8 @@ evidence stand there under "Writing long files" and in `docs/roadmap.md` under
 ### 3. Informed permission to install (build)
 
 Done on 31 October 2026, pull request #216. What it built stands in
-`docs/skill-conventions.md` under "Works with nothing else installed" and,
-under "Environment constraints, measured", in the points "The install guard
-matches the outcome as well as the verb, and is still a tripwire" and "The
-install guard reads a record and passes only what the record names", in the
+`docs/skill-conventions.md` under "Works with nothing else installed" and in
+its points on installing under "Environment constraints, measured", in the
 heads of `hooks/pre-tool-use-install-guard.sh` and
 `hooks/post-tool-use-install-fact.sh`, and in `docs/rationale.md` under
 `bin/devloop-auto-mode-rule`.
@@ -625,8 +623,8 @@ the runs the roadmap records, to see what it would have changed and what it
 would have broken. The grilling mechanism is milestone 6's and is not counted
 here. Then only what survives, each with its bench run; the worktree mechanism
 first needs the experiment "One build task at a time" names — two build agents
-in one working directory, measured and standing at that rule under "Environment
-constraints, measured" in `docs/skill-conventions.md`.
+in one working directory, measured and standing under "Environment constraints,
+measured" in `docs/skill-conventions.md`.
 
 Recommended: the counter-check here, the builds after milestone 11, unless the
 counter-check shows one standing on the road. If they stay here, each survivor
