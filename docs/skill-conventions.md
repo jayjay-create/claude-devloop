@@ -2294,7 +2294,8 @@ that takes its place not written or not moved onto it — the program refuses in
 one line and answers "written" nowhere there, the hook says so with exit 2, the
 line in its message, and the run puts it there as it stands, through the same
 program; on the default branch the message says besides that in the report the
-run stands as the writer of the line, and not the hook. An install the person makes by their own
+run stands as the writer of the line, and not the hook. An install the person
+makes by their own
 hand, after the question `setup-checks` step 3 puts under a no or on a build's
 handover, the hook does not see: that line the run writes itself through
 `bin/devloop-install-note put`, `setup-checks` step 4 for a check class and

@@ -267,7 +267,9 @@ stands as the root of the repository, runs this program over it, and reads
 the outcomes: the default shell without pipefail against shell: bash with it
 on the same block, set -e ending a block at the first failing command, a
 step's own shell over the job's default, PR_TITLE reaching its step set and
-empty behind the line that says so, a block with a heredoc and
+empty behind the line that says so, RUNNER_TEMP reaching its step as the
+directory the file of the step lies in, an expression in an env: value
+leaving its step unrun and red, a block with a heredoc and
 blank lines, the three kinds of step not run, a shell this program cannot
 run, a job stopped at its timeout, a matrix job run once, --list running
 nothing, exit 1 and 0 on a red and a green file, exit 2 on a file that is no
@@ -310,7 +312,9 @@ and then run, in the file the program takes by default under the throwaway
 root, a step that asks uname and runs the self-test of
 bin/devloop-surface: the line before the second run, its own line, the count
 of the last line, RUNNER_OS reading Windows there and uname -s answered by
-the stand-in, every other call of uname and OSTYPE as in the first run, the
+the stand-in, every other call of uname and OSTYPE as in the first run,
+DEVLOOP_UNAME_STAND_IN set there to what the stand-in answers and unset in
+the first run, the
 last case of that self-test run in the first run and left out in the second
 with its line, the second run in a listing, a step that ends with 1 where
 uname -s opens with MINGW, green in its first run and red in its second, and
