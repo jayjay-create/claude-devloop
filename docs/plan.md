@@ -268,21 +268,10 @@ them.
 Still to build, in this order: of the seven orders of this milestone what is
 left of (5), then (6), then (7).
 
-(5) The remaining questions of the installation; of its six parts 3c, the last
-order of the third, and the fourth, the fifth and the sixth are to build. First
-3c: the install guard's message on the steps for the PATH, with the line for
-PowerShell for a folder outside the user folder in `shared/path-steps.md`; the
-message of `bin/devloop-install-note` on the default branch, which says besides
-that in the report the run stands as the writer of the line and not the hook;
-the answer of put where the file could not be replaced; and the case of the
-self-test of `scripts/devloop-run-workflow` that holds the value of
-`DEVLOOP_UNAME_STAND_IN`. The draft of 3c asks the person whether 3c or a later
-order on the guard builds the hook for the folders for browsers: the install
-guard holds what stands in them when it lets an install through under a yes,
-and the fact hook reads them after it and tells the run what came into them,
-since a text a run has missed once gives the next run no new hold.
+(5) The remaining questions of the installation; of its six parts the fourth,
+the fifth and the sixth are to build.
 
-Then a measurement under Windows, over a branch of its own with a workflow file
+First a measurement under Windows, over a branch of its own with a workflow file
 of its own, as `docs/skill-conventions.md` has it under "A measurement only a
 run on GitHub can make runs on a branch of its own": the installers themselves,
 for the block on an installer's answer the guard takes for a folder only where
@@ -312,7 +301,13 @@ Then the blocks on the install guard, on `bin/devloop-tool-state` and on the
 fact hook, the block on scoop among them, and with them the block on the
 folders `shared/backed-command.md` names under Windows, since the guard and
 `bin/devloop-tool-state` read the same folders, in several orders whose
-sequence the person lays down when they arise.
+sequence the person lays down when they arise. The hook for the folders for
+browsers is built with these blocks and in no order before them, since it reads
+the same places of the guard and of the fact hook as they do and the reading
+list of one session would not hold it beside another order: the install guard
+holds what stands in the folders when it lets an install through under a yes,
+and the fact hook reads them after it and tells the run what came into them,
+since a text a run has missed once gives the next run no new hold.
 
 Then the fourth part of (5), the texts and git: the question that says
 „installiert nichts“ where the run may install nothing; `brew search`; the

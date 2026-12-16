@@ -2934,10 +2934,15 @@ The rules of this file carry their own reasons.
 - **Under `windows` the step for the folder is one line typed in Git Bash that
   enters the folder into the `PATH` of their Windows account through
   `powershell.exe`, the user folder written `$env:USERPROFILE` and the parts
-  joined by `\`, with what the line does said directly after it; no step loads a
+  joined by `\`, a folder outside the user folder, which the first line of
+  `--installed` names as `/c/x/y`, written `C:\x\y`, the drive letter large,
+  with what the line does said directly after it; no step loads a
   file.** Under Windows no file of a shell sets the `PATH` Claude Code runs
   under, and the ways by clicks through the settings of Windows and of the app
-  change with updates; a name that carries `'`, `"`, a backtick or `$` breaks
+  change with updates; `/c/x/y` is the form Git Bash gives a path in, the one
+  form `bin/devloop-tool-state` holds a folder in under Windows, and the line
+  is read by PowerShell, which takes a path as Windows writes it; a name that
+  carries `'`, `"`, a backtick or `$` breaks
   the single quotes of bash or is read by PowerShell and goes by the rule on a
   step the run has no sure command for. Case: under Windows the steps for the
   `PATH` kept the source of a shell file and the start of Claude Code in the
@@ -2948,6 +2953,10 @@ The rules of this file carry their own reasons.
   [Environment]::GetEnvironmentVariable("Path", "User");
   [Environment]::SetEnvironmentVariable("Path", "$p;$env:USERPROFILE\go\bin",
   "User")'`“ — „Die Zeile trägt den Ordner `go\bin` in deinem Benutzerordner
+  dauerhaft in den `PATH` deines Windows-Kontos ein. Gib sie genau so ein, wie
+  sie dasteht.“ For a folder outside the user folder, `/c/tools/bin` in the
+  first line of `--installed`, the line carries `"$p;C:\tools\bin"` and the
+  sentence after it reads: „Die Zeile trägt den Ordner `C:\tools\bin`
   dauerhaft in den `PATH` deines Windows-Kontos ein. Gib sie genau so ein, wie
   sie dasteht.“
 - **Under `windows` the steps are six in the terminal, seven in the terminal of
