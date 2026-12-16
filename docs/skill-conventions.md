@@ -2289,8 +2289,9 @@ stands alone in its call, which `shared/install-alone.md` says to it in
 `build-work` step 3 and `setup-checks` step 4; the contexts above are for a
 call that did not keep to it. Where the line cannot be written — the tree on
 the default branch, which the branch guard holds unchanged for the editing tool
-by design, the file missing in the tree, or the file not replaced, the file
-that takes its place not written or not moved onto it — the program refuses in
+by design, the file missing in the tree, the file not replaced, the file that
+takes its place not written or not moved onto it, or the working tree that
+cannot be entered — the program refuses in
 one line and answers "written" nowhere there, the hook says so with exit 2, the
 line in its message, and the run puts it there as it stands, through the same
 program; on the default branch the message says besides that in the report the
