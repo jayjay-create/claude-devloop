@@ -40,10 +40,12 @@ back mechanically. Beyond that line is the person's.
   page for an interface. Not a screenshot: a screenshot needs someone to look
   at it.
 - **The look decided by the person, once, on drawn variants.** The set can draw
-  them, record the choice and check every later change against the record. It
-  cannot decide whether something looks right: "No check can answer 'does this
-  look right'" (`docs/roadmap.md`, the `settle-the-look` entry under "Where
-  these would attach").
+  them, record the choice and check every later change against the record;
+  what a later task draws that the record does not cover it decides by the
+  record where nobody is there, as milestone 7 says. It cannot decide whether
+  something looks right: "No check can answer 'does this look right'"
+  (`docs/roadmap.md`, the `settle-the-look` entry under "Where these would
+  attach").
 - **What lands on the machine.** A tool the project declares in its own
   manifest is the project's: it lands inside the repository, and whether a
   run may enter a check tool there itself is a second permission, asked by the
