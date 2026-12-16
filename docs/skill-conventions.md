@@ -1391,11 +1391,11 @@ proposed again goes as a point under the first, a rejected name under the
 second. The rest of the file, "## Built and exercised", "## Named, not built as
 skills" and "## Known gaps", stays as it stands. A new decision of the person
 stands where it takes effect, in the milestone in `docs/plan.md`, in the rule
-in this file or in the point in `docs/rationale.md`, with its reason in one
-sentence and without a date. `scripts/devloop-stock-take` is red where a branch
-changes, renames, removes or adds an archive, and where it changes a line of
-"## Known gaps"; the two sections at the head of `docs/roadmap.md` no program
-holds.
+in this file, in the point in `docs/rationale.md` or in a comment at the code
+it governs, with its reason in one sentence and without a date.
+`scripts/devloop-stock-take` is red where a branch changes, renames, removes or
+adds an archive, and where it changes a line of "## Known gaps"; the two
+sections at the head of `docs/roadmap.md` no program holds.
 
 **A figure taken from a command is copied out of that command's output.**
 Printing the command is half of the proof, and pasting what it answered is the
