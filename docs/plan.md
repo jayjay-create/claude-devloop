@@ -271,16 +271,7 @@ left of (5), then (6), then (7).
 (5) The remaining questions of the installation; of its six parts the fourth,
 the fifth and the sixth are to build.
 
-First a measurement under Windows, over a branch of its own with a workflow file
-of its own, as `docs/skill-conventions.md` has it under "A measurement only a
-run on GitHub can make runs on a branch of its own": the installers themselves,
-for the block on an installer's answer the guard takes for a folder only where
-it opens with a slash, at a version that carries the lines of its fix
-unchanged; the form in which `VIRTUAL_ENV` reaches a hook under Windows; and,
-for the block on scoop, where scoop installs and how long a call of it takes
-from Git Bash.
-
-Then, beside the six parts of (5), two orders towards cloud sessions. First
+Beside the six parts of (5), two orders towards cloud sessions come first. First
 devloop's programs move out of `bin/` into a directory of another name, since
 claude.ai refuses a plugin with a directory `bin/` at its top; the skills and
 the texts call each program by its full path under `${CLAUDE_PLUGIN_ROOT}`, the
