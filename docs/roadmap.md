@@ -16608,7 +16608,7 @@ stops holding — the reason is the point, not the verdict.
   record. Rejected because a decision stands where it acts, with its reason in
   one sentence and without a date, and a register would hold each one in a
   second place. Reopen where a decision is taken that acts at no place a rule,
-  a comment or the plan could carry it.
+  a point of `docs/rationale.md`, a comment or the plan could carry it.
 - **A check on the counts and the quoted places of the documents.**
   `scripts/devloop-handover-checks` would hold every count a document states
   and every quote it gives behind a file name. Rejected because a check holds
@@ -16617,6 +16617,25 @@ stops holding — the reason is the point, not the verdict.
   than in the file named, or in an older wording of it, that the check would be
   red from its first day. Reopen where the counts stand in one form a program
   reads and a quote behind a file name stands in the file it names.
+- **Checks on roadmap names and on the references between the documents.**
+  `scripts/devloop-handover-checks` held four checks more: `roadmap-names`,
+  that no word in backticks in `docs/roadmap.md` stands within two edits of the
+  name of a skill, built or only named, without being one; `entry-heads`, that
+  an entry a document names by its head stands exactly once and a head a branch
+  adds stands nowhere else; `entry-letters`, that a letter or a number of a
+  decision a document gives an entry named so stands in that entry; and
+  `plan-lines`, that `docs/plan.md` names no line of a file but of an archive
+  of the roadmap. The last three read the lines a branch adds or changes
+  against the commit it forked from, and every line with a switch `--all`.
+  Rejected because what `entry-heads` and `entry-letters` held arises no more,
+  `docs/roadmap.md` getting no entry per change, its archives and
+  "## Known gaps" not changing and a new point in `docs/rationale.md` naming
+  the pull request that brings it, and what `roadmap-names` and `plan-lines`
+  held stands only in the few lines a branch adds to the two sections at the
+  end of `docs/roadmap.md` or to `docs/plan.md`, each of which the audit of the
+  branch or its check before the merge reads. Reopen where an entry per change
+  is written again, or where a reading finds a name or a reference of these
+  kinds broken in a line a branch added.
 
 ## Names that were rejected
 

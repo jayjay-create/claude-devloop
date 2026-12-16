@@ -1383,9 +1383,19 @@ A new block is written by these rules:
 archived, byte for byte and every line at its number, so that a reference to a
 line of it holds for good. The section "## Known gaps" of `docs/roadmap.md`
 does not change either, and no branch adds an archive: what a change did, its
-pull request says, and an entry per change is written no more.
+pull request says, and an entry per change is written no more. At the end of
+`docs/roadmap.md` the sections "## Decisions taken against" and "## Names that
+were rejected" stay and take what is new, since they record what was rejected
+so that it is not proposed again as new: a way that was rejected and would be
+proposed again goes as a point under the first, a rejected name under the
+second. The rest of the file, "## Built and exercised", "## Named, not built as
+skills" and "## Known gaps", stays as it stands. A new decision of the person
+stands where it takes effect, in the milestone in `docs/plan.md`, in the rule
+in this file, in the point in `docs/rationale.md` or in a comment at the code
+it governs, with its reason in one sentence and without a date.
 `scripts/devloop-stock-take` is red where a branch changes, renames, removes or
-adds an archive, and where it changes a line of that section.
+adds an archive, and where it changes a line of "## Known gaps"; the two
+sections at the head of `docs/roadmap.md` no program holds.
 
 **A figure taken from a command is copied out of that command's output.**
 Printing the command is half of the proof, and pasting what it answered is the
@@ -3980,20 +3990,6 @@ the sentence that counted them stayed where it was, the change after it carried
 the error forward, and on 9 September 2026 the sentence read thirteen against
 fourteen checks.
 
-No name in the roadmap resembles a real one without being one: `roadmap-names`.
-A skill name that does not exist is made from one that does, by a typo, a
-rename left behind or a plural, so it stays near the name it was meant to be,
-within an edit distance of two. The check reads `docs/roadmap.md` alone and no
-archive of it, `docs/roadmap-archive-<n>.md`: a hit in an archive could never
-be mended, an archive never changing, and the check would be red by
-construction. A name invented out of nothing it does not catch, and no form of
-it could: the roadmap quotes flags, labels, tools, check classes and another
-project's skill names, 138 words that are no name on 24 September 2026, the
-nearest of them four edits from any, and a check that printed all of them was
-read once and skipped. The distance of two holds only while the names are long,
-so a name of fewer than six characters is compared for equality only, and the
-day a skill gets such a name, this is the sentence that says it goes unwatched.
-
 Invocability is set deliberately, not by omission: `invocability`. The list
 `docs/handover-checks/invocability.txt` carries for every skill what "## Who
 may invoke a skill" above decides, and a skill the list does not carry is red:
@@ -4225,29 +4221,3 @@ names of the cases of a self-test, every other string of a program in Python,
 a program in another language among them, and a comment behind code in the
 body of a heredoc, the awk program of `bin/devloop-command-reader` among
 those; the head of the program names all of it.
-
-The three checks that follow hold the references between the documents under
-`docs/`. None has a command: the program reads the documents itself. What each
-reads and holds, form by form, and what it does not hold, the head of
-`scripts/devloop-handover-checks` says, and no paragraph here says it a second
-time; here stands why each is held. Without `--all` they answer for the lines
-of the branch alone, so that a break standing in a line no branch touched stays
-silent until a branch changes its paragraph.
-
-An entry that a document names by its head stands exactly once, and a head the
-branch adds stands nowhere else: `entry-heads`. The head is the one name an
-entry has: the documents and the blocks of `docs/defects.md`, in their field
-Found, find an entry by it, so that a head quoted a word off finds none and a
-head standing twice finds two; a run with `--all` found two places that quote a
-head without the period it ends on.
-
-A letter or a number of a decision that a document gives an entry named by its
-head stands in that entry: `entry-letters`. A document that gives a decision by
-its letter sends its reader into the entry for that letter; where the entry
-carries none, the reader cannot tell a slip of the letter from a slip of the
-entry.
-
-`docs/plan.md` names no line of a file but of an archive of the roadmap, by the
-rule at its head: `plan-lines`. The rule stands at the head of the plan because
-its line numbers had drifted by the next pull request while its section names
-had not, and an archive is the one exception because it never changes.
