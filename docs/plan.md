@@ -545,12 +545,22 @@ and counts nothing, so the search does not find it, and the sixth file moves
 it as well. Design galleries stay out, by the roadmap's "Decisions taken
 against".
 
+The look is settled with the person while they are there. What a later task
+draws that the file does not cover, a kind of screen or a state that did not
+exist when the file was written, the run decides by what the file records and
+reports where nobody is there, and puts to the person where they are there;
+reason: a surface can be taken back as long as it is kept apart from the
+function. Either way the choice goes into the file, since a choice left out of
+it is made again by the next task that draws the same.
+
 Ends with every branch of the code this milestone builds held by a test case
 that runs on every push, and with its run in `docs/stock-take.tsv` for every
 branch of the texts the model loads and for what the code does that only a real
 session shows. The runs, on the interface bench from milestone 4: the file read
 out of its stylesheet, a raw value planted on purpose turning the check red and
-green again, and a build subagent handed the file.
+green again, a build subagent handed the file, and a later task that draws a
+state the file does not cover, once with nobody there and once with the person
+there.
 
 Why here: the mechanism before the content. The content comes from the first
 thing drawn, and that is milestone 8's and 11's; without writer, reader and
@@ -659,10 +669,6 @@ run of its own, so that this one has one variable.
 Not decided here, and not to be read as content. Each names the milestone
 that answers it, or says that none does.
 
-- **A later task draws what the look file does not cover**: a kind of screen
-  or a state that did not exist when the file was written. Two answers: the
-  run stops and asks, or it decides by what is recorded and reports it. Not
-  decided now; milestone 7 names both and builds neither until it is.
 - Whether a process started in the background survives across turns in a
   devloop run (milestone 4).
 - Whether the classifier lets a start command through unattended, and which
@@ -693,3 +699,77 @@ that answers it, or says that none does.
 - Whether `find-refactor-candidates`, which gets built and is reached when
   every task under a spec has closed, becomes a milestone; no milestone
   answers it.
+- Which isolation a run with nobody there stands in: the sandbox of Claude
+  Code fences the commands alone, which the vendor calls not enough for such a
+  run, while a container, a virtual machine or the vendor's sandbox runtime
+  holds the whole process, hooks included; a Docker sandbox as Pocock uses it
+  mounts the project directory alone and loads none of the person's own
+  skills; in which of them devloop and its hooks load is not measured.
+  Source: the vendor's page "Choose a sandbox environment", and Matt Pocock's
+  "11 Tips For AI Coding With Ralph Wiggum" on `aihero.dev`, under "Use Docker
+  Sandboxes" (milestone 12, the sixth part of (5)).
+- A short route for a small task, past the drafts, the spec and the cut, the
+  review and the required checks staying as they are; and who says a task is
+  small, the person or a measurable criterion, not the run that builds it.
+  Source: `skills/brainstorming/SKILL.md` of `github.com/obra/superpowers` at
+  `522986d`, "Size the Work" (milestone 13).
+- A fourth answer to the question at the end of Stage 1 of `plan-work`: the
+  person chooses the design, and the rest runs without them. Source: that
+  question in `skills/plan-work/SKILL.md`, the paragraph that opens with
+  "Three answers" (milestone 13).
+- Whether a finding of `review-changes` stands only with a concrete case, an
+  input or a situation and the wrong result it leads to, checked again at the
+  lines before it is reported, since with nobody there a wrong finding becomes
+  a change or a task. Source: `skills/ponytail-review/SKILL.md` and
+  `skills/ponytail-audit/SKILL.md` of `github.com/DietrichGebert/ponytail` at
+  `4b36f09` (milestone 5).
+- Whether a run reads the comments on its pull request, of people and of other
+  tools, before it lands it; with nobody there it merges once the required
+  checks pass, whatever the comments say. A rule waits for a project with a
+  second reviewer on its pull requests that shows the case. Source:
+  `skills/ponytail-task-to-pr/SKILL.md` of `github.com/DietrichGebert/ponytail`
+  at `4b36f09`, "4b. Collect everything open" (milestone 5).
+- Whether `untangle-idea` has a reason to resolve one ticket per session,
+  research tickets apart, that holds for a ticket that needs nobody: the skill
+  gives one only where the charting ends — each ticket is sized against a full
+  context window, and the session's own is part spent —, none for the stop
+  after a resolved ticket; and, where none holds, whether the run takes such a
+  ticket next without `/clear`. Source: `skills/engineering/wayfinder/SKILL.md`
+  and `docs/engineering/wayfinder.md` of `github.com/mattpocock/skills` at
+  `0cf239c`, where the rule comes from (milestone 6).
+- Whether Stage 1 of `plan-work` asks for the style the person wants —
+  described, shown on pages or pictures they bring, or left to the run — and
+  records it beside the user stories and the exclusions, so that the drawn
+  variants are held against it. Source: `skills/frontend-design/SKILL.md` of
+  `github.com/anthropics/skills` at `c82f95b`, and the point "Fetching design
+  references from galleries." under "## Decisions taken against" in
+  `docs/roadmap.md` (milestone 6).
+- Whether `settle-the-look` takes over the text of Anthropic's skill
+  `frontend-design`, at a commit under its licence, Apache 2.0, where the look
+  is decided: at the drawn variants and at the writing of the file; calling the
+  plugin instead is ruled out by "Works with nothing else installed" in
+  `docs/skill-conventions.md`. Source: `skills/frontend-design/SKILL.md` of
+  `github.com/anthropics/skills` at `c82f95b` (milestone 7).
+- Whether a lens of `review-changes` that runs when the surface changes takes
+  pictures of the pages, with the browser of the end-to-end check, and reads
+  them against the look file and the chosen variant; a judgement of the model,
+  not a check that goes red. Source: `skills/review-changes/SKILL.md`, "The
+  lenses that run when they apply" (milestone 7).
+- Which rules of the skill `ponytail` for the smallest complete solution the
+  handover to the build subagent of `build-work` and the standards lens of
+  `review-changes` take, each read first against the recorded runs for what it
+  would have changed and what it would have broken. Source:
+  `skills/ponytail/SKILL.md` of `github.com/DietrichGebert/ponytail` at
+  `4b36f09`, and the point "Telling the build subagent to read the project's
+  rules." under "## Decisions taken against" in `docs/roadmap.md`
+  (milestone 10).
+- Whether `review-changes` gets a lens on the callers of a changed function
+  outside the diff, a lens on behaviour under load and a method for the edge
+  cases its standards lens looks for, each read first against the recorded
+  runs, a new lens at the cost of one more subagent per round. Source:
+  `skills/ponytail-review/SKILL.md` of `github.com/DietrichGebert/ponytail` at
+  `4b36f09` (milestone 10).
+- Whether one spec over several independent parts of an idea does harm, where
+  `plan-work` writes one spec and cuts it only into tasks; a rule waits for a
+  real piece of work that shows it. Source: `skills/brainstorming/SKILL.md` of
+  `github.com/obra/superpowers` at `522986d`, "Size the Work" (milestone 11).
