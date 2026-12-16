@@ -322,8 +322,13 @@ the default file without the step, red with its line, in a listing said, and
 green under another path, all of these but the plan left out under Windows
 with a third line; and that the real workflow file reads,
 carries the two names left out, so that the exclusion stays live, and
-carries the step that runs a second time, once. Nothing of
-it reaches GitHub.
+carries the step that runs a second time, once. The self-test is started
+without DEVLOOP_UNAME_STAND_IN in its environment, as every step that runs
+it starts it: the program hands the variable on to its first run as it
+hands on every variable, so that the self-test, started with it, reports
+two cases red, the one on the variable of the second run and the one on the
+last case of the self-test of bin/devloop-surface, which the first run then
+leaves out as well. Nothing of it reaches GitHub.
 """
 
 import os
@@ -1258,8 +1263,6 @@ def selftest():
         open(wf, "w").write(TEST_WORKFLOW.replace("TIMEOUT", "0.02").replace("STEP_PAST_IT", "\n          ".join(PAST_IT)))
         me = os.path.abspath(__file__)
         env = dict(os.environ, DEVLOOP_RUN_WORKFLOW_ROOT=repo)
-        # the variable of the second run is taken out of the environment every run below starts with: it says that uname is answered by a stand-in, it reaches a program together with the PATH that carries the stand-in, and the program hands both on to its first run as it hands on every variable, so that with the variable set by the call that started this self-test no case could hold that the program sets it in the second run alone
-        env.pop("DEVLOOP_UNAME_STAND_IN", None)
         p = subprocess.run([sys.executable, me, wf], env=env, capture_output=True, text=True, timeout=120)
         out = p.stdout
         case("a red file ends with 1 and a last line opening with red:", p.returncode == 1 and out.rstrip().split("\n")[-1].startswith("red: "), out[-400:])

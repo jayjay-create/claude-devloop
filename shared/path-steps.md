@@ -35,9 +35,9 @@ file is the one a login shell reads, since VS Code and the app take their
   export line in the terminal, with what it does. They type in the terminal,
   so that it reads the file anew, `source` with the file, `source ~/.zshrc`.
   They type in the terminal, to start Claude Code again in the project, `cd
-  <directory> && claude`, the directory written as "A command handed over
-  runs as it stands" writes it. They type `/devloop:start-work` in Claude
-  Code.
+  <directory> && claude`, the directory written as their shell takes it, `~`
+  for their home directory and the rest in double quotes where it carries a
+  space. They type `/devloop:start-work` in Claude Code.
 - **`terminal-vscode`, six steps.** They end Claude Code, `/exit`. They open
   a new terminal in VS Code through its menu Terminal, the menu's name set in
   bold and no key named; the step stands in every case, not only where the
@@ -78,9 +78,9 @@ their user folder written `$env:USERPROFILE` and the parts joined by `\`,
 `~/go/bin` as `$env:USERPROFILE\go\bin`, and a folder outside their user
 folder as Windows writes its path, the drive letter first. Such a folder the
 first line of `--installed` names as `/c/x/y`, and in the line it stands as
-`C:\x\y`: the drive letter large, a colon behind it, the parts joined by `\`,
-`/c/tools/bin` as `C:\tools\bin`, the line then carrying `"$p;C:\tools\bin"`.
-The line for `~/go/bin`:
+`C:\x\y`: the drive letter in capitals, a colon behind it, the parts joined
+by `\`, `/c/tools/bin` as `C:\tools\bin`, the line then carrying
+`"$p;C:\tools\bin"`. The line for `~/go/bin`:
 
     powershell.exe -NoProfile -Command '$p = [Environment]::GetEnvironmentVariable("Path", "User"); [Environment]::SetEnvironmentVariable("Path", "$p;$env:USERPROFILE\go\bin", "User")'
 

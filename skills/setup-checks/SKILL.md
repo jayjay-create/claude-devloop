@@ -632,9 +632,10 @@ stand alone in its call, so that the call's exit was not its own, the run
 reads whether the tool stands in the folder the message names, and where it
 does, writes the line with the call of
 `${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-note` the message gives; where the
-tree stood on the main branch or the file was missing, the message carries
-the line, and the run puts it there as it stands, through the same program
-once the branch or the file stands.
+tree stood on the main branch, the file was missing or it could not be
+replaced, the message carries the line, and the run puts it there as it
+stands, through the same program once the branch stands, the file stands or
+what stood in the way is cleared.
 
 **A tool the person installed themselves, on the first answer of the
 question step 3 puts, the hook does not see**: the command was typed in
