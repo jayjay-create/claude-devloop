@@ -877,6 +877,9 @@ def selftest_in(T):
     fixture(T)
     code, lines = run(os.path.join(T, "docs"))
     case("exit 2: a directory that is not devloop's repository", code == 2 and len(lines) == 1 and "is not devloop's repository" in lines[0])
+    with contextlib.redirect_stdout(io.StringIO()) as stdout, contextlib.redirect_stderr(io.StringIO()) as stderr:
+        code = main(["devloop-handover-checks"], os.path.join(T, "docs"))
+    case("exit 2: no argument, a directory that is not devloop's repository: nothing on stdout, on stderr one line with its line end that says why, and no last line opening with green: or red:", code == 2 and stdout.getvalue() == "" and stderr.getvalue().count("\n") == 1 and stderr.getvalue().endswith("\n") and "is not devloop's repository" in stderr.getvalue() and not stderr.getvalue().startswith(("green:", "red:")))
     code, lines = run(T, os.path.join(T, "docs"))
     case("exit 2: a tool of the commands that the path does not hold", code == 2 and len(lines) == 1 and "it holds no bash, no python3" in lines[0])
     os.remove(os.path.join(T, LISTS, "offers.txt"))
