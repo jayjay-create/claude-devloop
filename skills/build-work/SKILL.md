@@ -524,9 +524,10 @@ The subagent:
    that the call's exit was not its own, read whether the tool stands in the
    folder the message names, and where it does, write the line with the call
    of `${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-note` the message gives;
-   where the tree stood on the main branch or the file was missing, the
-   message carries the line, and this step puts it there as it stands,
-   through the same program once the branch or the file stands.
+   where the tree stood on the main branch, the file was missing or it could
+   not be replaced, the message carries the line, and this step puts it there
+   as it stands, through the same program once the branch stands, the file
+   stands or what stood in the way is cleared.
 
    **A command the person typed themselves that is an install outside the
    project** — the one point 7 handed over under a record saying no or never
