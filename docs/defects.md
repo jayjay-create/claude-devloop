@@ -2522,6 +2522,13 @@ which milestone it stands and what holds for a run on it stand in
 - Fix: `bin/devloop-install-record` "carries no name of a language, which is ASCII letters, spaces and hyphens"
 - Status: Built, never walked
 
+### README.md names no route for an idea where it is open what gets built
+- Wrong: `README.md` under "## The steps" opens every piece of work with the sharpening of the idea and names no route for an idea where it is open what gets built, while `skills/start-work/SKILL.md` under "Step 3 — Judge what they asked for" starts `untangle-idea` without asking where the questions are "what are we even building"; read off the text.
+- Should: `README.md` says that an idea where it is open what gets built is mapped first by `untangle-idea`, which `start-work` starts without a question; the sentence of the README is approved by the person before the build.
+- Found: #299
+- Fix: none
+- Status: Recorded, not built
+
 ## Milestone 5
 
 ### a finding announced as filed is not always filed and nothing checks that a promised issue exists
@@ -2931,7 +2938,7 @@ which milestone it stands and what holds for a run on it stand in
 
 ### surface questions have no route unattended because settle-the-look is not built
 - Wrong: a question about the surface has no route with nobody there: `settle-the-look` is a name in `docs/roadmap.md` under "## Named, not built as skills" and not built, and an unattended stage of `plan-work` that meets such a question falls back on the order for a question with nobody there; read off the text, no run met it.
-- Should: for a question about the surface the design decisions are fixed once per project with the person there, and are applicable with nobody there and checkable by machine afterwards, the route `settle-the-look` is named for in `docs/roadmap.md` under "## Named, not built as skills"; reason: a surface is reversible as long as it is kept apart from the function, so that the less committing option carries there and not the cutting out.
+- Should: for a question about the surface the design decisions are fixed once per project with the person there, and are applicable with nobody there and checkable by machine afterwards, the route `settle-the-look` is named for in `docs/roadmap.md` under "## Named, not built as skills"; a kind of screen or a state that a later task draws and the record does not cover, the run decides by what is recorded and reports where nobody is there, and puts to the person where they are there, and either way the choice goes into the record, since one left out of it is made again by the next task that draws the same; reason: a surface is reversible as long as it is kept apart from the function, so that the less committing option carries there and not the cutting out.
 - Found: Planning is fenced out of the unattended mode by one sentence, and three places already decide the other way, read on 11 September 2026.
 - Fix: none
 - Status: Recorded, not built
