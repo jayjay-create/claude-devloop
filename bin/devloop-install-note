@@ -52,8 +52,16 @@
 #   one line on stderr starting "Not written:", the line in it, where the
 #   tree stands on the default branch - read off bin/devloop-setup-state's
 #   ref line, which resolves it as the branch guard does - where nothing of a
-#   run may change, or where docs/agents/environment.md is missing in the
-#   working tree.
+#   run may change, where docs/agents/environment.md is missing in the
+#   working tree, or where the file could not be replaced, the file that
+#   takes its place not written or not moved onto it. On the default branch
+#   the line says besides that in the report the run stands as the writer of
+#   the line, and not the hook. "written:" is answered where the step that
+#   replaces the file ended with 0 and nowhere else; what the shell and the
+#   tools said of a step that failed stays out of the one line, since
+#   hooks/post-tool-use-install-fact.sh sets the rest of that line behind
+#   words of its own, and a folder that stands where the temporary file goes
+#   is left as it stands.
 #   A file with CRLF line endings is read as the same file with LF: the line
 #   that stands already, the heading and a blank line are each compared without
 #   the carriage return at their end, where git checked the file out with CRLF
@@ -99,7 +107,10 @@
 # call for each form of the line and for each of three installs, one alone in
 # its call with its output seen, one alone with its output sent away and one
 # not alone, and reads the section after each, and feeds the guard, under a
-# record saying no, the call of put a run types with an install command in it.
+# record saying no, the call of put a run types with an install command in it,
+# and the install itself out of a copy of hooks/ and bin/ under the temporary
+# directory, for the two programs the guard's message names by their path, and
+# runs bin/devloop-text with the name that message gives it.
 set -u
 US=$(printf '\037')
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -135,6 +146,13 @@ selftest() {
     echo "ok   $name"
   }
   absent() { local s="$1"; printf '%s\n' "$out" | grep -qF -- "$s" && { echo "FAIL $2: '$s' stands there and should not"; printf '%s\n' "$out" | sed 's/^/    /'; exit 1; }; }
+  # one NAME OPENING: the last run printed exactly one line, and it opens with OPENING
+  one() {
+    n=$((n+1))
+    [ "$(printf '%s\n' "$out" | grep -c '')" -eq 1 ] || { echo "FAIL $1: more than one line"; printf '%s\n' "$out" | sed 's/^/    /'; exit 1; }
+    case "$out" in "$2"*) ;; *) echo "FAIL $1: the line does not open with '$2'"; printf '%s\n' "$out" | sed 's/^/    /'; exit 1 ;; esac
+    echo "ok   $1"
+  }
   count() { local want="$1" name="$2" got; got=$(ls "$T" | grep -c '^devloop-install-note-'); [ "$got" -eq "$want" ] || { echo "FAIL $name: $got notes stand under TMPDIR, expected $want"; exit 1; }; }
   # file NAME FILE: the file reads as stdin says, byte for byte
   file() { local want; want=$(cat); [ "$(cat "$2")" = "$want" ] || { echo "FAIL $1: $2 reads otherwise"; sed 's/^/    /' "$2"; exit 1; }; }
@@ -201,7 +219,7 @@ selftest() {
   # put, in a throwaway project of its own
   project "$T/put" yes; P="$T/put/p"
   out=$(cd "$P" && "$me" put /opt/homebrew/bin "brew install gitleaks" 2>&1); rc=$?
-  expect "put on the default branch: exit 1, not written, the line in the message" 1 "Not written: the line for $FILE is not written while the tree stands on the default branch main, where nothing of a run may change" "as it stands here: - \`brew install gitleaks\` installed into /opt/homebrew/bin"
+  expect "put on the default branch: exit 1, not written, the run named as the writer of the line in the report, the line in the message" 1 "Not written: the line for $FILE is not written while the tree stands on the default branch main, where nothing of a run may change" "in the report you then stand as the writer of the line, and not the hook" "as it stands here: - \`brew install gitleaks\` installed into /opt/homebrew/bin"
   ( cd "$P" && git checkout -q -b work && git rm -q "$FILE" ) || exit 1
   out=$(cd "$P" && "$me" put /opt/homebrew/bin "brew install gitleaks" 2>&1); rc=$?
   expect "put where the file is missing: exit 1, not written, the line in the message" 1 "Not written: $FILE is missing in the working tree, so the line has no file to stand in" "as it stands here: - \`brew install gitleaks\` installed into /opt/homebrew/bin"
@@ -219,6 +237,16 @@ Run make.
 EOF
   out=$(cd "$P" && "$me" put /opt/homebrew/bin "brew install gitleaks" 2>&1); rc=$?
   expect "put of a line that stands already: not written again" 0 "stands already: - \`brew install gitleaks\` installed into /opt/homebrew/bin"
+  # a folder standing where the temporary file goes, so that the file cannot
+  # be replaced, on every system and under every user
+  mkdir "$P/$FILE.devloop-tmp" || exit 1
+  out=$(cd "$P" && "$me" put /opt/x/bin "cargo install alpha" 2>&1); rc=$?
+  expect "put where the file cannot be replaced, a folder standing where the temporary file goes: exit 1, not written, the line in the message" 1 "Not written: $FILE could not be replaced, so the line does not stand in it: the file that takes its place, $FILE.devloop-tmp, could not be written or could not be moved onto it" "as it stands here: - \`cargo install alpha\` installed into /opt/x/bin"
+  one "put where the file cannot be replaced: one line, opening with Not written:, and nothing of what the shell said" "Not written: "
+  n=$((n+1)); grep -qF "cargo install alpha" "$P/$FILE" && { echo "FAIL put where the file cannot be replaced: the line stands in $FILE"; exit 1; }
+  [ -d "$P/$FILE.devloop-tmp" ] || { echo "FAIL put where the file cannot be replaced: the folder put did not make is gone"; exit 1; }
+  echo "ok   put where the file cannot be replaced: the line stands nowhere in the file, and the folder put did not make stands"
+  rmdir "$P/$FILE.devloop-tmp" || exit 1
   printf '\n## Services\n\nNone.\n' >> "$P/$FILE"
   out=$(cd "$P" && HOME="$T/home" "$me" put "$T/home/Library/Caches/ms-playwright" "npx playwright install webkit" 2>&1); rc=$?
   expect "put of a folder under the home directory: written as ~, at the end of its section before the next heading" 0 "written: - \`npx playwright install webkit\` installed into ~/Library/Caches/ms-playwright"
@@ -338,9 +366,14 @@ install-answered: 2026-10-24
 - \`npm install -g --prefix $L epsilon\` installed into $NPMDIR
 EOF
   n=$((n+1)); echo "ok   the section after the calls: one line per install that stood alone and went through, none for the others"
+  mkdir "$P/$FILE.devloop-tmp" || exit 1
+  hook PostToolUse "npm install -g --prefix $L nu" t34
+  expect "an install alone where the file cannot be replaced: exit 2, not written, the line in the message" 2 "$FILE could not be replaced, so the line does not stand in it" "as it stands here: - \`npm install -g --prefix $L nu\` installed into $NPMDIR"
+  one "an install alone where the file cannot be replaced: one line, what put says set behind the hook's words as one sentence" "Not written: the install went through, and $FILE could not be replaced, so the line does not stand in it: "
+  rmdir "$P/$FILE.devloop-tmp" || exit 1
   ( cd "$P" && git checkout -q -- . && git checkout -q main ) || exit 1
   hook PostToolUse "npm install -g --prefix $L kappa >/dev/null" t19
-  expect "an install alone on the default branch: exit 2, not written, the line in the message, the redirection named" 2 "Not written: the install went through, and the line for $FILE is not written while the tree stands on the default branch main" "as it stands here: - \`npm install -g --prefix $L kappa\` installed into $NPMDIR. The output of this install was sent away (>/dev/null)"
+  expect "an install alone on the default branch: exit 2, not written, the run named as the writer of the line in the report, the line in the message, the redirection named" 2 "Not written: the install went through, and the line for $FILE is not written while the tree stands on the default branch main" "in the report you then stand as the writer of the line, and not the hook" "as it stands here: - \`npm install -g --prefix $L kappa\` installed into $NPMDIR. The output of this install was sent away (>/dev/null)"
 
   # the call of put a run types, an install command in it, under a record
   # saying no: the guard lets it through and leaves no note, where it blocks
@@ -355,6 +388,27 @@ EOF
     expect "the call of put ${H%%|*}, an install command in it, under a record saying no: let through, no note" 0
     count 0 "the call of put ${H%%|*}, an install command in it, under a record saying no: let through, no note"
   done
+  # the guard's message at that block, where it has the run read the result
+  # and give the steps for the search path: the two programs by their full
+  # path under the plugin's bin/, a home directory at its opening written as
+  # ~, the steps as the program prints them and no text of a skill named. The
+  # guard runs out of a copy of hooks/ and bin/ under the temporary
+  # directory, so that the path its message carries is known here whatever
+  # directory this program stands in
+  mkdir -p "$T/home/plug" "$T/elsewhere" && cp -R "$G/hooks" "$G/bin" "$T/home/plug/" || { echo "FAIL no copy of hooks/ and bin/ under the temporary directory"; exit 1; }
+  B=$(cd "$T/home/plug/bin" && pwd); K=$(cd "$T/home" && pwd); A=$(cd "$T/elsewhere" && pwd)
+  S=$(printf '{"session_id":"s9","cwd":"%s","tool_name":"Bash","tool_use_id":"t22","hook_event_name":"PreToolUse","permission_mode":"auto","tool_input":{"command":"brew install htmlq"}}' "$P")
+  for H in "under the home directory: the path opens with ~|$K|~/plug/bin" "outside the home directory: the path whole|$A|$B" "with HOME empty: the path whole||$B"; do
+    Q=${H#*|}
+    out=$(cd "$P" && printf '%s' "$S" | HOME="${Q%%|*}" CLAUDE_PROJECT_DIR="$P" bash "$T/home/plug/hooks/pre-tool-use-install-guard.sh" 2>&1); rc=$?
+    expect "the guard's message under a record saying no, the plugin ${H%%|*}, for bin/devloop-tool-state and for bin/devloop-text path-steps, whose output is the steps" 2 "then read with ${Q#*|}/devloop-tool-state --installed, the command and the tool, both its lines" "then give them the steps that put the folder there, as ${Q#*|}/devloop-text path-steps prints them, which you run for it"
+    absent "build-work" "the guard's message under a record saying no, the plugin ${H%%|*}: no text of a skill named"
+  done
+  # the program that message names for the steps, with the name it gives it:
+  # the text is there and comes out with the plugin's directory put in
+  out=$("$G/bin/devloop-text" path-steps 2>&1); rc=$?
+  expect "bin/devloop-text path-steps, as the guard's message names it: exit 0, the steps printed, the path of bin/devloop-surface in them" 0 "**The steps that put a folder on the search path go by the surface and the" "/bin/devloop-surface\` prints"
+  absent 'CLAUDE_PLUGIN_ROOT' "bin/devloop-text path-steps, as the guard's message names it: the variable replaced"
   echo "SELF-TEST PASSED: $n cases"
   exit 0
 }
@@ -377,7 +431,7 @@ if [ "$ACTION" = put ]; then
   DEFAULT=$("$HERE/devloop-setup-state" "$TOP" 2>/dev/null | sed -n 's/^ref: origin\///p' | head -1)
   BRANCH=$(git branch --show-current 2>/dev/null)
   if [ -n "$DEFAULT" ] && [ "$BRANCH" = "$DEFAULT" ]; then
-    echo "Not written: the line for $FILE is not written while the tree stands on the default branch $BRANCH, where nothing of a run may change. Cut the branch of this work and put it there, under \"$HEADING\", as it stands here: $LINE" >&2
+    echo "Not written: the line for $FILE is not written while the tree stands on the default branch $BRANCH, where nothing of a run may change. Cut the branch of this work and put it there; in the report you then stand as the writer of the line, and not the hook. It goes under \"$HEADING\", as it stands here: $LINE" >&2
     exit 1
   fi
   if [ ! -f "$FILE" ]; then
@@ -415,8 +469,12 @@ if [ "$ACTION" = put ]; then
   # empty section and the line of the install, which reaches no awk, so that
   # every backslash of the command stands as it reads; the head says why.
   # Each step runs where the one before it ended with 0, so that a file cut
-  # short never takes the place of the one that stands. The heading is fixed
-  # text and goes to awk with -v.
+  # short never takes the place of the one that stands, and the answer goes
+  # by how the last of them ended: where the file that takes the place could
+  # not be written or could not be moved onto the one that stands, the line
+  # is not written, and put says so in its one line and ends with 1. What the
+  # shell and the tools said of that step goes nowhere, so that the line
+  # stays one. The heading is fixed text and goes to awk with -v.
   AT=$(awk -v h="$HEADING" '
     { sub(/\r$/, ""); lines[NR] = $0 }
     END {
@@ -428,12 +486,15 @@ if [ "$ACTION" = put ]; then
       print e, (e == s)
     }' "$FILE")
   N=${AT% *}; EMPTY=${AT#* }
-  {
+  if ! { {
     head -n "$N" "$FILE" &&
     { [ "$EMPTY" != 1 ] || printf '%s' "$EOL"; } &&
     printf '%s%s' "$LINE" "$EOL" &&
     tail -n +"$((N + 1))" "$FILE"
-  } > "$FILE.devloop-tmp" && mv "$FILE.devloop-tmp" "$FILE"
+  } > "$FILE.devloop-tmp" && mv "$FILE.devloop-tmp" "$FILE"; } 2>/dev/null; then
+    echo "Not written: $FILE could not be replaced, so the line does not stand in it: the file that takes its place, $FILE.devloop-tmp, could not be written or could not be moved onto it. Put the line there once what stands in the way is cleared, under \"$HEADING\", as it stands here: $LINE" >&2
+    exit 1
+  fi
   echo "written: $LINE"
   exit 0
 fi

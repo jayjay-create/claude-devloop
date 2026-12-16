@@ -38,12 +38,15 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # the JSON; every hook reads it so, and a check in
 # .github/workflows/stock-take.yml holds them to that. Where the line cannot
 # be written - the tree on the default branch, which the branch guard holds
-# unchanged for the editing tool by design, or docs/agents/environment.md
-# missing in the working tree - the program refuses, and the hook says so with
-# exit 2, which on PostToolUse shows stderr to the run while the tool has
-# already run, and carries the line, so that the run can put it where it
-# belongs; it blocks nothing. Where it wrote, it hands the run the line as
-# context.
+# unchanged for the editing tool by design, docs/agents/environment.md
+# missing in the working tree, or the file not replaced, the file that takes
+# its place not written or not moved onto it - the program refuses in one
+# line, and the hook says so with exit 2, which on PostToolUse shows stderr to
+# the run while the tool has already run, and carries the line, so that the
+# run can put it where it belongs; it blocks nothing. The hook sets what the
+# program said behind words of its own, "the install went through, and", so
+# that the two read as one sentence. Where it wrote, it hands the run the line
+# as context.
 INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
 EVENT=$(printf '%s\n' "$INPUT" | sed -n 's/^event: //p' | head -1)
 TOOL=$(printf '%s\n' "$INPUT" | sed -n 's/^tool: //p' | head -1)

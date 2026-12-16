@@ -76,14 +76,19 @@ there the line that enters the folder into the `PATH` of their Windows
 account through `powershell.exe`, the folder in the form PowerShell reads:
 their user folder written `$env:USERPROFILE` and the parts joined by `\`,
 `~/go/bin` as `$env:USERPROFILE\go\bin`, and a folder outside their user
-folder as Windows writes its path, the drive letter first:
+folder as Windows writes its path, the drive letter first. Such a folder the
+first line of `--installed` names as `/c/x/y`, and in the line it stands as
+`C:\x\y`: the drive letter large, a colon behind it, the parts joined by `\`,
+`/c/tools/bin` as `C:\tools\bin`, the line then carrying `"$p;C:\tools\bin"`.
+The line for `~/go/bin`:
 
     powershell.exe -NoProfile -Command '$p = [Environment]::GetEnvironmentVariable("Path", "User"); [Environment]::SetEnvironmentVariable("Path", "$p;$env:USERPROFILE\go\bin", "User")'
 
 Directly after the line the step says what the line does: that it enters the
-folder, named — `go\bin` in their user folder —, for good into the `PATH` of
-their Windows account; and that they type the line exactly as it stands. No
-step loads a file there.
+folder, named — `go\bin` in their user folder, and a folder outside their
+user folder as the line carries it, `C:\tools\bin` —, for good into the
+`PATH` of their Windows account; and that they type the line exactly as it
+stands. No step loads a file there.
 
 - **`terminal`, six steps.** They end Claude Code, `/exit`. The step for the
   folder. They close the terminal program entirely and open it anew, the step

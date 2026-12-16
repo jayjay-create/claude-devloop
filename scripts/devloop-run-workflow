@@ -1111,6 +1111,7 @@ jobs:
           printf 'title=<%s>\\n' "${PR_TITLE-unset}"
           printf 'wf=%s step=%s\\n' "$FROM_WORKFLOW" "$FROM_STEP"
           printf 'os=%s ws=%s\\n' "$RUNNER_OS" "${GITHUB_WORKSPACE##*/}"
+          printf 'temp=%s\\n' "$([ -d "$RUNNER_TEMP" ] && [ "${0%/*}" = "$RUNNER_TEMP" ] && echo this-step-file-lies-in-it || echo another-directory)"
 
       - name: a heredoc with blank lines and a hash
         run: |
@@ -1253,6 +1254,8 @@ def selftest():
         open(wf, "w").write(TEST_WORKFLOW.replace("TIMEOUT", "0.02").replace("STEP_PAST_IT", "\n          ".join(PAST_IT)))
         me = os.path.abspath(__file__)
         env = dict(os.environ, DEVLOOP_RUN_WORKFLOW_ROOT=repo)
+        # the variable of the second run is taken out of the environment every run below starts with: it says that uname is answered by a stand-in, it reaches a program together with the PATH that carries the stand-in, and the program hands both on to its first run as it hands on every variable, so that with the variable set by the call that started this self-test no case could hold that the program sets it in the second run alone
+        env.pop("DEVLOOP_UNAME_STAND_IN", None)
         p = subprocess.run([sys.executable, me, wf], env=env, capture_output=True, text=True, timeout=120)
         out = p.stdout
         case("a red file ends with 1 and a last line opening with red:", p.returncode == 1 and out.rstrip().split("\n")[-1].startswith("red: "), out[-400:])
@@ -1265,6 +1268,7 @@ def selftest():
              "the parenthesis carries %d words, %d expected" % (words, len(paren.split())))
         case("PR_TITLE: the line before the steps says it is empty, and it reaches the step set and empty", out.split("\n")[1] == TITLE_SAYS and "\ntitle=<>\n" in out, out[:600])
         case("the workflow's env and the step's env reach the step, with RUNNER_OS and GITHUB_WORKSPACE", "wf=wf step=st" in out and ("os=%s ws=repo" % this_system()) in out, out)
+        case("RUNNER_TEMP reaches the step as the directory this program made, the one the file of the step lies in", "\ntemp=this-step-file-lies-in-it\n" in out, out)
         case("a step without a shell runs as bash -e {0}", "/ green, as bash -e {0} (none given)" in out and "green-ran" in out, out)
         case("without pipefail a failing pipe passes", "plain / a pipe without pipefail, as bash -e {0}" in out and out.split("plain / a pipe without pipefail")[1].split("== ")[0].strip().endswith("-- exit 0"), out)
         case("set -e ends the block at the first failing command", "after-false" not in out and "plain / set -e stops the block" in out and out.split("plain / set -e stops the block")[1].split("== ")[0].strip().endswith("-- exit 1"), out)
@@ -1294,6 +1298,10 @@ def selftest():
         open(green_wf, "w").write("jobs:\n  g:\n    runs-on: ubuntu-latest\n    steps:\n      - name: one\n        run: echo one\n      - name: two\n        shell: bash\n        run: |\n          echo two\n")
         p = subprocess.run([sys.executable, me, green_wf], env=env, capture_output=True, text=True, timeout=60)
         case("a green file: exit 0, the last line green: 2 steps run", p.returncode == 0 and p.stdout.rstrip().split("\n")[-1] == "green: 2 steps run, every one ended with 0; not run by design: none", p.stdout[-300:])
+        expr_wf = os.path.join(T, "expr.yml")
+        open(expr_wf, "w").write("jobs:\n  g:\n    runs-on: ubuntu-latest\n    steps:\n      - name: an expression in env\n        shell: bash\n        env:\n          FROM_MATRIX: ${{ matrix.system }}\n        run: echo env-ran\n")
+        p = subprocess.run([sys.executable, me, expr_wf], env=env, capture_output=True, text=True, timeout=60)
+        case("an expression in an env value: not run, red", p.returncode == 1 and "env FROM_MATRIX carries an expression this program does not resolve: ${{ matrix.system }}" in p.stdout and "env-ran" not in p.stdout, p.stdout)
         open(os.path.join(T, "none.yml"), "w").write("name: x\n")
         p = subprocess.run([sys.executable, me, os.path.join(T, "none.yml")], env=env, capture_output=True, text=True, timeout=60)
         case("a file without jobs: exit 2, not read as a workflow", p.returncode == 2 and "not read as a workflow: the file has no jobs" in p.stderr, p.stderr)
@@ -1381,7 +1389,7 @@ def selftest():
             print("left out under Windows: that a step which ends in time counts with its own exit code after five seconds at most where a process it left holds its output, that what the steps of a job left behind is ended at the job's end, what is said where ps does not answer then, a shell that cannot be started and a step that ends its holder, since this program runs a step there with no holder and looks for nothing a step left behind; left so on purpose: no skill, no hook, no program under bin/ and no README.md starts this program, it is a check before a handover that runs under Windows by hand alone, and building this there takes a job object of Windows over ctypes that a run under Windows alone can measure")
         # the second run: the step whose name opens with SECOND_RUN run once more behind a stand-in for uname, so that what a program does for Windows off uname -s runs on the machine before the push. First in the plan, where the system is a word handed in, Windows among them; then run, in the file the program takes by default under its root, here the throwaway directory, its block asking uname and running the self-test of bin/devloop-surface, whose last case holds the answer of uname against bash's OSTYPE
         named = SECOND_RUN + ", in the self-test"
-        second = "jobs:\n  g:\n    runs-on: ubuntu-latest\n    defaults:\n      run:\n        shell: bash\n    steps:\n      - name: %s\n        run: |\n          echo \"os=$RUNNER_OS uname=$(uname -s) machine=$(uname -m) ostype=$OSTYPE\"\n          \"$SELFTEST_SURFACE\" --self-test\n      - name: the step after it\n        run: echo after-it\n" % named
+        second = "jobs:\n  g:\n    runs-on: ubuntu-latest\n    defaults:\n      run:\n        shell: bash\n    steps:\n      - name: %s\n        run: |\n          echo \"os=$RUNNER_OS uname=$(uname -s) machine=$(uname -m) ostype=$OSTYPE\"\n          if [ \"${DEVLOOP_UNAME_STAND_IN+set}\" = set ]; then echo \"stand-in variable: set to <$DEVLOOP_UNAME_STAND_IN>\"; else echo \"stand-in variable: not set\"; fi\n          \"$SELFTEST_SURFACE\" --self-test\n      - name: the step after it\n        run: echo after-it\n" % named
         planned = plan(read_yaml(second), "Linux"), plan(read_yaml(second), "Windows")
         case("the second run in the plan: a record of its own behind the step's, with the step's command, and under Windows left out by design",
              [[r["name"] for r in pl] for pl in planned] == [[named, named + SECOND_NAME, "the step after it"]] * 2
@@ -1404,6 +1412,9 @@ def selftest():
             said = [m.groups() if m else ("", "", "", "") for m in said]
             case("in the second run RUNNER_OS reads Windows and uname -s is answered by the stand-in, every other call of uname by this system's, OSTYPE as in the first run",
                  asked != "" and said[0][:2] == (this_system(), asked) and said[1][:2] == ("Windows", UNAME_ANSWER) and said[0][2] != "" and said[0][2:] == said[1][2:], repr(said))
+            case("in the second run DEVLOOP_UNAME_STAND_IN is set to what the stand-in answers uname -s with, and the first run leaves it unset",
+                 "\nstand-in variable: not set\n" in one and "stand-in variable: set to" not in one
+                 and said[1][1] == UNAME_ANSWER and ("\nstand-in variable: set to <%s>\n" % said[1][1]) in two and "stand-in variable: not set" not in two, out)
             counts = re.findall(r"^SELF-TEST PASSED: (\d+) cases$", out, re.M)
             case("a case that holds the answer of uname against a second source of the system is left out in the second run with a line: the last case of the self-test of bin/devloop-surface, which the first run runs",
                  "ok   no stand-in: the system this self-test runs on, " in one and "left out behind a stand-in for uname" not in one
