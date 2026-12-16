@@ -20,7 +20,8 @@ paragraph "The texts devloop loads carry no date and no history"; a point of a
 hook says in its bold sentence when the run says the text, hands it over or has
 the user type it, a point of a program when the program writes the text, and
 each carries every approved wording with the situation it holds for and exactly
-one reference, the entry after which the wording reads so.
+one reference, the entry after which the wording reads so, and for a new point
+the pull request that brings it.
 
 ## `skills/start-work/SKILL.md`
 

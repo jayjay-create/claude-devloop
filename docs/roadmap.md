@@ -16617,6 +16617,22 @@ stops holding — the reason is the point, not the verdict.
   than in the file named, or in an older wording of it, that the check would be
   red from its first day. Reopen where the counts stand in one form a program
   reads and a quote behind a file name stands in the file it names.
+- **Checks on roadmap names and on the references between the documents.**
+  `scripts/devloop-handover-checks` held four checks more: `roadmap-names`,
+  that no word in backticks in `docs/roadmap.md` stands within two edits of the
+  name of a skill, built or only named, without being one; `entry-heads`, that
+  an entry a document names by its head stands exactly once and a head a branch
+  adds stands nowhere else; `entry-letters`, that a letter or a number of a
+  decision a document gives an entry named so stands in that entry; and
+  `plan-lines`, that `docs/plan.md` names no line of a file but of an archive
+  of the roadmap. The last three read the lines a branch adds or changes
+  against the commit it forked from, and every line with a switch `--all`.
+  Rejected because what the four held changes no more or arises no more:
+  `docs/roadmap.md` gets no entry per change, "## Known gaps" and the archives
+  do not change, and a new point in `docs/rationale.md` names the pull request
+  that brings it. Reopen where an entry per change is written again, or where a
+  reading finds a name or a reference of these kinds broken in a line a branch
+  added.
 
 ## Names that were rejected
 
