@@ -6,7 +6,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # set up with devloop: a commit carries the identity git config gives and no
 # other, and an address taken from the session's context becomes public with
 # the push. Read on every Bash call, in every command the shell runs, taken
-# apart by bin/devloop-command-reader as the install guard and the mark guard
+# apart by libexec/devloop-command-reader as the install guard and the mark guard
 # read a command: git with -c or --config-env for user.name, user.email,
 # author.name, author.email, committer.name or committer.email, the key in any
 # mixture of upper and lower case, as git reads it, and only between git and
@@ -54,7 +54,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # have its turn while user.email is not set. What the run says to the user
 # with the line, it says in the wording docs/rationale.md holds under "##
 # `hooks/pre-tool-use-identity-guard.sh`". Where the line is typed follows the
-# surface and the system - bin/devloop-surface is called here, on the path
+# surface and the system - libexec/devloop-surface is called here, on the path
 # that blocks and hands over, and at no other command this hook reads, and its
 # field handover: decides: terminal, in Claude Code with ! in front and with
 # the sentence that has them type their word right after the command; desktop,
@@ -69,10 +69,10 @@ PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 cd "$PROJECT_DIR" 2>/dev/null || exit 0
 [ -d "docs/agents" ] || exit 0
 
-# The input is read through bin/devloop-command-reader, which decodes the
+# The input is read through libexec/devloop-command-reader, which decodes the
 # JSON and takes the command apart as the shell runs it; every hook reads it
 # so, and a check in .github/workflows/stock-take.yml holds them to that.
-INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
+INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
 TOOL=$(printf '%s\n' "$INPUT" | sed -n 's/^tool: //p' | head -1)
 [ "$TOOL" = "Bash" ] || exit 0
 
@@ -196,7 +196,7 @@ done <<< "$INPUT"
 [ -n "$READ" ] || exit 0
 
 # The form and the place of the handover, read on this path alone.
-HANDOVER=$("$HERE/../bin/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z-]* | system: [a-z]* | handover: \([a-z]*\)$/\1/p') || HANDOVER=""
+HANDOVER=$("$HERE/../libexec/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z-]* | system: [a-z]* | handover: \([a-z]*\)$/\1/p') || HANDOVER=""
 LINE="git config --global user.name \"NAME\" && git config --global user.email \"ADDRESS\""
 # What the run asks for where the command still runs in the background: under terminal their word once more, under desktop, where the handover had them type no word, the request to say here once the command is through; the same handover once more follows a command interrupted and a command that stands nowhere, not one in the background; what the run says to the user in each of these, it says in the wording docs/rationale.md holds under "## `shared/skill-name.md`", the point "Where what the command was handed over for"
 case "$HANDOVER" in desktop) AGAIN="that they say here once the command is through" ;; *) AGAIN="that they type „fertig“ once more as soon as it is through" ;; esac

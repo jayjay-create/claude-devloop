@@ -9,7 +9,7 @@
 # project, with every such tool named so far, and again where a tool
 # becomes known only after the round; build-work with --build before the
 # build subagent starts, with every tool the task needs;
-# bin/devloop-install-issues, at the start of a run and with
+# libexec/devloop-install-issues, at the start of a run and with
 # --after-install inside a session, with --build for the tool of every
 # open issue on a missing install and beside it with --installed where the
 # search path does not reach a command's tool; and with --installed a run
@@ -91,7 +91,7 @@
 #   VENDOR:NAME: not found: nothing stands at FOLDER, the folder of VERSION as the project's Vendor needs it (on YYYY-MM-DD)
 #   VENDOR:NAME: not read, because CAUSE (on YYYY-MM-DD)
 # A path under the home directory is written with ~, as
-# bin/devloop-install-note writes a folder: the planning writes the line
+# libexec/devloop-install-note writes a folder: the planning writes the line
 # into the spec, and the spec stands on GitHub.
 # Then one line on the install record, "record: ...". Under --planning the
 # record is not read: the line says that whether the run installs a tool
@@ -100,7 +100,7 @@
 # 7, and that the planning settles nothing of it - the answer of today is
 # not printed, since the record can change before the build and the
 # planning may not write who installs, plan-work Stage 1. Under --build the
-# record is read through bin/devloop-install-record off the main branch as
+# record is read through libexec/devloop-install-record off the main branch as
 # last fetched, as the install guard reads it, so that no second copy of
 # the resolution of the default branch comes into being:
 #   record: tools yes on origin/DEFAULT, answered DATE: a tool that is missing is installed by this run at the build, backed, with 600000 milliseconds on the call, build-work step 3 point 7
@@ -126,7 +126,7 @@
 # bare or with that very path, character for character, and asks nothing
 # where it writes another path or sets PATH before the installer, the rule
 # of the install guard: COMMAND reaches this program from the text of an
-# issue as well, through bin/devloop-install-issues at the start of a run,
+# issue as well, through libexec/devloop-install-issues at the start of a run,
 # and a program named there is not started for being named. The line then
 # says that the query was not asked and why. On Windows a folder is read
 # in one form, whichever it is written in - C:\x\y, C:/x/y, c:\x\y and
@@ -167,9 +167,9 @@
 # with CRLF, as a program under Windows may print it, would end in a
 # carriage return and the tool be looked for under that folder.
 #
-# Every query of a vendor or an installer runs under bin/devloop-bounded,
+# Every query of a vendor or an installer runs under libexec/devloop-bounded,
 # and the program holds a limit over its whole call, ninety-five seconds,
-# as bin/devloop-arm and bin/devloop-start-conditions hold theirs: a query
+# as libexec/devloop-arm and libexec/devloop-start-conditions hold theirs: a query
 # has sixty seconds, or what is left of the ninety-five where that is
 # less, and none starts once fewer than ten of them are left. So the
 # program ends inside the 120 seconds of a Bash call, the limit of the
@@ -182,9 +182,9 @@
 # its message, never found, the message naming the seconds the query had;
 # one that is not started answers as one that did not answer, "no time
 # left within the 95 seconds of this call", the words of
-# bin/devloop-start-conditions; one not on the path answers "is not on
+# libexec/devloop-start-conditions; one not on the path answers "is not on
 # PATH". The read of the install record under --build stands outside the
-# limit: bin/devloop-install-record asks git alone and nothing over a
+# limit: libexec/devloop-install-record asks git alone and nothing over a
 # network. The program fetches nothing and asks GitHub nothing; the
 # default branch it does not resolve itself.
 # Exit 0: every TOOL found, under --installed in the folder and on the
@@ -205,9 +205,9 @@
 # DEVLOOP_TOOL_STATE_SYSTEM stands in for uname -s in the self-test alone;
 # DEVLOOP_TOOL_STATE_CLOCK stands in for the clock in the self-test alone,
 # a file holding the seconds, which a stand-in adds to where a case gives
-# its answer seconds, as in bin/devloop-arm, and the cases on the limit
+# its answer seconds, as in libexec/devloop-arm, and the cases on the limit
 # over the whole call run a copy of this program beside a stand-in for
-# bin/devloop-bounded that logs the seconds it was given and runs the
+# libexec/devloop-bounded that logs the seconds it was given and runs the
 # query without a bound, so that they read off the log what a query had
 # and wait for nothing;
 # and a throwaway repository whose main branch as last fetched carries
@@ -216,7 +216,7 @@
 # every case that does not come out as this head says with what the
 # program printed, and exits 1 at its end where any was red. It needs bash
 # and no GNU tool; .github/workflows/stock-take.yml runs it with every
-# self-test under bin/ on four systems.
+# self-test under libexec/ on four systems.
 set -u
 # npm prefix -g is asked with npm_config_logs_max=0, as the install guard asks
 # it: npm writes a debug log under ~/.npm/_logs at every command unless logs-max
@@ -241,10 +241,10 @@ selftest() {
   # The stand-ins. Each answers call N of its label from the case's script,
   # $T/s/LABEL.N, or from $T/s/LABEL.d where N has none; it logs every call
   # in order under its label and marks a call no answer was scripted for,
-  # which makes the case red; as bin/devloop-start-conditions' stand-in for
+  # which makes the case red; as libexec/devloop-start-conditions' stand-in for
   # gh does. Where the case gives call N seconds, $T/s/LABEL.N.t, it adds
   # them to the self-test's clock, $T/s/clock, before it answers, as the
-  # stand-in for gh of bin/devloop-arm does. On the path stand the
+  # stand-in for gh of libexec/devloop-arm does. On the path stand the
   # installers, node, and - as a global package would put them there - npx,
   # playwright and cypress, which no case may see asked; the project's own
   # node_modules/.bin/playwright is the same stand-in under the label
@@ -272,11 +272,11 @@ IN
   standin "$T/home/alt/brew" alt-brew; standin "$P/tools/brew" alt-brew
   # a symbolic link and a hard link to the brew the search path finds, each at a path of its own: the same file under another path
   mkdir "$T/alt/link" "$T/alt/hard"; ln -s "$T/bin/brew" "$T/alt/link/brew"; ln "$T/bin/brew" "$T/alt/hard/brew"
-  # the copy of this program for the cases on the limit over the whole call, beside a stand-in for bin/devloop-bounded that writes the seconds it was given into the log, as "bound SECONDS", and runs the query without a bound
+  # the copy of this program for the cases on the limit over the whole call, beside a stand-in for libexec/devloop-bounded that writes the seconds it was given into the log, as "bound SECONDS", and runs the query without a bound
   mkdir "$T/copy"; cp "$self" "$T/copy/devloop-tool-state"
   printf '%s\n' '#!/bin/bash' "echo \"bound \$1\" >> \"$T/s/log\"" 'shift' 'exec "$@"' > "$T/copy/devloop-bounded"
   chmod +x "$T/copy/devloop-tool-state" "$T/copy/devloop-bounded"
-  # a second copy, beside a stand-in for bin/devloop-bounded that answers as the shell of the bound answers a program it cannot run: its own path, a line number, the program and the cause on stderr, and 126
+  # a second copy, beside a stand-in for libexec/devloop-bounded that answers as the shell of the bound answers a program it cannot run: its own path, a line number, the program and the cause on stderr, and 126
   mkdir "$T/copy2"; cp "$self" "$T/copy2/devloop-tool-state"
   printf '%s\n' '#!/bin/bash' 'echo "$0: line 575: $2: Permission denied" >&2' 'exit 126' > "$T/copy2/devloop-bounded"
   chmod +x "$T/copy2/devloop-tool-state" "$T/copy2/devloop-bounded"
@@ -382,7 +382,7 @@ FFmpeg (playwright ffmpeg v1013)
   lines "--planning: every tool found: 0" 2
   expect "--planning: every tool found: 0" 0 "$PRESENT" "$PLAN"
 
-  # --build: the record through bin/devloop-install-record
+  # --build: the record through libexec/devloop-install-record
   fresh; record "$YES"; run --build devloop-selftest-present
   lines "--build under a yes: the consequence of point 7, 0" 2
   expect "--build under a yes: the consequence of point 7, 0" 0 "$PRESENT" "record: tools yes on origin/main, answered 2026-10-25: a tool that is missing is installed by this run at the build, backed, with 600000 milliseconds on the call, build-work step 3 point 7"
@@ -747,7 +747,7 @@ OTHERS
 HERE=$(cd "$(dirname "$0")" && pwd)
 BOUNDED=$HERE/devloop-bounded
 BOUND=60
-# the limit over the whole call and the fewest seconds of it a query starts with, as bin/devloop-arm and bin/devloop-start-conditions hold theirs
+# the limit over the whole call and the fewest seconds of it a query starts with, as libexec/devloop-arm and libexec/devloop-start-conditions hold theirs
 LIMIT=95
 STEP=10
 DAY=$(date +%Y-%m-%d)
@@ -808,7 +808,7 @@ TILDE='~'
 # say LINE: a line of a tool, with the day it was read; bad: the exit becomes 1
 say() { echo "$1 (on $DAY)"; }
 bad() { BAD=1; }
-# tilde PATH: a home directory at the opening written as ~, as bin/devloop-install-note writes a folder
+# tilde PATH: a home directory at the opening written as ~, as libexec/devloop-install-note writes a folder
 tilde() { local p=$1; case $p in "$HOME"|"$HOME"/*) p="~${p#"$HOME"}" ;; esac; printf '%s' "$p"; }
 # cap WORD: the word with its first letter in capitals, the vendor's name as it is written
 cap() { printf '%s%s' "$(printf '%s' "${1%"${1#?}"}" | tr '[:lower:]' '[:upper:]')" "${1#?}"; }
@@ -816,7 +816,7 @@ cap() { printf '%s%s' "$(printf '%s' "${1%"${1#?}"}" | tr '[:lower:]' '[:upper:]
 flat() { tr '\n' ' ' | sed 's/   */ /g; s/ *$//'; }
 # The clock: bash's SECONDS, the whole seconds since the program started, or, where DEVLOOP_TOOL_STATE_CLOCK names a file, the seconds in it - the self-test's clock, which its stand-ins add to
 tick() { if [ -n "${DEVLOOP_TOOL_STATE_CLOCK:-}" ]; then read -r NOW <"$DEVLOOP_TOOL_STATE_CLOCK"; else NOW=$SECONDS; fi; }
-# ask LABEL COMMAND...: the query under the bound, with BOUND seconds or with what is left of LIMIT where that is less; OUT its output, RC its exit code and FAIL the clause of a line that it did not answer, empty where it answered: its first line on stderr that is no stack frame, else its output, else the code it ended with. Where fewer than STEP seconds of LIMIT are left the query is not started and answers as one that did not answer, in the words of bin/devloop-start-conditions. The carriage return at the end of every line is taken off here, in the output and in the line read off stderr, for every query at once: the command substitution takes off the line feed alone
+# ask LABEL COMMAND...: the query under the bound, with BOUND seconds or with what is left of LIMIT where that is less; OUT its output, RC its exit code and FAIL the clause of a line that it did not answer, empty where it answered: its first line on stderr that is no stack frame, else its output, else the code it ended with. Where fewer than STEP seconds of LIMIT are left the query is not started and answers as one that did not answer, in the words of libexec/devloop-start-conditions. The carriage return at the end of every line is taken off here, in the output and in the line read off stderr, for every query at once: the command substitution takes off the line feed alone
 ask() {
   local label=$1 err secs; shift
   # an installer that installed_line found is not to be asked is not started: the clause says that the query was not asked and why
@@ -948,7 +948,7 @@ installed_line() {
 }
 # installed_lines COMMAND TOOL: the folder line, then the search-path line
 installed_lines() { installed_line "$1" "$2"; tool_line "$2"; }
-# record_line: the line on the install record under --build, read through bin/devloop-install-record
+# record_line: the line on the install record under --build, read through libexec/devloop-install-record
 record_line() {
   local rec rc tools ref date cause
   rec=$("$HERE/devloop-install-record" "$PROJECT_DIR" 2>&1); rc=$?

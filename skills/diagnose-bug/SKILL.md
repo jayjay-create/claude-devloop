@@ -1,7 +1,7 @@
 ---
 name: diagnose-bug
 description: Find what actually causes a bug
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
 shell: bash
 ---
 
@@ -16,9 +16,9 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text language-opening`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
 
 A discipline for a failure that does not name its own cause. The steps run in
 order.
@@ -30,13 +30,13 @@ am not cutting it down or ranking causes" is a fine thing to say. Saying nothing
 is not: it leaves nobody able to tell a discipline that was applied from one
 that was walked past, which is the only thing these steps are for.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text project-language`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text body-through-file`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
 ## When a command does not answer
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text command-does-not-answer`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## When this runs
 
@@ -232,7 +232,7 @@ only available one is too shallow — a single-caller test when the failure need
 several, a narrow test that cannot replicate the chain that triggered it — a
 test there gives false confidence and is worse than none.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text seam-and-condition`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text seam-and-condition`
 
 **The spec places where this work gets checked, and this failure happened
 somewhere that list may not name.** The rule does not bend: the list grows. Add
@@ -255,7 +255,7 @@ Where one exists:
 4. Watch it pass.
 5. Re-run the command from step 1 against the original, un-cut scenario.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text checks-owner`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text checks-owner`
 
 ## Step 6 — Clean up, or hand it over
 
@@ -278,7 +278,7 @@ Hand it over in one of these forms, whichever fits:
 - A command, as it runs from wherever they are — the change into the project's
   directory before it — with where they type it, by "Where the person types a
   command devloop hands them" above and the line
-  `${CLAUDE_PLUGIN_ROOT}/bin/devloop-surface` prints before the handover:
+  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` prints before the handover:
   under `terminal` and under `desktop`, in Claude Code with `!` in
   front where it asks nothing and ends by itself, form A, its output then
   standing in the conversation, and under `terminal` with the sentence that
@@ -299,8 +299,8 @@ Hand it over in one of these forms, whichever fits:
 Say what you were trying to do, what you tried, and what the failure actually
 says. Then wait.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text finding-not-in-conversation`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text finding-not-in-conversation`
 
 ---
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text closing`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

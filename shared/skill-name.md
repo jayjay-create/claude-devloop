@@ -50,7 +50,7 @@ being true as soon as its maker changes it.
 **Where the person types a command devloop hands them while Claude Code
 runs, the text says, in one of two forms, and which form and which place hold
 follows from the surface Claude Code runs on and from the system**.
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-surface` reads both, and when this skill
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` reads both, and when this skill
 loaded it printed:
 
     ${DEVLOOP_SURFACE}

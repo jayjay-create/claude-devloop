@@ -22,7 +22,7 @@
    Read the result, after the signal of the handover's form — under form A
    the first of the two signs, the answered output or their word, under form
    B their word — with
-   `${CLAUDE_PLUGIN_ROOT}/bin/devloop-tool-state --installed`, the command as it
+   `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-tool-state --installed`, the command as it
    was handed over and the tool: its first line reads the folder the installer
    writes to, never `command -v` alone, as "Whether it worked is read off the
    result" below says, and its second whether the tool stands on the search
@@ -63,7 +63,7 @@
    they ran it in the terminal the handover named, the two lines are read as
    above, and where both say found
    the run closes the issue itself, with
-   `${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-issues --after-install`, whose
+   `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-issues --after-install`, whose
    comment names an install during a session and no start, and builds
    the task by the rules of step 2, to which it goes back, "The task itself"
    below; where the first line says found and the second not found, the
@@ -127,7 +127,7 @@
    version and the folder it lands in — and both ways it can go, in the same
    breath. The way of the yes: where they type it, by "Where the person types a
    command devloop hands them" above and the line
-   `${CLAUDE_PLUGIN_ROOT}/bin/devloop-surface` prints before this handover —
+   `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` prints before this handover —
    under `terminal` and under `desktop`, where the command asks nothing, in
    Claude Code with `!` in front, form A, the line given with the `!`, and
    under `terminal`, in a sentence of its own directly before the sentence on

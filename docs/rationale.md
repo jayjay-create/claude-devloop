@@ -6,12 +6,12 @@ those rules stand on, and the wordings the person approved for texts a user
 sees, word for word in the language they were approved in. It also holds the
 approved wordings of the texts a hook under `hooks/` has the run give a user,
 under the hook's file and without the reasons of its code, which stay in its
-comments, and the approved wordings of the texts a program under `bin/` gives a
+comments, and the approved wordings of the texts a program under `libexec/` gives a
 user itself, under the program's file and without the reasons of its code as
 well. It is read by whoever works on devloop and loaded into no session. The
 files follow in the order of `.claude-plugin/plugin.json`, each skill's
 `SKILL.md` before its other files, then `shared/`, then `output-styles/`, then
-the hooks in the order of their file names, then the programs under `bin/` in
+the hooks in the order of their file names, then the programs under `libexec/` in
 the order of theirs; inside a file the points follow its headings as the file
 writes them, and a file with no heading of its own, a hook or a program among
 them, has its points directly under its path. What a point of a loaded text
@@ -444,7 +444,7 @@ the pull request that brings it.
   where none stands on the main branch; every later session takes it from there
   where nothing the person has written and no instructions file of theirs shows
   the language, through the line the session-start hook gives the run, read by
-  `bin/devloop-install-record --language` off the main branch as last fetched;
+  `libexec/devloop-install-record --language` off the main branch as last fetched;
   the value is the English name in ASCII letters, spaces and hyphens, a letter
   first, at most 40 characters, and the program refuses any other value with a
   cause of its own, the line then reading none with that cause.** Every file
@@ -792,7 +792,7 @@ the pull request that brings it.
 
 - **Protection the account can step over counts as missing and is not mentioned;
   the binding is read as start condition 2 of `build-work` and
-  `bin/devloop-start-conditions` read it; a gate that binds does not skip the
+  `libexec/devloop-start-conditions` read it; a gate that binds does not skip the
   question while a record does not say yes or auto-merge is off.** The yes of
   the question says whether a protection is added; one reading keeps step 8 from
   finding the mode not set up where the program finds condition 2 holding; the
@@ -861,7 +861,7 @@ the pull request that brings it.
   the rule lets the classifier pass the installs the guard already holds to the
   record, and it can stand only in the person's settings. Entry "The rule for
   auto mode names the guard's routes; audit defects built.". The wording of the
-  rule stands under `bin/devloop-auto-mode-rule`. Approved wording at the
+  rule stands under `libexec/devloop-auto-mode-rule`. Approved wording at the
   setup: the question „Darf ich in deiner Datei `~/.claude/settings.json` eine
   Regel eintragen, damit der Auto-Modus Installationen in devloop-Projekten
   nicht von sich aus blockiert?“; yes „Ja, eintragen“ with „Ich trage die Regel
@@ -1128,7 +1128,7 @@ The rules of this file carry their own reasons.
   nothing outside the project, and wrote it under Out of scope, entry "Six
   closing runs read off their logs, each on the defects it met.".
 - **Whether a tool outside the project stands on this machine is read with
-  `bin/devloop-tool-state --planning`, never assumed, before the round where the
+  `libexec/devloop-tool-state --planning`, never assumed, before the round where the
   code already names it, and said where they next read where it becomes known
   later.** A planning that takes a tool for present carries the claim into the
   build, and a line in a comment alone reaches nobody. Case: a run read a script
@@ -1189,7 +1189,7 @@ The rules of this file carry their own reasons.
   und hält an, sobald du ihn lesen kannst; danach geht es weiter wie bei der
   ersten Antwort. Der Rechner muss wach bleiben.“
 - **The five conditions and the permission mode are read by one call,
-  `bin/devloop-start-conditions` with `bin/devloop-permission-mode` behind it.**
+  `libexec/devloop-start-conditions` with `libexec/devloop-permission-mode` behind it.**
   One call makes the build's call before its first task the same one with the
   range. Case: read by text, the conditions were read whole in none of the
   closing runs that met them, entry "Install lines by one program, written where
@@ -1698,7 +1698,7 @@ The rules of this file carry their own reasons.
   would report back and ended its answer, and it stood still until the user
   wrote a word while the platform had merged all four, entry "A run stopped four
   times after arming auto-merge, each time on a sentence it wrote itself…".
-- **The wait on the platform's checks runs under `bin/devloop-bounded` with 100
+- **The wait on the platform's checks runs under `libexec/devloop-bounded` with 100
   seconds a call, repeated while the bound lasts.** `gh pr checks` has no
   timeout of its own and `timeout` is not on a stock macOS. By Claude Code's
   changelog a call reaching the 120 seconds of a Bash call is moved to the
@@ -1983,14 +1983,14 @@ The rules of this file carry their own reasons.
   in the home directory where it names none, with `ms-playwright` and
   `Cypress/Cache` under it, and Puppeteer `.cache/puppeteer` in the home
   directory, which Node reads off `USERPROFILE` there; the install guard and
-  `bin/devloop-tool-state` read the folders so, and a text that names none for a
+  `libexec/devloop-tool-state` read the folders so, and a text that names none for a
   system leaves the run with no folder to read there. Entry "Under Windows a yes
   opens the folders of browsers, npm and yarn".
 - **Whether an install worked is read at the path the installer writes to, not
   with `command -v`: for go `GOBIN`, and with it empty `bin` under the first
   folder of `GOPATH`, for a global npm `bin` under its prefix and on Windows the
   prefix itself.** `command -v` finds any copy on `PATH`, an older one included,
-  and the folders are named as the install guard and `bin/devloop-tool-state`
+  and the folders are named as the install guard and `libexec/devloop-tool-state`
   read them, so that the run looks where the program looks. Case: a broken
   gitleaks line looked like a success on the user's own machine, because an
   older gitleaks already stood on `PATH`, entry "An install command handed to
@@ -2186,7 +2186,7 @@ The rules of this file carry their own reasons.
   shell, entry "The second closing run of milestone 3, made on 11 October 2026
   in `devloop-test-w` under a record saying yes…".
 - **The line of an install under `Installed outside the project` is written by
-  `bin/devloop-install-note put`.** One program holds the form of that line, for
+  `libexec/devloop-install-note put`.** One program holds the form of that line, for
   the hook and the run alike, and its command in single quotes is a word of that
   call to the guards. Entry "Install lines by one program, written where the
   install stood alone.".
@@ -2347,7 +2347,7 @@ The rules of this file carry their own reasons.
 
 - **An issue for a missing tool carries an `install-tool:` and an
   `install-command:` line, each at the start of a line of its own.** The next
-  start reads them with `bin/devloop-install-issues`, finds whether the tool
+  start reads them with `libexec/devloop-install-issues`, finds whether the tool
   stands now and closes the issue itself, so the person is never the one to
   close it. Entry "Every subagent gets the install record, the build reads its
   tools first.".
@@ -2380,7 +2380,7 @@ The rules of this file carry their own reasons.
 
 ## `shared/install-issues-read.md`
 
-- **Every start runs `bin/devloop-install-issues` once, before the first thing
+- **Every start runs `libexec/devloop-install-issues` once, before the first thing
   that reads an open issue — the in-flight query of `start-work`, the readiness
   query or the question on the rule for the classifier, whichever comes first.**
   Devloop, and not the person, closes an issue whose tool stands now, before
@@ -2446,7 +2446,7 @@ The rules of this file carry their own reasons.
   equal by one self-test. Case: an audit found the rule naming five tools and
   three browser installers, entry "Six entries held against the code: lines
   corrected, defects recorded.". The wording of the rule stands under
-  `bin/devloop-auto-mode-rule`.
+  `libexec/devloop-auto-mode-rule`.
 - **Only the installer's own error gets up to three attempts; an attempt
   followed by one that goes through is not said; where all three fail, the
   third's message is given, and an earlier one only where it names something in
@@ -2745,7 +2745,7 @@ The rules of this file carry their own reasons.
   „Auto-Merge ist in diesem Repository aus.“ and „Die Prüfungen sind schon
   durch, deshalb nimmt GitHub keinen Auto-Merge mehr an.“
 - **The merge command is handed over as every command that asks nothing, by the
-  line `bin/devloop-surface` prints before that handover: typed here in Claude
+  line `libexec/devloop-surface` prints before that handover: typed here in Claude
   Code with `!` in front under `terminal` and under `desktop`, in the terminal
   the rule on the forms names under `panel`, `windows` and `unknown`, in a code
   block of its own with the repository named on it; the form's signal releases
@@ -2790,7 +2790,7 @@ The rules of this file carry their own reasons.
   record's line first; a deletion or a read of the mark passes.** A mark written
   another way starts no run with nobody there, and a block is stronger than a
   rule the run itself keeps. The record is read through the reader of the other
-  two records, `bin/devloop-install-record --unattended`, off the main branch as
+  two records, `libexec/devloop-install-record --unattended`, off the main branch as
   last fetched, so that the hook blocks on all five things this text refuses on.
   Case: the text refused on five things while the guard read four of them and
   start condition 1, entry "Decided contradictions mended, the mark guard reads
@@ -2817,7 +2817,7 @@ The rules of this file carry their own reasons.
   and `setup-checks`, a text the run does not load there. Entry "Every handover
   and the steps for the PATH follow surface and system".
 - **The steps go by the fields `surface:` and `system:` of the line of
-  `bin/devloop-surface`, the program run once more before the steps are said,
+  `libexec/devloop-surface`, the program run once more before the steps are said,
   and `handover:` decides nothing here.** What takes the new `PATH` differs by
   where Claude Code runs: a terminal reads the file of its shell when it opens,
   VS Code and the desktop app keep the `PATH` they started with until they are
@@ -2940,7 +2940,7 @@ The rules of this file carry their own reasons.
   file.** Under Windows no file of a shell sets the `PATH` Claude Code runs
   under, and the ways by clicks through the settings of Windows and of the app
   change with updates; `/c/x/y` is the form Git Bash gives a path in, the one
-  form `bin/devloop-tool-state` holds a folder in under Windows, and the line is
+  form `libexec/devloop-tool-state` holds a folder in under Windows, and the line is
   read by PowerShell, which takes a path as Windows writes it; a name that
   carries `'`, `"`, a backtick or `$` breaks the single quotes of bash or is
   read by PowerShell and goes by the rule on a step the run has no sure command
@@ -3113,7 +3113,7 @@ The rules of this file carry their own reasons.
   ist.“ The steps for the `PATH` are quoted under `shared/path-steps.md`.
 - **Which of the two forms holds for a command the person types while Claude
   Code runs, and where it is typed, follows from the situation one program
-  reads, the system before the surface: the line of `bin/devloop-surface` stands
+  reads, the system before the surface: the line of `libexec/devloop-surface` stands
   in the rule from the load of the skill, the run runs the program once more
   before every handover, and no setting of Claude Code is read for the form.**
   What works differs by where Claude Code runs: in the graphical panel of the
@@ -3320,7 +3320,7 @@ The rules of this file carry their own reasons.
   the sentence on „fertig“ change as the points on form A and on form B under
   `shared/skill-name.md` have it.
 
-## `bin/devloop-auto-mode-rule`
+## `libexec/devloop-auto-mode-rule`
 
 - **Where the program is run with `write`, after the person's yes to the
   question on the rule, it enters the rule for the classifier of auto mode as
@@ -3337,13 +3337,13 @@ The rules of this file carry their own reasons.
   where the person has not said yes or where it installs to a place the
   permission does not name."
 
-## `bin/devloop-install-issues`
+## `libexec/devloop-install-issues`
 
 - **Where the program is run with `--after-install` and the search path finds
   the tool of an issue for a missing install, it closes the issue with a comment
   in the tracker, which a user reads there.** Approved wording, the closing
   after an install during a session, `<the line>` being the line of
-  `bin/devloop-tool-state` on the tool, entry "Handover by surface decided, its
+  `libexec/devloop-tool-state` on the tool, entry "Handover by surface decided, its
   wordings and blocks recorded": "devloop closed this issue after an install
   during a session, the tool standing on this machine now: <the line>". The
   comment of a closing at the start of a session has no approved wording and

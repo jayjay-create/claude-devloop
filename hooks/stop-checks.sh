@@ -28,10 +28,10 @@ while IFS='|' read -r _ class _ target _ _ blocking status _; do
   OUT=$(cd "$PROJECT_DIR" && $RUNNER "$target" 2>&1); RC=$?
   if [ "$RC" -ne 0 ]; then
     # A tool of the chain not found on the search path the chain runs under,
-    # read through bin/devloop-missing-tool: the check did not run and found
+    # read through libexec/devloop-missing-tool: the check did not run and found
     # nothing, the tool is named, and what closes it belongs in the
     # repository.
-    if MISSING=$(printf '%s\n' "$OUT" | "$HERE/../bin/devloop-missing-tool" "$RC"); then
+    if MISSING=$(printf '%s\n' "$OUT" | "$HERE/../libexec/devloop-missing-tool" "$RC"); then
       OUT="This check did not run and found nothing: $MISSING is not found on the search path the chain runs under. What closes that belongs in the repository and not in this session - the directory of $MISSING on the PATH the runner uses, or the target calling $MISSING by the path the installer wrote to - so that the next shell and the next person meet it; docs/agents/environment.md says where it stands. The output:
 $OUT"
     fi
@@ -59,14 +59,14 @@ fi
 
 if [ "$COUNT" -eq "$MAX" ]; then
   # Where a command is typed follows the surface and the system:
-  # bin/devloop-surface is called here, at the last attempt, where the message
+  # libexec/devloop-surface is called here, at the last attempt, where the message
   # hands over, and on no other path of this hook, and its field handover:
   # decides; a line that does not come, or one of another form, is read as
   # unknown. The sentence that has them type their word and the request to say
   # here, the run says to the user in the wording docs/rationale.md holds
   # under "## `shared/skill-name.md`", the points "Form A, typed in Claude
   # Code with" and "Form B, typed in a terminal and not in Claude Code".
-  HANDOVER=$("$HERE/../bin/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z-]* | system: [a-z]* | handover: \([a-z]*\)$/\1/p') || HANDOVER=""
+  HANDOVER=$("$HERE/../libexec/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z-]* | system: [a-z]* | handover: \([a-z]*\)$/\1/p') || HANDOVER=""
   ELSE="the line without a !, with what it asks named and the request to say here once it is through"
   case "$HANDOVER" in
     terminal) WHERE="in Claude Code with ! in front where it asks nothing and ends by itself, with the sentence that has them type „fertig“, the word as their language has it, right after the command, else in a second terminal window, not the one Claude Code runs in, $ELSE; with nobody there neither that sentence nor that request" ;;

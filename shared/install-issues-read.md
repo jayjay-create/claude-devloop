@@ -1,16 +1,16 @@
 **Before the first thing of this start that reads an open issue — the
 in-flight query of `start-work`, the readiness query, or the question on the
 rule for the classifier of auto mode, whichever comes first — run
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-issues` once, with the shell**, so
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-issues` once, with the shell**, so
 that devloop, and not the person, closes an issue whose tool stands on this
 machine now. The program reads every open issue labelled
 `raised-here` and `needs-human` that carries the two lines of an issue for a
 missing install, `install-tool` and `install-command`, reads with
-`bin/devloop-tool-state --build` whether the tool stands on this machine
+`libexec/devloop-tool-state --build` whether the tool stands on this machine
 now, and closes the issue itself where it does, with a comment naming the
 line; where the tool does not stand, or cannot be read, the issue stays, and
 so does what it holds. Where the search path does not reach a command's
-tool, it reads beside that, with `bin/devloop-tool-state --installed`, the
+tool, it reads beside that, with `libexec/devloop-tool-state --installed`, the
 issue's command and tool, the folder the command's installer writes to, and
 where
 that line says found it prints it as a line of its own, `folder:`: the

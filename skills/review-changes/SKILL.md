@@ -1,7 +1,7 @@
 ---
 name: review-changes
 description: Review a change from several angles at once
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
 shell: bash
 ---
 
@@ -16,9 +16,9 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text language-opening`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
 
 Several reviewers run in parallel, each with exactly one lens. **Their findings
 are never merged, ranked against each other, or reduced to a single verdict.**
@@ -28,13 +28,13 @@ loudest kind bury the quietest.
 
 Read `docs/agents/checks.md` and `docs/agents/standards.md` first.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text project-language`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text body-through-file`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text missing-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text seam-and-condition`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text seam-and-condition`
 
 **A lens is one reading of the whole diff by a reviewer that has been given no
 other lens.** The reviewer is inside the definition, not a detail of how one is
@@ -47,7 +47,7 @@ them" below.
 
 ## When a command does not answer
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text command-does-not-answer`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## Pin the target
 
@@ -99,7 +99,7 @@ caught; the list is what makes that reading cheap instead of lucky.
 Add one reviewer per lens the change touches. Judge this from the diff, not from
 the task description — if the diff contains it, the lens runs.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
 **Unattended, a stated reason buys no exception, and the form of what may be said
 instead is fixed.** Where the trigger is in the diff, the lens runs. Where it is
@@ -168,7 +168,7 @@ open the pull request here either — that belongs to the same step.
 A lens that found nothing ends its section with that: a result, not an
 absence. It goes no further than the report.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text restate`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text restate`
 
 ## What happens to a finding
 
@@ -186,9 +186,9 @@ absence. It goes no further than the report.
   `raised-here`** — it came out of this work, not from outside, and nothing else
   in the issue carries that.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text finding-on-check-table`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text finding-on-check-table`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text criterion`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text criterion`
 
 **A finding against something the task issue itself asked for is never fixed
 silently.** A condition the issue names, a test decision it records: where the
@@ -201,9 +201,9 @@ after it. This is a duty to say so, not a second route to the issue tracker:
 fixed silently, such a finding goes through among the mechanical ones and
 reaches the close as nothing at all.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text finding-not-in-conversation`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text finding-not-in-conversation`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text rule-not-written-down`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rule-not-written-down`
 
 ## Refactoring
 
@@ -213,4 +213,4 @@ Propose it as a finding like any other.
 
 ---
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text closing`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

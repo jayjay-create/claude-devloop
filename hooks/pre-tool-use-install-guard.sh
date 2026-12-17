@@ -6,7 +6,7 @@ PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 cd "$PROJECT_DIR" 2>/dev/null || exit 0
 [ -d "docs/agents" ] || exit 0
 
-# The input is read through bin/devloop-command-reader, which decodes the
+# The input is read through libexec/devloop-command-reader, which decodes the
 # JSON and takes the command apart as the shell runs it; every hook reads it
 # so, and a check in .github/workflows/stock-take.yml holds them to that.
 # Every command the shell runs is read for itself, judged at its first word
@@ -20,7 +20,7 @@ cd "$PROJECT_DIR" 2>/dev/null || exit 0
 # for Bash as well, the event Claude Code fires when auto mode denies a tool
 # call. There it reads the command with the one reading below, the same code
 # and no copy of it, and records the refusal through
-# bin/devloop-auto-mode-question where it counts: the command is an install
+# libexec/devloop-auto-mode-question where it counts: the command is an install
 # this guard would have held against the record, by one of the ways the rule
 # for the classifier names, in the spelling the rule writes - the eleven
 # routes whose place this guard asks on the machine and the three browser
@@ -40,7 +40,7 @@ cd "$PROJECT_DIR" 2>/dev/null || exit 0
 # is read at the next start with --auto, where the person is there to be
 # asked. Nothing of the record is read here and nothing blocks: the denial
 # has happened, and exit code and output are ignored at that event.
-INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
+INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
 EVENT=$(printf '%s\n' "$INPUT" | sed -n 's/^event: //p' | head -1)
 TOOL=$(printf '%s\n' "$INPUT" | sed -n 's/^tool: //p' | head -1)
 [ "$TOOL" = "Bash" ] || exit 0
@@ -401,7 +401,7 @@ $ID$US${1%/*}"; BEYOND=yes; }
 # way WAY: a way the rule for the classifier names, taken by this command,
 # for the second duty under PermissionDenied; marked where it is read, the
 # command-line tools through spelling, the browsers at their place, pip with
-# the pip forms below. The self-test of bin/devloop-auto-mode-rule holds
+# the pip forms below. The self-test of libexec/devloop-auto-mode-rule holds
 # every way written here, every route whose place is asked below and every
 # browser read below to the ways of the rule.
 WAYS=""
@@ -531,7 +531,7 @@ while IFS= read -r LINE; do
   # no stop, and an option that sets user and group together stays one -
   # every program of the first kind, and those of them that run the command
   # as another user only under an option, through priv_if, each listed below
-  # and in the head of bin/devloop-command-reader, and runas with the
+  # and in the head of libexec/devloop-command-reader, and runas with the
   # programs that hand Windows a command line, which are the judged word
   # itself, since that command line is read by nobody here - on a line with
   # no judged word, su -c with its shell text say, anywhere on it.
@@ -1053,7 +1053,7 @@ done <<< "${PIPS:-}"
 # The second duty, under PermissionDenied: the ways of the rule this command
 # took, each marked where it was read above - the routes in the spelling of
 # the rule, pip in its forms, the browsers at their place - then the record,
-# through bin/devloop-auto-mode-question, which owns its path and its line. A
+# through libexec/devloop-auto-mode-question, which owns its path and its line. A
 # reason that is missing, empty or blank names no verdict.
 if [ "$EVENT" = PermissionDenied ]; then
   [ "${BEYOND:-no}" = yes ] || exit 0 # no install at all: silent, as at every other command
@@ -1064,7 +1064,7 @@ if [ "$EVENT" = PermissionDenied ]; then
   case "$REASON" in "Auto mode could not evaluate this action"*|"Classifier unavailable") exit 0 ;; esac
   WAYS=$(printf '%s' "${WAYS#;}" | tr ';' '\n' | awk '!seen[$0]++' | tr '\n' ';'); WAYS="${WAYS%;}"
   RAWCMD=$(printf '%s\n' "$INPUT" | sed -n 's/^command: //p' | head -1)
-  printf '%s\n' "$RAWCMD" | "$HERE/../bin/devloop-auto-mode-question" record "$WAYS" "$TUID" "$PROJECT_DIR" >/dev/null 2>&1
+  printf '%s\n' "$RAWCMD" | "$HERE/../libexec/devloop-auto-mode-question" record "$WAYS" "$TUID" "$PROJECT_DIR" >/dev/null 2>&1
   exit 0
 fi
 [ "${BEYOND:-no}" = "yes" ] || exit 0
@@ -1075,7 +1075,7 @@ fi
 # program hooks/session-start.sh prints it with. Every failure below is a block
 # and names its cause; the one pass is a record saying yes whose places or
 # routes name every place this command lands.
-RECORD=$("$HERE/../bin/devloop-install-record" "$PROJECT_DIR" 2>&1)
+RECORD=$("$HERE/../libexec/devloop-install-record" "$PROJECT_DIR" 2>&1)
 if [ $? -ne 0 ]; then
   CAUSE=$(printf '%s\n' "$RECORD" | sed -n 's/^cause: //p' | head -1)
   # where the reader names no cause, this one says so and quotes nothing of what the reader printed, the shell's own error with its paths among it
@@ -1367,7 +1367,7 @@ $D" ;;
     # install stood alone in its call and the redirections that sent its
     # output away, for the fact hook to tell where the call's exit is the
     # install's, and the pipe that read its output; handed to
-    # bin/devloop-install-note at the one pass under a yes below; a
+    # libexec/devloop-install-note at the one pass under a yes below; a
     # fetch-and-run form names no folder and leaves no fact
     note() {
       local I D C
@@ -1419,14 +1419,14 @@ $D" ;;
     elif [ -z "$(printf '%s' "$DESTS" | tr -d '\n')" ] && [ "$OPENED" != "yes" ] && [ -z "$RUN" ]; then
       CAUSE="where it lands could not be read off the command"
     else
-      note | "$HERE/../bin/devloop-install-note" write "$SID" "$TUID"
+      note | "$HERE/../libexec/devloop-install-note" write "$SID" "$TUID"
       exit 0 # every destination named, or a fetch-and-run form alone: the record opens it
     fi
   fi
 fi
 
 # Where the command is typed and what releases the run follow the surface
-# and the system: bin/devloop-surface is called here, on the path that blocks
+# and the system: libexec/devloop-surface is called here, on the path that blocks
 # and hands over, and at no other command this guard reads, and its field
 # handover: decides - terminal, form A with the sentence that has them type
 # their word right after the command, form B in a second terminal window;
@@ -1449,17 +1449,17 @@ fi
 # The message names no text of a skill: this guard fires on any Bash call,
 # with no skill loaded too, so what the run does after the signal stands in
 # the message or comes out of a program the message names. It names two,
-# bin/devloop-tool-state, with which the run reads the result, and
-# bin/devloop-text, whose output for the name path-steps is the steps that put
+# libexec/devloop-tool-state, with which the run reads the result, and
+# libexec/devloop-text, whose output for the name path-steps is the steps that put
 # a folder on the search path, by the surface and the system: the run gives
 # the steps as that program prints them, and the message carries no copy of
-# them. Both stand there by their full path under the plugin's bin/, a home
+# them. Both stand there by their full path under the plugin's libexec/, a home
 # directory at its opening written as ~, as hooks/post-tool-use-install-fact.sh
 # writes the call it hands the run; with HOME empty no path opens with it, and
 # the path stands whole.
-BIN=$(cd "$HERE/../bin" && pwd)
+BIN=$(cd "$HERE/../libexec" && pwd)
 [ -z "${HOME:-}" ] || case "$BIN" in "$HOME"/*) BIN="~${BIN#"$HOME"}" ;; esac
-HANDOVER=$("$HERE/../bin/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z-]* | system: [a-z]* | handover: \([a-z]*\)$/\1/p') || HANDOVER=""
+HANDOVER=$("$HERE/../libexec/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z-]* | system: [a-z]* | handover: \([a-z]*\)$/\1/p') || HANDOVER=""
 ASKS="where it asks something, a password for sudo say, form B, naming what it asks and asking them to say here once it is through; in doubt B."
 EVERY="and not in Claude Code, form B for every command here, the line without a !, naming what it asks where it asks, a password for sudo say, and asking them to say here once it is through."
 RELEASE="What releases you is the first of two signs under A, the command's output once you are given it to answer or their word, and their word under B, never the output alone:"

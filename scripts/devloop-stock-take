@@ -36,7 +36,7 @@ Running the tool parses the file, so the self-test is the syntax check.
 python3 -m py_compile is not used on it, and whoever loads it as a module
 sets sys.dont_write_bytecode first: either leaves bytecode under
 scripts/__pycache__/, which the check of scripts/devloop-handover-checks
-that git tracks every file under bin/ and scripts/ then reports.
+that git tracks every file under libexec/ and scripts/ then reports.
 
 Exit codes
     0  nothing broken, nothing uncovered.
@@ -130,7 +130,7 @@ anchored on another of its lines. A unit with no line that can carry an
 anchor is listed with the lines that cannot (section E).
 
 An insert line, a line that is exactly
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text NAME`, brings every line of
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text NAME`, brings every line of
 shared/NAME.md into the range of the straight path of its unit, and the
 insert lines of that file are followed in turn, each file once: what a
 skill inserts is part of what its unit says, so a change to the inserted
@@ -214,7 +214,7 @@ Three record types.
   a file and an anchor. The kinds: skill branch, shared text, output style,
   hook outcome, hook registration, program outcome; any other is rejected.
   A thing stands in a file under skills/, shared/, output-styles/, hooks/,
-  bin/, scripts/ or .github/ and nowhere else: the texts and the code, and
+  libexec/, scripts/ or .github/ and nowhere else: the texts and the code, and
   no line of docs/ is a thing. Its name stands once among the things and
   so does its site anchor; a second thing on either is rejected. Its
   evidence lies where section D reads a state off it, or the record is
@@ -234,7 +234,7 @@ Three record types.
   a rejected thing or block is rejected with it. A run on anything that is
   not built - Undetermined or Recorded, not built - is a broken record,
   because what is not built cannot be walked. A run on a block whose Fix
-  is built and does not lie under hooks/, bin/, scripts/ or .github/ - a
+  is built and does not lie under hooks/, libexec/, scripts/ or .github/ - a
   Fix under skills/, shared/ or output-styles/, or under one of the two
   check headings of docs/skill-conventions.md - is a broken record too:
   no run stands on such a block. The run of a text stands on the thing
@@ -338,7 +338,7 @@ is its evidence.
 - Recorded, not built: the evidence lies under docs/ or in README.md, or a
   defect's Fix is "none".
 - Built: the evidence lies under skills/, shared/, output-styles/, hooks/,
-  bin/, scripts/ or .github/, or under one of the two check headings of
+  libexec/, scripts/ or .github/, or under one of the two check headings of
   docs/skill-conventions.md, "## Before you change anything, run this" and
   "## Before a handover, run these". The line is drawn around
   those two sections and not around the whole file because of what is run
@@ -693,11 +693,11 @@ KINDS = (
 DEFECT = "defect"
 SOURCES = ("entry", "log", "none")
 STATES = ("Undetermined", "Recorded, not built", "Built, never walked", "Walked")
-SHIPPED = ("skills", "shared", "output-styles", "hooks", "bin", "scripts",
+SHIPPED = ("skills", "shared", "output-styles", "hooks", "libexec", "scripts",
            ".github")
 # the code among the shipped directories: a run stands on a block only where
 # its Fix lies under one of these, section C
-CODE_TOPS = ("hooks", "bin", "scripts", ".github")
+CODE_TOPS = ("hooks", "libexec", "scripts", ".github")
 RECORDED_IN = ("docs", "README.md")
 ZERO_HASH = "0" * 40
 REASONS = ("part of", "rationale", "quoted", "template")
@@ -760,7 +760,7 @@ CLOSED_FORMS = (
 )
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 FENCE = re.compile(r"^ {0,3}(```|~~~)")
-INSERT = re.compile(r"^!`\$\{CLAUDE_PLUGIN_ROOT\}/bin/devloop-text ([a-z0-9-]+)`$")
+INSERT = re.compile(r"^!`\$\{CLAUDE_PLUGIN_ROOT\}/libexec/devloop-text ([a-z0-9-]+)`$")
 CALLS = re.compile(r"^calls ([a-z0-9-]+)$")
 NOBODY = re.compile(r"^with nobody there: (reached|not reached|not stated) per (.+)$")
 MILESTONE_SECTION = re.compile(r"^## Milestone (\d+)$")
@@ -1891,7 +1891,7 @@ def lines_named(linenos):
 def search_set(files, root, only=None):
     """Items of the search set: (file, line, text). The lines of the texts
     the model loads, under skills/, shared/ and output-styles/, and no line
-    of anything else: for code under hooks/, bin/, scripts/ and .github/
+    of anything else: for code under hooks/, libexec/, scripts/ and .github/
     the proof of a branch is a test case that runs on every pull request
     into main."""
     items = []
@@ -1992,7 +1992,7 @@ def analyse(root, table=None, only=None, defects=None, compare=True):
     # where a record stands. A thing: in a file under one of the seven
     # shipped directories. A not-a-thing record: on a line of a text the
     # model loads, under skills/, shared/ or output-styles/, in the search
-    # set or not; for code under hooks/, bin/, scripts/ and .github/ the
+    # set or not; for code under hooks/, libexec/, scripts/ and .github/ the
     # proof of a branch is a test case, so no line there is judged in the
     # table, and a line of docs/, the roadmap and its archives among them,
     # counts for no run and covers nothing
@@ -3007,7 +3007,7 @@ def selftest():
         with open(os.path.join(root, rel), encoding="utf-8") as f:
             return f.read().split("\n")
 
-    insert = "!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text inserted`"
+    insert = "!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text inserted`"
     alpha_tail = ("Say what you would do, and let the user decide how.\n\n"
                   "## Second\n\nA second unit that says one thing and decides "
                   "nothing.\n" + insert + "\n\n")
@@ -3133,14 +3133,14 @@ def selftest():
                     "### 1. First (build)\n\nText.\n")
         # a program whose lines hold if and exit: no line of a hook or of a
         # program is in the search set, and none needs a record
-        write(root, "bin/prog",
+        write(root, "libexec/prog",
               "#!/bin/sh\nif [ -z \"$1\" ]; then\n  echo usage >&2\n  exit 2\n"
               "fi\necho \"$1\"\n")
         # one file under each directory of the code, a line of each the Fix
         # of a block: a run stands on a block there and nowhere else
         FIX_LINES = {
             "hooks/fix.sh": "echo a repair that stands in a hook",
-            "bin/fix": "echo a repair that stands in a program under bin",
+            "libexec/fix": "echo a repair that stands in a program under libexec",
             "scripts/fix": "echo a repair that stands in a program under scripts",
             ".github/workflows/fix.yml": "name: a repair that stands in a workflow",
         }
@@ -3219,7 +3219,7 @@ def selftest():
         NOBODY_T = "alpha / Alpha / nobody"
         SECOND, THIRD = "alpha / Second / straight path", "alpha / Third / straight path"
         GUARD = "hooks/guard.sh / whole file / block"
-        PROG = "bin/prog / whole file / usage where no argument stands"
+        PROG = "libexec/prog / whole file / usage where no argument stands"
         DEF_CHECK = "a defect answered by a check"
         DEF_FURTHER = "a defect answered a section further on"
         DEF_NOT_BUILT = "a defect"
@@ -3248,7 +3248,7 @@ def selftest():
         DEF_CHECK_FIRST = "a defect answered by the command before a change, with a run on it"
         DEF_CHECK_HANDOVER = "a defect answered by a check before a handover, with a run on it"
         DEF_HOOKS = "a defect answered in a hook, with a run that does not count"
-        DEF_BIN = "a defect answered in a program under bin, with a run that does not count"
+        DEF_BIN = "a defect answered in a program under libexec, with a run that does not count"
         DEF_SCRIPTS = "a defect answered in a program under scripts, with a run that does not count"
         DEF_GITHUB = "a defect answered in a workflow, with a run that does not count"
         DEF_WALKED = "a defect answered in a hook and walked by a run that counts"
@@ -3374,10 +3374,10 @@ def selftest():
                   "it rains, carry on with the ordinary", ev=False,
                   note="calls beta; " + NOBODY_NONE),
             # green: a thing in code, of a kind on the list, under hooks/
-            # and under bin/; red: one of a kind not on the list, twice, and
+            # and under libexec/; red: one of a kind not on the list, twice, and
             # one whose site lies under none of the seven directories
             thing(GUARD, "hooks/guard.sh", "echo blocked >&2", kind="hook outcome"),
-            thing(PROG, "bin/prog", "echo usage >&2", kind="program outcome"),
+            thing(PROG, "libexec/prog", "echo usage >&2", kind="program outcome"),
             thing("theta / Theta / a check command, a kind that left the list",
                   T, "Theta line 5, a fixture", kind="check command", ev=False,
                   note="green prints nothing"),
@@ -3795,7 +3795,7 @@ def selftest():
                   anchor("hooks/fix.sh", FIX_LINES["hooks/fix.sh"]),
                   "Built, never walked"),
             block(DEF_BIN, "A defect answered by a check.",
-                  anchor("bin/fix", FIX_LINES["bin/fix"]),
+                  anchor("libexec/fix", FIX_LINES["libexec/fix"]),
                   "Built, never walked"),
             block(DEF_SCRIPTS, "A defect answered by a check.",
                   anchor("scripts/fix", FIX_LINES["scripts/fix"]),
@@ -5161,7 +5161,7 @@ def selftest():
              "block that is not built: rejected",
              unbuilt_run(),
              code_run(DEF_HOOKS))
-        case("a run on a block whose Fix lies under bin/: taken; a run on a "
+        case("a run on a block whose Fix lies under libexec/: taken; a run on a "
              "block that is not built: rejected",
              unbuilt_run(),
              code_run(DEF_BIN))
@@ -5288,17 +5288,17 @@ def selftest():
         # search set is the lines of those texts and of nothing else
         case("a thing of a kind not on the list, check command or named "
              "skill: rejected; one of a kind on the list for code, under "
-             "hooks/ and under bin/: taken",
+             "hooks/ and under libexec/: taken",
              err("unknown kind 'check command'")
              and err("unknown kind 'named skill'"),
              states.get(GUARD) == "Walked"
              and states.get(PROG) == "Built, never walked"
              and not any(GUARD in e or PROG in e for e in errors))
         case("a thing whose site lies under none of the seven directories: "
-             "rejected, the seven named; one under hooks/ or under bin/: "
+             "rejected, the seven named; one under hooks/ or under libexec/: "
              "taken",
              err("a thing stands only in a file under skills/, shared/, "
-                 "output-styles/, hooks/, bin/, scripts/ or .github/, and "
+                 "output-styles/, hooks/, libexec/, scripts/ or .github/, and "
                  "misc/elsewhere.md is under none of them")
              and not any(name.startswith("misc/") for name in states),
              states.get(GUARD) is not None and states.get(PROG) is not None)
@@ -5331,10 +5331,10 @@ def selftest():
              "record covers it",
              (G, 7) in in_set and (G, 7) in uncovered,
              all(under(f, UNIT_TOPS) for f, _ in in_set)
-             and not any(f in ("hooks/guard.sh", "bin/prog")
+             and not any(f in ("hooks/guard.sh", "libexec/prog")
                          for f, _ in uncovered | unanch)
              and ("hooks/guard.sh", 4) not in covered
-             and ("bin/prog", 2) not in covered
+             and ("libexec/prog", 2) not in covered
              and states.get(GUARD) == "Walked")
         # a milestone this branch declares reached, section F
         case("a milestone this branch declares reached: red for an open block "

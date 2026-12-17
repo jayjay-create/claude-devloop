@@ -6,7 +6,7 @@ by a setting of its own; a deletion then answers `error: failed to push some
 refs`. So the remote is asked first, under the same bound as a fetch, and the
 deletion there runs only on a line coming back:
 
-    ${CLAUDE_PLUGIN_ROOT}/bin/devloop-bounded 30 git ls-remote --heads origin <branch>
+    ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-bounded 30 git ls-remote --heads origin <branch>
 
 prints the branch's line where it stands there, and nothing, exit 0, where it
 does not, so `git push -q origin --delete <branch>` runs after a line and not

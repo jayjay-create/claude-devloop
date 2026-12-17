@@ -1,7 +1,7 @@
 ---
 name: build-work
 description: Build the open tasks and merge them
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
 shell: bash
 ---
 
@@ -16,9 +16,9 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text language-opening`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
 
 **One task at a time.** Never two. Two build agents share the same working
 directory and the same branch target — one will switch branches out from under
@@ -39,19 +39,19 @@ it. What to avoid between steps is the other thing: finishing a step, writing a
 status summary, and waiting for permission to continue with a step that asks
 for none.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text project-language`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text missing-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
 
 ## When a command does not answer
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text command-does-not-answer`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## When the main branch cannot be fetched or fast-forwarded
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text fetch-three-times`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-three-times`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text set-aside-back`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-back`
 
 ## A guard's block, with nobody there
 
@@ -112,7 +112,7 @@ stop with a reason, by the text below, which every stop in this file with
 the reason named ends on. Step 6 says the same of a refusal there, beside
 the halt on a refused arming.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark-deletion`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
 
 **The guard on the check table is the exception, in both modes.** Where a
 `git commit` is refused because `docs/agents/checks.md` carries a status in no
@@ -123,7 +123,7 @@ on, and make the commit again once it has written the row.
 
 ## How to ask
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text how-to-ask`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
 
 ## With nobody there
 
@@ -196,7 +196,7 @@ not buildable as cut. The issue carries the question and the options as far as
 they are seen, labelled `raised-here` and `needs-human`, recorded as a blocker;
 the task is put down; step 2 takes the next.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
 It is written at the end of the sharpening in the planning stage, or at the
 start of an unattended build under "Unattended mode" below, and where it
@@ -222,16 +222,16 @@ no such command, look, without announcing it.
 the most expensive claim there is, because it sets them to work. Absence is a
 finding like any other, and it needs the command that came back empty.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text seam-and-condition`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text seam-and-condition`
 
 **The nine classes** are format, lint, types, unit, integration, end-to-end,
 secrets, dependencies, code-security. The set is fixed; what varies per project
 is which are `filled`, which are `skipped` with a reason, and which are still
 `empty`.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text body-through-file`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text editing-tool`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text editing-tool`
 
 ## Step 1 — Check the base
 
@@ -313,7 +313,7 @@ prediction — it belongs in the diagnosis, not instead of it.
 
 ## Step 2 — Pick the next task
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-issues-read`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-issues-read`
 
 Run the readiness query from `docs/agents/issue-tracker.md`. Ready means: open,
 zero open blockers, **and no open pull request already closing it**.
@@ -340,7 +340,7 @@ The query in `issue-tracker.md` filters on `state == "OPEN"`; a hand-written
 one that trusts the argument name counts every task ever built as still in
 flight and stops the build dead.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text refer-by-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
 
 - **Exactly one ready** — build it.
 - **Several ready** — take the one that unblocks the most other tasks, and on
@@ -426,7 +426,7 @@ in its report, the call to `setup-checks` being the main run's and not its
 own; that a file whose content is text about commands is written with the
 editing tool, the rule above "Step 1", for `environment.md`, the workflow
 file and a body file alike; and the lines of
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-tool-state --build` as the paragraph
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-tool-state --build` as the paragraph
 below has them, the record line among them, and beside them nothing of this
 run's own on whether the subagent installs or what — no point 7, no "do not
 install", no claim about the machine. Point 7 and the four texts under it
@@ -438,7 +438,7 @@ record it installs nothing and needs none of them. A rule devloop itself
 has to keep is weaker than a mechanism.
 
 **Before the subagent starts, read the tools the task needs**: run
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-tool-state --build` once, with the
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-tool-state --build` once, with the
 shell, with every tool outside the project the task needs — those the spec
 names under Implementation decisions, each with the line the planning's
 call printed, and where the spec or the task names a tool without such a
@@ -492,17 +492,17 @@ The subagent:
    and that the call did not finish inside its ten minutes, labelled
    `raised-here` and `needs-human`, recorded as a blocker of the task; the
    task put down; the main run takes the next in step 2.
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-tool`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-tool`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text path-steps`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text path-steps`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text backed-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text backed-command`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-alone`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-alone`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text fetch-and-run`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-and-run`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-not-through`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-not-through`
 
 8. Writes down anything that changed about running this project locally — a new
    dependency, a new command, a service that has to be up, a setting — into
@@ -523,7 +523,7 @@ The subagent:
    message says why: where the install did not stand alone in its call, so
    that the call's exit was not its own, read whether the tool stands in the
    folder the message names, and where it does, write the line with the call
-   of `${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-note` the message gives;
+   of `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-note` the message gives;
    where the tree stood on the main branch, the file was missing or it could
    not be replaced, the message carries the line, and this step puts it there
    as it stands, through the same program once the branch stands, the file
@@ -536,7 +536,7 @@ The subagent:
    it, which the hook does not see either way — has its line here
    all the same, under the same heading `Installed outside the project` and
    in the form the hook writes, written by the program the hook writes it
-   with: `${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-note put` with the folder
+   with: `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-note put` with the folder
    the tool was read at and the install command alone, in single quotes,
    without the change into the project's directory the handover put before
    it, in the same step in which the path is read after the form's signal,
@@ -563,12 +563,12 @@ was for:
   straight back up: the readiness query passes over a task with an open
   blocker by itself. The issue does not ask them to close it: at the next
   start devloop reads whether the tool stands on this machine, by
-  `bin/devloop-install-issues` as the text at the start of step 2 says,
+  `libexec/devloop-install-issues` as the text at the start of step 2 says,
   closes the issue itself where it does, and the task is free again. And in
   this session: where they type the command here with `!` after the no — or,
   under form B, say that they ran it in the terminal named — the run reads
   both lines with `--installed` as point 7 says, runs
-  `${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-issues --after-install`, which
+  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-issues --after-install`, which
   closes the issue with a comment naming an install during a session and
   no start, and goes back to step 2, whose readiness query lists the task
   free; nothing is built before the program has closed the issue, and where
@@ -587,11 +587,11 @@ was for:
   instead of the `!`, with what the command asks, in doubt what
   it may ask, and their word here. Go back to step 2 rather than stopping.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-issue`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-issue`
 
 Refactoring is not part of this loop. It belongs to the review.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text checks-owner`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text checks-owner`
 
 The subagent reads that rule in what this step hands it, and the call it
 names is the main run's: where the subagent's report names a check target
@@ -736,9 +736,9 @@ Each finding goes one of three ways:
   `raised-here`** — it came out of this work, not from outside, and step 2 has
   no other way to tell.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text finding-on-check-table`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text finding-on-check-table`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text criterion`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text criterion`
 
 **A finding against something this task's own issue asked for is never fixed
 silently.** A condition the issue names, a test decision it records: where the
@@ -749,9 +749,9 @@ not where the findings are split. This is a duty to say so, not a second route
 to the issue tracker: fixed among the rest, such a finding reaches the close as
 nothing at all.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text finding-not-in-conversation`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text finding-not-in-conversation`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text rule-not-written-down`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rule-not-written-down`
 
 **Then, before the task is released, read the check table against this
 branch.** After the findings have gone their ways, and at the state the cells
@@ -766,7 +766,7 @@ have by then:
   nothing. A state that is the refusal of auto mode on an install by one of
   the ways the rule for its classifier names has ended where the rule
   stands in the person's settings now,
-  `${CLAUDE_PLUGIN_ROOT}/bin/devloop-auto-mode-rule read` ending with 0.
+  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-rule read` ending with 0.
 - **Every cell reading `skipped (user)` whose reason says something about
   the project that can be checked** — only two packages, no network code. A
   reason with nothing in it to check is not read. Where such a reason no
@@ -823,7 +823,7 @@ condition this task left unchecked, with the reason. That last one is what the
 person at the gate is guarding in place of a check, and it does not reach them
 from the pull request body on its own.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text restate`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text restate`
 
 **A finding against something this task's own issue asked for gets its own
 line**, rather than disappearing into what was fixed: a condition the issue names
@@ -909,7 +909,7 @@ is left to do is the wait below, not the mutation.
 **Never merge yourself.** Open the pull request, then arm the platform with a
 command that cannot merge:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text arming-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text arming-command`
 
 The platform merges, not the agent. Arming and merging are two different
 mutations, and only the first is yours.
@@ -1015,7 +1015,7 @@ nothing, the program asks once more and then ends with `no answer:` rather than
 spending the two minutes on it; say so with that command and that message.
 
 **The wait is bounded at two minutes, two calls of the program.** It reads for
-sixty seconds a call, every call to gh in it under `bin/devloop-bounded` with
+sixty seconds a call, every call to gh in it under `libexec/devloop-bounded` with
 ten seconds and none started once fewer than ten of 95 are left, so that the
 call stays under the 100 seconds the wait on the checks below gives a call,
 for the reason given there. Where it ends with `not started:`, call it once
@@ -1031,7 +1031,7 @@ request is already past" — that is the sentence this whole reading exists to
 prevent, and a run that says it after waiting is more confident than one that
 said it straight away and no better informed.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text empty-read`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text empty-read`
 
 Unattended it is a stop with the reason named.
 
@@ -1098,7 +1098,7 @@ nobody read.
 In all three the merge itself is still not yours to perform. The handover, the
 same text the two setup skills hand a merge over with:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text merge-handover`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text merge-handover`
 
 What it guards against is the framing and the timing — a run stopping
 mid-task, over a change nobody asked for, as though it had hit an error.
@@ -1160,7 +1160,7 @@ rule where a person is waiting with you, and it is the only place it holds.
 Nothing wakes a run: the answer that ends here ends the run, whatever it promised
 about reporting back. So block on the checks instead, which needs nobody:
 
-    ${CLAUDE_PLUGIN_ROOT}/bin/devloop-bounded 100 gh pr checks <number> --watch --interval 60
+    ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-bounded 100 gh pr checks <number> --watch --interval 60
 
 **The wait is bounded, and the bound is nearly always the floor.** Add up the
 `Duration` cells of the rows in `docs/agents/checks.md` that are `Blocking: yes`
@@ -1174,7 +1174,7 @@ is the ordinary answer and the sum is what can raise it, never lower it.
 
 **Nothing in the shell holds that bound, so the run does.** `gh pr checks` has no
 timeout of its own, and `timeout` is not on a stock macOS, the same trap as
-`head -n -1` being a GNU extension. That is what `bin/devloop-bounded` is for:
+`head -n -1` being a GNU extension. That is what `libexec/devloop-bounded` is for:
 the call above runs under it with 100 seconds, under the 120 seconds Claude
 Code gives one Bash call where nothing sets it, because by Claude Code's
 changelog a call reaching that limit is not ended but moved to the background
@@ -1230,7 +1230,7 @@ the next round. **Three rounds on the same signature is standstill**: end the ru
 with a finding, say what stood still and what was tried against it, leave the
 pull request open and armed; the run is over, and the mark goes:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark-deletion`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
 
 **That count lives in this answer, and it is not the hook's count.**
 `stop-checks.sh` builds `$FAILED` by running `$RUNNER "$target"` over the
@@ -1293,7 +1293,7 @@ Once it has landed:
   migrate, a new setting means check configuration, server code means restart,
   frontend only means a hard reload. `environment.md` says which apply here.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text branch-deletion`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text branch-deletion`
 
 Build the commit from `git status --short`, never from a reported list of paths —
 a guessed list drops new files silently. Add paths explicitly, never with `-A`.
@@ -1337,10 +1337,10 @@ A refusal on the planning route also ends with the mark that route wrote going,
 as at every stop with a reason, since the run ends here.
 
 **Read them by one call, on both routes**: run
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-start-conditions` once, with the shell,
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions` once, with the shell,
 with the issue numbers of the tasks in range as its arguments — the open
 tasks under the spec this run builds, as step 2's readiness query lists
-them — and `${CLAUDE_PLUGIN_ROOT}/bin/devloop-permission-mode` behind it in
+them — and `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` behind it in
 the same call, so that the one call reads all seven. The program reads 1, 2,
 3, 5, 6 and 7 as the list describes them, off the main branch as last
 fetched and off GitHub, fetching nothing, and prints one line for each:
@@ -1383,8 +1383,8 @@ the run says where one does not hold:
    able to merge at all: see 5.
 3. No task in range is blocked by anything outside the range.
 4. Claude Code runs in auto mode. Read it by running
-   `${CLAUDE_PLUGIN_ROOT}/bin/devloop-permission-mode` once, with the shell,
-   in the one call with `bin/devloop-start-conditions` above:
+   `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` once, with the shell,
+   in the one call with `libexec/devloop-start-conditions` above:
    the program prints one line, and the hook on that call puts the mode
    beside its result, the value and the label the status bar shows for it —
    the field `permission_mode` of a hook's input is the one place the mode
@@ -1440,7 +1440,7 @@ the run says where one does not hold:
 **Where the mode is not set up, the direct route sets it up rather than
 refusing.**
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mode-set-up`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mode-set-up`
 
 Where one of those five does not hold and this section was reached directly,
 the person who typed `--auto` is there. Call `setup-checks` for its step 8
@@ -1453,10 +1453,10 @@ open: either stays a refusal, said with what would help. When it returns, the
 tree stands on the main branch as freshly fetched: on a yes read all seven
 again, by the same call, and go on to the mark; on a no build this task with
 them there, as without the flag. And where the five hold and this section was
-reached directly: first `${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-issues` once,
+reached directly: first `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-issues` once,
 with the shell, by the text at the start of step 2, so that the question below
 names no install whose tool stands on this machine by now and a task it held is
-free; then run `${CLAUDE_PLUGIN_ROOT}/bin/devloop-auto-mode-question`
+free; then run `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-question`
 once, with the shell. Where it ends with 0 — the rule for the classifier
 does not stand in their settings, or they cannot be read for it, and an
 open issue of this project carries an install auto mode refused in a run
@@ -1517,9 +1517,9 @@ mark, which the hook on the mark lets through in auto mode alone, the mode
 condition 4 has read by now, and blocks in every other; and only where the
 record of the answer to whether work may run here with nobody there says
 yes, which the hook reads at the write off the main branch as last fetched
-through `bin/devloop-install-record --unattended`, and where
+through `libexec/devloop-install-record --unattended`, and where
 conditions 1, 2, 5, 6 and 7 hold, which the hook reads at the write by
-calling `bin/devloop-start-conditions` without a range, the reading this
+calling `libexec/devloop-start-conditions` without a range, the reading this
 section made at its start: where the record does not say yes, or one of
 the conditions does not hold or is not established,
 the hook blocks the write and names which and why, the record's line and
@@ -1530,7 +1530,7 @@ and 7 the sentence it gives there, and carry on with them, as the block
 says; with nobody there, a stop with the reason named, under "A guard's
 block, with nobody there". The command:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-command`
 
 **And where the mark is deleted**, so that creation and deletion stand in one
 place, and how, in one shared text, which stands at the rule for every stop
@@ -1634,7 +1634,7 @@ deleted is not said: the last message has no place for it.
 Emit the finishing sentence only when it is completely and unambiguously true —
 never to get out of the loop. Then the mark goes:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark-deletion`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
 
 **What the run found and could not ask goes into its last message, once.** A
 `skipped (user)` row whose reason step 4 found no longer holding was left as
@@ -1658,4 +1658,4 @@ above.
 
 ---
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text closing`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

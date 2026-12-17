@@ -14,7 +14,7 @@ the repository. Not a rule for every change: where the shell is the right
 instrument, it stays, and which of the two a change wants is not decided in
 advance — the rule is about these files, whose content is text about commands.
 One line of `environment.md` goes another way, the line of an install under
-`Installed outside the project`: `bin/devloop-install-note put` writes it, for
+`Installed outside the project`: `libexec/devloop-install-note put` writes it, for
 the hook and for the run alike, its command an argument in single quotes, which
 the guards read as a word of that call and not as a command, so that one program
 holds the form of that line.

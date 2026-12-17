@@ -1,7 +1,7 @@
 ---
 name: plan-work
 description: Turn an idea into a specced piece of work
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
 shell: bash
 ---
 
@@ -16,9 +16,9 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text language-opening`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
 
 Four stages, each building on what the previous one established. Run them in one
 session where you can. The issue tracker carries the state between them, so an
@@ -26,15 +26,15 @@ interrupted session costs the stage you were in, not all four.
 
 The output is a spec in the issue tracker. No code is written here.
 
-Run `${CLAUDE_PLUGIN_ROOT}/bin/devloop-setup-state --fetch` before anything
+Run `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state --fetch` before anything
 else. It reads the main branch as last fetched, fetching first, and never the
 working tree.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text fetch-failed`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-failed`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text set-aside-at-start`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-at-start`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text set-aside-back`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-back`
 
 Where its answer carries a `missing:` line, this project is not set up on the
 main branch — never set up, or written and not landed, which the working tree
@@ -44,19 +44,19 @@ step 0 says. There is nothing to decide: without a tracker there is nowhere
 to put a spec, so the only other answer is to abandon what the user just
 asked for. Do not improvise around it either.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text project-language`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text body-through-file`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text missing-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
 
 ## When a command does not answer
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text command-does-not-answer`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## When the main branch cannot be fetched or fast-forwarded
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text fetch-three-times`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-three-times`
 
 ## Before anything: what is already built
 
@@ -127,7 +127,7 @@ plan was left half-written, and says nothing whatever about work that is already
 built. Reporting "nothing open" off this query alone is how work that is
 already built gets planned a second time.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text refer-by-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
 
 - **None** — start fresh.
 - **Exactly one** — name its title and ask whether this is the same work or
@@ -158,7 +158,7 @@ is a refusal instead.
 
 ## How to ask
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text how-to-ask`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
 
 ## With nobody there
 
@@ -213,7 +213,7 @@ this stage with nobody there ends on. A stop with a reason is allowed; a wait fo
 a person is not. The next session picks the plan up at the stage it reached and
 asks the question with somebody there.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark-deletion`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
 
 **A refusal before the build goes through the same order**: a guard's block,
 the no of the classifier of auto mode, the no of the hook on permission
@@ -240,7 +240,7 @@ is the largest decision in the plan, and a comparison that recommended a draft
 now known not to carry the stories is not a comparison to pick the next one
 from.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
 **The mark.** When a run steps out of the flow — at the end of Stage 1, on an
 answer that sends it alone or on `--auto` — it writes the mark, with a shell
@@ -254,7 +254,7 @@ since nothing is fast-forwarded here and only the fetch can fail — the run
 without them does not begin, and no mark is written. On a fetch that
 answered, the mark:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-command`
 
 A mark carrying another run's commit: `build-work` says what that means at the
 start of a build. It is deleted wherever the unattended part ends — the halt
@@ -294,7 +294,7 @@ reached. The empty frontier is a state of the tree that anybody holding the
 tree can check, not the run's own reading; the cap of three questions in a
 round changes how many rounds a frontier takes and not when the stage ends.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text three-questions`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text three-questions`
 
 **A tool outside the project that the work needs is named, and who installs it
 is not settled here**: not as an assumption of a round and not with them, since
@@ -303,7 +303,7 @@ and the record can change between the planning and the build. Whether such a
 tool stands on this machine is read, never assumed: before anything is said of a
 tool outside the project anywhere — in the assumptions of a round, a comment on
 the planning issue, a brief to an agent, the spec or a message — run
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-tool-state --planning` once, with the shell,
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-tool-state --planning` once, with the shell,
 with every such tool named so far, each as it is called on the command line and
 a browser for tests as `VENDOR:NAME`, as the program's head says, and say of a
 tool only what the program printed: a command found, with the path, or not found
@@ -314,7 +314,7 @@ that round, so the program runs before the round and the round's assumptions
 carry its line as the next sentences say. It reads this machine and nothing
 else, and says of the record only that the build decides — even where another
 program printed today's answer, as
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-start-conditions`, run for the question on
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions`, run for the question on
 the mode below, does in its line on condition 6: the answer can change before
 the build. That holds for what the planning says in its rounds and in the
 spec, up to the mark; the one place that names today's answer is the refusal
@@ -409,7 +409,7 @@ this piece of work should run from here** — but only where the unattended
 mode is set up in this repository,
 and only where the idea stands by the three conditions above.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mode-set-up`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mode-set-up`
 
 Where the mode is not set up, the question has one possible answer and is not
 asked. Without the flag the run carries on with them, and what it says about the
@@ -427,7 +427,7 @@ to be asked and sets up the rest. The next such message is the one after the
 read of the conditions, the one the question on the mode would have stood in,
 not a later one, and the line gives no reason. No mechanism holds the moment or
 the words: a hook sees no message of the run, and the one program behind the
-line, `${CLAUDE_PLUGIN_ROOT}/bin/devloop-start-conditions`, names what does not
+line, `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions`, names what does not
 hold, which is what the line leaves out. Where no record stands — a setup broken
 off before the question among it — nothing: a line there would speak of an
 option they never took up. Where `--auto` was typed this session and the idea
@@ -485,8 +485,8 @@ stays at the build. The other six can be read now: no class in `checks.md` is
 `empty`; a failing gate genuinely blocks a merge on the remote and binds this
 account — both queries, since each is blind to one kind of protection, and the
 binding read per kind, as that list spells out; Claude Code runs in auto mode,
-read by running `${CLAUDE_PLUGIN_ROOT}/bin/devloop-permission-mode` in the one
-call with `bin/devloop-start-conditions` below, and reading the mode the hook on
+read by running `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` in the one
+call with `libexec/devloop-start-conditions` below, and reading the mode the hook on
 that call puts beside its result, as condition 4 of that list says; the
 repository can merge without a person, auto-merge on (`gh api repos/OWNER/REPO
 -q .allow_auto_merge`) and a gate for it to wait on; and the two records say
@@ -495,9 +495,9 @@ the state; do not read `environment.md`'s account of it — the repository says
 whether it still holds. The two records are the exception: there the file on the
 main branch is the state itself, and it is read as the paragraph above reads it.
 Read the five beside the mode, and the mode itself, by one call: run
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-start-conditions` once, with the shell and
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions` once, with the shell and
 without an argument, since no task exists yet, and
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-permission-mode` behind it in that call, so
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` behind it in that call, so
 that the build's call before its first task is the same one with the range. It
 reads them as that list describes them, off the main branch as last fetched and
 off GitHub, fetching nothing, and prints one line for each: that it holds; that
@@ -524,14 +524,14 @@ The build reads all seven again when it starts, for two reasons written there:
 on the route that starts from a finished spec the build is reached without this
 question, and the state read here can change between now and then.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-issues-read`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-issues-read`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text path-steps`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text path-steps`
 
 **Before the mark, on either of the first two answers or on `--auto`, the
 question on the rule for the classifier of auto mode, where the mode is set
 up and `setup-checks` was not called for its step 8 at this start**, after
-the read above: run `${CLAUDE_PLUGIN_ROOT}/bin/devloop-auto-mode-question`
+the read above: run `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-question`
 once, with the shell, and where it ends with 0 — the rule does not stand in
 their settings, or they cannot be read for it, and an open issue of this
 project carries an install auto mode refused in a run without them — call
@@ -555,9 +555,9 @@ it. The hook on the mark lets the command through in auto mode alone, the
 mode condition 4 has read by now, and blocks it in every other; and only
 where the record of the answer to whether work may run here with nobody
 there says yes, which the hook reads at the write off the main branch as
-last fetched through `bin/devloop-install-record --unattended`, and
+last fetched through `libexec/devloop-install-record --unattended`, and
 where conditions 1, 2, 5, 6 and 7 hold, which the hook reads at the write by
-calling `bin/devloop-start-conditions` without a range, the reading made
+calling `libexec/devloop-start-conditions` without a range, the reading made
 before the question: where the record does not say yes, or one of the
 conditions does not hold or is not established, the hook
 blocks the write and names which and why, the record's line and the
@@ -678,9 +678,9 @@ comparison is one design short, as the paragraph on a checking agent says
 where. Never compare silently around a missing draft. A rerun that returned
 is not said.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text restate`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text restate`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text seam-and-condition`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text seam-and-condition`
 
 **The seams come next, in the comment of this stage and then in the spec's
 Test decisions, and not in the conversation** — the places where this work
@@ -718,7 +718,7 @@ No new questions. Write down what was decided, in these sections:
 - **Implementation decisions** — the design that was chosen, the modules built or
   changed, their interfaces, schema changes, contracts. Taken from Stage 3, not
   invented here. A tool outside the project that the work needs stands here
-  as needed, and with it the line `bin/devloop-tool-state` printed for it, as
+  as needed, and with it the line `libexec/devloop-tool-state` printed for it, as
   printed, which carries the day it was read, and not the program's line on
   the record; who installs it does not stand here.
 - **Test decisions** — the placed seams and what gets checked at each.
@@ -754,4 +754,4 @@ not put to them as a question.
 
 ---
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text closing`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

@@ -15,7 +15,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # docs/skill-conventions.md: not standing still is not passing, and the no
 # lets the run go on. The project directory is the one every hook of this
 # plugin reads. The input is read only once the mark is found to stand,
-# through bin/devloop-command-reader, which decodes the JSON; every hook reads
+# through libexec/devloop-command-reader, which decodes the JSON; every hook reads
 # it so, and a check in .github/workflows/stock-take.yml holds them to that.
 # The message is a text to the model: the hooks reference says under
 # "PermissionRequest decision control" that the message of a deny tells Claude
@@ -27,7 +27,7 @@ PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 cd "$PROJECT_DIR" 2>/dev/null || exit 0
 [ -f ".claude/unattended.local" ] || exit 0
 
-INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
+INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
 SID=$(printf '%s\n' "$INPUT" | sed -n 's/^session_id: //p' | head -1)
 THIRD=$(sed -n '3p' .claude/unattended.local 2>/dev/null)
 if [ -n "$SID" ] && [ -n "$THIRD" ] && [ "$THIRD" != "$SID" ]; then

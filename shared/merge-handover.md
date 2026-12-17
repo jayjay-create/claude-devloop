@@ -15,7 +15,7 @@ and the pull request is already past the gate, that the checks are through
 already and GitHub therefore accepts no auto-merge any more; then that they
 merge it with the command, handed over as "Where the person types a command
 devloop hands them" above hands over every command that asks nothing, by the
-line `${CLAUDE_PLUGIN_ROOT}/bin/devloop-surface` prints before this handover:
+line `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` prints before this handover:
 under `terminal` and under `desktop` typed here in Claude Code with `!` in
 front, form A, the command in a code block of its own with the `!`; under
 `panel`, `windows` and `unknown` typed in the terminal that rule names for the

@@ -34,7 +34,7 @@
 #   macos            Darwin
 #   linux            Linux
 #   windows          MINGW*, MSYS*, CYGWIN* or Windows*, as
-#                    bin/devloop-tool-state tells Windows with Git Bash
+#                    libexec/devloop-tool-state tells Windows with Git Bash
 #   unknown          any other answer, none, or no uname on the search path
 # HANDOVER, the situation the rule on the two forms of a handover goes by,
 # "Where the person types a command devloop hands them" in
@@ -51,7 +51,7 @@
 #   panel            panel-vscode under macos or linux: every command in form
 #                    B, in a terminal, that of VS Code for instance
 #
-# Who reads the line: bin/devloop-text puts it into that rule when a skill
+# Who reads the line: libexec/devloop-text puts it into that rule when a skill
 # loads; the four hooks that hand a command over call this program on the
 # path on which they hand over and nowhere else -
 # hooks/pre-tool-use-merge-guard.sh, hooks/pre-tool-use-identity-guard.sh,

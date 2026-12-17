@@ -4,7 +4,7 @@
 # fetched, refs/remotes/origin/<default>, never as it stands in the working
 # tree. The install guard and the session-start hook both read the record
 # through this program, so that the two cannot disagree about it;
-# bin/devloop-tool-state reads it for its line on the record, and
+# libexec/devloop-tool-state reads it for its line on the record, and
 # setup-project where it asks whether a record stands.
 # See docs/skill-conventions.md, "The install guard reads a record".
 #
@@ -13,7 +13,7 @@
 # tools to the project's packages - start condition 7 of the mode with nobody
 # there, where the install record is condition 6. The guard on the mark,
 # hooks/pre-tool-use-mark-guard.sh, reads both conditions through this
-# program when the mark is written - by way of bin/devloop-start-conditions,
+# program when the mark is written - by way of libexec/devloop-start-conditions,
 # which the skills read the start conditions with too - so that the hook and
 # the install guard read one record one way. Under --dependency the keys are
 # dependency-tools and dependency-answered, there are no place and no route
@@ -34,7 +34,7 @@
 # section, a line or a value missing, or a value that is no yes - so that the
 # hook blocks exactly where shared/mode-set-up.md refuses; the record is no
 # start condition, so it is read here and not in
-# bin/devloop-start-conditions.
+# libexec/devloop-start-conditions.
 #
 # With --language, the same reading of the section "## Language" of the same
 # file: the language the setup of the project ran in with the person, which
@@ -173,8 +173,8 @@ git rev-parse --git-dir >/dev/null 2>&1 || { echo "cause: this is not a git repo
 
 # The default branch, resolved exactly as hooks/pre-tool-use-branch-guard.sh
 # resolves it; a check under "Before a handover, run these" holds the
-# copies together, bin/devloop-setup-state's and
-# bin/devloop-start-conditions' among them.
+# copies together, libexec/devloop-setup-state's and
+# libexec/devloop-start-conditions' among them.
 DEFAULT=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)
 DEFAULT="${DEFAULT#origin/}"
 if [ -z "$DEFAULT" ]; then

@@ -77,7 +77,7 @@ not answered, and silence behind an error is how a check comes to look as if
 it passed.
 
 The dates in comments. One check, comment-dates: no comment under hooks/,
-bin/, scripts/ and .github/ carries a date but one that belongs to what the
+libexec/, scripts/ and .github/ carries a date but one that belongs to what the
 code does, "The texts devloop loads carry no date and no history" in
 docs/skill-conventions.md. It has no command, its reading being more than a
 line of shell holds. The program reads every file that git ls-files --cached
@@ -95,7 +95,7 @@ carries no comment, and a name the working tree holds no file for.
   behind code, here and in a program in Python. A line that opens with # is
   read inside a heredoc and inside a string over several lines too: a
   program cannot tell a heredoc of test data from one that carries a
-  program, the awk program of bin/devloop-command-reader and the stand-ins
+  program, the awk program of libexec/devloop-command-reader and the stand-ins
   the self-tests write being such, so a line of test data that opens with #
   is read with them, and one that carries a date goes into the list with its
   reason. A # begins a comment behind code where it opens a word, at the
@@ -189,13 +189,13 @@ TOOLS = ("bash", "python3", "git", "grep", "sed", "awk", "cat", "cksum", "sort",
 LISTS = "docs/handover-checks"
 PARAGRAPH = 'the paragraph of this check under "Before a handover, run these" in docs/skill-conventions.md'
 STDERR = "the command wrote this to stderr, and a command that printed an error has not answered. Green: it runs without one and prints what is green"
-UNREAD = "the check has no command and says this itself, and a check that has not read every comment has not answered. Green: git lists the files under hooks/, bin/, scripts/ and .github/, and python3 reads every program in Python under them as a program"
+UNREAD = "the check has no command and says this itself, and a check that has not read every comment has not answered. Green: git lists the files under hooks/, libexec/, scripts/ and .github/, and python3 reads every program in Python under them as a program"
 NEW = 'new, the list %s does not carry it. Green: the line is read against %s; where it holds, it goes into the list as "%s", and where it does not, the file is mended'
 GONE = "gone, the list %s carries it and the check prints it no more. Green: the change that took it is read against %s, and the line leaves the list"
 NUMBER = re.compile(r"^([^:]+):[0-9]+:")
 PLACE = re.compile(r"^((?:skills|shared|bin|scripts|hooks|docs|\.github)/[^:\s]*)(?::([0-9]+)(?=:))?(?::\s*(.*))?$")
 CHECKS = []
-COMMENTED, NO_COMMENT = ("hooks", "bin", "scripts", ".github"), "hooks/hooks.json"
+COMMENTED, NO_COMMENT = ("hooks", "libexec", "scripts", ".github"), "hooks/hooks.json"
 DATE = re.compile(r"([0-9]{1,2} +)?(January|February|March|April|May|June|July|August|September|October|November|December) +[0-9]{4}|[0-9]{4}-[0-9]{2}-[0-9]{2}")
 WORD_OPENS = " \t;&|()<>"
 HEREDOC = re.compile(r"(?<!<)<<(?!<)-?[ \t]*(?:'([^']+)'|\"([^\"]+)\"|\\?([A-Za-z_][A-Za-z0-9_]*))")
@@ -285,27 +285,27 @@ check("insert-lines",
       "Every insert line has exactly the form the frontmatter grants, and names a file that exists",
       "skills/*/SKILL.md",
       r'''
-grep -n -e '^!`' -e 'devloop-text' skills/*/SKILL.md | awk '{ l=$0; sub(/^[^:]*:[^:]*:/, "", l) } l != "allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)" && l !~ /^!`\$\{CLAUDE_PLUGIN_ROOT\}\/bin\/devloop-text [a-z0-9-]+`$/'
+grep -n -e '^!`' -e 'devloop-text' skills/*/SKILL.md | awk '{ l=$0; sub(/^[^:]*:[^:]*:/, "", l) } l != "allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)" && l !~ /^!`\$\{CLAUDE_PLUGIN_ROOT\}\/libexec\/devloop-text [a-z0-9-]+`$/'
 for n in $(grep -ho 'devloop-text [a-z0-9-]*`$' skills/*/SKILL.md | sed 's/devloop-text //;s/`$//' | sort -u); do [ -f "shared/$n.md" ] || echo "no shared/$n.md"; done
 ''',
       "lines",
-      "silence: a line that starts with the insert marker or names bin/devloop-text is the grant or an insert line of the granted form, and the name behind devloop-text is a file under shared/")
+      "silence: a line that starts with the insert marker or names libexec/devloop-text is the grant or an insert line of the granted form, and the name behind devloop-text is a file under shared/")
 
 check("grant",
       "Every skill that inserts anything carries the grant that lets the program run at load without a prompt",
       "skills/*/SKILL.md",
       r'''
-for f in skills/*/SKILL.md; do grep -q '^!`' "$f" && ! grep -qF 'allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)' "$f" && echo "$f: inserts without the allowed-tools line"; done
+for f in skills/*/SKILL.md; do grep -q '^!`' "$f" && ! grep -qF 'allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)' "$f" && echo "$f: inserts without the allowed-tools line"; done
 ''',
       "lines",
-      "silence: the frontmatter of a skill that inserts carries the line allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)")
+      "silence: the frontmatter of a skill that inserts carries the line allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)")
 
 check("language-block",
       "The language block stands at its two places in every file",
       "skills/*/SKILL.md",
       r'''
 for f in skills/*/SKILL.md; do
-  [ "$(tail -n 1 "$f")" = '!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text closing`' ] || echo "$f: does not end on the closing language block"
+  [ "$(tail -n 1 "$f")" = '!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`' ] || echo "$f: does not end on the closing language block"
   awk -v f="$f" '/^## /{h=$0} /devloop-text language-opening`$/{n++; o=NR; print f": opening " (h=="" ? "before any heading" : "under \"" h "\"")} /devloop-text skill-name`$/{m++; if(NR!=o+2) print f": skill-name line not two lines under the opening"} END{if(n!=1) print f": opening block inserted " n+0 " times"; if(m!=1) print f": skill-name line inserted " m+0 " times"}' "$f"
 done
 ''',
@@ -331,16 +331,16 @@ check("expansion",
 for f in skills/*/SKILL.md; do scripts/devloop-expand "$f" > /dev/null || echo "$f: expansion failed"; done
 ''',
       "lines",
-      "silence: scripts/devloop-expand prints the skill and ends with 0, every insert line naming a file under shared/ and bin/devloop-text running")
+      "silence: scripts/devloop-expand prints the skill and ends with 0, every insert line naming a file under shared/ and libexec/devloop-text running")
 
 check("executable",
-      "The program under bin/ and the tools under scripts/ are executable, in the working tree and in what git records, and git tracks every file there",
-      "bin/ and scripts/",
+      "The program under libexec/ and the tools under scripts/ are executable, in the working tree and in what git records, and git tracks every file there",
+      "libexec/ and scripts/",
       r'''
-for p in bin/* scripts/*; do [ -x "$p" ] || echo "$p: not executable"; done; git ls-files -s bin/ scripts/ | grep -v '^100755 '; [ "$(git ls-files bin/ scripts/ | wc -l)" -eq "$(find bin scripts -type f | wc -l)" ] || echo "bin/ or scripts/ has files git does not track"
+for p in libexec/* scripts/*; do [ -x "$p" ] || echo "$p: not executable"; done; git ls-files -s libexec/ scripts/ | grep -v '^100755 '; [ "$(git ls-files libexec/ scripts/ | wc -l)" -eq "$(find libexec scripts -type f | wc -l)" ] || echo "libexec/ or scripts/ has files git does not track"
 ''',
       "lines",
-      "silence: every file under bin/ and scripts/ is executable in the working tree and stands as 100755 in what git records, git update-index --chmod=+x, and git tracks every file there; where it does not, scripts/__pycache__/ is the first place to look")
+      "silence: every file under libexec/ and scripts/ is executable in the working tree and stands as 100755 in what git records, git update-index --chmod=+x, and git tracks every file there; where it does not, scripts/__pycache__/ is the first place to look")
 
 check("arming-guard",
       "The arming command in the merge guard's message is the one in shared/arming-command.md",
@@ -363,11 +363,11 @@ grep -cFx -f shared/arming-command.md docs/skill-conventions.md
       want=lambda root, got: ["1"])
 
 check("default-branch",
-      "The default branch is resolved in bin/devloop-install-record, in bin/devloop-setup-state and in bin/devloop-start-conditions exactly as hooks/pre-tool-use-branch-guard.sh resolves it",
-      "bin/devloop-install-record, bin/devloop-setup-state, bin/devloop-start-conditions and hooks/pre-tool-use-branch-guard.sh",
+      "The default branch is resolved in libexec/devloop-install-record, in libexec/devloop-setup-state and in libexec/devloop-start-conditions exactly as hooks/pre-tool-use-branch-guard.sh resolves it",
+      "libexec/devloop-install-record, libexec/devloop-setup-state, libexec/devloop-start-conditions and hooks/pre-tool-use-branch-guard.sh",
       r'''
-for f in bin/devloop-install-record bin/devloop-setup-state bin/devloop-start-conditions hooks/pre-tool-use-branch-guard.sh; do sed -n '/^DEFAULT=\$(git symbolic-ref/,/^fi$/p' "$f" | cksum; done | sort -u | wc -l
-grep -l '^DEFAULT=\$(git symbolic-ref' bin/devloop-install-record bin/devloop-setup-state bin/devloop-start-conditions hooks/pre-tool-use-branch-guard.sh | wc -l
+for f in libexec/devloop-install-record libexec/devloop-setup-state libexec/devloop-start-conditions hooks/pre-tool-use-branch-guard.sh; do sed -n '/^DEFAULT=\$(git symbolic-ref/,/^fi$/p' "$f" | cksum; done | sort -u | wc -l
+grep -l '^DEFAULT=\$(git symbolic-ref' libexec/devloop-install-record libexec/devloop-setup-state libexec/devloop-start-conditions hooks/pre-tool-use-branch-guard.sh | wc -l
 ''',
       "answer",
       "1 and 4: the lines from DEFAULT=$(git symbolic-ref to the fi that closes the fallback read the same in all four files, and all four carry the line DEFAULT=$(git symbolic-ref; four checksums of nothing are one line too, which is what the 4 holds",
@@ -421,8 +421,8 @@ grep -rn 'Several: ask\|None: stop\|One ready task: continue\|nothing in scope i
       "list")
 
 check("comment-dates",
-      "No comment under hooks/, bin/, scripts/ and .github/ carries a date but one that belongs to what the code does",
-      "hooks/, bin/, scripts/ and .github/",
+      "No comment under hooks/, libexec/, scripts/ and .github/ carries a date but one that belongs to what the code does",
+      "hooks/, libexec/, scripts/ and .github/",
       "",
       "list")
 
@@ -585,7 +585,7 @@ def runs(notes):
 
 
 def comment_dates(root, path=PATH):
-    """What the check comment-dates prints and what it says on stderr: a line FILE:LINE:DATE for every date in a comment under hooks/, bin/, scripts/ and .github/, a line for a line on which something opens that is closed nowhere below it, and on stderr what git did not list and what python3 did not read."""
+    """What the check comment-dates prints and what it says on stderr: a line FILE:LINE:DATE for every date in a comment under hooks/, libexec/, scripts/ and .github/, a line for a line on which something opens that is closed nowhere below it, and on stderr what git did not list and what python3 did not read."""
     p = subprocess.run([shutil.which("git", path=path), "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--"] + list(COMMENTED), cwd=root, env={"PATH": path}, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if p.returncode:
         return [], ["git ls-files --cached --others --exclude-standard ended with %d: %s" % (p.returncode, " ".join(p.stderr.decode("utf-8", "replace").split()))]
@@ -670,10 +670,10 @@ def run(root, path=PATH):
 
 # ---------------------------------------------------------------- self-test
 
-INSERT = "!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text %s`"
-GRANT = "allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)"
+INSERT = "!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text %s`"
+GRANT = "allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)"
 NOTICE = "**If `[shell command execution disabled by policy]` stands anywhere in this"
-ARM = "${CLAUDE_PLUGIN_ROOT}/bin/devloop-arm <number>"
+ARM = "${CLAUDE_PLUGIN_ROOT}/libexec/devloop-arm <number>"
 FORMS = "A status is `filled`, `empty` or `skipped (user): <the user's reason>`."
 OFFER = "Say what is missing and offer to bring it up to date."
 HANDOVER = "The build picks up once the tool stands where that command puts it."
@@ -763,7 +763,7 @@ def fixture(T):
     put(T, "hooks/post-tool-use-table-guard.sh", GUARD % FORMS)
     put(T, "hooks/pre-tool-use-branch-guard.sh", DEFAULT)
     for name in ("install-record", "setup-state", "start-conditions"):
-        put(T, "bin/devloop-" + name, DEFAULT, 0o755)
+        put(T, "libexec/devloop-" + name, DEFAULT, 0o755)
     put(T, "scripts/devloop-expand", EXPAND, 0o755)
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     put(T, TITLES, get(here, TITLES), 0o755)
@@ -800,7 +800,7 @@ def selftest_in(T):
         ("locked-skills", "new", "a second line naming the locked one in a file the list carries", lambda: add(T, BUILD, "Then run `start-work`."), BUILD + ":22: Then run `start-work`."),
         ("locked-skills", "gone", "the skill of the list naming it no more", lambda: swap(T, BUILD, "`start-work`", "the entry point"), BUILD + ": " + LOCKED),
         ("shared-copies", "red", "a line of a shared text written out in a skill", lambda: add(T, PLAN, FORMS), PLAN),
-        ("insert-lines", "red", "a line that names the program and is no insert line", lambda: add(T, PLAN, "Run bin/devloop-text by hand."), ": Run bin/devloop-text by hand."),
+        ("insert-lines", "red", "a line that names the program and is no insert line", lambda: add(T, PLAN, "Run libexec/devloop-text by hand."), ": Run libexec/devloop-text by hand."),
         ("insert-lines", "red", "an insert line naming no file under shared/", lambda: add(T, PLAN, INSERT % "no-such-text"), "no shared/no-such-text.md"),
         ("grant", "red", "a skill that inserts without the grant", lambda: swap(T, PLAN, GRANT + "\n", ""), PLAN + ": inserts without the allowed-tools line"),
         ("language-block", "red", "a skill that does not end on the closing block", lambda: swap(T, PLAN, "\n" + INSERT % "closing" + "\n", "\n"), PLAN + ": does not end on the closing language block"),
@@ -808,12 +808,12 @@ def selftest_in(T):
         ("notice", "red", "the notice reworded in one skill, two checksums", lambda: swap(T, PLAN, "stands anywhere", "stands somewhere"), '"3" where "one line of cksum", "3" is green'),
         ("notice", "red", "the notice gone from every skill, one checksum of nothing and the count 0", lambda: [swap(T, f, NOTICE, "**Where nothing was inserted") for f in (BUILD, PLAN, START)], '"0" where "4294967295 0", "3" is green'),
         ("expansion", "red", "an insert line that does not expand", lambda: add(T, PLAN, INSERT % "no-such-text"), PLAN + ": expansion failed"),
-        ("executable", "red", "a program under bin/ that cannot start", lambda: os.chmod(os.path.join(T, "bin/devloop-setup-state"), 0o644), "bin/devloop-setup-state: not executable"),
-        ("executable", "red", "a file under scripts/ that git does not track", lambda: put(T, "scripts/left-behind", "x\n", 0o755), "bin/ or scripts/ has files git does not track"),
+        ("executable", "red", "a program under libexec/ that cannot start", lambda: os.chmod(os.path.join(T, "libexec/devloop-setup-state"), 0o644), "libexec/devloop-setup-state: not executable"),
+        ("executable", "red", "a file under scripts/ that git does not track", lambda: put(T, "scripts/left-behind", "x\n", 0o755), "libexec/ or scripts/ has files git does not track"),
         ("arming-guard", "red", "the arming command changed in the merge guard", lambda: swap(T, "hooks/pre-tool-use-merge-guard.sh", ARM, ARM + " --now"), 'prints "0" where "1" is green'),
         ("arming-conventions", "red", "the arming command changed in the conventions", lambda: swap(T, "docs/skill-conventions.md", ARM, ARM + " --now"), 'prints "0" where "1" is green'),
-        ("default-branch", "red", "the default branch resolved otherwise in one of the four files", lambda: swap(T, "bin/devloop-setup-state", "DEFAULT=main", "DEFAULT=master"), 'prints "2", "4" where "1", "4" is green'),
-        ("default-branch", "red", "the opening line of the block changed in all four files, four checksums of nothing", lambda: [swap(T, f, "DEFAULT=$(git symbolic-ref", "DEFAULT_X=$(git symbolic-ref") for f in ("bin/devloop-install-record", "bin/devloop-setup-state", "bin/devloop-start-conditions", "hooks/pre-tool-use-branch-guard.sh")], 'prints "1", "0" where "1", "4" is green'),
+        ("default-branch", "red", "the default branch resolved otherwise in one of the four files", lambda: swap(T, "libexec/devloop-setup-state", "DEFAULT=main", "DEFAULT=master"), 'prints "2", "4" where "1", "4" is green'),
+        ("default-branch", "red", "the opening line of the block changed in all four files, four checksums of nothing", lambda: [swap(T, f, "DEFAULT=$(git symbolic-ref", "DEFAULT_X=$(git symbolic-ref") for f in ("libexec/devloop-install-record", "libexec/devloop-setup-state", "libexec/devloop-start-conditions", "hooks/pre-tool-use-branch-guard.sh")], 'prints "1", "0" where "1", "4" is green'),
         ("status-forms", "red", "the sentence on the forms changed in one of the two guards", lambda: swap(T, "hooks/pre-tool-use-table-guard.sh", "A status is", "A status reads"), 'prints "1", "0" where "1", "1" is green'),
         ("offers", "new", "an offer added to a skill", lambda: add(T, PLAN, "Then offer to go on."), PLAN + ":20: Then offer to go on."),
         ("offers", "gone", "an offer of the list reworded", lambda: swap(T, PLAN, "and offer to bring", "and bring"), PLAN + ": " + OFFER),
@@ -825,7 +825,7 @@ def selftest_in(T):
         ("comment-dates", "new", "a date in a comment line of a hook", lambda: put(T, HOOK, "#!/bin/sh\n# decided on %s\n" % DATED), "%s:2: %s | new, the list" % (HOOK, DATED)),
         ("comment-dates", "new", "a date in a comment of the workflow, the find with its file and its line", lambda: put(T, WORKFLOW, "jobs:\n  a:\n    steps:\n      # held since %s\n      - name: one\n        run: echo one\n" % DATED), "%s:4: %s | new, the list" % (WORKFLOW, DATED)),
         ("comment-dates", "gone", "a line of the list that the check prints no more", lambda: put(T, LISTS + "/comment-dates.txt", get(T, LISTS + "/comment-dates.txt") + "%s:%s\n" % (HOOK, DATED)), "%s: %s | gone, the list" % (HOOK, DATED)),
-        ("comment-dates", "red", "no repository for git to list the files of: what git says, on stderr, the whole line of the find and its reason", lambda: shutil.rmtree(os.path.join(T, ".git")), "hooks/, bin/, scripts/ and .github/: stderr: git ls-files --cached --others --exclude-standard ended with %d: %s | %s" % (lost.returncode, " ".join(lost.stderr.decode("utf-8", "replace").split()), UNREAD)),
+        ("comment-dates", "red", "no repository for git to list the files of: what git says, on stderr, the whole line of the find and its reason", lambda: shutil.rmtree(os.path.join(T, ".git")), "hooks/, libexec/, scripts/ and .github/: stderr: git ls-files --cached --others --exclude-standard ended with %d: %s | %s" % (lost.returncode, " ".join(lost.stderr.decode("utf-8", "replace").split()), UNREAD)),
         ("titles", "red", "a head the branch adds with 73 characters", lambda: more(T, ROADMAP, "- **%s** Rejected." % WIDE), 'docs/roadmap.md:5: the head carries 73 characters where 72 is the most: %s | the check prints this line. Green: one line for every head the branch adds' % WIDE),
         ("titles", "red", "a head the branch adds with a date, a version number and the person, across a line break", lambda: more(T, ROADMAP, "- **Decided by the person on 20 October 2026,\n  under 0.157.0.** Rejected."), 'docs/roadmap.md:5: the head carries a date, 20 October 2026; a version number, 0.157.0; the words "the person", the person: Decided by the person on 20 October 2026, under 0.157.0. | the check prints this line'),
         ("titles", "red", "no origin/main, so that scripts/devloop-titles cannot answer: its line on stderr", lambda: tgit(T, "update-ref", "-d", "refs/remotes/origin/main"), "docs/roadmap.md: stderr: devloop-titles cannot answer: origin/main is not here"),
@@ -1008,7 +1008,7 @@ def selftest_in(T):
         ("a program in Python with a null byte, which tokenize refuses or, where tokenize reads it, ast with a ValueError: said on stderr as well", py + "x = 1\0\n", (tokenize.TokenError, ValueError)),
     ):
         said = refused(text)
-        case("comment-dates: %s" % name, isinstance(said, error) and found(PROGRAM, text) == ["hooks/, bin/, scripts/ and .github/: stderr: %s: python3 does not read it as a program, so that its comments are not read: %s | %s" % (PROGRAM, said, UNREAD)])
+        case("comment-dates: %s" % name, isinstance(said, error) and found(PROGRAM, text) == ["hooks/, libexec/, scripts/ and .github/: stderr: %s: python3 does not read it as a program, so that its comments are not read: %s | %s" % (PROGRAM, said, UNREAD)])
 
     print("SELF-TEST FAILED: %d of %d cases: %s" % (len(failed), seen, "; ".join(failed)) if failed else "SELF-TEST PASSED: %d cases" % seen)
     return int(bool(failed))

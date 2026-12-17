@@ -2,7 +2,7 @@
 name: start-work
 description: Take a piece of work from idea to merged
 disable-model-invocation: true
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
 shell: bash
 ---
 
@@ -21,7 +21,7 @@ those rules. Then do nothing else.
 
 Run exactly one command and nothing else:
 
-    ${CLAUDE_PLUGIN_ROOT}/bin/devloop-setup-state --fetch
+    ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state --fetch
 
 Do not read files. Do not check git. Do not look at the tracker. One command,
 then go to step 2.
@@ -33,11 +33,11 @@ present file was written from. The working tree is not read, because a run
 writes it: a setup written and not landed looks set up there and is not, and
 every task branch is cut from the main branch.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text fetch-failed`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-failed`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text set-aside-at-start`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-at-start`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text set-aside-back`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-back`
 
 That question and what follows its answer are the one thing done in this
 step beside the command: they act on a line the command printed, and nothing
@@ -152,9 +152,9 @@ that reads an open issue, so an issue for a missing install whose tool stands on
 this machine now is closed by the program before this step sees it, and the task
 it held is free.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-issues-read`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-issues-read`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text path-steps`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text path-steps`
 
 Then run the in-flight query from `docs/agents/issue-tracker.md` and say what it
 found, in at most five lines, where a question of this step follows it — whether
@@ -172,7 +172,7 @@ the issue is named as the list below names a loose issue carrying `raised-here`,
 and what is said of an issue the program closed, or of a folder the search path
 does not reach, the text above says, at the place it names.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text refer-by-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
 
 - **An open pull request comes first**, ahead of every issue. It is work that is
   built and has not landed — closer to done than anything else on the list, and
@@ -303,11 +303,11 @@ question, so there is nothing to wait for: report where they stopped and which
 piece you are taking where the paragraph on a map or a spec in flight says so,
 and take it.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text missing-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
 
 ## When a command does not answer
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text command-does-not-answer`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## Step 3 — Judge what they asked for
 
@@ -389,9 +389,9 @@ further, so the word need not survive past that point.
 
 ## How to talk while doing all this
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text language-opening`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
 
 ## Unattended
 
@@ -428,8 +428,8 @@ build on the route straight to it, calls the check setup for that step
 there, with the person who typed the flag present. On a yes the run goes on
 alone; on a no it carries on with them.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
 ---
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text closing`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

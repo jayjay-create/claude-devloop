@@ -1,7 +1,7 @@
 ---
 name: untangle-idea
 description: Map the open decisions in something too big
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
 shell: bash
 ---
 
@@ -16,9 +16,9 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text language-opening`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the
 way from here to the **destination** isn't visible yet. Finding that way is the
@@ -35,11 +35,11 @@ whatever fits the shape.
 
 ## When a command does not answer
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text command-does-not-answer`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## How to ask
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text how-to-ask`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
 
 ## Plan, don't do
 
@@ -52,13 +52,13 @@ decisions, not deliverables.
 
 ## Refer by name
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text refer-by-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text project-language`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text body-through-file`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text missing-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
 
 ## The Map
 
@@ -73,15 +73,15 @@ ticket — so the map never restates it, only gists it and links.
 live is tracker-specific.** This project's tracker and its exact commands are in
 `docs/agents/issue-tracker.md`, under **Ordering work** — how to attach a child
 issue, how to record that one waits for another, and how to ask which are ready.
-Run `${CLAUDE_PLUGIN_ROOT}/bin/devloop-setup-state --fetch` before anything
+Run `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state --fetch` before anything
 else. It reads the main branch as last fetched, fetching first, and never the
 working tree.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text fetch-failed`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-failed`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text set-aside-at-start`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-at-start`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text set-aside-back`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-back`
 
 Where its answer carries a `missing:` line, this project is not set up on the
 main branch — never set up, or written and not landed, which the working tree
@@ -162,7 +162,7 @@ guessing at answers you haven't heard yet. Ask at most three in a round, and the
 rest of the frontier before anything the answers unlock, then wait. A question
 whose answer hangs on one still open belongs to a _later_ round.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text three-questions`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text three-questions`
 
 Say roughly how many rounds you expect. Number each question and give your
 recommended answer, so a single word can settle it:
@@ -490,4 +490,4 @@ say stop is offered: it would reach them only once the planning has begun.
 
 ---
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text closing`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

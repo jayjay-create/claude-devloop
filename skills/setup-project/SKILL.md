@@ -1,7 +1,7 @@
 ---
 name: setup-project
 description: Set up this repository for devloop
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
 shell: bash
 ---
 
@@ -16,9 +16,9 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text language-opening`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
 
 Produces five short files under `docs/agents/`, the task runner with its fixed
 targets, and a pointer block in `CLAUDE.md`. It fills no check class:
@@ -26,21 +26,21 @@ targets, and a pointer block in `CLAUDE.md`. It fills no check class:
 without, and where there is code the check setup follows as a step of its own,
 from the close.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text project-language`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text body-through-file`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
 ## When a command does not answer
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text command-does-not-answer`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## When the main branch cannot be fetched or fast-forwarded
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text fetch-three-times`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-three-times`
 
 ## A guard's block is not a decline
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text guard-block-intro`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text guard-block-intro`
 
 - **The command really is an install.** The guard did what it was built for.
   No step of this setup needs one — nothing is installed here, the check setup
@@ -64,21 +64,21 @@ matched.
 
 ## How to ask
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text how-to-ask`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
 
 ## Refreshing an existing setup
 
-Run `${CLAUDE_PLUGIN_ROOT}/bin/devloop-setup-state --fetch` before anything
+Run `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state --fetch` before anything
 else. It reads the main branch as last fetched, fetching first, and never the
 working tree: `docs/agents/` in the tree is what this setup writes before it
 lands, so a setup broken off after the write and before the merge looks set up
 there and is not.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text fetch-failed`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-failed`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text set-aside-at-start`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-at-start`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text set-aside-back`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-back`
 
 Where no `missing:` line stands in the answer, every file is
 on the main branch and this is not a first setup. Do not run the steps below:
@@ -86,7 +86,7 @@ they ask questions that were answered once already, and re-asking them is how
 a working project gets talked into changing its mind. One question of step 4
 is put all the same: the one whose stored answer is missing on the main branch,
 read where the guard reads it, through
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-record` after the fetch above. Where
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-record` after the fetch above. Where
 that program answers that no record stands — `environment.md` carries no section
 `## Install permission`, or the file is not there — question 3 of step 4 is put
 as a first setup puts it, with the person there and in the same form, and with
@@ -289,7 +289,7 @@ which field.
   under Linux the page it links for Linux,
   `github.com/cli/cli/blob/trunk/docs/install_linux.md`; and hand the command
   over as it stands there, by "Where the person types a command devloop hands
-  them" and the line `${CLAUDE_PLUGIN_ROOT}/bin/devloop-surface` prints before
+  them" and the line `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` prints before
   the handover — on a Mac with Homebrew `brew install gh`, which asks nothing:
   under `terminal` and under `desktop` form A, typed here with `!`, under
   `terminal` with the sentence on „fertig“ directly before the last sentence,
@@ -314,7 +314,7 @@ which field.
   that they install it as `cli.github.com` describes for their system and say
   here once that is done, and that the run then says how they sign in; a command
   the guide itself warns against is not given. After the signal read with
-  `${CLAUDE_PLUGIN_ROOT}/bin/devloop-tool-state --installed`, the command as
+  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-tool-state --installed`, the command as
   handed over and `gh`, both its lines: for `brew` the first reads the folder of
   `brew --prefix`; for the block of the Linux page the first says not read, its
   first word being no installer the program reads a folder off, and the second
@@ -323,7 +323,7 @@ which field.
   where it is not signed in, the steps of the sign-in above; where not, say so
   with the line and hand over again. No install record opens this: the step runs
   at a first setup alone, where `docs/agents/environment.md` is not on the main
-  branch and `${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-record` answers that
+  branch and `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-record` answers that
   none stands, so the command is the person's, as under a no; a refresh, above,
   does not run this step, and `sudo` stays theirs under every answer.
 - Is there code? Count source files outside config and docs
@@ -456,7 +456,7 @@ landed.
      query unanswered, the case of an account without admin rights — and it
      does not bind where none binds and every query that could show one
      answered: the reading `build-work` gives start condition 2 under
-     "Unattended mode" and `bin/devloop-start-conditions` reads. Where no answer
+     "Unattended mode" and `libexec/devloop-start-conditions` reads. Where no answer
      showed a gate that binds and a query that could show one did not answer —
      `protection` needing admin and returning anything but "Branch not
      protected", a ruleset reply that does not come back, the query of a ruleset
@@ -511,7 +511,7 @@ landed.
    the section the guard reads; nothing is installed on it here. What the
    question covers, and nothing else:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-question`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-question`
 
 4. **Local environment** — always where there is code, unless you could read it
    all from `docker-compose.yml` or the README. Which processes, in what order,
@@ -530,7 +530,7 @@ nowhere.
 
 ## Cut the branch, after the last question and before the first write
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text cut-branch`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text cut-branch`
 
 ## Step 5 — The task runner and its fixed targets
 
@@ -554,9 +554,9 @@ decision about any class: the runner itself, `check`, `test-one`,
 a check class: those are the check setup's, made one per class it fills under
 the names in the table below, and a class it does not fill gets **no** target.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text verdict-target`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text verdict-target`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text canonical-targets`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text canonical-targets`
 
 While no class is filled, `check` must fail rather than pass, and say that the
 check suite is not configured. A green `check` over nothing is a false all-clear.
@@ -577,7 +577,7 @@ file has one, since that block is read by scripts that split on `---`:
 
 Write the running version there, read from
 `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`, at a first setup and at a
-refresh alike. `bin/devloop-setup-state` reads it off the main branch and
+refresh alike. `libexec/devloop-setup-state` reads it off the main branch and
 prints it on a `marker:` line, `none` for a file without one, and the entry
 point compares it with the running version at its step 1 to decide a refresh, so
 that a project set up fresh is not refreshed at its next start for a marker it
@@ -628,7 +628,7 @@ stand there.
 - `Files`: comma-separated glob patterns; `-` means it applies to everything.
 - `Duration`: rough, like `<1s`, `20s`, `4min`. It decides where the class runs.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text status-forms`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text status-forms`
 
 - That sentence is all the `Status` column takes, spelled exactly: two guards
   read the column and name a cell in any other form. `empty` means
@@ -800,7 +800,7 @@ which kind of change: new dependency, schema change, new setting, server code,
 frontend only. Which runs cost money and which path is free.
 
 This file carries no section on what checks a merge, and who. No part of devloop
-reads it; the protection is read off the platform — by `bin/devloop-arm` on its
+reads it; the protection is read off the platform — by `libexec/devloop-arm` on its
 `gate:` lines, by start condition 5 of `build-work`, by `plan-work` reading the
 conditions of the unattended mode; a protection written down goes stale at its
 next change, in step 8 of the check setup at the latest; and what the person
@@ -809,7 +809,7 @@ stays as it stands, and a refresh leaves it: nothing reads it.
 
 Also the answer to question 3 of step 4:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-record`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-record`
 
 Here that pull request is step 8's. Nothing is installed during this setup —
 no class is filled
@@ -832,7 +832,7 @@ answer to its question:
 Every later session takes it from there where nothing the person has written
 and no instructions file of theirs shows the language: the session-start hook
 gives the run its line, `[Language]`, read through
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-record --language` off the main
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-record --language` off the main
 branch as last fetched and never off the working tree, counting once the
 pull request carrying it has landed there and been fetched back; the opening block
 says where it stands in that order, and no document of the project counts,
@@ -879,7 +879,7 @@ once the gates pass — performing the merge is a shared-state action, and the s
 rule holds in every later stage. Arming is a mutation of its own and cannot
 merge:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text arming-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text arming-command`
 
 `gh pr merge --auto` is not a substitute: the tool drops that flag whenever the
 pull request is already mergeable and merges on the spot.
@@ -911,7 +911,7 @@ any class in `checks.md` is `empty`, and this setup is what makes a `checks.md`
 possible at all — so there is a person here, and the waiting form in
 `build-work` step 6 is written for the case where there is not.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text branch-deletion`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text branch-deletion`
 
 Arming can also be refused, and for three different reasons. Auto-merge may be
 switched off on the repository — `gh api repos/OWNER/REPO -q .allow_auto_merge`
@@ -958,7 +958,7 @@ force-push, which lands nothing anywhere and is not the merge this step may not
 perform, and call the program again, whose next reading is `BLOCKED` with arming
 accepted.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text empty-read`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text empty-read`
 
 The same distinction holds one step earlier: a required name missing from the
 rollup is an answer and waiting helps, a rollup query that did not answer is not
@@ -981,7 +981,7 @@ rights did not allow finding out rather than naming a case. None of the three is
 something this step changes. Then the handover, the same text the build step and
 the check setup hand a merge over with:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text merge-handover`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text merge-handover`
 
 ## Step 9 — Close
 
@@ -1009,4 +1009,4 @@ decide:
 
 ---
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text closing`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

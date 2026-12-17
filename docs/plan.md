@@ -128,7 +128,7 @@ Done on 31 October 2026, pull request #216. What it built stands in
 its points on installing under "Environment constraints, measured", in the
 heads of `hooks/pre-tool-use-install-guard.sh` and
 `hooks/post-tool-use-install-fact.sh`, and in `docs/rationale.md` under
-`bin/devloop-auto-mode-rule`.
+`libexec/devloop-auto-mode-rule`.
 
 ### 12. Every operating system, every surface (build)
 
@@ -161,17 +161,16 @@ out whoever uses VS Code as it opens.
 devloop does not reach cloud sessions yet, the cloud threads of a project
 included. A cloud session in an environment Anthropic runs loads a plugin only
 where it is added to the person's claude.ai account, the vendor's page on
-installing plugins under "Install a plugin", the tab "Cloud session", and
-claude.ai installs no plugin that has a directory `bin/` at its top, the
-vendor's page on plugin components under "Executables". And a cloud session
+installing plugins under "Install a plugin", the tab "Cloud session". And a
+cloud session
 reads no `~/.claude/settings.json`, where the rule for the run without the
 person stands, the vendor's hooks reference under "Hook locations", while the
 classifier of auto mode reads no `autoMode` from a project's settings,
 `docs/skill-conventions.md`, "Environment constraints, measured", the point
 "The classifier of auto mode reads `autoMode` from the person's own settings".
-Two orders under (5) below take devloop towards cloud sessions, since a plugin
-that runs only on the person's own computer falls behind the plugins that run
-there as well; after the second the person decides whether this milestone
+A measurement under (5) below takes devloop towards cloud sessions, since a
+plugin that runs only on the person's own computer falls behind the plugins
+that run there as well; after it the person decides whether this milestone
 covers cloud sessions. `README.md` is to say where devloop runs, which (6)
 writes.
 
@@ -223,14 +222,14 @@ off, a planning in German with a browser the program does not read and with one
 in the wrong version, a start with `--auto` after a refused install and one
 after two refused installs whose commands ask;
 and in these runs what only a session with the model on its surface shows: the
-form and the place by the line `bin/devloop-surface` prints before a handover,
+form and the place by the line `libexec/devloop-surface` prints before a handover,
 at every place that hands a command over, the merge among them; the word typed
 right after a command in form A in the terminal and no such word in the desktop
 app; the first of the two signs; what the run says where the command did not
 run to its end; the steps for the PATH as `shared/path-steps.md` has them for
 the surface and the system; the terminal the issue for a missing tool names;
 and whether Claude Code asks for permission where the run calls
-`bin/devloop-surface` before a handover outside auto mode.
+`libexec/devloop-surface` before a handover outside auto mode.
 
 The person provides the machines before the milestone ends: the runs under
 Linux, under Alpine and under Windows, with and without Git Bash, run in
@@ -271,13 +270,8 @@ left of (5), then (6), then (7).
 (5) The remaining questions of the installation; of its six parts the fourth,
 the fifth and the sixth are to build.
 
-Beside the six parts of (5), two orders towards cloud sessions come first. First
-devloop's programs move out of `bin/` into a directory of another name, since
-claude.ai refuses a plugin with a directory `bin/` at its top; the skills and
-the texts call each program by its full path under `${CLAUDE_PLUGIN_ROOT}`, the
-hooks and the programs by the path from their own directory, so nothing rests
-on that directory putting them on the search path. Then a measurement in a
-cloud session: whether devloop, added to the person's claude.ai account, loads
+Beside the six parts of (5), a measurement in a cloud session comes first:
+whether devloop, added to the person's claude.ai account, loads
 there with its hooks; whether the server that reviews the actions of auto mode
 in a cloud session, the vendor's page on permission modes under "Server-side
 classifier review", blocks an install without the rule; and, where it does,
@@ -286,12 +280,12 @@ whether a rule that the setup script of the cloud environment writes into
 on cloud environments under "Setup scripts". The rule stands only together with
 devloop's hooks, since its wording tells the classifier that a devloop hook
 checks each such install, `docs/rationale.md` under
-`bin/devloop-auto-mode-rule`.
+`libexec/devloop-auto-mode-rule`.
 
-Then the blocks on the install guard, on `bin/devloop-tool-state` and on the
+Then the blocks on the install guard, on `libexec/devloop-tool-state` and on the
 fact hook, the block on scoop among them, and with them the block on the
 folders `shared/backed-command.md` names under Windows, since the guard and
-`bin/devloop-tool-state` read the same folders, in several orders whose
+`libexec/devloop-tool-state` read the same folders, in several orders whose
 sequence the person lays down when they arise. The hook for the folders for
 browsers is built with these blocks and in no order before them, since it reads
 the same places of the guard and of the fact hook as they do and the reading
@@ -526,7 +520,7 @@ and those places are named by reading every line the search below returns, run
 when this is built, and by no list here, since a count and the word for what it
 counts can stand on two lines:
 
-    grep -rn -i -E '\bfive\b' README.md skills shared bin hooks scripts output-styles .github docs/skill-conventions.md docs/rationale.md docs/plan.md
+    grep -rn -i -E '\bfive\b' README.md skills shared libexec hooks scripts output-styles .github docs/skill-conventions.md docs/rationale.md docs/plan.md
 
 The pointer block `setup-project` writes into `CLAUDE.md` lists the five paths
 and counts nothing, so the search does not find it, and the sixth file moves

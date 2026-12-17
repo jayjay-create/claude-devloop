@@ -19,11 +19,11 @@ reason stops holding, because the reason is the point and not the verdict.
     ---
     name: <directory name, exactly>
     description: <menu entry: verb first, under ten words, no trigger conditions>
-    allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)
+    allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
     shell: bash
     ---
 
-The `allowed-tools` line is the grant that lets the program under `bin/` run
+The `allowed-tools` line is the grant that lets the program under `libexec/` run
 while the skill loads, without a prompt; every skill carries it, because every
 skill inserts text that way — see "Text shared between skills".
 
@@ -106,8 +106,8 @@ the first of two signs, the answered output or their word. Form B, typed in a
 terminal and not in Claude Code, holds for a command that asks something, and
 for every command in the panel of the extension for VS Code, under Windows
 and where the surface or the system is unknown; their word is the signal.
-One program reads the surface and the system, `bin/devloop-surface`, and no
-text and no hook derives the form itself: `bin/devloop-text` puts the
+One program reads the surface and the system, `libexec/devloop-surface`, and no
+text and no hook derives the form itself: `libexec/devloop-text` puts the
 program's line into the rule in `shared/skill-name.md` when a skill loads,
 the run runs the program once more before a handover, and a hook that hands
 a command over calls it on the path on which it hands over and names the
@@ -127,16 +127,21 @@ Text that has to stand in several skills in the same words stands once, in
 `shared/<name>.md`, and each skill that needs it carries one line where the
 text stood:
 
-    !`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text <name>`
+    !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text <name>`
 
 Claude Code runs that line before the model sees the skill and puts the
 program's output in its place, so the text is in the skill on every route the
 skill is loaded by — typed, through the Skill tool, from a subagent — and is
-never fetched by the model. `bin/devloop-text` is a POSIX sh program in this
+never fetched by the model. `libexec/devloop-text` is a POSIX sh program in this
 plugin: it takes one name made of lower-case letters, digits and hyphens,
 prints `shared/<name>.md` found relative to its own location, with the two
 replacements its head names, and exits 2 on any other name and on a missing
 file, which aborts the load out loud rather than leaving a rule out quietly.
+The programs of the plugin stand under `libexec/`, each called by its full
+path and none on a search path: not under `bin/`, since claude.ai and Cowork
+install no plugin with a directory `bin/` at its top, the vendor's page on
+plugin components under "Executables", and not under `scripts/`, which holds
+the programs devloop is developed with.
 The measurement this rests on is under "Environment constraints, measured".
 What is shared is what `ls shared/` lists. A rule is inserted into every
 skill in which its situation arises; what a skill says beyond the shared
@@ -147,7 +152,7 @@ skill, under the inserted line.
 closing language block, stay in the skill; the file holds what stood under
 them. It carries no frontmatter and no heading of its own and ends in exactly
 one newline. Where it names a program of the plugin it writes
-`${CLAUDE_PLUGIN_ROOT}/bin/<program>` as a skill would, and `bin/devloop-text`
+`${CLAUDE_PLUGIN_ROOT}/libexec/<program>` as a skill would, and `libexec/devloop-text`
 replaces the variable in what it prints, so that the path reaches the model.
 
 **Adding one.** Write the file. Put the insert line on a line of its own, at
@@ -522,7 +527,7 @@ like a success on the user's own machine, where `command -v` found an older
 copy on `PATH`.
 
 **Whether a tool stands on this machine is read by one program,
-`bin/devloop-tool-state`**, and a run says of a tool only what it printed:
+`libexec/devloop-tool-state`**, and a run says of a tool only what it printed:
 two plannings said nothing of a tool that was missing, and one wrote that a
 tool was installed without having read the machine. Two questions, two
 places, and the program keeps them apart. Whether a tool stands there for
@@ -556,7 +561,7 @@ prints into a session — what carries is what the run does differently for it a
 that moment, with nothing else in front of it: the guard fires on any Bash
 call, with no skill loaded none of `shared/` or `skills/` is there, so the
 message carries every duty itself, or names by its full path the program that
-prints it, as the install guard's does with `bin/devloop-text path-steps` for
+prints it, as the install guard's does with `libexec/devloop-text path-steps` for
 the steps that put a folder on the search path, and none of the reasons behind
 them. Where a
 person reads it — a question, an offer, a handover, a close, an issue or a pull
@@ -809,8 +814,8 @@ file could not tell the two apart. So it is a rule on the run, said as a rule
 where it stands, which **A limit the limited party maintains is not a limit**
 below asks of it. The skills read the record with `git show` off the main
 branch as last fetched, and the guard on the mark through
-`bin/devloop-install-record --dependency`, by way of
-`bin/devloop-start-conditions`; no line at the session start is built for it.
+`libexec/devloop-install-record --dependency`, by way of
+`libexec/devloop-start-conditions`; no line at the session start is built for it.
 What a run does under a no, tool by tool, `setup-checks` step 3 says.
 
 **Runtimes are not a kind the permission may cover.** A yes to runtimes could
@@ -883,7 +888,7 @@ empty `HOME`: the eight help commands exit 0 each, and nothing new lies under
 `HOME` or in the project afterwards, npm's own `.npm` aside. What stays the
 person's under every answer, beside `sudo`, every other program that runs the
 command as an administrator or as another user, as the head of
-`bin/devloop-command-reader` lists them, and the script piped from the network,
+`libexec/devloop-command-reader` lists them, and the script piped from the network,
 and is checked after those and before the places: a branded browser — `chrome`,
 `msedge` and their six further channels — which Playwright installs at the
 system's own location over the browser already there, the vendor's own warning;
@@ -943,7 +948,7 @@ checks are green: `stock-take`, for which `.github/workflows/stock-take.yml`
 runs `scripts/devloop-stock-take` and its self-test on the merged state, and
 `hooks on every system (ubuntu-latest)`, `(macos-latest)`, `(windows-latest)`
 and `(alpine)`, the second job of the same workflow, which runs every self-test
-under `bin/` and every hook once on each system; the branch protection on main
+under `libexec/` and every hook once on each system; the branch protection on main
 requires them, for admins too, so `gh pr merge` is refused while one is pending
 or red. What each step of that job feeds, and where it is red, the step's name
 in the workflow says.
@@ -1024,7 +1029,7 @@ all". Three rules follow.
    is the widest of the three and the only one not confined to a claim about
    the platform:** it holds for any change to a rule or a command in this set.
    The search runs over `skills/`, `hooks/`, `docs/`, `README.md`, `shared/`,
-   `bin/` and `scripts/` — everything here that states a rule or carries a
+   `libexec/` and `scripts/` — everything here that states a rule or carries a
    command, the text inserted into skills, the program that inserts it and the
    tool that expands it included. What a command printed is taken from its
    output in the same session, never from memory: four notes of findings once
@@ -1162,7 +1167,7 @@ on since when something holds or how it stood before, no reference to devloop's
 own documents — `docs/plan.md`, `docs/roadmap.md` and its archives
 `docs/roadmap-archive-<n>.md`, this file, `docs/stock-take.tsv`,
 `docs/rationale.md`, `docs/defects.md` — no file of devloop named as a
-mechanism, under `bin/`, `scripts/`, `shared/`, `hooks/`, `skills/`, `.github/`
+mechanism, under `libexec/`, `scripts/`, `shared/`, `hooks/`, `skills/`, `.github/`
 or `.claude-plugin/`, no history of its tests and no section on the work on
 devloop; what a user needs is said by what it does.
 `skills/record-lessons/SKILL.md` says the same under its table of where a
@@ -1214,7 +1219,8 @@ further reference and no sentence on an earlier wording, and what several points
 explain stands at length at one of them, which the others name. The measurement
 of a case — what a program outside devloop, Claude Code or a platform did, with
 the day, what ran and what came out, or a place read at a vendor with the day it
-was read — stands in this file under "Environment constraints, measured" and not
+was read, a file of devloop named by the path it had then — stands in this file
+under "Environment constraints, measured" and not
 in the point; what devloop's own code, a hook or a run of devloop did is a case
 of its point and no measurement. The
 frontmatter of a skill sets the skill up and is no rule of its text, as the
@@ -1229,9 +1235,9 @@ History written without a date — "until then", an entry named by its subject, 
 run described — it does not see; that half is held by reading, under the third
 rule of "A field is not an answer to a question it was not asked" for every
 change. The comments of the hooks under `hooks/` and of every program under
-`bin/` and `scripts/`, each program with its head, its docstrings where it is
+`libexec/` and `scripts/`, each program with its head, its docstrings where it is
 written in Python and the names of the cases of its self-test, the awk program
-of `bin/devloop-command-reader` included, and the comments of the workflow
+of `libexec/devloop-command-reader` included, and the comments of the workflow
 under `.github/`, carry no date
 and no history either: a comment says what the code does and why, names an
 approved wording by the place where `docs/rationale.md` holds it, and names a
@@ -1241,7 +1247,7 @@ belongs to what the code does is no history and stays, such as the day in
 `hooks/pre-tool-use-identity-guard.sh` that decides whether the run adds the
 note for an old account. The approved wording of a text a hook has the run give
 a user stands in `docs/rationale.md` under the hook's file, and that of a text a
-program under `bin/` gives a user itself under the program's file. The check
+program under `libexec/` gives a user itself under the program's file. The check
 `comment-dates` of `scripts/devloop-handover-checks` holds the dates in these
 comments, a date that belongs to what the code does standing in its list;
 history written without a date, the names of the cases of a self-test, every
@@ -1322,7 +1328,7 @@ keeps its title wherever it stands and however its text changes, since runs
 and other places name it by the title, and a block whose `Found` is the head
 of an entry keeps it. `Trigger`, `Bench` and `Cost` name how the defect could
 be walked. A run stands on a block only where the block's `Fix` lies in the
-code, under `hooks/`, `bin/`, `scripts/` or `.github/`, and leaves
+code, under `hooks/`, `libexec/`, `scripts/` or `.github/`, and leaves
 `docs/stock-take.tsv` with its block; the tool rejects a run on a block whose
 `Fix` lies anywhere else. A block with its `Fix` in a text under `skills/`,
 `shared/` or `output-styles/` counts as walked when a run that counts stands on
@@ -1366,7 +1372,8 @@ A new block is written by these rules:
    no number of a record, no version of devloop, no pull request and no entry,
    and it does not say what is built. The values that make the defect stay,
    the versions of other programs and a place given by line numbers at a
-   commit among them. A place without a commit the `Wrong` names by its text:
+   commit among them, with the path the file had at that commit. A place
+   without a commit the `Wrong` names by its text:
    a heading, a step, the opening of a paragraph, in a program a string that
    stands there once. It names the file of the place, or the skill in whose
    `SKILL.md` the place lies. How well the case is established stands in the
@@ -1614,7 +1621,7 @@ second one beside the first, which by that reading runs on in the background
 with it. Where a skill bounds a command — the fetch in
 `shared/fetch-three-times.md`, thirty seconds an attempt, and the wait on the
 checks in `build-work` step 6, 100 seconds a call — the command runs under
-`bin/devloop-bounded`, which ends it after a fixed number of seconds, with
+`libexec/devloop-bounded`, which ends it after a fixed number of seconds, with
 everything it started, and says so in one line with exit 124, as GNU `timeout`
 would, and `timeout` is not on a stock macOS; the bound is chosen so that the
 whole call stays under the 120 seconds, the program being back at most two
@@ -1730,7 +1737,7 @@ together from `head`, `printf` and `tail`, and awk prints two numbers and no
 byte of a line. A place added later is
 held to the rule by that step only where the step is given a case for it, and a
 step of the job `stock-take`, the check `main` requires, finds a place without
-one: every line under `hooks/`, `bin/`, `skills/` and `shared/` that reads a
+one: every line under `hooks/`, `libexec/`, `skills/` and `shared/` that reads a
 blob of git, or reads with a command of the search, a redirection or an open()
 of Python a path of the project written on the line or held by a variable of
 the same file set from such a path, a blob or the project's root, is red unless
@@ -1750,8 +1757,8 @@ under `CARGO_HOME` among them.
 
 **A hook reads its input through one program, and the command as the shell runs
 it.** Every hook under `hooks/` that reads its input reads it through
-`bin/devloop-command-reader`, with the one line
-`INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1`, `HERE` the hook's
+`libexec/devloop-command-reader`, with the one line
+`INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1`, `HERE` the hook's
 own directory resolved before any change of directory; `hooks/stop-checks.sh`
 discards its input and reads nothing of it. The program decodes the JSON and
 takes the command apart as the shell runs it, one line per simple command, and
@@ -1769,12 +1776,12 @@ so that `git commit -m "CI runs npx playwright install"` and `echo "brew
 install x"` are read as what they are. What the program takes apart, the
 wrappers it reads over by their eleven kinds, what it does not take apart with
 the reason for each, and how it reads a doubt stand in the head of
-`bin/devloop-command-reader` and are kept there alone. A program joins the
+`libexec/devloop-command-reader` and are kept there alone. A program joins the
 wrappers by a reading of its vendor's source, fetched raw — the man page's
 source, the option parser or the README at the newest release, the manual on
 this machine for a program that comes with the system — with the release or
 commit named and the sentence the reading rests on quoted, in the head of
-`bin/devloop-command-reader`; a reading made from a summary and not from the
+`libexec/devloop-command-reader`; a reading made from a summary and not from the
 source is no reading. What stands on no list goes through, and so does what the
 program cannot take apart, a quote not closed say, since the shell runs nothing
 of such a command either: the rule on doubt below. A step of
@@ -1788,7 +1795,7 @@ program's self-test green, on every pull request; the job `hooks on every
 system` runs that self-test and every hook on macOS, on Linux, under Alpine with
 busybox awk and on Windows with Git Bash.
 The readings taken in so far do not all stand where this point has a reading
-stand, in the head of `bin/devloop-command-reader`: the head carries one,
+stand, in the head of `libexec/devloop-command-reader`: the head carries one,
 hyperfine at v2.0.0, and further ones stand with their release in comments of
 the reader's awk program.
 Where the readings stand, the roadmap entry "The command reader: every hook
@@ -1908,12 +1915,12 @@ The guard reads the record off the default branch as last fetched,
 cannot change it in the turn that installs, and a change to it counts once it
 has landed there and been fetched; the default branch is resolved exactly as
 `hooks/pre-tool-use-branch-guard.sh` resolves it, and a check under "Before a
-handover, run these" holds the four copies together, `bin/devloop-setup-state`
-and `bin/devloop-start-conditions` among them, since two guards that disagree
+handover, run these" holds the four copies together, `libexec/devloop-setup-state`
+and `libexec/devloop-start-conditions` among them, since two guards that disagree
 about which branch is the main one are worse than one. It reads the record only
 after the command has been found to reach outside the repository, because
 `hooks/hooks.json` runs it on every Bash call. One program does the reading,
-`bin/devloop-install-record`, and `hooks/session-start.sh` prints the record
+`libexec/devloop-install-record`, and `hooks/session-start.sh` prints the record
 through the same program, so the two cannot disagree. That line
 reaches the run as context at the start of every session, and not the person,
 as "A hook cannot force wording" below says; the run has the answer before the
@@ -1924,8 +1931,8 @@ which `README.md` says to the person.
 The guard on the mark reads the same record through the same program when the
 mark of a run with nobody there is written in auto mode, and with it the record
 on check tools in the dependency file and start conditions 1, 2 and 5, through
-one call of `bin/devloop-start-conditions`, and before them the record of the
-mode, through `bin/devloop-install-record --unattended`: the hook blocks the
+one call of `libexec/devloop-start-conditions`, and before them the record of the
+mode, through `libexec/devloop-install-record --unattended`: the hook blocks the
 write exactly where `shared/mode-set-up.md` refuses, and nowhere else. Its
 block carries the line of the record of the mode first, where that does not say
 yes, and the program's lines of the conditions that fail. What each reading
@@ -1969,7 +1976,7 @@ brew install` where it runs, a block, since there is no doubt. Every doubt of
 the command reader lets through, each named with its reading in the fourth
 addendum of the roadmap entry "The command reader: every hook reads its input
 through one program…", `rr` without a subcommand word and the name `ts` in the
-head of `bin/devloop-command-reader` as well; where the system the reader runs
+head of `libexec/devloop-command-reader` as well; where the system the reader runs
 on decides which
 program is meant, the system decides and no doubt remains. A text typed into a
 terminal that ends a line is no doubt: in the ordinary case a shell receives
@@ -2062,7 +2069,7 @@ before the command, behind `env` as well, with `export` earlier in the same
 string, or on a line that is `PATH=` alone, which is a block; what is to be
 read beyond those forms the block of milestone 12 in `docs/defects.md` on PATH
 set in other forms says; the interpreter of a `python -m pip` goes by the same
-rule, and `bin/devloop-tool-state` asks an installer by it. The same file under
+rule, and `libexec/devloop-tool-state` asks an installer by it. The same file under
 another path does not answer the same, measured on 26 November 2026 on macOS
 with Homebrew 7.0.15 and Python 3.14.7, the roadmap entry "The guard reads a
 folder of Windows and asks only the installer on PATH": through a symbolic link
@@ -2192,7 +2199,7 @@ asked about at the next start with `--auto`.** The guard stands in
 `hooks/hooks.json` under `PermissionDenied` for `Bash` as well, the event
 Claude Code fires when auto mode denies a tool call, and reads the command
 there with its one reading and no copy of it; a refusal that counts it records
-through `bin/devloop-auto-mode-question record`, which owns the record. Which
+through `libexec/devloop-auto-mode-question record`, which owns the record. Which
 refusal counts, where the record stands and how the question is decided, the
 head of that program says. The guard is silent at every other command, outside
 a devloop project and at a denial without a verdict, and asks for no retry; the
@@ -2231,7 +2238,7 @@ matched rule in square brackets in most sessions.
 
 **The ways of the rule, the routes of the guard and the ways it records are one
 set, held by a self-test.** A way is added in all three places or in none: the
-self-test of `bin/devloop-auto-mode-rule` holds the ways in the wording of the
+self-test of `libexec/devloop-auto-mode-rule` holds the ways in the wording of the
 rule, the routes and browser installers in the source of the guard and the ways
 the guard records a refusal by equal, and is red where a way of one is missing
 in another; what the three sets are, and what the other forms the guard reads
@@ -2244,11 +2251,11 @@ project, and that succeeded, `hooks/post-tool-use-install-fact.sh`, on
 `PostToolUse` with the matcher `Bash`, writes one line per install into
 `docs/agents/environment.md` on the branch, under the heading `## Installed
 outside the project`. The guard is the one reader: at its pass under a yes it
-hands the facts it read to `bin/devloop-install-note`, keyed by the session and
+hands the facts it read to `libexec/devloop-install-note`, keyed by the session and
 the tool call, and the hook takes them back through the same program and writes
 the line through it, so that the hook reads no command and resolves no place
 and two readings cannot drift; the facts, the form of the line and where it
-goes, the head of that program says, and `bin/devloop-command-reader` prints
+goes, the head of that program says, and `libexec/devloop-command-reader` prints
 `tool_use_id` and `interrupted` for it. `PostToolUse` fires only after a call
 that succeeded, measured on 21 October 2026 under Claude Code 2.1.305: a
 command that exits other than 0 reaches `PostToolUseFailure`, where the hook is
@@ -2299,13 +2306,13 @@ run stands as the writer of the line, and not the hook. An install the person
 makes by their own
 hand, after the question `setup-checks` step 3 puts under a no or on a build's
 handover, the hook does not see: that line the run writes itself through
-`bin/devloop-install-note put`, `setup-checks` step 4 for a check class and
+`libexec/devloop-install-note put`, `setup-checks` step 4 for a check class and
 `build-work` step 3 point 8 for a command the person typed on the build's
 handover, with the install command alone, without the change into the project's
 directory the handover put before it.
 
 The two hooks that run the check chain, `hooks/stop-checks.sh` and
-`hooks/post-tool-use-checks.sh`, read a red through `bin/devloop-missing-tool`:
+`hooks/post-tool-use-checks.sh`, read a red through `libexec/devloop-missing-tool`:
 where the output says that a tool of the chain was not found, the message says
 that the check did not run and found nothing, which tool is missing, and that
 what closes it — the directory on the PATH the runner uses, or the target
@@ -2315,7 +2322,7 @@ measurement behind them the point "Where a tool of a recipe is missing" below.
 
 **The setup state is read off the default branch, and the working tree decides
 one thing beside it.** One program answers every place that asks whether a
-project is set up, `bin/devloop-setup-state`, off
+project is set up, `libexec/devloop-setup-state`, off
 `refs/remotes/origin/<default>` and never off the tree, since the directory
 `docs/agents/` in the tree is what the setup writes before it lands; what it
 prints, which places read with `--fetch` and why the session start reads
@@ -2508,10 +2515,10 @@ The guard blocks `gh pr merge` in every form. The one permitted path is the
 mutation that can only arm, `enablePullRequestAutoMerge` with
 `mergeMethod:SQUASH`, run by the program that reads the pull request's state
 and arms it in one call, so that nothing lies between the reading and the
-arming; `bin/devloop-arm` says in its head how it reads and what each of its
+arming; `libexec/devloop-arm` says in its head how it reads and what each of its
 last lines means:
 
-    ${CLAUDE_PLUGIN_ROOT}/bin/devloop-arm <number>
+    ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-arm <number>
 
 **The id is fetched first and passed with `-f`**, by the program. Measured on
 13 September 2026 in `devloop-test-o`: the one-line form, with the
@@ -2547,7 +2554,7 @@ into the window where the required check has not started yet, and is refused
 there in a repository that does have a gate. The window opens seconds after the
 push and closes again as soon as the required check is green, so the only
 useful reading of `mergeStateStatus` is the one taken immediately before the
-mutation, and `bin/devloop-arm` takes it in the same pass as the mutation, once
+mutation, and `libexec/devloop-arm` takes it in the same pass as the mutation, once
 a second.
 
 **A mergeable reading inside that window is not a pull request past its gate,
@@ -2568,7 +2575,7 @@ name, and `parameters.required_status_checks[].context` in a ruleset. A
 required name with no entry, an entry whose `status` is not `COMPLETED` — the
 six are `REQUESTED`, `QUEUED`, `IN_PROGRESS`, `COMPLETED`, `WAITING`, `PENDING`
 — or a status context still `PENDING` or `EXPECTED`, means the check has not
-started. That is not a refusal but a wait: `bin/devloop-arm` reads again, once
+started. That is not a refusal but a wait: `libexec/devloop-arm` reads again, once
 a second and bounded as its head says, against a measured window of five
 seconds, and a bound that runs out is reported as a gate whose check never
 registered rather than as a gate already passed. The three refusal cases stay
@@ -2607,7 +2614,7 @@ so a read that came back with nothing is outside it altogether — not `UNKNOWN`
 which is an answer GitHub gave about a computation it had not finished, and not
 the unplaceable value above, where the pull request was read and only the name
 was unknown. Every pull request carries a `mergeStateStatus`; nothing coming
-back is a fact about the query. `bin/devloop-arm` reads it once more and, where
+back is a fact about the query. `libexec/devloop-arm` reads it once more and, where
 that is empty too, does not arm at all: the rule is to read the state
 immediately before the mutation, and there is no state to have read. The case,
 a run of 31 August 2026: a command the runtime's permission check had refused
@@ -2644,7 +2651,7 @@ classifier cannot be observed at all, because the guard fires first. Where it
 can be observed is the arming, which the guard passes: on 25 August 2026 the
 classifier did not refuse the arming mutation and it ran — with an explicit
 confirmation by the user immediately before it, so what happens without that
-confirmation is not decided — and whether it lets the call of `bin/devloop-arm`
+confirmation is not decided — and whether it lets the call of `libexec/devloop-arm`
 through with nobody there is not measured. The platform merges, not the agent.
 
 **A protected branch is only a gate for accounts that cannot bypass it.** With
@@ -2697,7 +2704,7 @@ where the classifier answers in a person's place, and a permission prompt that
 comes anyway is answered no by `hooks/permission-request-unattended.sh` while
 the mark stands, the no going as every refusal goes, an issue against the task
 and the next task taken. Start condition 4 of the mode reads the mode alone,
-through `bin/devloop-permission-mode` and the statement
+through `libexec/devloop-permission-mode` and the statement
 `hooks/pre-tool-use-mark-guard.sh` puts beside its result off the field
 `permission_mode` of its input, the one place the mode stands; allow rules are
 not read, and `dontAsk` and `bypassPermissions` do not count. The install class
@@ -2715,7 +2722,7 @@ condition the unattended mode starts on, the sixth, and a yes on check tools in
 the dependency file the seventh: `build-work` numbers them under "Unattended
 mode", and a run that would stop at the first tool it may not install, or leave
 off a check the work made necessary, does not start. How the conditions are
-read, and by whom, the head of `bin/devloop-start-conditions` says.
+read, and by whom, the head of `libexec/devloop-start-conditions` says.
 
 **The `checks.md` parsers are shell scripts.** Backticks and apostrophes in a
 table cell used to break them. Backticks are stripped, in both parsers, in every
@@ -2733,7 +2740,7 @@ is a run that rewrote a reason and took away with it what the reading after a
 merge looked for.
 
 **A third reader holds that column to its forms, and it is strict where the two
-parsers are lenient.** `bin/devloop-check-table` names every status cell that
+parsers are lenient.** `libexec/devloop-check-table` names every status cell that
 carries none of the four, as its head says, and two hooks call it.
 `hooks/post-tool-use-table-guard.sh` reports, with exit 2, once the editing
 tool has written the table, and cannot refuse: read off
@@ -2912,7 +2919,7 @@ September 2026, has the line read
 `[shell command execution disabled by policy]` in place of the output; that is
 read and not measured. This is a second grant beside the tool classes
 pre-approved per project, above: it is written in the skill, per skill, and it
-held in manual mode without a prompt. The program is `bin/devloop-text`, under
+held in manual mode without a prompt. The program is `libexec/devloop-text`, under
 "Text shared between skills". With `shell: bash` in a skill's frontmatter the
 insert lines run through bash and through nothing else: on a system without
 bash the load fails before any command runs, with the vendor's message that
@@ -3050,7 +3057,7 @@ entry "Tool state read by one program, the planning saying only what it read."
 in its addendum of that day: in an empty directory without `node_modules` and
 with a global Playwright on the search path, `npx --no-install` fell back to
 the package outside the project, and the dry run named the version of that
-package, WebKit 26.6 (playwright webkit v2359). So `bin/devloop-tool-state`
+package, WebKit 26.6 (playwright webkit v2359). So `libexec/devloop-tool-state`
 runs the project's own `node_modules/.bin/playwright install --dry-run` and
 never `npx`, and where that command is absent its line says not read.
 
@@ -3348,7 +3355,7 @@ on 9 October 2026 under "Configuration directories", says "To keep the
 home-directory files somewhere else, set `CLAUDE_CONFIG_DIR`; Claude Code then
 stores your settings, session history, and plugins there instead", the roadmap
 entry "Step 8 of `setup-checks`: a reading before the question, the question
-field by field…": so `bin/devloop-auto-mode-rule` reads and writes
+field by field…": so `libexec/devloop-auto-mode-rule` reads and writes
 `settings.json` under `CLAUDE_CONFIG_DIR` where that is set and under
 `~/.claude` otherwise.
 
@@ -3380,7 +3387,7 @@ prefix -g` wrote `.npm/_logs/<time>-debug-0.log` under both, and with
 `npm_config_logs_max=0` nothing but the empty `.npm` directory under the fresh
 home. Neither entry names the version of npm. So
 `hooks/pre-tool-use-install-guard.sh` asks `npm prefix -g` with
-`npm_config_logs_max=0` and `bin/devloop-tool-state` exports it: a program that
+`npm_config_logs_max=0` and `libexec/devloop-tool-state` exports it: a program that
 only reads writes nothing outside the project.
 
 **git reads the identity of a commit off six keys, in any mixture of upper and
@@ -3473,7 +3480,7 @@ program holds the message "hook process did not exit after SIGTERM and then
 SIGKILL" and the kill of a negative number followed by SIGKILL after 5000 ms.
 That SIGKILL reaches the hook's group alone: a command that stands in a group of
 its own under the hook and ignores SIGTERM stands on after it. So
-`bin/devloop-bounded`, which starts its command in a process group of its own,
+`libexec/devloop-bounded`, which starts its command in a process group of its own,
 ends that group itself where it is ended, by SIGTERM and, through a helper, what
 of the group stands after that by SIGKILL, and exits once the command is reaped.
 
@@ -3497,7 +3504,7 @@ Mac and in `alpine:3.22`, bash 3.2 and the ash of busybox each exec'ing into the
 one command of `-c`. Under Windows git hands a child its three standard handles
 and no other, `compat/mingw.c` lines 2234 to 2292 and 2355 to 2373, and in the
 call with `-G` these are three handles of NUL, `run-command.c` lines 917 to 932.
-So the self-tests of `bin/devloop-bounded` and `bin/devloop-setup-state` fetch
+So the self-tests of `libexec/devloop-bounded` and `libexec/devloop-setup-state` fetch
 over two transports that take no argument and print nothing: on every system one
 process under git, under `GIT_SSH_VARIANT=simple`, so that git starts it once,
 for the fetch itself; and on macOS, Linux and Alpine a shell that waits for its
@@ -3517,7 +3524,7 @@ git-for-windows/msys2-runtime at 5a1665c8, kill to a group passing over every
 process that has exited. So Linux alone counts a process that has ended. Where
 nobody reaps, such a process stays: after the runs fifteen zombies stood in the
 container kept by `tail -f /dev/null` and none in the one started with `docker
-run --init`. So the look of `bin/devloop-bounded` at a process group reads
+run --init`. So the look of `libexec/devloop-bounded` at a process group reads
 `/proc/<number>/stat` under Linux, where `/proc/self/stat` names the shell by
 the number bash knows it by, and the group stands where a process of it is in no
 state Z or X, or is a zombie with more than one entry under `task`; on macOS and
@@ -3547,7 +3554,7 @@ that the call that loses the race fails though the group is made. Not read:
 3062 of xnu-12377.121.6, the nearest published source, give a process that calls
 for itself EPERM only where it leads a session, and the kernel of that Mac is
 not published. So at each of its two starts under job control
-`bin/devloop-bounded` points the shell's stderr to `/dev/null` while it forks,
+`libexec/devloop-bounded` points the shell's stderr to `/dev/null` while it forks,
 so that what bash writes there itself reaches nobody, and the command has its
 caller's stderr back before it starts.
 
@@ -3589,7 +3596,7 @@ is not dumpable listed and read under all four. Which mount decides: the last
 line of the table that mounts a file system of type proc on `/proc`, the mount
 that lies on top, measured with a second proc mounted over the first, each way
 round, the table listing the later mount last and the shell seeing by it. So the
-look of `bin/devloop-bounded` reads `/proc/self/mounts` once for a bound, and
+look of `libexec/devloop-bounded` reads `/proc/self/mounts` once for a bound, and
 where that line carries `hidepid=` among its options, where the table holds no
 such line or where it cannot be read, the look goes by what kill said, the side
 on which no process loses its second.
@@ -3616,7 +3623,7 @@ seconds later. And with `gh` answering and the query under
 after 1.270 and 1.008 seconds with the same message, the bound of the tool state
 program with its watchdog and both sleeps found at the return and three seconds
 later, and none of them 64 seconds later, that bound having fired. So the two
-programs run each command under `bin/devloop-bounded`, which ends a command
+programs run each command under `libexec/devloop-bounded`, which ends a command
 that has not ended at its limit with its process group, and the output of a
 command goes to two files and through no pipe, its input empty, so that the
 call is back with the bound on every system, whatever a process that outlived
@@ -3641,7 +3648,7 @@ directory`; `cd /nowhere && ls`, `/bin/sh: line 0: cd: /nowhere: No such file
 or directory`; `make -f missing.mk`, `make: missing.mk: No such file or
 directory` with `No rule to make target`. The shells alone: `/bin/sh -c
 govulnchk-nothere` exits 127 with `command not found`, `/bin/dash` with `not
-found`. So `bin/devloop-missing-tool` reads two shapes: a shell naming the word
+found`. So `libexec/devloop-missing-tool` reads two shapes: a shell naming the word
 it could not run, with 127 in the output or as the runner's exit, and make
 naming the word itself, which GNU Make 3.81 ends with `Error 1`, unless `No
 rule to make target` stands beside it.
@@ -3670,7 +3677,7 @@ into `sdk-cli` on the condition on which it sets `sdk-cli` and not `cli` where
 no value stands; and without a value sets `mcp` where its arguments carry `mcp
 serve` and `claude-code-github-action` under `CLAUDE_CODE_ACTION`, before it
 sets `sdk-cli` or `cli`; `claude-vscode` and `claude-desktop` stay as the
-environment has them. So `bin/devloop-surface` reads the surface off that
+environment has them. So `libexec/devloop-surface` reads the surface off that
 variable, and `TERM_PROGRAM` for `cli` alone, the graphical panel carrying
 `TERM_PROGRAM=vscode` as well.
 
@@ -3747,7 +3754,7 @@ group, its self-tests run under Windows too", of 10 November 2026: the step
 "what the checkout holds" prints `GNU bash, version 5.3.15(2)-release
 (x86_64-pc-cygwin)`, `git version 2.56.0.windows.4` and `pgrep: not on PATH`.
 A loop over the children `pgrep -P` names is empty there, and a `kill` of the
-command ends the command alone. So `bin/devloop-bounded` ends the command's
+command ends the command alone. So `libexec/devloop-bounded` ends the command's
 process group and asks no `pgrep`, and the step "what the checkout holds" of
 the job hooks on every system prints on each system whether `pgrep` is on
 `PATH`.
@@ -3823,7 +3830,7 @@ wording. That question has exactly one moment where it can be answered: before
 the first edit, while the working tree is still the main branch.
 
     P=~/.claude/plugins/cache/jayjay-create/devloop/$(python3 -c "import json,pathlib;print(json.load(open(pathlib.Path.home()/'.claude/plugins/installed_plugins.json'))['plugins']['devloop@jayjay-create'][0]['version'])")
-    for d in skills hooks shared bin scripts output-styles; do diff -r "$P/$d" "$d"; done
+    for d in skills hooks shared libexec scripts output-styles; do diff -r "$P/$d" "$d"; done
 
 Silence means the installed copy, the version `installed_plugins.json` names,
 is what you are about to change, in all six directories. It does not mean that
@@ -3918,7 +3925,7 @@ of its own, outside the heading "Before a handover, run these".
 
 A branch of an order gets its audit before the push, as the last part of the
 order, in a session of Claude Code that did not build it, where the branch
-changes behaviour, a line of code under `hooks/`, `bin/`, `scripts/` or
+changes behaviour, a line of code under `hooks/`, `libexec/`, `scripts/` or
 `.github/` that is no comment or a text the model loads under `skills/`,
 `shared/` or `output-styles/`, or where it rewrites blocks of
 `docs/defects.md` or paragraphs of `docs/plan.md` in numbers, each weighed
@@ -3929,7 +3936,7 @@ wrong. What it finds in a document it mends in one commit that changes nothing
 but `docs/`, so that the runs recorded on the branch count. Where the branch
 adds no run to `docs/stock-take.tsv`, no run of the branch stands before that
 commit, and the same commit mends a comment line of a program under `hooks/`,
-`bin/`, `scripts/` or `.github/` as well, so long as every file it changes,
+`libexec/`, `scripts/` or `.github/` as well, so long as every file it changes,
 read without its comment lines, stands as before the commit. At any other
 error in the code it stops and reports. A branch that changes comments and a
 few places under `docs/` alone, its code shown unchanged by a comparison
@@ -4014,7 +4021,7 @@ comes from. The lines read so and found right are those of
 
 Every insert line has exactly the form the frontmatter grants, and names a file
 that exists: `insert-lines`. A line in a skill that starts with the insert
-marker or names `bin/devloop-text` and is neither an insert line nor the grant
+marker or names `libexec/devloop-text` and is neither an insert line nor the grant
 would run at load without being meant to, or abort the load.
 
 Every skill that inserts anything carries the grant that lets the program run
@@ -4039,7 +4046,7 @@ runs `scripts/devloop-expand` over every skill. The expanded file is also how a
 change to a skill is read at all, because the file on disk is not the text a
 run gets.
 
-The program under `bin/` and the tools under `scripts/` are executable, in the
+The program under `libexec/` and the tools under `scripts/` are executable, in the
 working tree and in what git records, and git tracks every file there:
 `executable`. A program that cannot start aborts every load that names it.
 
@@ -4049,8 +4056,8 @@ carries a copy, without the indentation the skills give it. The same holds for
 the copy in this file, under "Arming auto-merge is allowed; merging is not",
 indented as in the shared file: `arming-conventions`.
 
-The default branch is resolved in `bin/devloop-install-record`, in
-`bin/devloop-setup-state` and in `bin/devloop-start-conditions` exactly as
+The default branch is resolved in `libexec/devloop-install-record`, in
+`libexec/devloop-setup-state` and in `libexec/devloop-start-conditions` exactly as
 `hooks/pre-tool-use-branch-guard.sh` resolves it, from `origin/HEAD` and then
 `main` or `master`: `default-branch`. Two guards that disagree about which
 branch is the main one are worse than one: the install guard reads its record
@@ -4208,7 +4215,7 @@ line read so and found sound stands in
 What it prints today that file holds; where it prints nothing, the phrasings
 stay, so that a second statement of the finish in those words still prints.
 
-No comment under `hooks/`, `bin/`, `scripts/` and `.github/` carries a date but
+No comment under `hooks/`, `libexec/`, `scripts/` and `.github/` carries a date but
 one that belongs to what the code does: `comment-dates`. A comment is read by
 whoever changes the code under it, and a date in it is the mark of history,
 which a comment does not carry, "The texts devloop loads carry no date and no
@@ -4227,5 +4234,5 @@ the program reads it wrong, the line goes into the list with that reason. What
 the check does not see is held by reading: history written without a date, the
 names of the cases of a self-test, every other string of a program in Python,
 a program in another language among them, and a comment behind code in the
-body of a heredoc, the awk program of `bin/devloop-command-reader` among
+body of a heredoc, the awk program of `libexec/devloop-command-reader` among
 those; the head of the program names all of it.

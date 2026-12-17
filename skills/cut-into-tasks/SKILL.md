@@ -1,7 +1,7 @@
 ---
 name: cut-into-tasks
 description: Cut a spec into single tasks
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
 shell: bash
 ---
 
@@ -16,9 +16,9 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text language-opening`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
 
 Input is a published spec. Output is one issue per task, in an order that can be
 queried. No code is written here.
@@ -26,25 +26,25 @@ queried. No code is written here.
 Read `docs/agents/issue-tracker.md` first — it holds the exact commands for
 creating, attaching and ordering issues in this project.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text project-language`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text body-through-file`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text missing-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text seam-and-condition`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text seam-and-condition`
 
 ## When a command does not answer
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text command-does-not-answer`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## How to ask
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text how-to-ask`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
 
 ## With nobody there
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
 This stage asks nothing that the test above lets through: the split follows from
 the spec and from the rules below, and "Before you create anything" says so. So
@@ -151,7 +151,7 @@ above names, with the split, and not before it: with them there the one after
 the first task is built, alone on `plan` the halt below, alone on `build` the
 tracker.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text refer-by-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
 
 Then what happens depends on how this piece of work was told to run, and the mark
 says which.
@@ -168,7 +168,7 @@ says which.
 - **Alone, `plan`**: this is the halt before the first build, and the run ends
   here. Say what is in the tracker to read: the spec by its title, how many
   tasks, which one is ready first and what it unblocks. Where the spec names
-  a tool outside the project whose line, printed by `bin/devloop-tool-state`,
+  a tool outside the project whose line, printed by `libexec/devloop-tool-state`,
   says not found or not read, say that the work needs it and, where the
   line says not found, that it is missing on this machine, or, where it
   says not read, that whether it stands cannot be read now and why, the
@@ -186,8 +186,8 @@ says which.
   cleared at, and nothing was set aside at a fetch on the way here, since the
   cut fetches nothing:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark-deletion`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
 
 ---
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text closing`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

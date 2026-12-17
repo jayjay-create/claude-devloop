@@ -6,7 +6,7 @@ PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 cd "$PROJECT_DIR" 2>/dev/null || exit 0
 [ -d "docs/agents" ] || exit 0
 
-# The input is read through bin/devloop-command-reader, which decodes the
+# The input is read through libexec/devloop-command-reader, which decodes the
 # JSON and takes the command apart as the shell runs it; every hook reads it
 # so, and a check in .github/workflows/stock-take.yml holds them to that.
 # hooks.json starts this on every Bash call, with no if field, since the
@@ -22,7 +22,7 @@ cd "$PROJECT_DIR" 2>/dev/null || exit 0
 # that take a value of their own, any other --option, and -p and -P - then
 # commit. git commit inside a quoted text is a word of its command and no
 # command.
-INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
+INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
 TOOL=$(printf '%s\n' "$INPUT" | sed -n 's/^tool: //p' | head -1)
 [ "$TOOL" = "Bash" ] || exit 0
 
@@ -58,7 +58,7 @@ done <<< "$INPUT"
 # The cells are named by the one program both table guards read the table
 # with. It answers 1 where a cell carries none of the four forms; any other
 # answer names nothing, and the commit is not refused.
-CELLS=$("$HERE/../bin/devloop-check-table" "docs/agents/checks.md" 2>/dev/null)
+CELLS=$("$HERE/../libexec/devloop-check-table" "docs/agents/checks.md" 2>/dev/null)
 [ $? -eq 1 ] || exit 0
 LIST=$(printf '%s\n' "$CELLS" | awk 'NR > 1 { printf "; " } { printf "%s", $0 }')
 
