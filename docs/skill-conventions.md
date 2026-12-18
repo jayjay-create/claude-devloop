@@ -577,7 +577,7 @@ the harness's choice widget …". Where several questions share one call, as
 is not measured.
 
 So the form is named where the text is specified, as `setup-project` step 4
-names the field of the widget each point of question 3 goes in, and a text and
+names the field of the widget each point of question 2 goes in, and a text and
 a form that do not fit are one thing wrong, not two: the text goes into a form
 that holds it, and it is never made shorter in the hope that it gets through.
 The case: nothing named the widget, and a question approved twice arrived as
@@ -2414,7 +2414,7 @@ in one submit do not come back as one answer.
 only in prose before the widget does not arrive.** At the first asking of the
 install question on 29 September 2026 its points arrived cut to their field, the
 roadmap entry "The install question put through the harness's choice widget on
-its first asking…"; the points of question 3 of `setup-project` step 4 that
+its first asking…"; those of its points that
 stood only in prose arrived in none of three runs, the roadmap entry "The
 install question's points stand in the fields of the harness's choice widget…".
 Measured again for the question field in the roadmap entry "Where the text

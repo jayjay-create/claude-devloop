@@ -468,6 +468,15 @@ the pull request that brings it.
 
 ## `skills/setup-checks/SKILL.md`
 
+### Build out the check suite
+
+- **A class filled without the proposal of step 2, on the route for a single
+  class, gets the tool it needs as the rule on installs says, without a
+  question.** No proposal is put on that route that a yes could cover, and the
+  opening has the run ask before anything that reaches beyond the repository;
+  why the run installs all the same stands at the first point under
+  `shared/install-tool.md`. Pull request #304.
+
 ### With nobody there
 
 - **With nobody there, a `secrets` check that cannot be set up ends the task and

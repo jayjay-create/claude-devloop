@@ -33,7 +33,9 @@ stands until they change it; `empty` means nobody decided yet.
 
 This skill changes the project from the outside — it adds tools and configuration.
 Move carefully and ask before anything that reaches beyond the repository: the
-proposal in step 2 names it, and their yes to that proposal covers it.
+proposal in step 2 names it, and their yes to that proposal covers it. A class
+filled without that proposal, on the route for a single class, gets the tool
+it needs as the rule on installs in step 4 says, without a question.
 
 **This skill is reached four ways, and which one decides the branch and the
 close.** At a first setup, from `setup-project`, in every project with code:
