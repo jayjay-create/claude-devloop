@@ -6,8 +6,8 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # set up with devloop: a commit carries the identity git config gives and no
 # other, and an address taken from the session's context becomes public with
 # the push. Read on every Bash call, in every command the shell runs, taken
-# apart by libexec/devloop-command-reader as the install guard and the mark guard
-# read a command: git with -c or --config-env for user.name, user.email,
+# apart by libexec/devloop-command-reader as the mark guard
+# reads a command: git with -c or --config-env for user.name, user.email,
 # author.name, author.email, committer.name or committer.email, the key in any
 # mixture of upper and lower case, as git reads it, and only between git and
 # its command, as the branch guard reads git's own options - git commit -c

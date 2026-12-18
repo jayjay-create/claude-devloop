@@ -419,11 +419,11 @@ grep -cFx -f shared/arming-command.md docs/skill-conventions.md
       want=lambda root, got: ["1"])
 
 check("default-branch",
-      "The default branch is resolved in libexec/devloop-install-record, in libexec/devloop-setup-state and in libexec/devloop-start-conditions exactly as hooks/pre-tool-use-branch-guard.sh resolves it",
-      "libexec/devloop-install-record, libexec/devloop-setup-state, libexec/devloop-start-conditions and hooks/pre-tool-use-branch-guard.sh",
+      "The default branch is resolved in libexec/devloop-record, in libexec/devloop-setup-state and in libexec/devloop-start-conditions exactly as hooks/pre-tool-use-branch-guard.sh resolves it",
+      "libexec/devloop-record, libexec/devloop-setup-state, libexec/devloop-start-conditions and hooks/pre-tool-use-branch-guard.sh",
       r'''
-for f in libexec/devloop-install-record libexec/devloop-setup-state libexec/devloop-start-conditions hooks/pre-tool-use-branch-guard.sh; do sed -n '/^DEFAULT=\$(git symbolic-ref/,/^fi$/p' "$f" | cksum; done | sort -u | wc -l
-grep -l '^DEFAULT=\$(git symbolic-ref' libexec/devloop-install-record libexec/devloop-setup-state libexec/devloop-start-conditions hooks/pre-tool-use-branch-guard.sh | wc -l
+for f in libexec/devloop-record libexec/devloop-setup-state libexec/devloop-start-conditions hooks/pre-tool-use-branch-guard.sh; do sed -n '/^DEFAULT=\$(git symbolic-ref/,/^fi$/p' "$f" | cksum; done | sort -u | wc -l
+grep -l '^DEFAULT=\$(git symbolic-ref' libexec/devloop-record libexec/devloop-setup-state libexec/devloop-start-conditions hooks/pre-tool-use-branch-guard.sh | wc -l
 ''',
       "answer",
       "1 and 4: the lines from DEFAULT=$(git symbolic-ref to the fi that closes the fallback read the same in all four files, and all four carry the line DEFAULT=$(git symbolic-ref; four checksums of nothing are one line too, which is what the 4 holds",
@@ -828,7 +828,7 @@ def fixture(T):
     put(T, "hooks/pre-tool-use-table-guard.sh", GUARD % FORMS)
     put(T, "hooks/post-tool-use-table-guard.sh", GUARD % FORMS)
     put(T, "hooks/pre-tool-use-branch-guard.sh", DEFAULT)
-    for name in ("install-record", "setup-state", "start-conditions"):
+    for name in ("record", "setup-state", "start-conditions"):
         put(T, "libexec/devloop-" + name, DEFAULT, 0o755)
     put(T, "scripts/devloop-expand", EXPAND, 0o755)
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -888,7 +888,7 @@ def selftest_in(T):
         ("arming-guard", "red", "the arming command changed in the merge guard", lambda: swap(T, "hooks/pre-tool-use-merge-guard.sh", ARM, ARM + " --now"), 'prints "0" where "1" is green'),
         ("arming-conventions", "red", "the arming command changed in the conventions", lambda: swap(T, "docs/skill-conventions.md", ARM, ARM + " --now"), 'prints "0" where "1" is green'),
         ("default-branch", "red", "the default branch resolved otherwise in one of the four files", lambda: swap(T, "libexec/devloop-setup-state", "DEFAULT=main", "DEFAULT=master"), 'prints "2", "4" where "1", "4" is green'),
-        ("default-branch", "red", "the opening line of the block changed in all four files, four checksums of nothing", lambda: [swap(T, f, "DEFAULT=$(git symbolic-ref", "DEFAULT_X=$(git symbolic-ref") for f in ("libexec/devloop-install-record", "libexec/devloop-setup-state", "libexec/devloop-start-conditions", "hooks/pre-tool-use-branch-guard.sh")], 'prints "1", "0" where "1", "4" is green'),
+        ("default-branch", "red", "the opening line of the block changed in all four files, four checksums of nothing", lambda: [swap(T, f, "DEFAULT=$(git symbolic-ref", "DEFAULT_X=$(git symbolic-ref") for f in ("libexec/devloop-record", "libexec/devloop-setup-state", "libexec/devloop-start-conditions", "hooks/pre-tool-use-branch-guard.sh")], 'prints "1", "0" where "1", "4" is green'),
         ("status-forms", "red", "the sentence on the forms changed in one of the two guards", lambda: swap(T, "hooks/pre-tool-use-table-guard.sh", "A status is", "A status reads"), 'prints "1", "0" where "1", "1" is green'),
         ("offers", "new", "an offer added to a skill", lambda: add(T, PLAN, "Then offer to go on."), PLAN + ":20: Then offer to go on."),
         ("offers", "gone", "an offer of the list reworded", lambda: swap(T, PLAN, "and offer to bring", "and bring"), PLAN + ": " + OFFER),

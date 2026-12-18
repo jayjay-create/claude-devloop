@@ -14,9 +14,9 @@
 # and the person is asked at the merge. A limit that stands more than ten
 # percent above its part is red, and comes down to 105 percent of the part.
 
-hooks+libexec 1126923
+hooks+libexec 690227
 scripts 217396
-.github 157110
+.github 105585
 skills+shared+output-styles 567860
 build-prototype 30394
 build-work 223274

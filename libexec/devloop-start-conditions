@@ -1,16 +1,15 @@
 #!/bin/bash
 # Reads the start conditions of the mode with nobody there that a program can
-# read - conditions 1, 2, 3, 5, 6 and 7 of build-work under "Unattended
-# mode" - and prints one line for each, and one for condition 4, which only a
-# hook's input carries. One call reads them, so that they are read whole and
-# are not left to the model to read one by one: build-work calls it at the
-# start of the build with the range, plan-work before the question on the
-# mode without it, and the guard on the mark,
-# hooks/pre-tool-use-mark-guard.sh, calls it without the range when the mark
-# is written in auto mode and blocks the write where 1, 2, 5, 6 or 7 does not
-# hold or is not established; the record of the mode itself, unattended-mode
-# under ## Unattended mode, is no start condition and is read by the guard
-# through libexec/devloop-install-record --unattended, not here.
+# read - conditions 1, 2, 3 and 5 of build-work under "Unattended mode" - and
+# prints one line for each, and one for condition 4, which only a hook's input
+# carries. One call reads them, so that they are read whole and are not left
+# to the model to read one by one: build-work calls it at the start of the
+# build with the range, plan-work before the question on the mode without it,
+# and the guard on the mark, hooks/pre-tool-use-mark-guard.sh, calls it
+# without the range when the mark is written in auto mode and blocks the write
+# where 1, 2 or 5 does not hold or is not established; the record of the mode
+# itself, unattended-mode under ## Unattended mode, is no start condition and
+# is read by the guard through libexec/devloop-record --unattended, not here.
 #
 # Usage: devloop-start-conditions [NUMBER ...]
 #   in the project's directory: CLAUDE_PROJECT_DIR, and without it the
@@ -21,7 +20,7 @@
 # It fetches nothing. The main branch is read as last fetched,
 # refs/remotes/origin/<default>, the default branch resolved exactly as
 # libexec/devloop-setup-state resolves it; GitHub is read through gh.
-# One line per condition, 1 to 7 in order:
+# One line per condition, 1 to 5 in order:
 #   condition <N> holds
 #   condition <N> does not hold, because <cause>
 #   condition <N> is not established, because <the query> did not answer: <message>
@@ -55,9 +54,6 @@
 #      gate; it does not hold where auto-merge is off or both answered and
 #      neither found one; it is not established otherwise, where a query it
 #      needed did not answer.
-#   6, 7  libexec/devloop-install-record, without and with --dependency: it does
-#      not hold where the record does not say yes, with the reader's cause
-#      where it gave one.
 # Every call to gh runs under libexec/devloop-bounded with ten seconds, and none
 # starts once fewer than ten of the program's ninety-five seconds are left,
 # so that the program ends inside the 120 seconds of a Bash call and inside
@@ -77,7 +73,7 @@
 # libexec/devloop-arm's does, and DEVLOOP_START_CONDITIONS_CLOCK stands in for the
 # clock in the self-test alone, a file holding the seconds the stand-in's
 # answers add to. It builds a throwaway repository whose main branch as
-# last fetched carries each case's table and records, commits in it under a
+# last fetched carries each case's table, commits in it under a
 # fixed invented identity, prints one line per case, names every case that
 # does not come out as this head says with what the program printed, and
 # exits 1 at its end where any was red. It needs bash and no GNU tool;
@@ -88,7 +84,7 @@ me=devloop-start-conditions
 usage() { echo "$me: $1" >&2; exit 2; }
 
 selftest() {
-  local self T P out rc n=0 f=0 RED=0 LASTRED= ROWS ENV
+  local self T P out rc n=0 f=0 RED=0 LASTRED= ROWS
   self=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
   T=$(mktemp -d "${TMPDIR:-/tmp}/devloop-start-conditions-selftest.XXXXXX") || exit 1
   trap 'rm -rf "$T"' EXIT
@@ -128,14 +124,13 @@ GH
 
   git_q() { git -c user.name=devloop-selftest -c user.email=selftest@example.invalid -c commit.gpgsign=false "$@"; }
   git_q init -q "$P" && git -C "$P" symbolic-ref HEAD refs/heads/main
-  # main_is ROWS ENV: a commit of the throwaway project carrying, under
-  # docs/agents/, checks.md with ROWS under its header and environment.md
-  # holding ENV - no file where either is -, and origin/main and origin/HEAD
-  # set to that commit, as a fetch would leave them
+  # main_is ROWS: a commit of the throwaway project carrying
+  # docs/agents/checks.md with ROWS under its header, or no such file where
+  # ROWS is -, and origin/main and origin/HEAD set to that commit, as a fetch
+  # would leave them
   main_is() {
     rm -rf "$P/docs"; mkdir -p "$P/docs/agents"
     [ "$1" = - ] || printf '| Class | Tool | Target | Per file | Whole | Blocking | Status |\n|---|---|---|---|---|---|---|\n%s' "$1" > "$P/docs/agents/checks.md"
-    [ "$2" = - ] || printf '%s\n' "$2" > "$P/docs/agents/environment.md"
     echo "$n" > "$P/count"
     git_q -C "$P" add -A && git_q -C "$P" commit -q -m "commit $n" || { echo "FAIL the throwaway project could not be committed to"; exit 1; }
     git -C "$P" update-ref refs/remotes/origin/main HEAD
@@ -145,13 +140,6 @@ GH
 | lint | x | x | x | x | yes | skipped (user): not wanted here |
 | types | x | x | x | x | no | skipped (state): no type checker for this language |
 '
-  ENV='## Install permission
-install-tools: yes
-install-answered: 2026-10-25
-
-## Dependency permission
-dependency-tools: yes
-dependency-answered: 2026-10-25'
 
   # fresh: a new script - auto-merge on and an admin, classic protection with
   # the required check checks and enforce_admins on, no ruleset, the clock at 0
@@ -175,12 +163,12 @@ dependency-answered: 2026-10-25'
   }
   # lines NAME COUNT: the last run printed COUNT lines on stdout
   lines() { [ "$(grep -c . < "$T/stdout")" -eq "$2" ] || fail "$1" "$(grep -c . < "$T/stdout") lines on stdout, expected $2"; }
-  H1="condition 1 holds"; H2="condition 2 holds"; H3="condition 3 holds"; H5="condition 5 holds"; H6="condition 6 holds"; H7="condition 7 holds"
+  H1="condition 1 holds"; H2="condition 2 holds"; H3="condition 3 holds"; H5="condition 5 holds"
   L3="condition 3 is read only with the range of tasks, once they exist"
   L4="condition 4 is read by the hook beside libexec/devloop-permission-mode"
 
   # the arguments
-  fresh; main_is "$ROWS" "$ENV"; run x
+  fresh; main_is "$ROWS"; run x
   calls "an argument that is no number: 2, one line on stderr"
   lines "an argument that is no number: 2, one line on stderr" 0
   expect "an argument that is no number: 2, one line on stderr" 2 "devloop-start-conditions: expected the issue numbers of the tasks in range, each a whole number above zero, got 'x'"
@@ -196,34 +184,34 @@ dependency-answered: 2026-10-25'
   # every condition holds
   fresh; ans issue 1 0 '11 CLOSED'; ans issue 2 0 "$(printf '12 OPEN\n10 CLOSED')"; run 12 13
   calls "all hold with the range, a blocker closed and one open inside the range: 0" repo protection rules issue issue
-  lines "all hold with the range, a blocker closed and one open inside the range: 0" 7
-  expect "all hold with the range, a blocker closed and one open inside the range: 0" 0 "$H1" "$H2" "$H3" "$L4" "$H5" "$H6" "$H7"
+  lines "all hold with the range, a blocker closed and one open inside the range: 0" 5
+  expect "all hold with the range, a blocker closed and one open inside the range: 0" 0 "$H1" "$H2" "$H3" "$L4" "$H5"
   fresh; run
   calls "all hold without the range: 3 not read, 0" repo protection rules
-  lines "all hold without the range: 3 not read, 0" 7
-  expect "all hold without the range: 3 not read, 0" 0 "$H1" "$H2" "$L3" "$L4" "$H5" "$H6" "$H7"
+  lines "all hold without the range: 3 not read, 0" 5
+  expect "all hold without the range: 3 not read, 0" 0 "$H1" "$H2" "$L3" "$L4" "$H5"
 
   # condition 1, off the main branch as last fetched
   fresh; main_is "$ROWS| e2e | x | x | x | x | yes | empty |
 | docs | x | x | x | x | no | Filled |
 | style | x | x | x | x | no | empty |
-" "$ENV"; run
+"; run
   expect "condition 1: two classes empty and a status in none of the four forms" 1 "condition 1 does not hold, because the classes e2e, style are empty on origin/main and the status of docs reads \"Filled\" on origin/main, none of the four forms a status takes" "$H2" "$H5"
   fresh; main_is "$ROWS| e2e | x | x | x | x | yes | empty |
-" "$ENV"; run
+"; run
   expect "condition 1: one class empty" 1 "condition 1 does not hold, because the class e2e is empty on origin/main"
-  fresh; main_is - "$ENV"; printf '| unit | x | x | x | x | yes | empty |\n' > "$P/docs/agents/checks.md"; run
-  expect "condition 1: no checks.md on the main branch, whatever the working tree holds" 1 "condition 1 does not hold, because there is no docs/agents/checks.md on origin/main as last fetched" "$H6"
-  fresh; main_is '' "$ENV"; run
+  fresh; main_is -; printf '| unit | x | x | x | x | yes | empty |\n' > "$P/docs/agents/checks.md"; run
+  expect "condition 1: no checks.md on the main branch, whatever the working tree holds" 1 "condition 1 does not hold, because there is no docs/agents/checks.md on origin/main as last fetched" "$H2" "$H5"
+  fresh; main_is ''; run
   expect "condition 1: a table without a row" 1 "condition 1 does not hold, because docs/agents/checks.md on origin/main holds no row of the table"
-  fresh; main_is "$ROWS" "$ENV"; git -C "$P" symbolic-ref --delete refs/remotes/origin/HEAD; git -C "$P" update-ref -d refs/remotes/origin/main; run
-  calls "the main branch never fetched: 1, 6 and 7 do not hold, GitHub read all the same" repo protection rules
-  expect "the main branch never fetched: 1, 6 and 7 do not hold, GitHub read all the same" 1 "condition 1 does not hold, because the default branch main has not been fetched, so refs/remotes/origin/main cannot be read" "$H2" "$H5" "condition 6 does not hold, because the default branch main has not been fetched, so refs/remotes/origin/main cannot be read" "condition 7 does not hold, because the default branch main has not been fetched, so refs/remotes/origin/main cannot be read"
+  fresh; main_is "$ROWS"; git -C "$P" symbolic-ref --delete refs/remotes/origin/HEAD; git -C "$P" update-ref -d refs/remotes/origin/main; run
+  calls "the main branch never fetched: 1 does not hold, GitHub read all the same" repo protection rules
+  expect "the main branch never fetched: 1 does not hold, GitHub read all the same" 1 "condition 1 does not hold, because the default branch main has not been fetched, so refs/remotes/origin/main cannot be read" "$H2" "$H5"
   fresh; rundir "$T/w" 12
   calls "not a git repository: nothing holds, gh not called"
-  lines "not a git repository: nothing holds, gh not called" 7
-  expect "not a git repository: nothing holds, gh not called" 1 "condition 1 does not hold, because this is not a git repository, so there is no default branch to read the conditions off" "condition 2 does not hold, because this is not a git repository, so there is no default branch to read the conditions off" "condition 3 does not hold, because this is not a git repository, so there is no default branch to read the conditions off" "$L4" "condition 5 does not hold, because this is not a git repository, so there is no default branch to read the conditions off" "condition 6 does not hold, because this is not a git repository, so there is no default branch to read the record off"
-  main_is "$ROWS" "$ENV"
+  lines "not a git repository: nothing holds, gh not called" 5
+  expect "not a git repository: nothing holds, gh not called" 1 "condition 1 does not hold, because this is not a git repository, so there is no default branch to read the conditions off" "condition 2 does not hold, because this is not a git repository, so there is no default branch to read the conditions off" "condition 3 does not hold, because this is not a git repository, so there is no default branch to read the conditions off" "$L4" "condition 5 does not hold, because this is not a git repository, so there is no default branch to read the conditions off"
+  main_is "$ROWS"
 
   # condition 2, both sides
   fresh; ans protection d 0 "$(printf 'false\nchecks')"; run
@@ -267,7 +255,7 @@ dependency-answered: 2026-10-25'
 
   # gh itself, and the bound
   fresh; ans repo d 127 '' 'devloop-bounded: line 106: gh: command not found'; ans protection d 127 '' 'devloop-bounded: line 106: gh: command not found'; ans rules d 127 '' 'devloop-bounded: line 106: gh: command not found'; ans issue d 127 '' 'devloop-bounded: line 106: gh: command not found'; run 12
-  expect "gh not on the path: 2, 3 and 5 not established" 1 "condition 2 is not established, because gh api repos/{owner}/{repo}/branches/main/protection did not answer: gh is not on PATH" "condition 3 is not established, because gh api graphql, blockedBy of #12, did not answer: gh is not on PATH" "condition 5 is not established, because gh api repos/{owner}/{repo} did not answer: gh is not on PATH" "$H1" "$H6" "$H7"
+  expect "gh not on the path: 2, 3 and 5 not established" 1 "condition 2 is not established, because gh api repos/{owner}/{repo}/branches/main/protection did not answer: gh is not on PATH" "condition 3 is not established, because gh api graphql, blockedBy of #12, did not answer: gh is not on PATH" "condition 5 is not established, because gh api repos/{owner}/{repo} did not answer: gh is not on PATH" "$H1"
   fresh; for k in repo protection rules; do ans "$k" d 4 '' 'To get started with GitHub CLI, please run:  gh auth login'; done; run
   expect "gh not logged in: 2 and 5 not established with what it prints" 1 "condition 2 is not established, because gh api repos/{owner}/{repo}/branches/main/protection did not answer: To get started with GitHub CLI, please run:  gh auth login" "condition 5 is not established, because gh api repos/{owner}/{repo} did not answer: To get started with GitHub CLI, please run:  gh auth login"
   fresh; ans protection d 124 '' 'no answer within 10 seconds: gh api repos/{owner}/{repo}/branches/main/protection -q x' 10; ans rules d 124 '' 'no answer within 10 seconds: gh api repos/{owner}/{repo}/rules/branches/main -q x' 10; run
@@ -278,18 +266,6 @@ dependency-answered: 2026-10-25'
   fresh; ans repo d 0 'true true' '' 86; run
   calls "the ninety-five seconds run out before the gate queries: 2 and 5 not established" repo
   expect "the ninety-five seconds run out before the gate queries: 2 and 5 not established" 1 "condition 2 is not established, because gh api repos/{owner}/{repo}/branches/main/protection did not answer: no time left within the 95 seconds of this call" "condition 5 is not established, because gh api repos/{owner}/{repo}/branches/main/protection did not answer: no time left within the 95 seconds of this call"
-
-  # conditions 6 and 7, through the install record's reader
-  fresh; main_is "$ROWS" '## Install permission
-install-tools: no
-install-answered: 2026-10-01'; run
-  expect "conditions 6 and 7: a no, and a section missing" 1 "$H1" "condition 6 does not hold, because the install record says no (install-tools: no on origin/main as last fetched, answered 2026-10-01)" "condition 7 does not hold, because docs/agents/environment.md on origin/main has no section \"## Dependency permission\", so the question was never answered"
-  fresh; main_is "$ROWS" '## Install permission
-install-tools: yes
-
-## Dependency permission
-dependency-tools: no'; run
-  expect "condition 7 says no, without a date" 1 "$H6" "condition 7 does not hold, because the record on check tools in the dependency file says no (dependency-tools: no on origin/main as last fetched, answered none)"
 
   [ "$RED" -ne 0 ] || { echo "SELF-TEST PASSED: $n cases"; exit 0; }
   echo "SELF-TEST FAILED: $f of $n cases red"
@@ -348,8 +324,8 @@ cd "$PROJECT_DIR" 2>/dev/null || SETUP="the project directory $PROJECT_DIR canno
 [ -n "$SETUP" ] || git rev-parse --git-dir >/dev/null 2>&1 || SETUP="this is not a git repository, so there is no default branch to read the conditions off"
 
 # The default branch, resolved exactly as libexec/devloop-setup-state,
-# libexec/devloop-install-record and hooks/pre-tool-use-branch-guard.sh resolve
-# it; a check under "Before a handover, run these" holds the copies together.
+# libexec/devloop-record and hooks/pre-tool-use-branch-guard.sh resolve it; a
+# check under "Before a handover, run these" holds the copies together.
 DEFAULT=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)
 DEFAULT="${DEFAULT#origin/}"
 if [ -z "$DEFAULT" ]; then
@@ -516,27 +492,4 @@ else
   else line 5 holds
   fi
 fi
-
-# Conditions 6 and 7, through the install record's reader, the second with
-# --dependency.
-for C in 6 7; do
-  if [ "$C" = 6 ]; then
-    RECORD=$("$HERE/devloop-install-record" "$PROJECT_DIR" 2>&1); RC=$?
-    WHAT="the install record says no (install-tools: no"
-  else
-    RECORD=$("$HERE/devloop-install-record" --dependency "$PROJECT_DIR" 2>&1); RC=$?
-    WHAT="the record on check tools in the dependency file says no (dependency-tools: no"
-  fi
-  if [ "$RC" -ne 0 ]; then
-    CAUSE=$(printf '%s\n' "$RECORD" | sed -n 's/^cause: //p' | head -1)
-    line "$C" "does not hold, because ${CAUSE:-the record could not be read, and its reader gave no cause}"
-  else
-    TOOLS=$(printf '%s\n' "$RECORD" | sed -n 's/^tools: //p' | head -1)
-    RREF=$(printf '%s\n' "$RECORD" | sed -n 's/^ref: //p' | head -1)
-    ANSWERED=$(printf '%s\n' "$RECORD" | sed -n 's/^answered: //p' | head -1)
-    if [ "$TOOLS" = yes ]; then line "$C" holds
-    else line "$C" "does not hold, because $WHAT on $RREF as last fetched, answered ${ANSWERED:-none})"
-    fi
-  fi
-done
 exit "$BAD"

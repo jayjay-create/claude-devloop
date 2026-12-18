@@ -5,11 +5,9 @@
 # moved to the background and goes on running there, not ended, and nothing
 # here has measured that; a skill that repeats it would then start a second
 # one beside the first. GNU timeout does this and is not on a stock macOS.
-# libexec/devloop-setup-state bounds its fetch through this program,
-# libexec/devloop-arm, libexec/devloop-start-conditions and
-# libexec/devloop-auto-mode-question every call of gh, libexec/devloop-tool-state
-# every query of a vendor or an installer, and libexec/devloop-install-issues
-# every command it runs. See
+# libexec/devloop-setup-state bounds its fetch through this program, and
+# libexec/devloop-arm and libexec/devloop-start-conditions every call of gh.
+# See
 # docs/skill-conventions.md, "Environment constraints, measured", the point
 # "A command that reaches the time limit of its call".
 #
@@ -196,9 +194,9 @@
 # not permitted" to the shell's stderr, line 1747, before the command's
 # redirections, docs/skill-conventions.md, "Environment constraints,
 # measured", the point "Under job control bash can write a line of its own to
-# the shell's stderr". A caller that reads the first line of a bounded
-# command's stderr as its message, as libexec/devloop-tool-state does, would take
-# that line for it. So the shell's stderr points to /dev/null while it forks
+# the shell's stderr". A caller that reads a bounded command's stderr as
+# its message, as libexec/devloop-start-conditions does, would carry that
+# line in it. So the shell's stderr points to /dev/null while it forks
 # at those two starts, and the command has its caller's stderr back before it
 # starts, the comment at the starts below. What goes with it: a line of bash
 # on a fork that fails at one of the two starts reaches nobody either. What

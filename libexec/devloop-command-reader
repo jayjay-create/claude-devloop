@@ -25,8 +25,7 @@
 #   agent_id: <agent_id>   only in a subagent or an in-process teammate
 #   tool_use_id: <tool_use_id>   the id of the tool call, the same at
 #                PreToolUse and at PostToolUse or PostToolUseFailure of one
-#                call, for the note the install guard leaves for
-#                hooks/post-tool-use-install-fact.sh
+#                call; no hook reads it
 #   interrupted: true|false   tool_response.interrupted, where the JSON
 #                carries it
 #   file: <tool_input.file_path>
@@ -41,10 +40,8 @@
 #                measured", the point "A refusal of auto mode on an install
 #                is recorded by the install guard"
 #   command: <tool_input.command as the JSON carries it>   the string literal
-#                between its quotes, escapes intact, one line, for the record
-#                hooks/pre-tool-use-install-guard.sh leaves at a refusal of
-#                auto mode; libexec/devloop-auto-mode-question decodes it, and no
-#                hook reads a command off this line
+#                between its quotes, escapes intact, one line; no hook
+#                reads it, and none reads a command off this line
 #   parsed: yes          the command was taken apart, and its lines follow
 #   parsed: none         the JSON carries no tool_input.command
 #   parsed: no: <why>    the command cannot be taken apart; no line follows,
@@ -100,8 +97,8 @@
 # Windows with Git Bash: (1) privileges, a command as an administrator or as
 # another user - sudo, doas, su, run0, pkexec, runuser, gsudo, gosu, runas,
 # login -f, machinectl shell and launchctl asuser, and setpriv where it sets
-# another user with --ruid, --euid or --reuid, each of which stays the
-# user's under every answer at the install guard, setpriv without one of
+# another user with --ruid, --euid or --reuid, each of which is a stop,
+# setpriv without one of
 # those being process control, read over; a program or an option that
 # changes only the group or the supplementary groups - sg, which hands one
 # word behind the group, or behind -c, to sh -c, setpriv --rgid, --egid,
@@ -163,8 +160,8 @@
 # them: what a program of the
 # group fetches on the side is not read, since a command is an installation
 # only where it names one. nix-shell, nix shell and nix env
-# shell are judged themselves, since the install guard reads nix-shell -p
-# and the two nix shells as fetch-and-run forms, and so is uv run with
+# shell are judged themselves, since nix-shell -p
+# and the two nix shells are fetch-and-run forms, and so is uv run with
 # --with, -w, --with-editable or --with-requirements; the command each hands
 # on is a line of its own. command -v and command -V, xcrun --find, doas -C
 # and -L, pkexec --version, chrt --pid and --max, taskset --pid, strace -p
@@ -197,7 +194,7 @@
 # in another root or namespace, which are not in the group; the arguments
 # of nvm exec, whose optional version no rule tells from the command, of
 # npx, npm exec and every fetch-and-run form without -c, which resolve a
-# package rather than run a word and which the install guard reads at their
+# package rather than run a word and are judged at their
 # own names, of a script of a package file - npm run, bun run of a script,
 # mise run, deno task - which stands in a file and not in the command, and
 # of every program this head does not name: what stands on no list goes
@@ -368,8 +365,8 @@
 # RunFromProcess.exe, s6-setuidgid, security
 # execute-with-privileges, setuid, setuidgid, ShellRunas, shellrunas, su-exec,
 # su-rs, sudo-cli, sudo-request, sudo-rs, super, sux, sv shell, syca, tsudo,
-# voix, win-sudo, wsudox, xdg-su, xfsudo, xuserrun and yas are a stop under
-# every answer at the install guard, and chpst, xchpst and runtool with -u or
+# voix, win-sudo, wsudox, xdg-su, xfsudo, xuserrun and yas are a stop,
+# and chpst, xchpst and runtool with -u or
 # -U, psexec with -s, -u or -h, compartment with --user, capsh with --user or
 # --uid, s6-applyuidgid with -u or -U, AdvancedRun with /RunAs, immortal,
 # dmon, minijail0, lrun, tcpserver, tcpsvd, unixserver, s6-ipcserver,
@@ -493,7 +490,7 @@ selftest() {
   run '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ls"},"tool_use_id":"toolu_3"}'
   expect "the id at PreToolUse, no tool_response: no interrupted line" 0 "tool_use_id: toolu_3"
   absent "interrupted:" "the id at PreToolUse, no tool_response: no interrupted line"
-  # the denial reason and the command as the JSON carries it, for the second duty of the install guard under PermissionDenied: the reason as Claude Code sends it for a verdict that names no rule - docs/skill-conventions.md, "Environment constraints, measured", the point "A refusal of auto mode on an install is recorded by the install guard"
+  # the denial reason and the command as the JSON carries it under PermissionDenied, which no hook reads: the reason as Claude Code sends it for a verdict that names no rule - docs/skill-conventions.md, "Environment constraints, measured", the point "A refusal of auto mode on an install is recorded by the install guard"
   run '{"session_id":"abc-1","cwd":"/p","permission_mode":"auto","hook_event_name":"PermissionDenied","tool_name":"Bash","tool_input":{"command":"pipx install devloop-probe-does-not-exist","description":"d"},"tool_use_id":"toolu_4","reason":"The server-side auto mode classifier judged this action dangerous (it gave no explanation)"}'
   expect "a denial of auto mode: the reason and the command as the JSON carries it" 0 "event: PermissionDenied" "permission_mode: auto" "tool_use_id: toolu_4" "reason: The server-side auto mode classifier judged this action dangerous (it gave no explanation)" "command: pipx install devloop-probe-does-not-exist" "parsed: yes" "1|0|list|0|1|pipx|install|devloop-probe-does-not-exist"
   run '{"tool_name":"Bash","tool_input":{"command":"printf \"a\tb\" && brew install x\nls"}}'
@@ -551,7 +548,7 @@ c'
   runc "echo \$'\\ca\\cA\\c[\\c?'";         expect "\$'\\cx': the control character of x, \\c? the byte 0x1f, printed as a space like the separator" 0 "1|0|list|0|1|echo|$(printf '\001\001\033') "
   runc "echo \$'\\z\\xg\\u\\U\\c'x";         expect "\$'…': a backslash before any other character stays with it, \\c at the end the backslash" 0 "1|0|list|0|1|echo|\\z\\xg\\u\\U\\x"
   runc "echo \$'ab\\x00cd'ef";             expect "\$'…': a NUL ends the text between the quotes, the word goes on behind them" 0 "1|0|list|0|1|echo|abef"
-  runc "\$'\\x62rew' install ripgrep";     expect "\$'\\x62rew': the first word read as brew, for the install guard" 0 "1|0|list|0|1|brew|install|ripgrep"
+  runc "\$'\\x62rew' install ripgrep";     expect "\$'\\x62rew': the first word read as brew" 0 "1|0|list|0|1|brew|install|ripgrep"
   runc "\$'\\142\\u0072\\x65w' install ripgrep"; expect "octal, \\u and \\x together spelling brew" 0 "1|0|list|0|1|brew|install|ripgrep"
   runc "echo \$'\\U110000'";               expect "\$'\\U' above 10FFFF: no Unicode character, exit 2 naming the escape" 2 "$me: a \\U escape in the command names no Unicode character: \\U110000"
   runc "echo \$'\\u0041";                  expect "\$'…' with escapes and no closing quote: parsed no" 0 "parsed: no: a single quote is not closed"
@@ -737,7 +734,7 @@ batch <<< 'ac'; at -f file now; zellij run -n x -- ad; zellij action new-pane --
   expect "setpriv read over, hyperfine without a shell by default and with -S, --shell none, default, a shell of the list and another program, its lifecycle texts always for a shell, --reference and --reference-name no command, a word split as shell_words splits it; nodemon's exec program with the script and its arguments one text, -v its own version, -h nothing; flock -c only behind the file; gosu" 0 "1|0|list|0|3|setpriv|--no-new-privs|brew|install|a" "2|0|list|0|4|setpriv|--reuid=1000|--init-groups|b" "3|0|list|0|0|hyperfine|brew install c" "4|3|exec|0|1|brew|install|c" "5|0|list|0|0|hyperfine|-N|echo d && brew install e" "6|5|exec|0|1|echo|d|&&|brew|install|e" "7|0|list|0|0|hyperfine|-S|echo f && brew install g" "8|7|shell|0|1|echo|f" "9|7|shell|0|1|brew|install|g" "10|0|list|0|0|hyperfine|--shell=none|h i" "11|10|exec|0|1|h|i" "12|0|list|0|0|hyperfine|--shell|default|j k" "13|12|shell|0|1|j|k" "14|0|list|0|0|hyperfine|--shell|zsh|l m" "15|14|shell|0|1|l|m" "16|0|list|0|0|hyperfine|--shell=cmd.exe|brew install n|-p|brew install o" "17|0|list|0|0|hyperfine|--prepare|brew install p|make" "18|17|shell|0|1|brew|install|p" "19|17|exec|0|1|make" "20|0|list|0|0|hyperfine|-s|q|-c|r|-C|s|make" "21|20|shell|0|1|q" "22|20|shell|0|1|r" "23|20|shell|0|1|s" "24|20|exec|0|1|make" "25|0|list|0|0|hyperfine|--reference|brew install t|make" "26|25|exec|0|1|make" "27|0|list|0|0|hyperfine|--reference-name|brew install u|make" "28|27|exec|0|1|make" "29|0|list|0|0|hyperfine|-w|3|sleep '0.1' v|--|w" "30|29|exec|0|1|sleep|0.1|v" "31|29|exec|0|1|w" "32|0|list|0|1|nodemon|--exec|brew|install|x" "33|32|shell|0|1|brew|install|x" "34|0|list|0|1|nodemon|-x|brew install y|app.py" "35|34|shell|0|1|brew|install|y|app.py" "36|0|list|0|1|nodemon|-x|brew|--|install|z" "37|36|shell|0|1|brew|install|z" "38|0|list|0|1|nodemon|--exec|python|-v|app.py" "39|0|list|0|1|nodemon|-h" "40|0|list|0|0|flock|/tmp/l|-c|brew install aa" "41|40|shell|0|1|brew|install|aa" "42|0|list|0|0|flock|-c|brew install ab|/tmp/l" "43|0|list|0|0|flock|/tmp/l" "44|0|list|0|0|flock|9" "45|0|list|0|3|gosu|nobody|brew|install|ac" "46|0|list|0|1|gosu|--help"
   lines "setpriv read over, hyperfine without a shell by default and with -S, --shell none, default, a shell of the list and another program, its lifecycle texts always for a shell, --reference and --reference-name no command, a word split as shell_words splits it; nodemon's exec program with the script and its arguments one text, -v its own version, -h nothing; flock -c only behind the file; gosu" 46
 
-  # a change of the group or of the supplementary groups alone is read over to the command; sg hands one word behind the group, or behind -c, to sh -c; the install guard, not the reader, decides which option makes a stop
+  # a change of the group or of the supplementary groups alone is read over to the command; sg hands one word behind the group, or behind -c, to sh -c; which option makes a stop the reader does not decide
   runc "sg staff make test; sg staff -c 'brew install a'; sg - staff -c 'make test'; setpriv --regid=20 brew install b; setpriv --init-groups c; setpriv --reuid=1000 --regid=1000 d; capsh --gid=20 -- -c 'brew install e'; capsh --user=nobody -- -c 'make test'; s6-applyuidgid -g 20 brew install f; s6-applyuidgid -G 20,12 g; s6-applyuidgid -u 65534 h; s6-applyuidgid -U i; tcpserver -g 20 0 8080 j; spawn-fcgi -g nobody -- k; systemd-run --gid=nobody l; pm2 start m --gid nobody"
   expect "sg with one word, with -c and with -, setpriv with a group option, capsh --gid and --user, s6-applyuidgid -g, -G, -u and -U, tcpserver -g, spawn-fcgi -g, systemd-run --gid, pm2 --gid, each read over to its command" 0 "1|0|list|0|0|sg|staff|make|test" "2|1|shell|0|1|make" "3|0|list|0|0|sg|staff|-c|brew install a" "4|3|shell|0|1|brew|install|a" "5|0|list|0|0|sg|-|staff|-c|make test" "6|5|shell|0|1|make|test" "7|0|list|0|3|setpriv|--regid=20|brew|install|b" "8|0|list|0|3|setpriv|--init-groups|c" "9|0|list|0|4|setpriv|--reuid=1000|--regid=1000|d" "10|0|list|0|1|capsh|--gid=20|--|-c|brew install e" "11|10|shell|0|1|brew|install|e" "12|0|list|0|1|capsh|--user=nobody|--|-c|make test" "13|12|shell|0|1|make|test" "14|0|list|0|4|s6-applyuidgid|-g|20|brew|install|f" "15|0|list|0|4|s6-applyuidgid|-G|20,12|g" "16|0|list|0|4|s6-applyuidgid|-u|65534|h" "17|0|list|0|3|s6-applyuidgid|-U|i" "18|0|list|0|6|tcpserver|-g|20|0|8080|j" "19|0|list|0|5|spawn-fcgi|-g|nobody|--|k" "20|0|list|0|3|systemd-run|--gid=nobody|l" "21|0|list|0|3|pm2|start|m|--gid|nobody"
   lines "sg with one word, with -c and with -, setpriv with a group option, capsh --gid and --user, s6-applyuidgid -g, -G, -u and -U, tcpserver -g, spawn-fcgi -g, systemd-run --gid, pm2 --gid, each read over to its command" 21
@@ -2608,7 +2605,7 @@ function skip_wrapper(d, i, name,   j, w, cmode, dd, k, m, t, uflag) {
     return NW[d] + 1
   }
   if (name == "login") {
-    # login -f user prog args runs the program as the user on macOS; without -f or a program it is a login. Elsewhere login takes no program: shadow 4.20.3 reads the words behind the user as environment settings, util-linux has no such form - judged itself; the install guard stops login under every answer either way
+    # login -f user prog args runs the program as the user on macOS; without -f or a program it is a login. Elsewhere login takes no program: shadow 4.20.3 reads the words behind the user as environment settings, util-linux has no such form - judged itself
     if (!MACOS) return -1
     if (!has_optv(d, j, " -f ", " -h ")) return -1
     j = skip_opts(d, j, " -h ")
@@ -2685,7 +2682,7 @@ function skip_wrapper(d, i, name,   j, w, cmode, dd, k, m, t, uflag) {
     return NW[d] + 1
   }
   if (name == "nix-shell") {
-    # judged itself, since the install guard reads -p; the text of --run and --command is shell text of this line
+    # judged itself, since -p fetches packages; the text of --run and --command is shell text of this line
     for (k = j; k <= NW[d]; k++) {
       w = W[d, k]
       if (w == "--run" || w == "--command") { if (k < NW[d]) add_st(d, W[d, k + 1]); k++ }
@@ -3157,7 +3154,7 @@ function skip_two(d, i, name,   j, sc, w, k, text, key, m) {
   if (j > NW[d]) return -2
   sc = W[d, j]
   if (name == "nix") {
-    # nix develop: the command behind -c or --command run as it stands, a shell without it; nix shell and nix env shell: the program itself, read by the install guard as a fetch-and-run form, the command behind -c a line of its own
+    # nix develop: the command behind -c or --command run as it stands, a shell without it; nix shell and nix env shell: the program itself, a fetch-and-run form, the command behind -c a line of its own
     if (sc == "env" && j < NW[d] && W[d, j + 1] == "shell") j++
     else if (sc != "develop" && sc != "shell") return -1
     for (k = j + 1; k <= NW[d]; k++) { w = W[d, k]; if (w == "-c" || w == "--command") { if (sc == "develop") return k < NW[d] ? k + 1 : NW[d] + 1; if (k < NW[d]) add_ch(d, k + 1, NW[d]); break } }
@@ -3212,7 +3209,7 @@ function skip_two(d, i, name,   j, sc, w, k, text, key, m) {
     return -1
   }
   if (name == "uv") {
-    # uv run: the command behind the options of uv is run as it stands; with --with, -w, --with-editable or --with-requirements among them the form fetches a package first, is read by the install guard at its own name and hands the command on as a line of its own; -m runs a module
+    # uv run: the command behind the options of uv is run as it stands; with --with, -w, --with-editable or --with-requirements among them the form fetches a package first, is judged at its own name and hands the command on as a line of its own; -m runs a module
     if (has_optv(d, j, " -m --module ", POST[key])) return -1
     m = has_optv(d, j, " -w --with --with-editable --with-requirements ", POST[key])
     j = skip_opts(d, j, POST[key])

@@ -1,0 +1,176 @@
+#!/bin/bash
+# Prints one of two records the setup wrote into docs/agents/environment.md,
+# as it stands on the default branch as last fetched,
+# refs/remotes/origin/<default>, never as it stands in the working tree. The
+# option names the section; without --unattended and without --language the
+# program reads nothing and ends with 2.
+#
+# With --unattended, the section "## Unattended mode": the record of the
+# answer to whether work may run in this repository with nobody there, which
+# setup-checks step 8 writes. Its keys are unattended-mode and
+# unattended-answered; the reason line a no carries is not printed. The guard
+# on the mark, hooks/pre-tool-use-mark-guard.sh, reads it through this program
+# at a write of the mark in auto mode, before the start conditions, and blocks
+# the write where the record does not say yes - a section, a line or a value
+# missing, or a value that is no yes - so that the hook blocks exactly where
+# shared/mode-set-up.md refuses; the record is no start condition, so it is
+# read here and not in libexec/devloop-start-conditions. On exit 0, one key
+# per line:
+#   ref: origin/<default>
+#   answer: yes|no
+#   answered: <the date the record carries, or none>
+#
+# With --language, the section "## Language": the language the setup of the
+# project ran in with the person, which setup-project step 6 writes at a
+# first setup and its refresh where none stands on the main branch, as the
+# language's English name, ASCII, one line. Its keys are language and
+# language-recorded; the value is a name a language can have - ASCII letters,
+# spaces and hyphens, opening with a letter, at most 40 characters: the line
+# below lands in the context of every session, and the record is written by
+# the setup in that form, so any other value is no language and its own
+# cause, not quoted, since the hook's line would carry it into the context
+# otherwise; 40 holds every multi-word English name of a language, the
+# longest in use under 30, and bounds the line. The cause on the section says
+# that the setup recorded no language, the cause on the line that the section
+# carries no language line, and the cause on the value that the line carries
+# no name of a language. On exit 0:
+#   ref: origin/<default>
+#   language: <the value>
+#   recorded: <the date the record carries, or none>
+#
+# On exit 1 one line, "cause: <which of the causes it was>", and nothing else;
+# each cause is one whole clause without a label and a colon of its own, so
+# that a hook can join it behind "because". The causes on the directory, the
+# repository, the default branch, its ref and the file are the same under
+# both options, word for word.
+# Exit 2 with one line on stderr: neither of the two options or both, an
+# option it does not know, --line without --language, or more than one
+# directory. The one directory argument is the project directory; without it,
+# CLAUDE_PROJECT_DIR, and without that the current directory.
+#
+# With --language --line, the one line hooks/session-start.sh gives the run
+# as context at the start of every session, formed off this program's own
+# reading under --language, so that a session takes the person's language
+# from the record where nothing they have written and no instructions file of
+# theirs shows it, the opening block of every skill saying where the record
+# stands in that order. One line, exit 0 in both forms:
+#   [Language] <the value> | recorded: <the date> | the language the setup of this project ran in with the person, read off origin/<default> as last fetched, not off the working tree
+#   [Language] none: <the cause> | no language is recorded for this project
+# The record under --unattended has no line of its own.
+#
+# A record with CRLF line endings is read as the same record with LF: git
+# show gives the blob as it is stored, and where the file was committed with
+# CRLF and without conversion every line of it ends on a carriage return, a
+# heading among them, which is compared as a whole line. So the carriage
+# return is taken off the end of each line before the section is looked for,
+# in every form of the call; a carriage return anywhere else in a line stays.
+# Left on, the carriage return makes of such a record a file without its
+# section: every form would answer with the cause on the section, and the
+# guard on the mark would block under a record that says yes.
+set -u
+SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
+HEADING=""
+KEY=""
+ANSWERED_KEY=""
+DIRS=0
+PROJECT_DIR=""
+BAD=""
+LINE=no
+SECTIONS=0
+for a in "$@"; do
+  case "$a" in
+    --unattended) HEADING='## Unattended mode'; KEY='unattended-mode'; ANSWERED_KEY='unattended-answered'; SECTIONS=$((SECTIONS + 1)) ;;
+    --language) HEADING='## Language'; KEY='language'; ANSWERED_KEY='language-recorded'; SECTIONS=$((SECTIONS + 1)) ;;
+    --line) LINE=yes ;;
+    -*) BAD="unknown option $a; the options are --unattended, --language and --line" ;;
+    *) DIRS=$((DIRS + 1)); PROJECT_DIR="$a" ;;
+  esac
+done
+[ -n "$BAD" ] || [ "$DIRS" -le 1 ] || BAD="expected at most one directory argument, the project directory, got $DIRS"
+[ -n "$BAD" ] || [ "$SECTIONS" -ne 0 ] || BAD="expected --unattended or --language, the section of docs/agents/environment.md to read, and got neither"
+[ -n "$BAD" ] || [ "$SECTIONS" -eq 1 ] || BAD="--unattended and --language each read one section of the record and do not go together"
+[ -n "$BAD" ] || [ "$LINE" = no ] || [ "$KEY" = language ] || BAD="--line forms the line of the language record and goes with --language alone"
+if [ -n "$BAD" ]; then
+  echo "devloop-record: $BAD" >&2
+  exit 2
+fi
+PROJECT_DIR="${PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}}"
+
+# The line of the session-start hook on the language, formed off this
+# program's own reading under --language, as the head says.
+if [ "$LINE" = yes ]; then
+  RECORD=$("$SELF" --language "$PROJECT_DIR" 2>&1)
+  RC=$?
+  if [ "$RC" -eq 0 ]; then
+    echo "[Language] $(printf '%s\n' "$RECORD" | sed -n 's/^language: //p' | head -1) | recorded: $(printf '%s\n' "$RECORD" | sed -n 's/^recorded: //p' | head -1) | the language the setup of this project ran in with the person, read off $(printf '%s\n' "$RECORD" | sed -n 's/^ref: //p' | head -1) as last fetched, not off the working tree"
+  else
+    echo "[Language] none: $(printf '%s\n' "$RECORD" | sed -n 's/^cause: //p' | head -1) | no language is recorded for this project"
+  fi
+  exit 0
+fi
+FILE='docs/agents/environment.md'
+
+cd "$PROJECT_DIR" 2>/dev/null || { echo "cause: the project directory $PROJECT_DIR cannot be entered"; exit 1; }
+git rev-parse --git-dir >/dev/null 2>&1 || { echo "cause: this is not a git repository, so there is no default branch to read the record off"; exit 1; }
+
+# The default branch, resolved exactly as hooks/pre-tool-use-branch-guard.sh
+# resolves it; a check under "Before a handover, run these" holds the
+# copies together, libexec/devloop-setup-state's and
+# libexec/devloop-start-conditions' among them.
+DEFAULT=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)
+DEFAULT="${DEFAULT#origin/}"
+if [ -z "$DEFAULT" ]; then
+  for c in main master; do
+    if git show-ref --verify --quiet "refs/heads/$c"; then DEFAULT="$c"; break; fi
+  done
+fi
+[ -n "$DEFAULT" ] || { echo "cause: there is no default branch, since origin/HEAD names none and neither main nor master exists"; exit 1; }
+
+REF="refs/remotes/origin/$DEFAULT"
+git rev-parse --verify --quiet "$REF" >/dev/null 2>&1 || { echo "cause: the default branch $DEFAULT has not been fetched, so $REF cannot be read"; exit 1; }
+CONTENT=$(git show "$REF:$FILE" 2>/dev/null) || { echo "cause: there is no $FILE on origin/$DEFAULT as last fetched"; exit 1; }
+# A carriage return at a line's end is taken off before anything is compared,
+# so that a record committed with CRLF reads as the same record with LF; the
+# head says why.
+CONTENT=$(printf '%s\n' "$CONTENT" | sed $'s/\r$//')
+# The section missing: under --language its own cause, since the setup writes
+# that record without a question where something shows the language; under
+# --unattended the question was never answered.
+if ! printf '%s\n' "$CONTENT" | grep -qxF "$HEADING"; then
+  if [ "$KEY" = language ]; then
+    echo "cause: $FILE on origin/$DEFAULT carries no section \"$HEADING\", so the setup recorded no language"
+  else
+    echo "cause: $FILE on origin/$DEFAULT has no section \"$HEADING\", so the question was never answered"
+  fi
+  exit 1
+fi
+
+SECTION=$(printf '%s\n' "$CONTENT" | awk -v h="$HEADING" '$0 == h { s = 1; next } s && /^## / { exit } s')
+VALUE=$(printf '%s\n' "$SECTION" | grep -m1 "^$KEY:" | sed "s/^$KEY:[[:space:]]*//; s/[[:space:]]*\$//")
+ANSWERED=$(printf '%s\n' "$SECTION" | grep -m1 "^$ANSWERED_KEY:" | sed "s/^$ANSWERED_KEY:[[:space:]]*//; s/[[:space:]]*\$//")
+# The language: a value that can be the name of a language - ASCII letters,
+# spaces and hyphens, opening with a letter, at most 40 characters, the head
+# says why -, printed with the date the record carries; any other value is
+# its own cause, the value not quoted. LC_ALL=C, so that the ranges are the
+# ASCII letters on every system; the length is read after the form, so it
+# counts ASCII characters.
+if [ "$KEY" = language ]; then
+  [ -n "$VALUE" ] || { echo "cause: the section \"$HEADING\" on origin/$DEFAULT carries no $KEY line"; exit 1; }
+  if ! printf '%s\n' "$VALUE" | LC_ALL=C grep -Eq '^[A-Za-z][-A-Za-z ]*$' || [ "${#VALUE}" -gt 40 ]; then
+    echo "cause: the $KEY line on origin/$DEFAULT carries no name of a language, which is ASCII letters, spaces and hyphens, opening with a letter, at most 40 characters"; exit 1
+  fi
+  printf 'ref: origin/%s\n' "$DEFAULT"
+  echo "language: $VALUE"
+  echo "recorded: ${ANSWERED:-none}"
+  exit 0
+fi
+# The answer on the mode with nobody there: yes and no are the only values.
+case "$VALUE" in
+  yes|no) ;;
+  '') echo "cause: the section \"$HEADING\" on origin/$DEFAULT has no $KEY line"; exit 1 ;;
+  *) echo "cause: $KEY reads \"$VALUE\" on origin/$DEFAULT, where yes and no are the only values"; exit 1 ;;
+esac
+echo "ref: origin/$DEFAULT"
+echo "answer: $VALUE"
+echo "answered: ${ANSWERED:-none}"
+exit 0

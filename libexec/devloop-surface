@@ -33,8 +33,7 @@
 # SYSTEM, read off uname -s:
 #   macos            Darwin
 #   linux            Linux
-#   windows          MINGW*, MSYS*, CYGWIN* or Windows*, as
-#                    libexec/devloop-tool-state tells Windows with Git Bash
+#   windows          MINGW*, MSYS*, CYGWIN* or Windows*
 #   unknown          any other answer, none, or no uname on the search path
 # HANDOVER, the situation the rule on the two forms of a handover goes by,
 # "Where the person types a command devloop hands them" in
@@ -52,10 +51,10 @@
 #                    B, in a terminal, that of VS Code for instance
 #
 # Who reads the line: libexec/devloop-text puts it into that rule when a skill
-# loads; the four hooks that hand a command over call this program on the
+# loads; the three hooks that hand a command over call this program on the
 # path on which they hand over and nowhere else -
-# hooks/pre-tool-use-merge-guard.sh, hooks/pre-tool-use-identity-guard.sh,
-# hooks/pre-tool-use-install-guard.sh and hooks/stop-checks.sh; and the run
+# hooks/pre-tool-use-merge-guard.sh, hooks/pre-tool-use-identity-guard.sh
+# and hooks/stop-checks.sh; and the run
 # runs it once more before a handover, since a conversation can change its
 # surface, claude --resume continuing in the terminal a conversation of the
 # panel. Each of them takes a line that does not come, or one of another
@@ -63,7 +62,7 @@
 #
 # The line carries the words above and nothing read: a value of the variable
 # that is none of the three is not printed, since the line lands in the text
-# of every skill and in the messages of four hooks. No setting of Claude Code
+# of every skill and in the messages of three hooks. No setting of Claude Code
 # is read: respondToBashCommands and defaultShell hold in files and sources a
 # program cannot read. TERM_PROGRAM is read for the steps for the search
 # path, shared/path-steps.md, which differ in the terminal of VS Code; for

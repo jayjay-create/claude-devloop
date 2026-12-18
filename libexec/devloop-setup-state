@@ -5,12 +5,10 @@
 # that a setup landed: read off the tree, a setup broken off after the write
 # and before the merge would count as set up in the next session. The
 # session-start hook reads the state through this program without --fetch, so
-# that no network is reached at the start of a session, and so does
-# hooks/subagent-start-install.sh at the start of a subagent; the skills that
+# that no network is reached at the start of a session; the skills that
 # act on the answer - start-work step 1, plan-work and untangle-idea before
 # their first write, setup-project before its refresh - read it with --fetch.
-# libexec/devloop-install-note takes the default branch off the ref line, and the
-# shared texts on a change set aside read the set-aside lines.
+# The shared texts on a change set aside read the set-aside lines.
 # See docs/skill-conventions.md, "The setup state is read off the default
 # branch".
 #
@@ -44,7 +42,7 @@
 # branch; the ref cannot be read, the default branch never fetched - where a
 # fetch was asked for and failed, that cause names the fetch's message too.
 # Each cause is one whole clause without a label and a colon of its own, as
-# the causes of libexec/devloop-install-record are, so that hooks/session-start.sh
+# the causes of libexec/devloop-record are, so that hooks/session-start.sh
 # can join it behind "because". A fetch that fails or does not answer where
 # the ref can be read is no cause: it is said on the fetch line and the ref
 # as last fetched is read.
@@ -187,7 +185,7 @@ cd "$PROJECT_DIR" 2>/dev/null || { echo "cause: the project directory $PROJECT_D
 git rev-parse --git-dir >/dev/null 2>&1 || { echo "cause: this is not a git repository, so there is no default branch to read the setup off"; exit 1; }
 
 # The default branch, resolved exactly as hooks/pre-tool-use-branch-guard.sh
-# and libexec/devloop-install-record resolve it; a check under "Before a handover,
+# and libexec/devloop-record resolve it; a check under "Before a handover,
 # run these" holds the copies together.
 DEFAULT=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)
 DEFAULT="${DEFAULT#origin/}"
