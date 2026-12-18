@@ -40,27 +40,11 @@ from the close.
 
 ## A guard's block is not a decline
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text guard-block-intro`
-
-- **The command really is an install.** The guard did what it was built for.
-  No step of this setup needs one — nothing is installed here, the check setup
-  being where a tool is installed under the record — so the command is one
-  this run reached for on its own. With the user there, carry on without it
-  and hand nothing over: nothing is installed in the setup, and under the
-  record as it stands on the main branch — landed by this setup, or standing
-  there already at a refresh — the
-  check setup decides. The case with nobody there cannot arise here: the run
-  without the person reaches this skill on no way — it starts in `build-work`
-  and at the end of Stage 1 of `plan-work`, and nothing on its paths calls this
-  skill — and a setup never runs without the person.
-- **The command is not an install and the guard matched on text.** Then nothing
-  needs a human decision, and raising one would put a question to somebody that
-  has no answer to give. Do not raise it. Put the text through the editing tool
-  rather than through the shell, and where that does not reach, the report is
-  written and the run stops there.
-
-What tells the two apart is what the command would have done, not what the guard
-matched.
+**The command is not an install and the guard matched on text.** Then nothing
+needs a human decision, and raising one would put a question to somebody that
+has no answer to give. Do not raise it. Put the text through the editing tool
+rather than through the shell, and where that does not reach, the report is
+written and the run stops there.
 
 ## How to ask
 
@@ -83,22 +67,7 @@ there and is not.
 Where no `missing:` line stands in the answer, every file is
 on the main branch and this is not a first setup. Do not run the steps below:
 they ask questions that were answered once already, and re-asking them is how
-a working project gets talked into changing its mind. One question of step 4
-is put all the same: the one whose stored answer is missing on the main branch,
-read where the guard reads it, through
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-record` after the fetch above. Where
-that program answers that no record stands — `environment.md` carries no section
-`## Install permission`, or the file is not there — question 3 of step 4 is put
-as a first setup puts it, with the person there and in the same form, and with
-its reason: in its question field, before the question line, why it comes now,
-that the setup of this project is being refreshed and that no answer to this
-question stands for it on the main branch, which the program has just said; "How
-to ask" above wants the reason there. The answer is written into
-`environment.md` under `## Install permission` as step 6 writes it, the routes
-of the stack read by this run as there; where the record stands, whatever it
-says, nothing is asked. A question whose answer is stored is put where the
-answer is needed, wherever the stored answer is missing; the check setup puts
-the question a second time where the record does not say yes, by its own text.
+a working project gets talked into changing its mind.
 Where every file is missing, this is a first setup, whatever the tree holds, and
 the steps below run; a branch `devloop-setup` an earlier run left with something
 written on it is met at the cut, which says what happens with it. Where some
@@ -106,25 +75,8 @@ file is present and some missing, this is a refresh all the same, and a file
 missing there is written from its template in step 6 the way a first setup
 writes it; the two or three lines below name it.
 
-Where that program answers that it cannot read the value — the section
-stands and `install-tools` is neither yes nor no — the record stands as
-well, so nothing is asked and nothing is written over it; the refresh says
-that the record cannot be read, with the program's cause, and says it where
-nothing changed too: the guard blocks every install on such a record, and a
-finding is said whatever else is, as "How to ask" says of reporting.
-
-Where the record says yes and names fewer places than this version writes
-under a yes — the fifteen `install-place` lines of the record's template below,
-a record that carries the bin directories alone, or the places for macOS and
-Linux and none of those for Windows, among them — the refresh adds the missing
-`install-place` lines to the section, under the ones that stand, without a
-question: the question names kinds, tools and browsers for tests, and not
-places, so the yes covers them, and the case returns with every version that
-adds a place. The answer, the routes and the date stay as they stand. What was
-added is named under what changed, below, and so stands in the pull request
-step 8 opens. A record under a no is not touched.
-
-Where the program, called with `--language` after the same fetch, answers
+Where `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-record --language`, run after
+the fetch above, answers
 that no record of the language stands — `environment.md` carries no section
 `## Language`, or the file is not there — the refresh writes that section as
 step 6 writes it, from the language this refresh runs in: the one the
@@ -142,14 +94,14 @@ Where that program answers that the value is no name of a language — the
 section stands and `language:` carries something else — the record stands
 as well, so nothing is asked and nothing is written over it; the refresh
 says that the record of the language cannot be read, with the program's
-cause, and says it where nothing changed too, as for the install record
-above; the line at the session start reads none until the record is
+cause, and says it where nothing changed too, a finding being said whatever
+else is, as "How to ask" says of reporting; the line at the session start reads none until the record is
 mended, and `start-work` asks the language where nothing shows it.
 
 Cut the branch after the last question and before the first write, under the
 same name and rule as a first setup — the step below that stands between the
 two. A refresh that asks nothing cuts it first, as the first thing done after
-the state is read above; one that puts the install question or the question
+the state is read above; one that puts the question
 on the language cuts it once the
 answer is in. Skipping the steps below skips where that rule is written, and a
 refresh that does not cut runs into the main-branch guard.
@@ -161,22 +113,23 @@ The files hold two kinds of content, and only one of them is yours:
   These come from the templates below and go stale when the workflow changes.
 - **The project's**: the rows of the check table with their real targets and
   statuses, the glossary, the coding rules, the notes on running it locally,
-  and the four records in `environment.md` — `## Install permission`,
-  `## Language`, and the two the check setup writes, `## Dependency
-  permission` and `## Unattended mode`.
+  and the two records in `environment.md` — `## Language`, and the one the
+  check setup writes, `## Unattended mode`.
   These were decided here and are never overwritten; a record missing on the
-  main branch is not overwritten by being written, the install record and
-  the language above, and the places this version adds to a record under a
-  yes are added under the ones that stand, nothing of the record
-  overwritten, as the refresh above says.
+  main branch is not overwritten by being written, the language above.
+
+Where `environment.md` carries a section `## Install permission` or
+`## Dependency permission`, the refresh takes it out, heading and lines:
+nothing reads either, and a run that met one would take it for holding. What
+was taken out is named under what changed, below. A section `## Installed
+outside the project` stays as it stands.
 
 Rewrite the first kind from the current templates — the marker line that
 step 6 puts above each file's top heading among it, written anew with the
 running version — leave the second untouched,
-and say in two or three lines what actually changed — named, not counted; an
-install record written from the answer asked for above is among what
-changed, and so is a language record written where none stood, and so are
-the places added to a record under a yes, each named;
+and say in two or three lines what actually changed — named, not counted; a
+language record written where none stood is among what
+changed, and so is a section taken out, each named;
 these lines stand in the body of the pull request step 8 opens as well. One
 thing outside those files is this workflow's too: the two paths under `.claude/`
 that Step 5 keeps out of the repository. Check `.gitignore` covers both, since a
@@ -233,9 +186,7 @@ setup puts no question, it stands in the message with which its turn ends,
 before the merge handover.
 Nothing else of what it does is said there: not that it takes a few minutes,
 and not that it asks along the way, which changes no answer. A refresh carries
-neither: it says what changed where it lands. The one exception: where a refresh
-puts the install question, that question carries its own reason, as "Refreshing
-an existing setup" above says.
+neither: it says what changed where it lands.
 
 **Do not introduce the workflow itself, and name no stages.** Whoever arrives
 here either typed the command or said what they wanted built, and in the
@@ -313,19 +264,13 @@ which field.
   where its guide needs a program this machine lacks — Homebrew on a Mac —, say
   that they install it as `cli.github.com` describes for their system and say
   here once that is done, and that the run then says how they sign in; a command
-  the guide itself warns against is not given. After the signal read with
-  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-tool-state --installed`, the command as
-  handed over and `gh`, both its lines: for `brew` the first reads the folder of
-  `brew --prefix`; for the block of the Linux page the first says not read, its
-  first word being no installer the program reads a folder off, and the second
-  line, the search path, decides, `apt` putting `gh` where every search path
-  reaches. Where the second line says found, go on to `gh auth status` and,
-  where it is not signed in, the steps of the sign-in above; where not, say so
-  with the line and hand over again. No install record opens this: the step runs
-  at a first setup alone, where `docs/agents/environment.md` is not on the main
-  branch and `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-record` answers that
-  none stands, so the command is the person's, as under a no; a refresh, above,
-  does not run this step, and `sudo` stays theirs under every answer.
+  the guide itself warns against is not given. After the signal read whether
+  `gh` is there, `command -v gh` and `gh --version`: where it is, go on to
+  `gh auth status` and,
+  where it is not signed in, the steps of the sign-in above; where not, say
+  what was read and hand over again. No plan and no proposal carries a yes
+  at this point, so the command is the person's, and a command with `sudo`
+  is theirs always.
 - Is there code? Count source files outside config and docs
 - Existing control documents: `CLAUDE.md`, `AGENTS.md`, `CONTEXT.md`, `docs/adr/`, `README.md`
 - Task runner: `Makefile`, `justfile`, `Taskfile.yml`, `scripts` in `package.json`
@@ -348,20 +293,16 @@ nine classes `empty` in every project, so here it is what it is everywhere;
 what differs is the close: say at the end that the check suite gets built once
 there is something to check. Step 4 is not skipped: it skips the one question
 that needs code to answer, and that question says so in its own condition.
-Question 4 needs code: nothing runs yet, and `environment.md` says so. Every
-other question is put under its condition, as with code, question 3 among
-them: nothing it covers needs a stack. Yes, no and the record are as with
-code, written in step 6 and landed in step 8, with no route line, since step 6
-reads the routes off a stack and there is none, so that the first install this
-project meets finds an answer and not the absence of one.
+Question 3 needs code: nothing runs yet, and `environment.md` says so. Every
+other question is put under its condition, as with code.
 
 ## Step 4 — Questions
 
 Only these, each only under its condition. No question of this step carries a
 recommendation: none decides about the product being built — question 1 decides
-where this workflow keeps its work, question 4 asks a fact only they know,
-question 5 how their repository is ordered, and questions 2 and 3 decide how
-this workflow runs, whether it merges by itself and whether the run installs —
+where this workflow keeps its work, question 3 asks a fact only they know,
+question 4 how their repository is ordered, and question 2 decides how
+this workflow runs, whether it merges by itself —
 and a recommendation stands only on a question about the product, "How to ask"
 above. One form for a choice, and the form is where its content goes: the choice
 goes through the harness's choice widget, and everything that carries the
@@ -370,16 +311,12 @@ question line at its end, a header, and for each answer a label and a line, its
 description — within the bound the output style of devloop sets, since what does
 not fit arrives cut. Nothing stands in the run's message before the widget: a
 paragraph above the options does not get read, and text before the call can land
-in a collapsed note. Questions 1, 2 and 5 are such choices, and several of them
-may share one widget call. Question 3 is one too, and it names the field of each
-of its points; its call carries this question and no other, since what needs
-weighing stands alone so that it is not waved through beside other
-questions. Question 4 is
+in a collapsed note. Questions 1, 2 and 4 are such choices, and several of them
+may share one widget call. Question 3 is
 open and has no options, so it is put as text, last in the message that ends the
 turn, with what it needs before it. Nothing here asks about check classes or the
-tools that fill them: that mapping, and whether a missing tool gets installed,
-is the check setup's own question, put once the record this step writes has
-landed.
+tools that fill them: that mapping
+is the check setup's own question.
 
 1. **Issue tracker** — only if there is no remote, or several candidates.
    With exactly one remote: take it and move on, saying nothing of it.
@@ -503,22 +440,12 @@ landed.
    it goes into a file, step 6 saying why. Never withhold anything over it and
    never make it a condition — the user decides what their repository is for,
    and this step's job is that they decide it knowing what holds.
-3. **Install permission** — always. A choice, put through the widget in the
-   user's language, this question alone in its call. This is the first asking.
-   Where the unattended mode is set up later and this answer does not say yes,
-   the check setup puts the question a second time, in its step 8, with the
-   other line under the no. The answer goes into `environment.md` in step 6, as
-   the section the guard reads; nothing is installed on it here. What the
-   question covers, and nothing else:
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-question`
-
-4. **Local environment** — always where there is code, unless you could read it
+3. **Local environment** — always where there is code, unless you could read it
    all from `docker-compose.yml` or the README. Which processes, in what order,
    on what ports. What the run read in the code — the compose file, the
    README, the scripts — stands before the question in the message that puts
    it, as what was found and not as a recommended answer.
-5. **Where glossary and decision records live** — only if something already lives
+4. **Where glossary and decision records live** — only if something already lives
    elsewhere. Otherwise `CONTEXT.md` at the root and `docs/adr/`. Decide it
    here and create nothing yet: this is the last question of the setup, the
    branch is cut once it is answered, and the two places are made in step 6,
@@ -564,7 +491,7 @@ check suite is not configured. A green `check` over nothing is a false all-clear
 and says that the class it belongs to, unit and format, is not configured — so
 that the names exist from here on and say what is missing rather than being
 missing; the check setup gives each its command when it fills that class.
-`services-up` comes from the answer to question 4, and where nothing has to
+`services-up` comes from the answer to question 3, and where nothing has to
 run it says so.
 
 ## Step 6 — The five files under `docs/agents/`
@@ -769,13 +696,13 @@ If it has no queryable blocking relationship, stop the setup — see above.
 
 ### `domain.md`
 
-First the two places question 5 of step 4 decided on, where nothing lived
+First the two places question 4 of step 4 decided on, where nothing lived
 elsewhere: **create both as files that git can carry, and say you did.**
 `CONTEXT.md` gets a heading and a line saying it stays empty until the first
 term comes up; `docs/adr/` gets a `README.md` saying what belongs in it. A bare
 `mkdir` leaves an empty directory, git does not track one, and nobody who
 clones the repository ever sees it. Then where the glossary and the decision
-records live — the two just created, or what question 5 found living elsewhere
+records live — the two just created, or what question 4 found living elsewhere
 — checked to be there before the pointer is written: a pointer to something
 that does not exist is the one outcome to avoid. That terms go into
 the glossary the moment they come up, not collected later. The three tests for writing a
@@ -807,17 +734,8 @@ next change, in step 8 of the check setup at the latest; and what the person
 needs in a case the merge handover tells them. A section an earlier setup wrote
 stays as it stands, and a refresh leaves it: nothing reads it.
 
-Also the answer to question 3 of step 4:
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-record`
-
-Here that pull request is step 8's. Nothing is installed during this setup —
-no class is filled
-here — so the first install a project meets is the check setup's, after step
-8, with the record in front of the guard.
-
-And the language this setup ran in with the person, as a section of its own
-in the same shape, one key and one value per line, ASCII only: the English
+And the language this setup ran in with the person, as a section of its own,
+one key and one value per line, ASCII only: the English
 name of the language — `German`, `Spanish` — in letters, spaces and hyphens,
 a letter first and at most 40 characters, since the program that reads the
 record takes no other value, and the date; the language is the one step 0
@@ -832,7 +750,7 @@ answer to its question:
 Every later session takes it from there where nothing the person has written
 and no instructions file of theirs shows the language: the session-start hook
 gives the run its line, `[Language]`, read through
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-record --language` off the main
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-record --language` off the main
 branch as last fetched and never off the working tree, counting once the
 pull request carrying it has landed there and been fetched back; the opening block
 says where it stands in that order, and no document of the project counts,
@@ -844,17 +762,11 @@ it as it stands and writes it where it is missing on the main branch, as
 "Refreshing an existing setup" says; the person's language changes with what
 they write, never with the record.
 
-Two more sections of this file are not written here. `## Dependency
-permission` holds the answer on whether the run may enter check tools in the
-project's dependency file, and `## Unattended mode` the answer on whether
-work may run in this repository with nobody there. The check setup puts both
-questions and writes both sections, in the same shape, and it rewrites the
-answer of the install record where the question is put a second time. A
-refresh leaves all three sections as they stand, with two exceptions on the
-install record: where it is missing on the main branch, it writes it from
-the answer it asked for, and where it says yes and names fewer places than
-this version, it adds the missing places, as "Refreshing an existing setup"
-says.
+One more section of this file is not written here. `## Unattended mode`
+holds the answer on whether
+work may run in this repository with nobody there. The check setup puts that
+question and writes the section, in the same shape. A
+refresh leaves it as it stands.
 
 ## Step 7 — Pointer block in CLAUDE.md
 
@@ -901,10 +813,7 @@ as it is not on a blocked merge below: nothing is built on a main branch
 not brought to the state that landed. The check setup that
 follows in a project with code cuts its branch from there; a refresh cuts
 under this step's own name, and a branch a squash merge left standing keeps
-a commit of its own, so that the cut would switch back to it; and the install
-guard reads the
-record off the main branch as last fetched — a merge proven at the platform is
-not yet fetched. If a check gate blocks the merge, say so and stop here; do not
+a commit of its own, so that the cut would switch back to it. If a check gate blocks the merge, say so and stop here; do not
 offer the next step on top of unmerged setup. **This step does not wait inside
 its answer**: nothing reaches it unattended — that mode refuses to start while
 any class in `checks.md` is `empty`, and this setup is what makes a `checks.md`
@@ -985,10 +894,8 @@ the check setup hand a merge over with:
 
 ## Step 9 — Close
 
-Five lines at most: which files you wrote, which targets you created, that
-every check class is `empty`, and where the install answer stands: the section
-`## Install permission` of `environment.md`, which carries the answer, the
-places a yes opens and the routes of the stack.
+Five lines at most: which files you wrote, which targets you created, and that
+every check class is `empty`.
 
 Then name **no command**, and do not ask permission to carry on. Say what
 happens next, in plain words, and do it, since nothing here is the user's to

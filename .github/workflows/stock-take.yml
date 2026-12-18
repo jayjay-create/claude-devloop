@@ -1004,18 +1004,12 @@ jobs:
 
           # the commands the texts prescribe, read out of the texts: found by the words they open with, so that no copy of a command stands here
           text() { local n; n=$(grep -c -e "$2" "$1") || true; [ "$n" -eq 1 ] || { echo "RED  $1: $n lines carry a command opening with $3, expected one"; red=1; }; }
-          C1=$(grep -o '`git show origin/main:[^`]*`' skills/setup-checks/SKILL.md | tr -d '`') || true
           C2=$(sed -n 's/^    \(git fetch -q origin main && git show .*\)$/\1/p' shared/mode-set-up.md) || true
           C3=$(grep -o '`git log -1 [^`]*`' shared/rule-not-written-down.md | tr -d '`') || true
           C4=$(grep -o '`git log -p [^`]*`' shared/rule-not-written-down.md | tr -d '`') || true
-          text skills/setup-checks/SKILL.md '`git show origin/main:[^`]*`' "git show origin/main:"
           text shared/mode-set-up.md '^    git fetch -q origin main && git show ' "git fetch -q origin main && git show"
           text shared/rule-not-written-down.md '`git log -1 [^`]*`' "git log -1"
           text shared/rule-not-written-down.md '`git log -p [^`]*`' "git log -p"
-          show1() { prog "$1" bash -c "git fetch -q origin main && $C1"; }
-          three show1
-          # reads: `skills/setup-checks/SKILL.md` "git show origin/main:docs/agents/environment.md | tr -d '\r'"
-          hold "skills/setup-checks/SKILL.md, the command with git show after a fetch" "the lines of the record, the same with LF and with CRLF" "$(printf '%s\n' '## Dependency permission' '' 'dependency-tools: yes')" "$LF" "$CO" "$BLOB"
           show2() { prog "$1" bash -c "$C2"; }
           three show2
           # reads: `shared/mode-set-up.md` "git fetch -q origin main && git show origin/main:docs/agents/environment.md"

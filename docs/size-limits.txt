@@ -17,7 +17,7 @@
 hooks+libexec 690227
 scripts 217396
 .github 105585
-skills+shared+output-styles 534331
+skills+shared+output-styles 462046
 build-prototype 30394
 build-work 175402
 cut-into-tasks 48654
@@ -26,7 +26,7 @@ plan-work 99487
 record-lessons 31184
 research 24696
 review-changes 47057
-setup-checks 182257
-setup-project 128100
+setup-checks 119459
+setup-project 114027
 start-work 55317
 untangle-idea 66387

@@ -159,9 +159,8 @@ turn comes only once a task is built, or the run goes alone, nothing of it is
 said: the room to name a different piece would reach them once that piece is
 built. **Name the work; do not number it.** Someone back after a week remembers
 what they were building, not that it was issue nine. An open issue the query
-lists that carries the line `install-tool:` is one whose tool does not stand
-on this machine yet; it is named as the list below names a loose issue
-carrying `raised-here`.
+lists that carries the line `install-tool:` is one the text above left open;
+it is named as the list below names a loose issue carrying `raised-here`.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
 

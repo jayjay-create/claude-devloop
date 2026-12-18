@@ -32,8 +32,8 @@ released, at the end of step 4 of `build-work`, and a decision of the user's
 stands until they change it; `empty` means nobody decided yet.
 
 This skill changes the project from the outside — it adds tools and configuration.
-Move carefully and ask before anything that reaches beyond the repository, unless
-the install record has answered it already — step 3 says how.
+Move carefully and ask before anything that reaches beyond the repository: the
+proposal in step 2 names it, and their yes to that proposal covers it.
 
 **This skill is reached four ways, and which one decides the branch and the
 close.** At a first setup, from `setup-project`, in every project with code:
@@ -47,11 +47,8 @@ its cell, leave the others untouched, stay on the branch you were
 called on rather than cutting a new one — the caller owns that branch and lands
 it — and skip steps 7 and 8, since a landing and the offer of the mode belong
 to a suite completed with the person there, not to the middle of a task.
-Four things call it that way. A build whose task created the target. A build
-that met a check class whose tool lands outside the project under an install
-record saying no or never written: the build hands no command over for it
-and takes no decline, and the question of step 3 on a tool the run may not
-install is put here, on the build's branch. Step 4 of a build: for a
+Three things call it that way. A build whose task created the target. Step 4
+of a build: for a
 finding of the review about the table, for a state that has ended, or for
 what the user answered there about a class they had switched off — for the
 class it names, for the class whose row it concerns where it names none, and
@@ -85,69 +82,19 @@ that called. Everything else below applies unchanged.
 
 ## A guard's block is not a decline
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text guard-block-intro`
+**The command is not an install and the guard matched on text.** Then nothing
+is blocking the class, and `skipped` would be an entry that is not true: a
+class standing as skipped while nothing hinders it, which the next reader takes
+for a decision somebody made. Do not skip it. Put the text through the editing
+tool rather than through the shell, and where that does not reach, stop with
+the reason named — with nobody there the task ends as at `secrets` under
+"With nobody there" below and not the run: the issue carrying the command,
+the message and what is in the way, the task put down, the next taken, the
+class as it stands.
 
-- **The command really is an install this class needs.** The guard did what it
-  was built for. With the user there this is the question step 3 puts where
-  the tool is missing under a no — they install it themselves, or the check
-  goes off — and the check off makes the class `skipped (user)` with that
-  reason. With nobody there, there is no one to ask: the class goes
-  `skipped (state)`, the state being what this machine lacks and the block
-  names, and the report names it; the same holds for the three other ways
-  an install does not go through, which the rule inserted in step 4 names;
-  and where that way is the refusal of auto mode on a command by one of
-  the ways the rule for its classifier names, an issue stands beside the
-  cell as that rule says, for every class, carrying the command, the
-  message and what is in the way, labelled `raised-here` and `needs-human`
-  and recorded as a blocker of no task, so that the question on the rule
-  meets the person at their next start with `--auto`. `secrets` is the
-  exception it always is — it is never `skipped` on a run's own judgement,
-  so there the task ends instead, and not the run: an issue carrying the
-  command, the message and what is in the way, labelled `raised-here` and
-  `needs-human`, recorded as a blocker of the task whose branch this is;
-  the task is put down and the caller takes the next; the class stays as it
-  stands. The run says, for the person who comes back: that the check for
-  credentials committed by accident cannot be set up without them; in plain
-  words what is in the way — for instance a runtime the tool would need,
-  Java say, which the run never installs, the rule step 3 below and
-  `build-work` step 3 point 7 carry, or an install through a route or to a
-  place the record does not name, which the guard blocks under a yes as
-  well, as "With nobody there" below says; the runtime is an example and
-  not the only cause; that this check is never switched off by the run on
-  its own, which is why the run writes an issue with the reason and goes on
-  with the other tasks; how they install the tool themselves, step by step,
-  by "Where the person types a command devloop hands them" above and the line
-  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` prints then, with neither the
-  sentence on „fertig“ nor the request to say here, nobody being there: under
-  `terminal` and under `desktop`, where the command asks nothing, here in
-  Claude Code, the install command typed with `!` in front, form A, backed as
-  the issue has it, and then `/devloop:start-work`; that the run then closes
-  the issue, sets the check up and goes on with the task — the issue
-  carrying the two lines of the form below, which that start reads —; and
-  that the command stands in the issue as well. Where the command asks
-  something, `sudo apt install` say, and in doubt, and for every command under
-  `panel`, `windows` and `unknown`, form B holds, in three steps: the terminal
-  that rule names for the situation opened, with what the command asks as the
-  reason where it asks — a password —, in doubt what it may ask; the command
-  typed there, without a `!`; `/devloop:start-work` typed here in Claude Code;
-  then the
-  same close, the issue closed, the check set up, the task gone on with, the
-  command in the issue as well.
-- **The command is not an install and the guard matched on text.** Then nothing
-  is blocking the class, and `skipped` would be an entry that is not true: a
-  class standing as skipped while nothing hinders it, which the next reader takes
-  for a decision somebody made. Do not skip it. Put the text through the editing
-  tool rather than through the shell, and where that does not reach, stop with
-  the reason named — with nobody there the task ends as at `secrets` above
-  and not the run: the issue carrying the command, the message and what is
-  in the way, the task put down, the next taken, the class as it stands.
+That is no reason to write the class differently from what it is.
 
-Neither case is a reason to write the class differently from what it is. What
-tells them apart is what the command would have done, not what the guard matched.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-issue`
-
-**The guard on the table is neither of these, and this skill is the one its
+**The guard on the table is not that case, and this skill is the one its
 message names.** Two hooks hold the `Status` column to its four forms: one
 reports a cell in none of them once the editing tool has written the table,
 the other refuses a `git commit` while the table in the working tree carries
@@ -167,20 +114,30 @@ This skill is reached with nobody there on one of its four ways only, and the
 mark says so: for a single class, on the branch of a skill that commits — a
 build, or a skill whose commit the guard on the table refused. Step 7 is
 never reached that way, so nothing of this skill's waits on a merge with
-nobody to say it has landed. Both records say yes there, since the mode does
-not start otherwise: a tool the class needs is entered in the dependency file
-or installed by the run, and step 3 asks nothing. Three things are left that
-would have been a question. An install that does not go through, on any of
-the four ways the rule in step 4 names — the guard blocks it under a yes, a
-runtime, a place the record does not name, and a branded browser at the
-system's own location or the system packages a browser's `install-deps`,
-`--with-deps` or `--install-deps` would install; the classifier of auto
-mode or a safety check built into Claude Code refuses it; the installer ran
-and ended with an error, after its three attempts; the call did not finish
-inside its ten minutes: "A guard's block is not a decline" above answers
-all four, the class going `skipped (state)` with what this machine lacks,
-and `secrets` ending the task. A refusal of anything else here — a guard's
-block on a command that is no install, the classifier's no, the refusal of
+nobody to say it has landed. Three things are left that would have been a
+question. An install that does not go through goes as the rule on installs
+in step 4 says. Where that is the tool of `secrets`, the run says, for the
+person who comes back: that the check for credentials committed by accident
+cannot be set up without them; in plain words what is in the way; that this
+check is never switched off by the run on its own, which is why the run
+writes an issue with the reason and goes on with the other tasks; how they
+install the tool themselves, step by step, by "Where the person types a
+command devloop hands them" above and the line
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` prints then, with neither the
+sentence on „fertig“ nor the request to say here, nobody being there: under
+`terminal` and under `desktop`, where the command asks nothing, here in
+Claude Code, the install command typed with `!` in front, form A, and then
+`/devloop:start-work`; that the run then closes the issue, sets the check up
+and goes on with the task; and that the command stands in the issue as well.
+Where the command asks something, `sudo apt install` say, and in doubt, and
+for every command under `panel`, `windows` and `unknown`, form B holds, in
+three steps: the terminal that rule names for the situation opened, with
+what the command asks as the reason where it asks — a password —, in doubt
+what it may ask; the command typed there, without a `!`;
+`/devloop:start-work` typed here in Claude Code; then the same close, the
+issue closed, the check set up, the task gone on with, the command in the
+issue as well. A refusal of anything else here — a guard's block on a
+command that is no install, the classifier's no, the refusal of
 a safety check built into Claude Code, the no of the hook on permission
 prompts while the mark stands — ends the task as "A guard's block, with
 nobody there" in `build-work` says, since this skill is reached with nobody
@@ -188,10 +145,7 @@ there on a task's branch alone. A row in no allowed form whose text does
 not say whose decision it was: it becomes `skipped (user)`, named in the
 pull request. And a row that reads `skipped (user)`: it is never changed
 without them, whatever the caller found. The less committing option is the
-one that changes nothing of theirs. That "Ask anyway where filling it
-changes their project" in step 2 meets nobody to ask does not arise: a
-state is read before the task is released, on the task's branch, and the
-two records have answered what a fill may add. Step 8's offer of the mode
+one that changes nothing of theirs. Step 8's offer of the mode
 is never reached with nobody there:
 it stands in a first setup, with them present, and after a merge only where a
 person is, and `--auto` is typed by somebody who is there. The third route,
@@ -243,20 +197,15 @@ settled.
   of a project or of this machine switches the class off. Only the user can,
   by a decision of theirs, and then the cell reads `skipped (user)` with
   their reason, as at every place below where their decision writes that
-  form. Where the tool it needs is missing and the install record says no or
-  was never written, with the person there, that decision is the question
-  step 3 puts at once — install it themselves, or the check off — and the
-  class is never left `empty` for it: the open decision is taken before the
-  offer of the mode is made or dropped. With nobody there the task ends
-  instead, and not the run, as "A guard's block is not a decline" above
-  says.
+  form. Where the tool it needs cannot be installed, the rule on installs in
+  step 4 says what follows.
 
 A state that will end is still a state: no third-party packages yet, no
 entry point yet. It goes in as `skipped (state)` with that state named, and
 `build-work` reads every such cell at the end of its step 4, before the task
 is released, against the branch of the task, and calls this skill for the
 class once the state has ended. A state of this machine — a runtime that is
-missing and that only the user installs — is read on the machine, not on the
+missing — is read on the machine, not on the
 branch.
 
 **A row whose status carries none of the four forms is decided again, and
@@ -295,12 +244,21 @@ goes in the cell and the long form under "What these checks do not cover".
 ## Step 2 — Propose, in plain words
 
 Present what you would do, one line per class: what it would catch, roughly what
-it costs to set up, and which tool you would use. For the ones that do not apply,
+it costs to set up, which tool you would use, and where that tool lands: in
+the project's packages, or, where it is missing on this machine, the command
+that installs it, read as the rule on installs in step 4 says, and what that
+install brings along of runtimes. For the ones that do not apply,
 say so with the reason.
 
 Never name a class by its label alone. "secrets" means nothing to someone who has
 not read the file; "searches the code and the git history for credentials that
 were committed by accident" does.
+
+**Their yes to a check is their yes to its tool**, in the project's packages
+as on this machine: the line of the check named the tool and where it lands,
+so step 4 enters or installs it without asking again. Where they want a
+check and not this tool, propose another where one is left; where none is
+left, the class becomes `skipped (user):` with their reason.
 
 Ask which to do now: all of them, or some first and the rest after them. The
 question is put as text, last in the message that ends the turn, the
@@ -328,9 +286,7 @@ no run changes that row without them. It is not read again after a merge:
 says something about the project that can be checked; where that no longer
 holds it asks them, and with nobody there the row stays. That
 question belongs to a first setup, where what this project's check suite will
-be is genuinely theirs to settle. Missing tools are asked about separately,
-below, because installing one changes their machine and filling a class does
-not.
+be is genuinely theirs to settle.
 
 **A class that is only back because its state has ended is not that
 question.** A `skipped (state)` is a judgement already made, with the state
@@ -346,17 +302,9 @@ off by their word, and only their yes fills it.
 exists yet" still holds while the entry point is a stub, and filling a class
 against a stub produces a check that proves nothing.
 
-**Ask anyway where filling it changes their project rather than this workflow's
-plumbing.** A check tool entered in their dependency file that the record on
-it does not already allow, or anything installed on their
-machine that the install record does not already allow, is theirs to allow,
-whatever made the class eligible; step 3 says how each is asked. A test
-case and a
-target in the task runner are not. When both kinds come up in one round, ask
-about the ones that cost them something, and the ones that cost them nothing
-stand in the pull request of step 7, beside the red proof of each class it
-switches on, and are not said — never side by side with the questions as
-though they were the same kind of thing.
+**Everything a class adds stands in the pull request that switches it on,
+beside its red proof**: a tool in the project's packages, a tool on the
+machine, a test case, a target in the task runner.
 
 ## Step 3 — Prefer tools that live inside the project
 
@@ -364,217 +312,16 @@ A tool declared in the project's own manifest travels with the repository and
 works for everyone who clones it. A tool installed system-wide does not, and it
 changes the user's machine.
 
-This step decides, per class, which tool and where it lands, and asks where
-that is the user's to allow. It writes nothing and installs nothing: its
-questions are the last questions before the cut of the branch `devloop-checks`,
-which is cut once they are answered — step 8 asks again, on a branch of its
-own — and the record of an
-answer, the manifest line, the
+This step decides, per class, which tool and where it lands, for the
+proposal of step 2. It writes nothing and installs nothing: the answer to
+that proposal is the last before the cut of the branch `devloop-checks`,
+which is cut once it is given — step 8 asks again, on a branch of its
+own — and the manifest line, the
 install and the targets are step 4's, on that branch.
 
 This step does not name the check commands to the person as something to
 grant: the decision falls in Claude Code's own prompt, which offers to allow
 a command permanently, and in auto mode no prompt comes.
-
-**A check tool is entered in the project's dependency file by this run only
-where the record on it says yes.** The dependency file is whatever this
-stack declares its packages in — `pyproject.toml`, `package.json`,
-`Cargo.toml` and the like — and the record is the section `## Dependency
-permission` of `docs/agents/environment.md`, read off the main branch as last
-fetched, `git show origin/main:docs/agents/environment.md | tr -d '\r'` after
-a fetch, which reads a record committed with CRLF as the same record with LF,
-except in the session in which the question was answered, where the answer
-is known before it has landed. The permission covers the tools this workflow
-enters for its own checks and nothing else: what a task enters for the thing
-it builds is that task's work. No hook holds any of this — tasks change the
-dependency file all the time, and a guard on it could not tell the two apart
-— so it is a rule on the run, and it is said here as one.
-
-Where no record stands and the user is there, put the question, once, and
-put it whether a dependency file exists yet or not. A choice in the form of
-question 3 of
-`setup-project` step 4: through the harness's choice widget, in the user's
-language, alone in its call, every point in a field of its own, and no
-recommendation. It names no file, the project's own included.
-
-- **In the header: a name for the subject, the project's packages**, as
-  telling as it can be, of twelve characters at most.
-- **In the question line**: whether the run may from now on add check tools
-  to this project's packages itself.
-- **In the yes, label and line**: from now on the run adds such tools itself
-  and does not ask again.
-- **In the no, label and line**: the run adds nothing itself and asks each
-  time.
-
-The no's line stops there, on purpose: that the unattended mode is not to be
-had under a no costs nothing with them there, the run asking each time, and
-it is said where it bites — step 8 puts this question a second time, with
-that consequence under its no.
-
-Under a yes nothing more is asked: step 4 enters the tool, with the user
-there and with nobody there. Under a no, ask about each tool that can be
-entered there, in the same form, each alone in its call:
-
-- **In the header**: the same name.
-- **In the question line**: the tool by its name, the check it is for in
-  ordinary words, and whether the run may add it to the project's packages.
-- **In the yes, label and line**: the run adds it and sets the check up with
-  it.
-- **In the no, label and line**: where a no leads for this tool, as it
-  stands at that moment — one of three. The run installs it outside the
-  project on this machine, where the install record says yes. They get the
-  command to install it outside the project themselves, where that record
-  says no or was never written. The check stays off, where the tool has no
-  way outside the project and no other tool is left for the class.
-
-The command of the second way installs the tool outside the project — on a
-route of the record, `brew install prettier` or `npm install -g prettier`
-say — and stands in the question that puts the decision on the class at once,
-below, in its field and in backticks, and is handed over once more as a line
-of its own on the first answer, last in the message that ends the turn,
-backed and as it runs from wherever they are, by "A command handed over runs
-as it stands" above. It is never the line that enters the tool into the project's
-packages, `npm install --save-dev prettier`: that is what the no just
-declined, and a no to a tool in the packages is not a request for the same
-line by their hand. A tool with no way outside the project — a package of
-type definitions, `@types/node` say, which only the project's packages can
-carry — takes the third way: the check stays off, no command is handed
-over, and the no's line says so and promises none.
-
-**Where the tool has no way outside the project and another tool is left for
-the same check, the question has three answers**, since a tool other than
-the one proposed needs their yes. The header, the question line and the yes
-as above. The second answer, label
-and line: no, the other tool instead, named — and where that leads for it,
-one of three. The run installs it outside the project on this machine and
-sets the check up with it, where the install record says yes. They get the
-command to install the other tool outside the project themselves, where that
-record says no or was never written. The run asks them whether it may add it
-to the project's packages, where that tool too has no way outside — which is
-this question again, put for the other tool. The third answer, label and
-line: no, and the check stays off. Under the second the other tool goes the
-way its line named, by the paragraph below; under the third the class
-becomes `skipped (user)`, its reason naming both tools and what was
-declined. In every other case the question keeps its two answers.
-
-The line that the run installs a tool outside the project comes only where
-the run may install that tool itself: where the install record says yes, and
-the install brings no compiler, no runtime and no system packages along —
-`brew install pmd` brings `openjdk` with it, and a browser for tests with
-`--with-deps`, `install-deps` or `--install-deps` brings the system's own
-packages — since a runtime and those packages stay the user's under every
-answer, by the paragraph below. Where it would bring one, the line is the
-one that gives them the command, and the class goes into the question that
-paragraph puts under a no, with the same two answers and all that follows
-them: the field says what the tool brings along and what their yes covers.
-
-After a no the run goes the way that line named, by the paragraph below.
-
-**A tool that lands outside the repository — or a browser for tests that
-Playwright, Cypress or Puppeteer downloads into the vendor's cache — is
-installed by this run only where
-the install record says yes**, read where the guard reads it: the section
-`## Install permission` of `docs/agents/environment.md` on the default branch
-as last fetched, which the session-start line printed — or, in the session
-that landed the record, the fetch `setup-project` step 8 made after its merge,
-that line having been printed before the record existed — never the working
-tree.
-Under a yes there is nothing to ask: step 4 runs the backed command. A
-compiler or a runtime, anything needing `sudo`, anything piping a script from
-the network into a shell, a branded browser — `chrome`, `msedge` and their
-channels — that Playwright installs at the system's own location over the one
-already there, the system packages `install-deps`, `--with-deps` or
-`--install-deps` install, and anything landing outside the places the record
-names and the directories its routes answer stay the user's under
-every answer. Where the record says no, or was never written, the run
-installs nothing, which is what the no of the install question said: with
-the person there the decision on the class is put at once, here, as a
-question, before the offer of the unattended mode in step 8 and never left
-open across a handover or a merge, and on the single-class route from a
-build as well, on the build's branch, where a check class needs such a tool
-in a build: `build-work` step 3 hands no command over for a check class's
-tool and takes no decline for it, under "If they decline, the run acts on
-it" there. The class whose tool would bring a compiler, a runtime or the
-system's own packages along under a yes, by the paragraph above, is decided
-here too, in the same question with the same two answers and all that
-follows them; and a no, here and in the field below, is the record saying no
-and no record written alike. A choice through the harness's choice widget,
-in the user's language, alone in its call, every point in a field of its
-own, and no recommendation, as every question of this step:
-
-- **In the header: a name for the subject**, the check, of twelve characters
-  at most.
-- **In the question field**: that for this check, in ordinary words, the
-  tool is missing, named; under a no, that outside the project the run may
-  install nothing; under a yes, that this tool brings along a compiler, a
-  runtime or the system's own packages, named, and that their yes covers
-  tools and browsers for tests and not these; that they can install it
-  themselves, with the command in backticks, backed and as it runs from
-  wherever they are — the change into the project's directory before it
-  where it needs one, by "A command handed over runs as it stands" above;
-  and the question line, how it is to go on.
-- **The first answer, label and line**: they install it themselves.
-- **The second answer, label and line**: the check is switched off.
-
-On the first: hand them the command, backed and as it runs from wherever
-they are, once more as a line of its own, last in the message that ends the
-turn, with where they type it by "Where the person types a command devloop
-hands them" above and the line `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface`
-prints before this handover — under `terminal` and under `desktop`, where the
-command asks nothing, in Claude Code with `!` in front, form A, the line given
-with the `!` and the text saying so, and under `terminal`, in a sentence of
-its own directly before the last sentence, that they type „fertig“ right
-after the command; where it asks something, `sudo apt install` say, and for
-every command under `panel`, `windows` and `unknown`, in the terminal that
-rule names for the situation, form B, the line without a `!`, the text naming
-what it asks where it asks and asking them to say here once it is through;
-in doubt B, with what it may ask —, and that
-once it has run the run reads that the tool is there and sets the check up;
-wait for the form's signal, the first of the two signs under A, the answered
-output or their word, and their word under B; then
-read with `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-tool-state --installed`, the
-command as handed over and the tool, both its lines, never `command -v`:
-the first reads the folder the installer writes to, the second whether the
-search path reaches the tool, which is where the chain calls it, `go
-install` putting a tool into `~/go/bin`, which often stands on no search
-path. Set the class up in step 4 where the second line says found — the
-branch is cut after the signal, as after the last answer — and step 4
-writes the line for that install into `docs/agents/environment.md`, since
-the hook that writes the line for an install the run made does not see one
-the person typed, with `!` as little as in a terminal, as step 4 says.
-Where the first line says found and the second not found, say so and say
-how they put the folder on their search path, step by step, at the next
-message that ends a turn with text: that the command installed the tool into
-the folder, both as the first line names them; that the folder is not in
-their `PATH`, the term untranslated and said to be the list of folders in
-which their computer looks for programs; that the check therefore does not
-find the tool; then the steps by the surface and the system, as "The steps
-that put a folder on the search path" below has them;
-and that the run then finds the tool and sets the check
-up. The class stays as it stands until then, and the start those steps lead
-to reaches this step again for it through step 4 of the next task, where
-the tool, now on the search path, takes it into step 4 of this skill. Where
-the first line says not found, put the same question again, with the place
-that was read and that the tool does not stand there in its question field
-before the question line, and so each time the tool is not there after the
-signal, until they choose the check off or the tool stands there: no check
-goes off but on their choice, which is the second answer, and not on a tool
-not found. On the second the class becomes `skipped (user):` with that
-reason, naming the tool and that the person did not install it — whether or
-not another tool would be left for the class; another tool is not put to
-them after the check was switched off. This holds for every class whose
-tool is missing under a no, `secrets` included, which step 1 says is never
-skipped on the run's own judgement and is decided here by theirs, and a
-class is never left `empty` for it. And so does a class whose only way
-was into the packages and they said no to
-that — the class becomes `skipped (user):` with that reason, naming the tool
-and what was declined, or both tools where the question offered another and
-they chose the check off — not `empty`. With nobody there neither record says
-no: the unattended mode does not start under one.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text path-steps`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-and-run`
 
 ## Cut the branch, after the last question and before the first write
 
@@ -588,80 +335,16 @@ third of the names above.
 
 ## Step 4 — Put each class in place: its tool, its target, its findings in stages
 
-First the answer to step 3's question on the dependency file, where it was
-put: write it into `docs/agents/environment.md` with the editing tool, as a
-section of its own in the shape of the install record — one key and one
-value per line, spelled exactly, ASCII only, since the skills that read it
-read the start of each line:
+First what the class needs standing. A tool inside the project goes into its
+manifest here. A tool outside it that is missing on this machine is installed
+here, as the rule below says.
+The class counts as `filled` only once the tool answers.
 
-    ## Dependency permission
-
-    dependency-tools: yes
-    dependency-answered: YYYY-MM-DD
-
-`dependency-tools` is the answer, `yes` or `no` and nothing else, and
-`dependency-answered` the date it was given. It lands with this branch — in
-step 7's pull request, or in the caller's where this skill was called for one
-class — and from then on it is read off the main branch.
-
-Then what the class needs standing. A tool inside the project goes into its
-manifest here, under a record saying yes or the user's yes to that tool in
-step 3. A tool outside it, where step 3 found the record saying yes,
-is installed here: run the backed command yourself, with the user there and with
-nobody there, without asking again, with ten minutes on the call, 600000
-milliseconds, as "When a command does not answer" says; the guard passes it
-where every place it lands is one the record names or the answer of a route
-it names, and blocks it otherwise, and "A guard's block is not a decline"
-above says what follows a block, the rule inserted after the backed command
-below what follows the three other ways an install does not go through with
-nobody there. The class counts as filled only
-once the tool stands at the path the installer writes to, never where
-`command -v` finds one. Report the command as it ran, what it is backed by,
-what came back, what stands at that path, and what the package manager did
-besides, by the text on an install standing alone below — it updates
-itself, fetches what it needs for that and cleans up unasked — in the pull
-request body that lands the class, step 7's or the build's where this skill was
-called for one class; the standing fact — the install command as whoever
-clones the project runs it, without the redirections of the call, and the
-folder it installed into — is written into `environment.md` under
-`Installed outside the project` by the hook `post-tool-use-install-fact.sh`
-the moment the install went through, from what the guard read when it let
-the command through, and this run writes no second line for it. Where the
-hook says it did not write, its message says why: where the install did not
-stand alone in its call, so that the call's exit was not its own, the run
-reads whether the tool stands in the folder the message names, and where it
-does, writes the line with the call of
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-note` the message gives; where the
-tree stood on the main branch, the file was missing or it could not be
-replaced, the message carries the line, and the run puts it there as it
-stands, through the same program once the branch stands, the file stands or
-what stood in the way is cleared.
-
-**A tool the person installed themselves, on the first answer of the
-question step 3 puts, the hook does not see**: the command was typed in
-Claude Code with `!` in front or run in a terminal outside it, and in no
-call of this run either way. Its line is this step's to write,
-under the same heading `Installed outside the project` of `environment.md`
-and in the form the hook writes, by the program the hook writes it with:
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-note put` with the folder step 3
-read the tool at and the install command alone, in single quotes, without
-the change into the project's directory the question put before it, for a
-browser download as for a tool; the program writes the line in its form and
-not a second time where it stands already. On the branch this step writes
-on, the one cut after their word at a first setup and on the route from the
-step after a merge, the caller's where this skill was called for one class,
-since step 3 stands before the cut and writes nothing, and the program
-writes nothing on the main branch.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text backed-command`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-alone`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-not-through`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-tool`
 
 This is where it matters most: a check class is filled by naming a tool, so
 this is the likeliest place in the whole workflow for a wrong path to be typed,
-and the class counts as filled only once the tool stands there.
+and the class counts as filled only once the tool answers.
 
 A class is filled under its canonical names, and this is where its target is
 made: in the task runner `setup-project` created, a thin target calling the
@@ -696,7 +379,7 @@ Only after the class is green does it become blocking.
 Where `.github/workflows/checks.yml` stands — step 8 writes it — and a class
 that becomes blocking here needs a tool that exists only outside a project,
 enter that tool's installation line for the platform's machine in the
-workflow file in the same commit, backed as above. The file runs `check`, so
+workflow file in the same commit, read as the rule above says. The file runs `check`, so
 the class runs there from this commit on, and without the line it would go
 red on a tool that is not there.
 
@@ -730,7 +413,7 @@ before writing `filled`, and where the command did not run, say so with the
 command and the message rather than recording a class as proven.
 
 **The proof is written into the pull request that switches the class on**,
-as the report of an install is in step 4. One line per class: what was
+as what was installed is in step 4. One line per class: what was
 broken, which target ran, what came back, and that it was put back. That is
 step 7's pull request; the caller's where this skill was called for one
 class, handed up to it with the class; and step 8's own where a class is
@@ -785,7 +468,7 @@ no class is `empty` any more.
 ## Step 7 — Land the check suite on the main branch
 
 Skip this whole step when this skill was called for a single class, from any
-of the four things the opening names. That branch belongs to the caller, and
+of the three things the opening names. That branch belongs to the caller, and
 the caller lands it with the rest of its work, as the opening says.
 
 Otherwise the branch cut before Step 4 has to reach the main branch now, before
@@ -797,8 +480,8 @@ at all. Leaving it unmerged would rest on a run improvising the merge on its
 own, which is not something to build on.
 
 **Never merge yourself.** Open a pull request — its body carrying the red
-proof of step 5 for every class it switches on, and step 4's report where a
-tool was installed — and arm the platform to merge it
+proof of step 5 for every class it switches on, and what was installed, as
+step 4 says — and arm the platform to merge it
 once the gates pass, then prove the merge where it happens — `gh pr view --json
 state,mergedAt`, `MERGED` with a time in it — before anything here stands on it.
 A report of success is not evidence, and the git log immediately after arming is
@@ -907,8 +590,8 @@ fast-forward fails, stop as that section says, opening with that the merge
 has landed on GitHub and nothing is lost, and that only the local main
 branch cannot be brought to that state, and build nothing on it — step 8 is
 not reached. Everything after
-this step then stands on the main branch as freshly fetched, where the
-install guard reads the record and where step 8 cuts; and a later cut under
+this step then stands on the main branch as freshly fetched, where
+step 8 cuts; and a later cut under
 this name meets no landed branch, which a squash merge leaves with a commit
 of its own and the cut would otherwise switch back to.
 
@@ -927,7 +610,7 @@ Only when no class is `empty` any more. While one is, the mode is unavailable
 whatever the user answers, and asking would be a question with one possible
 outcome. That is the one condition, and it holds at every first setup once
 step 7's merge is proven, since the setup fills no class and this skill
-decides every one: the five things below are read, and where they do not
+decides every one: the three things below are read, and where they do not
 all hold the question is put, with auto-merge off and no gate on the main
 branch as much as with them — all but where GitHub offers no protection for
 this repository, read before the question below, where the statement stands
@@ -962,16 +645,9 @@ no answer showed a gate that binds and a query that could show one did not
 answer — a side's own, the query of a ruleset its rules named, or for a
 classic gate without `enforce_admins` the query for `.permissions.admin` —
 say the binding could not be determined rather than reporting the gate either
-way. Then the three records, as the paragraph above reads them. Where the
-mode is set up by all five, say that it is and skip the rest of this step —
-unless `build-work` on its direct route or `plan-work` at the end of
-Stage 1 called this step for the question on the rule for the classifier of
-auto mode alone, where `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-question`
-ended with 0 there: then put that one question, in its form for a start
-with `--auto` below, and nothing else of this step. The rule is no
-condition of the mode: without it the run starts, and a refusal of auto
-mode on an install by one of the ways the rule names leaves the issue that
-brings the question. A gate that is there and binding is not enough for
+way. Then the record, as the paragraph above reads it. Where the
+mode is set up by all three, say that it is and skip the rest of this step.
+A gate that is there and binding is not enough for
 that: with a record that does not say yes, or with auto-merge off, the
 question below is put all the same.
 
@@ -1007,8 +683,7 @@ the message, close nothing, and the question is not put.
 
 **The question, in the form of the other questions of this skill**: a choice
 through the harness's choice widget, in the user's language, alone in its
-call, every point in a field of its own, and no recommendation, on the
-pattern `shared/install-question.md` sets out. What it decides: whether work
+call, every point in a field of its own, and no recommendation. What it decides: whether work
 in this project may run alone at all — a permission for this repository,
 which each piece of work is asked separately whether to use, at the end of
 its sharpening, `--auto` being that answer given up front. Nothing stands
@@ -1094,226 +769,13 @@ Nothing more is said on the no: that typing `/devloop:start-work --auto`
 where a piece of work starts sets the mode up then stands in the no's own
 description already.
 
-**On a yes — their answer, or the flag where the gate stands — one question
-more, directly after it and before the two permissions: whether devloop may
-enter a rule into their `~/.claude/settings.json`**, so that auto mode does
-not block installs in devloop projects by itself. The rule names the eleven
-routes whose place the install guard asks and the three browser installers;
-it is an entry of the list `autoMode.allow`, which the classifier of auto
-mode reads as an exception to its own rules, and it can stand in their
-settings alone: the page "Configure auto mode" of Claude Code says the
-classifier reads no `autoMode` from a project's `.claude/settings.json` or
-`settings.local.json`. Which form the question takes is decided first, by
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-question`, run once, with the
-shell: it ends with 1 where the rule stands already, `read: 0` on its
-second line, and then the question is not put, or where no open issue of
-this project carries an install auto mode refused in a run without them,
-and then the question is put in the form of the setup below; it ends with
-0 where the rule does not stand, or the settings cannot be read for it,
-and such an issue is open, and then the question is put in the form for a
-start with `--auto`, the paragraph after the next; it ends with 2 where it
-could not decide — `gh` did not answer — and then say so with the command
-and the message it prints, as "When a command does not answer" says, and
-put the question in the form of the setup, which rests on nothing `gh`
-answers. The form of the setup, as the question above, alone in its call:
-
-- **In the header: a name for the subject, the rule**, as telling as it can
-  be, of twelve characters at most.
-- **In the question line**: whether devloop may enter a rule into their file
-  `~/.claude/settings.json`, so that auto mode does not block installations
-  in devloop projects by itself.
-- **In the yes, label and line**: devloop enters the rule, and it allows
-  installations only in projects set up with devloop.
-- **In the no, label and line**: auto mode can then refuse an installation;
-  without them the run then writes an issue with the reason and goes on with
-  the next task; and at the next start with `/devloop:start-work --auto`,
-  the input named as they type it in Claude Code and never the flag alone,
-  they are asked once more.
-
-**The form for a start with `--auto`**, put where
-the program ends with 0 — here, after the yes to the mode, and alone where
-`build-work` on its direct route or `plan-work` at the end of Stage 1
-called this step for it, the places where the person is there and a run is
-about to go alone. The program's lines name every issue it found: the
-number, whether it holds a task or concerns a check class, the way of the
-rule the command took, and the command. Alone in its call, in the same
-form:
-
-- **In the header**: the name for the subject, the rule, as above.
-- **In the question field, before the question line**: that auto mode, in
-  a run without them, refused that install, the command as the program
-  prints it, with its issue's number and not its title, though the program
-  prints the title too; with several, each install with its issue's number.
-  Nothing else stands there, no line of the run's own: not the task the
-  issue holds, and not whether the tool is on the machine yet or the issue
-  still open.
-- **In the question line**: the question above, unchanged.
-- **In the yes, label and line**: devloop enters the rule, closes the issue
-  and takes the task up again where the issue holds a task, sets the check
-  up again where it concerns a check class, both where issues of both kinds
-  are open; and the rule allows installations only in projects set up with
-  devloop. With several of a kind, the issues, the tasks, the checks.
-- **In the no, label and line**: the issue stays open; where they type the
-  command themselves, here in Claude Code with `!` in front — the command as the
-  program prints it, with the `!`, form A, each command named where several are
-  open — and then `/devloop:start-work`, devloop closes the issue and takes the
-  task up again, or sets the check up again, or both, by the kinds open as the
-  yes above has them; and until then they are asked again at every start with
-  `/devloop:start-work --auto`, the input named as they type it; with several,
-  the issues, the tasks, the checks. Where a command asks something,
-  `sudo apt install` say, and in doubt, the line says form B: that the issue
-  stays open; that the command, named, asks — a password —, in doubt what it may
-  ask, and is therefore typed in the terminal "Where the person types a
-  command devloop hands them" names for the situation the line of
-  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` has before the question, a
-  second terminal window, not the one Claude Code runs in, under `terminal`
-  alone; that `/devloop:start-work` typed here afterwards closes the
-  issue and takes the task up again, or sets the check up again, or both; and
-  the asking again at every start, as above. With one issue the fields stand at
-  the bound of `output-styles/devloop.md`; with two issues in form B, whose
-  commands ask or may ask, they can pass it, so the question does not fit the
-  widget and is asked as text at the end of the turn, with its text before it in
-  the same message, as the style says. The line with the `!` holds under
-  `terminal` and under `desktop` alone: under `panel`, `windows` and `unknown`
-  the line says form B for a command that asks nothing as well, that they
-  type the command, named, themselves in the terminal that rule names for the
-  situation, without a `!`, and `/devloop:start-work` here afterwards. No
-  line under this no carries the sentence on „fertig“ or the request to say
-  here.
-
-The issue's number in place of its title is an exception to
-`shared/refer-by-name.md`, for this question alone: the reason of that
-rule, that a wall of numbers is illegible where names read at a glance,
-does not meet this question, since the command before the number says what
-it is about, and the issue's title names the problem, the same refused
-install again. On the yes,
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-rule write`
-enters the rule, as the next paragraph says, and where it ends with 0 the
-run closes every issue the program named, `gh issue close` without a
-comment, since no wording for one is approved. A task an issue held is free
-then and is taken as any free task, by step 2 of `build-work`, which passes
-over a task only while a blocker of it is open. A check class an issue
-concerned keeps its cell `skipped (state)` until a build reads the table
-before a release: the state that cell names, the refusal of auto mode on
-that install, has ended with the rule standing, and the class goes to this
-skill on that task's branch, the third way of step 4 of `build-work`. The
-rule holds in the running session already: the settings page of Claude
-Code, "When edits take effect", says Claude Code watches its settings files
-and reloads them when they change. Where `write` ends with 2, say what the
-next paragraph has the run say where the program writes nothing, and the
-issues stay open. On the no nothing is written and the issues stay open:
-the question comes again at every start with `--auto` while one of them is
-open, and ends without a further step once they are closed. Nothing is
-stored on a no, in either form: whoever changed their mind would have to
-know of a file nothing in devloop shows.
-
-It is not put where the rule stands in the file already, word for word under
-`autoMode.allow`: `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-rule read`
-says so with exit 0 and writes nothing, and the program above reads it
-first. Where an earlier wording of the rule stands there instead, the rule
-counts as not standing, the new one allowing more: `read` ends with 1, and
-the question is put as where no rule stands. On the yes,
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-rule write` enters it, and
-nothing else does: the rule word for word as one entry of `autoMode.allow`,
-the list created with `"$defaults"` before the rule where the file or the
-list is missing, the rule appended where a list stands, the rule in the
-earlier wording's place where that stands, without a second entry beside
-it, nothing changed where it stands already, every other key and value of the file kept in its
-order, written over a temporary file so that no half file is ever left; the
-file is `settings.json` under `CLAUDE_CONFIG_DIR` where that is set, as the
-settings page of Claude Code says. Where the program writes nothing — the
-file is not valid JSON, a key stands twice, `autoMode` is not an object,
-`autoMode.allow` is not a list, or the write itself is refused — it names
-the reason with exit 2, and the run says that it could not enter the rule,
-with that message; that the run without them goes all the same; and that
-where auto mode refuses an installation, the run writes an issue with the
-reason and goes on with the next task. The program carries the rule; on a
-no an earlier wording stays where it stands. Without the yes the file is
-never touched, and a no here changes nothing of what follows.
-
-**Then the two permissions, before anything is set up, each put a second
-time where its record does not say yes.** The mode cannot run under a
-no to either: a tool the run may not install becomes an issue that holds its
-task and everything built on it, and a check whose tool may not be entered
-stays off. First the install question, then the one on the dependency file;
-after a no the other is not put, there being nothing left for it to decide.
-In the question field of each, before its question line, stands one line
-that names the permission: that work without them needs their yes to it — to
-installing tools outside the project, or to adding check tools to the
-project's packages itself. Where the record says no, a second sentence
-follows in the same field, that they said no to it; where no record stands
-on the main branch — the pull request carrying the answer never landed, say
-— the line is the first sentence alone. Nothing stands before the call.
-`shared/install-question.md` says of the question line that
-nothing else stands there: this line stands above it, in the question field,
-and the question line stays as it is.
-The question itself is put as it was the first time, alone in its call, with
-the line under its no that belongs to this second asking. The install
-question:
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-question`
-
-The question on the dependency file is the one step 3 describes, field for
-field, with the line above in its question field and one line changed: its
-no says that the run adds nothing itself
-to the packages, and that work without them is then not possible, every
-piece of work running with them. That a first setup puts this question in
-step 3 and again here is meant: here it is the second asking, with its own
-line under the no.
-
-**Every yes to one of the two holds for its permission, whatever follows
-it.** What follows is read off `checks.md` before anything lands: every row
-`skipped (user)` whose reason names an install they declined, did not make
-or did not run,
-or a tool they declined into the packages — the reasons step 3 writes — is a
-class the answers just given open again, by point 3 below, and every check
-tool installed outside the project that a yes to the dependency file now
-lets into the packages is one point 2 enters. That list, each class with
-the tool it takes, is said to the person in one line at the next message
-that ends a turn with text, its details standing in the pull request that
-carries them. It decides how many pull requests there are. Then, in this
-order, and none of it skipped for the records having to land first — that
-is what point 1 is for:
-
-1. **The records that changed land first** — the two permissions and the
-   answer about the mode — through a pull request, and are fetched before
-   anything is installed under them: the install guard reads its record off
-   the main branch as last fetched. Where the list is empty, so that nothing
-   is installed or entered under them, they land in one pull request with
-   the rest of this step — the workflow file, where the gate order below
-   writes one; otherwise in one of their own, ahead of it, and what points 2
-   and 3 fill lands with the rest in the second.
-2. **Under a yes to the dependency file**, every check tool that is
-   installed outside the project and can be entered there is entered, and
-   its class is proven red again as in step 5.
-3. **Every class on the list** — off only for an earlier no that the answers
-   just given lift, the reason in its `skipped (user)` cell naming what was
-   declined: an install they declined, did not make or did not run, filled with the tool
-   in the packages where the record on them says yes now and the tool can be
-   entered there, and outside the project where the install record says yes
-   now only where that does not hold, so that nothing it installs outside the
-   project is a tool point 2, which comes first, would have entered; a tool
-   they declined into the packages, with no other way left or with the check
-   chosen off over another tool, filled with the tool first asked about where
-   the record on the packages says yes now, and left off where only the
-   install record changed — is filled, by steps 4 to 6 for those classes, its
-   red proof into the pull request that carries it as step 5 says. That
-   changes rows the user switched off, and not without them: they are here
-   and have just said yes.
-4. **Only then the gate**, by the order further down, and only where every
-   answer is now yes; the workflow file carries the installation line of
-   every tool a blocking class now needs outside a project, as that order
-   says.
-
-**The install record, where this step changes it.** This step writes it as
-`setup-project` does, and only with the user there, which is what holds a
-record that opens a guard:
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-record`
+**On a yes — their answer, or `--auto` where the gate stands — the record
+and, where the gate is missing, the workflow file land together in one pull
+request, and after it the gate, in the order below.**
 
 **The record of the answer about the mode.** A section of its own in
-`docs/agents/environment.md`, in the shape of the install record — one key
-and one value per line, spelled exactly, ASCII only — so that a later run
+`docs/agents/environment.md`, one key
+and one value per line, spelled exactly, ASCII only, so that a later run
 reads the start of a line and not a sentence every run words differently:
 
     ## Unattended mode
@@ -1323,15 +785,15 @@ reads the start of a line and not a sentence every run words differently:
     unattended-answered: YYYY-MM-DD
 
 `unattended-mode` is `yes` where they said yes to the question, or typed the
-flag with the gate standing, and yes to both permissions; `no` otherwise,
-and then `unattended-reason` says in one line which no it was — to work
-running alone here, to installing, to the dependency file — or that the
+flag with the gate standing; `no` otherwise,
+and then `unattended-reason` says in one line that they said no to work
+running alone here, or that the
 platform refused the protection once it was set, after their yes, or that the
 checks do not pass on the platform, the workflow on the main branch red
 from the code, which are no answer of theirs; the reading ahead of the
 question, at which GitHub offers no protection, gives no answer and writes
-no record, as that paragraph says. Under a yes there is no reason line. `unattended-answered` is the date. Each of the
-three records is written only where its answer changed or no record stood:
+no record, as that paragraph says. Under a yes there is no reason line. `unattended-answered` is the date. The
+record is written only where its answer changed or no record stood:
 a no over a no leaves the file alone, and no pull request is opened for a
 date. Where the file still carries the answer as a sentence rather than as
 this section, that sentence goes with the first writing of the section.
@@ -1352,8 +814,9 @@ above. After this step's last question and before its first write: cut the
 branch by the cases there, which fetch, switch to the main branch and
 fast-forward it before a fresh cut — step 7 has done so where it ran before
 this step, and reached alone through `--auto` this step stands wherever the
-run stood when the flag was typed. As few pull
-requests as point 1 above allows, one or two, each landed the way step 7
+run stood when the flag was typed. One pull
+request, and a further one only where the order below names one of its own,
+each landed the way step 7
 lands one: armed where a gate stands, and handed to them to merge where none
 does yet, since they are here, in the text step 7 hands a merge over with.
 After every merge that is proven: fetch — three attempts, by the command
@@ -1363,15 +826,14 @@ branch locally and, by the rule of step 7, on the remote, and only
 then cut it again for the next pull request. Where the fetch fails on its
 third attempt, or the fast-forward fails, stop as that section says, opening
 with that the merge has landed on GitHub and nothing is lost, and that only
-the local main branch cannot be brought to that state; nothing more is cut
-and nothing is installed under records not yet fetched.
+the local main branch cannot be brought to that state; nothing more is cut.
 
 **Setting the gate up, in this order. Do not collapse it.**
 
 1. Write `.github/workflows/checks.yml`. It installs before it checks: first
    the project's own dependencies, then every tool a blocking check needs
    that exists only outside a project, each with its vendor's installation
-   line for the platform's machine, backed as step 4 backs a command. Then
+   line for the platform's machine, read as the rule on installs in step 4 says. Then
    it runs `check` and nothing else, the target that runs every blocking
    class and that this skill keeps true, so that a class that becomes
    blocking later runs on the platform too. Land it on the main branch the

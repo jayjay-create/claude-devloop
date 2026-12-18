@@ -6,7 +6,5 @@
 # line that stands here and that it prints no more.
 skills/build-work/SKILL.md:  act is theirs or their say-so is, and this picks up as soon as they say which;
 skills/build-work/SKILL.md:meanwhile; the tasks are in the tracker and this picks up as soon as they
-skills/setup-checks/SKILL.md:On the first: hand them the command, backed and as it runs from wherever
-skills/setup-checks/SKILL.md:once it has run the run reads that the tool is there and sets the check up;
 shared/fetch-three-times.md:attempt was ended; and that this picks up as soon as they say it is cleared,
 shared/merge-handover.md:nothing happens here until then: this picks up as soon as the form's signal

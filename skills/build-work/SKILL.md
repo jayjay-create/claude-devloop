@@ -147,8 +147,9 @@ one rule and not as eight:
 - **An install that does not go through** — the rule on installs below the
   list of step 3 says what follows, for the task and for a check class.
 - **A class `setup-checks` cannot set up** — `secrets` whose tool cannot be
-  installed, and a guard fired on text where the editing tool does not
-  reach. The task ends there and not the run: the issue, the task put down,
+  installed: the rule on installs below the list of step 3 says what
+  follows. And a guard fired on text where the editing tool does not
+  reach: the task ends there and not the run: the issue, the task put down,
   the next taken, as "A guard's block is not a decline" in that skill says;
   the class stays as it stands.
 - **A check chain that does not finish inside its call** — step 1, step 3
@@ -1292,6 +1293,7 @@ the run says where one does not hold:
    where protection is available, a public repository or a paid plan where it is
    not — and say that the attended mode works unchanged in the meantime, because
    there the person answering step 5 is the one who merges.
+
 **Where the mode is not set up, the direct route sets it up rather than
 refusing.**
 
