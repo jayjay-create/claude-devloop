@@ -296,57 +296,25 @@ round changes how many rounds a frontier takes and not when the stage ends.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text three-questions`
 
-**A tool outside the project that the work needs is named, and who installs it
-is not settled here**: not as an assumption of a round and not with them, since
-the install record read at the build decides it, `build-work` step 3 point 7,
-and the record can change between the planning and the build. Whether such a
-tool stands on this machine is read, never assumed: before anything is said of a
-tool outside the project anywhere — in the assumptions of a round, a comment on
-the planning issue, a brief to an agent, the spec or a message — run
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-tool-state --planning` once, with the shell,
-with every such tool named so far, each as it is called on the command line and
-a browser for tests as `VENDOR:NAME`, as the program's head says, and say of a
-tool only what the program printed: a command found, with the path, or not found
-on the search path; a browser found in the version the project's test tool
-needs, not found there, or not read, with the cause. A tool the code read for a
-round names — a script of the project that calls `yq`, say — is known before
-that round, so the program runs before the round and the round's assumptions
-carry its line as the next sentences say. It reads this machine and nothing
-else, and says of the record only that the build decides — even where another
-program printed today's answer, as
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions`, run for the question on
-the mode below, does in its line on condition 6: the answer can change before
-the build. That holds for what the planning says in its rounds and in the
-spec, up to the mark; the one place that names today's answer is the refusal
-at a mark the hook blocks on condition 6 or 7, below, which says why the run
-without them does not start now. No mechanism holds either half: under
-`--planning` the program prints
-no answer, and which tools the code the planning reads needs, when the program
-is run and what the planning says of the record, no program and no hook sees;
-what the program gives is the one line a planning has to say of a tool, and the
-record's answer it does not give: its line on the record says that the build
-decides. Where the line says not found — a command not on
-the search path, or a browser that does not stand in the version the project's
-test tool needs, missing on this machine as the command is — the assumptions of
-the round say that the work needs it and that it is missing, and that whether
-the run installs it at the build or they get the command for it is decided by
-their permission to install as it stands for this project then. Where the line
-says not read, the assumptions say that the work needs the browser, that whether
-it stands on this machine in the version needed cannot be read now and why — the
-cause the line names, said in their language and not in the program's words —
-and that the same permission decides. Where a tool becomes known only after the
-round — in a draft, in the comparison or in the spec — run the program then, and
-say what the assumptions of a round say of such a tool at the place where they
-next read: with them there, in the message that ends the turn that found it,
-before the design question where that is the next; after the answer "The plan
-without them", in the halt before the first build, which `cut-into-tasks` says
-beside the spec; after "Full flexibility", in the last message of the run, which
-names what the build installed under their yes, `build-work` step 3 point 7,
-since the mode without them starts under a yes alone, so that there they read
-the install and not the question who installs. The comment of the stage that
-found it carries the program's line as well. No stage of this skill judges an
-install: not the comment of Stage 2, and not the spec, whose sections below say
-where such a tool stands.
+**What the work needs of tools outside the project is read on this machine
+before anything is said of it**: `command -v <tool>`, where that finds nothing
+the folder its command installs into, and for a browser for tests the vendor's
+own listing. What is missing stands in the assumptions of the round, with the
+command that installs it at the build, what that install brings along of
+runtimes, read off what the package manager prints, and that their yes to the
+plan allows the install; at the latest it stands before the question whether
+the idea is understood. The command is read off the vendor's page or off what
+the package manager prints for that name, never written from memory. Where it
+needs `sudo` or asks for a password, the build cannot run it: say that the
+command is theirs and why, and where they type it, and go on with the
+planning. What cannot be read yet, a browser for tests before its package
+stands in the project, say, the plan names all the same, with its command. A
+programming language that stands on the machine in a version the project does
+not carry is a question to them with two answers: they update it themselves,
+or the plan goes by the version that is there. A tool that shows only in a
+draft or in the spec stands in the spec and, with them there, in the next
+message that ends a turn; otherwise in the halt before the first build, or in
+the last message.
 
 Two things are not the user's job:
 
@@ -432,10 +400,8 @@ hold, which is what the line leaves out. Where no record stands — a setup brok
 off before the question among it — nothing: a line there would speak of an
 option they never took up. Where `--auto` was typed this session and the idea
 stands, the run does not stop at that: the person who typed it is here, so call
-`setup-checks` for its step 8 alone, which puts what has to be asked — the
-permissions a second time, where their record does not say yes, and the question
-on the rule for the classifier of auto mode, where it does not stand in their
-settings — and sets up what the answers allow. It is not reached while a class
+`setup-checks` for its step 8 alone, which puts what has to be asked
+and sets up what the answers allow. It is not reached while a class
 in `checks.md` is `empty`, and sets no protection while a pull request is open;
 either is said, with what would help, and the run carries on with them. When it
 returns, the tree stands on the main branch as freshly fetched: on a yes the
@@ -477,24 +443,23 @@ is nobody's to decide but theirs. It is defined here, in the one place it is
 asked, rather than as an exception written into the shared block: one sentence
 here touches one file, an exception there touches six.
 
-**Before asking, read six of the seven preconditions of the unattended mode**, so
+**Before asking, read four of the five preconditions of the unattended mode**, so
 the question is not put and then found to have had one answer all along. The
-seven stand numbered in `build-work` under "Unattended mode"; the third — no task
+five stand numbered in `build-work` under "Unattended mode"; the third — no task
 in range blocked by anything outside it — cannot be read before a cut exists and
-stays at the build. The other six can be read now: no class in `checks.md` is
+stays at the build. The other four can be read now: no class in `checks.md` is
 `empty`; a failing gate genuinely blocks a merge on the remote and binds this
 account — both queries, since each is blind to one kind of protection, and the
 binding read per kind, as that list spells out; Claude Code runs in auto mode,
 read by running `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` in the one
 call with `libexec/devloop-start-conditions` below, and reading the mode the hook on
-that call puts beside its result, as condition 4 of that list says; the
+that call puts beside its result, as condition 4 of that list says; and the
 repository can merge without a person, auto-merge on (`gh api repos/OWNER/REPO
--q .allow_auto_merge`) and a gate for it to wait on; and the two records say
-yes, on installing and on the dependency file. For the gate and auto-merge, read
+-q .allow_auto_merge`) and a gate for it to wait on. For the gate and
+auto-merge, read
 the state; do not read `environment.md`'s account of it — the repository says
-whether it still holds. The two records are the exception: there the file on the
-main branch is the state itself, and it is read as the paragraph above reads it.
-Read the five beside the mode, and the mode itself, by one call: run
+whether it still holds.
+Read the three beside the mode, and the mode itself, by one call: run
 `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions` once, with the shell and
 without an argument, since no task exists yet, and
 `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` behind it in that call, so
@@ -505,7 +470,7 @@ it does not hold, and the cause; or that it is not established, the query that
 did not answer and its message, which is a condition that does not hold, said as
 not established and never read as a yes or a no. For 3 it prints that it is read
 only with the range, and for 4 that the hook reads it, which it does on this
-call, as said above. Read none of the five yourself beside that call. Where the
+call, as said above. Read none of the three yourself beside that call. Where the
 mode is not set up, the paragraph above has said what is said, and nothing is
 added here. Where it is set up and a class is `empty`, the two answers that send
 the run alone fall away and the question is not asked; say which one failed and
@@ -520,32 +485,9 @@ the terminal, and then to type `/devloop:start-work --auto`, the input named as
 they type it in Claude Code and never the flag alone; and that without the flag
 the planning goes on with them — and carry on with them. Where the mode could
 not be read, "When a command does not answer" holds and no wording of its own.
-The build reads all seven again when it starts, for two reasons written there:
+The build reads all five again when it starts, for two reasons written there:
 on the route that starts from a finished spec the build is reached without this
 question, and the state read here can change between now and then.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-issues-read`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text path-steps`
-
-**Before the mark, on either of the first two answers or on `--auto`, the
-question on the rule for the classifier of auto mode, where the mode is set
-up and `setup-checks` was not called for its step 8 at this start**, after
-the read above: run `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-question`
-once, with the shell, and where it ends with 0 — the rule does not stand in
-their settings, or they cannot be read for it, and an open issue of this
-project carries an install auto mode refused in a run without them — call
-`setup-checks` for its step 8 alone, for that one question in its form for
-a start with `--auto`, also where `setup-checks` was loaded in this session
-already, at an earlier start; that step changes nothing of the repository
-and, on the yes, enters the rule and closes the issues it named; where it
-ends with 1, nothing is asked; where it ends with 2, say that the query did
-not answer, with the command and the message it prints, as "When a command
-does not answer" says, and ask nothing. The rule is no condition of the mode
-and no start condition: on either answer the run goes on as the answer or
-the flag said, and the build takes a task the issue held as any free task,
-and a check class it concerned from its step 4. Where step 8 was called at
-this start, above, it put the question there, and it is not put twice.
 
 **On either of the first two answers, or on `--auto`, write the mark** — the
 command and what it is for are under "With nobody there" above, `build` on its
@@ -555,20 +497,16 @@ it. The hook on the mark lets the command through in auto mode alone, the
 mode condition 4 has read by now, and blocks it in every other; and only
 where the record of the answer to whether work may run here with nobody
 there says yes, which the hook reads at the write off the main branch as
-last fetched through `libexec/devloop-install-record --unattended`, and
-where conditions 1, 2, 5, 6 and 7 hold, which the hook reads at the write by
+last fetched through `libexec/devloop-record --unattended`, and
+where conditions 1, 2 and 5 hold, which the hook reads at the write by
 calling `libexec/devloop-start-conditions` without a range, the reading made
 before the question: where the record does not say yes, or one of the
 conditions does not hold or is not established, the hook
 blocks the write and names which and why, the record's line and the
 program's lines, the run does
 not write the mark another way, and since the person is here, say which
-of these failed and why, as `build-work` says for it, for 6 and 7 the
-sentence it gives, the one step 8 of `setup-checks` puts before its second
-questions, and with it, where the record says no, that they said no to it,
-as that sentence says: whoever hears that the run without them does not
-start hears why. Their answer can still change before the build, and that
-changes nothing about the run not starting now. Then carry on with them.
+of these failed and why, as `build-work` says for it.
+Then carry on with them.
 
 Post the hard core as a comment on the planning issue before moving on — the
 settled answers went there after every round — and the answer to the last
@@ -717,15 +655,14 @@ No new questions. Write down what was decided, in these sections:
   here.
 - **Implementation decisions** — the design that was chosen, the modules built or
   changed, their interfaces, schema changes, contracts. Taken from Stage 3, not
-  invented here. A tool outside the project that the work needs stands here
-  as needed, and with it the line `libexec/devloop-tool-state` printed for it, as
-  printed, which carries the day it was read, and not the program's line on
-  the record; who installs it does not stand here.
+  invented here. Every tool outside the project that the work needs stands
+  here with the command that installs it and what that install brings along
+  of runtimes, a programming language named as one and a tool missing on this
+  machine named as missing: the build reads here what the plan named.
 - **Test decisions** — the placed seams and what gets checked at each.
 - **Out of scope** — what someone might reasonably expect and will not get,
   starting from the hard core of Stage 1 and adding what the design and the
-  seams put out of reach. Never the install of a tool the work needs, which
-  the install record decides at the build.
+  seams put out of reach.
 - **Missing checks** — every class in `checks.md` this work would need and that is
   not `filled`, each with where it stands: for `skipped (state)` the state that
   keeps it off; for `skipped (user)` that the user switched it off, and why;

@@ -4,7 +4,7 @@
 # line, FILE:TEXT, as the command prints it with the line number taken out.
 # The program is red on a line it prints that does not stand here, and on a
 # line that stands here and that it prints no more.
-skills/build-work/SKILL.md:tree stands on the main branch as freshly fetched: on a yes read all seven
+skills/build-work/SKILL.md:tree stands on the main branch as freshly fetched: on a yes read all five
 skills/plan-work/SKILL.md:  Do not open a planning issue for it and do not plan it again. Offer to land
 skills/plan-work/SKILL.md:with the user there, stop and offer to build it, and say which kind it is; do not
 skills/plan-work/SKILL.md:returns, the tree stands on the main branch as freshly fetched: on a yes the

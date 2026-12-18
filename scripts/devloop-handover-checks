@@ -308,6 +308,15 @@ for n in $(grep -ho 'devloop-text [a-z0-9-]*`$' skills/*/SKILL.md | sed 's/devlo
       "lines",
       "silence: a line that starts with the insert marker or names libexec/devloop-text is the grant or an insert line of the granted form, and the name behind devloop-text is a file under shared/")
 
+check("programs",
+      "Every file of devloop that a loaded text names stands in the repository",
+      "skills/, shared/ and output-styles/",
+      r'''
+for p in $(grep -rhoE '(libexec|hooks|scripts|shared)/[a-z][a-z0-9.-]*[a-z0-9]' skills shared output-styles | sort -u); do [ -e "$p" ] || grep -rnF -e "$p" skills shared output-styles; done
+''',
+      "lines",
+      "silence: the line names a program, a hook or a shared text that stands, or no longer sends a run to one that is gone")
+
 check("grant",
       "Every skill that inserts anything carries the grant that lets the program run at load without a prompt",
       "skills/*/SKILL.md",
@@ -419,11 +428,11 @@ grep -cFx -f shared/arming-command.md docs/skill-conventions.md
       want=lambda root, got: ["1"])
 
 check("default-branch",
-      "The default branch is resolved in libexec/devloop-install-record, in libexec/devloop-setup-state and in libexec/devloop-start-conditions exactly as hooks/pre-tool-use-branch-guard.sh resolves it",
-      "libexec/devloop-install-record, libexec/devloop-setup-state, libexec/devloop-start-conditions and hooks/pre-tool-use-branch-guard.sh",
+      "The default branch is resolved in libexec/devloop-record, in libexec/devloop-setup-state and in libexec/devloop-start-conditions exactly as hooks/pre-tool-use-branch-guard.sh resolves it",
+      "libexec/devloop-record, libexec/devloop-setup-state, libexec/devloop-start-conditions and hooks/pre-tool-use-branch-guard.sh",
       r'''
-for f in libexec/devloop-install-record libexec/devloop-setup-state libexec/devloop-start-conditions hooks/pre-tool-use-branch-guard.sh; do sed -n '/^DEFAULT=\$(git symbolic-ref/,/^fi$/p' "$f" | cksum; done | sort -u | wc -l
-grep -l '^DEFAULT=\$(git symbolic-ref' libexec/devloop-install-record libexec/devloop-setup-state libexec/devloop-start-conditions hooks/pre-tool-use-branch-guard.sh | wc -l
+for f in libexec/devloop-record libexec/devloop-setup-state libexec/devloop-start-conditions hooks/pre-tool-use-branch-guard.sh; do sed -n '/^DEFAULT=\$(git symbolic-ref/,/^fi$/p' "$f" | cksum; done | sort -u | wc -l
+grep -l '^DEFAULT=\$(git symbolic-ref' libexec/devloop-record libexec/devloop-setup-state libexec/devloop-start-conditions hooks/pre-tool-use-branch-guard.sh | wc -l
 ''',
       "answer",
       "1 and 4: the lines from DEFAULT=$(git symbolic-ref to the fi that closes the fallback read the same in all four files, and all four carry the line DEFAULT=$(git symbolic-ref; four checksums of nothing are one line too, which is what the 4 holds",
@@ -822,14 +831,17 @@ def fixture(T):
     put(T, "shared/arming-command.md", "    " + ARM + "\n")
     put(T, "shared/status-forms.md", FORMS + "\n")
     put(T, "shared/install-tool.md", HANDOVER + "\n")
+    put(T, "output-styles/devloop.md", "Write in whole sentences.\n")
     put(T, ROADMAP, "# Roadmap\n\n## Decisions taken against\n")
     put(T, "docs/skill-conventions.md", "# Conventions\n\n    " + ARM + "\n")
     put(T, "hooks/pre-tool-use-merge-guard.sh", GUARD % ARM)
     put(T, "hooks/pre-tool-use-table-guard.sh", GUARD % FORMS)
     put(T, "hooks/post-tool-use-table-guard.sh", GUARD % FORMS)
     put(T, "hooks/pre-tool-use-branch-guard.sh", DEFAULT)
-    for name in ("install-record", "setup-state", "start-conditions"):
+    for name in ("record", "setup-state", "start-conditions"):
         put(T, "libexec/devloop-" + name, DEFAULT, 0o755)
+    for name in ("arm", "text"):
+        put(T, "libexec/devloop-" + name, "#!/bin/sh\n", 0o755)
     put(T, "scripts/devloop-expand", EXPAND, 0o755)
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     put(T, TITLES, get(here, TITLES), 0o755)
@@ -873,6 +885,7 @@ def selftest_in(T):
         ("shared-copies", "red", "a line of a shared text written out in a skill", lambda: add(T, PLAN, FORMS), PLAN),
         ("insert-lines", "red", "a line that names the program and is no insert line", lambda: add(T, PLAN, "Run libexec/devloop-text by hand."), ": Run libexec/devloop-text by hand."),
         ("insert-lines", "red", "an insert line naming no file under shared/", lambda: add(T, PLAN, INSERT % "no-such-text"), "no shared/no-such-text.md"),
+        ("programs", "red", "a shared text that names a program that is gone", lambda: put(T, "shared/fetch.md", "Run `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-gone` first.\n"), "shared/fetch.md:1: Run `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-gone` first."),
         ("grant", "red", "a skill that inserts without the grant", lambda: swap(T, PLAN, GRANT + "\n", ""), PLAN + ": inserts without the allowed-tools line"),
         ("language-block", "red", "a skill that does not end on the closing block", lambda: swap(T, PLAN, "\n" + INSERT % "closing" + "\n", "\n"), PLAN + ": does not end on the closing language block"),
         ("language-block", "red", "the opening of start-work above its heading: a line the check does not print", lambda: swap(T, START, "## How to talk while doing all this\n\n", ""), START + ': opening under "## How to talk while doing all this" | the check does not print this line'),
@@ -888,7 +901,7 @@ def selftest_in(T):
         ("arming-guard", "red", "the arming command changed in the merge guard", lambda: swap(T, "hooks/pre-tool-use-merge-guard.sh", ARM, ARM + " --now"), 'prints "0" where "1" is green'),
         ("arming-conventions", "red", "the arming command changed in the conventions", lambda: swap(T, "docs/skill-conventions.md", ARM, ARM + " --now"), 'prints "0" where "1" is green'),
         ("default-branch", "red", "the default branch resolved otherwise in one of the four files", lambda: swap(T, "libexec/devloop-setup-state", "DEFAULT=main", "DEFAULT=master"), 'prints "2", "4" where "1", "4" is green'),
-        ("default-branch", "red", "the opening line of the block changed in all four files, four checksums of nothing", lambda: [swap(T, f, "DEFAULT=$(git symbolic-ref", "DEFAULT_X=$(git symbolic-ref") for f in ("libexec/devloop-install-record", "libexec/devloop-setup-state", "libexec/devloop-start-conditions", "hooks/pre-tool-use-branch-guard.sh")], 'prints "1", "0" where "1", "4" is green'),
+        ("default-branch", "red", "the opening line of the block changed in all four files, four checksums of nothing", lambda: [swap(T, f, "DEFAULT=$(git symbolic-ref", "DEFAULT_X=$(git symbolic-ref") for f in ("libexec/devloop-record", "libexec/devloop-setup-state", "libexec/devloop-start-conditions", "hooks/pre-tool-use-branch-guard.sh")], 'prints "1", "0" where "1", "4" is green'),
         ("status-forms", "red", "the sentence on the forms changed in one of the two guards", lambda: swap(T, "hooks/pre-tool-use-table-guard.sh", "A status is", "A status reads"), 'prints "1", "0" where "1", "1" is green'),
         ("offers", "new", "an offer added to a skill", lambda: add(T, PLAN, "Then offer to go on."), PLAN + ":20: Then offer to go on."),
         ("offers", "gone", "an offer of the list reworded", lambda: swap(T, PLAN, "and offer to bring", "and bring"), PLAN + ": " + OFFER),

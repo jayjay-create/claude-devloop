@@ -17,9 +17,9 @@
 # ubuntu-latest, the reader's self-test and every handler of hooks/hooks.json
 # once with a harmless input of its event in a throwaway project, and is red
 # where the self-test or a handler answers otherwise than 0 - also each of
-# the four hooks that hand a command over, with an input on the path on which
+# the three hooks that hand a command over, with an input on the path on which
 # it hands over, twice, without CLAUDE_CODE_ENTRYPOINT and with it on cli,
-# red where one of the eight ends otherwise than with 2 and the place its
+# red where one of the six ends otherwise than with 2 and the place its
 # system has, and libexec/devloop-text skill-name twice the same way, red where
 # it ends otherwise than with 0, leaves ${DEVLOOP_SURFACE} standing or does
 # not carry the line libexec/devloop-surface prints for its system and its
@@ -456,14 +456,9 @@ jobs:
   # harmless - the
   # command ls for the tool Bash, a Write and an Edit of the project's README
   # on a branch cut from main, a permission request for ls, a session start,
-  # the start of a subagent of the type Explore in the
-  # form the vendor's hooks reference shows,
   # a stop, the result of ls and a failed ls for
   # the handler under PostToolUse and PostToolUseFailure without a matcher,
-  # which reads nothing where the input names no transcript, and
-  # the same two with a tool_use_id for the handler under the
-  # two events with the matcher Bash, which finds no note for that id and
-  # writes nothing - in a throwaway
+  # which reads nothing where the input names no transcript - in a throwaway
   # project outside the checkout with docs/agents/, a
   # commit on main pushed to a local bare origin whose HEAD is main, and the
   # work on a branch, since the branch guard blocks a Write on main by design.
@@ -475,20 +470,7 @@ jobs:
   # self-tests the step runs, that of libexec/devloop-arm has every case answered
   # by a stand-in for gh and none reaching GitHub, and a red case makes the
   # check red as a red case of the reader's does; the handlers start after it
-  # all the same. That of libexec/devloop-auto-mode-question has for gh a Python
-  # program behind the launcher the system runs off PATH, since a process
-  # started from Python does not find a shell script on Windows. The install
-  # guard is fed, under PermissionDenied, a counted refusal beside the
-  # harmless ls: the form of docs/skill-conventions.md, "Environment
-  # constraints, measured", the point "A refusal of auto mode on an install
-  # is recorded by the install guard", pipx install
-  # devloop-probe-does-not-exist with the classifier's verdict as reason,
-  # which the guard records through
-  # libexec/devloop-auto-mode-question record; the step then reads the record
-  # of the throwaway project and is red where the line is missing or not in
-  # its form, since that event ignores the exit code and the output of a
-  # hook, so that a fault on the way from the hook to the program would be
-  # seen nowhere else. The step runs every self-test
+  # all the same. The step runs every self-test
   # under libexec/, each file there that takes --self-test, found by that word so
   # that one added later runs without this step being touched, a python
   # program with the interpreter the step finds and any other by its own
@@ -499,21 +481,26 @@ jobs:
   # Windows finds no pgrep on PATH", which the step "what the checkout holds"
   # prints on every system.
   # The guard on the mark reads
-  # start conditions 1, 2, 5, 6 and 7 through libexec/devloop-start-conditions at
+  # start conditions 1, 2 and 5 through libexec/devloop-start-conditions at
   # a write of the mark in auto mode, 2 and 5 off GitHub through gh, every
   # query under libexec/devloop-bounded, and the record of
   # the answer to whether work may run here with nobody there before them,
-  # through libexec/devloop-install-record --unattended. The harmless inputs above never reach
+  # through libexec/devloop-record --unattended. The harmless inputs above never reach
   # that path - ls and a Write of README.md write no mark - so the step feeds
   # the guard a second input of its own after the handlers: the mark command
   # of shared/mark-command.md in auto mode, in the throwaway project, with a
   # stand-in for gh first on PATH that answers every call at once with a
   # refusal, so that the job reaches no GitHub whatever gh the system carries
   # and logged in or not, and no query waits on its bound. The step is red
-  # unless the guard ends with 2 and its block names condition 1, whose
-  # checks.md the throwaway main branch does not carry, 2 and 5 as not
-  # established with the stand-in's message, and 6 and 7, whose records it
-  # does not carry either; the block is printed on every system. The
+  # unless the guard ends with 2 and its block names the record, which the
+  # throwaway main branch does not carry, condition 1, whose checks.md it
+  # does not carry either, and 2 and 5 as not established with the
+  # stand-in's message; the block is printed on every system. After the
+  # cases of the hooks that hand a command over the guard gets the same
+  # input once more, the record on origin/main saying yes, the table there
+  # holding one filled class and a second stand-in for gh answering that
+  # conditions 2 and 5 hold, and the step is red unless the guard lets the
+  # write through with 0 and nothing said. The
   # program's self-test runs in the loop above with the others.
   # The step reads every exit code behind ||: GitHub runs it as bash
   # --noprofile --norc -eo pipefail, the command shell: bash stands for, and
@@ -530,39 +517,38 @@ jobs:
   # command bash -e {0}, so that under Windows it would be red by
   # construction and not for a fault; no defect stands behind that, the job
   # stock-take running on ubuntu-latest alone.
-  # The four hooks that
+  # The three hooks that
   # hand a command over - hooks/pre-tool-use-merge-guard.sh,
-  # hooks/pre-tool-use-identity-guard.sh, hooks/pre-tool-use-install-guard.sh
+  # hooks/pre-tool-use-identity-guard.sh
   # and hooks/stop-checks.sh - call libexec/devloop-surface on the path on which
   # they hand over and on no other, and the harmless inputs above reach that
   # path of none of them, as they never reach the guard on the mark's; the
-  # step on line endings below runs the install guard at a block and the Stop
+  # step on line endings below runs the Stop
   # hook at its last attempt, with CLAUDE_CODE_ENTRYPOINT as the system has it,
-  # and reads of their messages the cause and the check's own output, never
+  # and reads of its message the check's own output, never
   # the words on where a command is typed, and nothing else runs the merge
   # guard or the identity guard on that path. So the step feeds each of the
-  # four an
+  # three an
   # input of its own after the handlers, in the throwaway project, prepared as
   # the hook needs it: the merge guard gh pr merge 7 --squash; the identity
   # guard a commit with git -c user.email, a command that stands in the JSON
-  # the hook reads and is run by nobody; the install guard an install no
-  # record opens, origin/main there carrying none; the Stop hook the third
+  # the hook reads and is run by nobody; the Stop hook the third
   # attempt at a blocking filled class whose check is red, the table and its
   # runner written into the working tree. Each input runs twice: without
   # CLAUDE_CODE_ENTRYPOINT, which the case takes out with env -u, since the
   # variable reads cli where scripts/devloop-run-workflow runs the step in a
   # session of Claude Code; and with it on cli. The step is red unless every
-  # one of the eight ends with 2 and its message carries the words on the
+  # one of the six ends with 2 and its message carries the words on the
   # place its situation has - under windows-latest Git Bash in both, the
   # system going before the surface; on ubuntu-latest, macos-latest and alpine
   # a terminal and not Claude Code without the variable, and with cli Claude
   # Code with ! in front and the sentence that has the person type their word
   # right after the command, a word no other situation's message carries. The
   # merge guard and the identity guard print a command line, read too, with
-  # the ! under cli and without it elsewhere; the install guard and the Stop
-  # hook name the place alone. A case that comes out otherwise prints the
+  # the ! under cli and without it elsewhere; the Stop
+  # hook names the place alone. A case that comes out otherwise prints the
   # message. What libexec/devloop-surface reads under Windows its self-test shows
-  # in the loop above; what the four messages say there, these cases.
+  # in the loop above; what the three messages say there, these cases.
   # The step runs the self-test of
   # scripts/devloop-handover-checks after that of scripts/devloop-run-workflow,
   # under macos-latest alone, red where it is red: the program is run before
@@ -579,32 +565,6 @@ jobs:
   # ubuntu-latest alone, and a command of it that only a GNU tool takes
   # would break it on the Mac without a sound. On the three other systems it
   # is left out, a line printed that says so and why.
-  # The folders the install guard reads: a step of its own before the step on
-  # line endings, which stays the last. It starts the
-  # install guard in a throwaway project whose record origin/main carries,
-  # the installers answered by stand-ins and uname by a stand-in that answers
-  # as Git Bash answers on windows-latest, MINGW64_NT-10.0-26100,
-  # docs/skill-conventions.md, "Environment constraints, measured", the point
-  # "On windows-latest the bash of Git for Windows answers",
-  # or Linux, so that each of the four systems walks both readings of a
-  # folder: an answer, a variable before the command and a path written in
-  # it in the form of Windows read as the folder it names, and the same
-  # words read as the three other systems read them where the system is
-  # another. With them an answer
-  # that ends in a carriage return, the first folder of GOPATH, the folder
-  # of a global npm, and an installer written with its path, asked only
-  # where that path is the one the path finds for it and not at all where
-  # the command sets PATH, the interpreter of a python -m pip by the same
-  # rule. Under windows-latest
-  # alone, where cygpath stands on the path, the last cases give the guard
-  # its project's directory, the directory of the command and the home
-  # directory in the forms of Windows, and libexec/devloop-tool-state an answer
-  # in them that names a folder of the step with the tool standing in it;
-  # on the three other systems a line says that these are left out and why.
-  # No case asks an installer itself: what the installers answer under
-  # Windows stands in docs/skill-conventions.md, "Environment constraints,
-  # measured", the point "That no run has met a form is no reason not to read
-  # it".
   # The job has thirty minutes on each of its four systems: they hold a
   # runner under windows-latest twice as slow as a fast one, with room for
   # the steps the job gains, and a step that hangs is still stopped at them.
@@ -672,9 +632,9 @@ jobs:
           { command -v python3 && python3 --version; } || echo "no python3 on PATH"
           echo "pgrep: $(command -v pgrep || echo 'not on PATH')"
           git config --show-origin --get core.autocrlf || echo "core.autocrlf unset"
-          git ls-files --eol libexec/devloop-command-reader hooks/pre-tool-use-install-guard.sh
+          git ls-files --eol libexec/devloop-command-reader hooks/pre-tool-use-mark-guard.sh
 
-      - name: every self-test under libexec/, every handler of hooks.json once with a harmless input of its event, the install guard under PermissionDenied with a counted refusal, whose record must stand afterwards, the guard on the mark blocking a write of the mark in auto mode, GitHub answered by a stand-in, the guard on the PowerShell tool turning a call down where docs/agents/ stands and letting it through where none stands, and each of the four hooks that hand a command over on the path on which it hands over, without CLAUDE_CODE_ENTRYPOINT and with it on cli, and libexec/devloop-text skill-name carrying the line of libexec/devloop-surface in the rule on the two forms, without CLAUDE_CODE_ENTRYPOINT and with it on cli
+      - name: every self-test under libexec/, every handler of hooks.json once with a harmless input of its event, the guard on the mark blocking a write of the mark in auto mode and letting it through where the record and the conditions allow it, GitHub answered by a stand-in, the guard on the PowerShell tool turning a call down where docs/agents/ stands and letting it through where none stands, and each of the three hooks that hand a command over on the path on which it hands over, without CLAUDE_CODE_ENTRYPOINT and with it on cli, and libexec/devloop-text skill-name carrying the line of libexec/devloop-surface in the rule on the two forms, without CLAUDE_CODE_ENTRYPOINT and with it on cli
         run: |
           set -u
           # every exit code the step reads stands behind ||, RC=0; OUT=$(...) || RC=$?: GitHub runs the step as bash --noprofile --norc -eo pipefail {0}, the command of shell: bash in the workflow syntax under jobs.<job_id>.steps[*].shell, and under -e OUT=$(...); RC=$? ends it at any exit but 0 before RC is set
@@ -727,24 +687,15 @@ jobs:
           p = sys.argv[1]
           h = json.load(open("hooks/hooks.json"))["hooks"]
           base = {"session_id": "s1", "cwd": p, "permission_mode": "default", "tool_use_id": "toolu_hooks1"}
-          # the counted refusal, in the form of docs/skill-conventions.md, "Environment constraints, measured", the point "A refusal of auto mode on an install is recorded by the install guard": every key of the input, the command an install by a way of the rule, the reason a verdict of the classifier
-          denied = {"cwd": p, "effort": {"level": "xhigh"}, "hook_event_name": "PermissionDenied", "permission_mode": "auto", "prompt_id": "prompt_hooks1",
-                    "reason": "The server-side auto mode classifier judged this action dangerous (it gave no explanation)", "session_id": "s1",
-                    "tool_input": {"command": "pipx install devloop-probe-does-not-exist", "description": "install the probe"},
-                    "tool_name": "Bash", "tool_use_id": "toolu_hooksdenied", "transcript_path": p + "/transcript.jsonl"}
           inputs = {
               ("PreToolUse", "Bash"): dict(base, hook_event_name="PreToolUse", tool_name="Bash", tool_input={"command": "ls", "description": "list"}),
               ("PreToolUse", "PowerShell"): dict(base, hook_event_name="PreToolUse", tool_name="PowerShell", tool_input={"command": "ls", "description": "list"}),
               ("PreToolUse", "Edit|Write|MultiEdit"): dict(base, hook_event_name="PreToolUse", tool_name="Write", tool_input={"file_path": p + "/README.md", "content": "# project\n"}),
               ("PermissionRequest", ""): dict(base, hook_event_name="PermissionRequest", tool_name="Bash", tool_input={"command": "ls"}),
-              ("PermissionDenied", "Bash"): [dict(base, hook_event_name="PermissionDenied", permission_mode="auto", tool_name="Bash", tool_input={"command": "ls", "description": "list"}, reason="[Test]"), denied],
               ("SessionStart", ""): dict(base, hook_event_name="SessionStart", source="startup"),
-              ("SubagentStart", ""): dict(base, hook_event_name="SubagentStart", agent_id="agent-hooks1", agent_type="Explore"),
               ("PostToolUse", "Edit|Write|MultiEdit"): dict(base, hook_event_name="PostToolUse", tool_name="Edit", tool_input={"file_path": p + "/README.md", "old_string": "a", "new_string": "b"}, tool_response={"filePath": p + "/README.md"}),
               ("PostToolUse", ""): dict(base, hook_event_name="PostToolUse", tool_name="Bash", tool_input={"command": "ls", "description": "list"}, tool_response={"stdout": "", "stderr": "", "interrupted": False}),
               ("PostToolUseFailure", ""): dict(base, hook_event_name="PostToolUseFailure", tool_name="Bash", tool_input={"command": "ls", "description": "list"}, error="Exit code 1", is_interrupt=False),
-              ("PostToolUse", "Bash"): dict(base, hook_event_name="PostToolUse", tool_name="Bash", tool_input={"command": "ls", "description": "list"}, tool_response={"stdout": "", "stderr": "", "interrupted": False, "isImage": False}),
-              ("PostToolUseFailure", "Bash"): dict(base, hook_event_name="PostToolUseFailure", tool_name="Bash", tool_input={"command": "ls", "description": "list"}, error="Exit code 1", is_interrupt=False),
               ("Stop", ""): dict(base, hook_event_name="Stop", stop_hook_active=False),
           }
           for event, groups in h.items():
@@ -754,8 +705,7 @@ jobs:
                   if inp is None:
                       sys.exit("no input known for the event %s with the matcher %r: add one to this step" % (event, matcher))
                   for x in g["hooks"]:
-                      for one in (inp if isinstance(inp, list) else [inp]):
-                          print("\t".join([event, matcher or "-", x["command"], json.dumps(one)]))
+                      print("\t".join([event, matcher or "-", x["command"], json.dumps(inp)]))
           PYEOF
           )
           LIST=$("$PY" -c "$PROG" "$P") || exit 1
@@ -771,14 +721,7 @@ jobs:
             [ "$RC" -eq "$WANT" ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; red=1; }
           done <<< "$LIST"
           echo "$n handlers started"
-          # the record of the counted refusal, which the install guard wrote under PermissionDenied through libexec/devloop-auto-mode-question record: one line, the time, the way, the call's id and the command, tab-separated; a carriage return is read over, since Python writes the line of the system
-          REC="$P/.git/devloop-auto-mode-denials"
-          if [ -f "$REC" ] && [ "$(tr -d '\r' < "$REC" | grep -c .)" -eq 1 ] && tr -d '\r' < "$REC" | awk -F'\t' 'NF == 4 && $2 == "pipx install" && $3 == "toolu_hooksdenied" && $4 == "pipx install devloop-probe-does-not-exist" { ok = 1 } END { exit !ok }'; then
-            echo "the counted refusal under PermissionDenied is recorded: $(tr -d '\r' < "$REC")"
-          else
-            echo "the counted refusal under PermissionDenied is not recorded in its form; $REC holds: $( [ -f "$REC" ] && tr -d '\r' < "$REC" || echo nothing )"; red=1
-          fi
-          # the guard on the mark at a write of the mark in auto mode: start conditions 1, 2, 5, 6 and 7 read through libexec/devloop-start-conditions, gh a stand-in that refuses every call at once, so that nothing reaches GitHub and no query waits on its bound; the record of the answer to whether work may run here with nobody there read first, through libexec/devloop-install-record --unattended, its line the first of the block, the project here carrying no docs/agents/environment.md on origin/main
+          # the guard on the mark at a write of the mark in auto mode: start conditions 1, 2 and 5 read through libexec/devloop-start-conditions, gh a stand-in that refuses every call at once, so that nothing reaches GitHub and no query waits on its bound; the record of the answer to whether work may run here with nobody there read first, through libexec/devloop-record --unattended, its line the first of the block, the project here carrying no docs/agents/environment.md on origin/main
           mkdir "$T/gh"
           printf '#!/bin/sh\necho "stand-in for gh in the step hooks on every system: GitHub is not reached here" >&2\nexit 1\n' > "$T/gh/gh"
           chmod +x "$T/gh/gh"
@@ -786,9 +729,9 @@ jobs:
           RC=0; OUT=$(cd "$P" && printf '%s' "$MARK" | PATH="$T/gh:$PATH" "$ROOT/hooks/pre-tool-use-mark-guard.sh" 2>&1) || RC=$?
           echo "PreToolUse Bash pre-tool-use-mark-guard.sh, a write of the mark in auto mode: exit $RC"
           printf '%s\n' "$OUT" | sed 's/^/    /'
-          want="Blocked by devloop: the mark for a run with nobody there is written only where the record of the answer to whether work may run here with nobody there says yes and start conditions 1, 2, 5, 6 and 7 of the skill hold, read off the main branch as last fetched and off GitHub, and the record of the answer to whether work may run here with nobody there does not say yes, because there is no docs/agents/environment.md on origin/main as last fetched; condition 1 "
+          want="Blocked by devloop: the mark for a run with nobody there is written only where the record of the answer to whether work may run here with nobody there says yes and start conditions 1, 2 and 5 of the skill hold, read off the main branch as last fetched and off GitHub, and the record of the answer to whether work may run here with nobody there does not say yes, because there is no docs/agents/environment.md on origin/main as last fetched; condition 1 "
           case "$OUT" in "$want"*) ok=yes ;; *) ok=no ;; esac
-          for s in "condition 1 does not hold, because there is no docs/agents/checks.md on origin/main as last fetched" "condition 2 is not established, because gh api repos/{owner}/{repo}/branches/main/protection did not answer: stand-in for gh" "condition 5 is not established, because gh api repos/{owner}/{repo} did not answer: stand-in for gh" "condition 6 does not hold, because there is no docs/agents/environment.md on origin/main as last fetched" "condition 7 does not hold, because there is no docs/agents/environment.md on origin/main as last fetched"; do
+          for s in "condition 1 does not hold, because there is no docs/agents/checks.md on origin/main as last fetched" "condition 2 is not established, because gh api repos/{owner}/{repo}/branches/main/protection did not answer: stand-in for gh" "condition 5 is not established, because gh api repos/{owner}/{repo} did not answer: stand-in for gh"; do
             case "$OUT" in *"$s"*) ;; *) ok=no; echo "    the block does not carry: $s" ;; esac
           done
           [ "$RC" -eq 2 ] && [ "$ok" = yes ] || { echo "the guard on the mark did not block the write of the mark as its message says"; red=1; }
@@ -803,8 +746,8 @@ jobs:
           RC=0; OUT=$(cd "$T/none" && printf '%s' "$PS" | CLAUDE_PROJECT_DIR="$T/none" "$ROOT/hooks/pre-tool-use-powershell-guard.sh" 2>&1) || RC=$?
           echo "PreToolUse PowerShell pre-tool-use-powershell-guard.sh, the same call where no docs/agents/ stands: exit $RC"
           [ "$RC" -eq 0 ] && [ -z "$OUT" ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; echo "the guard on the PowerShell tool did not let the call through with nothing said where no docs/agents/ stands"; red=1; }
-          # the four hooks that hand a command over, each on the path on which it hands over: the harmless inputs above reach that path of none of them, and the step on line endings below runs the install guard at a block and the Stop hook at its last attempt without setting the surface, reading of their messages the cause and the check's output alone. Each of the four gets one input on that path in the throwaway project - the merge guard gh pr merge 7 --squash; the identity guard a commit with git -c user.email, a command that stands in the JSON alone and is run by nobody; the install guard pipx install devloop-probe-does-not-exist, which no record opens, origin/main here carrying none; the Stop hook a blocking filled class whose check is red, three times, the third its last attempt, the table and its runner written into the working tree here - and each input twice: without CLAUDE_CODE_ENTRYPOINT, which env -u takes out of the environment, since the variable reads cli where scripts/devloop-run-workflow runs the step inside a session of Claude Code, and with it on cli
-          # wanted, 2 in all eight and of the message the words that carry the place: under Windows Git Bash in both, the system going before the surface, the line without the !; on the three other systems without the variable a terminal and not Claude Code, the line without the !, and with cli Claude Code with ! in front, the line with the !, and the sentence that has them type their word right after the command, a word no message of the other situations carries. The merge guard and the identity guard print a command line, which is read too; the install guard and the Stop hook name the place alone. A case that comes out otherwise turns the step red and prints the message; the word itself is written by its bytes, so that this file stays ASCII
+          # the three hooks that hand a command over, each on the path on which it hands over: the harmless inputs above reach that path of none of them, and the step on line endings below runs the Stop hook at its last attempt without setting the surface, reading of its message the check's output alone. Each of the three gets one input on that path in the throwaway project - the merge guard gh pr merge 7 --squash; the identity guard a commit with git -c user.email, a command that stands in the JSON alone and is run by nobody; the Stop hook a blocking filled class whose check is red, three times, the third its last attempt, the table and its runner written into the working tree here - and each input twice: without CLAUDE_CODE_ENTRYPOINT, which env -u takes out of the environment, since the variable reads cli where scripts/devloop-run-workflow runs the step inside a session of Claude Code, and with it on cli
+          # wanted, 2 in all six and of the message the words that carry the place: under Windows Git Bash in both, the system going before the surface, the line without the !; on the three other systems without the variable a terminal and not Claude Code, the line without the !, and with cli Claude Code with ! in front, the line with the !, and the sentence that has them type their word right after the command, a word no message of the other situations carries. The merge guard and the identity guard print a command line, which is read too; the Stop hook names the place alone. A case that comes out otherwise turns the step red and prints the message; the word itself is written by its bytes, so that this file stays ASCII
           F=$'\342\200\236fertig\342\200\234'
           printf '%s\n' '#!/bin/sh' 'echo "lint: probe.txt:1: trailing whitespace"' 'false' > "$P/run-checks.sh"
           printf '%s\n' '---' 'runner: sh run-checks.sh' 'all: check' '---' '' '# Checks' '' '| Class | Per-file | Whole | Files | Duration | Blocking | Status |' '|---|---|---|---|---|---|---|' '| lint | - | lint | - | fast | yes | filled |' > "$P/docs/agents/checks.md"
@@ -826,9 +769,6 @@ jobs:
                 "pre-tool-use-identity-guard.sh terminal") place='the two commands joined by &&, to type here in Claude Code with ! in front: ! git config --global user.name "NAME" && git config --global user.email "ADDRESS",' ;;
                 "pre-tool-use-identity-guard.sh unknown") place='the two commands joined by &&, to type in a terminal and not here in Claude Code, without a ! in front: git config --global user.name "NAME" && git config --global user.email "ADDRESS",' ;;
                 "pre-tool-use-identity-guard.sh windows") place='the two commands joined by &&, to type in Git Bash, the terminal that comes with Git for Windows, which the text has them open, and not here in Claude Code, without a ! in front: git config --global user.name "NAME" && git config --global user.email "ADDRESS",' ;;
-                "pre-tool-use-install-guard.sh terminal") place="and say where they type it: in Claude Code with ! in front where it asks nothing, form A, the line given with the !" ;;
-                "pre-tool-use-install-guard.sh unknown") place="and say where they type it: in a terminal and not in Claude Code, form B for every command here, the line without a !" ;;
-                "pre-tool-use-install-guard.sh windows") place="and say where they type it: in Git Bash, the terminal that comes with Git for Windows, which the text has them open, and not in Claude Code, form B for every command here, the line without a !" ;;
                 "stop-checks.sh terminal") place="with where they type it: in Claude Code with ! in front where it asks nothing and ends by itself, with the sentence that has them type" ;;
                 "stop-checks.sh unknown") place="with where they type it: in a terminal and not in Claude Code, whatever the command asks, the line without a !" ;;
                 "stop-checks.sh windows") place="with where they type it: in Git Bash, the terminal that comes with Git for Windows, which they open, and not in Claude Code, whatever the command asks, the line without a !" ;;
@@ -864,11 +804,21 @@ jobs:
           S=$SECONDS
           handed pre-tool-use-merge-guard.sh "PreToolUse Bash pre-tool-use-merge-guard.sh, gh pr merge 7 --squash" "$(bash_call "gh pr merge 7 --squash")" 1
           handed pre-tool-use-identity-guard.sh "PreToolUse Bash pre-tool-use-identity-guard.sh, a commit with git -c user.email, read in the JSON alone" "$(bash_call "git -c user.email=probe@example.invalid commit -m probe")" 1
-          handed pre-tool-use-install-guard.sh "PreToolUse Bash pre-tool-use-install-guard.sh, pipx install devloop-probe-does-not-exist where origin/main carries no record" "$(bash_call "pipx install devloop-probe-does-not-exist")" 1
           handed stop-checks.sh "Stop stop-checks.sh, the third attempt at a blocking filled class whose check is red" "$STOP" 3
-          echo "note the eight cases of the four hooks that hand a command over took $((SECONDS - S)) seconds on this system; this line decides nothing"
-          # libexec/devloop-text skill-name, the text every skill loads with the rule on the two forms of a handover: no other step of this job runs libexec/devloop-text on any system, and without this one the line it puts into the rule in the place of ${DEVLOOP_SURFACE} is read on none. The program runs twice, without CLAUDE_CODE_ENTRYPOINT and with it on cli, as the eight cases above, and both times without TERM_PROGRAM, which reads vscode in the terminal of VS Code and would make the surface terminal-vscode there
-          # wanted, in both: exit 0, ${DEVLOOP_SURFACE} nowhere in what the program printed, and the line libexec/devloop-surface prints for this system and this situation, whole, on a line of its own, indented by four blanks as shared/skill-name.md carries the word. Under Windows system windows and handover windows in both, the system going before the surface, surface unknown without the variable and terminal with cli; on the three other systems system macos or linux, surface and handover unknown without the variable and terminal with cli. The system is taken off RUNNER_OS, as the eight cases take Windows off it, and not off uname, which the program under test reads itself. A case that comes out otherwise turns the step red and prints what the program printed
+          echo "note the six cases of the three hooks that hand a command over took $((SECONDS - S)) seconds on this system; this line decides nothing"
+          # the guard on the mark once more, at the same write of the mark in auto mode, where the repository allows the run: here and not beside the block above, since the table of the Stop hook's cases stands in the working tree now, one blocking filled class; it goes onto origin/main with a record that says yes, and a second stand-in for gh answers the queries of conditions 2 and 5 with auto-merge on, an admin and a classic protection that requires a check and holds for admins. Wanted: 0 and nothing said, the answer of libexec/devloop-record read by its key and conditions 1, 2 and 5 holding
+          printf '%s\n' '## Unattended mode' '' 'unattended-mode: yes' 'unattended-answered: 2026-11-15' > "$P/docs/agents/environment.md"
+          git -C "$P" add docs/agents
+          git -C "$P" -c user.name=hooks -c user.email=hooks@example.invalid commit -q -m "the table and the record"
+          git -C "$P" push -q origin work:main
+          mkdir "$T/gh-yes"
+          printf '%s\n' '#!/bin/sh' 'case "$*" in' '  "api repos/{owner}/{repo} "*) echo "true true" ;;' '  "api repos/{owner}/{repo}/branches/"*/protection*) echo true; echo checks ;;' '  "api repos/{owner}/{repo}/rules/branches/"*) ;;' '  *) echo "stand-in for gh in the step hooks on every system: no answer for gh $*" >&2; exit 1 ;;' 'esac' > "$T/gh-yes/gh"
+          chmod +x "$T/gh-yes/gh"
+          RC=0; OUT=$(cd "$P" && printf '%s' "$MARK" | PATH="$T/gh-yes:$PATH" "$ROOT/hooks/pre-tool-use-mark-guard.sh" 2>&1) || RC=$?
+          echo "PreToolUse Bash pre-tool-use-mark-guard.sh, the same write where the record says yes and conditions 1, 2 and 5 hold: exit $RC"
+          [ "$RC" -eq 0 ] && [ -z "$OUT" ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; echo "the guard on the mark did not let the write of the mark through with nothing said where the record says yes and the conditions hold"; red=1; }
+          # libexec/devloop-text skill-name, the text every skill loads with the rule on the two forms of a handover: no other step of this job runs libexec/devloop-text on any system, and without this one the line it puts into the rule in the place of ${DEVLOOP_SURFACE} is read on none. The program runs twice, without CLAUDE_CODE_ENTRYPOINT and with it on cli, as the six cases above, and both times without TERM_PROGRAM, which reads vscode in the terminal of VS Code and would make the surface terminal-vscode there
+          # wanted, in both: exit 0, ${DEVLOOP_SURFACE} nowhere in what the program printed, and the line libexec/devloop-surface prints for this system and this situation, whole, on a line of its own, indented by four blanks as shared/skill-name.md carries the word. Under Windows system windows and handover windows in both, the system going before the surface, surface unknown without the variable and terminal with cli; on the three other systems system macos or linux, surface and handover unknown without the variable and terminal with cli. The system is taken off RUNNER_OS, as the six cases take Windows off it, and not off uname, which the program under test reads itself. A case that comes out otherwise turns the step red and prints what the program printed
           texted() {
             local entry with sur hand sys want code got miss
             for entry in none cli; do
@@ -897,343 +847,10 @@ jobs:
           rm -rf "$T"
           exit "$red"
 
-      - name: the folders the install guard reads, the answer of an installer, a variable before the command and a path written in it, in the form of Windows behind a stand-in for uname and in that of the three other systems behind another, an answer with a carriage return at its end, an installer written with its path, and under Windows itself the guard and libexec/devloop-tool-state at a folder that stands
-        run: |
-          set -u
-          # the guard started by its first line in a throwaway project whose record origin/main carries, the installers answered by stand-ins that print what the case gives them, uname by a stand-in that answers MINGW64_NT-10.0-26100, as Git Bash answers on windows-latest, docs/skill-conventions.md, "Environment constraints, measured", the point "On windows-latest the bash of Git for Windows answers", or Linux, so that every system walks both readings of a folder, the one of Windows and the one of the three other systems; a line per case in both outcomes, the exit of the guard in brackets and the cause it names held against the case, and the folder it notes for the fact hook where the case names one. Under Windows itself, where cygpath stands on the path, the last cases give the guard its project's directory, the directory of the command and the home directory in the forms of Windows and libexec/devloop-tool-state an answer in them that names a folder of this step, the tool standing in it
-          ROOT=$(pwd)
-          red=0
-          PY=$(command -v python3 || command -v python || true)
-          [ -n "$PY" ] || { echo "no python on PATH for the step on the folders the install guard reads"; false; }
-          T=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/devloop-folders.XXXXXX")
-          # under Windows the directory in the form of Git Bash, as in the step on line endings
-          ! command -v cygpath >/dev/null 2>&1 || T=$(cygpath -u "$T")
-          P="$T/p"
-          US=$(printf '\037')
-          GIT="git -c user.name=hooks -c user.email=hooks@example.invalid -c commit.gpgsign=false"
-          mkdir -p "$P/docs/agents" "$P/tools" "$T/home/named" "$T/tmp" "$T/on/W" "$T/on/L" "$T/on/R" "$T/bin" "$T/named" "$T/none"
-          $GIT init -q -b main "$P"
-          printf '#!/bin/sh\n[ "$*" = -s ] || exit 64\necho MINGW64_NT-10.0-26100\n' > "$T/on/W/uname"
-          printf '#!/bin/sh\n[ "$*" = -s ] || exit 64\necho Linux\n' > "$T/on/L/uname"
-          chmod +x "$T/on/W/uname" "$T/on/L/uname"
-          # the stand-in for an installer: it writes its call into the log of its directory and prints the file beside it that carries its name and its arguments, joined by underscores; no such file, no answer and 1
-          printf '%s\n' '#!/bin/sh' 'n=$(basename "$0"); d=$(dirname "$0")' 'echo "$n $*" >> "$d/log"' 'f="$d/$n.$(echo "$*" | tr " " _)"' '[ -e "$f" ] || exit 1' 'cat "$f"' > "$T/standin"
-          # says DIRECTORY NAME ARGUMENTS FORMAT [TEXT...]: the stand-in NAME in the directory answers the call with ARGUMENTS, written as its file is named, with what printf makes of the rest
-          says() { local d=$1 n=$2 a=$3; shift 3; cp "$T/standin" "$d/$n"; chmod +x "$d/$n"; printf "$@" > "$d/$n.$a"; }
-          # record LINE...: the record origin/main of the throwaway project carries, a yes with these places and routes; without a line no record at all
-          N=0
-          record() {
-            rm -f "$P/docs/agents/environment.md"
-            [ $# -eq 0 ] || printf '%s\n' '## Install permission' '' 'install-tools: yes' "$@" 'install-answered: 2026-11-26' > "$P/docs/agents/environment.md"
-            N=$((N + 1)); echo "$N" > "$P/docs/agents/count"
-            ( cd "$P" && $GIT add -A && $GIT commit -q -m "record $N" && git update-ref refs/remotes/origin/main HEAD && git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/main ) || { echo "the throwaway project could not be committed to"; false; }
-          }
-          PROG='import json, sys; sys.stdout.write(json.dumps({"session_id": "s1", "cwd": sys.argv[1], "permission_mode": "default", "tool_use_id": "t1", "hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": sys.argv[2], "description": "x"}}))'
-          # guard SYSTEM DIRECTORY COMMAND [CWD [PROJECT [HOME]]]: the guard once, uname answered by the stand-in of SYSTEM - W as Git Bash, L as Linux, R by the system itself - and the stand-ins of DIRECTORY first on its path; GOT its exit in brackets and the cause it names, NOTE the folder it notes for the fact hook. LA and UP: LOCALAPPDATA and USERPROFILE as a case hands them to the hook, which gets neither where they are empty, so that under Windows itself no case hangs on the two the runner carries
-          LA=""; UP=""
-          guard() {
-            local out rc=0
-            rm -f "$T/tmp"/devloop-install-note-* "$T/bin/log" "$T/named/log"
-            out=$(cd "$P" && MSYS2_ARG_CONV_EXCL='*' "$PY" -c "$PROG" "${4:-$P}" "$3" | env -u CARGO_HOME -u CARGO_INSTALL_ROOT -u CLAUDE_ENV_FILE -u CLAUDE_CODE_ENTRYPOINT -u LOCALAPPDATA -u USERPROFILE ${LA:+"LOCALAPPDATA=$LA"} ${UP:+"USERPROFILE=$UP"} PATH="$T/on/$1:$2:$PATH" HOME="${6:-$T/home}" TMPDIR="$T/tmp" CLAUDE_PROJECT_DIR="${5:-$P}" "$ROOT/hooks/pre-tool-use-install-guard.sh" 2>&1) || rc=$?
-            GOT="[$rc] $(printf '%s\n' "$out" | sed -n 's/.*does not open it, because \(.*\)\. The install is the user.s to run, not yours.*/\1/p')"
-            NOTE=$(cat "$T/tmp"/devloop-install-note-* 2>/dev/null | cut -d "$US" -f 1) || true
-          }
-          # held NAME WANT [FOLDER]: ok where GOT opens with WANT and, where a FOLDER is named, NOTE is that folder; RED with what came otherwise
-          held() {
-            local r=""
-            [ "${GOT#"$2"}" != "$GOT" ] || r=" it answered '$GOT', expected '$2';"
-            [ $# -lt 3 ] || [ "$NOTE" = "$3" ] || r="$r it noted the folder '$NOTE', expected '$3';"
-            [ -n "$r" ] || { echo "ok   $1"; return 0; }
-            echo "RED  $1:$r"; red=1
-          }
-          WH='C:\Users\devloop-probe'
-          GEM='RubyGems Environment:\r\n  - RUBYGEMS VERSION: 3.5.22\r\n  - USER INSTALLATION DIRECTORY: %s\r\n  - EXECUTABLE DIRECTORY: %s\r\n  - GEM PATHS:\r\n'
-
-          # the answers as windows-latest gives them, docs/skill-conventions.md, "Environment constraints, measured", the point "That no run has met a form is no reason not to read it", under a record that names the route npm and under one that names the places, each place in another form than the answer
-          record 'install-place: /usr/local/bin' 'install-route: npm'
-          says "$T/bin" npm prefix_-g '%s\n' 'C:\npm\prefix'
-          guard W "$T/bin" 'npm install -g semver'
-          held "as Git Bash, the record naming the route npm, npm prefix -g answering C:\\npm\\prefix: let through, the folder the prefix itself in the form of Git Bash" "[0] " /c/npm/prefix
-          guard L "$T/bin" 'npm install -g semver'
-          held "as Linux, the same answer: no absolute path, blocked as not answered" "[2] where it lands cannot be read here; npm (npm prefix -g did not answer)"
-          says "$T/bin" npm prefix_-g '%s\n' /opt/devloop-probe/npm
-          guard L "$T/bin" 'npm install -g semver'
-          held "as Linux, npm prefix -g answering a folder: let through, the folder bin under the prefix" "[0] " /opt/devloop-probe/npm/bin
-          record 'install-place: c:\npm\prefix' 'install-place: C:/Program Files (x86)/pipx_bin' 'install-place: /c/hostedtoolcache/windows/Ruby/3.3.13/x64/bin' 'install-place: C:\Users\devloop-probe\.local\bin' 'install-place: ~/.bun/bin' 'install-place: ~/go/bin' 'install-place: D:/cy-elsewhere' 'install-place: /opt/devloop-probe/go/bin' 'install-place: /opt/devloop-probe/gems/bin'
-          says "$T/bin" npm prefix_-g '%s\n' 'C:\npm\prefix'
-          guard W "$T/bin" 'npm install -g semver'
-          held "as Git Bash, the record naming the place c:\\npm\\prefix and npm answering C:\\npm\\prefix: one folder, let through" "[0] " /c/npm/prefix
-          guard W "$T/bin" 'npm install -g --prefix C:/npm-elsewhere semver'
-          held "as Git Bash, --prefix C:/npm-elsewhere on npm: an absolute path outside the project, the prefix itself, blocked as a place the record does not name" "[2] it lands in /c/npm-elsewhere, which the record does not name"
-          guard L "$T/bin" 'npm install -g --prefix C:/npm-elsewhere semver'
-          held "as Linux, the same command: a relative path inside the project, which opens nothing" "[0] " ""
-          guard W "$T/bin" 'npm install -g --prefix C:npm-elsewhere semver'
-          held "as Git Bash, --prefix C:npm-elsewhere, a drive letter and a colon with no slash behind them: no path inside the project, blocked" "[2] it lands in C:npm-elsewhere, which the record does not name"
-          guard W "$T/bin" 'cd C:/elsewhere && npm install -g --prefix tools semver'
-          held "as Git Bash, cd C:/elsewhere before an install to a relative path: the cd leaves the project, blocked" "[2] it lands in tools, which the record does not name"
-          guard L "$T/bin" 'cd C:/elsewhere && npm install -g --prefix tools semver'
-          held "as Linux, the same command: a cd to a relative path, the install inside the project" "[0] " ""
-          says "$T/bin" yarn global_bin '%s\n' 'yarn global v1.22' 'C:\npm\prefix\bin'
-          guard W "$T/bin" 'yarn global add json5'
-          held "as Git Bash, yarn global bin answering C:\\npm\\prefix\\bin: under the place the record names, let through" "[0] " /c/npm/prefix/bin
-          says "$T/bin" pipx environment_--value_PIPX_BIN_DIR '%s\n' 'C:\Program Files (x86)\pipx_bin'
-          guard W "$T/bin" 'pipx install pycowsay'
-          held "as Git Bash, pipx answering a folder with blanks and parentheses, the record naming it with slashes: let through" "[0] " "/c/Program Files (x86)/pipx_bin"
-          says "$T/bin" gem environment "$GEM" 'C:/Users/devloop-probe/.local/share/gem/ruby/3.3.0' 'C:/hostedtoolcache/windows/Ruby/3.3.13/x64/bin'
-          guard W "$T/bin" 'gem install coderay'
-          held "as Git Bash, gem environment answering with CRLF and C:/...: the folder without the carriage return, the record naming it as /c/..., let through" "[0] " /c/hostedtoolcache/windows/Ruby/3.3.13/x64/bin
-          guard W "$T/bin" 'gem install --user-install coderay' "$P" "$P" "$WH"
-          held "as Git Bash, gem install --user-install, the home directory in the form of Windows: bin under the user installation directory, written with ~, blocked as not named" "[2] it lands in ~/.local/share/gem/ruby/3.3.0/bin, which the record does not name"
-          says "$T/bin" gem environment "$GEM" /opt/devloop-probe/user /opt/devloop-probe/gems/bin
-          guard L "$T/bin" 'gem install coderay'
-          held "as Linux, gem environment answering with CRLF: the folder without the carriage return, let through under the record that names it" "[0] " /opt/devloop-probe/gems/bin
-          says "$T/bin" uv tool_dir_--bin '%s\n' 'C:\Users\devloop-probe\.local\bin'
-          guard W "$T/bin" 'uv tool install pyjokes' "$P" "$P" "$WH"
-          held "as Git Bash, uv answering under the home directory, the home directory and the record's place in the form of Windows: let through, the folder written with ~" "[0] " "~/.local/bin"
-          says "$T/bin" bun pm_bin_-g '%s\n' 'C:\Users\devloop-probe\.bun\bin'
-          guard W "$T/bin" 'bun add -g cowsay' "$P" "$P" "$WH"
-          held "as Git Bash, bun answering under the home directory, the record naming the place with ~: let through" "[0] " "~/.bun/bin"
-          says "$T/bin" pnpm bin_-g '%s\n' 'C:\Users\devloop-probe\AppData\Local\pnpm\bin'
-          guard W "$T/bin" 'pnpm add -g nanoid' "$P" "$P" "$WH"
-          held "as Git Bash, pnpm answering a folder the record does not name: blocked, the folder written with ~" "[2] it lands in ~/AppData/Local/pnpm/bin, which the record does not name"
-          says "$T/bin" go env_GOBIN '\n'
-          says "$T/bin" go env_GOPATH '%s\n' 'C:\Users\devloop-probe\go;D:\work\go'
-          guard W "$T/bin" 'go install example.invalid/x@latest' "$P" "$P" "$WH"
-          held "as Git Bash, go env GOPATH answering two folders parted by a semicolon: bin under the first, let through" "[0] " "~/go/bin"
-          says "$T/bin" go env_GOPATH '%s\n' /opt/devloop-probe/go:/opt/devloop-other/go
-          guard L "$T/bin" 'go install example.invalid/x@latest'
-          held "as Linux, go env GOPATH answering two folders parted by a colon: bin under the first" "[0] " /opt/devloop-probe/go/bin
-          guard W "$T/none" 'PLAYWRIGHT_BROWSERS_PATH=C:/pw-elsewhere npx playwright install chromium'
-          held "as Git Bash, PLAYWRIGHT_BROWSERS_PATH=C:/pw-elsewhere: an absolute path outside the project, blocked as a place the record does not name" "[2] it lands in /c/pw-elsewhere, which the record does not name"
-          guard L "$T/none" 'PLAYWRIGHT_BROWSERS_PATH=C:/pw-elsewhere npx playwright install chromium'
-          held "as Linux, the same command: a relative path inside the project" "[0] " ""
-          guard W "$T/none" 'PLAYWRIGHT_BROWSERS_PATH=C:pw-elsewhere npx playwright install chromium'
-          held "as Git Bash, PLAYWRIGHT_BROWSERS_PATH=C:pw-elsewhere, no slash behind the colon: not read, blocked" "[2] where it lands cannot be read here; playwright (where it puts things is not read off this machine by this guard)"
-          guard W "$T/none" 'CYPRESS_CACHE_FOLDER=D:/cy-elsewhere npx cypress install'
-          held "as Git Bash, CYPRESS_CACHE_FOLDER=D:/cy-elsewhere, the record naming that place: let through" "[0] " /d/cy-elsewhere
-          guard W "$T/none" "npx puppeteer browsers install chrome --path 'C:\\pp-elsewhere'"
-          held "as Git Bash, --path C:\\pp-elsewhere on puppeteer browsers install: an absolute path outside the project, blocked" "[2] it lands in /c/pp-elsewhere, which the record does not name"
-          guard W "$T/none" 'C:/devloop-probe/python -m pip install pyfiglet'
-          held "as Git Bash, an interpreter written C:/devloop-probe/python before -m pip: outside the project, another path than the one the path finds, not asked" "[2] where it lands cannot be read here; C:/devloop-probe/python -m pip (not asked: the command writes python with a path that is not the one this hook's PATH finds for it)"
-          guard L "$T/none" 'C:/devloop-probe/python -m pip install pyfiglet'
-          held "as Linux, the same command: an interpreter by a relative path inside the project" "[0] " ""
-          record
-          guard W "$T/none" 'PLAYWRIGHT_BROWSERS_PATH=C:/elsewhere npx playwright install chromium'
-          held "as Git Bash, no record at all, PLAYWRIGHT_BROWSERS_PATH=C:/elsewhere: blocked like every install to the outside" "[2] there is no docs/agents/environment.md on origin/main as last fetched"
-
-          # the folder a browser download lands in under Windows with no setting that moves it, as the vendors' sources name it, and the folders npm and yarn answer there with no setting of their own, each held against the places a yes opens as shared/install-record.md writes them under a yes, read off its template; then the same commands under the places that name no folder of Windows, as a project's record may carry them
-          TEMPLATE=$(sed -n 's/^    \(install-place: .*\)$/\1/p' "$ROOT/shared/install-record.md")
-          set --; while IFS= read -r l; do [ -z "$l" ] || set -- "$@" "$l"; done <<< "$TEMPLATE"
-          [ $# -gt 0 ] || { echo "RED  no install-place line read off the template of shared/install-record.md"; red=1; }
-          record "$@"
-          WL='C:\Users\devloop-probe\AppData\Local'
-          LA=$WL; UP=$WH
-          guard W "$T/none" 'npx playwright install chromium' "$P" "$P" "$WH"
-          held "as Git Bash, the places of shared/install-record.md, playwright install with no setting, LOCALAPPDATA and the home directory in the form of Windows: ms-playwright under LOCALAPPDATA, let through, written with ~" "[0] " "~/AppData/Local/ms-playwright"
-          guard W "$T/none" 'npx cypress install' "$P" "$P" "$WH"
-          held "as Git Bash, cypress install with no setting: Cypress/Cache under LOCALAPPDATA, let through" "[0] " "~/AppData/Local/Cypress/Cache"
-          guard W "$T/none" 'npx puppeteer browsers install chrome' "$P" "$P" "$WH"
-          held "as Git Bash, puppeteer browsers install with no setting and no --path: .cache/puppeteer under the home directory, let through" "[0] " "~/.cache/puppeteer"
-          LA=""; UP=""
-          guard W "$T/none" 'npx playwright install chromium' "$P" "$P" "$WH"
-          held "as Git Bash, neither LOCALAPPDATA nor USERPROFILE reaching the hook: ms-playwright under AppData/Local in the home directory, let through" "[0] " "~/AppData/Local/ms-playwright"
-          guard W "$T/none" 'npx cypress install' "$P" "$P" "$WH"
-          held "as Git Bash, neither of the two reaching the hook: Cypress/Cache under AppData/Local in the home directory, let through" "[0] " "~/AppData/Local/Cypress/Cache"
-          guard W "$T/none" 'npx puppeteer browsers install chrome' "$P" "$P" "$WH"
-          held "as Git Bash, neither of the two reaching the hook: .cache/puppeteer under the home directory, let through" "[0] " "~/.cache/puppeteer"
-          LA='D:\devloop-probe\Local'
-          guard W "$T/none" 'npx cypress install' "$P" "$P" "$WH"
-          held "as Git Bash, LOCALAPPDATA naming a folder on another drive: Cypress/Cache under it, blocked as a place the record does not name" "[2] it lands in /d/devloop-probe/Local/Cypress/Cache, which the record does not name"
-          LA=""; UP='D:\devloop-probe'
-          guard W "$T/none" 'npx puppeteer browsers install chrome' "$P" "$P" "$WH"
-          held "as Git Bash, USERPROFILE naming another folder than the home directory: .cache/puppeteer under USERPROFILE, blocked as a place the record does not name" "[2] it lands in /d/devloop-probe/.cache/puppeteer, which the record does not name"
-          guard W "$T/none" 'npx playwright install chromium' "$P" "$P" "$WH"
-          held "as Git Bash, no LOCALAPPDATA and USERPROFILE naming another folder: ms-playwright under AppData/Local in the folder USERPROFILE names, blocked" "[2] it lands in /d/devloop-probe/AppData/Local/ms-playwright, which the record does not name"
-          LA='C:devloop-probe'; UP=""
-          guard W "$T/none" 'npx playwright install chromium' "$P" "$P" "$WH"
-          held "as Git Bash, LOCALAPPDATA naming no absolute path: not read, blocked" "[2] where it lands cannot be read here; playwright (where it puts things is not read off this machine by this guard)"
-          LA=$WL; UP=$WH
-          guard W "$T/none" 'LOCALAPPDATA=D:/pw-elsewhere npx playwright install chromium' "$P" "$P" "$WH"
-          held "as Git Bash, LOCALAPPDATA=D:/pw-elsewhere before playwright install: ms-playwright under that folder, blocked as a place the record does not name" "[2] it lands in /d/pw-elsewhere/ms-playwright, which the record does not name"
-          guard W "$T/none" 'LOCALAPPDATA=D:/cy-elsewhere npx cypress install' "$P" "$P" "$WH"
-          held "as Git Bash, LOCALAPPDATA=D:/cy-elsewhere before cypress install: Cypress/Cache under that folder, blocked as a place the record does not name" "[2] it lands in /d/cy-elsewhere/Cypress/Cache, which the record does not name"
-          guard W "$T/none" 'LOCALAPPDATA=tools/local npx cypress install' "$P" "$P" "$WH"
-          held "as Git Bash, LOCALAPPDATA=tools/local before cypress install: a folder inside the project, which opens nothing" "[0] " ""
-          guard L "$T/none" 'LOCALAPPDATA=D:/pw-elsewhere npx playwright install chromium'
-          held "as Linux, the same variable before playwright install, LOCALAPPDATA and USERPROFILE reaching the hook: none of the three read there, the folder of Linux" "[0] " "~/.cache/ms-playwright"
-          says "$T/bin" npm prefix_-g '%s\n' 'C:\Users\devloop-probe\AppData\Roaming\npm'
-          guard W "$T/bin" 'npm install -g semver' "$P" "$P" "$WH"
-          held "as Git Bash, no route in the record, npm prefix -g answering AppData\\Roaming\\npm under the home directory: a place the template names, let through" "[0] " "~/AppData/Roaming/npm"
-          says "$T/bin" yarn global_bin '%s\n' 'C:\Users\devloop-probe\AppData\Local\Yarn\bin'
-          guard W "$T/bin" 'yarn global add json5' "$P" "$P" "$WH"
-          held "as Git Bash, no route in the record, yarn global bin answering AppData\\Local\\Yarn\\bin under the home directory: a place the template names, let through" "[0] " "~/AppData/Local/Yarn/bin"
-          set --; while IFS= read -r l; do [ -z "$l" ] || set -- "$@" "$l"; done <<< "$(printf '%s\n' "$TEMPLATE" | grep -v AppData)"
-          record "$@"
-          guard W "$T/none" 'npx playwright install chromium' "$P" "$P" "$WH"
-          held "as Git Bash, a record with the places of the template that name no folder of Windows: playwright install blocked, ms-playwright under LOCALAPPDATA named as a place the record does not name" "[2] it lands in ~/AppData/Local/ms-playwright, which the record does not name"
-          guard W "$T/bin" 'npm install -g semver' "$P" "$P" "$WH"
-          held "as Git Bash, the same record, npm prefix -g answering AppData\\Roaming\\npm: blocked as a place the record does not name" "[2] it lands in ~/AppData/Roaming/npm, which the record does not name"
-          guard W "$T/bin" 'yarn global add json5' "$P" "$P" "$WH"
-          held "as Git Bash, the same record, yarn global bin answering AppData\\Local\\Yarn\\bin: blocked as a place the record does not name" "[2] it lands in ~/AppData/Local/Yarn/bin, which the record does not name"
-          LA=""; UP=""
-
-          # an installer written with its path: asked only where that path is the one the path finds for it, character for character, and then as the one written bare is; another installation, a link to the one the path finds, a relative path and a path at which nothing stands are asked nothing, and no installer is asked where the command sets PATH; each of the nine routes the guard asks
-          for d in bin named; do
-            says "$T/$d" brew --prefix '%s\n' "/opt/devloop-$d/brew"
-            says "$T/$d" npm prefix_-g '%s\n' "/opt/devloop-$d/npm"
-            says "$T/$d" go env_GOBIN '%s\n' "/opt/devloop-$d/go"
-            says "$T/$d" pnpm bin_-g '%s\n' "/opt/devloop-$d/pnpm"
-            says "$T/$d" yarn global_bin '%s\n' "/opt/devloop-$d/yarn"
-            says "$T/$d" bun pm_bin_-g '%s\n' "/opt/devloop-$d/bun"
-            says "$T/$d" pipx environment_--value_PIPX_BIN_DIR '%s\n' "/opt/devloop-$d/pipx"
-            says "$T/$d" uv tool_dir_--bin '%s\n' "/opt/devloop-$d/uv"
-            says "$T/$d" gem environment "$GEM" "/opt/devloop-$d/user" "/opt/devloop-$d/gem"
-          done
-          # the same stand-in under the home directory and inside the project, a symbolic link and a hard link to the brew the path finds, a copy where the system makes no link, and a brew the path finds under the home directory
-          mkdir -p "$T/link" "$T/hard" "$T/home/pbin"
-          cp "$T/named/brew" "$T/named/brew.--prefix" "$T/home/named/"; cp "$T/named/brew" "$T/named/brew.--prefix" "$P/tools/"
-          ln -s "$T/bin/brew" "$T/link/brew" 2>/dev/null || cp "$T/bin/brew" "$T/link/brew"
-          ln "$T/bin/brew" "$T/hard/brew" 2>/dev/null || cp "$T/bin/brew" "$T/hard/brew"
-          says "$T/home/pbin" brew --prefix '%s\n' /opt/devloop-home/brew
-          # quiet NAME: RED where a stand-in for an installer was started in one of the folders of these cases
-          quiet() { local f; for f in "$T/bin/log" "$T/named/log" "$T/home/named/log" "$T/home/pbin/log" "$P/tools/log" "$T/link/log" "$T/hard/log"; do [ ! -e "$f" ] || { echo "RED  $1: an installer was started: $(tr '\n' ';' < "$f")"; red=1; rm -f "$f"; }; done; }
-          OTHER="with a path that is not the one this hook's PATH finds for it)"
-          record 'install-place: /opt/devloop-named'
-          guard L "$T/bin" 'brew install yq'
-          held "brew written bare: the one the path finds asked, blocked as a place the record does not name" "[2] it lands in /opt/devloop-bin/brew/bin, which the record does not name"
-          record 'install-place: /opt/devloop-bin' 'install-place: /opt/devloop-named' 'install-place: /opt/devloop-home'
-          while IFS='|' read -r words folder route <&3; do
-            guard L "$T/bin" "$T/bin/$words"
-            held "${words%% *} written with the path the path finds: asked as the one written bare is, let through under the record that names its folder" "[0] " "/opt/devloop-bin/$folder"
-            [ -e "$T/bin/log" ] || { echo "RED  ${words%% *} written with the path the path finds: it was asked nothing"; red=1; }
-            guard L "$T/bin" "$T/named/$words"
-            held "${words%% *} written with the path of another installation: not asked, blocked under a record that names the folders of both" "[2] where it lands cannot be read here; $route (not asked: the command writes ${words%% *} $OTHER"
-            quiet "${words%% *} written with the path of another installation"
-          done 3<<'ROUTES'
-          brew install yq|brew/bin|brew
-          npm install -g semver|npm/bin|npm
-          go install example.invalid/x@latest|go|go
-          pnpm add -g nanoid|pnpm|pnpm
-          yarn global add json5|yarn|yarn
-          bun add -g cowsay|bun|bun
-          pipx install pycowsay|pipx|pipx
-          uv tool install pyjokes|uv|uv tool
-          gem install coderay|gem|gem
-          ROUTES
-          NOTBREW="[2] where it lands cannot be read here; brew (not asked: the command writes brew $OTHER"
-          while IFS='|' read -r words name <&3; do
-            guard L "$T/bin" "$words"
-            held "brew written $name: not asked, blocked" "$NOTBREW"
-            quiet "brew written $name"
-          done 3<<PATHS
-          ~/named/brew install yq|with another path that opens with ~
-          tools/brew install yq|with a path inside the project, a relative one
-          $P/tools/brew install yq|with a path inside the project, an absolute one
-          ../tools/brew install yq|with a path that carries ..
-          $T/link/brew install yq|with the path of a symbolic link to the brew the path finds
-          $T/hard/brew install yq|with the path of a hard link to the brew the path finds
-          $T/bin/../bin/brew install yq|with the path the path finds, a .. in it, another text
-          /opt/devloop-nowhere/brew install yq|with a path at which nothing stands
-          PATHS
-          guard L "$T/home/pbin" '~/pbin/brew install yq'
-          held "brew written ~/pbin/brew, the path the path finds: the home directory put in, asked, let through" "[0] " /opt/devloop-home/brew/bin
-          [ -e "$T/home/pbin/log" ] || { echo "RED  brew written ~/pbin/brew, the path the path finds: it was asked nothing"; red=1; }
-          rm -f "$T/home/pbin/log"; guard L "$T/home/pbin" '$HOME/pbin/brew install yq'
-          held "brew written \$HOME/pbin/brew, the path the path finds: the home directory put in, asked, let through" "[0] " /opt/devloop-home/brew/bin
-          [ -e "$T/home/pbin/log" ] || { echo "RED  brew written \$HOME/pbin/brew, the path the path finds: it was asked nothing"; red=1; }
-          rm -f "$T/home/pbin/log"
-          guard L "$T/bin" "$T/named/npm install -g --prefix /opt/devloop-named/x semver"
-          held "npm written with the path of another installation and --prefix on the line: the place is written in the command, nothing to ask, let through" "[0] " /opt/devloop-named/x/bin
-          quiet "npm written with the path of another installation and --prefix on the line"
-          SETS="[2] where it lands cannot be read here; brew (not asked: the command sets PATH, and which brew that PATH finds is not read by this guard)"
-          while IFS='|' read -r words name <&3; do
-            guard L "$T/bin" "$words"
-            held "PATH set $name: not asked, blocked" "$SETS"
-            quiet "PATH set $name"
-          done 3<<SETTINGS
-          PATH=$T/named:\$PATH brew install yq|before brew written bare
-          export PATH=$T/named:\$PATH && brew install yq|with export earlier in the string
-          env PATH=$T/named brew install yq|with env
-          PATH=$T/named:\$PATH; brew install yq|on a line of its own before brew
-          PATH=$T/named:\$PATH $T/bin/brew install yq|before brew written with the path the path finds
-          SETTINGS
-          guard W "$T/bin" 'C:/devloop-probe/nodejs/npm install -g semver'
-          held "as Git Bash, npm written C:/devloop-probe/nodejs/npm: another path than the one the path finds, not asked" "[2] where it lands cannot be read here; npm (not asked: the command writes npm $OTHER"
-          quiet "as Git Bash, npm written C:/devloop-probe/nodejs/npm"
-
-          # the interpreter of a python -m pip by the same rule: a stand-in that writes its call into the log of its folder and answers every query with one folder, and a link to it in the bin of a virtual environment outside the project
-          mkdir -p "$T/py" "$T/venv/bin"
-          printf '%s\n' '#!/bin/sh' 'echo "python3 $1" >> "$(dirname "$0")/log"' '[ "$1" = -c ] || exit 1' 'echo /opt/devloop-py/bin' > "$T/py/python3"; chmod +x "$T/py/python3"
-          ln -s "$T/py/python3" "$T/venv/bin/python3" 2>/dev/null || cp "$T/py/python3" "$T/venv/bin/python3"
-          record 'install-place: /opt/devloop-py/bin'
-          guard L "$T/py" 'python3 -m pip install pyfiglet'
-          held "an interpreter written bare before -m pip: the one the path finds asked, let through under the record that names its folder" "[0] "
-          rm -f "$T/py/log"; guard L "$T/py" "$T/py/python3 -m pip install pyfiglet"
-          held "an interpreter written with the path the path finds: asked as the one written bare is, let through" "[0] "
-          [ -e "$T/py/log" ] || { echo "RED  an interpreter written with the path the path finds: it was asked nothing"; red=1; }
-          rm -f "$T/py/log" "$T/venv/bin/log"; guard L "$T/py" "$T/venv/bin/python3 -m pip install pyfiglet"
-          held "the interpreter of a virtual environment outside the project, a link to the one the path finds: not asked, blocked" "[2] where it lands cannot be read here; $T/venv/bin/python3 -m pip (not asked: the command writes python3 $OTHER"
-          guard L "$T/py" "PATH=$T/venv/bin:\$PATH python3 -m pip install pyfiglet"
-          held "PATH set before an interpreter written bare: not asked, blocked" "[2] where it lands cannot be read here; python3 -m pip (not asked: the command sets PATH, and which python3 that PATH finds is not read by this guard)"
-          [ ! -e "$T/py/log" ] && [ ! -e "$T/venv/bin/log" ] || { echo "RED  an interpreter not to be asked was started: $(cat "$T/py/log" "$T/venv/bin/log" 2>/dev/null | tr '\n' ';')"; red=1; }
-
-          # under Windows itself: the project's directory, the directory of the command and the home directory in the forms of Windows, and libexec/devloop-tool-state at an answer in the form of Windows that names a folder of this step
-          if command -v cygpath >/dev/null 2>&1; then
-            record 'install-place: /usr/local/bin'
-            guard R "$T/none" 'npm install -g --prefix tools semver' "$(cygpath -m "$P")" "$(cygpath -w "$P")"
-            held "under Windows, the project's directory with backslashes and the directory of the command with slashes: a relative path placed inside the project, which opens nothing" "[0] " ""
-            guard R "$T/none" "npm install -g --prefix '$(cygpath -w "$P/tools")' semver" "$(cygpath -w "$P")" "$(cygpath -m "$P")"
-            held "under Windows, --prefix naming a folder of the project with backslashes, the project's directory with slashes: inside the project" "[0] " ""
-            guard R "$T/none" 'npm install -g --prefix C:/npm-elsewhere semver' "$(cygpath -w "$P")" "$(cygpath -w "$P")"
-            held "under Windows, --prefix C:/npm-elsewhere: outside the project, blocked" "[2] it lands in /c/npm-elsewhere, which the record does not name"
-            record "install-place: $(cygpath -m "$T/home")/.local/bin"
-            says "$T/bin" uv tool_dir_--bin '%s\n' "$(cygpath -w "$T/home/.local/bin")"
-            guard R "$T/bin" 'uv tool install pyjokes' "$P" "$P" "$(cygpath -w "$T/home")"
-            held "under Windows, uv answering with backslashes under a home directory given with backslashes, the record naming the place with slashes: let through, the folder written with ~" "[0] " "~/.local/bin"
-            mkdir -p "$T/np" "$T/home/.local/bin" "$T/gm"
-            : > "$T/np/semver.cmd"; : > "$T/home/.local/bin/pyjoke"; : > "$T/gm/coderay"
-            says "$T/bin" npm prefix_-g '%s\n' "$(cygpath -w "$T/np")"
-            says "$T/bin" gem environment "$GEM" 'C:/devloop-probe/user' "$(cygpath -m "$T/gm")"
-            # state HOME COMMAND TOOL: the folder line of libexec/devloop-tool-state --installed, the day taken off
-            state() { ( cd "$P" && env -u DEVLOOP_TOOL_STATE_SYSTEM -u CARGO_HOME -u CARGO_INSTALL_ROOT PATH="$T/bin:$PATH" HOME="$1" CLAUDE_PROJECT_DIR="$P" "$ROOT/libexec/devloop-tool-state" --installed "$2" "$3" 2>&1 | head -n 1 | sed 's/ (on [0-9-]*)$//' ) || true; }
-            GOT=$(state "$T/home" 'npm install -g semver' semver)
-            held "under Windows, libexec/devloop-tool-state at npm prefix -g answering a folder of this step with backslashes: semver.cmd found in the prefix itself" "semver: found at $T/np/semver.cmd, the folder npm writes to, read off npm prefix -g"
-            GOT=$(state "$(cygpath -w "$T/home")" 'uv tool install pyjokes' pyjoke)
-            held "under Windows, libexec/devloop-tool-state at uv answering with backslashes under a home directory given with backslashes: found, the folder written with ~" "pyjoke: found at ~/.local/bin/pyjoke, the folder uv writes to, read off uv tool dir --bin"
-            GOT=$(state "$T/home" 'gem install coderay' coderay)
-            held "under Windows, libexec/devloop-tool-state at gem environment answering with CRLF and a drive letter: found" "coderay: found at $T/gm/coderay, the folder gem writes to, read off the EXECUTABLE DIRECTORY of gem environment"
-            # an installer written with the path the path finds, in a form of Windows: that very path in the one form, asked by the guard and by libexec/devloop-tool-state
-            record 'install-place: /opt/devloop-bin'
-            guard R "$T/bin" "$(cygpath -m "$T/bin/brew") install yq"
-            held "under Windows, brew written with the path the path finds, a drive letter and slashes: that very path in the one form, asked, let through" "[0] " /opt/devloop-bin/brew/bin
-            GOT=$(state "$T/home" "$(cygpath -w "$T/bin/npm") install -g semver" semver)
-            held "under Windows, libexec/devloop-tool-state at npm written with the path the search path finds, backslashes and a drive letter: asked, semver.cmd found in the prefix itself" "semver: found at $T/np/semver.cmd, the folder npm writes to, read off npm prefix -g"
-            # the folder of a browser where the system itself gives LOCALAPPDATA and USERPROFILE, in the form of Windows, and the home directory, in the form of Git Bash - one folder, written with ~ - and libexec/devloop-tool-state at a Cypress whose cache stands under a LOCALAPPDATA of this step
-            set --; while IFS= read -r l; do [ -z "$l" ] || set -- "$@" "$l"; done <<< "$TEMPLATE"
-            record "$@"
-            LA=$LOCALAPPDATA; UP=$USERPROFILE
-            guard R "$T/none" 'npx playwright install chromium' "$P" "$P" "$HOME"
-            held "under Windows, LOCALAPPDATA, USERPROFILE and the home directory as the system gives them: ms-playwright under LOCALAPPDATA, let through, written with ~" "[0] " "~/AppData/Local/ms-playwright"
-            guard R "$T/none" 'npx cypress install' "$P" "$P" "$HOME"
-            held "under Windows, the three as the system gives them: Cypress/Cache under LOCALAPPDATA, let through, written with ~" "[0] " "~/AppData/Local/Cypress/Cache"
-            guard R "$T/none" 'npx puppeteer browsers install chrome' "$P" "$P" "$HOME"
-            held "under Windows, the three as the system gives them: .cache/puppeteer under USERPROFILE, let through, written with ~" "[0] " "~/.cache/puppeteer"
-            LA=""; UP=""
-            mkdir -p "$P/node_modules/cypress" "$T/home/AppData/Local/Cypress/Cache/13.6.0"
-            printf '{\n  "name": "cypress",\n  "version": "13.6.0"\n}\n' > "$P/node_modules/cypress/package.json"; : > "$T/home/AppData/Local/Cypress/Cache/13.6.0/Cypress"
-            GOT=$( ( cd "$P" && env -u DEVLOOP_TOOL_STATE_SYSTEM -u CYPRESS_CACHE_FOLDER LOCALAPPDATA="$(cygpath -w "$T/home/AppData/Local")" USERPROFILE="$(cygpath -w "$T/home")" HOME="$T/home" CLAUDE_PROJECT_DIR="$P" "$ROOT/libexec/devloop-tool-state" --planning cypress:binary 2>&1 | head -n 1 | sed 's/ (on [0-9-]*)$//' ) || true)
-            held "under Windows, libexec/devloop-tool-state at a Cypress with no setting, LOCALAPPDATA in the form of Windows naming a folder of this step: found under Cypress/Cache, written with ~" "cypress:binary: found at ~/AppData/Local/Cypress/Cache/13.6.0, Cypress 13.6.0 as the project's Cypress needs it"
-          else
-            echo "note the cases under Windows itself left out here, no cygpath on the path: they give the guard and libexec/devloop-tool-state the directories of this step in the forms of Windows, which the system itself must read"
-          fi
-          rm -rf "$T"
-          [ "$red" -eq 0 ]
-
       - name: every place that reads a file of the project, with the file at LF, with CRLF from a checkout under core.autocrlf=true and with CRLF committed, and the three calls of awk with input that reaches them
         run: |
           # the hooks and the programs started by their first line and the commands the texts prescribe read out of the texts, each place once per form of the file, red where CRLF reads otherwise than LF or awk gives another text than expected, a line per place in both outcomes; the throwaway projects set core.autocrlf themselves, Git for Windows bringing true from its system configuration and the three other systems leaving it unset, and every input is read for its carriage return before a place reads it, counted over its bytes, and the way a reading is taken up and compared shown on the system to tell CRLF from LF before the first place is read
-          # every line under hooks/, libexec/, skills/ and shared/ that reads a file of the project stands under a case of this step, a line "# reads:" over the case's call of hold naming the file and 20 to 80 characters found once in it, or among the not places below, each with its reason; a line whose text stands in another line of its file too is named by the nearest line above it that can carry such an anchor; the step "every line that reads a file of the project has its case" of the job stock-take holds both
-          # not a place (a file under the home directory, CARGO_HOME or ~/.cargo, which no project carries; named by the line above the read, whose text stands in the read of the project's own configuration too): `hooks/pre-tool-use-install-guard.sh` "for f in "$ch/config.toml" "$ch/config"; do"
+          # every line under hooks/, libexec/, skills/ and shared/ that reads a file of the project stands under a case of this step, a line "# reads:" over the case's call of hold naming the file and 20 to 80 characters found once in it, or among the not places at the head of this step, each with its reason, of which none stands today; a line whose text stands in another line of its file too is named by the nearest line above it that can carry such an anchor; the step "every line that reads a file of the project has its case" of the job stock-take holds both
           set -u
           # every reading stands behind ||, as in the step above: GitHub runs the step as bash --noprofile --norc -eo pipefail {0}
           ROOT=$(pwd)
@@ -1244,7 +861,7 @@ jobs:
           # under Windows the directory in the form of Git Bash, /d/a/..., and handed to python unconverted below, so that every place reads its clone at the path the three other systems give it
           ! command -v cygpath >/dev/null 2>&1 || T=$(cygpath -u "$T")
           export TMPDIR="$T/tmp"
-          mkdir -p "$TMPDIR" "$T/home" "$T/gh" "$T/cy"
+          mkdir -p "$TMPDIR" "$T/home" "$T/gh"
           CR=$(printf '\r')
           GIT="git -c user.name=hooks -c user.email=hooks@example.invalid -c commit.gpgsign=false"
           printf '#!/bin/sh\necho "stand-in for gh in the step on line endings: GitHub is not reached here" >&2\nfalse\n' > "$T/gh/gh"
@@ -1259,15 +876,12 @@ jobs:
             $GIT init -q -b work "$T/seed-$way"
             cd "$T/seed-$way"
             git config core.autocrlf false
-            mkdir -p docs/agents src c0 c1/.cargo c2/.cargo c2/deeper c3/.cargo c4/.cargo c4/deeper
+            mkdir -p docs/agents src
             printf 'run-checks.sh text eol=lf\n' > .gitattributes
             printf '#!/bin/sh\n[ "$1" != lint ] || echo "lint: src/a.py:1: line too long"\n[ "$1" != lint-file ] || echo "lint-file: $2: line too long"\nfalse\n' > run-checks.sh
             printf 'x = 1\n' > src/a.py
-            for d in c0 c2/deeper c4/deeper; do printf 'keep\n' > "$d/keep"; done
-            for d in c1 c2; do printf '[install]\nroot = "/opt/devloop-probe"\n' > "$d/.cargo/config.toml"; done
-            for d in c3 c4; do printf '[build]\njobs = 2\ninstall.root = "/opt/devloop-probe"\n' > "$d/.cargo/config.toml"; done
-            # the record: a line of the install section's key before the section and one after it, which awk must leave out, the section of the installs with one line, and the language last, its date the last line of the file
-            printf '%s\n' '<!-- devloop: 0.188.0 -->' '# Environment' '' 'install-place: /opt/devloop-before-the-section/bin' '' '## Install permission' '' 'install-tools: yes' 'install-place: /opt/devloop-probe/bin' 'install-route: cargo' 'install-answered: 2026-11-17' '' '## Dependency permission' '' 'dependency-tools: yes' 'install-place: /opt/devloop-after-the-section/bin' 'dependency-answered: 2026-11-16' '' '## Unattended mode' '' 'unattended-mode: yes' 'unattended-answered: 2026-11-15' '' '## Installed outside the project' '' '- `cargo install alpha` installed into /opt/devloop-probe/bin' '' '## Language' '' 'language: German' 'language-recorded: 2026-11-14' > docs/agents/environment.md
+            # the record as a project set up under an earlier version carries it: a line of each key of the mode before its section, which awk must leave out, the two sections on installs, which no program reads, the section of the mode, the lines an install left, and the language last, its date the last line of the file
+            printf '%s\n' '<!-- devloop: 0.188.0 -->' '# Environment' '' 'unattended-mode: no' 'unattended-answered: 2026-11-01' '' '## Install permission' '' 'install-tools: yes' 'install-answered: 2026-11-17' '' '## Dependency permission' '' 'dependency-tools: yes' 'dependency-answered: 2026-11-16' '' '## Unattended mode' '' 'unattended-mode: yes' 'unattended-answered: 2026-11-15' '' '## Installed outside the project' '' '- `cargo install alpha` installed into /opt/devloop-probe/bin' '' '## Language' '' 'language: German' 'language-recorded: 2026-11-14' > docs/agents/environment.md
             printf '%s\n' '<!-- devloop: 0.188.0 -->' '---' 'runner: sh run-checks.sh' 'all: check' '---' '' '# Checks' '' '| Class | Per-file | Whole | Files | Duration | Blocking | Status |' '|---|---|---|---|---|---|---|' '| format | - | - | - | - | - | Filled |' '| lint | lint-file | lint | src/*.py | fast | yes | filled |' '| types | - | - | - | - | - | done |' '| unit | - | - | - | - | - | empty |' > docs/agents/checks.md
             printf '<!-- devloop: 0.187.0 -->\n# Issue tracker\n' > docs/agents/issue-tracker.md
             printf '# Domain\n\nno marker here\n' > docs/agents/domain.md
@@ -1275,7 +889,7 @@ jobs:
             commit "setup"
             printf '%s\n' '- Rule C: a migration is written with its way back.' >> docs/agents/standards.md
             commit "rule C introduced"
-            [ "$way" != crlf ] || { crlf docs/agents/*.md c1/.cargo/config.toml c2/.cargo/config.toml c3/.cargo/config.toml c4/.cargo/config.toml; commit "line endings alone"; }
+            [ "$way" != crlf ] || { crlf docs/agents/*.md; commit "line endings alone"; }
             "$PY" -c 'import sys; f = sys.argv[1]; b = open(f, "rb").read(); open(f, "wb").write(b"\n".join(l for l in b.split(b"\n") if b"Rule A" not in l))' docs/agents/standards.md
             commit "rule A removed"
             printf '%s\n' '- Rule D: a job names the queue it reads.' >> docs/agents/standards.md
@@ -1288,19 +902,14 @@ jobs:
           clone() {
             $GIT clone -q --config core.autocrlf="$3" "$T/o-$2.git" "$T/$1/p"
             $GIT -C "$T/$1/p" checkout -q -b work
-            mkdir -p "$T/$1/p/node_modules/cypress"
           }
           seed lf && seed crlf && clone lf lf false && clone co lf true && clone blob crlf false || { echo "the throwaway projects could not be built"; false; }
-          # the package of a test tool, which no git checks out: as its installer wrote it, with LF in the one clone and with CRLF in the two others
-          printf '{\n  "name": "cypress",\n  "version": "13.6.0"\n}\n' > "$T/lf/p/node_modules/cypress/package.json"
-          for c in co blob; do printf '{\r\n  "name": "cypress",\r\n  "version": "13.6.0"\r\n}\r\n' > "$T/$c/p/node_modules/cypress/package.json"; done
           PROG=$(cat <<'PYEOF'
           import json, sys
           p, kind, a = sys.argv[1], sys.argv[2], sys.argv[3:]
           base = {"session_id": "s1", "cwd": p, "permission_mode": "default", "tool_use_id": "toolu_crlf1"}
           make = {
               "bash": lambda: dict(base, hook_event_name="PreToolUse", tool_name="Bash", cwd=p + a[1], tool_input={"command": a[0], "description": "x"}),
-              "at": lambda: dict(base, hook_event_name="PreToolUse", tool_name="Bash", cwd=a[1], tool_input={"command": a[0], "description": "x"}),
               "edit": lambda: dict(base, hook_event_name="PostToolUse", tool_name="Edit", tool_input={"file_path": p + "/" + a[0], "old_string": "a", "new_string": "b"}, tool_response={"filePath": p + "/" + a[0]}),
               "perm": lambda: dict(base, hook_event_name="PermissionRequest", tool_name="Bash", tool_input={"command": "ls"}, session_id=a[0]),
               "stop": lambda: dict(base, hook_event_name="Stop", stop_hook_active=False),
@@ -1313,7 +922,7 @@ jobs:
           # hook CLONE HOOK KIND ARGUMENT...: the hook started by its first line with an input of its event in the clone, what it printed on both streams and its answer in brackets, the clone's own directory written as <T>
           hook() {
             local c=$1 h=$2 p="$T/$1/p" out rc=0; shift 2
-            out=$(cd "$p" && MSYS2_ARG_CONV_EXCL='*' "$PY" -c "$PROG" "$p" "$@" | env -u CARGO_HOME -u CARGO_INSTALL_ROOT -u CLAUDE_ENV_FILE CLAUDE_PROJECT_DIR="$p" HOME="$T/home" "$ROOT/hooks/$h" 2>&1) || rc=$?
+            out=$(cd "$p" && MSYS2_ARG_CONV_EXCL='*' "$PY" -c "$PROG" "$p" "$@" | env -u CLAUDE_ENV_FILE CLAUDE_PROJECT_DIR="$p" HOME="$T/home" "$ROOT/hooks/$h" 2>&1) || rc=$?
             printf '%s\n[%s]' "$(clean "$out" "$T/$c")" "$rc"
           }
           # prog CLONE COMMAND...: a program or a command in the clone's directory, read the same way
@@ -1346,14 +955,14 @@ jobs:
           blob() { git -C "$T/$1/p" cat-file -p "origin/main:$2" > "$T/blob-read" && crs "$T/blob-read"; }
           carries "the input, docs/agents/environment.md in the working tree of the checkout under core.autocrlf=true and of the clone with CRLF committed, and in the blob of that clone" "$(tree co docs/agents/environment.md)" "$(tree blob docs/agents/environment.md)" "$(blob blob docs/agents/environment.md)"
           carries "the input, docs/agents/checks.md in both working trees and in the blob" "$(tree co docs/agents/checks.md)" "$(tree blob docs/agents/checks.md)" "$(blob blob docs/agents/checks.md)"
-          carries "the input, docs/agents/standards.md in the blob and the four cargo configurations in both working trees" "$(blob blob docs/agents/standards.md)" "$(tree co c1/.cargo/config.toml)" "$(tree blob c2/.cargo/config.toml)" "$(tree co c3/.cargo/config.toml)" "$(tree blob c4/.cargo/config.toml)"
-          carries "the input, node_modules/cypress/package.json as an installer with CRLF wrote it" "$(tree co node_modules/cypress/package.json)" "$(tree blob node_modules/cypress/package.json)"
+          carries "the input, docs/agents/standards.md in the blob" "$(blob blob docs/agents/standards.md)"
           [ "$(blob co docs/agents/environment.md)" -eq 0 ] && [ "$(tree lf docs/agents/environment.md)" -eq 0 ] || { echo "RED  the input: the clone with LF or the blob of the checkout carries a carriage return"; red=1; }
           # every line of docs/agents/standards.md in the blob of the clone with CRLF ends with CRLF, the history built by Python in binary mode; and the tree of every commit of the two origins printed, the same ids on every system being the same bytes of every input that git holds
           git -C "$T/blob/p" cat-file -p "origin/main:docs/agents/standards.md" > "$T/blob-read" && "$PY" -c 'import sys; b = open(sys.argv[1], "rb").read(); sys.exit(0 if b.count(b"\n") == b.count(b"\r\n") > 0 else 1)' "$T/blob-read" || { echo "RED  the input: docs/agents/standards.md in the blob of the clone with CRLF carries a line without its carriage return"; red=1; }
           echo "note the inputs git holds as built on this system, the tree of every commit of the origin with LF: $(git --git-dir="$T/o-lf.git" log --format=%T main | tr '\n' ' ')and of the origin with CRLF: $(git --git-dir="$T/o-crlf.git" log --format=%T main | tr '\n' ' ')- the same on every system; this line decides nothing"
-          # a line that decides nothing, printed on every system: the package of Cypress as the printf above writes it, a carriage return before each of its four line feeds and no git between, its carriage returns counted over its bytes beside the count grep -c "$CR" gives for it, so that the log shows what the system's grep counts
-          echo "note node_modules/cypress/package.json as this step writes it, a carriage return before each of four line feeds: $(crs "$T/co/p/node_modules/cypress/package.json") carriage returns counted over its bytes, $(grep -c "$CR" "$T/co/p/node_modules/cypress/package.json" || true) by grep -c; this line decides nothing"
+          # a line that decides nothing, printed on every system: four lines written here by printf, a carriage return before each of their line feeds and no git between, the carriage returns counted over the bytes beside the count grep -c "$CR" gives for them, so that the log shows what the system's grep counts
+          printf 'a\r\nb\r\nc\r\nd\r\n' > "$T/four-lines"
+          echo "note four lines as this step writes them, a carriage return before each of four line feeds: $(crs "$T/four-lines") carriage returns counted over its bytes, $(grep -c "$CR" "$T/four-lines" || true) by grep -c; this line decides nothing"
           # the way a reading is taken up and compared, shown on this system before the first place is read: two lines with LF in the clones lf and co and the same two lines with CRLF in the clone blob, taken up through prog and three as the places are and compared as hold compares; red where the carriage return makes no difference, since the reading of a command with git show differs between CRLF and LF by that carriage return alone, and a comparison that loses it measures nothing there
           probe() { local t='a\nb\n'; [ "$1" != blob ] || t='a\r\nb\r\n'; prog "$1" printf "$t"; }
           three probe
@@ -1363,36 +972,29 @@ jobs:
           [ -n "$pr" ] || echo "ok   the way a reading is taken up and compared: two lines with CRLF read otherwise than the same lines with LF, and the same lines with LF alike"
           [ -z "$pr" ] || { echo "RED  the way a reading is taken up and compared:$pr so no comparison of this step sees a carriage return"; red=1; }
 
-          # libexec/devloop-install-record, the four sections and the two lines; with it the first of the three calls of awk, the section before the next one and the section that stands last
-          rec() { local c=$1; shift; prog "$c" "$ROOT/libexec/devloop-install-record" "$@" "$T/$c/p"; }
-          all() { local o; for o in "" --dependency --unattended --language --line "--language --line"; do rec "$1" $o; echo; done; }
+          # libexec/devloop-record, the two sections and the line; with it the first of the three calls of awk, the section cut off the lines before it and the section that stands last
+          rec() { local c=$1; shift; prog "$c" "$ROOT/libexec/devloop-record" "$@" "$T/$c/p"; }
+          all() { local o; for o in --unattended --language "--language --line"; do rec "$1" $o; echo; done; }
           three all
-          # reads: `libexec/devloop-install-record` "CONTENT=$(git show "$REF:$FILE" 2>/dev/null)"
-          hold "libexec/devloop-install-record, the record off the default branch in six forms" "tools yes, the place and the route, the three other sections and both lines, the same with LF and with CRLF" "[InstallRecord] tools: yes | places: /opt/devloop-probe/bin | routes: cargo | answered: 2026-11-17 | read off origin/main as last fetched, not off the working tree" "$LF" "$CO" "$BLOB"
-          WANT=$(printf '%s\n' 'ref: origin/main' 'tools: yes' 'place: /opt/devloop-probe/bin' 'route: cargo' 'answered: 2026-11-17' '[0]')
-          three rec
-          hold "libexec/devloop-install-record, awk cutting the section before the next one" "the section's own lines and neither the line before it nor the line after it" "$WANT" "$LF" "$CO" "$BLOB"
-          [ "$LF" = "$WANT" ] || { echo "RED  libexec/devloop-install-record, awk cutting the section before the next one: awk gives another text than expected"; show "expected" "$WANT"; show "read" "$LF"; red=1; }
+          # reads: `libexec/devloop-record` "CONTENT=$(git show "$REF:$FILE" 2>/dev/null)"
+          hold "libexec/devloop-record, the record off the default branch in three forms" "the answer on the mode with nobody there, the language and its line, the same with LF and with CRLF" "[Language] German | recorded: 2026-11-14 | the language the setup of this project ran in with the person, read off origin/main as last fetched, not off the working tree" "$LF" "$CO" "$BLOB"
+          WANT=$(printf '%s\n' 'ref: origin/main' 'answer: yes' 'answered: 2026-11-15' '[0]')
+          answer() { rec "$1" --unattended; }
+          three answer
+          hold "libexec/devloop-record, awk cutting the section off the lines before it" "the section's own two lines and neither of the two lines of its keys before it" "$WANT" "$LF" "$CO" "$BLOB"
+          [ "$LF" = "$WANT" ] || { echo "RED  libexec/devloop-record, awk cutting the section off the lines before it: awk gives another text than expected"; show "expected" "$WANT"; show "read" "$LF"; red=1; }
           WANT=$(printf '%s\n' 'ref: origin/main' 'language: German' 'recorded: 2026-11-14' '[0]')
           lang() { rec "$1" --language; }
           three lang
-          hold "libexec/devloop-install-record, awk cutting the section that stands last" "the section to the end of the file, its last line among it" "$WANT" "$LF" "$CO" "$BLOB"
-          [ "$LF" = "$WANT" ] || { echo "RED  libexec/devloop-install-record, awk cutting the section that stands last: awk gives another text than expected"; show "expected" "$WANT"; show "read" "$LF"; red=1; }
-          # the install guard, which reads the record through that program: a command the record opens by its route, and a cargo configuration of the project in the command's directory and in one above it
-          open() { hook "$1" pre-tool-use-install-guard.sh bash "cargo install devloop-probe-does-not-exist" /c0; }
-          three open
-          hold "hooks/pre-tool-use-install-guard.sh at a command the record opens" "let through with nothing said, the record read with CRLF as with LF" "[0]" "$LF" "$CO" "$BLOB"
-          [ "$LF" = "$(printf '\n[0]')" ] || { echo "RED  hooks/pre-tool-use-install-guard.sh at a command the record opens: not let through with LF"; show "read" "$LF"; red=1; }
-          cargo() { local d; for d in /c1 /c2/deeper /c3 /c4/deeper; do hook "$1" pre-tool-use-install-guard.sh bash "cargo install devloop-probe-does-not-exist" "$d"; echo; done; }
-          three cargo
-          # reads: `hooks/pre-tool-use-install-guard.sh` "for f in "$d/.cargo/config.toml" "$d/.cargo/config"; do"
-          hold "hooks/pre-tool-use-install-guard.sh reading .cargo/config.toml" "blocked four times, [install] and install.root = in the command's directory and in one above it" "cargo (a config file on cargo's search path sets install.root, which this guard does not read)" "$LF" "$CO" "$BLOB"
-          [ "$(printf '%s\n' "$LF" | grep -c '^\[2\]$')" -eq 4 ] || { echo "RED  hooks/pre-tool-use-install-guard.sh reading .cargo/config.toml: not blocked four times with LF"; show "read" "$LF"; red=1; }
-          # the walk for a cargo configuration where the command's directory is D:/a/proj, D:\a\proj or proj: the guard under libexec/devloop-bounded with ten seconds in the clone with LF, let through with nothing said as at /c0 above, every walk ended at the top of its path, the drive's root or the path itself
-          walk() { local d out rc; for d in 'D:/a/proj' 'D:\a\proj' proj; do rc=0; out=$(cd "$T/lf/p" && MSYS2_ARG_CONV_EXCL='*' "$PY" -c "$PROG" "$T/lf/p" at "cargo install devloop-probe-does-not-exist" "$d" | env -u CARGO_HOME -u CARGO_INSTALL_ROOT -u CLAUDE_ENV_FILE CLAUDE_PROJECT_DIR="$T/lf/p" HOME="$T/home" "$ROOT/libexec/devloop-bounded" 10 "$ROOT/hooks/pre-tool-use-install-guard.sh" 2>&1) || rc=$?; printf '%s [%s] %s\n' "$d" "$rc" "$(clean "$out" "$T/lf")"; done; }
-          WALK=$(walk)
-          printf '%s\n' "$WALK" | sed 's/^/     /'
-          [ "$WALK" = "$(printf '%s\n' 'D:/a/proj [0] ' 'D:\a\proj [0] ' 'proj [0] ')" ] && echo "ok   hooks/pre-tool-use-install-guard.sh, the walk for a cargo configuration at D:/a/proj, D:\a\proj and proj: each let through with nothing said within its ten seconds" || { echo "RED  hooks/pre-tool-use-install-guard.sh, the walk for a cargo configuration at a path in the form of Windows or without a slash: not let through with nothing said within ten seconds"; red=1; }
+          hold "libexec/devloop-record, awk cutting the section that stands last" "the section to the end of the file, its last line among it" "$WANT" "$LF" "$CO" "$BLOB"
+          [ "$LF" = "$WANT" ] || { echo "RED  libexec/devloop-record, awk cutting the section that stands last: awk gives another text than expected"; show "expected" "$WANT"; show "read" "$LF"; red=1; }
+          # libexec/devloop-record without --unattended and without --language: it reads nothing and ends with 2, one line on stderr and none on stdout
+          RC=0; OUT=$("$ROOT/libexec/devloop-record" "$T/lf/p" 2> "$T/record-err") || RC=$?
+          if [ "$RC" -eq 2 ] && [ -z "$OUT" ] && [ "$(grep -c '' "$T/record-err")" -eq 1 ]; then
+            echo "ok   libexec/devloop-record without --unattended and without --language: ended with 2, one line on stderr and none on stdout"
+          else
+            echo "RED  libexec/devloop-record without --unattended and without --language: ended with $RC, where 2 with one line on stderr and none on stdout is expected"; show "on stdout" "$OUT"; show "on stderr" "$(cat "$T/record-err")"; red=1
+          fi
 
           # libexec/devloop-setup-state, the markers of the five files off the default branch
           state() { prog "$1" "$ROOT/libexec/devloop-setup-state" "$T/$1/p"; }
@@ -1402,22 +1004,16 @@ jobs:
 
           # the commands the texts prescribe, read out of the texts: found by the words they open with, so that no copy of a command stands here
           text() { local n; n=$(grep -c -e "$2" "$1") || true; [ "$n" -eq 1 ] || { echo "RED  $1: $n lines carry a command opening with $3, expected one"; red=1; }; }
-          C1=$(grep -o '`git show origin/main:[^`]*`' skills/setup-checks/SKILL.md | tr -d '`') || true
           C2=$(sed -n 's/^    \(git fetch -q origin main && git show .*\)$/\1/p' shared/mode-set-up.md) || true
           C3=$(grep -o '`git log -1 [^`]*`' shared/rule-not-written-down.md | tr -d '`') || true
           C4=$(grep -o '`git log -p [^`]*`' shared/rule-not-written-down.md | tr -d '`') || true
-          text skills/setup-checks/SKILL.md '`git show origin/main:[^`]*`' "git show origin/main:"
           text shared/mode-set-up.md '^    git fetch -q origin main && git show ' "git fetch -q origin main && git show"
           text shared/rule-not-written-down.md '`git log -1 [^`]*`' "git log -1"
           text shared/rule-not-written-down.md '`git log -p [^`]*`' "git log -p"
-          show1() { prog "$1" bash -c "git fetch -q origin main && $C1"; }
-          three show1
-          # reads: `skills/setup-checks/SKILL.md` "git show origin/main:docs/agents/environment.md | tr -d '\r'"
-          hold "skills/setup-checks/SKILL.md, the command with git show after a fetch" "the lines of the record, the same with LF and with CRLF" "$(printf '%s\n' '## Dependency permission' '' 'dependency-tools: yes')" "$LF" "$CO" "$BLOB"
           show2() { prog "$1" bash -c "$C2"; }
           three show2
           # reads: `shared/mode-set-up.md` "git fetch -q origin main && git show origin/main:docs/agents/environment.md"
-          hold "shared/mode-set-up.md, the command with git fetch and git show" "the lines of the three records, the same with LF and with CRLF" "$(printf '%s\n' 'unattended-mode: yes' 'unattended-answered: 2026-11-15')" "$LF" "$CO" "$BLOB"
+          hold "shared/mode-set-up.md, the command with git fetch and git show" "the lines of the record, the same with LF and with CRLF" "$(printf '%s\n' 'unattended-mode: yes' 'unattended-answered: 2026-11-15')" "$LF" "$CO" "$BLOB"
           # git log -S: the commit named by its subject, since the two origins carry other commits; each rule's line as the text has it searched
           named() {
             local l h
@@ -1495,28 +1091,5 @@ jobs:
           three marked
           # reads: `hooks/permission-request-unattended.sh` "THIRD=$(sed -n '3p' .claude/unattended.local 2>/dev/null)"
           hold "hooks/permission-request-unattended.sh, the third line of the mark" "the mark as the command of shared/mark-command.md wrote it, three lines and no carriage return; a no for the session that wrote it, and the prompt passed on unanswered for another" "$(printf '%s\n' 'lines 3, with a carriage return 0, the second build, the third s1' '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"deny"' '[0]' '' '[0]')" "$LF" "$CO" "$BLOB"
-
-          # libexec/devloop-tool-state, the version of the project's Cypress off its package
-          cypress() { prog "$1" env CYPRESS_CACHE_FOLDER="$T/cy" "$ROOT/libexec/devloop-tool-state" --planning cypress:binary | head -1 | sed 's/ (on [0-9-]*)$//'; }
-          three cypress
-          # reads: `libexec/devloop-tool-state` "version=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p'"
-          hold "libexec/devloop-tool-state, the version off node_modules/cypress/package.json" "the version read without the comma and the carriage return behind it" "the folder of Cypress 13.6.0 as the project's Cypress needs it" "$LF" "$CO" "$BLOB"
-
-          # libexec/devloop-install-note put, last, since it writes into the working tree: a line that stands already, then a new one at the end of its section, and the file afterwards read without its carriage returns
-          put() {
-            local p="$T/$1/p"
-            prog "$1" "$ROOT/libexec/devloop-install-note" put /opt/devloop-probe/bin "cargo install alpha"; echo
-            prog "$1" "$ROOT/libexec/devloop-install-note" put /opt/devloop-probe/bin "cargo install beta"; echo
-            sed "s/$CR\$//" "$p/docs/agents/environment.md" | sed -n '/^## Installed outside the project$/,$p'
-          }
-          three put
-          # reads: `libexec/devloop-install-note` "if sed $'s/\r$//' "$FILE" | grep -qxF -- "$LINE"; then"
-          # reads: `libexec/devloop-install-note` "[ "$(head -n 1 "$FILE" | tail -c 2; printf x)" != $'\r\nx' ]"
-          # reads: `libexec/devloop-install-note` "[ "$(tail -c 1 "$FILE" | wc -l | tr -d ' ')" -eq 1 ]"
-          # reads: `libexec/devloop-install-note` "if ! sed $'s/\r$//' "$FILE" | grep -qxF "$HEADING"; then"
-          # reads: `libexec/devloop-install-note` "[ -z "$(tail -n 1 "$FILE" | sed $'s/\r$//')" ]"
-          # reads: `libexec/devloop-install-note` "head -n "$N" "$FILE" &&"
-          # reads: `libexec/devloop-install-note` "tail -n +"$((N + 1))" "$FILE""
-          hold "libexec/devloop-install-note put, docs/agents/environment.md in the working tree" "the line that stands is found, the heading is found, and the new line goes to the end of its section before the next heading" "$(printf '%s\n' 'stands already: - `cargo install alpha` installed into /opt/devloop-probe/bin' '[0]' 'written: - `cargo install beta` installed into /opt/devloop-probe/bin' '[0]' '## Installed outside the project' '' '- `cargo install alpha` installed into /opt/devloop-probe/bin' '- `cargo install beta` installed into /opt/devloop-probe/bin' '' '## Language' '' 'language: German' 'language-recorded: 2026-11-14')" "$LF" "$CO" "$BLOB"
           rm -rf "$T"
           [ "$red" -eq 0 ]

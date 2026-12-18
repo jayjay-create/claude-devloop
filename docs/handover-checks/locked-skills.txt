@@ -8,6 +8,4 @@ skills/build-work/SKILL.md:platform and outlives the session that set it — and
 skills/setup-project/SKILL.md:mended, and `start-work` asks the language where nothing shows it.
 skills/setup-project/SKILL.md:not asked: `start-work` asks the same question where nothing shows it and
 shared/closing.md:`start-work` and `setup-project` ask it first, in English, as each says, and
-shared/install-issues-read.md:in-flight query of `start-work`, the readiness query, or the question on the
-shared/install-issues-read.md:start that followed `start-work` in the same session: an issue closed is not
 shared/language-opening.md:`start-work` and `setup-project` ask it first, in English, as each says, and

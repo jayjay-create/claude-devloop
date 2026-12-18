@@ -162,21 +162,18 @@ says which.
   nothing lands without the gate at the end of the build, and that gate is where
   the decision actually sits.
 - **Alone, `build`**: run `build-work`, and say nothing of it. Its section on
-  the unattended mode reads the seven preconditions — all seven, this time with
+  the unattended mode reads the five preconditions — all five, this time with
   tasks to read the third against — finds the mark this run wrote, and opens the
   run.
 - **Alone, `plan`**: this is the halt before the first build, and the run ends
   here. Say what is in the tracker to read: the spec by its title, how many
   tasks, which one is ready first and what it unblocks. Where the spec names
-  a tool outside the project whose line, printed by `libexec/devloop-tool-state`,
-  says not found or not read, say that the work needs it and, where the
-  line says not found, that it is missing on this machine, or, where it
-  says not read, that whether it stands cannot be read now and why, the
-  cause in their language and not in the program's words, and that whether the
-  build installs it or they get the command for it is decided by their
-  permission to install as it stands then — what the assumptions of a round of
-  `plan-work` say of such a tool, said here because this halt is where they next
-  read on this route. Say that nothing is built, and how it goes on: the next
+  a tool outside the project as missing on this machine, name each such tool
+  with its command and what its install brings along of runtimes, and say that
+  the build installs it, or, where the command needs `sudo` or a password,
+  that it is theirs — what the assumptions of a round of `plan-work` say of
+  such a tool, said here because this halt is where they next read on this
+  route. Say that nothing is built, and how it goes on: the next
   session opens with this spec and its ready tasks and takes the first — with
   them there, or alone where they type `--auto` then, which is the only thing
   that sets the mode on that route; the input is named as they type it in Claude

@@ -115,8 +115,7 @@ Under either form the command carries everything it needs, `--repo OWNER/REPO`
 and `cd <directory> &&`, as above; several commands of one handover stand as
 one line, joined by `&&`; and where a pronoun could point at two things, the
 noun stands. With nobody there a handover carries neither the sentence on
-„fertig“ nor the request to say here once the command is through, and neither
-does the line `setup-checks` gives under the no in its step 8. That Claude
+„fertig“ nor the request to say here once the command is through. That Claude
 Code can be set to run a `!` command in PowerShell under macOS or Linux does
 not count: form A holds there as above. The hooks of devloop do not fire on a
 `!` command: a hook that is to see a command of the person sees it under A as

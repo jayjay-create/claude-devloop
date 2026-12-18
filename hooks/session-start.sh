@@ -58,33 +58,18 @@ BRANCH=$(git branch --show-current 2>/dev/null)
 DIRTY=$(git status --porcelain 2>/dev/null | wc -l | tr -d ' ')
 echo "[ProjectStatus] branch: $BRANCH | uncommitted changes: $DIRTY | devloop: $SETUP"
 
-# The install record line, formed by libexec/devloop-install-record --line, so
-# that this hook and hooks/subagent-start-install.sh, which gives it to every
-# subagent at its start, print one line from one source and neither carries a
-# copy. The program reads the record as the install guard reads it, off the
-# default branch as last fetched. The line reaches the run as context at the
-# start of every session, and not the person - "A hook cannot force wording"
-# in docs/skill-conventions.md - so that the run has the answer before the
-# first install rather than meeting it at the guard; the answer travels with
-# the repository, and whoever works with devloop in a clone of the project
-# works under it, which README.md says to the person. Under a no the line says
-# none for the places and the routes, whatever the record carries; the
-# program's head says why. Three forms, all the program's: the line with
-# tools, places, routes, the date and the ref; the none line, with the
-# reader's cause, where the record cannot be read; and under a no the line
-# with places none and routes none.
-"$HERE/../libexec/devloop-install-record" --line "$PROJECT_DIR"
-
-# The language the setup recorded: the section "## Language" of the same file,
-# read through the same program with --language --line, off the default branch
-# as last fetched, so that a session takes the person's language from the
-# record where nothing they have written and no instructions file of theirs
-# shows it - no document of the project counts, whoever wrote it -, as the
-# opening block of every skill says; where the project is not set up nothing
-# of it is printed, the exit above. Two forms, both the program's: the line
-# with the language and the date, and the none line with the reader's cause, a
-# value that is no name of a language among the causes.
-"$HERE/../libexec/devloop-install-record" --language --line "$PROJECT_DIR"
+# The language the setup recorded: the section "## Language" of
+# docs/agents/environment.md, read through libexec/devloop-record with
+# --language --line, off the default branch as last fetched, so that a session
+# takes the person's language from the record where nothing they have written
+# and no instructions file of theirs shows it - no document of the project
+# counts, whoever wrote it -, as the opening block of every skill says; where
+# the project is not set up nothing of it is printed, the exit above. The line
+# reaches the run as context and not the person - "A hook cannot force
+# wording" in docs/skill-conventions.md. Two forms, both the program's: the
+# line with the language and the date, and the none line with the reader's
+# cause, a value that is no name of a language among the causes.
+"$HERE/../libexec/devloop-record" --language --line "$PROJECT_DIR"
 
 # The rule on the shell: where docs/agents/ stands, the condition on which
 # hooks/pre-tool-use-powershell-guard.sh turns down every call of the

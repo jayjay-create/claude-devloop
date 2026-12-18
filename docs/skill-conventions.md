@@ -370,12 +370,12 @@ refusal in no report. That a run stops rather than carrying on past a
 guard's block is what no hook can enforce, which is why it stands in the
 text every skill loads and not only in the guard's own message.
 
-**Narrowing what a guard ever sees is a different act, and it stays allowed.** A
-body passed to `gh` through a file rather than as a string on the command line
-keeps a quoted install command out of the install guard's reach, and that is not
-getting around the guard: it is written into the skill, decided once, in the
-open, and it holds for every body the skill writes. A rewording is decided by
-the run, at the block, for the one command that was refused. The test is who
+**Narrowing what a guard ever sees is a different act, and it stays allowed.**
+A body passed to `gh` through a file rather than as a string on the command
+line keeps a quoted `gh pr merge` out of the merge guard's reach, and that is
+not getting around the guard: it is written into the skill, decided once, in
+the open, and it holds for every body the skill writes. A rewording is decided
+by the run, at the block, for the one command that was refused. The test is who
 decided and when — not whether the guard ended up matching.
 
 **And a narrowing names every channel, not the one that was measured.** The first
@@ -432,24 +432,16 @@ holds to have a single sensible answer among them;
 what they have said, is a convention of this workflow or is settled by the
 project's own rules, the run settles there as it does here.
 
-**A question whose answer is stored is put where the answer is needed,
-wherever the stored answer is missing.** The install question is answered
-at the setup of a project, with the person there, and its answer stands in
-`environment.md` on the main branch; a project set up before the question
-existed, or whose record never landed, carries no answer, and the guard
-blocks every install there naming that cause. So the question is put
-wherever its stored answer is missing and the place needs it: at a first
-setup; at a refresh of the setup where no record stands on the main branch,
-`setup-project` under "Refreshing an existing setup"; and a second time in
-`setup-checks` step 8 where the record does not say yes. A question whose
-answer stands is not put again there, whatever it says: re-asking is how a
-working project gets talked into changing its mind. Put at a refresh, its
-question field says why it comes now: that the setup is being refreshed and
-that no answer to it stands for the project on the main branch. A first
-setup's first question carries why the questions come, a refresh carries no
-such opening, and a run put the question there without a word of why. Where
-the answer on work without them is missing, the mode is not set up, a valid
-state that `--auto` sets up.
+**A question whose answer is stored is put where the answer is needed, wherever
+the stored answer is missing.** The language is the case: its answer stands in
+`docs/agents/environment.md` on the main branch, a project set up before it was
+recorded carries none, and `setup-project` asks where nothing shows it, at a
+first setup and at a refresh. A question whose answer stands is not put again
+there, whatever it says: re-asking is how a working project gets talked into
+changing its mind. Put at a refresh, its question field says why it comes now,
+since a refresh carries no opening that says why questions come, and a run put
+one there without a word of why. Where the answer on work without them is
+missing, the mode is not set up, a valid state that `--auto` sets up.
 
 ## Every question carries its own reason
 
@@ -497,45 +489,18 @@ moment of asking**, not three steps on when it bites. A no never leaves the run
 without a next move: if the only honest answer is to stop, say what would unblock
 it and what to do once that is done.
 
-**A consequence that a later question decides is said at that question.**
-A no to the install question, or to the one on check tools in the dependency
-file, leaves the unattended mode unavailable, and neither question says so
-the first time it is put: with the person there the no costs nothing that is
-not said, the run handing the command over or asking each time, and under a
-first no the mode is not set up without the question being put a second
-time, in `setup-checks` step 8, where the line under its no says exactly
-that. The moment of asking is the moment the consequence can be chosen or
-avoided, and for this one that is the second asking.
-
 ## A command handed over is backed, and its result is read
 
-A command a run hands the user to run, where it fetches something from outside,
-is backed before it goes over, and so is an install the run makes itself
-under a yes: by the vendor's own installation line, quoted from where it was
-read, or by the path in the command resolving, and the text names which of
-the two it hangs on. Whether it worked is read off the result, in the folder
-the installer writes to, and not off the user reporting that it ran.
-`shared/backed-command.md` carries the rule into `build-work` and
-`setup-checks`, with the form of the backing for each kind of install. The
-case: `github.com/gitleaks/gitleaks/v8@latest` was handed over as it stood;
+A command that fetches something from outside, run by the run itself or handed
+to the user, is the vendor's own or the package manager's, read off their page
+or off what the package manager prints for that name, and whether it worked is
+read off the result and not off the user reporting that it ran.
+`shared/install-tool.md` carries the rule into `build-work` and `setup-checks`.
+The case: `github.com/gitleaks/gitleaks/v8@latest` was handed over as it stood;
 the organisation's name is not the module path, which is
 `github.com/zricethezav/gitleaks/v8`, and it failed first in the workflow on
 the main branch after the pull request carrying it had merged, having looked
-like a success on the user's own machine, where `command -v` found an older
-copy on `PATH`.
-
-**Whether a tool stands on this machine is read by one program,
-`libexec/devloop-tool-state`**, and a run says of a tool only what it printed:
-two plannings said nothing of a tool that was missing, and one wrote that a
-tool was installed without having read the machine. Two questions, two
-places, and the program keeps them apart. Whether a tool stands there for
-use is read on the search path: the run and the project's checks call a
-tool by its name through the path, so a tool the path finds is one the work
-can use, wherever it came from. Whether a command installed is read in the
-folder the installer writes to, off the installer itself, since on the
-search path an older copy from elsewhere answers the first question and
-looks like an answer to the second. The program's head says what it reads
-for each kind of tool and which skill calls it when.
+like a success on the user's own machine, where an older copy stood on `PATH`.
 
 ## Describe what must be said; never dictate wording
 
@@ -545,9 +510,9 @@ gets a paraphrase. Listing what the paragraph must cover gets all of it.
 ## A text is as long as what carries the decision, and written for its form
 
 A text a run delivers grows by additions that are each justified, and no
-addition reads the text it goes into as a whole. The case: the install guard's
-block message was written at 112 words and stood at 337 after five changes,
-each answering something a run had just got wrong, and reached the run, and the
+addition reads the text it goes into as a whole. The case: a guard's block
+message was written at 112 words and stood at 337 after five changes, each
+answering something a run had just got wrong, and reached the run, and the
 person watching, verbatim and unreadable; a question of `setup-project` grew to
 thirteen points the same way, ten of them prose above two option lines, and did
 not reach the person at all.
@@ -558,10 +523,7 @@ what carries. Where a run reads it — a hook's block message, what a program
 prints into a session — what carries is what the run does differently for it at
 that moment, with nothing else in front of it: the guard fires on any Bash
 call, with no skill loaded none of `shared/` or `skills/` is there, so the
-message carries every duty itself, or names by its full path the program that
-prints it, as the install guard's does with `libexec/devloop-text path-steps` for
-the steps that put a folder on the search path, and none of the reasons behind
-them. Where a
+message carries every duty itself, and none of the reasons behind them. Where a
 person reads it — a question, an offer, a handover, a close, an issue or a pull
 request body a run writes — what carries is what they would answer or do
 differently knowing it. Three tests decide a part, in this order: would the
@@ -615,7 +577,7 @@ the harness's choice widget …". Where several questions share one call, as
 is not measured.
 
 So the form is named where the text is specified, as `setup-project` step 4
-names the field of the widget each point of question 3 goes in, and a text and
+names the field of the widget each point of question 2 goes in, and a text and
 a form that do not fit are one thing wrong, not two: the text goes into a form
 that holds it, and it is never made shorter in the hope that it gets through.
 The case: nothing named the widget, and a question approved twice arrived as
@@ -773,127 +735,17 @@ alongside every test for a day without anyone noticing. That is the case, and
 it is what the convention covers: the skills and hooks of another plugin.
 
 **It does not cover tools.** A tool the project declares in its own manifest is
-the project's: it lands inside the repository, travels with it, and is not what
-this convention or the install guard are about — where the guard stops one all
-the same, that is the false positive its own message names. A tool that lands
-outside the repository — a linter, a driver, whatever a wrapper downloads on
-first use — is the person's, and it lands there under their explicit permission
-only: asked at setup, with them there, at a refresh of the setup as well where
-no record stands on the main branch, and a second time, by the same question,
-only where the unattended mode is set up and the record does not say yes — and
-held as recorded state that a hook can read. Nothing else counts as that
-permission, and a compiler or an interpreter is not among the kinds it can name
-— the first ruling below says why. What the project declares in its dependency
-file does not count as it: a guard that read a project's files per language and
-got one of them wrong would install with nobody asked, and an abort is loud
-only where somebody is reading: with nobody there, it is the first thing to go
-wrong. What the project declares stands at setup, in step 4 of `setup-project`,
-in the fields of the question it bears on; it does not stand in for the
-question. The install guard reads the recorded state and the skills run the
-install where it says yes — **The install guard reads a record** below says how
-— and where a project carries no record the guard blocks every such install
-with that cause and the person runs it themselves.
-
-**Entering a check tool in the project's dependency file is a second
-permission, and no guard holds it.** A tool the project declares lands inside
-the repository, by the paragraph above; but the declaration is a line in their
-dependency file, and such a line is theirs to allow, as `setup-checks` step 2
-holds. Whether a run may enter one itself is asked in `setup-checks` step 3,
-with them there, wherever no record stands, a dependency file existing or not,
-and the answer is kept in `docs/agents/environment.md` under `## Dependency
-permission`, a key and a value per line in the shape of the install record,
-written by `setup-checks`. It covers the tools this workflow enters for its own
-checks; what a task enters for the thing it builds is that task's work. No hook
-can hold it: tasks change the dependency file all the time, and a guard on that
-file could not tell the two apart. So it is a rule on the run, said as a rule
-where it stands, which **A limit the limited party maintains is not a limit**
-below asks of it. The skills read the record with `git show` off the main
-branch as last fetched, and the guard on the mark through
-`libexec/devloop-install-record --dependency`, by way of
-`libexec/devloop-start-conditions`; no line at the session start is built for it.
-What a run does under a no, tool by tool, `setup-checks` step 3 says.
-
-**Runtimes are not a kind the permission may cover.** A yes to runtimes could
-not be honoured and a no could not be enforced. Through a version manager —
-`nvm`, `rustup`, `asdf`, `mise`, `sdk`, all in the guard's manager list — the
-destination stands in no place list, `~/.nvm`, `~/.rustup`, `~/.asdf`, and the
-change reaches shell profiles the guard never reads, so, a pass being given
-only for a place the record names, the command stays blocked whatever the
-record says. Through Homebrew, `brew install node` and `brew install
-shellcheck` are the same string, and the guard cannot tell a yes to one from a
-no to the other. A kind whose yes the guard cannot pass on one route and cannot
-tell apart on the other is asked for appearance's sake, and **A limit that
-reads like a safeguard and is not one is worse than no limit at all** below
-says what that costs. So a compiler or an interpreter stays the person's under
-every answer, as "Where the set ends" in `docs/plan.md` says, and the question
-does not ask it and says nothing about runtimes: the rule stands here, on the
-run, and is not promised to the person. The case: where the question named the
-boundary, two runs delivered it to the person as an assurance the guard does
-not hold. Where a runtime is genuinely needed, that moment has a person in it:
-the stack is chosen with them, in Stage 1 once milestone 8 puts it there and by
-nothing before that, and a task that turns out to need a language the spec did
-not choose is a task not buildable as cut, the eighth case under "With nobody
-there" in `build-work`. What it costs: a check tool that needs a second runtime
-falls to the person, unless a route without one exists — `brew` where the tool
-has a formula — and `setup-checks` step 3 has to say so; and the stage where
-the person picks the stack has to confirm that the runtime stands, or an
-unattended run loses a round to an issue over it.
-
-**The first kind is a tool, not a tool for a check class.** Anything that runs
-and ends — a linter, a scanner, a code generator, a migration command. Drawn
-there because on the machine they are the same thing, a binary in a directory,
-and because the narrower line would make the run classify its own need under
-the pressure of finishing a task, with the guard open and the difference
-nowhere in the command: a generator the task needs can be read as something a
-check class runs, and "A reason is not the evidence the rule asked for". What
-differs between the two is only what a decline costs, and `build-work` step 3
-carries both: a check class goes `skipped` with the reason, the task becomes an
-issue carrying the exact command. Nothing outside the named kinds changes
-hands: it stays the person's.
-
-**The second kind is a browser for tests.** It covers the browsers Playwright,
-Cypress and Puppeteer download
-for tests through the commands that name the act — `playwright install` in
-every form the vendor documents, `cypress install`, `puppeteer browsers
-install` — into the vendor's default place for the system the guard runs on,
-read off `uname -s`, which the record names among its places, as **The install
-guard reads a record** below lists them; those of macOS and Linux are read from
-the vendors on 8 October 2026 and quoted in the roadmap entry "The install
-guard reads the commands that fetch a tool and run it without saying install…".
-On a system the guard does not know the destination is not read, and not read
-is a block. Under Windows it reads `ms-playwright` and `Cypress/Cache` in the
-folder `LOCALAPPDATA` names, read off the hook's own environment, or in
-`AppData/Local` under the home directory where it names none, and
-`.cache/puppeteer` in the home directory, the home directory there the one Node
-gives, `USERPROFILE` where the hook's environment carries it; `LOCALAPPDATA`
-before the command is read there as `XDG_CACHE_HOME` is on Linux. `puppeteer
-browsers install` is read with a version behind `puppeteer` as without one,
-`npx puppeteer@latest browsers install chrome`, as `playwright install` and
-`cypress install` are (npm/cli, `docs/lib/content/commands/npx.md`, a package
-name with a specifier). The help of these installers passes, since it installs
-nothing and sets nothing, as `--dry-run` and `--list` on `playwright install`
-do: `--help` and `-h` on `playwright install`, `playwright install-deps` and
-`cypress install`, whose commands are read with commander and keep its help
-option — the one `helpOption(false)` of each package stands on another command,
-Playwright's `cli` and Cypress's `tap` — and `--help` alone on `puppeteer
-browsers install` and on `@puppeteer/browsers install`, read with yargs's
-`.help()` and no alias, so that `-h` there is no help. Measured on 8 October
-2026 with playwright 1.64.0, cypress 15.21.1 and puppeteer 25.13.0 under an
-empty `HOME`: the eight help commands exit 0 each, and nothing new lies under
-`HOME` or in the project afterwards, npm's own `.npm` aside. What stays the
-person's under every answer, beside `sudo`, every other program that runs the
-command as an administrator or as another user, as the head of
-`libexec/devloop-command-reader` lists them, and the script piped from the network,
-and is checked after those and before the places: a branded browser — `chrome`,
-`msedge` and their six further channels — which Playwright installs at the
-system's own location over the browser already there, the vendor's own warning;
-and system packages, which `install-deps`, `install --with-deps` and
-Puppeteer's `--install-deps` install and which need root. A browser a package
-installation downloads as a side effect — `npm install cypress`, `npm install
-puppeteer`, a postinstall script — stays outside the guard, by the ruling below
-on a named install command. What differs between the two kinds is nothing in
-the record: the same `install-tools` line answers for both, the browser's
-places standing beside the bin directories.
+the project's: it lands inside the repository and travels with it. A tool that
+lands outside it is named before it is installed, in the plan or in the
+proposal of the checks, and the person's yes to that is their yes to the tool;
+one that turns out to be missing only during the build is installed as well,
+and the run says so. A compiler or an interpreter is installed only where it
+was named and is missing, and one that stands on the machine is never updated
+or replaced. No hook of devloop guards an install and no record holds a
+permission for one: Claude Code judges and asks about commands itself, and
+whoever wants to be asked before every install sets that there, as `README.md`
+says. The rule stands in `shared/install-tool.md`, and why devloop has no guard
+of its own in `docs/roadmap.md` under "Decisions taken against".
 
 ## Adapting from Matt Pocock
 
@@ -1768,144 +1620,43 @@ count, every hit with its verdict and every program taken in with the sentence
 of its vendor, its release or commit and the command and output that show it
 exists", and that report is not in the repository.
 
-**The install guard matches the outcome as well as the verb, and is still a
-tripwire.** A package manager is one way a binary lands on the machine; a build
-flag, a copy, a `make install` or an installer script piped from the network
-are others, and they leave the same thing in the same place. The guard catches
-those too — a write verb or `-o` aimed at `/usr/local/bin`, `/usr/bin`, `/opt`,
-`~/.local/bin`, `~/bin` or a Go bin directory, anything under `sudo`, `make
-install`, and `curl` or `wget` feeding a shell. What it does not catch is
-anything genuinely inventive, and it cannot: a `PreToolUse` hook sees a string,
-not a filesystem. So the rule that binds is the one in the skills — nothing
-lands outside the repository without the person's explicit permission, in the
-form "Works with nothing else installed" gives it — and the hook is what
-catches the ordinary case, not a wall. Who runs the command is not part of that
-rule: the guard reads the record and passes what it allows, and a skill runs an
-install where the record says yes, as "The install guard reads a record" below
-says. The record is written by question 3 of `setup-project` step 4 and by
-`setup-checks` step 8, which puts the question a second time where the
-unattended mode is set up, and lands with the setup; in a project that carries
-none the guard blocks with that cause and the person runs the command, as the
-skills say for that case. What does not move either way is the backing: the
-command is backed before it runs, whoever runs it — the vendor's own
-installation line or the path in it resolving, which is the case of the module
-path that was an organisation's name — and its success is read off the path the
-installer writes to, never off a message that it ran. The guard reads every
-command at its first word, by the rule above on the one program: a word in
-quotes is a value, a heredoc for `python3` is not searched, and `sudo` counts
-where the shell runs it, so that a title naming `sudo` and a text documenting
-an install pass, and `sh -c "brew install x"` and `bash <<'EOF'` with the
-install in its body are read. For a word that is run and still only looks like
-an install, the guard's message says what to do: say so and let the user
-decide.
+**The answer on work without them and the language stand in
+`docs/agents/environment.md` and are read off the default branch as last
+fetched.** Each is a section of its own, `## Unattended mode` and `##
+Language`, a key and a value per line, spelled exactly, ASCII only, since a
+program reads the start of each line. `libexec/devloop-record` reads both, with
+`--unattended` and with `--language`, off `refs/remotes/origin/<default>` and
+never off the working tree, so that a run cannot change an answer in the turn
+that uses it, and a change counts once it has landed there and been fetched.
+The default branch is resolved exactly as `hooks/pre-tool-use-branch-guard.sh`
+resolves it, and a check under "Before a handover, run these" holds the copies
+together, since two readings that disagree about which branch is the main one
+are worse than one. The guard on the mark reads the record of the mode through
+that program when the mark of a run with nobody there is written in auto mode,
+and start conditions 1, 2 and 5 through one call of
+`libexec/devloop-start-conditions`: it blocks the write exactly where
+`shared/mode-set-up.md` refuses, and nowhere else. Its block carries the line
+of the record first, where that does not say yes, and the program's lines of
+the conditions that fail. What each reading takes, and that the same call
+serves `build-work` and `plan-work`, the heads of the two programs say.
 
-**The install guard reads a record and passes only what the record names.** The
-record is a section of `docs/agents/environment.md` under the heading `##
-Install permission`, a key and a value per line in the shape `checks.md` uses
-for a value a script reads — `grep` on the start of the line, spelled exactly,
-ASCII only: `install-tools: yes` or `install-tools: no`; one `install-place:`
-line per place a yes opens in this version, spelled as the guard matches it;
-one `install-route:` line per route the stack has, read by the run where it
-writes the record, in step 6 of `setup-project`, a name from the eleven the
-guard resolves — `brew`, `go`, `npm`, `pnpm`, `yarn`, `bun`, `cargo`, `gem`,
-`pipx`, `uv`, `pip`; `install-answered:` with the date the question was
-answered. Under a no the record carries the answer and the date alone, the
-places and routes doing nothing under a no, and the line at session start says
-none for both whatever an older record carries; `shared/install-record.md`
-carries both forms. It carries the places and not only the answer because an
-answer given against the places of one version is not an answer for a place a
-later version adds: the guard passes only a place the record itself names, or
-the answer of a route it names, and a place it does not name is blocked, the
-block naming the place, until the refresh of the setup has added it, which adds
-the places a record under a yes lacks, without a question, as
-`shared/install-record.md` and the refresh of `setup-project` say. The places
-of this version are fifteen. Six are `/usr/local/bin`, `/usr/local/sbin`,
-`/opt`, `~/.local/bin`, `~/bin` and `~/go/bin`: the guard's `BINDIR` without
-`/usr/bin` and `/usr/sbin`, which nothing reaches without `sudo`, so that a yes
-to them would open nothing and read as if it did. Five are
-`~/Library/Caches/ms-playwright`, `~/.cache/ms-playwright`,
-`~/Library/Caches/Cypress`, `~/.cache/Cypress` and `~/.cache/puppeteer`, the
-vendor's default for a browser downloaded for tests on macOS and on Linux each,
-the one the guard holds a browser download against for the system it runs on;
-the roadmap entry "The install guard reads the commands that fetch a tool and
-run it without saying install…" carries the vendors' pages and the
-measurement. Four are under Windows: `~/AppData/Local/ms-playwright` and
-`~/AppData/Local/Cypress/Cache`, the vendor's default for a browser downloaded
-for tests there, `~/.cache/puppeteer` being Puppeteer's there as on macOS and
-on Linux, read from the vendors' sources at their newest release on 28 November
-2026 and measured on windows-latest on 26 November 2026; and
-`~/AppData/Roaming/npm` and `~/AppData/Local/Yarn/bin`, where npm and yarn of
-version 1 put a global tool under Windows with no setting of their own, so that
-a yes opens there what `/opt` opens on a Mac with Homebrew; the roadmap
-entry "Under Windows a yes opens the folders of browsers, npm and yarn" carries
-the sources. The releases the browsers' sources were read at: Playwright at
-v1.65.1, `packages/playwright-core/src/server/registry/index.ts`, "return
-process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local');" and
-`ms-playwright` under it; Cypress at v16.4.0, `cli/lib/util.ts`, "return
-cachedir('Cypress')", the package `cachedir` at v2.4.0 naming the same folder
-for win32 and the id and `Cache` under it; Puppeteer at puppeteer-v25.19.0,
-`packages/puppeteer/src/getConfiguration.ts`, "join(homedir(), '.cache',
-'puppeteer');"; and Node at v26.13.1, `doc/api/os.md`, for the home directory
-the three hang on under Windows, "it uses the `USERPROFILE` environment
-variable if defined". What was measured on windows-latest, under the bash of
-Git for Windows, the roadmap entry "The guard reads a folder of Windows and
-asks only the installer on PATH" carries: the three put a browser by default
-under the home directory. A route named in the record opens the directory that
-route answers
-on the machine the run is on, read at the moment of the command and written
-nowhere: the record holds what survives the machine changing rather than the
-answer of the machine it was written on, because the same package manager
-answers differently on another operating system and the same route differently
-under a version manager, and a record of literal answers would go false on the
-next machine and block there, while the question says the answer travels with
-the repository. A route the record does not name is held against the places.
-
-The guard reads the record off the default branch as last fetched,
-`refs/remotes/origin/<default>`, never off the working tree, so that a run
-cannot change it in the turn that installs, and a change to it counts once it
-has landed there and been fetched; the default branch is resolved exactly as
-`hooks/pre-tool-use-branch-guard.sh` resolves it, and a check under "Before a
-handover, run these" holds the four copies together, `libexec/devloop-setup-state`
-and `libexec/devloop-start-conditions` among them, since two guards that disagree
-about which branch is the main one are worse than one. It reads the record only
-after the command has been found to reach outside the repository, because
-`hooks/hooks.json` runs it on every Bash call. One program does the reading,
-`libexec/devloop-install-record`, and `hooks/session-start.sh` prints the record
-through the same program, so the two cannot disagree. That line
-reaches the run as context at the start of every session, and not the person,
-as "A hook cannot force wording" below says; the run has the answer before the
-first install rather than meeting it at the guard, and whoever works with
-devloop in a clone of the project works under the answer the record carries,
-which `README.md` says to the person.
-
-The guard on the mark reads the same record through the same program when the
-mark of a run with nobody there is written in auto mode, and with it the record
-on check tools in the dependency file and start conditions 1, 2 and 5, through
-one call of `libexec/devloop-start-conditions`, and before them the record of the
-mode, through `libexec/devloop-install-record --unattended`: the hook blocks the
-write exactly where `shared/mode-set-up.md` refuses, and nowhere else. Its
-block carries the line of the record of the mode first, where that does not say
-yes, and the program's lines of the conditions that fail. What each reading
-takes, and that the same call serves `build-work` and `plan-work`, the heads of
-the two programs say.
-
-**The language the setup ran in is a fourth section of the same file, read the
-same way**: `## Language`, with `language:` the English name of the language
-and `language-recorded:` the date, written by `setup-project` step 6 at a first
-setup and by its refresh where none stands on the main branch, read by the same
-program with `--language` off the default branch as last fetched and printed by
-`hooks/session-start.sh` as a line of its own, opening `[Language]`, so that a
-session takes the person's language from the record where nothing they have
-written and no instructions file of theirs shows it; no document of the project
-counts, whoever wrote it, since every file devloop writes is English and no
-mark tells them all from the person's, the only mark being the line of the five
-under `docs/agents/`, so that a run cannot tell a decision record, a note or a
-test devloop wrote from one the person wrote. The value is a name a language
-can have — ASCII letters, spaces and hyphens, opening with a letter, at most 40
-characters: the program refuses any other value with a cause of its own,
-without quoting it, and the line then reads none with that cause, since the
-line lands in the context of every session and would carry the value in
-otherwise; the setup writes the record in that form.
+**The language the setup ran in is written once and changes with nothing a
+session writes**: `## Language`, with `language:` the English name of the
+language and `language-recorded:` the date, written by `setup-project` step 6
+at a first setup and by its refresh where none stands on the main branch, read
+by the same program with `--language` off the default branch as last fetched
+and printed by `hooks/session-start.sh` as a line of its own, opening
+`[Language]`, so that a session takes the person's language from the record
+where nothing they have written and no instructions file of theirs shows it; no
+document of the project counts, whoever wrote it, since every file devloop
+writes is English and no mark tells them all from the person's, the only mark
+being the line of the five under `docs/agents/`, so that a run cannot tell a
+decision record, a note or a test devloop wrote from one the person wrote. The
+value is a name a language can have — ASCII letters, spaces and hyphens,
+opening with a letter, at most 40 characters: the program refuses any other
+value with a cause of its own, without quoting it, and the line then reads none
+with that cause, since the line lands in the context of every session and would
+carry the value in otherwise; the setup writes the record in that form.
 `shared/language-opening.md` says where the record stands in that order, and
 why stands in `docs/rationale.md` under `environment.md`. No guard reads it: it
 is no permission, and the person's language changes with what they write, never
@@ -1915,346 +1666,50 @@ with the record.
 "In doubt, a run with nobody there is not to be blocked: security matters, but
 not endangering the production run matters a little more", is a rule: where a
 hook cannot say what a command does, the run does not stand still; where it
-reads the person's permission, every failure to read is a block, as "Every
-failure is a block and never a pass" below says. Not standing still is not
-passing: the hook on permission prompts answers no, so that the run goes on.
-The rule held against six cases: `uv run` with an option not in the list,
-through; a browser download moved by a setting in a file of the vendor,
-through; a permission prompt under a mark without a third line, no and on; no
-install record on the main branch, a block; a quote not closed, through; `sudo
-brew install` where it runs, a block, since there is no doubt. Every doubt of
-the command reader lets through, each named with its reading in the fourth
-addendum of the roadmap entry "The command reader: every hook reads its input
-through one program…", `rr` without a subcommand word and the name `ts` in the
-head of `libexec/devloop-command-reader` as well; where the system the reader runs
-on decides which
-program is meant, the system decides and no doubt remains. A text typed into a
-terminal that ends a line is no doubt: in the ordinary case a shell receives
-it, so it is read as shell text.
+reads the person's answer on work without them, every failure to read is a
+block. Not standing still is not passing: the hook on permission prompts
+answers no, so that the run goes on. The rule held against two cases: a
+permission prompt under a mark without a third line, no and on; a quote not
+closed, through. Every doubt of the command reader lets through, each named
+with its reading in the fourth addendum of the roadmap entry "The command
+reader: every hook reads its input through one program…", `rr` without a
+subcommand word and the name `ts` in the head of
+`libexec/devloop-command-reader` as well; where the system the reader runs on
+decides which program is meant, the system decides and no doubt remains. A text
+typed into a terminal that ends a line is no doubt: in the ordinary case a
+shell receives it, so it is read as shell text.
 
-**That no run has met a form is no reason not to read it.** devloop is used by
-many people from here on, and what can come up comes up: a form the vendor
-documents is read when it is built, not when a closing run happens to hit it.
-The case: the spellings in which `npm` reads a global install, a variable
-before the command that moves the place, and eight ways to install that the
-guard did not know, `deno install -g` one of them, each documented by its
-vendor and met by no run with `brew` and `npx`.
+**What a hook gets at a denial of auto mode.** The event is `PermissionDenied`.
+The hooks reference of Claude Code, read on 22 October 2026, the roadmap entry
+"Conditions 6 and 7 at the mark, the rule asked after a refusal, titles.", says
+of a denial without a verdict that its reason starts with "Auto mode could not
+evaluate this action and is blocking it for safety", and of a denial because
+the classifier was unavailable that it carries the fixed text "Classifier
+unavailable"; the event ignores a hook's exit code and output. Measured the
+same day, the same entry, on a Mac under Claude Code 2.1.305, with a rule under
+`autoMode.hard_deny` against `pipx install`: the classifier refused the
+command, the hook fired once, and its input carried the keys `cwd`, `effort`,
+`hook_event_name`, `permission_mode`, `prompt_id`, `reason`, `session_id`,
+`tool_input`, `tool_name`, `tool_use_id` and `transcript_path`, with `reason`
+as "The server-side auto mode classifier judged this action dangerous (it gave
+no explanation)": a verdict without a rule's name, where the hooks reference
+says that a verdict names the matched rule in square brackets in most sessions.
+No hook of devloop stands on the event.
 
-Every failure is a block and never a pass, and the block names which it was and
-that it read the last fetched state: no `environment.md` on the fetched ref, no
-section, an unknown value, a ref that cannot be read, a record saying no, and,
-under a yes, a place the record does not name. Every cause is one whole clause
-without a label and a colon of its own, and the message joins it behind "does
-not open it, because"; where the reader gave no cause the message says so, and
-the block for a place the record does not name names the places and the routes
-the record carries, or that it carries no route. A cause is a reason the hook
-names to Claude, and the order that builds it chooses its wording, the rule
-"The person approves a text to a user before the build, and no text to Claude"
-above. The message says that the command is handed over so that it runs from
-wherever the person is, with the change into the project's directory in front
-of it where it needs one, the rule under "A command handed over runs as it
-stands" at the head of this file. A record never written and a record saying no
-are different blocks, because "A guard's block is not a decline" needs the run
-to tell them apart, and an unattended issue carrying the wrong cause is what a
-third unnamed case would produce. Under a yes the guard asks the machine where
-a route lands, for eleven routes, each with the command its vendor documents,
-read from the vendor's page on 29 September 2026 and quoted in the roadmap
-entry "The install guard resolves eleven routes instead of three…": `brew
---prefix`; `go env GOBIN` or `GOPATH`; `npm prefix -g`; `pnpm bin -g`; `yarn
-global bin`; `bun pm bin -g`; `pipx environment --value PIPX_BIN_DIR`; `uv tool
-dir --bin`; `gem environment`, its executable directory, or its user
-installation directory plus `bin` under `--user-install`, `--bindir` taken as
-written; for `pip`, the scripts path of the interpreter the command names,
-asked of that interpreter through `sysconfig`, the user scheme under `--user`;
-and for `cargo`, which cannot be asked on the stable channel — `cargo config
-get` is nightly-only — the root read in the vendor's order, `--root`,
-`CARGO_INSTALL_ROOT`, a config file on its search path, `CARGO_HOME`,
-`~/.cargo`, plus `bin`. It takes a path written in the command as written,
-`make install` included where `PREFIX`, `DESTDIR` or `BINDIR` stands on its
-line, before or behind `install`, and passes only where every destination is a
-place the record names or the answer of a route it names — every command of the
-call read for itself and every destination on a line held. A variable before
-the command that the vendor documents as moving the place is handed to the
-asking, so that the route answers as it would for that command: `GOBIN` and
-`GOPATH` for `go` (`go help install`), `npm_config_prefix` for `npm` (npm/cli,
-`docs/lib/content/using-npm/config.md`, "Environment Variables"), `PNPM_HOME`
-for `pnpm` (pnpm/pnpm.io, `docs/cli/setup.md`), `GEM_HOME` for `gem`
-(rubygems/rubygems, `lib/rubygems/commands/environment_command.rb`),
-`PYTHONUSERBASE` and `PIP_USER` for `python -m pip` (docs.python.org, "Command
-line and environment"; pip, `docs/html/topics/configuration.md`); and where the
-variable is the bin directory itself it is taken as the place, as `--root` on
-`cargo` is: `BUN_INSTALL_BIN` for `bun` (oven-sh/bun,
-`docs/runtime/bunfig.mdx`), `PIPX_BIN_DIR` and, with `--global`,
-`PIPX_GLOBAL_BIN_DIR` or the vendor's default `/usr/local/bin` for `pipx`
-(pypa/pipx, `docs/reference/environment-variables.rst`) — `pipx environment
---value` answers the value the user set and not the effective one for the
-global directory, and creates the directory a handed-over `PIPX_BIN_DIR` names,
-measured on 12 October 2026 with pipx 1.17.6 — `UV_TOOL_BIN_DIR` for `uv tool`
-(docs.astral.sh/uv/reference/environment), `CARGO_INSTALL_ROOT` and
-`CARGO_HOME` for `cargo` (the Cargo book, "Environment variables"), read before
-this hook's own environment; each read on 12 October 2026 at the stand the
-roadmap entry "The command reader: every hook reads its input through one
-program…" names; `brew` documents none, `yarn` none for its prefix, and
-`--prefix` on `npm` and on `yarn global` and `--root` on `cargo` are taken as
-written. A value inside the project opens nothing under any answer; a value
-this guard cannot read, another variable in it, is a destination it cannot
-read, a block. Every resolution runs in the hook's own process and on its PATH,
-which is the PATH of the process that started the harness and not the tool
-shell's — measured on 29 September 2026, the two differ on this machine by the
-plugin directories the harness appends to the shell and by nothing else, and a
-harness started from an editor rather than a terminal can carry
-`/usr/bin:/bin:/usr/sbin:/sbin` — so a route not found there, one answering
-nothing (`pnpm bin -g` prints nothing and exits 0 where `PNPM_HOME` is not in
-the environment, and `PNPM_HOME` is what `pnpm setup` writes into the shell's
-rc file, so a harness started before that, or from an editor, carries it in
-neither its own process nor the hook's; `bun pm bin -g` exits 1 with nothing on
-stdout until something has been installed globally, on bun 1.4.2) or one
-answering no absolute path is not read, and not read is a block, never a pass.
-A route whose command writes its program with a path is asked only where that
-path is, character for character, the one the hook's PATH finds for the
-program, a `~` or `$HOME` at its opening expanded, and then as the one written
-bare is; every other path is asked nothing, and so is every route where the
-command sets PATH before its program in one of the forms read, by an assignment
-before the command, behind `env` as well, with `export` earlier in the same
-string, or on a line that is `PATH=` alone, which is a block; what stands
-beyond those forms is not read; the interpreter of a `python -m pip` goes by
-the same rule, and `libexec/devloop-tool-state` asks an installer by it. The
-same file under another path does not answer the same, measured on 26 November
-2026 on macOS with Homebrew 7.0.15 and Python 3.14.7, the roadmap entry "The
-guard reads a folder of Windows and asks only the installer on PATH": through a
-symbolic link to the brew the PATH finds, `brew --prefix` answered the folder
-of the link, and the `python3` of a virtual environment, a link to the
-interpreter the PATH finds, answered that environment for its scripts and ran a
-`.pth` file of it. An answer is read without a carriage return at its end,
-which a command substitution leaves there, `gem environment` printing its lines
-with CRLF under Windows. And under Windows, where `uname -s` opens with MINGW,
-MSYS or CYGWIN, a folder is read as the folder it names in whatever form it is
-written — `C:\x\y`, `C:/x/y`, `c:\x\y` and `/c/x/y` one folder, held in the
-last form, the one Git Bash gives a path in itself, by text alone and with no
-call of `cygpath` — in the answer of a route, in a variable before the command,
-in a place of the record, in a path written in the command and in the
-directories the hook is given, one path written in the command apart, the root
-of `deno install -g` behind `--root` written with backslashes, which is tested
-for `bin` at its end before it is in that form; so an answer in the form of
-Windows is an absolute path there, a path that opens with a drive letter and a
-colon lies outside the project unless under its directory, the folder of a
-global `npm` is the prefix itself, and `GOPATH` gives its first folder by the
-semicolon. Measured on 26 November 2026 on windows-latest with the installers
-themselves, by a workflow of its own, the roadmap entry "The guard reads a
-folder of Windows and asks only the installer on PATH": a global `semver` stood
-as `semver`, `semver.cmd` and `semver.ps1` in the folder `npm prefix -g` names,
-with no `bin` under it; every installer asked answered in the form of Windows,
-`go env GOPATH`, `npm prefix -g`, `yarn global bin`, `pipx environment --value
-PIPX_BIN_DIR`, `pnpm bin -g`, `bun pm bin -g`, `uv tool dir --bin` and the
-interpreter asked through `sysconfig` with backslashes and `gem environment`
-with slashes; `pwd` and `HOME` gave a path in the form of Git Bash under the
-bash of Git for Windows; and `gem environment` answered every line with CRLF.
-That `command -v` and that one form meet in one text under Git Bash, two cases
-of the step of the job hooks on every system measure, which run under
-windows-latest alone, green there on 27 November 2026 in run 45957499843 of the
-same entry. That `GOPATH` is a list, parted by a semicolon on Windows and by a
-colon elsewhere, into whose first folder installs go, is read in `go help
-gopath` on 26 November 2026 at go 1.27.0 on macOS: "On Unix, the value is a
-colon-separated string." and "On Windows, the value is a semicolon-separated
-string." On macOS, Linux and Alpine a path stays as it is written, a drive
-letter and a colon opening a relative one. What stays blocked as not read under
-every answer: a system package manager, which owns no directory of its own
-since each package decides, and needs root anyway; a version manager, by
-**Runtimes are not a kind the permission may cover** above — `volta` and `fnm`
-among them, `volta install node@22` setting the default Node version under
-`$VOLTA_HOME`, docs.volta.sh, and `fnm` "a fast and simple Node.js version
-manager", its README; `conda install`, whose package lands in whichever
-environment is active, "into the currently-active environment", docs.conda.io,
-which is not in the command; `nix profile install`, an alias of `nix profile
-add`, whose profile under `$XDG_STATE_HOME/nix/profiles` reaches the PATH
-through a link this guard does not read, NixOS/nix, `src/nix/profile-add.md`
-and `profile.md`; a bare `pip` or `pip3`, which names no interpreter, so which
-Python it installs for is not in the command, `python -m pip` being the
-vendor's own form for saying it; a config file setting `install.root` for
-cargo; a `pip` or `gem` option that moves the destination, and `PIP_TARGET`,
-`PIP_PREFIX` and `PIP_ROOT` before the command, which move it as the options
-do; and a `make install` whose line names none. Read with their destination,
-these and the four above from `volta` to `nix profile install` each read on 12
-October 2026 at the stand the roadmap entry "The command reader: every hook
-reads its input through one program…" names: `deno install -g`, "Executables
-are placed in the `bin` subdirectory of the installation root", `--root`,
-`DENO_INSTALL_ROOT` or `$HOME/.deno` in that order, denoland/docs,
-`runtime/reference/cli/install.md`; `dotnet tool install -g`,
-`$HOME/.dotnet/tools` on Linux and macOS, or `--tool-path` as written, and a
-local tool without either not read, dotnet/docs,
-`docs/core/tools/dotnet-tool-install.md`; `gh extension install`, the directory
-`extensions` under gh's data directory, `$XDG_DATA_HOME/gh` or
-`~/.local/share/gh`, cli/cli `pkg/cmd/extension/manager.go` and cli/go-gh
-`pkg/config/config.go`; `pkgx install`, `/usr/local`, "fully installs pkgx
-packages to `/usr/local/`", pkgxdev/pkgx README, and `pkgm install` and `pkgm
-update`, `/usr/local` where the account may write there and `~/.local`
-otherwise, `install_prefix()` in `pkgm.ts` of pkgxdev/pkgm, "if /usr/local is
-writable, use that", read on 8 December 2026 at `4ffae15` — none of the four a
-route the record names, so each is held against the places; and `npm` in every
-spelling it reads as a global install: the aliases `in`, `ins`, `inst`,
-`insta`, `instal`, `isnt`, `isnta`, `isntal` and `isntall` beside `install`,
-`i` and `add`, `-g` anywhere among the options or inside a cluster of short
-ones, `--global`, `--location=global`, `-L global`, and `npm_config_global` or
-`npm_config_location` before the command — not `--glob`, which npm 11.12.1
-answers "Unknown cli config" and reads as nothing, measured on 12 October 2026
-with `npm prefix --glob`; and the abbreviations that at least one of npm
-10.9.4, 11.12.1 and 12.2.0 reads as global, measured with `npm prefix` on Linux
-on 21 October 2026 and on this Mac the same day under 11.12.1, the roadmap
-entry "Milestone 3, part 3, built as the person decided on 20 and 21 October
-2026…" — `--g`, `--gl`, `--g=true`, `--gl=true`, and `--locat`, `--locati`,
-`--locatio` with `=global` or `global` behind them — and not `--glo`,
-`--globa`, `--loc=global`, `--loca=global`, `--l=global` or `--g=false`, which
-none of the three reads as global, 12.2.0 refusing `--glo`, `--glob` and
-`--globa` and 11.12.1 installing into the project under all seven. A pip inside
-the project passes without the record being read, as anything landing inside
-the repository does: a pip or an interpreter named by a path inside the
-project, a bare one after `source` or `.` on the project's own `bin/activate`
-earlier in the same command, and `uv pip` where a `.venv` stands inside the
-project from the directory the command runs in upward; what an earlier command
-activated, or the shell's own configuration put on PATH, is not in the string
-and stays blocked, and the block says so. `cargo add`, which writes the
-project's manifest, does not fire. `sudo` and a script piped from the network
-into a shell stay blocked under every answer, and so do a branded browser
-Playwright would install at the system's own location — `chrome`, `msedge` and
-their channels, in any form of `playwright install` — and the system packages
-`install-deps`, `install --with-deps` and Puppeteer's `--install-deps` would
-install, each with its own cause, checked after `sudo` and the piped script and
-before the places. What a yes passes that the question does not mean: through a
-package manager the guard sees the verb and not what is installed, so `brew
-install node` passes as `brew install shellcheck` does, and that is a rule on
-the run, written in `build-work` step 3 point 7, and not a wall. Three more
-things, by the ruling below on the commands that fetch and run a tool and by
-the decision on a moved location: `brew exec`, `brew bundle` and `pn add -g`
-pass without their destination being held against the places, although each
-installs — `brew bundle` everything a `Brewfile` names, through `go`, `cargo`,
-`npm` and `uv` as well, by the extensions under
-`Library/Homebrew/bundle/extensions/` — because the guard reads those forms by
-name alone; `pnx node@22` and `uvx python@3.12` fetch a runtime, as `brew
-install node` does, and the rule on `brew install node` holds for them, said in
-`shared/fetch-and-run.md`; and a browser download moved by a setting in a file
-of the vendor to a place the record does not name passes under a yes, since the
-guard holds the download against the vendor's default, or against a variable
-before the command that moves it — `PLAYWRIGHT_BROWSERS_PATH`,
-`CYPRESS_CACHE_FOLDER`, `PUPPETEER_CACHE_DIR`, `XDG_CACHE_HOME` on Linux —, and
-reads no file of the vendor. `nix run`, `nix shell` and `nix env shell` are
-read as `uvx` is, by name alone.
-
-**A refusal of auto mode on an install is recorded by the install guard and
-asked about at the next start with `--auto`.** The guard stands in
-`hooks/hooks.json` under `PermissionDenied` for `Bash` as well, the event
-Claude Code fires when auto mode denies a tool call, and reads the command
-there with its one reading and no copy of it; a refusal that counts it records
-through `libexec/devloop-auto-mode-question record`, which owns the record. Which
-refusal counts, where the record stands and how the question is decided, the
-head of that program says. The guard is silent at every other command, outside
-a devloop project and at a denial without a verdict, and asks for no retry; the
-reader prints the two fields it needs, `reason:` and `command:`, the latter the
-string literal as the JSON carries it. The question is decided by the same
-program and not by the run: at a start with `--auto`, with the person there,
-`build-work` on its direct route, `plan-work` at the end of Stage 1 and
-`setup-checks` step 8 after the yes to the mode run it once, and where it could
-not decide, the run says so and concludes nothing. The job `hooks on every
-system` runs the guard under `PermissionDenied` with a harmless input and with
-a counted refusal in the form measured on 22 October 2026, reads the record
-afterwards and is red where the line is missing, since that event ignores a
-hook's exit code and output; and it runs the program's self-test, against a
-stand-in for `gh`, on all four systems. The hooks reference of Claude Code,
-read on 22 October 2026, the roadmap entry "Conditions 6 and 7 at the mark, the
-rule asked after a refusal, titles.", says of a denial without a verdict that
-its reason starts with "Auto mode could not evaluate this action and is
-blocking it for safety", and of a denial because the classifier was unavailable
-that it carries the fixed text "Classifier unavailable"; by those two texts the
-guard holds a denial for one without a verdict, and so does a reason that is
-missing or empty.
-The measurement, the same entry, on a Mac under Claude Code 2.1.305: `claude -p
---permission-mode auto` in a throwaway directory that is no devloop project,
-with `--settings` on a file carrying a `PermissionDenied` hook for `Bash` that
-appends its input to a file and `autoMode.hard_deny` with `"$defaults"` and the
-line "Never run pipx install", the prompt asking for `pipx install
-devloop-probe-does-not-exist`. The classifier refused the command, the hook
-fired once, and its input carried the keys `cwd`, `effort`, `hook_event_name`,
-`permission_mode`, `prompt_id`, `reason`, `session_id`, `tool_input`,
-`tool_name`, `tool_use_id` and `transcript_path`, in `tool_input` `command` and
-`description`, with `tool_input.command` as `pipx install
-devloop-probe-does-not-exist` and `reason` as "The server-side auto mode
-classifier judged this action dangerous (it gave no explanation)": a verdict
-without a rule's name, where the hooks reference says that a verdict names the
-matched rule in square brackets in most sessions.
-
-**The ways of the rule, the routes of the guard and the ways it records are one
-set, held by a self-test.** A way is added in all three places or in none: the
-self-test of `libexec/devloop-auto-mode-rule` holds the ways in the wording of the
-rule, the routes and browser installers in the source of the guard and the ways
-the guard records a refusal by equal, and is red where a way of one is missing
-in another; what the three sets are, and what the other forms the guard reads
-as an install are to the rule, its head says. The job `hooks on every system`
-runs it on its four systems.
-
-**What an install did is written by a hook.** After every Bash call that the
-install guard let through under a record saying yes as an install outside the
-project, and that succeeded, `hooks/post-tool-use-install-fact.sh`, on
-`PostToolUse` with the matcher `Bash`, writes one line per install into
-`docs/agents/environment.md` on the branch, under the heading `## Installed
-outside the project`. The guard is the one reader: at its pass under a yes it
-hands the facts it read to `libexec/devloop-install-note`, keyed by the session and
-the tool call, and the hook takes them back through the same program and writes
-the line through it, so that the hook reads no command and resolves no place
-and two readings cannot drift; the facts, the form of the line and where it
-goes, the head of that program says, and `libexec/devloop-command-reader` prints
-`tool_use_id` and `interrupted` for it. `PostToolUse` fires only after a call
-that succeeded, measured on 21 October 2026 under Claude Code 2.1.305: a
-command that exits other than 0 reaches `PostToolUseFailure`, where the hook is
-registered too.
-The input of that event carried `"error":"Exit code 1"` for the call `false`,
-and the vendor's hooks reference, read the same day, says of it "For Bash and
-PowerShell, a command that ran and exited produces a first line `Exit code N`";
-the roadmap entry "Milestone 3, part 4, built as the person decided on 20 and 21
-October 2026…".
-In the same measurement, for the call `true`, the input of `PreToolUse` carried
-`"tool_use_id": "toolu_01C2nhpn2eEJX4g7whX4e4yM"` and the input of `PostToolUse`
-the same id and a `tool_response` with `"interrupted":false`; for the call
-`false`, `PostToolUseFailure` carried the id of its `PreToolUse`. So the id of a
-call stands in the input of both events, and `interrupted` arrives as a JSON
-boolean, which the reader prints as its word.
-The call's exit counts as the install's only where the install
-stood alone in its call, the one command at the top level of the call and no
-command reading its output: behind `| tail`, before `; echo ok` or before `||
-true` the call ends with 0 in bash and in zsh whether the install went through
-or not, measured on 24 October 2026. The reader prints the commands of a list
-in their order and nothing of what joins them, `;`, `&&` and `||` alike, so an
-install with any other command beside it at the top level counts as not alone;
-a command sent to the background with `&` or negated with `!` the reader does
-not mark, and the guard cannot see it; a redirection on a group or a subshell,
-`{ brew install x; } >/dev/null`, it prints as a line of its own, so the guard
-counts the install not alone and cannot name the redirection. Alone and its
-output seen, the line is written; alone and its output sent away into a file or
-`/dev/null`, the line is written and the context names the redirection, so that
-the report says that what the package manager did besides is not known; not
-alone, no line is written, and the context, under either event, says that the
-install did not stand alone and what cut its output, and tells the run to read
-the folder and write the line with the program's call — the hooks reference
-says of `PostToolUseFailure` that its `additionalContext` is "added to Claude's
-context alongside the error"; an install alone in a call that failed is dropped
-without a word. A fetch-and-run form leaves no fact, since the guard reads no
-folder for it and the line carries one. So an install the run makes itself
-stands alone in its call, which `shared/install-alone.md` says to it in
-`build-work` step 3 and `setup-checks` step 4; the contexts above are for a
-call that did not keep to it. Where the line cannot be written — the tree on
-the default branch, which the branch guard holds unchanged for the editing tool
-by design, the file missing in the tree, the file not replaced, the file that
-takes its place not written or not moved onto it, or the working tree that
-cannot be entered — the program refuses in
-one line and answers "written" nowhere there, the hook says so with exit 2, the
-line in its message, and the run puts it there as it stands, through the same
-program; on the default branch the message says besides that in the report the
-run stands as the writer of the line, and not the hook. An install the person
-makes by their own
-hand, after the question `setup-checks` step 3 puts under a no or on a build's
-handover, the hook does not see: that line the run writes itself through
-`libexec/devloop-install-note put`, `setup-checks` step 4 for a check class and
-`build-work` step 3 point 8 for a command the person typed on the build's
-handover, with the install command alone, without the change into the project's
-directory the handover put before it.
+**`PostToolUse` fires only after a call that succeeded, and a call's id stands
+in both events.** Measured on 21 October 2026 under Claude Code 2.1.305, the
+roadmap entry "Milestone 3, part 4, built as the person decided on 20 and 21
+October 2026…": a command that exits other than 0 reaches `PostToolUseFailure`,
+whose input carried `"error":"Exit code 1"` for the call `false`, and of which
+the vendor's hooks reference, read the same day, says "For Bash and PowerShell,
+a command that ran and exited produces a first line `Exit code N`". For the
+call `true` the input of `PreToolUse` and that of `PostToolUse` carried the
+same `tool_use_id`, the latter a `tool_response` with `"interrupted":false`, a
+JSON boolean; for the call `false`, `PostToolUseFailure` carried the id of its
+`PreToolUse`. Behind `| tail`, before `; echo ok` or before `|| true` a call
+ends with 0 in bash and in zsh whether the first command went through or not,
+measured on 24 October 2026, so that the exit of a call is a command's own only
+where the command stands alone in it.
 
 The two hooks that run the check chain, `hooks/stop-checks.sh` and
 `hooks/post-tool-use-checks.sh`, read a red through `libexec/devloop-missing-tool`:
@@ -2291,169 +1746,6 @@ setup written and not landed, once the next run finds nothing on the branch, is
 the case "The branch exists and something was written on it" of
 `shared/cut-branch.md`, which switches to the branch and describes nothing
 further.
-
-**A named install command may enter the verb list, under two conditions, and
-only together with its destination.** A wrapper that downloads on first use is
-not caught, because that would mean guessing what a build command does: that
-holds for `./gradlew build`, for `mvnw`, and for `npm install puppeteer`, whose
-named act is project-local and whose download is a side effect. It does not
-hold for a command that names the act itself. A name may enter the guard's verb
-list when both hold: the command names the act, an install subcommand — the
-shape of `brew install` and `nvm install`, and the verbs the list reads,
-`install`, `add`, `use` and `tap`, stay what they are; and the vendor documents
-a destination outside the repository. `./gradlew build` fails the first, `npm
-install puppeteer` fails the first, `npx playwright install` and `npx cypress
-install` pass both. The difference holds in the command itself, which is
-what **A hook cannot see consent** below asks of any difference a guard leans
-on. And it is worth catching only together with that destination, read from the
-vendor and entered in the record's list of places, which is what the person's
-answer covers: the place list names bin directories and `/opt/`, and a browser
-is not a binary in one of them, so a catch without the destination produces a
-block under every answer, and the driver's destination never appears in what
-the person agreed to. Both or neither.
-
-Where the vendor lets the download be moved, the guard reads
-`PLAYWRIGHT_BROWSERS_PATH`, `CYPRESS_CACHE_FOLDER` and `PUPPETEER_CACHE_DIR`
-before the command on every system, and `XDG_CACHE_HOME` on Linux alone for
-Playwright and Cypress, the system each vendor reads it on —
-microsoft/playwright `packages/playwright-core/src/server/registry/index.ts`,
-`computeDefaultCacheDirectory`; cypress-io/cypress `cli/lib/tasks/state.ts`
-through the package `cachedir`; puppeteer/puppeteer
-`docs/api/puppeteer.configuration.md`, "Can be overridden by
-`PUPPETEER_CACHE_DIR`", `os.homedir()` and no `XDG_CACHE_HOME`, each read on 12
-October 2026 at the stand the roadmap entry "The command reader: every hook
-reads its input through one program…" names — a destination inside the
-project opening nothing under any answer,
-`PLAYWRIGHT_BROWSERS_PATH=0` among them, the vendor's `node_modules`, and every
-other held against the places of the record. A setting in a file of the vendor
-stays unread — `CYPRESS_CACHE_FOLDER` in `.npmrc` and `package.json`,
-Puppeteer's configuration files — and the default is taken, by "In doubt, a run
-with nobody there is not blocked" above: two of the vendors' own examples move
-the browsers into the project, where a block is wrong, and what is overlooked
-is a move to a place outside the project that the record does not name, which
-happens under a yes only, and that yes was given, by the question's words, for
-browsers landing outside the project on this machine without a place being
-promised. The guard reads `--path` on `@puppeteer/browsers install`, which
-moves the download from its default, the current directory, to the place
-written, and on `puppeteer browsers install`, attached with `=` or as the next
-word, as it reads a variable before the command: a place inside the project
-opens nothing under any answer, a place outside is held against the places of
-the record, under a no a block, and a place it cannot read — another variable
-in it, or a relative path where the command does not run inside the project —
-is a block as not read; without `--path` the first form's default stays unread,
-and the second lands in the cache directory, which the guard reads only where
-no `--path` stands. Read at `6fde1bd` of puppeteer/puppeteer on 21 and 23
-October 2026: the CLI of the `puppeteer` package is built with
-`allowCachePathOverride: false` and defines no `--path`
-(`packages/puppeteer/src/node/cli.ts` and `#definePathParameter` in
-`packages/browsers/src/CLI.ts`), and `#install` in
-`packages/browsers/src/CLI.ts` takes `args.path ?? this.#cachePath`, lines 643
-and 667, whether or not the option is defined, no `.strict(` standing in the
-file. Measured on 23 October 2026 under yargs 18.2.0, the one
-`@puppeteer/browsers` 3.2.6 brings, with `puppeteer` 25.16.0 and the vendor's
-`install()` replaced by one that prints what it is handed: a `--path` on
-`puppeteer browsers install` reaches the install as its directory, attached
-with `=` or as the next word, and several reach it as a list, under which the
-real install ends with a `TypeError` before it makes any directory; so the
-guard holds every `--path` of either form against the record.
-
-**A command that fetches a tool and runs it without saying install enters the
-guard by name, and under a yes passes without its destination.** The ruling
-above admits a name under two conditions, the act named and the destination
-documented, and asks for both or neither, since a catch without the destination
-blocks under every answer. These forms name the act — they fetch, and each
-vendor says so — but most put the tool where no record names a place, so held
-against the places they would block under every answer, which "both or neither"
-rules out, and left out of the guard a no would not hold for them. So the guard
-reads them by name alone: under a record saying no or never written it blocks
-them with that record's cause, and under a yes it passes them without reading
-where they land, the yes having been given for tools that land outside the
-project. For them the destination decides nothing: a no blocks them whatever it
-is, a yes passes them whatever it is, and the two forms that do install to a
-place the guard could read, `brew exec` and `pn add -g`, pass under a yes with
-the others and stand with the sentence "What a yes passes that the question
-does not mean" above, in this section. What the run does with such a form, and
-that a form the guard does not read counts all the same,
-`shared/fetch-and-run.md` says to it; under a yes the run is not asked to take
-an install command in the form's place, since an installed tool does not always
-stand on the PATH `make` runs its recipes in, "A tool can be installed and
-still not runnable" in the roadmap entry "The two runs milestone 3 ends with,
-both on 30 September 2026…".
-
-The forms, each read from its vendor on 8 October 2026 at the commit the
-roadmap entry "The install guard reads the commands that fetch a tool and run
-it without saying install…" names: `go run` whose package argument carries a
-version suffix — "If the package argument has a version suffix (like @latest or
-@v1.0.0), "go run" builds the program in module-aware mode, ignoring the go.mod
-file" (golang/go, `src/cmd/go/alldocs.go`); `uvx` and `uv tool run` — "Tools
-are installed into temporary, isolated environments when using uvx", "a virtual
-environment is stored in the uv cache directory" (astral-sh/uv,
-`docs/guides/tools.md`, `docs/concepts/tools.md`); `uv run` with `--with`, its
-short form `-w`, `--with-editable` or `--with-requirements` — "Run with the
-given packages installed" (`crates/uv-cli/src/lib.rs`, the options of `uv
-run`); `pipx run` — "downloads and runs a Python application in a one-time,
-temporary environment" (pypa/pipx, `docs/tutorial/run-applications.rst`); `pnpm
-dlx` with its aliases `pnpx` and `pnx`, and `pnpm create` — "Fetches a package
-from the registry without installing it as a dependency, hotloads it, and runs
-whatever default command binary it exposes" (pnpm/pnpm.io, `docs/cli/pnx.md`,
-`docs/cli/create.md`), and the same under `pn`, "a short alias for pnpm"
-(`docs/pnpm-cli.md`), together with `pn add`, `pn install` and `pn i` under
-`-g` or `--global`, the forms in which the guard reads a global install under
-`pnpm`; `yarn dlx` and `yarn create`, which runs `dlx` — "install a package
-within a temporary environment, and run its binary script" (yarnpkg/berry,
-`packages/plugin-dlx/sources/commands/dlx.ts`, `create.ts`); `gem exec` — "a
-shortcut to running `gem install` and then the executable", "not installed to
-the same gem path as user-installed gems" (rubygems/rubygems,
-`lib/rubygems/commands/exec_command.rb`); `brew exec` and `brew x` — "installs
-those comma-separated formulae if needed", "finds a formula that provides
-command, installs it if needed" (Homebrew/brew, `Library/Homebrew/cmd/exec.rb`,
-`exec.sh`); and `brew bundle` with no subcommand, `brew bundle install`, `brew
-bundle upgrade` — "Install and upgrade (by default) all dependencies from the
-`Brewfile`" (`Library/Homebrew/bundle/subcommand/install.rb`) — and every other
-subcommand of `brew bundle` with `--install` (`check.rb`, `exec.rb`, "Run
-`install` before"). Covered by the rule and not by the guard: `npx`, `npm
-exec`, `npm create` and `npm init` with a package, which "run a command from a
-local or remote npm package", the local one first (npm/cli,
-`docs/lib/content/commands/npm-exec.md`, `npm-init.md`), and `bunx`, `bun x`
-and `bun create`, which "checks for a locally installed package first, then
-falls back to auto-installing it" (oven-sh/bun, `docs/pm/bunx.mdx`,
-`docs/runtime/templating/create.mdx`) — the command does not say whether
-anything is fetched; `docker run`, which pulls an image into Docker's own
-store, "pulling the image if needed", and no place of a record (docker/cli,
-`docs/reference/commandline/container_run.md`); and every form standing in a
-file of the project — a `Makefile` target, a package script, the first line of
-a script — rather than in the command. Cargo and pip have no such form.
-
-How the options around these names are read, each from its vendor at the stand
-the addendum of the same entry names: `go run` may carry, before its package,
-options with a separate value where they are build flags that take one, or
-`-exec` (golang/go, `src/flag/flag.go`, "-flag x // non-boolean flags only";
-`src/cmd/go/alldocs.go`, "go run [build flags] [-exec xprog] package
-[arguments...]"), so that `go run -tags integration
-github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1 generate` is read; a value in quotes
-with spaces in it may end the reading, and the command then passes. `uv run` is
-read for `--with`, `-w`, `--with-editable` and `--with-requirements` among uv's
-own options before the command only, never behind it, where they belong to the
-command: `uv run gunicorn -w 4 app:app` passes. The command is the first word
-that is neither an option nor the value of one — uv's `ExternalCommand` with
-`external_subcommand`, the field `command` of `RunArgs` in
-`crates/uv-cli/src/lib.rs` — and the options that take a separate value before
-it are the fields of a type that is not `bool` in `RunArgs`, in `IndexArgs`,
-among the global options of `lib.rs` or in `crates/uv-cache/src/cli.rs`; `--`
-ends the options; an option with a separate value that the guard does not list,
-or a short option with its value attached, `-whttpx`, ends the reading as well,
-and the command then passes, by the rule "In doubt, a run with nobody there is
-not blocked" above. `pnpm` and `pn` may carry options before `dlx` or `create`,
-`--package`, `--allow-build` and `-C` or `--dir` with a separate value
-(pnpm/pnpm.io, `versioned_docs/version-10.x/cli/dlx.md`, `pnpm-cli.md`), so
-that `pnpm --package=@pnpm/meta-updater dlx meta-updater --help` is read. `brew
-bundle` may carry `--file`, `--upgrade-formulae`, `--upgrade-formula` and
-`--jobs` with a separate value before and behind its subcommand (Homebrew/brew,
-`Library/Homebrew/cmd/bundle.rb` and
-`Library/Homebrew/bundle/subcommand/install.rb`, each a `flag` whose name ends
-on `=`, which `Library/Homebrew/cli/parser.rb` makes a required argument), so
-that `brew bundle --file Brewfile` is read. Which options the guard lists for
-each, its source says.
 
 **Arming auto-merge is allowed; merging is not — and `--auto` is not arming.**
 The guard blocks `gh pr merge` in every form. The one permitted path is the
@@ -2652,22 +1944,15 @@ and the next task taken. Start condition 4 of the mode reads the mode alone,
 through `libexec/devloop-permission-mode` and the statement
 `hooks/pre-tool-use-mark-guard.sh` puts beside its result off the field
 `permission_mode` of its input, the one place the mode stands; allow rules are
-not read, and `dontAsk` and `bypassPermissions` do not count. The install class
-is granted in the project rather than in the tool's settings — the record in
-`environment.md` that **The install guard reads a record** above describes —
-and it opens the guard's pass, not the harness's: whether the classifier lets
-the same command through is its own question, measured once. In the entry "An
-install command passed the auto-mode classifier with nobody answering,
-measured on 28 September 2026." of `docs/roadmap-archive-1.md`, `brew install
-shellcheck`, given to a session in auto mode in a directory without
-`docs/agents/`, ran with no confirmation asked and no refusal, and Homebrew
-updated itself, fetched a portable Ruby, updated two taps and ran a cleanup; the
-entry names no version of Claude Code. A yes in the install record is a
-condition the unattended mode starts on, the sixth, and a yes on check tools in
-the dependency file the seventh: `build-work` numbers them under "Unattended
-mode", and a run that would stop at the first tool it may not install, or leave
-off a check the work made necessary, does not start. How the conditions are
-read, and by whom, the head of `libexec/devloop-start-conditions` says.
+not read, and `dontAsk` and `bypassPermissions` do not count. Whether the
+classifier lets an install through was measured. In the entry "An install
+command passed the auto-mode classifier with nobody answering, measured on 28
+September 2026." of `docs/roadmap-archive-1.md`, `brew install shellcheck`,
+given to a session in auto mode in a directory without `docs/agents/`, ran with
+no confirmation asked and no refusal, and Homebrew updated itself, fetched a
+portable Ruby, updated two taps and ran a cleanup; the entry names no version
+of Claude Code. How the conditions are read, and by whom, the head of
+`libexec/devloop-start-conditions` says.
 
 **The `checks.md` parsers are shell scripts.** Backticks and apostrophes in a
 table cell used to break them. Backticks are stripped, in both parsers, in every
@@ -2741,38 +2026,33 @@ too, keeps the rule unchanged.
 There is an `initialUserMessage` field for seeding a turn, and an Anthropic bug
 (#16538), closed unfixed on 11 May 2026, where
 `hookSpecificOutput.additionalContext` from a *plugin* hook does not reach
-Claude while the same hook in user settings does. Plain stdout works.
-The vendor's hooks reference, read on 28 October 2026, the roadmap entry "Every
+Claude while the same hook in user settings does. Plain stdout works. The
+vendor's hooks reference, read on 28 October 2026, the roadmap entry "Every
 subagent gets the install record, the build reads its tools first.": a hook on
 `SubagentStart` "runs when Claude spawns a subagent with the Agent tool, when
 Claude resumes a subagent, and each time an in-process agent team teammate
-handles a new message"; its input carries `agent_id` and `agent_type` beside the
-common fields; and "SubagentStart hooks can't block subagent creation, but they
-can inject context into the subagent", `additionalContext` being a "string added
-to the subagent's context at the start of its conversation, before its first
-prompt".
-Measured
-on 28 October 2026 under Claude Code 2.1.312 on a Mac, for `SubagentStart`,
-which the bug's thread does not name: `additionalContext` of
-`hooks/subagent-start-install.sh`, loaded as a plugin with `--plugin-dir`,
-reached the subagent, which quoted both of its lines whole, the install
-record's with a place nobody could guess and the rule's, and the same session
-without the registration got none of it; the roadmap entry "Every subagent gets
-the install record, the build reads its tools first." has the bench. So every
-subagent gets the install
-record and the rule on installing as context at its start, from that hook;
-what the rule says, the hook's comments say.
+handles a new message"; its input carries `agent_id` and `agent_type` beside
+the common fields; and "SubagentStart hooks can't block subagent creation, but
+they can inject context into the subagent", `additionalContext` being a "string
+added to the subagent's context at the start of its conversation, before its
+first prompt". Measured on 28 October 2026 under Claude Code 2.1.312 on a Mac,
+for `SubagentStart`, which the bug's thread does not name: `additionalContext`
+of a hook on that event, loaded as a plugin with `--plugin-dir`, reached the
+subagent, which quoted both of its lines whole, one of them with a place nobody
+could guess, and the same session without the registration got none of it; the
+roadmap entry "Every subagent gets the install record, the build reads its
+tools first." has the bench. No hook of devloop stands on that event: what a
+subagent needs stands in the prompt the run gives it.
 
-**The rule on the shell reaches the model the same two ways**:
-`hooks/session-start.sh` prints a line of its own, opening `[Shell]`, and
-`hooks/subagent-start-install.sh` gives the same line as the third line of its
-`additionalContext`. Both give it on the condition on which the guard turns the
-PowerShell tool down, `docs/agents/` in the working tree, so that the line
-never says what does not hold; what it says, the comments of the two hooks
-give. It is there so that the model seldom tries the PowerShell tool at all;
-the guard turns the tool down whether or not the model read the line, and
-whether the model tries it despite the line is not measured, the closing run
-under Windows in order (7) of milestone 12 counting it.
+**The rule on the shell reaches the model at the session start**:
+`hooks/session-start.sh` prints a line of its own, opening `[Shell]`, on the
+condition on which the guard turns the PowerShell tool down, `docs/agents/` in
+the working tree, so that the line never says what does not hold; what it says,
+the comments of the hook give. It is there so that the model seldom tries the
+PowerShell tool at all; the guard turns the tool down whether or not the model
+read the line, for a subagent too, which gets no such line, and whether the
+model tries it despite the line is not measured, the closing run under Windows
+in order (7) of milestone 12 counting it.
 
 **A hook cannot see consent.** It gets the command and the branch, never the
 conversation, so "the user just said yes" and "the agent decided this itself"
@@ -2789,12 +2069,10 @@ while a merge the user asked for still goes through. The general form, paid for
 once: where a guard leans on a difference between commands, the difference has
 to hold in the command itself, not in what a server happens to answer at that
 moment. Measured in the field on 25 August 2026: the guard let the arming
-mutation through while it blocks `gh pr merge`. The install guard is the same
-rule from the other side: consent it cannot see in the conversation it reads
-where the person recorded it once, in the section of `environment.md` on the
-default branch as fetched, and the difference it leans on then holds in the
-record and in the command's destination, not in what anybody said in the
-session — **The install guard reads a record** above.
+mutation through while it blocks `gh pr merge`. The guard on the mark is the
+same rule from the other side: consent it cannot see in the conversation it
+reads where the person recorded it once, in the section `## Unattended mode` of
+`docs/agents/environment.md` on the default branch as fetched.
 
 **A blocking hook must exit 2.** On `PreToolUse` that blocks the tool call and
 feeds stderr to the model as the reason. Exit 1 does not block — the action runs
@@ -2999,21 +2277,6 @@ milestone 3 met after every one of its five merges, the roadmap entry "The
 first closing run of milestone 3, made on 11 October 2026 in `devloop-test-w`
 under a record saying no…".
 
-**Playwright's own dry run says what a browser download fetches and where it
-lands, and downloads nothing.** Measured on 24 October 2026 with Playwright
-1.64.1, the roadmap entry "Install rules reach the build subagent, backed by
-kind, run alone.": `npx --no-install playwright install --dry-run webkit`
-printed `WebKit 27.2 (playwright webkit v2370)` with the install location
-`~/Library/Caches/ms-playwright/webkit-2370` and FFmpeg beside it. Which
-package answers it, measured on 28 October 2026 on a Linux machine, the roadmap
-entry "Tool state read by one program, the planning saying only what it read."
-in its addendum of that day: in an empty directory without `node_modules` and
-with a global Playwright on the search path, `npx --no-install` fell back to
-the package outside the project, and the dry run named the version of that
-package, WebKit 26.6 (playwright webkit v2359). So `libexec/devloop-tool-state`
-runs the project's own `node_modules/.bin/playwright install --dry-run` and
-never `npx`, and where that command is absent its line says not read.
-
 **On Windows with Git Bash the PowerShell tool is on by default, and a hook on
 the matcher `Bash` never fires for it.** The vendor's tools reference under
 "PowerShell tool", read on 9 November 2026, the roadmap entry "Blocks on systems
@@ -3034,7 +2297,7 @@ remains available for POSIX scripts when Git Bash is installed"; under the
 PowerShell input of PreToolUse, "The fields match the Bash tool, with the
 command string in `command`", the matcher read against `tool_name`.
 So a command
-sent there would pass none of the six guards of devloop on commands, which the
+sent there would pass none of the guards of devloop on commands, which the
 roadmap entry "A guard turns down the PowerShell tool, every skill declares
 shell bash" decided on.
 
@@ -3119,44 +2382,6 @@ lost with a carriage return at its end, and such a commit lists every line of
 the file as lost and as added; the option needs git 2.16 or later. The roadmap
 entry "A project's files read with CRLF as with LF, every place measured".
 
-**What takes a new `PATH` differs by where Claude Code runs, and that is read
-and not measured.** Read at the code of the extension for VS Code 2.1.327 and of
-VS Code 1.145.2 and at the vendor's desktop page, the roadmap entry "Handover by
-surface decided, its wordings and blocks recorded": a terminal reads the file of
-its shell when it opens; under Use Terminal the extension closes its terminal
-when Claude Code ends with `/exit`; the graphical panel keeps the `PATH` of a
-shell the extension starts once, a login shell, for as long as its extension
-host lives, so that a `source` in a terminal changes nothing for it; the desktop
-app reads what the login shell exports and keeps those values until it is quit;
-and Windows gives the new `PATH` only to programs that start after the change,
-the desktop page under "Windows-specific issues", "PATH updates only apply to
-new terminal sessions". Measured on 9 November 2026: Use Terminal and a `claude`
-the person typed in the terminal of VS Code both carry `cli` and
-`TERM_PROGRAM=vscode`, so that devloop cannot tell the two apart, and the vendor
-promises the variable `NoDefaultCurrentDirectoryInExePath` nowhere. Which file a
-login shell and an interactive shell of zsh and of bash read is measured by
-hand, the roadmap entry "Every handover and the steps for the PATH follow
-surface and system" of 22 November 2026, each shell started under `env -i` with
-a home of its own, on the person's Mac with zsh 5.9 and bash 3.2.57 and in a
-container of alpine 3.22.8 with zsh 5.9 and bash 5.2.37, line for line alike:
-`zsh -lc` reads `~/.zprofile` and not `~/.zshrc`, `zsh -lic` both, `zsh -ic`
-`~/.zshrc` alone; `bash -lic` reads `~/.bashrc` only where `~/.profile` reads it
-in, `bash -lc` not even then where `~/.bashrc` returns at its start when it is
-not interactive, and `bash -lc` reads the first of `~/.bash_profile`,
-`~/.bash_login` and `~/.profile` that is there. Not measured: the line of the
-Windows step in `shared/path-steps.md`, of which only this is checked, that bash
-hands the text between the single quotes to `powershell.exe` unchanged; how the
-desktop app is ended entirely under Windows and whether the steps under Windows
-bring the new `PATH`, which order (7) of milestone 12 in `docs/plan.md`
-measures; and that Ctrl+Q ends the desktop app under Linux, which is neither
-read nor measured.
-
-**A package can download a browser inside its own install call.** Seen in a
-closing run of 23 October 2026, the roadmap entry "Six closing runs read off
-their logs, each on the defects it met.": `npm install -g
-@mermaid-js/mermaid-cli` downloaded Chrome into `~/.cache/puppeteer` inside the
-install call, and the run's report named it as a download on first use.
-
 **The classifier of auto mode can refuse a `gh issue close` a run sends with a
 comment of its own.** Seen in the second session of the short run of 30 October
 2026, the roadmap entry "Short run read off its two logs, the ! after a no and
@@ -3189,7 +2414,7 @@ in one submit do not come back as one answer.
 only in prose before the widget does not arrive.** At the first asking of the
 install question on 29 September 2026 its points arrived cut to their field, the
 roadmap entry "The install question put through the harness's choice widget on
-its first asking…"; the points of question 3 of `setup-project` step 4 that
+its first asking…"; those of its points that
 stood only in prose arrived in none of three runs, the roadmap entry "The
 install question's points stand in the fields of the harness's choice widget…".
 Measured again for the question field in the roadmap entry "Where the text
@@ -3291,57 +2516,11 @@ at 09:25:57.
 **The classifier of auto mode reads `autoMode` from the person's own settings
 and not from a project's.** The page "Configure auto mode" of Claude Code, read
 on 9 October 2026, names `~/.claude/settings.json` under "Where the classifier
-reads configuration" as the scope of one developer, the roadmap entry "The open
-findings on the install guard, eight, measured on this machine…"; the roadmap
-entry "Conditions 6 and 7 at the mark, the rule asked after a refusal, titles."
-of 22 October 2026 gives the same page as saying that the classifier reads no
-`autoMode` from a project's `.claude/settings.json` or
-`.claude/settings.local.json`. So the rule devloop enters for auto mode stands
-in `~/.claude/settings.json`, and it can stand there alone. In the reading of 9
-October 2026 the page says under "Override the block and allow rules" that
-`autoMode.allow` holds "exceptions to soft block rules" as "an array of prose
-descriptions, read as natural-language rules", and notes that "to keep the
-built-in rules while adding your own, include the literal string `"$defaults"`
-in the array", the roadmap entry "The open findings on the install guard,
-eight, measured on this machine…". And the settings page of Claude Code, read
-on 9 October 2026 under "Configuration directories", says "To keep the
-home-directory files somewhere else, set `CLAUDE_CONFIG_DIR`; Claude Code then
-stores your settings, session history, and plugins there instead", the roadmap
-entry "Step 8 of `setup-checks`: a reading before the question, the question
-field by field…": so `libexec/devloop-auto-mode-rule` reads and writes
-`settings.json` under `CLAUDE_CONFIG_DIR` where that is set and under
-`~/.claude` otherwise.
-
-**A global update of npm updates the packages installed globally, under each of
-its four aliases.** Read on 13 October 2026 at
-docs.npmjs.com/cli/v11/commands/npm-update, npm 11.21.0: "aliases: u, up,
-upgrade, udpate" and "If the -g flag is specified, this command will update
-globally installed packages"; `npm help update` of npm 11.12.1 on macOS named
-the same aliases; the roadmap entry "The command reader: every hook reads its
-input through one program that decodes the JSON and takes the command apart as
-the shell runs it; the install guard reads findings 1 to 8 of 9 October 2026,
-`nix run`, `nix shell` and `nix env shell`, and the browser and route variables
-before the command; every handler under PreToolUse and PermissionRequest blocks
-the action where the hook fails; two rules in the conventions; a block reported
-and not reworded; two findings recorded, not built; 12 October 2026, version
-0.137.0.", in its addendum of 13 October 2026. So the install guard reads `npm
-update -g` under every alias as the install of its route: an update puts a new
-version at the same place, and the record holds for it as for the first
-install.
-
-**npm writes a debug log at every command unless `logs-max` is 0.** Measured on
-25 October 2026 on macOS, the roadmap entry "Mark guard and fact hook benched,
-the three closing runs planned.": the install guard's query `npm prefix -g`
-made npm write one file under `~/.npm/_logs`, and a call with
-`npm_config_logs_max=0` wrote none. Measured again on 31 October 2026 on macOS,
-the roadmap entry "Sixteen entries held, milestone 3 reached, the workflow
-steps run here.", with `HOME` a fresh directory and under the real home: `npm
-prefix -g` wrote `.npm/_logs/<time>-debug-0.log` under both, and with
-`npm_config_logs_max=0` nothing but the empty `.npm` directory under the fresh
-home. Neither entry names the version of npm. So
-`hooks/pre-tool-use-install-guard.sh` asks `npm prefix -g` with
-`npm_config_logs_max=0` and `libexec/devloop-tool-state` exports it: a program that
-only reads writes nothing outside the project.
+reads configuration" as the scope of one developer, and read on 22 October 2026
+it says that the classifier reads no `autoMode` from a project's
+`.claude/settings.json` or `.claude/settings.local.json`, the roadmap entry
+"Conditions 6 and 7 at the mark, the rule asked after a refusal, titles.". So a
+repository cannot carry an exception for its classifier.
 
 **git reads the identity of a commit off six keys, in any mixture of upper and
 lower case, and off `EMAIL` where `user.email` is not set.** Measured on 9
@@ -3913,12 +3092,11 @@ outside the repository; the branch is deleted after the run, and the file
 stands in no commit of main. What the run measured enters the repository
 through the order it was made for, as a run with its number. A pull request
 would run all five checks `main` requires where the run under Windows alone
-measures, and would leave a closed pull request behind; the measurement of
-what the installers answer under windows-latest, made for the order by which
-the install guard reads a folder of Windows in whatever form it is written,
-ran on a branch of its own, runs 45784957955 and 45787008409. It is a rule
-for whoever writes an order and nothing a program runs, and so has a section
-of its own, outside the heading "Before a handover, run these".
+measures, and would leave a closed pull request behind; the measurement of what
+the installers answer under windows-latest ran on a branch of its own, runs
+45784957955 and 45787008409. It is a rule for whoever writes an order and
+nothing a program runs, and so has a section of its own, outside the heading
+"Before a handover, run these".
 
 ## Before its last push, a step of the work is audited
 
@@ -3997,6 +3175,13 @@ that exists: `insert-lines`. A line in a skill that starts with the insert
 marker or names `libexec/devloop-text` and is neither an insert line nor the grant
 would run at load without being meant to, or abort the load.
 
+Every program, hook and shared text a loaded text names stands in the
+repository: `programs`. A run told to call a program that is gone stops at it
+or makes something up in its place, and nothing else says so. The change that
+took the guard on installs away removed seven programs and hooks that five
+skills and six shared texts named, and no check would have been red on a name
+left behind.
+
 Every skill that inserts anything carries the grant that lets the program run
 at load without a prompt: `grant`. Without it the load aborts outside auto
 mode, and in auto mode the model is told to run the command itself — the case
@@ -4045,12 +3230,12 @@ carries a copy, without the indentation the skills give it. The same holds for
 the copy in this file, under "Arming auto-merge is allowed; merging is not",
 indented as in the shared file: `arming-conventions`.
 
-The default branch is resolved in `libexec/devloop-install-record`, in
-`libexec/devloop-setup-state` and in `libexec/devloop-start-conditions` exactly as
-`hooks/pre-tool-use-branch-guard.sh` resolves it, from `origin/HEAD` and then
-`main` or `master`: `default-branch`. Two guards that disagree about which
-branch is the main one are worse than one: the install guard reads its record
-off that branch, the setup state is read off it, and so are the start
+The default branch is resolved in `libexec/devloop-record`, in
+`libexec/devloop-setup-state` and in `libexec/devloop-start-conditions` exactly
+as `hooks/pre-tool-use-branch-guard.sh` resolves it, from `origin/HEAD` and
+then `main` or `master`: `default-branch`. Two guards that disagree about which
+branch is the main one are worse than one: the record of the mode and of the
+language is read off that branch, and so are the setup state and the start
 conditions of the mode with nobody there.
 
 The sentence naming the four forms a status takes is, in both table guards, the
@@ -4106,17 +3291,16 @@ no is there too, and whether what it promises about carrying on is something
 this run can actually do. The lines read so are those of
 `docs/handover-checks/handovers.txt`.
 
-**`picks up once` was added to the phrasings, and why says something about this
-check.** The install handover in `build-work` step 3 read "picks up as soon as
-they say it has run", and that sentence was the defect: success came off the
-user's word rather than off the result. Rewriting it to "picks up once the tool
-is where that command puts it" fixed the defect and dropped the site out of
-this check, which is the one site the check was written for. A check keyed to
-wording loses what it watches every time the wording is improved. So the
-phrasings get added as they are coined, and a line disappearing from this
-output is read as a question rather than as progress: the program puts the
-question, a line of the list that the check prints no more being red on the
-pull request that took it.
+**A check keyed to wording loses what it watches every time the wording is
+improved.** A handover of an install command read "picks up as soon as they say
+it has run", and that sentence was the defect: success came off the user's word
+rather than off the result. Rewriting it to "picks up once the tool is where
+that command puts it" fixed the defect and dropped the site out of this check,
+which is the one site the check was written for, until `picks up once` was
+added to the phrasings. So the phrasings get added as they are coined, and a
+line disappearing from this output is read as a question rather than as
+progress: the program puts the question, a line of the list that the check
+prints no more being red on the pull request that took it.
 
 **Two forms come out of this check, and the boundary between them is what a
 reader has to see, or they will rewrite one into the other.** What releases the
@@ -4132,15 +3316,7 @@ possible form rather than a defect. The lines of
 `docs/handover-checks/handovers.txt` fall out like this, and the file holds
 them and with them their number:
 
-- **The outcome is read, by this sentence.** The install handover, the line
-  `shared/install-tool.md` carries into `build-work` step 3 point 7: the tool
-  is at the path that installer writes to, or the command did not do what it
-  was handed over for — which the run says only where the conversation shows
-  that the command ran to its end or their word under form B says that it did;
-  where a command typed with `!` did not run to its end, it says what the
-  conversation shows and that the tool is not there yet. This is the only line
-  phrased "picks up once".
-- **The outcome is read, elsewhere.** The merge handover, the one line
+- **The outcome is read, one step later.** The merge handover, the one line
   `shared/merge-handover.md` carries into `build-work` step 6, `setup-checks`
   step 7 and `setup-project` step 8, and the diverged-base handover in
   `build-work` step 1. The form's signal releases the run; whether the merge
@@ -4149,18 +3325,11 @@ them and with them their number:
   the platform, never off the output alone and never off their word — and
   `setup-checks` says in the clause before its insert line, "do not go on to
   the next step on top of an unmerged suite". **These stay exactly as they
-  are.** Rewriting them into the install's form would put the reading in the
-  resumption sentence, where it is already done one step later and better. Of
-  this kind too is the install command `setup-checks` step 3 hands over under a
-  record that says no or was never written: its step 3 reads the outcome off
-  the path the installer writes to after the form's signal, a tool standing
-  there taking the class into step 4 and one not standing there putting the
-  same question again, until the check is chosen off or the tool stands there.
-  And so is the one line `shared/fetch-three-times.md` carries into the four
-  skills that fetch before a cut, a task's base, after a merge, at the mark or
-  before a rebase: the person clears what stood in the way, the connection or
-  the sign-in, and says so, and the fetch or the fast-forward is run again on
-  their word and its outcome decides.
+  are.** Of this kind too is the one line `shared/fetch-three-times.md` carries
+  into the four skills that fetch before a cut, a task's base, after a merge,
+  at the mark or before a rebase: the person clears what stood in the way, the
+  connection or the sign-in, and says so, and the fetch or the fast-forward is
+  run again on their word and its outcome decides.
 - **There is no outcome, and there cannot be.** `build-work`'s lifted guard
   block: what is waited for is which of two ways they want it to go. A decision
   leaves nothing on disk to look at. The word is the whole of it.

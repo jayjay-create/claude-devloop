@@ -47,10 +47,12 @@ back mechanically. Beyond that line is the person's.
   attach").
 - **What lands on the machine.** A tool the project declares in its own
   manifest is the project's and lands inside the repository. A tool that lands
-  outside it stands by name in the plan the person says yes to, and the last
-  message says what came onto the machine. A compiler or interpreter is the
-  person's: "Runtimes are not a kind the permission may cover" in
-  `docs/skill-conventions.md`.
+  outside it stands by name in the plan or in the proposal of the checks the
+  person says yes to, one found missing only during the build is installed as
+  well, and the last message says what came onto the machine. A compiler or an
+  interpreter is installed only where it was named and is missing, in a plan
+  written without the person too; one that stands is never updated or replaced,
+  as `shared/install-tool.md` says.
 - **Beyond this machine.** Deployment, configuration, secrets, a first release,
   documentation for the people who will use the thing: nothing here builds
   them.
@@ -121,19 +123,15 @@ question it was not asked".
 Before them four steps take out what the first sentence would not have let in,
 in this order.
 
-1. The six sentences above take effect: the blocks of `docs/defects.md` are
-   sorted by the second, and the table of the runs goes with the tool that held
-   it.
-2. Installs lose their guard, their record, the question on them and the rule
-   written into the person's settings. A tool the work needs stands in the
-   plan, the yes to the plan is the yes to it, the run installs it without a
-   further question, with nobody there too, and its last message names what
-   came onto the machine. Whether that yes covers a compiler or an interpreter
-   as well is decided with this step. Whoever wants to be asked before every
-   install sets that in Claude Code, and `README.md` says how. Reason: Claude
-   Code judges and asks about commands itself, an install is undone with one
-   command, and the guard, the record and what reads them were two fifths of
-   the code devloop runs.
+1. Done on 18 December 2026, pull request #303. The six sentences above hold,
+   the blocks of `docs/defects.md` are sorted by the second, and the table of
+   the runs is gone with the tool that held it.
+2. Done on 18 December 2026, pull request #304. Installs have no guard, no
+   record, no question of their own and no rule in the person's settings: the
+   yes to the plan or to a check is the yes to the tool it needs,
+   `shared/install-tool.md` says how, `README.md` says how to be asked before
+   every install all the same, and why devloop guards none stands in
+   `docs/roadmap.md` under "Decisions taken against".
 3. The program that reads commands is built anew, small, for what the remaining
    guards ask of it, and with it go the hook on the output style, which reads a
    format no page documents, and the forms of a handover per surface and system
@@ -160,19 +158,15 @@ and the tool that held it, is gone again by the first of the four steps above.
 
 Done on 19 September 2026, pull request #128. What it rewrote stands in
 `docs/skill-conventions.md`: its opening paragraph, "Works with nothing else
-installed", "The install guard matches the outcome as well as the verb, and is
-still a tripwire" and "Who may invoke a skill". The claims it marked as without
+installed" and "Who may invoke a skill". The claims it marked as without
 evidence stand there under "Writing long files" and in `docs/roadmap.md` under
 "Named, not built as skills".
 
 ### 3. Informed permission to install (build)
 
-Done on 31 October 2026, pull request #216. What it built stands in
-`docs/skill-conventions.md` under "Works with nothing else installed" and in
-its points on installing under "Environment constraints, measured", in the
-heads of `hooks/pre-tool-use-install-guard.sh` and
-`hooks/post-tool-use-install-fact.sh`, and in `docs/rationale.md` under
-`libexec/devloop-auto-mode-rule`.
+Done on 31 October 2026, pull request #216. What it built, a guard on installs
+with its record and its question, is gone again by the second of the four steps
+above.
 
 ### 9. Short skills (build)
 
@@ -680,9 +674,7 @@ that answers it, or says that none does.
 - Whether a process started in the background survives across turns in a
   devloop run (milestone 4).
 - Whether the classifier lets a start command through unattended, and which
-  allow rule has to stand for a start command; and whether an install with
-  nobody there passes the classifier because of the rule `setup-checks` step 8
-  enters under `autoMode.allow`, which is not measured (milestone 4).
+  allow rule has to stand for a start command (milestone 4).
 - Whether a headless browser runs on this machine unattended, and who ends it
   (milestone 4).
 - Whether a look file can be read out of a stylesheet mechanically

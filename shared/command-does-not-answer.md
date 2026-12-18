@@ -41,8 +41,9 @@ that is not measured, and no install and no run of the chain is called without
 one. Either way it did not finish: it is neither waited for nor started again,
 and it is reported with the command as it ran, the message that came back, and
 the path of its output file where the message names one. An install that did not
-finish did not go through, and goes as the four ways in `build-work` step 3 and
-`setup-checks` step 4 say. A check chain that did not finish is not answered:
+finish did not go through, and goes as the rule on installs in `build-work`
+step 3 and
+`setup-checks` step 4 says. A check chain that did not finish is not answered:
 nothing is closed from it, and with nobody there the task ends and not the run
 where a task is in hand — in `build-work` step 3 and at every run of a target in
 `setup-checks` — an issue carrying the command, the message, the path of the
@@ -113,8 +114,9 @@ stands, and the refusal of a safety check built into Claude Code — goes as the
 skill's own section for the case with nobody there says: in a build with a task
 in hand, an issue and the next task; before the build, through the planning
 stage's order for a question nobody is there to answer. An install that does not
-go through goes as the four ways in `build-work` step 3 and `setup-checks` step
-4 say. A check chain or a check target that does not finish inside its call goes
+go through goes as the rule on installs in `build-work` step 3 and
+`setup-checks` step
+4 says. A check chain or a check target that does not finish inside its call goes
 as the block above says: the task's end where a task is in hand, the run's stop
 in `build-work` step 1. Every other command that does not answer stops the run
 there, rather than carrying on past a step that did not run.
