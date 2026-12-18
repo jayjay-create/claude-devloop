@@ -68,11 +68,13 @@ already uses under "Hand it over so it gets looked at".
    the use does not clearly outweigh the upkeep nothing is built, and before
    such a repair it is asked first whether the part itself can go. An upper
    limit stands in `docs/size-limits.txt` for the code devloop runs, under
-   `hooks/` and `libexec/`, for the tools under `scripts/` and for every skill
-   as it is loaded, each five percent above the size it had when the limit was
-   set. A check on GitHub is red above a limit, and where a part has shrunk and
-   its limit was left standing; the person alone raises one, and is told then
-   what grew and why the part cannot go.
+   `hooks/` and `libexec/`, for the tools under `scripts/` and for `.github/`,
+   for every skill as it is loaded and for all the texts under `skills/`,
+   `shared/` and `output-styles/` together, each five percent above the size it
+   had when the limit was set. A check on GitHub is red above a limit, and
+   where one stands more than ten percent above its part; the person alone
+   raises one, is asked at the merge, and is told then what grew and why the
+   part cannot go.
 2. A find gets a block in `docs/defects.md` only where it has occurred or comes
    up on a way users ordinarily go, and where it does harm: work is lost;
    something wrong or unchecked is merged; the run stands still or leaves the
@@ -94,11 +96,13 @@ already uses under "Hand it over so it gets looked at".
    passed where it reached its goal, read off GitHub and the session log, and
    did no harm the second sentence names but cost; otherwise the cause is
    repaired and that run made once more, and where it fails again the person
-   decides. The result stands in the pull request and nowhere else, and the
-   milestone says on which system they run. A measuring milestone ends when
-   what it measured stands where it acts: as a point under "Environment
-   constraints, measured" in `docs/skill-conventions.md`, and the decision
-   taken on it in this plan or in the rule it changes.
+   decides. They are made on the installed copy, so after the merge; their
+   result stands in the next pull request, the one that repairs what they found
+   or ends the milestone, and nowhere else, and the milestone says on which
+   system they run. A measuring milestone ends when what it measured stands
+   where it acts: as a point under "Environment constraints, measured" in
+   `docs/skill-conventions.md`, and the decision taken on it in this plan or in
+   the rule it changes.
 5. A duty a run has missed is not repaired by its text as it stands. First it
    is asked whether the duty prevents a harm the second sentence names, and
    where it does not, it goes. Otherwise the rule is rewritten, not appended
@@ -124,22 +128,24 @@ in this order.
    written into the person's settings. A tool the work needs stands in the
    plan, the yes to the plan is the yes to it, the run installs it without a
    further question, with nobody there too, and its last message names what
-   came onto the machine. Whoever wants to be asked before every install sets
-   that in Claude Code, and `README.md` says how. Reason: Claude Code judges
-   and asks about commands itself, an install is undone with one command, and
-   the guard, the record and what reads them were two fifths of the code
-   devloop runs.
+   came onto the machine. Whether that yes covers a compiler or an interpreter
+   as well is decided with this step. Whoever wants to be asked before every
+   install sets that in Claude Code, and `README.md` says how. Reason: Claude
+   Code judges and asks about commands itself, an install is undone with one
+   command, and the guard, the record and what reads them were two fifths of
+   the code devloop runs.
 3. The program that reads commands is built anew, small, for what the remaining
    guards ask of it, and with it go the hook on the output style, which reads a
    format no page documents, and the forms of a handover per surface and system
-   that no ordinary way needs.
+   that no ordinary way needs. The checks on devloop's own development that ask
+   a case or a list for every line are weighed with it by the first sentence.
 4. Milestone 9, the short skills.
 
-After them the milestones below are cut anew, since much of what they cover
-falls with the four steps. Until then their sections stand as they were
-written; where one contradicts a step, the step holds, and a block one names
-that `docs/defects.md` no longer carries did not do a harm the second sentence
-names.
+After them the milestones below are cut anew, in the order the sixth sentence
+asks for, since much of what they cover falls with the four steps. Until then
+their sections stand as they were written; where one contradicts a step, the
+step holds, and a block one names that `docs/defects.md` no longer carries did
+not do a harm the second sentence names.
 
 Each carries its kind, what it covers, what ends it and why it stands where it
 stands. The harm still to be repaired under a milestone stands in its section

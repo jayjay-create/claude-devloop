@@ -176,17 +176,31 @@ quotation marks is one of `docs/roadmap.md` or its archive.
   reads it and tells such a run what it does instead of waiting.
 - Found: #275
 
-### A run decides something of the idea itself
+### A run decides what is the user's to decide
 
 - Wrong: three runs settled a decision about the idea themselves in the
   interview or in the spec, and one dropped an option the spec asked for
-  because a tool refused it and said so afterwards, so that the user gets
+  because a tool refused it and said so afterwards; in the setup of the checks
+  one took a tool out again that the user had said yes to, and another settled
+  two kinds of checks without the question they call for. The user gets
   something else than they asked for.
-- Should: a decision about the idea is a question with a recommendation, and a
-  task that turns out to need one is put down with an issue; the run settles
-  only what has a right answer to look up.
+- Should: a decision about the idea, or on which checks a project gets, is a
+  question with a recommendation, a yes is carried out, and a task that turns
+  out to need a decision is put down with an issue; the run settles only what
+  has a right answer to look up.
+- Found: "Six closing runs read off their logs, each on the defects it met.",
+  "Short run read off its two logs, the ! after a no and the next start." and
+  the runs of 16 and 19 October 2026
+
+### The halt after the planning says things of the plan that are not so
+
+- Wrong: two runs called a plan read that nobody had read and handed over a way
+  to try something not built yet, and two restated an item a checking agent had
+  failed as no failure, one of them in the message before the question on the
+  design, so that the user decides on a plan they take for checked.
+- Should: every verdict stands as the checking agent returned it, and the halt
+  says what was created and how it goes on, and nothing that did not happen.
 - Found: "Six closing runs read off their logs, each on the defects it met."
-  and "Short run read off its two logs, the ! after a no and the next start."
 
 ### A command a safety check refused is run again in another form
 
@@ -198,20 +212,6 @@ quotation marks is one of `docs/roadmap.md` or its archive.
 - Found: "Six closing runs read off their logs, each on the defects it met."
 
 ## Milestone 14
-
-### A push to the main branch from a task branch goes through
-
-- Wrong: `hooks/pre-tool-use-branch-guard.sh` exits 0 at `[ "$BRANCH" =
-  "$DEFAULT" ] || exit 0`, before it reads the call, whenever the current
-  branch is not the default one, so `git push origin main` from a task branch
-  goes through, the act the guard exists for, from the branch every build
-  stands on; measured by feeding the hook its JSON, no run met it. On a private
-  repository under the plan Free of GitHub nothing else stops it.
-- Should: `hooks/pre-tool-use-branch-guard.sh` blocks a push whose destination
-  is the main branch wherever the run stands; where the run stands goes on
-  deciding only the writing of files and `git commit`.
-- Found: "Two guard false positives, and a run that stepped around both,
-  measured on 6 September 2026 in `devloop-test-o`."
 
 ### In a repository whose main branch is called master the commands name a branch that is not there
 
@@ -237,17 +237,12 @@ quotation marks is one of `docs/roadmap.md` or its archive.
 
 ### The check on known weaknesses in packages is skipped though the project carries packages
 
-- Wrong: in a run of `setup-checks` the end-to-end class was written `skipped
-  (state): no end-to-end test yet, it is the open task The written page is
-  verified in WebKit`, with a command line standing, and in another the
-  dependencies class `skipped (state): no third-party packages in production,
-  only dev tools`, after that run had added six third-party packages and a
-  lockfile and had told the person the class comes back „sobald welche
-  dazukommen“; read off the session logs.
-- Should: by `skills/setup-checks/SKILL.md` step 1, under "**Not yet built is
-  not skipped.**" and at "**dependencies** — applies as soon as the project has
-  third-party packages", a class that applies is filled or put to the person,
-  and not skipped for work not yet built.
+- Wrong: a run left that check out, "no third-party packages in production,
+  only dev tools", after it had added six packages and a lockfile itself, and
+  told the user the check comes once there are any; another left the end-to-end
+  check out because its test was still an open task.
+- Should: a project that carries packages has the check on them running, and a
+  kind of check that applies is filled, or the user has said no to it.
 - Found: "Six closing runs read off their logs, each on the defects it met."
 
 ## Milestone 5
@@ -276,16 +271,14 @@ quotation marks is one of `docs/roadmap.md` or its archive.
 - Found: "Reviewing agents built, measured on 11 September 2026 in
   `devloop-test-o` on task 47."
 
-### A lens whose trigger the diff contains is not run
+### A review lens the diff calls for is not run
 
-- Wrong: one run started no security lens over a diff with file paths, and
-  another wrote of lenses that did not run in words of its own;
-  `review-changes` said then as now that a lens runs where the diff contains
-  its trigger and that a lens that did not run is stated in "the trigger's own
-  words," negated..
-- Should: every lens whose trigger the diff contains runs, and one that does
-  not run is stated in its trigger's own words, negated,
-  `skills/review-changes/SKILL.md` under "The lenses that run when they apply".
+- Wrong: one run started no security lens over a diff with file paths, which is
+  what calls for it, and another wrote of lenses that had not run in words that
+  do not say why, so that code is merged as reviewed which the lens for it
+  never read.
+- Should: before the merge every lens the diff calls for has run, or the user
+  reads which one did not and why.
 - Found: "Six closing runs read off their logs, each on the defects it met."
 
 ### Findings of a review stay in the conversation, neither repaired nor filed
@@ -328,15 +321,13 @@ quotation marks is one of `docs/roadmap.md` or its archive.
 
 ### After a compaction a build with nobody there no longer carries what that mode asks of it
 
-- Wrong: what survives a compaction is written nowhere in the set, no line
-  under `skills/` or `shared/` naming one, while the vendor says what it is:
-  after a compaction Claude Code re-attaches every loaded skill with its first
-  5,000 tokens, 25,000 for all of them together. By the vendor's approximation
-  of 3.5 characters per token the text before "## Unattended mode" in
-  `skills/build-work/SKILL.md` was on the order of 20,000 tokens at `055c861`,
-  so that a build with nobody there has the head of the file back and not the
-  section on the mode it is in; no run was compacted, and no exact count was
-  taken.
+- Wrong: after a compaction Claude Code brings every loaded skill back with its
+  first 5,000 tokens, 25,000 for all of them together, by the vendor's page on
+  skills; in `skills/build-work/SKILL.md` some 20,000 tokens stood before "##
+  Unattended mode" at `055c861`, by the vendor's 3.5 characters a token, so
+  that a build with nobody there goes on without what that mode asks of it. A
+  build over several tasks is compacted wherever the context window is smaller
+  than the 410,613 tokens such a run reached.
 - Should: what a run needs after a compaction reaches it again: every skill, as
   `scripts/devloop-expand` prints it, is read against the limit the vendor
   names, 5,000 tokens per loaded skill re-attached after a compaction and
@@ -364,4 +355,4 @@ quotation marks is one of `docs/roadmap.md` or its archive.
   not know how to go on.
 - Should: the last message says where what was built lies and how it is tried,
   with a command that runs as it stands and what one sees then.
-- Found: Six closing runs read off their logs, each on the defects it met.
+- Found: "Six closing runs read off their logs, each on the defects it met."

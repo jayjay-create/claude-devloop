@@ -1284,14 +1284,17 @@ begins, one the day before.
 find gets one, the second of the six sentences of `docs/plan.md` says. A block
 is a title that names the case and three lines: `Wrong`, what happens, to whom
 and with which harm; `Should`, what is to happen instead, with the wording
-where the person approved one; `Found`, the run, the pull request or the
+where the person approved one, and never a text a run has missed already, which
+is no repair by the fifth sentence; `Found`, the run, the pull request or the
 reading that showed it. It stands under the milestone its subject touches, and
 where none touches it under the first one that carries no line "Done on".
 Several finds with one cause are one block. A block leaves the list with the
 branch that repairs it, which takes it out in the same pull request; a repair
-that does not hold in a later run comes back as a new block. Git keeps what
-stood here. No program reads the list, since a form that has to be held costs
-more than a list of this length.
+that does not hold in a later run comes back as a new block. A block against
+whose repair the first sentence decides leaves it as well, as a point under "##
+Decisions taken against" in `docs/roadmap.md`. Git keeps what stood here. No
+program reads the list, since a form that has to be held costs more than a list
+of this length.
 
 A new block is written by these rules:
 
@@ -4011,16 +4014,20 @@ being what the run reads when nothing was inserted, so it is the one place in
 the skills where a checksum over copies remains.
 
 No part grows without a decision: `size-limits`, which holds the code under
-`hooks/` and `libexec/`, the tools under `scripts/` and every skill as
-`scripts/devloop-expand` prints it against `docs/size-limits.txt`. The first of
-the six sentences of `docs/plan.md` says who raises a limit. It is red where a
-part is larger than its limit, and where the limit stands more than ten percent
-above the part, so that a limit sinks with what it holds. The case: a guard of
-3,352 bytes on 15 September 2026 had 90,128 on 18 December and a program of
-418,778 bytes beside it, each change right by itself, and no moment at which
-the whole was asked about. Read over the 183 merges between the two days,
-limits of this kind would have stopped the branch on 15 days for `hooks/` and
-on 18 for `libexec/`, the days on which the two grew.
+`hooks/` and `libexec/`, the tools under `scripts/`, `.github/`, every skill as
+`scripts/devloop-expand` prints it and all the texts under `skills/`, `shared/`
+and `output-styles/` together against `docs/size-limits.txt`. What in a printed
+skill differs from machine to machine is counted as the word that stands for
+it, so that a limit holds the same everywhere. The cases of a self-test count
+with their program, and a repair does not leave its case out to stay under a
+limit. The first of the six sentences of `docs/plan.md` says who raises a
+limit. It is red where a part is larger than its limit, and where the limit
+stands more than ten percent above the part, so that a limit sinks with what it
+holds. The case: a guard of 3,352 bytes on 15 September 2026 had 90,128 on 18
+December and a program of 418,778 bytes beside it, each change right by itself,
+and no moment at which the whole was asked about. Read over the 183 merges
+between the two days, limits of this kind would have stopped a branch 15 times
+for `hooks/` and 18 times for `libexec/`, on the days on which the two grew.
 
 Every skill expands without error — each insert line replaced by what the
 program prints for it, which is what a session receives: `expansion`, which

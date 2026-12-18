@@ -16643,7 +16643,7 @@ stops holding — the reason is the point, not the verdict.
   each of its branches had its run. Rejected because no user had anything of it
   and the work of every change went into it: the two were 315 KB of program and
   1.4 MB of table, of 1,293 behaviours of the texts 168 had been met by a run
-  when it went, and of the 199 finds then waiting for a repair 41 had done or
+  when it went, and of the 199 finds then waiting for a repair 44 had done or
   could ordinarily do a harm to a user. In its place stand the third and the
   fourth of the six sentences of `docs/plan.md`, test cases for the code and
   three fixed runs for the texts. Reopen where several harms of the same kind
