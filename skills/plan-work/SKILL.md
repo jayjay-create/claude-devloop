@@ -300,17 +300,21 @@ round changes how many rounds a frontier takes and not when the stage ends.
 before anything is said of it**: `command -v <tool>`, where that finds nothing
 the folder its command installs into, and for a browser for tests the vendor's
 own listing. What is missing stands in the assumptions of the round, with the
-command that installs it at the build and that their yes to the plan allows
-the install; at the latest it stands before the question whether the idea is
-understood. The command is read off the vendor's page or off what the package
-manager prints for that name, never written from memory. What cannot be read
-yet, a browser for tests before its package stands in the project, say, the
-plan names all the same, with its command. A programming language that stands
-on the machine in a version the project does not carry is a question to them
-with two answers: they update it themselves, or the plan goes by the version
-that is there. A tool that shows only in a draft or in the spec stands in the
-spec and, with them there, in the next message that ends a turn; otherwise in
-the halt before the first build, or in the last message.
+command that installs it at the build, what that install brings along of
+runtimes, read off what the package manager prints, and that their yes to the
+plan allows the install; at the latest it stands before the question whether
+the idea is understood. The command is read off the vendor's page or off what
+the package manager prints for that name, never written from memory. Where it
+needs `sudo` or asks for a password, the build cannot run it: say that the
+command is theirs and why, and where they type it, and go on with the
+planning. What cannot be read yet, a browser for tests before its package
+stands in the project, say, the plan names all the same, with its command. A
+programming language that stands on the machine in a version the project does
+not carry is a question to them with two answers: they update it themselves,
+or the plan goes by the version that is there. A tool that shows only in a
+draft or in the spec stands in the spec and, with them there, in the next
+message that ends a turn; otherwise in the halt before the first build, or in
+the last message.
 
 Two things are not the user's job:
 
@@ -652,9 +656,9 @@ No new questions. Write down what was decided, in these sections:
 - **Implementation decisions** — the design that was chosen, the modules built or
   changed, their interfaces, schema changes, contracts. Taken from Stage 3, not
   invented here. Every tool outside the project that the work needs stands
-  here with the command that installs it, a programming language named as
-  one and a tool missing on this machine named as missing: the build reads
-  here what the plan named.
+  here with the command that installs it and what that install brings along
+  of runtimes, a programming language named as one and a tool missing on this
+  machine named as missing: the build reads here what the plan named.
 - **Test decisions** — the placed seams and what gets checked at each.
 - **Out of scope** — what someone might reasonably expect and will not get,
   starting from the hard core of Stage 1 and adding what the design and the

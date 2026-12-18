@@ -928,13 +928,22 @@ The rules of this file carry their own reasons.
   its round and read the machine only after it, entry "Run under a no read off
   its log, the ! after the no taken up at once.".
 - **What is missing stands in the assumptions of the round, with the command
-  that installs it at the build and that their yes to the plan allows the
-  install, at the latest before the question whether the idea is understood;
-  what cannot be read yet the plan names with its command all the same.** The
-  yes to the plan is the yes to the install, so the plan names the tool and its
-  command before that yes. Approved wording, for a tool that is missing: „Für
-  die Arbeit fehlt auf deinem Rechner `yq`. Wenn du dem Plan zustimmst,
-  installiere ich es mit `brew install yq`.“, pull request #304.
+  that installs it at the build, what that install brings along of runtimes and
+  that their yes to the plan allows the install, at the latest before the
+  question whether the idea is understood; what cannot be read yet the plan
+  names with its command all the same; a command that needs `sudo` or a password
+  is said to be theirs, with the reason.** The yes to the plan is the yes to the
+  install, so the plan names the tool, its command and what comes with it before
+  that yes, and promises no install the build cannot make: a runtime nobody
+  named and a command that asks for a password stop a run without them. Approved
+  wording, for a tool that is missing: „Für die Arbeit fehlt auf deinem Rechner
+  `yq`. Wenn du dem Plan zustimmst, installiere ich es mit `brew install yq`.“;
+  where the install brings a runtime along: „Für die Arbeit fehlt auf deinem
+  Rechner `pmd`. Wenn du dem Plan zustimmst, installiere ich es mit `brew
+  install pmd`. Dabei kommt Java mit.“; where the command needs their password,
+  as at the checks: „Für die Arbeit fehlt auf deinem Rechner `yq`, und die
+  Installation braucht dein Passwort. Deshalb gebe ich dir dafür den Befehl:
+  `sudo apt install yq`.“, pull request #304.
 - **A programming language that stands on the machine in a version the project
   does not carry is a question to them with two answers: they update it
   themselves, or the plan goes by the version that is there.** A runtime that
@@ -1077,11 +1086,14 @@ The rules of this file carry their own reasons.
   is merged. Entry "Where each text devloop owes the person stays, goes into a
   pull request, an issue or a file, or drops…".
 - **At the halt of the `plan` route, every tool the spec names as missing is
-  named with its command, and that the build installs it.** This halt is where
-  they next read on that route. Case: the round of a run named no tool where the
-  work needed `yq`, missing on the machine. Pull request #304. Approved wording:
-  „Für die Arbeit fehlt auf deinem Rechner `yq`. Beim Bauen installiere ich es
-  mit `brew install yq`.“
+  named with its command and what its install brings along of runtimes, and that
+  the build installs it, or that the command is theirs where it needs a
+  password.** This halt is where they next read on that route. Case: the round
+  of a run named no tool where the work needed `yq`, missing on the machine.
+  Pull request #304. Approved wording: „Für die Arbeit fehlt auf deinem Rechner
+  `yq`. Beim Bauen installiere ich es mit `brew install yq`.“; where the install
+  brings a runtime along: „Für die Arbeit fehlt auf deinem Rechner `pmd`. Beim
+  Bauen installiere ich es mit `brew install pmd`. Dabei kommt Java mit.“
 - **How it goes on names the input as the person types it in Claude Code,
   `/devloop:start-work --auto` or `/devloop:start-work`, never the flag alone.**
   The flag alone is nothing they can type and have work. Case: the last message
@@ -1973,7 +1985,10 @@ The rules of this file carry their own reasons.
   the line `install-tool:`.** A runtime a tool brings along comes onto their
   machine as one named does, `brew install pmd` with `openjdk`. The next start
   closes an issue with that line once `command -v` finds the tool, and it would
-  find the version that stands. Pull request #304.
+  find the version that stands. What a plan written without them names counts as
+  named: their yes to everything without them came before it, a run with nobody
+  there is in doubt not to stand still, and the last message names what came
+  onto the machine. Pull request #304.
 - **Whether a tool stands is read, never assumed, and nothing is built against a
   stand-in for a missing tool.** A task built against stand-ins lands with the
   real tool never run. Case: a run built the task needing `yq` against stand-ins

@@ -50,8 +50,9 @@ back mechanically. Beyond that line is the person's.
   outside it stands by name in the plan or in the proposal of the checks the
   person says yes to, one found missing only during the build is installed as
   well, and the last message says what came onto the machine. A compiler or an
-  interpreter is installed only where it was named and is missing; one that
-  stands is never updated or replaced, as `shared/install-tool.md` says.
+  interpreter is installed only where it was named and is missing, in a plan
+  written without the person too; one that stands is never updated or replaced,
+  as `shared/install-tool.md` says.
 - **Beyond this machine.** Deployment, configuration, secrets, a first release,
   documentation for the people who will use the thing: nothing here builds
   them.

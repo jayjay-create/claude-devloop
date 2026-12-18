@@ -19,9 +19,9 @@ Three properties hold everywhere:
    how you want to be worked with.** "Which of these three designs?" is a fair
    question. "What do you want to do next?" is a failure. A question about how
    devloop runs here, such as whether work may run without you, is put only
-   where your answer changes your repository's settings or how you are worked
-   with, and it carries no recommendation. No skill ever asks you for the name
-   of a skill.
+   where your answer changes your machine, your repository's settings, your
+   project's dependencies or how you are worked with, and it carries no
+   recommendation. No skill ever asks you for the name of a skill.
 2. **The session start tells you where you are.** State lives in files and issues,
    not in your head. Come back after three days and it opens with what is done,
    what is next, and an offer to continue.
@@ -71,15 +71,18 @@ your yes to the check. devloop then installs it without asking again, also in
 a run without you, and its last message says what was installed.
 
 A tool that turns out to be missing only during the build is installed as
-well. A programming language is installed only where the plan named it, and
-one you already have is never updated or replaced by devloop itself. A package
-manager such as Homebrew can update other packages while it installs. What
-needs your password stays with you.
+well. A programming language is installed only where the plan or the proposal
+of the checks named it, or where you said so, and one you already have is
+never updated or replaced by devloop itself. A package manager such as
+Homebrew can update other packages while it installs. What needs your password
+stays with you.
 
 To have Claude Code ask you before every install, open `/permissions` in
 Claude Code and add an Ask rule for each command, such as
 `Bash(brew install *)` or `Bash(npm install -g *)`. In a run without you, that
-question is answered no, and the task waits for you as an issue.
+question is answered no: a task that needs the program waits for you as an
+issue, and a check that needs it stays off until the program is there. The
+last message names both.
 
 ## What you type
 

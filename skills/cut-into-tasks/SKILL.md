@@ -169,10 +169,11 @@ says which.
   here. Say what is in the tracker to read: the spec by its title, how many
   tasks, which one is ready first and what it unblocks. Where the spec names
   a tool outside the project as missing on this machine, name each such tool
-  with its command and say that the build installs it — what the assumptions
-  of a round of
-  `plan-work` say of such a tool, said here because this halt is where they next
-  read on this route. Say that nothing is built, and how it goes on: the next
+  with its command and what its install brings along of runtimes, and say that
+  the build installs it, or, where the command needs `sudo` or a password,
+  that it is theirs — what the assumptions of a round of `plan-work` say of
+  such a tool, said here because this halt is where they next read on this
+  route. Say that nothing is built, and how it goes on: the next
   session opens with this spec and its ready tasks and takes the first — with
   them there, or alone where they type `--auto` then, which is the only thing
   that sets the mode on that route; the input is named as they type it in Claude
