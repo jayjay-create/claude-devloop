@@ -14,7 +14,8 @@ tells you to say, state, report, present, name, confirm, announce or explain
 something to them, to give them something to read, or to put a line in your
 own message, that text goes to one of these two places, in their language. A
 technical term their language uses as it stands is not translated: „User
-Stories“, „Pull Request“ and „Issue“ stay as they are in German.
+Stories“, „Pull Request“ and „Issue“ stay as they are in German. It is written
+in whole sentences, as one explains it to a colleague, and not in catchwords.
 
 **What they need for a decision stands in the question.** Asked through the
 choice widget, AskUserQuestion, it stands in the question field, the question

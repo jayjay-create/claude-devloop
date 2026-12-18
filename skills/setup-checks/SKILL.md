@@ -82,15 +82,15 @@ that called. Everything else below applies unchanged.
 
 ## A guard's block is not a decline
 
-**The command is not an install and the guard matched on text.** Then nothing
-is blocking the class, and `skipped` would be an entry that is not true: a
-class standing as skipped while nothing hinders it, which the next reader takes
-for a decision somebody made. Do not skip it. Put the text through the editing
-tool rather than through the shell, and where that does not reach, stop with
-the reason named — with nobody there the task ends as at `secrets` under
-"With nobody there" below and not the run: the issue carrying the command,
-the message and what is in the way, the task put down, the next taken, the
-class as it stands.
+**The guard matched on the text of a command, and the command does not do what
+the guard holds.** Then nothing is blocking the class, and `skipped` would be
+an entry that is not true: a class standing as skipped while nothing hinders
+it, which the next reader takes for a decision somebody made. Do not skip it.
+Put the text through the editing tool rather than through the shell, and where
+that does not reach, stop with the reason named — with nobody there the task
+ends as at `secrets` under "With nobody there" below and not the run: the
+issue carrying the command, the message and what is in the way, the task put
+down, the next taken, the class as it stands.
 
 That is no reason to write the class differently from what it is.
 
@@ -243,27 +243,30 @@ goes in the cell and the long form under "What these checks do not cover".
 
 ## Step 2 — Propose, in plain words
 
-Present what you would do, one line per class: what it would catch, roughly what
-it costs to set up, which tool you would use, and where that tool lands: in
-the project's packages, or, where it is missing on this machine, the command
-that installs it, read as the rule on installs in step 4 says, and what that
-install brings along of runtimes. For the ones that do not apply,
-say so with the reason.
+Present what you would do, one point per class, in whole sentences: what it
+would catch, which tool you would use, and where that tool lands: in the
+project's packages, or, where it is missing on this machine, the command that
+installs it, read as the rule on installs in step 4 says, and what that
+install brings along of runtimes. Where that rule leaves the command to them,
+a `sudo` in it, say that they get the command and why, and not that the run
+installs it. How long a check takes to set up is said only where it can change
+their answer: where much code stands already in which it will presumably find
+much. For the ones that do not apply, say so with the reason.
 
 Never name a class by its label alone. "secrets" means nothing to someone who has
 not read the file; "searches the code and the git history for credentials that
 were committed by accident" does.
 
 **Their yes to a check is their yes to its tool**, in the project's packages
-as on this machine: the line of the check named the tool and where it lands,
+as on this machine: the point on the check named the tool and where it lands,
 so step 4 enters or installs it without asking again. Where they want a
 check and not this tool, propose another where one is left; where none is
 left, the class becomes `skipped (user):` with their reason.
 
 Ask which to do now: all of them, or some first and the rest after them. The
 question is put as text, last in the message that ends the turn, the
-proposal above standing before it in that message: one line per class with
-what it catches, its cost and its tool, and the reasons of the ones that do
+proposal above standing before it in that message: one point per class with
+what it catches and its tool, and the reasons of the ones that do
 not apply, are what the answer is given on, and they do not fit the
 harness's choice widget by the bound of the output style of devloop. Where
 this skill was called whole for the classes still `empty` — from
@@ -379,7 +382,8 @@ Only after the class is green does it become blocking.
 Where `.github/workflows/checks.yml` stands — step 8 writes it — and a class
 that becomes blocking here needs a tool that exists only outside a project,
 enter that tool's installation line for the platform's machine in the
-workflow file in the same commit, read as the rule above says. The file runs `check`, so
+workflow file in the same commit, read as the rule above says. The file runs
+`check`, so
 the class runs there from this commit on, and without the line it would go
 red on a tool that is not there.
 
@@ -683,7 +687,8 @@ the message, close nothing, and the question is not put.
 
 **The question, in the form of the other questions of this skill**: a choice
 through the harness's choice widget, in the user's language, alone in its
-call, every point in a field of its own, and no recommendation. What it decides: whether work
+call, every point in a field of its own, and no recommendation. What it
+decides: whether work
 in this project may run alone at all — a permission for this repository,
 which each piece of work is asked separately whether to use, at the end of
 its sharpening, `--auto` being that answer given up front. Nothing stands
@@ -792,7 +797,8 @@ platform refused the protection once it was set, after their yes, or that the
 checks do not pass on the platform, the workflow on the main branch red
 from the code, which are no answer of theirs; the reading ahead of the
 question, at which GitHub offers no protection, gives no answer and writes
-no record, as that paragraph says. Under a yes there is no reason line. `unattended-answered` is the date. The
+no record, as that paragraph says. Under a yes there is no reason line.
+`unattended-answered` is the date. The
 record is written only where its answer changed or no record stood:
 a no over a no leaves the file alone, and no pull request is opened for a
 date. Where the file still carries the answer as a sentence rather than as
@@ -833,7 +839,8 @@ the local main branch cannot be brought to that state; nothing more is cut.
 1. Write `.github/workflows/checks.yml`. It installs before it checks: first
    the project's own dependencies, then every tool a blocking check needs
    that exists only outside a project, each with its vendor's installation
-   line for the platform's machine, read as the rule on installs in step 4 says. Then
+   line for the platform's machine, read as the rule on installs in step 4
+   says. Then
    it runs `check` and nothing else, the target that runs every blocking
    class and that this skill keeps true, so that a class that becomes
    blocking later runs on the platform too. Land it on the main branch the

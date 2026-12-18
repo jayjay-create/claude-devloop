@@ -1013,7 +1013,7 @@ jobs:
           show2() { prog "$1" bash -c "$C2"; }
           three show2
           # reads: `shared/mode-set-up.md` "git fetch -q origin main && git show origin/main:docs/agents/environment.md"
-          hold "shared/mode-set-up.md, the command with git fetch and git show" "the lines of the three records, the same with LF and with CRLF" "$(printf '%s\n' 'unattended-mode: yes' 'unattended-answered: 2026-11-15')" "$LF" "$CO" "$BLOB"
+          hold "shared/mode-set-up.md, the command with git fetch and git show" "the lines of the record, the same with LF and with CRLF" "$(printf '%s\n' 'unattended-mode: yes' 'unattended-answered: 2026-11-15')" "$LF" "$CO" "$BLOB"
           # git log -S: the commit named by its subject, since the two origins carry other commits; each rule's line as the text has it searched
           named() {
             local l h

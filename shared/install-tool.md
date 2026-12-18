@@ -4,13 +4,14 @@ names each tool known by then with its command, or the yes to the check that
 runs it. A tool that turns out to be missing only now is installed as well.
 One the project's own packages can carry goes there. A compiler, an
 interpreter or another runtime is installed only where the plan, the proposal
-of the checks or a word of theirs named it, and one that stands on the machine
-is never updated or replaced: where the project needs another version, that is
-a question to them, and with nobody there an issue that says so, labelled and
-recorded as a blocker as below, but without the line `install-tool:`, which
-the old version would answer. Whether a tool stands is read, never assumed:
-`command -v <tool>`, where that finds nothing the folder its command installs
-into, and for a browser for tests the vendor's own listing.
+of the checks or a word of theirs named it, one that a tool brings along
+included, which is read off what the package manager prints before the install
+runs; and one that stands on the machine is never updated or replaced: where
+the project needs another version, that is a question to them, and with nobody
+there it goes the one way below, the issue without the line `install-tool:`,
+which the version that stands would answer. Whether a tool stands is read,
+never assumed: `command -v <tool>`, where that finds nothing the folder its
+command installs into, and for a browser for tests the vendor's own listing.
 
 The command is the vendor's or the package manager's own, read off their page
 or off what the package manager prints for that name, never written from
@@ -22,7 +23,8 @@ manager before a script piped into a shell, and the one whose folder the
 search path holds; where only another is left, what calls the tool in the
 project gets that folder on its `PATH`, and no file of their shell is changed.
 The install stands alone in its call, with ten minutes, 600000 milliseconds,
-and its result is read: the tool answers.
+and its result is read: the tool answers. Where it ended red, it is run once
+more and no further time.
 
 What was installed, by this run or by them, is written down in three places:
 in `docs/agents/environment.md` on this branch, under `## Installed outside

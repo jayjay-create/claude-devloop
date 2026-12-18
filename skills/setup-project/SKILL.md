@@ -40,11 +40,11 @@ from the close.
 
 ## A guard's block is not a decline
 
-**The command is not an install and the guard matched on text.** Then nothing
-needs a human decision, and raising one would put a question to somebody that
-has no answer to give. Do not raise it. Put the text through the editing tool
-rather than through the shell, and where that does not reach, the report is
-written and the run stops there.
+**The guard matched on the text of a command, and the command does not do what
+the guard holds.** Then nothing needs a human decision, and raising one would
+put a question to somebody that has no answer to give. Do not raise it. Put
+the text through the editing tool rather than through the shell, and where
+that does not reach, the report is written and the run stops there.
 
 ## How to ask
 
@@ -95,7 +95,8 @@ section stands and `language:` carries something else — the record stands
 as well, so nothing is asked and nothing is written over it; the refresh
 says that the record of the language cannot be read, with the program's
 cause, and says it where nothing changed too, a finding being said whatever
-else is, as "How to ask" says of reporting; the line at the session start reads none until the record is
+else is, as "How to ask" says of reporting; the line at the session start
+reads none until the record is
 mended, and `start-work` asks the language where nothing shows it.
 
 Cut the branch after the last question and before the first write, under the
@@ -813,7 +814,8 @@ as it is not on a blocked merge below: nothing is built on a main branch
 not brought to the state that landed. The check setup that
 follows in a project with code cuts its branch from there; a refresh cuts
 under this step's own name, and a branch a squash merge left standing keeps
-a commit of its own, so that the cut would switch back to it. If a check gate blocks the merge, say so and stop here; do not
+a commit of its own, so that the cut would switch back to it. If a check gate
+blocks the merge, say so and stop here; do not
 offer the next step on top of unmerged setup. **This step does not wait inside
 its answer**: nothing reaches it unattended — that mode refuses to start while
 any class in `checks.md` is `empty`, and this setup is what makes a `checks.md`

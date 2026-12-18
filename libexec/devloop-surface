@@ -64,9 +64,8 @@
 # that is none of the three is not printed, since the line lands in the text
 # of every skill and in the messages of three hooks. No setting of Claude Code
 # is read: respondToBashCommands and defaultShell hold in files and sources a
-# program cannot read. TERM_PROGRAM is read for the steps for the search
-# path, shared/path-steps.md, which differ in the terminal of VS Code; for
-# the forms that terminal is a terminal.
+# program cannot read. TERM_PROGRAM tells the terminal of VS Code apart, which
+# no form of a handover needs: for the forms that terminal is a terminal.
 #
 # Exit 2 with one line on stderr on an argument. It needs bash and uname and
 # nothing else.

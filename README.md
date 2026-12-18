@@ -18,9 +18,8 @@ Three properties hold everywhere:
 1. **No question about which step comes next, only about the thing and about
    how you want to be worked with.** "Which of these three designs?" is a fair
    question. "What do you want to do next?" is a failure. A question about how
-   devloop runs here, such as what it may install or whether work may run
-   without you, is put only where your answer changes your machine, your
-   repository's settings, your project's dependencies or how you are worked
+   devloop runs here, such as whether work may run without you, is put only
+   where your answer changes your repository's settings or how you are worked
    with, and it carries no recommendation. No skill ever asks you for the name
    of a skill.
 2. **The session start tells you where you are.** State lives in files and issues,
@@ -63,6 +62,24 @@ run `/plugin uninstall devloop@jayjay-create`,
 `/plugin install devloop@jayjay-create`. You can also have this done by itself:
 under `/plugin`, Marketplaces, turn on auto-update for `jayjay-create`; for a
 marketplace like this one it is off by default.
+
+## What it installs
+
+Where the work needs a program your machine does not have, the plan names it,
+and your yes to the plan is your yes to installing it. For the checks, it is
+your yes to the check. devloop then installs it without asking again, also in
+a run without you, and its last message says what was installed.
+
+A tool that turns out to be missing only during the build is installed as
+well. A programming language is installed only where the plan named it, and
+one you already have is never updated or replaced by devloop itself. A package
+manager such as Homebrew can update other packages while it installs. What
+needs your password stays with you.
+
+To have Claude Code ask you before every install, open `/permissions` in
+Claude Code and add an Ask rule for each command, such as
+`Bash(brew install *)` or `Bash(npm install -g *)`. In a run without you, that
+question is answered no, and the task waits for you as an issue.
 
 ## What you type
 
@@ -164,40 +181,33 @@ It refuses to go alone unless every check class is configured or explicitly
 switched off with a reason, a failing gate genuinely blocks a merge on the
 remote, the repository can merge without a person present — which needs
 auto-merge enabled and a required check for it to wait on — no task in scope
-waits on something outside it, Claude Code runs in auto mode, so that its
-classifier answers in your place what would otherwise be asked, and you have
-allowed it both to install the tools it needs
-outside the project and to add check tools to your dependency file. Where you
-said no to either, setting up the mode asks you again, and the mode is set up
-only once you have said yes to both. Those are conditions for the run being
-able to finish, not judgements about it: without them it would build a task and
-then sit on a pull request nobody is there to merge, stand at a prompt nobody
-is there to answer, start a task it cannot finish, stop at a tool it may not
-install, or leave a check off that the work has made necessary. A prompt that
-comes during the run anyway is answered no by a hook, and the run writes an
-issue and takes the next task instead of waiting. A run without you is not
-stopped by what is yours on the main branch either:
-a file you changed and did not commit, which bringing the main branch to
-GitHub's state would overwrite, is set aside in git's stash under a name
-devloop knows it by and brought back when the run ends — where GitHub
-changed the same line meanwhile it stays set aside, an issue shows both
-lines, and the next start asks you whether to bring it back, leave it or
-discard it; commits of yours on the main branch that GitHub lacks go onto a
-branch `my-commits`, the main branch is brought to GitHub's state, and the
-last message offers to open a pull request for them. With you there the
-run asks before either. All but the
+waits on something outside it, and Claude Code runs in auto mode, so that its
+classifier answers in your place what would otherwise be asked. Those are
+conditions for the run being able to finish, not judgements about it: without
+them it would build a task and then sit on a pull request nobody is there to
+merge, stand at a prompt nobody is there to answer, or start a task it cannot
+finish. A prompt that comes during the run anyway is answered no by a hook,
+and the run writes an issue and takes the next task instead of waiting. A run
+without you is not stopped by what is yours on the main branch either: a file
+you changed and did not commit, which bringing the main branch to GitHub's
+state would overwrite, is set aside in git's stash under a name devloop knows
+it by and brought back when the run ends — where GitHub changed the same line
+meanwhile it stays set aside, an issue shows both lines, and the next start
+asks you whether to bring it back, leave it or discard it; commits of yours on
+the main branch that GitHub lacks go onto a branch `my-commits`, the main
+branch is brought to GitHub's state, and the last message offers to open a
+pull request for them. With you there the run asks before either. All but the
 one about the tasks, which do not exist yet, are read where you are asked, so
 the question is not put and then found to have had one answer, and all of them
 are read again where the build starts, since the route straight to a build has
-no question and the state can change in between. Attended runs are
-unaffected either way.
-There is no cap on how many tasks it gets through: it picks up work that turns
-up along the way where it serves the same goal, and it runs until no task in
-scope is ready any more and no finding it filed as an issue is left that it
-would take now. Its last message names each such issue still waiting, and why.
-What bounds a single task is the turn-end hook,
-which runs the check suite itself and hands the problem over once the same
-classes have failed three turns running.
+no question and the state can change in between. Attended runs are unaffected
+either way. There is no cap on how many tasks it gets through: it picks up
+work that turns up along the way where it serves the same goal, and it runs
+until no task in scope is ready any more and no finding it filed as an issue
+is left that it would take now. Its last message names each such issue still
+waiting, and why. What bounds a single task is the turn-end hook, which runs
+the check suite itself and hands the problem over once the same classes have
+failed three turns running.
 
 After the merge is armed the run waits for the platform's checks in the same
 answer rather than ending it — at most thirty minutes, or longer where the suite
@@ -227,66 +237,42 @@ exactly like a check that passes.
 
 Hooks run without being asked: after every change made with the editing tool,
 the checks for that file, and at the end of every turn, every blocking check;
-after the run has installed a tool outside the project under your yes, a line
-in `docs/agents/environment.md` saying what it installed and where; a guard
-that, while the main branch is checked out, blocks the editing tool's
+a guard that, while the main branch is checked out, blocks the editing tool's
 writes, `git commit` and a `git push` to it — a file written through the shell
 is not stopped, and a push from another branch is not read, and neither is a
-commit or push run through a git alias; a guard that blocks
-`gh pr merge` in every form and names the command that arms auto-merge instead,
-so that the platform merges and not the agent — a merge through `gh api` is not
-read; a guard on the check table that reports a status in no allowed form right
-after the editing tool writes the table, and refuses a commit while the table
-holds one — a shell command that writes the table and commits in one go is read
+commit or push run through a git alias; a guard that blocks `gh pr merge` in
+every form and names the command that arms auto-merge instead, so that the
+platform merges and not the agent — a merge through `gh api` is not read; a
+guard on the check table that reports a status in no allowed form right after
+the editing tool writes the table, and refuses a commit while the table holds
+one — a shell command that writes the table and commits in one go is read
 before it runs, so that one commit goes through and the next is refused, and a
-commit run through a git alias is not read; and a
-guard that stops a command installing outside the repository — a package
-manager, `sudo`, a copy into a bin directory, an installer piped from the
-network, a command that fetches a tool and runs it without saying install,
-such as `uvx` or `go run` of a module at a version, and a browser download for
-tests through `playwright install`, `cypress install` or `puppeteer browsers
-install` — and hands it to you to run, unless a record in
-`docs/agents/environment.md` on the main branch says tools may be installed and
-names the place this one lands, or the route it comes through, in which case the
-run installs it itself and reports what it did; a command that fetches and
-runs passes under that record without a place being read. `sudo`, an
-installer piped from the network, a branded browser Playwright would install
-at the system's own location and the system packages a browser's
-`install-deps` would install stay with you whatever the record says, and so
-does every program that runs the command as an
-administrator or as another user — `doas`, `su`, `run0`, `pkexec` and the
-rest of that kind. The question
-that writes that record is put at setup, and at a refresh of the setup as
-well where no record stands on the main branch. The record travels with the
-repository: whoever works with devloop in a clone of the project works under
-the answer it carries, so under a yes the run installs tools and browsers for
-tests outside the project on their machine as well, without asking them.
-Two more: a guard that blocks the file marking an unattended run from being
-written in any mode but auto, and in auto mode too wherever your answers and
-this repository's set-up, read off the main branch and GitHub, do not allow a
-run without you; and a hook that answers no to every permission prompt while
-that mark stands and names the session that wrote it, so that a
-run with nobody there never waits at a prompt and a mark left behind touches
-no later session of yours. And a guard that blocks a command setting the
-identity of a commit itself — `git -c` or `--config-env` on `user.name`,
-`user.email` and the `author` and `committer` keys, `--author` on `git
-commit`, the variables `GIT_AUTHOR_…` and `GIT_COMMITTER_…`, `EMAIL` beside
-a git call, `GIT_CONFIG_KEY_…`, and `git config` writing or removing one of
-those keys — so that every commit carries the identity your git
-configuration gives and no address taken from a session's context, which
-the push would make public; a configuration file written another way, an
-include, a variable that points git at another file and an alias are not
-read. And a guard that turns down every command the agent sends to Claude
-Code's PowerShell tool and has the agent run the same command through bash,
-so that the guards above read it: on Windows, Claude Code sends shell
-commands to PowerShell by default for a claude.ai or Console account, where
-none of these guards would see them. The turn-end hook
-gives up after three attempts at the same failure and hands it to you, rather
-than looping. What it hands you is meant to be actionable in one step: a command
-to paste, a script that gathers the environment, a smaller case that reproduces
-the failure, or a question only you can answer. In an unattended run there is
-nobody to hand it to, so the same report becomes an issue against that task and
-the run carries on with the next one.
+commit run through a git alias is not read. Two more: a guard that blocks the
+file marking an unattended run from being written in any mode but auto, and in
+auto mode too wherever your answers and this repository's set-up, read off the
+main branch and GitHub, do not allow a run without you; and a hook that
+answers no to every permission prompt while that mark stands and names the
+session that wrote it, so that a run with nobody there never waits at a prompt
+and a mark left behind touches no later session of yours. And a guard that
+blocks a command setting the identity of a commit itself — `git -c` or
+`--config-env` on `user.name`, `user.email` and the `author` and `committer`
+keys, `--author` on `git commit`, the variables `GIT_AUTHOR_…` and
+`GIT_COMMITTER_…`, `EMAIL` beside a git call, `GIT_CONFIG_KEY_…`, and `git
+config` writing or removing one of those keys — so that every commit carries
+the identity your git configuration gives and no address taken from a
+session's context, which the push would make public; a configuration file
+written another way, an include, a variable that points git at another file
+and an alias are not read. And a guard that turns down every command the agent
+sends to Claude Code's PowerShell tool and has the agent run the same command
+through bash, so that the guards above read it: on Windows, Claude Code sends
+shell commands to PowerShell by default for a claude.ai or Console account,
+where none of these guards would see them. The turn-end hook gives up after
+three attempts at the same failure and hands it to you, rather than looping.
+What it hands you is meant to be actionable in one step: a command to paste, a
+script that gathers the environment, a smaller case that reproduces the
+failure, or a question only you can answer. In an unattended run there is
+nobody to hand it to, so the same report becomes an issue against that task
+and the run carries on with the next one.
 
 ## What it writes into your project
 
@@ -298,28 +284,18 @@ change or commits of yours in the way of the main branch, a stash entry
 named `devloop … set aside <file>` or a branch `my-commits`, both in your
 repository and both yours to keep or drop.
 
-It touches your global configuration in one place, `~/.claude/settings.json`,
-and only after asking you: where you let it work without you, it asks whether
-it may enter one rule under `autoMode.allow`, so that auto mode does not block
-by itself the installs that rule names, each of which a devloop hook already
-guards; the rule's own text says which they are. If you say no, it asks again
-only once auto mode has refused such an install, at your next start with
-`--auto`, names that install, and stops asking when its issue is closed. The
-rule allows installs in projects set up with devloop and nothing else, and
-without your yes the file is not touched. You can read and remove it in
-Claude Code under `/permissions`, on the
-Auto mode tab. It does not decide how you like to be spoken to, with one
-exception it makes itself: devloop brings its own output style and forces it,
-so while devloop is enabled the output style you chose does not apply, in
-every session, and devloop's stands in its place. That style says only where
-what devloop owes you stands: what you need for a decision stands in the
-question, everything else in the last message before devloop waits for you,
-and nothing of it in a collapsed note between the steps; and it keeps Claude
-Code's coding instructions.
-Where another plugin forces a style of its own and Claude Code loads it
-first, devloop's does not apply, and the run tells you so once in the
-session. Disable devloop and your style applies again from the next session
-on.
+It does not touch your global Claude Code settings. Nor does it decide how you
+like to be spoken to, with one exception it makes itself: devloop brings its
+own output style and forces it, so while devloop is enabled the output style
+you chose does not apply, in every session, and devloop's stands in its place.
+That style says that what devloop owes you is written in whole sentences, and
+where it stands: what you need for a decision in the question, everything else
+in the last message before devloop waits for you, and nothing of it in a
+collapsed note between the steps; and it keeps Claude Code's coding
+instructions. Where another plugin
+forces a style of its own and Claude Code loads it first, devloop's does not
+apply, and the run tells you so once in the session. Disable devloop and your
+style applies again from the next session on.
 
 ## What is missing
 

@@ -536,22 +536,35 @@ the pull request that brings it.
   was read; a reading after a merge ran with nobody there and reached a step
   that presupposes a person. Entry "The status of a check class takes four forms
   and a guard holds the table to them…".
-- **The line of a class names its tool and where it lands: the project's
+- **The proposal names for each check its tool and where it lands: the project's
   packages, or, where it is missing on the machine, the command that installs it
-  and what that install brings along of runtimes; their yes to a check is their
-  yes to its tool, and where they want the check and not the tool the run
+  and what that install brings along of runtimes; where the rule on installs
+  leaves the command to them, that they get it and why; their yes to a check is
+  their yes to its tool, and where they want the check and not the tool the run
   proposes another, the class going `skipped (user)` where none is left.** What
   reaches beyond the repository is named before their yes, so that the yes
-  covers it; why the run then installs without a question stands at the first
-  point under `shared/install-tool.md`. Approved wordings, one line a check,
-  pull request #304: „**Formatierung:** hält den Code einheitlich. Wenig
-  Aufwand. Werkzeug: `prettier`, kommt in die Pakete des Projekts.“ —
-  „**Zugangsdaten:** sucht im Code und in der Git-Historie nach versehentlich
-  eingecheckten Passwörtern. Wenig Aufwand. Werkzeug: `gitleaks`, fehlt auf
-  deinem Rechner, ich installiere es mit `brew install gitleaks`.“ —
-  „**Codeanalyse:** findet typische Fehler. Mittlerer Aufwand. Werkzeug: `pmd`,
-  fehlt auf deinem Rechner, ich installiere es mit `brew install pmd`. Das
-  bringt Java mit.“
+  covers it, and nothing is promised that the rule then hands back to them; why
+  the run then installs without a question stands at the first point under
+  `shared/install-tool.md`. Pull request #304. Approved wordings: „Ich schlage
+  für dein Projekt diese Prüfungen vor:“ — „**Formatierung:** `prettier` sorgt
+  dafür, dass der Code überall gleich aussieht. Ich nehme es in die Pakete
+  deines Projekts auf.“ — „**Zugangsdaten:** `gitleaks` durchsucht den Code und
+  die Git-Historie nach Passwörtern und Schlüsseln, die versehentlich
+  eingecheckt wurden. Es fehlt auf deinem Rechner, deshalb würde ich es mit
+  `brew install gitleaks` installieren.“ — „**Codeanalyse:** `pmd` findet
+  typische Programmierfehler. Beim ersten Mal wird es in deinem Code vermutlich
+  viel finden, deshalb dauert das Einrichten länger. Es fehlt noch auf deinem
+  Rechner. Wenn ich es mit `brew install pmd` installiere, kommt Java mit.“ —
+  „Soll ich alle einrichten oder erst einmal nur einige?“; where the command
+  needs their password: „**Zugangsdaten:** `gitleaks` durchsucht den Code und
+  die Git-Historie nach Passwörtern und Schlüsseln, die versehentlich
+  eingecheckt wurden. Es fehlt auf deinem Rechner, und die Installation braucht
+  dein Passwort. Deshalb gebe ich dir dafür den Befehl: `sudo apt install
+  gitleaks`.“
+- **How long a check takes to set up is said only where it can change their
+  answer: where much code stands already in which it will presumably find
+  much.** A word on the effort at every check says neither whose effort it is
+  nor what follows from it, the work being devloop's. Pull request #304.
 - **Everything a class adds stands in the pull request that switches it on,
   beside its red proof: a tool in the project's packages, a tool on the machine,
   a test case, a target.** Pull request #304.
@@ -1057,10 +1070,9 @@ The rules of this file carry their own reasons.
 - **At the halt of the `plan` route, every tool the spec names as missing is
   named with its command, and that the build installs it.** This halt is where
   they next read on that route. Case: the round of a run named no tool where the
-  work needed `yq`, missing on the machine, entry "Three closing runs of the
-  pass read off their logs, each on what it met.". Approved wording, pull
-  request #304: „Für die Arbeit fehlt auf deinem Rechner `yq`. Beim Bauen
-  installiere ich es mit `brew install yq`.“
+  work needed `yq`, missing on the machine. Pull request #304. Approved wording:
+  „Für die Arbeit fehlt auf deinem Rechner `yq`. Beim Bauen installiere ich es
+  mit `brew install yq`.“
 - **How it goes on names the input as the person types it in Claude Code,
   `/devloop:start-work --auto` or `/devloop:start-work`, never the flag alone.**
   The flag alone is nothing they can type and have work. Case: the last message
@@ -1744,7 +1756,7 @@ The rules of this file carry their own reasons.
 - **The refusal of the guard on the PowerShell tool is no block: the same
   command runs unchanged through the Bash tool, and nothing of it is said,
   reported or filed, with the person there or with nobody there.** The Bash tool
-  is the channel decided once for every shell command, where the six guards of
+  is the channel decided once for every shell command, where the guards of
   devloop on commands read it, and a command sent to the PowerShell tool would
   pass no guard. A refusal answered by doing what its message says leaves
   nothing for the person to decide, and a report or an issue on it would be
@@ -1945,12 +1957,14 @@ The rules of this file carry their own reasons.
   check that runs it, covers it.** Claude Code judges and asks about commands
   itself, and an install is undone with one command. Pull request #304.
 - **A compiler, an interpreter or another runtime is installed only where the
-  plan, the proposal of the checks or a word of theirs named it, and one that
-  stands on the machine is never updated or replaced; another version the
-  project needs is a question to them, and with nobody there an issue that
-  blocks the task and carries no line `install-tool:`.** The next start closes
-  an issue with that line once `command -v` finds the tool, and it would find
-  the version that stands. Pull request #304.
+  plan, the proposal of the checks or a word of theirs named it, one a tool
+  brings along included, and one that stands on the machine is never updated or
+  replaced; another version the project needs is a question to them, and with
+  nobody there it goes as what the run cannot install goes, the issue without
+  the line `install-tool:`.** A runtime a tool brings along comes onto their
+  machine as one named does, `brew install pmd` with `openjdk`. The next start
+  closes an issue with that line once `command -v` finds the tool, and it would
+  find the version that stands. Pull request #304.
 - **Whether a tool stands is read, never assumed, and nothing is built against a
   stand-in for a missing tool.** A task built against stand-ins lands with the
   real tool never run. Case: a run built the task needing `yq` against stand-ins
@@ -1969,10 +1983,11 @@ The rules of this file carry their own reasons.
   install command handed to the user without being backed, measured on 6
   September 2026 in `devloop-test-o`.".
 - **The install stands alone in its call, with ten minutes, and its result is
-  read: the tool answers.** Only then is the call's exit the install's, and its
-  output whole. Case: two runs ran `brew install gitleaks 2>&1 | tail -5`, and
-  the cut output hid what the install did, entry "Six closing runs read off
-  their logs, each on the defects it met.".
+  read: the tool answers; a red is run once more and no further time.** Only
+  then is the call's exit the install's, and its output whole. Case: two runs
+  ran `brew install gitleaks 2>&1 | tail -5`, and the cut output hid what the
+  install did, entry "Six closing runs read off their logs, each on the defects
+  it met.".
 - **What was installed, by the run or by them, is written down in three places:
   in `environment.md` under `Installed outside the project`, with the command
   whoever clones the project has to run and the folder; in the pull request;
@@ -2449,6 +2464,12 @@ The rules of this file carry their own reasons.
 
 ## `output-styles/devloop.md`
 
+- **What devloop owes the person is written in whole sentences, as one explains
+  it to a colleague, and not in catchwords.** A skill says what a text has to
+  carry and the model words it each time, so how it sounds is said once, here,
+  for every skill. Case: the wordings of the proposal of the checks, put to the
+  person for approval, read as a form, name, purpose, tool and command as
+  catchwords behind one another, and were turned down for it. Pull request #304.
 - **Nothing stands as text before the call that shows the widget.** Text there
   can land in a collapsed note the person does not read. Case: on a bench the
   five parts before the mode question went into a progress update and into no

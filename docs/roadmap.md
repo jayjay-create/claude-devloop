@@ -16648,6 +16648,20 @@ stops holding — the reason is the point, not the verdict.
   fourth of the six sentences of `docs/plan.md`, test cases for the code and
   three fixed runs for the texts. Reopen where several harms of the same kind
   reach a user that the three runs did not meet.
+- **A guard of devloop's own on installs.** A hook stopped every command that
+  put something outside the project unless a record in
+  `docs/agents/environment.md` named the place it landed in or the route it
+  came through; a question at the setup and a second one before the first run
+  with nobody there wrote that record, a rule in the person's settings kept the
+  classifier of auto mode from refusing the same installs, and another hook
+  wrote down what came onto the machine. Rejected because Claude Code judges
+  and asks about commands itself, in auto mode by its classifier and otherwise
+  by its permissions, an install is undone with one command, and the guard, the
+  record and what read them were two fifths of the code devloop runs. In its
+  place stand one rule, `shared/install-tool.md`, and a section of `README.md`
+  on how to be asked before every install. Reopen where an install a run made
+  on its own did a harm to a user that could not be undone, and no setting of
+  Claude Code would have held it.
 
 ## Names that were rejected
 

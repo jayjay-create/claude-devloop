@@ -37,8 +37,8 @@
 #                classifier unavailable reads "Classifier unavailable" - the
 #                hooks reference of Claude Code, and the measurement in
 #                docs/skill-conventions.md, "Environment constraints,
-#                measured", the point "A refusal of auto mode on an install
-#                is recorded by the install guard"
+#                measured", the point "What a hook gets at a denial of auto
+#                mode"
 #   command: <tool_input.command as the JSON carries it>   the string literal
 #                between its quotes, escapes intact, one line; no hook
 #                reads it, and none reads a command off this line
@@ -482,7 +482,7 @@ selftest() {
   expect "the transcript and the agent named where the JSON carries them" 0 "event: PostToolUse" "transcript: /h/.claude/projects/p/abc-1.jsonl" "agent_id: agent-7" "parsed: yes" "1|0|list|0|1|ls"
   absent "tool_use_id:" "the transcript and the agent named where the JSON carries them"
   absent "interrupted:" "the transcript and the agent named where the JSON carries them"
-  # the tool call's id and tool_response.interrupted: a boolean read as its word, as Claude Code sends it - docs/skill-conventions.md, "Environment constraints, measured", the point "What an install did is written by a hook"
+  # the tool call's id and tool_response.interrupted: a boolean read as its word, as Claude Code sends it - docs/skill-conventions.md, "Environment constraints, measured", the point "PostToolUse fires only after a call that succeeded"
   run '{"hook_event_name":"PostToolUse","session_id":"abc-1","cwd":"/p","tool_name":"Bash","tool_input":{"command":"brew install gitleaks"},"tool_response":{"stdout":"","stderr":"","interrupted":false,"isImage":false},"tool_use_id":"toolu_01C2nhpn2eEJX4g7whX4e4yM","duration_ms":59}'
   expect "the tool call's id and interrupted false" 0 "event: PostToolUse" "tool_use_id: toolu_01C2nhpn2eEJX4g7whX4e4yM" "interrupted: false" "parsed: yes" "1|0|list|0|1|brew|install|gitleaks"
   run '{"hook_event_name":"PostToolUse","tool_name":"Bash","tool_input":{"command":"ls"},"tool_response":{"stdout":"","interrupted":true},"tool_use_id":"toolu_2"}'
@@ -490,7 +490,7 @@ selftest() {
   run '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ls"},"tool_use_id":"toolu_3"}'
   expect "the id at PreToolUse, no tool_response: no interrupted line" 0 "tool_use_id: toolu_3"
   absent "interrupted:" "the id at PreToolUse, no tool_response: no interrupted line"
-  # the denial reason and the command as the JSON carries it under PermissionDenied, which no hook reads: the reason as Claude Code sends it for a verdict that names no rule - docs/skill-conventions.md, "Environment constraints, measured", the point "A refusal of auto mode on an install is recorded by the install guard"
+  # the denial reason and the command as the JSON carries it under PermissionDenied, which no hook reads: the reason as Claude Code sends it for a verdict that names no rule - docs/skill-conventions.md, "Environment constraints, measured", the point "What a hook gets at a denial of auto mode"
   run '{"session_id":"abc-1","cwd":"/p","permission_mode":"auto","hook_event_name":"PermissionDenied","tool_name":"Bash","tool_input":{"command":"pipx install devloop-probe-does-not-exist","description":"d"},"tool_use_id":"toolu_4","reason":"The server-side auto mode classifier judged this action dangerous (it gave no explanation)"}'
   expect "a denial of auto mode: the reason and the command as the JSON carries it" 0 "event: PermissionDenied" "permission_mode: auto" "tool_use_id: toolu_4" "reason: The server-side auto mode classifier judged this action dangerous (it gave no explanation)" "command: pipx install devloop-probe-does-not-exist" "parsed: yes" "1|0|list|0|1|pipx|install|devloop-probe-does-not-exist"
   run '{"tool_name":"Bash","tool_input":{"command":"printf \"a\tb\" && brew install x\nls"}}'
