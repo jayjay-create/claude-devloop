@@ -193,7 +193,7 @@ UNREAD = "the check has no command and says this itself, and a check that has no
 NEW = 'new, the list %s does not carry it. Green: the line is read against %s; where it holds, it goes into the list as "%s", and where it does not, the file is mended'
 GONE = "gone, the list %s carries it and the check prints it no more. Green: the change that took it is read against %s, and the line leaves the list"
 NUMBER = re.compile(r"^([^:]+):[0-9]+:")
-PLACE = re.compile(r"^((?:skills|shared|bin|scripts|hooks|docs|\.github)/[^:\s]*)(?::([0-9]+)(?=:))?(?::\s*(.*))?$")
+PLACE = re.compile(r"^((?:skills|shared|libexec|scripts|hooks|docs|\.github)/[^:\s]*)(?::([0-9]+)(?=:))?(?::\s*(.*))?$")
 CHECKS = []
 COMMENTED, NO_COMMENT = ("hooks", "libexec", "scripts", ".github"), "hooks/hooks.json"
 DATE = re.compile(r"([0-9]{1,2} +)?(January|February|March|April|May|June|July|August|September|October|November|December) +[0-9]{4}|[0-9]{4}-[0-9]{2}-[0-9]{2}")
