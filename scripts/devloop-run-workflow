@@ -194,9 +194,8 @@ leaves a process group orphaned that holds a stopped process, the kernel
 sends that group SIGHUP and SIGCONT, kernel/exit.c lines 398 to 422 of
 Linux at v7.0.14 and bsd/kern/kern_proc.c lines 3320 to 3382 of
 xnu-12377.121.6, read and not measured, so that a process of the step that
-ends before it is stopped can set others going again before the SIGKILL, the
-block of milestone 12 in docs/defects.md on the numbers kept between two
-listings. That reaches what
+ends before it is stopped can set others going again before the SIGKILL.
+That reaches what
 the step's shell started and waits for, what has lost its parent, what
 stands in a process group of its own, as the command and the watchdog of
 libexec/devloop-bounded do under the hooks step, and what was started in a

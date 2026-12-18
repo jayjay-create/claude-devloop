@@ -76,8 +76,8 @@ is refused. Both ways print one line on stdout and exit as above.
 It needs python3 and nothing else; the self-test needs git and bash as well,
 for the guard it runs. On a Mac, python3 comes with the Command
 Line Tools that bring git, so a machine this plugin runs on has it, and the
-stock-take tool and the check under "Before you change anything, run this" in
-docs/skill-conventions.md rest on it as well; jq is not on a Mac by default.
+check under "Before you change anything, run this" in
+docs/skill-conventions.md rests on it as well; jq is not on a Mac by default.
 The self-test runs every outcome on every system the job hooks on every
 system in .github/workflows/stock-take.yml runs on; a symbolic link where the
 system lets it make one, and a line saying so where it does not.

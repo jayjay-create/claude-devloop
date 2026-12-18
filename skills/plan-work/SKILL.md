@@ -399,7 +399,7 @@ where the hard core does not fit. In the header: a
 name for the subject, as telling as it can be, of twelve characters at most.
 In the question line:
 whether the idea is understood so, as the hard core puts it. In the yes,
-label and line: yes, it is right so, and the run plans on on that ground.
+label and line: yes, it is right so, and the run plans on that ground.
 In the no, label and line: no, something is still missing, and the run asks
 on until it is right. On the no the frontier is not empty: ask what is missing,
 and the answer opens the next round. Only on the yes does the idea stand.

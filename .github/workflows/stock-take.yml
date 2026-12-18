@@ -1,15 +1,15 @@
 # The half of the merge gate that lives in this repository: on every pull
-# request into main, run scripts/devloop-stock-take and its self-test against
-# the merged state, and fail the check when either fails. The other half, the
+# request into main, run the steps of the job stock-take against the merged
+# state, and fail the check when one fails. The other half, the
 # check being required on main, is a setting of the repository and not a file
 # in it: docs/roadmap-archive-1.md, the entry on the merge gate,
 # carries the command that sets it and the merge sequence that follows.
 #
-# The check appears under the job's name, stock-take. It installs nothing:
-# the tool needs python3 (3.8 or later, for ast.Constant and
-# subprocess.run(capture_output=True)) and git (2.15 or later, for rev-parse
-# --is-shallow-repository), and the runner image carries both. It writes
-# nothing back: contents are read-only and the token is not persisted.
+# The check appears under the job's name, stock-take, the name main requires
+# it by. It installs nothing: its steps need python3 and git (2.15 or later,
+# for rev-parse --is-shallow-repository), and the runner image carries both.
+# It writes nothing back: contents are read-only and the token is not
+# persisted.
 #
 # A second job, hooks on every system, runs on ubuntu-latest, macos-latest
 # and windows-latest - there under the bash of Git for Windows, which "shell:
@@ -84,9 +84,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # The tool blames every line of every thing, finds the commit that
-          # introduced a version with git log -S over the history, holds a
-          # run's commit against origin/main, and refuses a shallow clone. A
+          # scripts/devloop-titles holds the heads a branch adds to
+          # docs/roadmap.md against the commit the branch forked from, git
+          # merge-base HEAD origin/main, and finds that commit only with the
+          # whole history and origin/main; the last step runs it, and the
+          # check titles of scripts/devloop-handover-checks does. A
           # default checkout is one commit deep with no origin/main; depth 0
           # fetches all history for all branches. The ref stays the event's
           # default, refs/pull/N/merge: the branch merged onto main as main
@@ -99,15 +101,9 @@ jobs:
           git --version
           python3 --version
           echo "HEAD $(git rev-parse HEAD) with parents $(git rev-parse 'HEAD^@' | tr '\n' ' ')"
-          [ "$(git rev-parse --is-shallow-repository)" = false ] || { echo "shallow checkout: the tool refuses it"; exit 1; }
-          git rev-parse -q --verify origin/main >/dev/null || { echo "no origin/main: the tool cannot hold runs against it"; exit 1; }
+          [ "$(git rev-parse --is-shallow-repository)" = false ] || { echo "shallow checkout: scripts/devloop-titles does not find the commit the branch forked from without the whole history"; exit 1; }
+          git rev-parse -q --verify origin/main >/dev/null || { echo "no origin/main: scripts/devloop-titles cannot tell the heads the branch adds without it"; exit 1; }
           echo "origin/main $(git rev-parse origin/main)"
-
-      - name: stock-take
-        run: scripts/devloop-stock-take
-
-      - name: self-test
-        run: scripts/devloop-stock-take --self-test
 
       # Every hook reads its input through
       # libexec/devloop-command-reader and through nothing else, the one line
@@ -165,8 +161,8 @@ jobs:
       # of the rule under "README.md carries no date" in
       # docs/skill-conventions.md. Red where the file names one of devloop's
       # documents - docs/plan.md, docs/roadmap.md, docs/skill-conventions.md,
-      # docs/stock-take.tsv, docs/rationale.md, docs/defects.md and the
-      # archives of the roadmap, docs/roadmap-archive-<n>.md - or a path into
+      # docs/rationale.md, docs/defects.md and the archives of the roadmap,
+      # docs/roadmap-archive-<n>.md - or a path into
       # libexec/, scripts/, shared/, hooks/, skills/, .github/ or
       # .claude-plugin/, the file read as one line as above and every find
       # printed. What the README says of the user's project - docs/agents/,
@@ -175,7 +171,7 @@ jobs:
       # either.
       - name: README.md names no file or document of devloop's own
         run: |
-          NAMES=$(tr '\r\n' '  ' < README.md | grep -o -E 'docs/(plan\.md|roadmap\.md|roadmap-archive-[0-9]+\.md|skill-conventions\.md|stock-take\.tsv|rationale\.md|defects\.md)|(^|[^A-Za-z0-9_./~-])(libexec|scripts|shared|hooks|skills|\.github|\.claude-plugin)/[A-Za-z0-9_./-]*') || { echo "README.md names no file or document of devloop's own"; exit 0; }
+          NAMES=$(tr '\r\n' '  ' < README.md | grep -o -E 'docs/(plan\.md|roadmap\.md|roadmap-archive-[0-9]+\.md|skill-conventions\.md|rationale\.md|defects\.md)|(^|[^A-Za-z0-9_./~-])(libexec|scripts|shared|hooks|skills|\.github|\.claude-plugin)/[A-Za-z0-9_./-]*') || { echo "README.md names no file or document of devloop's own"; exit 0; }
           echo "README.md must name no file or document of devloop's own, and it names:"; printf '%s\n' "$NAMES" | sed 's/^[^A-Za-z0-9_.]//'; exit 1
 
       # The texts devloop loads into a session - every
@@ -223,10 +219,9 @@ jobs:
       # lines of a multi-line awk program and the function of a self-test are
       # not read, nor in skills/ and shared/ anything but the code spans and
       # the indented and fenced lines. TEXT is 20 to 80 characters of the line
-      # found once in its file, of the nearest line above it where the line's
-      # text stands in another line of the file too, as the head of
-      # scripts/devloop-stock-take anchors a line that can carry no unique
-      # anchor. Red where such a line has no anchor, where an anchor stands
+      # found once in its file, of the nearest line above it that can carry
+      # such an anchor where the line's text stands in another line of the
+      # file too. Red where such a line has no anchor, where an anchor stands
       # over no hold of its file, is not found once, names a line that reads
       # nothing by this step, or names a line as a case and as a not place at
       # once, and where the step on line endings is not found once; every find
@@ -1237,7 +1232,7 @@ jobs:
       - name: every place that reads a file of the project, with the file at LF, with CRLF from a checkout under core.autocrlf=true and with CRLF committed, and the three calls of awk with input that reaches them
         run: |
           # the hooks and the programs started by their first line and the commands the texts prescribe read out of the texts, each place once per form of the file, red where CRLF reads otherwise than LF or awk gives another text than expected, a line per place in both outcomes; the throwaway projects set core.autocrlf themselves, Git for Windows bringing true from its system configuration and the three other systems leaving it unset, and every input is read for its carriage return before a place reads it, counted over its bytes, and the way a reading is taken up and compared shown on the system to tell CRLF from LF before the first place is read
-          # every line under hooks/, libexec/, skills/ and shared/ that reads a file of the project stands under a case of this step, a line "# reads:" over the case's call of hold naming the file and 20 to 80 characters found once in it, or among the not places below, each with its reason; a line whose text stands in another line of its file too is named by the nearest line above it that can carry such an anchor, as the head of scripts/devloop-stock-take anchors such a line; the step "every line that reads a file of the project has its case" of the job stock-take holds both
+          # every line under hooks/, libexec/, skills/ and shared/ that reads a file of the project stands under a case of this step, a line "# reads:" over the case's call of hold naming the file and 20 to 80 characters found once in it, or among the not places below, each with its reason; a line whose text stands in another line of its file too is named by the nearest line above it that can carry such an anchor; the step "every line that reads a file of the project has its case" of the job stock-take holds both
           # not a place (a file under the home directory, CARGO_HOME or ~/.cargo, which no project carries; named by the line above the read, whose text stands in the read of the project's own configuration too): `hooks/pre-tool-use-install-guard.sh` "for f in "$ch/config.toml" "$ch/config"; do"
           set -u
           # every reading stands behind ||, as in the step above: GitHub runs the step as bash --noprofile --norc -eo pipefail {0}

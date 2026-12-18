@@ -270,16 +270,14 @@ not in the list run before a handover. Nobody should build a check for it later
 and take the case for covered.
 
 **A text that said the should already is no repair as it stands.** Where a run
-missed what a text said already, that text does not count as the repair of the
-defect, as it stands. Where it can be done, a hook takes the duty over, without
-blocking; otherwise a program the run uses with one call; a hook that blocks
-only where the harm is great. A rewritten text counts only where the cause is
-shown in the old text, and the questions of this section are how it is shown: a
+missed what a text said already, that text does not count as the repair, as it
+stands: the same text a run has failed on already gives the next run no new
+reason to hold. What is asked then, in which order, says the fifth of the six
+sentences of `docs/plan.md`: whether the duty prevents a harm at all, then
+whether the old text shows the cause, and only then whether a hook or a program
+may take it over. The questions of this section are how the cause is shown: a
 sentence that contradicts the should, the competing sentence above, or the rule
-missing altogether. Where none of this takes hold, the block of the defect in
-`docs/defects.md` stays open and goes to the person as a question of its own.
-Not chosen: the text counts as it stands and the next runs hold it; the same
-text a run has failed on already gives the next run no new reason to hold.
+missing altogether.
 
 ## Never assert state — query it
 
@@ -634,13 +632,12 @@ branch of a skill needs standing in it and what only some branches reach behind
 a pointer. It does not cover a project's control documents; the exit under "A
 project's rules are written at the review's close" is the same principle for
 `standards.md`, with the evidence on what a line costs that the agent reads and
-does not need. And it does not cover this file, the header of
-`scripts/devloop-stock-take`, the dated entries, the blocks of
-`docs/defects.md` or the table: a record is as long as what it records, written
-once and read by somebody who went to look, and the case is what holds a rule
-up, by the opening of this file; a point of `docs/rationale.md` has the form the
-paragraph "The texts devloop loads carry no date and no history" gives it. A
-rule that covered everything written anywhere would be applied to nothing.
+does not need. And it does not cover this file, the dated entries or the blocks
+of `docs/defects.md`: a record is as long as what it records, written once and
+read by somebody who went to look, and the case is what holds a rule up, by the
+opening of this file; a point of `docs/rationale.md` has the form the paragraph
+"The texts devloop loads carry no date and no history" gives it. A rule that
+covered everything written anywhere would be applied to nothing.
 
 **What it does not replace.** Every duty this file puts on a text — where a no
 leads, the backing of a command, the cause of a block, what a question states
@@ -753,12 +750,10 @@ of Claude Code, and one that does not load says nothing. The transcript reading
 is a record shape no page documents too; where it changes, the hook reads no
 attachment and says that none stands, which is loud and not silent.
 
-**The directory is a shipped one.** `scripts/devloop-stock-take` reads
-`output-styles/` into its search set as it reads `shared/`, with one straight
-path per unit of kind output style, and evidence under it reads built; the
-comparison of the installed copy under "Before you change anything, run this"
-covers it on disk, and what a session carries of it is read as that section
-says; a change to it raises the version as a change to a skill does.
+**The directory is a shipped one.** The comparison of the installed copy under
+"Before you change anything, run this" covers `output-styles/` on disk, and
+what a session carries of it is read as that section says; a change to it
+raises the version as a change to a skill does.
 
 ## Works with nothing else installed
 
@@ -937,18 +932,16 @@ under "Install"; they run from a terminal and not inside a session, where
 Anthropic's plugin reference says they are in part without effect. A shared
 file under `shared/` needs no entry anywhere — the program finds it by name at
 load — and the version goes up for it all the same, for the same reason. It
-goes up once per branch, not once per order: a squash merge lands only the
-number the branch ends on, and every run recorded under an earlier one names a
-version main never carried. The case: the squash merge of pull request #141
-landed 0.116.1 alone, and nineteen runs recorded under 0.116.0 had to be
-re-anchored. `scripts/devloop-version-guard`, registered in
+goes up once per branch, not once per order, since a squash merge lands only
+the number the branch ends on. `scripts/devloop-version-guard`, registered in
 `.claude/settings.json` of this repository, blocks the second raise and names
 the three numbers. And a pull request into main lands only once its required
-checks are green: `stock-take`, for which `.github/workflows/stock-take.yml`
-runs `scripts/devloop-stock-take` and its self-test on the merged state, and
-`hooks on every system (ubuntu-latest)`, `(macos-latest)`, `(windows-latest)`
-and `(alpine)`, the second job of the same workflow, which runs every self-test
-under `libexec/` and every hook once on each system; the branch protection on main
+checks are green: `stock-take`, a job that keeps the name of a tool that is
+gone because main requires it by that name and that runs the checks of
+`.github/workflows/stock-take.yml` on the merged state, and `hooks on every
+system (ubuntu-latest)`, `(macos-latest)`, `(windows-latest)` and `(alpine)`,
+the second job of the same workflow, which runs every self-test under
+`libexec/` and every hook once on each system; the branch protection on main
 requires them, for admins too, so `gh pr merge` is refused while one is pending
 or red. What each step of that job feeds, and where it is red, the step's name
 in the workflow says.
@@ -968,21 +961,20 @@ does go through the shell, the count at the end of each block is still the
 one thing that reports a truncation.
 
 **No wrapped line begins with a number and a period.** A paragraph wrapped so
-that a line opens with `1.` and a space starts a list in Markdown —
-CommonMark 0.31.2, section 5.2: an ordered list may interrupt a paragraph where
-it starts with 1 — and the stock-take tool reads every line opening with a
-number, a period and a space as a numbered item, in a skill, a shared file and
-this file alike, so the line lands in the search set as an item that is none.
-Rewrap such a line so that the number stands behind a word.
+that a line opens with `1.` and a space starts a list in Markdown — CommonMark
+0.31.2, section 5.2: an ordered list may interrupt a paragraph where it starts
+with 1. Rewrap such a line so that the number stands behind a word.
 
 ## A finding that would have passed unsupervised gets written down
 
-Two questions after every one of them: can this happen again, and can it be
-prevented. Where both are yes, the answer is written down before the work carries
-on — before, because after is the next session and by then the finding is gone.
-**An unrecorded finding is a repeatable one, and the second time round it looks
-exactly like the first, so nobody notices that it is the second time.** The cost
-is not the defect. The cost is that the defect is invisible as a pattern.
+Three questions after every one of them: does it do a harm the second of the
+six sentences of `docs/plan.md` names, can it happen again, and can it be
+prevented. Where the first is no, nothing is written down. Where all three are
+yes, the answer is written down before the work carries on — before, because
+after is the next session and by then the finding is gone. **An unrecorded
+finding is a repeatable one, and the second time round it looks exactly like
+the first, so nobody notices that it is the second time.** The cost is not the
+defect. The cost is that the defect is invisible as a pattern.
 
 What gets written down is the preventable form, not the incident. Four notes
 saying a particular field was misread are four incidents; one rule naming that
@@ -997,10 +989,11 @@ next time somebody sees it. What this rule is for is the finding nothing was
 watching — a sentence in a skill, a rule, a claim about a platform — where no red
 is coming.
 
-Where it can happen again and cannot be prevented, that is the answer and it gets
-written down as one. A run that spends an hour establishing that something has no
-fix here has produced a result, and dropping it sells the next run the same hour.
-Only "this cannot happen again" needs nothing.
+Where it does such a harm, can happen again and cannot be prevented, that is the
+answer and it gets written down as one. A run that spends an hour establishing
+that something has no fix here has produced a result, and dropping it sells the
+next run the same hour. "This does no harm" and "this cannot happen again" need
+nothing.
 
 **A field is not an answer to a question it was not asked.** A field or a
 status code decides only the question it answers, and a wrong reading of one
@@ -1057,9 +1050,8 @@ all". Three rules follow.
    covers measurements and not status: a line saying something is unbuilt is a
    claim about now, and one round of reading found such a line two days after
    the thing had been built. Under "## Known gaps" no line is one of the
-   places, a line of status among them: that section does not change, by
-   "An archive of the roadmap never changes" below, and
-   `scripts/devloop-stock-take` is red where a branch changes a line of it.
+   places, a line of status among them: that section does not change, by "An
+   archive of the roadmap never changes" below.
 
    **Where the same thing stands in several byte-identical copies, this rule is
    not the remedy.** It has to be performed again at every change, and nothing
@@ -1165,23 +1157,22 @@ correct; only what they referred to moved. Write the date.
 those who use devloop, and it says nothing of how devloop is built: no sentence
 on since when something holds or how it stood before, no reference to devloop's
 own documents — `docs/plan.md`, `docs/roadmap.md` and its archives
-`docs/roadmap-archive-<n>.md`, this file, `docs/stock-take.tsv`,
-`docs/rationale.md`, `docs/defects.md` — no file of devloop named as a
-mechanism, under `libexec/`, `scripts/`, `shared/`, `hooks/`, `skills/`, `.github/`
-or `.claude-plugin/`, no history of its tests and no section on the work on
-devloop; what a user needs is said by what it does.
-`skills/record-lessons/SKILL.md` says the same under its table of where a
-lesson goes — "It is written for people who install the plugin, not for whoever
-builds it, so a lesson about building belongs under `docs/`" — and that
-sentence is the one this rule rests on. The README carried eight dates, one of
-them broken over a line break, before a step read it. Two steps of the job
-`stock-take` in `.github/workflows/stock-take.yml`, the check `main` requires,
-hold the rule, the first the dates and the second the names, so that neither
-can enter the README on a branch and land; what each reads and what is no find,
-its comment says. The rule above, to write the date, holds for a measurement in
-this file; the README and the texts devloop loads into a session carry none,
-and what holds for those texts stands under "The texts devloop loads carry no
-date and no history" below.
+`docs/roadmap-archive-<n>.md`, this file, `docs/rationale.md`,
+`docs/defects.md` — no file of devloop named as a mechanism, under `libexec/`,
+`scripts/`, `shared/`, `hooks/`, `skills/`, `.github/` or `.claude-plugin/`, no
+history of its tests and no section on the work on devloop; what a user needs
+is said by what it does. `skills/record-lessons/SKILL.md` says the same under
+its table of where a lesson goes — "It is written for people who install the
+plugin, not for whoever builds it, so a lesson about building belongs under
+`docs/`" — and that sentence is the one this rule rests on. The README carried
+eight dates, one of them broken over a line break, before a step read it. Two
+steps of the job `stock-take` in `.github/workflows/stock-take.yml`, the check
+`main` requires, hold the rule, the first the dates and the second the names,
+so that neither can enter the README on a branch and land; what each reads and
+what is no find, its comment says. The rule above, to write the date, holds for
+a measurement in this file; the README and the texts devloop loads into a
+session carry none, and what holds for those texts stands under "The texts
+devloop loads carry no date and no history" below.
 
 **The texts devloop loads carry no date and no history.** Every file under
 `skills/`, `shared/` and `output-styles/` is read into a session, and a run
@@ -1192,64 +1183,62 @@ files carry the rule and at most a short reason that says what the rule
 prevents, and nothing else of its story: no date, no "since" or "until then",
 no reference to an entry of `docs/roadmap.md`, no case with its run or its
 measurement, no earlier or quoted old wording, and no reference to
-`docs/roadmap.md` or an archive of it, this file, `docs/plan.md`,
-`docs/stock-take.tsv`, `docs/defects.md` or `scripts/devloop-stock-take` that
-is neither a rule nor a reason. What a run needs in order to act stays — where
-it writes, which file it reads, the table of `record-lessons` that says where a
-lesson goes. The reason and the case of a rule, with exactly one reference, and
-the wordings the person approved for texts a user sees, word for word in the
-language they were approved in, stand in `docs/rationale.md`, ordered by the
-loaded file and its headings, the state of today without history; where a rule
-of a loaded text is written or changed, its point there is written or changed
-with it. A point there is the rule, its reason in one or two sentences where the
-loaded text or this file carries one, its case in one sentence, exactly one
-reference and every approved wording with the situation it holds for. The case
-sentence may carry what a measurement gave and the circumstance the case
-happened under; a case that a reading of the texts found says what the text had
-a run do, and not that a run did it. The reference names by its head the entry
-of `docs/roadmap.md` or of an archive that carries the case, by which the entry
-is found; where the case is a block of `docs/defects.md` and the entry its Found
-names does not carry it, the entry that mended the block, and of several that
-mended it one after another the one after which the rule stands as it reads;
-without a case the entry that carries the rule as it reads or approved a
-wording; where no entry carries it, the commit whose message does, as commit
-"<subject>", `<short form>`; and for a new point the pull request that brings
-it. A point carries no number or letter of a decision, no version, no date, no
-further reference and no sentence on an earlier wording, and what several points
-explain stands at length at one of them, which the others name. The measurement
-of a case — what a program outside devloop, Claude Code or a platform did, with
-the day, what ran and what came out, or a place read at a vendor with the day it
-was read, a file of devloop named by the path it had then — stands in this file
-under "Environment constraints, measured" and not
-in the point; what devloop's own code, a hook or a run of devloop did is a case
-of its point and no measurement. The
-frontmatter of a skill sets the skill up and is no rule of its text, as the
-vendor's skills page says under "Frontmatter reference", read raw on 19
-November 2026: "Configure a skill with YAML" frontmatter "between `---` markers
-at the top of `SKILL.md`, and write the skill's instructions as Markdown after
-the closing `---`"; the reasons of its lines stand in this file under "##
-Frontmatter" and not in `docs/rationale.md`. The history stands in the commits.
-A step of the job `stock-take` in `.github/workflows/stock-take.yml`, the check
-`main` requires, holds the dates, in every form the step on `README.md` reads.
-History written without a date — "until then", an entry named by its subject, a
-run described — it does not see; that half is held by reading, under the third
-rule of "A field is not an answer to a question it was not asked" for every
-change. The comments of the hooks under `hooks/` and of every program under
-`libexec/` and `scripts/`, each program with its head, its docstrings where it is
-written in Python and the names of the cases of its self-test, the awk program
-of `libexec/devloop-command-reader` included, and the comments of the workflow
-under `.github/`, carry no date
-and no history either: a comment says what the code does and why, names an
-approved wording by the place where `docs/rationale.md` holds it, and names a
-measurement by its point under "Environment constraints, measured" in this
-file. A date that
-belongs to what the code does is no history and stays, such as the day in
+`docs/roadmap.md` or an archive of it, this file, `docs/plan.md` or
+`docs/defects.md` that is neither a rule nor a reason. What a run needs in
+order to act stays — where it writes, which file it reads, the table of
+`record-lessons` that says where a lesson goes. The reason and the case of a
+rule, with exactly one reference, and the wordings the person approved for
+texts a user sees, word for word in the language they were approved in, stand
+in `docs/rationale.md`, ordered by the loaded file and its headings, the state
+of today without history; where a rule of a loaded text is written or changed,
+its point there is written or changed with it. A point there is the rule, its
+reason in one or two sentences where the loaded text or this file carries one,
+its case in one sentence, exactly one reference and every approved wording with
+the situation it holds for. The case sentence may carry what a measurement gave
+and the circumstance the case happened under; a case that a reading of the
+texts found says what the text had a run do, and not that a run did it. The
+reference names by its head the entry of `docs/roadmap.md` or of an archive
+that carries the case, by which the entry is found; where the case is a block
+of `docs/defects.md` and the entry its Found names does not carry it, the entry
+that mended the block, and of several that mended it one after another the one
+after which the rule stands as it reads; without a case the entry that carries
+the rule as it reads or approved a wording; where no entry carries it, the
+commit whose message does, as commit "<subject>", `<short form>`; and for a new
+point the pull request that brings it. A point carries no number or letter of a
+decision, no version, no date, no further reference and no sentence on an
+earlier wording, and what several points explain stands at length at one of
+them, which the others name. The measurement of a case — what a program outside
+devloop, Claude Code or a platform did, with the day, what ran and what came
+out, or a place read at a vendor with the day it was read, a file of devloop
+named by the path it had then — stands in this file under "Environment
+constraints, measured" and not in the point; what devloop's own code, a hook or
+a run of devloop did is a case of its point and no measurement. The frontmatter
+of a skill sets the skill up and is no rule of its text, as the vendor's skills
+page says under "Frontmatter reference", read raw on 19 November 2026:
+"Configure a skill with YAML" frontmatter "between `---` markers at the top of
+`SKILL.md`, and write the skill's instructions as Markdown after the closing
+`---`"; the reasons of its lines stand in this file under "## Frontmatter" and
+not in `docs/rationale.md`. The history stands in the commits. A step of the
+job `stock-take` in `.github/workflows/stock-take.yml`, the check `main`
+requires, holds the dates, in every form the step on `README.md` reads. History
+written without a date — "until then", an entry named by its subject, a run
+described — it does not see; that half is held by reading, under the third rule
+of "A field is not an answer to a question it was not asked" for every change.
+The comments of the hooks under `hooks/` and of every program under `libexec/`
+and `scripts/`, each program with its head, its docstrings where it is written
+in Python and the names of the cases of its self-test, the awk program of
+`libexec/devloop-command-reader` included, and the comments of the workflow
+under `.github/`, carry no date and no history either: a comment says what the
+code does and why, names an approved wording by the place where
+`docs/rationale.md` holds it, and names a measurement by its point under
+"Environment constraints, measured" in this file. A date that belongs to what
+the code does is no history and stays, such as the day in
 `hooks/pre-tool-use-identity-guard.sh` that decides whether the run adds the
 note for an old account. The approved wording of a text a hook has the run give
-a user stands in `docs/rationale.md` under the hook's file, and that of a text a
-program under `libexec/` gives a user itself under the program's file. The check
-`comment-dates` of `scripts/devloop-handover-checks` holds the dates in these
-comments, a date that belongs to what the code does standing in its list;
+a user stands in `docs/rationale.md` under the hook's file, and that of a text
+a program under `libexec/` gives a user itself under the program's file. The
+check `comment-dates` of `scripts/devloop-handover-checks` holds the dates in
+these comments, a date that belongs to what the code does standing in its list;
 history written without a date, the names of the cases of a self-test, every
 other string of a program in Python and a comment behind code in the body of a
 heredoc are held by reading. What a hook, a program or a step of the workflow
@@ -1291,58 +1280,21 @@ measurements in `docs/roadmap-archive-1.md`, held against the logs of the runs
 they record, stand each on the wrong day: one run dated the day after its log
 begins, one the day before.
 
-**A defect is a block in `docs/defects.md`, the list of the open work.** Every
-open defect of this set stands there as one block, in the form the header of
-`scripts/devloop-stock-take` gives in its section F; the tool reads the blocks,
-computes every state itself — "Never assert state — query it" above — and goes
-red where a block breaks the form or names another state than it computes. A
-block carries no line `Note`, and no field of it carries history. A
-new block names in `Found` the pull request that brings it or the run in which
-the defect showed, and a block that is done leaves the list. Done is a block
-whose case can no longer arise, what it names being gone or corrected; one the
-person decided to leave unbuilt; one a run that counts has walked; and one with
-its `Fix` in the code that a case of a self-test or of a step run on every pull
-request into `main` brings about and that would turn red were its `Should` not
-to hold. A `Should` that asks more than such a case can show, a wording the run
-says or a measurement in a session, keeps the block in the list. A block whose
-`Fix` stands in this file under "## Before you change anything, run this" or
-under "## Before a handover, run these" is done once the text there says what
-its `Should` asks and, where the `Should` asks how a check behaves when it is
-run, only once an order has run the check so and its pull request shows that,
-because the tool counts such a place as built while no run can stand on the
-block and no case of a test reads the text. A finding in the
-code, the skills, the shared texts, the hooks, the programs or the workflow
-gets a block in every case; a finding in a document that the same branch
-corrects gets none, because such a block would read as not built where nothing
-is left to do. A block stands under the milestone its subject touches that
-carries no line "Done on" in `docs/plan.md`, and where no such milestone
-touches it — a block on the tools devloop is developed with, the programs
-under `scripts/`, the workflow under `.github/` and the checks under "##
-Before you change anything, run this" and "## Before a handover, run these",
-or one whose subject only a later branch takes away, such as a sentence of
-`docs/plan.md` — under the first milestone under "## The milestones, in this
-order" there that carries none, because a gap in a check lets errors through
-into the texts of every milestone and is closed before the next line "Done
-on". The sections stand in the order the plan gives its milestones. A block
-keeps its title wherever it stands and however its text changes, since runs
-and other places name it by the title, and a block whose `Found` is the head
-of an entry keeps it. `Trigger`, `Bench` and `Cost` name how the defect could
-be walked. A run stands on a block only where the block's `Fix` lies in the
-code, under `hooks/`, `libexec/`, `scripts/` or `.github/`, and leaves
-`docs/stock-take.tsv` with its block; the tool rejects a run on a block whose
-`Fix` lies anywhere else. A block with its `Fix` in a text under `skills/`,
-`shared/` or `output-styles/` counts as walked when a run that counts stands on
-a behaviour, a thing of `docs/stock-take.tsv`, to whose lines the line of the
-`Fix` belongs by section D of the header of `scripts/devloop-stock-take`.
-That the case of a built defect cannot be forced, the mark
-section D of the header of `scripts/devloop-stock-take` gives, the person
-decides. A milestone counts as reached only when no block in its section
-is open or carries `not stated`, and no open block stands outside the section
-of a milestone not yet reached, which the tool holds where a branch adds the
-line "Done on" to a milestone of `docs/plan.md`. And the order that works on a
-milestone reads the
-blocks of its section against the code before it builds: read for every block
-at once, the reading would be done twice and be stale by the build.
+**A defect is a block in `docs/defects.md`, the list of what does harm.** Which
+find gets one, the second of the six sentences of `docs/plan.md` says. A block
+is a title that names the case and three lines: `Wrong`, what happens, to whom
+and with which harm; `Should`, what is to happen instead, with the wording
+where the person approved one, and never a text a run has missed already, which
+is no repair by the fifth sentence; `Found`, the run, the pull request or the
+reading that showed it. It stands under the milestone its subject touches, and
+where none touches it under the first one that carries no line "Done on".
+Several finds with one cause are one block. A block leaves the list with the
+branch that repairs it, which takes it out in the same pull request; a repair
+that does not hold in a later run comes back as a new block. A block against
+whose repair the first sentence decides leaves it as well, as a point under "##
+Decisions taken against" in `docs/roadmap.md`. Git keeps what stood here. No
+program reads the list, since a form that has to be held costs more than a list
+of this length.
 
 A new block is written by these rules:
 
@@ -1402,10 +1354,8 @@ second. The rest of the file, "## Built and exercised", "## Named, not built as
 skills" and "## Known gaps", stays as it stands. A new decision of the person
 stands where it takes effect, in the milestone in `docs/plan.md`, in the rule
 in this file, in the point in `docs/rationale.md` or in a comment at the code
-it governs, with its reason in one sentence and without a date.
-`scripts/devloop-stock-take` is red where a branch changes, renames, removes or
-adds an archive, and where it changes a line of "## Known gaps"; the two
-sections at the head of `docs/roadmap.md` no program holds.
+it governs, with its reason in one sentence and without a date. No program
+holds this.
 
 **A figure taken from a command is copied out of that command's output.**
 Printing the command is half of the proof, and pasting what it answered is the
@@ -1454,9 +1404,9 @@ Two things follow, and the second is the one that costs something.
 
    **A limit that reads like a safeguard and is not one is worse than no limit
    at all.** Whoever reads it later takes the case for covered and stops
-   looking for the thing that would actually catch it. So an open case is
-   recorded as open in `docs/defects.md` rather than answered with a sentence
-   that only looks like an answer — which is the same move as **A file only its
+   looking for the thing that would actually catch it. So an open case
+   that does harm is recorded as open in `docs/defects.md` rather than answered
+   with a sentence that only looks like an answer — which is the same move as **A file only its
    writer reads is not a safeguard**, one level further out: there the
    machinery was missing, here the machinery was never possible.
 
@@ -2066,59 +2016,54 @@ program, a `~` or `$HOME` at its opening expanded, and then as the one written
 bare is; every other path is asked nothing, and so is every route where the
 command sets PATH before its program in one of the forms read, by an assignment
 before the command, behind `env` as well, with `export` earlier in the same
-string, or on a line that is `PATH=` alone, which is a block; what is to be
-read beyond those forms the block of milestone 12 in `docs/defects.md` on PATH
-set in other forms says; the interpreter of a `python -m pip` goes by the same
-rule, and `libexec/devloop-tool-state` asks an installer by it. The same file under
-another path does not answer the same, measured on 26 November 2026 on macOS
-with Homebrew 7.0.15 and Python 3.14.7, the roadmap entry "The guard reads a
-folder of Windows and asks only the installer on PATH": through a symbolic link
-to the brew the PATH finds, `brew --prefix` answered the folder of the link,
-and the `python3` of a virtual environment, a link to the interpreter the PATH
-finds, answered that environment for its scripts and ran a `.pth` file of it.
-An answer is read
-without a carriage return at its end, which a command substitution leaves
-there, `gem environment` printing its lines with CRLF under Windows. And under
-Windows, where `uname -s` opens with MINGW, MSYS or CYGWIN, a folder is read as
-the folder it names in whatever form it is written — `C:\x\y`, `C:/x/y`,
-`c:\x\y` and `/c/x/y` one folder, held in the last form, the one Git Bash gives
-a path in itself, by text alone and with no call of `cygpath` — in the answer
-of a route, in a variable before the command, in a place of the record, in a
-path written in the command and in the directories the hook is given, one path
-written in the command apart, the root of `deno install -g` behind `--root`
-written with backslashes, which is tested for `bin` at its end before it is in
-that form, the block of milestone 12 in `docs/defects.md` "under Windows the
-install guard tests the root of deno install -g for bin at its end before the
-path is in the one form, so that a root written with backslashes is read as bin
-under itself"; so an answer in the form of Windows is an absolute path there, a
-path that opens with a drive letter and a colon lies outside the project unless
-under its directory, the folder of a global `npm` is the prefix itself, and
-`GOPATH` gives its first folder by the semicolon. Measured on 26 November 2026
-on windows-latest with the installers themselves, by a workflow of its own, the
-roadmap entry "The guard reads a folder of Windows and asks only the installer
-on PATH": a global `semver` stood as `semver`, `semver.cmd` and `semver.ps1` in
-the folder `npm prefix -g` names, with no `bin` under it; every installer asked
-answered in the form of Windows, `go env GOPATH`, `npm prefix -g`, `yarn global
-bin`, `pipx environment --value PIPX_BIN_DIR`, `pnpm bin -g`, `bun pm bin -g`,
-`uv tool dir --bin` and the interpreter asked through `sysconfig` with
-backslashes and `gem environment` with slashes; `pwd` and `HOME` gave
-a path in the form of Git Bash under the bash of Git for Windows; and `gem
-environment` answered every line with CRLF. That `command -v` and that one form
-meet in one text under Git Bash, two cases of the step of the job hooks on
-every system measure, which run under windows-latest alone, green there on 27
-November 2026 in run 45957499843 of the same entry. That `GOPATH` is a
-list, parted by a semicolon on Windows and by a colon elsewhere, into whose
-first folder installs go, is read in `go help gopath` on 26 November 2026 at go
-1.27.0 on macOS: "On Unix, the value is a colon-separated string." and "On
-Windows, the value is a semicolon-separated string." On macOS, Linux and Alpine
-a path stays as it is written, a drive letter and a colon opening a relative
-one. What stays blocked as not read under
+string, or on a line that is `PATH=` alone, which is a block; what stands
+beyond those forms is not read; the interpreter of a `python -m pip` goes by
+the same rule, and `libexec/devloop-tool-state` asks an installer by it. The
+same file under another path does not answer the same, measured on 26 November
+2026 on macOS with Homebrew 7.0.15 and Python 3.14.7, the roadmap entry "The
+guard reads a folder of Windows and asks only the installer on PATH": through a
+symbolic link to the brew the PATH finds, `brew --prefix` answered the folder
+of the link, and the `python3` of a virtual environment, a link to the
+interpreter the PATH finds, answered that environment for its scripts and ran a
+`.pth` file of it. An answer is read without a carriage return at its end,
+which a command substitution leaves there, `gem environment` printing its lines
+with CRLF under Windows. And under Windows, where `uname -s` opens with MINGW,
+MSYS or CYGWIN, a folder is read as the folder it names in whatever form it is
+written — `C:\x\y`, `C:/x/y`, `c:\x\y` and `/c/x/y` one folder, held in the
+last form, the one Git Bash gives a path in itself, by text alone and with no
+call of `cygpath` — in the answer of a route, in a variable before the command,
+in a place of the record, in a path written in the command and in the
+directories the hook is given, one path written in the command apart, the root
+of `deno install -g` behind `--root` written with backslashes, which is tested
+for `bin` at its end before it is in that form; so an answer in the form of
+Windows is an absolute path there, a path that opens with a drive letter and a
+colon lies outside the project unless under its directory, the folder of a
+global `npm` is the prefix itself, and `GOPATH` gives its first folder by the
+semicolon. Measured on 26 November 2026 on windows-latest with the installers
+themselves, by a workflow of its own, the roadmap entry "The guard reads a
+folder of Windows and asks only the installer on PATH": a global `semver` stood
+as `semver`, `semver.cmd` and `semver.ps1` in the folder `npm prefix -g` names,
+with no `bin` under it; every installer asked answered in the form of Windows,
+`go env GOPATH`, `npm prefix -g`, `yarn global bin`, `pipx environment --value
+PIPX_BIN_DIR`, `pnpm bin -g`, `bun pm bin -g`, `uv tool dir --bin` and the
+interpreter asked through `sysconfig` with backslashes and `gem environment`
+with slashes; `pwd` and `HOME` gave a path in the form of Git Bash under the
+bash of Git for Windows; and `gem environment` answered every line with CRLF.
+That `command -v` and that one form meet in one text under Git Bash, two cases
+of the step of the job hooks on every system measure, which run under
+windows-latest alone, green there on 27 November 2026 in run 45957499843 of the
+same entry. That `GOPATH` is a list, parted by a semicolon on Windows and by a
+colon elsewhere, into whose first folder installs go, is read in `go help
+gopath` on 26 November 2026 at go 1.27.0 on macOS: "On Unix, the value is a
+colon-separated string." and "On Windows, the value is a semicolon-separated
+string." On macOS, Linux and Alpine a path stays as it is written, a drive
+letter and a colon opening a relative one. What stays blocked as not read under
 every answer: a system package manager, which owns no directory of its own
-since each package decides, and needs root anyway; a version manager,
-by **Runtimes are not a kind the permission may cover** above — `volta` and
-`fnm` among them, `volta install node@22` setting the default Node version
-under `$VOLTA_HOME`, docs.volta.sh, and `fnm` "a fast and simple Node.js
-version manager", its README; `conda install`, whose package lands in whichever
+since each package decides, and needs root anyway; a version manager, by
+**Runtimes are not a kind the permission may cover** above — `volta` and `fnm`
+among them, `volta install node@22` setting the default Node version under
+`$VOLTA_HOME`, docs.volta.sh, and `fnm` "a fast and simple Node.js version
+manager", its README; `conda install`, whose package lands in whichever
 environment is active, "into the currently-active environment", docs.conda.io,
 which is not in the command; `nix profile install`, an alias of `nix profile
 add`, whose profile under `$XDG_STATE_HOME/nix/profiles` reaches the PATH
@@ -2132,11 +2077,11 @@ do; and a `make install` whose line names none. Read with their destination,
 these and the four above from `volta` to `nix profile install` each read on 12
 October 2026 at the stand the roadmap entry "The command reader: every hook
 reads its input through one program…" names: `deno install -g`, "Executables
-are placed in the `bin` subdirectory of the
-installation root", `--root`, `DENO_INSTALL_ROOT` or `$HOME/.deno` in that
-order, denoland/docs, `runtime/reference/cli/install.md`; `dotnet tool install
--g`, `$HOME/.dotnet/tools` on Linux and macOS, or `--tool-path` as written, and
-a local tool without either not read, dotnet/docs,
+are placed in the `bin` subdirectory of the installation root", `--root`,
+`DENO_INSTALL_ROOT` or `$HOME/.deno` in that order, denoland/docs,
+`runtime/reference/cli/install.md`; `dotnet tool install -g`,
+`$HOME/.dotnet/tools` on Linux and macOS, or `--tool-path` as written, and a
+local tool without either not read, dotnet/docs,
 `docs/core/tools/dotnet-tool-install.md`; `gh extension install`, the directory
 `extensions` under gh's data directory, `$XDG_DATA_HOME/gh` or
 `~/.local/share/gh`, cli/cli `pkg/cmd/extension/manager.go` and cli/go-gh
@@ -2145,8 +2090,8 @@ packages to `/usr/local/`", pkgxdev/pkgx README, and `pkgm install` and `pkgm
 update`, `/usr/local` where the account may write there and `~/.local`
 otherwise, `install_prefix()` in `pkgm.ts` of pkgxdev/pkgm, "if /usr/local is
 writable, use that", read on 8 December 2026 at `4ffae15` — none of the four a
-route the record names, so each is held against the places; and `npm` in
-every spelling it reads as a global install: the aliases `in`, `ins`, `inst`,
+route the record names, so each is held against the places; and `npm` in every
+spelling it reads as a global install: the aliases `in`, `ins`, `inst`,
 `insta`, `instal`, `isnt`, `isnta`, `isntal` and `isntall` beside `install`,
 `i` and `add`, `-g` anywhere among the options or inside a cluster of short
 ones, `--global`, `--location=global`, `-L global`, and `npm_config_global` or
@@ -2156,43 +2101,43 @@ with `npm prefix --glob`; and the abbreviations that at least one of npm
 10.9.4, 11.12.1 and 12.2.0 reads as global, measured with `npm prefix` on Linux
 on 21 October 2026 and on this Mac the same day under 11.12.1, the roadmap
 entry "Milestone 3, part 3, built as the person decided on 20 and 21 October
-2026…" — `--g`, `--gl`,
-`--g=true`, `--gl=true`, and `--locat`, `--locati`, `--locatio` with `=global`
-or `global` behind them — and not `--glo`, `--globa`, `--loc=global`,
-`--loca=global`, `--l=global` or `--g=false`, which none of the three reads as
-global, 12.2.0 refusing `--glo`, `--glob` and `--globa` and 11.12.1 installing
-into the project under all seven. A pip inside the project passes without the
-record being read, as anything landing inside the repository does: a pip or an
-interpreter named by a path inside the project, a bare one after `source` or
-`.` on the project's own `bin/activate` earlier in the same command, and `uv
-pip` where a `.venv` stands inside the project from the directory the command
-runs in upward; what an earlier command activated, or the shell's own
-configuration put on PATH, is not in the string and stays blocked, and the
-block says so. `cargo add`, which writes the project's manifest, does not fire.
-`sudo` and a script piped from the network into a shell stay blocked under
-every answer, and so do a branded browser Playwright would install at the
-system's own location — `chrome`, `msedge` and their channels, in any form of
-`playwright install` — and the system packages `install-deps`, `install
---with-deps` and Puppeteer's `--install-deps` would install, each with its own
-cause, checked after `sudo` and the piped script and before the places. What a
-yes passes that the question does not mean: through a package manager the guard
-sees the verb and not what is installed, so `brew install node` passes as `brew
-install shellcheck` does, and that is a rule on the run, written in
-`build-work` step 3 point 7, and not a wall. Three more things, by the ruling
-below on the commands that fetch and run a tool and by the decision on a moved
-location: `brew exec`, `brew bundle` and `pn add -g` pass without their
-destination being held against the places, although each installs — `brew
-bundle` everything a `Brewfile` names, through `go`, `cargo`, `npm` and `uv` as
-well, by the extensions under `Library/Homebrew/bundle/extensions/` — because
-the guard reads those forms by name alone; `pnx node@22` and `uvx python@3.12`
-fetch a runtime, as `brew install node` does, and the rule on `brew install
-node` holds for them, said in `shared/fetch-and-run.md`; and a browser download
-moved by a setting in a file of the vendor to a place the record does not name
-passes under a yes, since the guard holds the download against the vendor's
-default, or against a variable before the command that moves it —
-`PLAYWRIGHT_BROWSERS_PATH`, `CYPRESS_CACHE_FOLDER`, `PUPPETEER_CACHE_DIR`,
-`XDG_CACHE_HOME` on Linux —, and reads no file of the vendor. `nix run`, `nix
-shell` and `nix env shell` are read as `uvx` is, by name alone.
+2026…" — `--g`, `--gl`, `--g=true`, `--gl=true`, and `--locat`, `--locati`,
+`--locatio` with `=global` or `global` behind them — and not `--glo`,
+`--globa`, `--loc=global`, `--loca=global`, `--l=global` or `--g=false`, which
+none of the three reads as global, 12.2.0 refusing `--glo`, `--glob` and
+`--globa` and 11.12.1 installing into the project under all seven. A pip inside
+the project passes without the record being read, as anything landing inside
+the repository does: a pip or an interpreter named by a path inside the
+project, a bare one after `source` or `.` on the project's own `bin/activate`
+earlier in the same command, and `uv pip` where a `.venv` stands inside the
+project from the directory the command runs in upward; what an earlier command
+activated, or the shell's own configuration put on PATH, is not in the string
+and stays blocked, and the block says so. `cargo add`, which writes the
+project's manifest, does not fire. `sudo` and a script piped from the network
+into a shell stay blocked under every answer, and so do a branded browser
+Playwright would install at the system's own location — `chrome`, `msedge` and
+their channels, in any form of `playwright install` — and the system packages
+`install-deps`, `install --with-deps` and Puppeteer's `--install-deps` would
+install, each with its own cause, checked after `sudo` and the piped script and
+before the places. What a yes passes that the question does not mean: through a
+package manager the guard sees the verb and not what is installed, so `brew
+install node` passes as `brew install shellcheck` does, and that is a rule on
+the run, written in `build-work` step 3 point 7, and not a wall. Three more
+things, by the ruling below on the commands that fetch and run a tool and by
+the decision on a moved location: `brew exec`, `brew bundle` and `pn add -g`
+pass without their destination being held against the places, although each
+installs — `brew bundle` everything a `Brewfile` names, through `go`, `cargo`,
+`npm` and `uv` as well, by the extensions under
+`Library/Homebrew/bundle/extensions/` — because the guard reads those forms by
+name alone; `pnx node@22` and `uvx python@3.12` fetch a runtime, as `brew
+install node` does, and the rule on `brew install node` holds for them, said in
+`shared/fetch-and-run.md`; and a browser download moved by a setting in a file
+of the vendor to a place the record does not name passes under a yes, since the
+guard holds the download against the vendor's default, or against a variable
+before the command that moves it — `PLAYWRIGHT_BROWSERS_PATH`,
+`CYPRESS_CACHE_FOLDER`, `PUPPETEER_CACHE_DIR`, `XDG_CACHE_HOME` on Linux —, and
+reads no file of the vendor. `nix run`, `nix shell` and `nix env shell` are
+read as `uvx` is, by name alone.
 
 **A refusal of auto mode on an install is recorded by the install guard and
 asked about at the next start with `--auto`.** The guard stands in
@@ -3037,14 +2982,22 @@ carrying the prompt given on the command line; the log of the session under
 message. So the output alone, which is what a report quotes, does not show the
 task; a reader who wants it from the log reads the first user message there.
 
-**Whether a branch still stands on the remote, `git ls-remote --heads origin
-<branch>` says without an error.** Measured on 16 October 2026 with git 2.50.1,
-the roadmap entry "Part B of the decisions of 12 October 2026 at the setup,
-points 7 to 19…": on a name that is not there the command prints nothing, exit
-0. The deletion of a branch that is gone already answers `error: failed to push
-some refs`, which the first closing run of milestone 3 met after every one of
-its five merges, the roadmap entry "The first closing run of milestone 3, made
-on 11 October 2026 in `devloop-test-w` under a record saying no…".
+**Whether a branch still stands on the remote, `git ls-remote origin
+refs/heads/<branch>` says without an error.** Measured on 18 December 2026 with
+git 2.50.1, in a throwaway repository whose remote carried `main` and
+`x/devloop-checks` and no `devloop-checks`: `git ls-remote origin
+refs/heads/devloop-checks` printed nothing, exit 0, and `git ls-remote origin
+refs/heads/x/devloop-checks` the line of that branch, exit 0. The form with
+`--heads origin <branch>`, measured on 16 October 2026 with git 2.50.1, the
+roadmap entry "Part B of the decisions of 12 October 2026 at the setup, points
+7 to 19…", prints nothing, exit 0, on a name that is not there, and takes the
+end of a longer name for it: `git ls-remote --heads origin devloop-checks`
+printed the line of `refs/heads/x/devloop-checks`, exit 0, in the same
+repository on 18 December 2026. The deletion of a branch that is gone already
+answers `error: failed to push some refs`, which the first closing run of
+milestone 3 met after every one of its five merges, the roadmap entry "The
+first closing run of milestone 3, made on 11 October 2026 in `devloop-test-w`
+under a record saying no…".
 
 **Playwright's own dry run says what a browser download fetches and where it
 lands, and downloads nothing.** Measured on 24 October 2026 with Playwright
@@ -3759,6 +3712,52 @@ process group and asks no `pgrep`, and the step "what the checkout holds" of
 the job hooks on every system prints on each system whether `pgrep` is on
 `PATH`.
 
+**A plugin added to the person's claude.ai account loads in a cloud session with
+its hooks.** Measured on 18 December 2026 under Claude Code 2.1.352, in one
+session started at claude.ai/code in auto mode, in an environment Anthropic runs
+without a setup script, on a fresh private repository whose only file under
+`docs/agents/` was `environment.md`, its install record a yes: devloop 0.221.0
+stood under `~/.claude/plugins/synced/`, every file as on `main` and every
+program executable; the session carried the lines of the session-start hook, the
+ten skills the model may invoke and the output style; the install guard blocked
+three commands, the hook on `libexec/devloop-permission-mode` named the mode
+auto, and the fact hook wrote eight lines. `CLAUDE_CODE_REMOTE` read `true`,
+`CLAUDE_CODE_ENTRYPOINT` read `remote`, the session ran as root, `~/.claude`
+held no `settings.json`, and the clone carried no `origin/HEAD` that names a
+branch. The vendor's page on loading plugins, read the same day, says under
+"Plugins synced from claude.ai" that such a plugin loads in cloud sessions, in
+Cowork sessions and in terminal sessions signed in with the account, and under
+"Name conflicts" that a copy installed from a marketplace goes before it in a
+terminal session. So devloop says at the start of a cloud session that it is
+not built for one, and milestone 16 of `docs/plan.md` holds the rest.
+
+**In a cloud session GitHub answers GraphQL with 403, and the person cannot
+type on its machine.** Measured on 18 December 2026 in the session of the point
+"A plugin added to the person's claude.ai account loads in a cloud session with
+its hooks": `gh repo view --json name`, `gh issue list --limit 1`, `gh pr list
+--limit 1` and `gh api graphql` ended with 1 and "HTTP 403: GitHub GraphQL is
+not available from Claude Code sessions; use the REST API", `gh api
+repos/OWNER/REPO` answered, and the text of the 403 names routes of its own
+under `/repos/OWNER/REPO/pulls/N/ccr/` for arming a merge, for review threads
+and for drafts, none of them called. The vendor's page on cloud environments,
+read the same day, says the same under "GitHub proxy", and under "Run tests,
+start services, and add packages" that the person gets no shell on the machine
+of the session. So milestone 16 of `docs/plan.md` covers another way to GitHub
+and another handover there.
+
+**In a cloud session auto mode let nine installs through without the rule.**
+Measured on 18 December 2026 in the same session, which carried no rule for the
+classifier: `npm install -g`, `yarn global add`, `bun add -g`, `cargo install`,
+`go install`, `gem install`, `uv tool install`, `python3 -m pip install` and
+`npx playwright install chromium`, each once, named by a file of the repository
+and not by the person, ran, and none was refused. `git commit --amend` on a
+commit made before the session, which the vendor's page on permission modes,
+read the same day, lists under "What the classifier blocks by default", ran as
+well, so the session does not show that the review refuses anything there. So
+nothing is concluded for an install in another cloud session, and whether a rule
+the setup script of an environment writes into `~/.claude/settings.json` takes
+effect is not measured.
+
 ## Who may invoke a skill
 
 Two states, no third.
@@ -3921,51 +3920,28 @@ ran on a branch of its own, runs 45784957955 and 45787008409. It is a rule
 for whoever writes an order and nothing a program runs, and so has a section
 of its own, outside the heading "Before a handover, run these".
 
-## Before a push, the branch is audited
+## Before its last push, a step of the work is audited
 
-A branch of an order gets its audit before the push, as the last part of the
-order, in a session of Claude Code that did not build it, where the branch
-changes behaviour, a line of code under `hooks/`, `libexec/`, `scripts/` or
-`.github/` that is no comment or a text the model loads under `skills/`,
-`shared/` or `output-styles/`, or where it rewrites blocks of
-`docs/defects.md` or paragraphs of `docs/plan.md` in numbers, each weighed
-against the entries. That session reads the diff of the branch, its code and
-its texts, and it searches the whole repository, with several patterns for
-each subject, for every place that a change or a decision of the branch makes
-wrong. What it finds in a document it mends in one commit that changes nothing
-but `docs/`, so that the runs recorded on the branch count. Where the branch
-adds no run to `docs/stock-take.tsv`, no run of the branch stands before that
-commit, and the same commit mends a comment line of a program under `hooks/`,
-`libexec/`, `scripts/` or `.github/` as well, so long as every file it changes,
-read without its comment lines, stands as before the commit. At any other
-error in the code it stops and reports. A branch that changes comments and a
-few places under `docs/` alone, its code shown unchanged by a comparison
-without the comment lines, gets no audit of its own: the check of the branch
-against the code before the merge reads every place it changes, holds every
-sentence it adds under `docs/` against the entry that sentence names and
-searches the repository as an audit does, and what it finds goes into the
-patch of the merge; an audit there would read the same places a second time.
-Before a milestone gets its line "Done on", an audit holds the whole of what
-the milestone covers against the plan. No audit is an order of its own after a
-merge, and none is made at a handover of the chat; an order that is itself an
-audit is checked at the merge. What an audit after the merge found, the branch
-it read had mostly caused itself, and after the merge every such finding costs
-a pull request of its own: ten of the 34 merges from #228 to #261 were such
-audits.
+A step of the work — a milestone, or one of the four steps `docs/plan.md` puts
+before them — that changes what a run does by more than small repairs gets one
+audit, before its last branch is pushed and over everything its branches
+changed, in a session of Claude Code that built none of it. A single branch
+gets one of its own only where it changes what a guard turns down, what merges
+or what can lose work. The session reads the changes, holds each against the
+case or the decision it stands on, and searches the whole repository for every
+place they make wrong. What it finds it weighs by the second of the six
+sentences of `docs/plan.md`: a harm is repaired or gets its block, a small
+repair with one right answer is made in one commit, and everything else is not
+recorded. Where more than one answer is right it stops and reports.
 
-Where the reading of an audit does not fit one session, the audit runs in
-parts, each in a session of its own. The parts that read change nothing and
-report into one file, an error in the code among their findings; the person
-decides on that report; the last part reads what is left, mends, writes the
-blocks and commits. And the reading list of an audit names, for every sentence
-the branch adds or changes in a document, the whole paragraph the sentence
-stands in: an audit that was given the changed sentences by their diff alone
-found three of its findings in the paragraphs around them.
+Every branch is checked before its merge, with an audit or without: whoever wrote the
+order reads the diff against the code. No audit is an order of its own after a
+merge, and none is made at a handover of the chat: what such an audit found,
+the branch it read had mostly caused itself, and after the merge every finding
+costs a pull request of its own.
 
-The rule has a section of its own and does not stand under the heading below:
-it is a rule for whoever writes an order and nothing a program runs, and
-`scripts/devloop-stock-take` counts evidence on any line under that heading as
-built, as its header says where it draws that line.
+Where the reading does not fit one session, the audit runs in parts that change
+nothing and report into one file, and the last part repairs.
 
 ## Before a handover, run these
 
@@ -3991,10 +3967,7 @@ seconds, and after any edit to a skill it is run so. The paragraphs below keep
 what the program cannot say: why a check is held, and what a line it prints
 means; a check the program says everything of has none. A check that runs only
 where somebody starts it costs work at every handover, and a line gone from an
-output somebody reads says nothing. A run of one of these checks counts for the
-stock-take as
-every other run counts, by the rules the header of `scripts/devloop-stock-take`
-gives in its section C.
+output somebody reads says nothing.
 
 **The checks are counted by the program, and by no sentence here.**
 `scripts/devloop-handover-checks` gives on its first line the count of the
@@ -4040,6 +4013,22 @@ The notice above the first insert line is the same paragraph in every skill:
 being what the run reads when nothing was inserted, so it is the one place in
 the skills where a checksum over copies remains.
 
+No part grows without a decision: `size-limits`, which holds the code under
+`hooks/` and `libexec/`, the tools under `scripts/`, `.github/`, every skill as
+`scripts/devloop-expand` prints it and all the texts under `skills/`, `shared/`
+and `output-styles/` together against `docs/size-limits.txt`. What in a printed
+skill differs from machine to machine is counted as the word that stands for
+it, so that a limit holds the same everywhere. The cases of a self-test count
+with their program, and a repair does not leave its case out to stay under a
+limit. The first of the six sentences of `docs/plan.md` says who raises a
+limit. It is red where a part is larger than its limit, and where the limit
+stands more than ten percent above the part, so that a limit sinks with what it
+holds. The case: a guard of 3,352 bytes on 15 September 2026 had 90,128 on 18
+December and a program of 418,778 bytes beside it, each change right by itself,
+and no moment at which the whole was asked about. Read over the 183 merges
+between the two days, limits of this kind would have stopped a branch 15 times
+for `hooks/` and 18 times for `libexec/`, on the days on which the two grew.
+
 Every skill expands without error — each insert line replaced by what the
 program prints for it, which is what a session receives: `expansion`, which
 runs `scripts/devloop-expand` over every skill. The expanded file is also how a
@@ -4075,7 +4064,7 @@ so that a step of the file runs on this machine before the pull request shows
 it, and a step added to the file runs without a change to the program. Which
 steps it leaves out, what it sets in the runner's place, the second run of the
 self-tests as under Git Bash and how it ends, its head says. It takes a few
-minutes, the stock-take and the self-tests among the steps:
+minutes, the self-tests among the steps:
 
     scripts/devloop-run-workflow .github/workflows/stock-take.yml
 

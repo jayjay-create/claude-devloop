@@ -16,11 +16,6 @@ scripts/devloop-titles:20 October 2026
 scripts/devloop-titles:October 2026
 scripts/devloop-titles:2026-10-20
 
-# Two texts that carry the form of a date and are no day of the calendar,
-# in the docstring of calendar_day, which tells the two apart.
-scripts/devloop-stock-take:2026-02-30
-scripts/devloop-stock-take:2026-13-45
-
 # The same three forms, named in the comment before the step "README.md
 # carries no date" and in the one before the step "skills/, shared/ and
 # output-styles/ carry no date", which read them.
