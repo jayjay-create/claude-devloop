@@ -1,7 +1,7 @@
 ---
 name: research
 description: Answer a question from primary sources
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
 shell: bash
 ---
 
@@ -14,9 +14,9 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text language-opening`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
 
 # Answer a question from primary sources
 
@@ -32,12 +32,12 @@ Your job:
    it. Never leave the findings only in your own reply — the session that asked
    is not the session that reads.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text project-language`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
 ## When a command does not answer
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text command-does-not-answer`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ---
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text closing`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

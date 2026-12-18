@@ -5,7 +5,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # Two duties, both on the permission mode of the session, which only a hook's
 # input carries, in the field permission_mode (hooks reference, "Common input
 # fields"): no file and no environment variable carries it. Beside a call of
-# bin/devloop-permission-mode the hook states the mode as additionalContext
+# libexec/devloop-permission-mode the hook states the mode as additionalContext
 # (hooks reference, "Add context for Claude") where the command goes through;
 # that is how a skill reads start condition 4 of the mode with nobody there,
 # and the first duty holds in every directory, since the reader may be called
@@ -24,7 +24,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # mode the session is in, or that the mode could not be read, that the mark is
 # not written another way and that the run with nobody there does not start,
 # and has the run say so to the user in the next message with which it ends
-# its turn with text. The input is read through bin/devloop-command-reader,
+# its turn with text. The input is read through libexec/devloop-command-reader,
 # which decodes the JSON and takes the command apart as the shell runs it;
 # every hook reads it so, and a check in .github/workflows/stock-take.yml
 # holds them to that.
@@ -32,7 +32,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # The second duty's other half: a write of the mark in auto mode goes through
 # only where the repository allows a run with nobody there. That is start
 # conditions 1, 2, 5, 6 and 7 of build-work, read through
-# bin/devloop-start-conditions, called without the range, so that the hook,
+# libexec/devloop-start-conditions, called without the range, so that the hook,
 # build-work and plan-work read them one way: 1, 6 and 7 off the default
 # branch as last fetched, the state the text reads and the mark command's git
 # rev-parse origin/main names, 6 and 7 through the install record's reader,
@@ -44,11 +44,11 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # unattended-mode: under ## Unattended mode in docs/agents/environment.md,
 # which setup-checks step 8 writes, read as shared/mode-set-up.md says to read
 # it - off the main branch as last fetched, never off the working tree,
-# nothing fetched here - through bin/devloop-install-record --unattended, the
+# nothing fetched here - through libexec/devloop-install-record --unattended, the
 # reader of the other two records, so that the three records are read one way
 # and the resolution of the default branch stays in the four files the
 # handover check holds together; the record is no start condition, so it is
-# not a line of bin/devloop-start-conditions, which build-work and plan-work
+# not a line of libexec/devloop-start-conditions, which build-work and plan-work
 # read for the conditions alone. The hook blocks exactly where the text
 # refuses: the record not saying yes - a section, a line or a value missing,
 # main not fetched, the file not on main, or a value that is no yes, which it
@@ -70,7 +70,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # carries on with them; with nobody there it stops with the reason named, as
 # build-work says for a stop with a reason. It is a text to the model, which
 # gets it on stderr at exit 2.
-INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
+INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
 MODE=$(printf '%s\n' "$INPUT" | sed -n 's/^permission_mode: //p' | head -1)
 # The label the status bar shows for each value: the page "Choose a permission
 # mode", "Switch permission modes", the CLI tab, without the characters before
@@ -188,7 +188,7 @@ if [ "$MODE" = auto ]; then
   # read first through the reader of the records, off the main branch as last
   # fetched: a yes passes this reading, anything else is the first line of the
   # block, with the reader's cause, or the value and the ref where it says no.
-  RECORD=$("$HERE/../bin/devloop-install-record" --unattended 2>&1); RRC=$?
+  RECORD=$("$HERE/../libexec/devloop-install-record" --unattended 2>&1); RRC=$?
   if [ "$RRC" -ne 0 ]; then
     CAUSE=$(printf '%s\n' "$RECORD" | sed -n 's/^cause: //p' | head -1)
     FAILS="the record of the answer to whether work may run here with nobody there does not say yes, because ${CAUSE:-the record could not be read, and its reader gave no cause}"
@@ -201,12 +201,12 @@ if [ "$MODE" = auto ]; then
   # Start conditions 1, 2, 5, 6 and 7, read by the one program without the
   # range; every one that does not hold or is not established is collected,
   # so that one block names them all, the record's line first.
-  LINES=$("$HERE/../bin/devloop-start-conditions" 2>&1)
+  LINES=$("$HERE/../libexec/devloop-start-conditions" 2>&1)
   for C in 1 2 5 6 7; do
     LINE=$(printf '%s\n' "$LINES" | grep -m1 "^condition $C ")
     case "$LINE" in
       "condition $C holds") ;;
-      '') FAILS="${FAILS:+$FAILS; }bin/devloop-start-conditions printed no line for condition $C" ;;
+      '') FAILS="${FAILS:+$FAILS; }libexec/devloop-start-conditions printed no line for condition $C" ;;
       *) FAILS="${FAILS:+$FAILS; }$LINE" ;;
     esac
   done

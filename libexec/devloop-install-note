@@ -50,7 +50,7 @@
 #   stands in the file whole already is not written again. Exit 0 and one
 #   line, "written: <the line>" or "stands already: <the line>". Exit 1 and
 #   one line on stderr starting "Not written:", the line in it, where the
-#   tree stands on the default branch - read off bin/devloop-setup-state's
+#   tree stands on the default branch - read off libexec/devloop-setup-state's
 #   ref line, which resolves it as the branch guard does - where nothing of a
 #   run may change, where docs/agents/environment.md is missing in the
 #   working tree, or where the file could not be replaced, the file that
@@ -108,9 +108,9 @@
 # its call with its output seen, one alone with its output sent away and one
 # not alone, and reads the section after each, and feeds the guard, under a
 # record saying no, the call of put a run types with an install command in it,
-# and the install itself out of a copy of hooks/ and bin/ under the temporary
+# and the install itself out of a copy of hooks/ and libexec/ under the temporary
 # directory, for the two programs the guard's message names by their path, and
-# runs bin/devloop-text with the name that message gives it.
+# runs libexec/devloop-text with the name that message gives it.
 set -u
 US=$(printf '\037')
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -328,10 +328,10 @@ stands already: - \`$k\` installed into /opt/x/bin"
   hook PostToolUse "npm install -g --prefix $L epsilon 2>/dev/null" t14
   expect "an install alone, its error output sent away: the redirection named" 0 "installed into $NPMDIR. The output of this install was sent away (2>/dev/null)"
   hook PostToolUse "npm install -g --prefix $L zeta 2>&1 | tail -5; ls $L/bin" t15
-  expect "an install not alone, a pipe behind it and a command after it: no line, the context on not alone and the sentence on the pipe" 0 "[InstallFact] not written: \`npm install -g --prefix $L zeta\` did not stand alone in its call, so the call's exit may not be the install's, and this hook cannot tell whether it went through. Read whether the tool stands in $NPMDIR; where it does, write its line with " "/bin/devloop-install-note put '$NPMDIR' 'npm install -g --prefix $L zeta'. Run the next install alone in its call. The output of this install was cut by \`| tail -5\`, so what the package manager did besides is not known from it: say so in the report.\"}}" '"hookEventName":"PostToolUse"'
+  expect "an install not alone, a pipe behind it and a command after it: no line, the context on not alone and the sentence on the pipe" 0 "[InstallFact] not written: \`npm install -g --prefix $L zeta\` did not stand alone in its call, so the call's exit may not be the install's, and this hook cannot tell whether it went through. Read whether the tool stands in $NPMDIR; where it does, write its line with " "/libexec/devloop-install-note put '$NPMDIR' 'npm install -g --prefix $L zeta'. Run the next install alone in its call. The output of this install was cut by \`| tail -5\`, so what the package manager did besides is not known from it: say so in the report.\"}}" '"hookEventName":"PostToolUse"'
   absent "sent away" "an install not alone, a pipe behind it and a command after it: no line, the context on not alone and the sentence on the pipe"
   hook PostToolUse "cd $P && npm install -g --prefix $L eta" t16
-  expect "an install with a command before it: not alone, since the reader does not tell ; && and || apart, the context on not alone without a sentence on the output" 0 "[InstallFact] not written: \`npm install -g --prefix $L eta\` did not stand alone in its call, so the call's exit may not be the install's" "/bin/devloop-install-note put '$NPMDIR' 'npm install -g --prefix $L eta'. Run the next install alone in its call.\"}}"
+  expect "an install with a command before it: not alone, since the reader does not tell ; && and || apart, the context on not alone without a sentence on the output" 0 "[InstallFact] not written: \`npm install -g --prefix $L eta\` did not stand alone in its call, so the call's exit may not be the install's" "/libexec/devloop-install-note put '$NPMDIR' 'npm install -g --prefix $L eta'. Run the next install alone in its call.\"}}"
   absent "The output of this install" "an install with a command before it: not alone, since the reader does not tell ; && and || apart, the context on not alone without a sentence on the output"
   hook PostToolUse "cd $P && npm install -g --prefix $L lambda >/dev/null 2>&1" t30
   expect "an install not alone, its output sent away and no pipe reading it: the context on not alone and the sentence on the output sent away" 0 "'npm install -g --prefix $L lambda'. Run the next install alone in its call. The output of this install was sent away (>/dev/null 2>&1), so what the package manager did besides is not known from it: say so in the report.\"}}"
@@ -382,7 +382,7 @@ EOF
   S=$(printf '{"session_id":"s9","cwd":"%s","tool_name":"Bash","tool_use_id":"t20","hook_event_name":"PreToolUse","permission_mode":"auto","tool_input":{"command":"brew install gitleaks"}}' "$P")
   out=$(cd "$P" && printf '%s' "$S" | CLAUDE_PROJECT_DIR="$P" bash "$G/hooks/pre-tool-use-install-guard.sh" 2>&1); rc=$?
   expect "the install itself under a record saying no: blocked" 2 "the record says no"
-  for H in "by its path|$G/bin/devloop-install-note put /opt/homebrew/bin 'brew install gitleaks'" "by a path under ~|~/.claude/plugins/cache/x/devloop/0.0.0/bin/devloop-install-note put '~/Library/Caches/ms-playwright' 'npx playwright install webkit'"; do
+  for H in "by its path|$G/libexec/devloop-install-note put /opt/homebrew/bin 'brew install gitleaks'" "by a path under ~|~/.claude/plugins/cache/x/devloop/0.0.0/libexec/devloop-install-note put '~/Library/Caches/ms-playwright' 'npx playwright install webkit'"; do
     S=$(printf '{"session_id":"s9","cwd":"%s","tool_name":"Bash","tool_use_id":"t21","hook_event_name":"PreToolUse","permission_mode":"auto","tool_input":{"command":"%s"}}' "$P" "$(printf '%s' "${H#*|}" | sed 's/\\/\\\\/g; s/"/\\"/g')")
     out=$(cd "$P" && printf '%s' "$S" | CLAUDE_PROJECT_DIR="$P" bash "$G/hooks/pre-tool-use-install-guard.sh" 2>&1); rc=$?
     expect "the call of put ${H%%|*}, an install command in it, under a record saying no: let through, no note" 0
@@ -390,25 +390,25 @@ EOF
   done
   # the guard's message at that block, where it has the run read the result
   # and give the steps for the search path: the two programs by their full
-  # path under the plugin's bin/, a home directory at its opening written as
+  # path under the plugin's libexec/, a home directory at its opening written as
   # ~, the steps as the program prints them and no text of a skill named. The
-  # guard runs out of a copy of hooks/ and bin/ under the temporary
+  # guard runs out of a copy of hooks/ and libexec/ under the temporary
   # directory, so that the path its message carries is known here whatever
   # directory this program stands in
-  mkdir -p "$T/home/plug" "$T/elsewhere" && cp -R "$G/hooks" "$G/bin" "$T/home/plug/" || { echo "FAIL no copy of hooks/ and bin/ under the temporary directory"; exit 1; }
-  B=$(cd "$T/home/plug/bin" && pwd); K=$(cd "$T/home" && pwd); A=$(cd "$T/elsewhere" && pwd)
+  mkdir -p "$T/home/plug" "$T/elsewhere" && cp -R "$G/hooks" "$G/libexec" "$T/home/plug/" || { echo "FAIL no copy of hooks/ and libexec/ under the temporary directory"; exit 1; }
+  B=$(cd "$T/home/plug/libexec" && pwd); K=$(cd "$T/home" && pwd); A=$(cd "$T/elsewhere" && pwd)
   S=$(printf '{"session_id":"s9","cwd":"%s","tool_name":"Bash","tool_use_id":"t22","hook_event_name":"PreToolUse","permission_mode":"auto","tool_input":{"command":"brew install htmlq"}}' "$P")
-  for H in "under the home directory: the path opens with ~|$K|~/plug/bin" "outside the home directory: the path whole|$A|$B" "with HOME empty: the path whole||$B"; do
+  for H in "under the home directory: the path opens with ~|$K|~/plug/libexec" "outside the home directory: the path whole|$A|$B" "with HOME empty: the path whole||$B"; do
     Q=${H#*|}
     out=$(cd "$P" && printf '%s' "$S" | HOME="${Q%%|*}" CLAUDE_PROJECT_DIR="$P" bash "$T/home/plug/hooks/pre-tool-use-install-guard.sh" 2>&1); rc=$?
-    expect "the guard's message under a record saying no, the plugin ${H%%|*}, for bin/devloop-tool-state and for bin/devloop-text path-steps, whose output is the steps" 2 "then read with ${Q#*|}/devloop-tool-state --installed, the command and the tool, both its lines" "then give them the steps that put the folder there, as ${Q#*|}/devloop-text path-steps prints them, which you run for it"
+    expect "the guard's message under a record saying no, the plugin ${H%%|*}, for libexec/devloop-tool-state and for libexec/devloop-text path-steps, whose output is the steps" 2 "then read with ${Q#*|}/devloop-tool-state --installed, the command and the tool, both its lines" "then give them the steps that put the folder there, as ${Q#*|}/devloop-text path-steps prints them, which you run for it"
     absent "build-work" "the guard's message under a record saying no, the plugin ${H%%|*}: no text of a skill named"
   done
   # the program that message names for the steps, with the name it gives it:
   # the text is there and comes out with the plugin's directory put in
-  out=$("$G/bin/devloop-text" path-steps 2>&1); rc=$?
-  expect "bin/devloop-text path-steps, as the guard's message names it: exit 0, the steps printed, the path of bin/devloop-surface in them" 0 "**The steps that put a folder on the search path go by the surface and the" "/bin/devloop-surface\` prints"
-  absent 'CLAUDE_PLUGIN_ROOT' "bin/devloop-text path-steps, as the guard's message names it: the variable replaced"
+  out=$("$G/libexec/devloop-text" path-steps 2>&1); rc=$?
+  expect "libexec/devloop-text path-steps, as the guard's message names it: exit 0, the steps printed, the path of libexec/devloop-surface in them" 0 "**The steps that put a folder on the search path go by the surface and the" "/libexec/devloop-surface\` prints"
+  absent 'CLAUDE_PLUGIN_ROOT' "libexec/devloop-text path-steps, as the guard's message names it: the variable replaced"
   echo "SELF-TEST PASSED: $n cases"
   exit 0
 }
@@ -425,7 +425,7 @@ if [ "$ACTION" = put ]; then
   LINE="- \`$3\` installed into $(folder "$2")"
   TOP=$(git rev-parse --show-toplevel 2>/dev/null) || TOP=$PWD
   cd "$TOP" 2>/dev/null || { echo "Not written: the working tree $TOP cannot be entered. Put the line there, under \"$HEADING\", as it stands here: $LINE" >&2; exit 1; }
-  # The default branch, read off bin/devloop-setup-state's ref line, which
+  # The default branch, read off libexec/devloop-setup-state's ref line, which
   # resolves it as the branch guard does; on that branch nothing is written,
   # since nothing of a run may change there.
   DEFAULT=$("$HERE/devloop-setup-state" "$TOP" 2>/dev/null | sed -n 's/^ref: origin\///p' | head -1)

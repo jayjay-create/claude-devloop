@@ -3,7 +3,7 @@
 entered in the user's settings file.
 
 The rule stands in English, word for word, in the wording docs/rationale.md
-holds under "## `bin/devloop-auto-mode-rule`", as one entry of the list
+holds under "## `libexec/devloop-auto-mode-rule`", as one entry of the list
 autoMode.allow in the settings file of the user: ~/.claude/settings.json, or
 settings.json under CLAUDE_CONFIG_DIR where that is set - the settings page
 of Claude Code, "Configuration directories": "To keep the home-directory
@@ -30,19 +30,19 @@ missing in another makes it red. The other forms the guard reads as an
 install are no ways of the rule, and auto mode judges them by itself.
 
 Usage
-    bin/devloop-auto-mode-rule read     says whether the rule stands; writes
+    libexec/devloop-auto-mode-rule read     says whether the rule stands; writes
                                         nothing. Exit 0 where it stands, 1 where
                                         it does not, 2 where the file cannot be
                                         read for it
-    bin/devloop-auto-mode-rule write    enters the rule, after the person's yes
+    libexec/devloop-auto-mode-rule write    enters the rule, after the person's yes
                                         to the question on it - in setup-checks
                                         step 8, or at a start with --auto after
                                         a refusal of auto mode, which
-                                        bin/devloop-auto-mode-question decides
+                                        libexec/devloop-auto-mode-question decides
                                         - and never without it. Exit 0 where it
                                         stands afterwards, 2 where nothing was
                                         written
-    bin/devloop-auto-mode-rule --self-test
+    libexec/devloop-auto-mode-rule --self-test
                                         every outcome of read and write once,
                                         under a CLAUDE_CONFIG_DIR of its own,
                                         and the ways held equal

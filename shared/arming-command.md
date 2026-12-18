@@ -1,1 +1,1 @@
-    ${CLAUDE_PLUGIN_ROOT}/bin/devloop-arm <number>
+    ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-arm <number>

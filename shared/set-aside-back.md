@@ -1,6 +1,6 @@
 **A change set aside at a fetch is brought back with `git stash pop <entry>`**,
 the entry being the one a `set-aside:` line of
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-setup-state` names for the file, the
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state` names for the file, the
 program run without `--fetch` immediately before the pop, where this follows
 the question at a start as well: an earlier pop or drop renumbers the entries
 under it, so a line read before it can name another entry, the person's own

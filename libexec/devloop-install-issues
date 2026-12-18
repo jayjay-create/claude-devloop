@@ -15,13 +15,13 @@ is free again, which the readiness query of build-work then finds, and a
 check class the issue concerned goes to setup-checks from the next task, as
 build-work says for the issues after a refusal of auto mode. Read is whether
 the tool stands for use - on the search path for a command, as
-bin/devloop-tool-state --build reads it, in the vendor's folder for a
+libexec/devloop-tool-state --build reads it, in the vendor's folder for a
 browser for tests - and not whether the handed-over command installed: the
 person may have installed by another way, and a tool the search path finds
 is one the work can use, "A command handed over is backed, and its result is
 read" in docs/skill-conventions.md. Beside it, where the search path does
 not reach a command's tool, the folder the issue's command installs into is
-read with bin/devloop-tool-state --installed, the command and the tool of
+read with libexec/devloop-tool-state --installed, the command and the tool of
 the issue: go install puts a tool into ~/go/bin, which often stands on no
 search path, and the person then has installed as the issue asked and gets
 told nothing of why the issue stays open. Where that folder line says found,
@@ -43,7 +43,7 @@ Usage
     devloop-install-issues --self-test
 
 DIR is the project directory; without it CLAUDE_PROJECT_DIR, and without
-that the current directory, as bin/devloop-install-record takes it. The
+that the current directory, as libexec/devloop-install-record takes it. The
 skills run it at every start, before the first thing that reads an open
 issue, whichever comes first: the in-flight query of start-work, the
 readiness query of build-work step 2, and the question on the rule for the
@@ -54,7 +54,7 @@ command in the same session after all - typed in Claude Code with ! where
 the handover gave it so, or typed in the terminal the handover named for the
 surface and the system, with their word here that it ran -, build-work step
 3 point 7 and "The task itself", the run reads the result with
-bin/devloop-tool-state --installed and then runs this program, which closes
+libexec/devloop-tool-state --installed and then runs this program, which closes
 the issue as at a start where the search path finds the tool; the one
 difference is the comment, which then says that the closing followed an
 install during a session and names no start, since none happened, and no
@@ -62,7 +62,7 @@ install typed in the session, since the command may have run in a terminal
 outside Claude Code, the usual case in the graphical panel and under
 Windows. The comment is text for the tracker; the one under --after-install
 stands in the wording docs/rationale.md holds under "##
-`bin/devloop-install-issues`"; the comment at a start has no approved
+`libexec/devloop-install-issues`"; the comment at a start has no approved
 wording.
 
 Which issues. The open issues of the project labelled raised-here and
@@ -71,7 +71,7 @@ issue devloop writes for a missing install carries, shared/install-issue.md,
 each at the start of a line of its own:
     install-tool: TOOL
     install-command: COMMAND
-TOOL as bin/devloop-tool-state names it - a command as it is called, yq, or
+TOOL as libexec/devloop-tool-state names it - a command as it is called, yq, or
 a browser for tests as VENDOR:NAME, playwright:webkit - and COMMAND the
 install command as it was handed over, alone, without the change into the
 project's directory. An issue without both lines is no issue of this kind
@@ -80,15 +80,15 @@ several; the value is read without the spaces around it and without a
 carriage return. The kind of each issue: it holds a task where an open
 issue is blocked by it, read with gh api
 repos/{owner}/{repo}/issues/N/dependencies/blocking, the relation the
-readiness query reads from the other side, as bin/devloop-auto-mode-question
+readiness query reads from the other side, as libexec/devloop-auto-mode-question
 reads it; it concerns a check class otherwise. gh is found on PATH through
 shutil.which, as that program finds it, and called in DIR, each call with 60
 seconds, or with what is left of the ninety-five seconds of the whole call
 where that is less, below.
 
 How a command that does not answer is ended. Every command this program runs
-- gh, and bash with bin/devloop-tool-state - runs under bin/devloop-bounded,
-the program beside this one, as bin/devloop-auto-mode-question runs gh and
+- gh, and bash with libexec/devloop-tool-state - runs under libexec/devloop-bounded,
+the program beside this one, as libexec/devloop-auto-mode-question runs gh and
 for the reasons its head gives: a command that has not ended at its limit is
 ended with everything it started, its process group sent SIGTERM and, where
 something of it stands a second later, SIGKILL, the bound back at most two
@@ -96,7 +96,7 @@ seconds after the limit with exit 124 and its line, read here as no answer
 within the seconds of that limit; the output goes to two files and through
 no pipe, and the input is empty, so that the call is back with the bound on
 every system; what the bound does not reach its head says. The limits of a
-command: gh 60 seconds a call. bin/devloop-tool-state bounds its own queries
+command: gh 60 seconds a call. libexec/devloop-tool-state bounds its own queries
 with sixty seconds each and holds ninety-five over its whole call, a query
 that does not answer leaving its line not read there, and this program's
 limit for it lies above what that takes: 72 seconds under --build, which
@@ -111,12 +111,12 @@ program wherever that much of the call is left, and it prints its line not
 read; where less is left, this program's bound may end it first, and the
 answer is not decided with the seconds that were left. Where this program's
 bound fires, the bound of that program, which stands in the group this one's
-bound ends, ends its own command first, bin/devloop-bounded on a bound
+bound ends, ends its own command first, libexec/devloop-bounded on a bound
 inside a bound.
 
 The limit over the whole call. The program holds ninety-five seconds over
-its call, counted from its start, as bin/devloop-arm and
-bin/devloop-start-conditions hold theirs: no command starts once fewer than
+its call, counted from its start, as libexec/devloop-arm and
+libexec/devloop-start-conditions hold theirs: no command starts once fewer than
 ten of them are left, and one that starts has its own limit, or what is left
 where that is less. So the program ends inside the 120 seconds of a Bash
 call, the limit of the call the texts start it in, however many issues it
@@ -124,7 +124,7 @@ reads and however slowly each command answers: the last command is back at
 most two seconds after the ninety-five, the two its bound may take. A
 command that is not started answers as one that did not answer: issues: not
 decided, with the command and the message "no time left within the 95
-seconds of this call", the words of bin/devloop-arm, after the groups read
+seconds of this call", the words of libexec/devloop-arm, after the groups read
 until then; an issue closed before that stays closed, and the next start
 reads the others again. A limit for each command alone does not hold the
 call inside those 120 seconds: the program runs the list and up to four
@@ -132,15 +132,15 @@ commands for every issue, a hundred issues at most.
 
 Each command runs under the bound and under no timeout of subprocess.run:
 such a timeout ends the one process it started, and what the command started
-runs on, under bin/devloop-tool-state its bound with the query, until that
+runs on, under libexec/devloop-tool-state its bound with the query, until that
 bound's own sixty seconds, docs/skill-conventions.md, "Environment
 constraints, measured", the point "At a timeout `subprocess.run` of CPython
-ends the one process it started". And the limit for bin/devloop-tool-state
+ends the one process it started". And the limit for libexec/devloop-tool-state
 lies above that program's own, since with the two at the same number this
 program's fires first and ends with issues: not decided where the tool state
 program would print its line a moment later.
 
-What is read. For each issue, bin/devloop-tool-state --build TOOL, the
+What is read. For each issue, libexec/devloop-tool-state --build TOOL, the
 program beside this one run with bash in DIR, whose first line is the
 tool's: found, not found, or not read. Found: the issue is closed with gh
 issue close N --comment, the comment naming the line:
@@ -158,8 +158,8 @@ Output, one group per issue in the order of the numbers, each line one key:
     issue: N
     kind: task|class
     title: <the title>
-    tool: <the line of bin/devloop-tool-state, or not read, because ...>
-    folder: <the first line of bin/devloop-tool-state --installed COMMAND TOOL, where it says found>
+    tool: <the line of libexec/devloop-tool-state, or not read, because ...>
+    folder: <the first line of libexec/devloop-tool-state --installed COMMAND TOOL, where it says found>
     command: COMMAND
     closed: yes|no
 The folder line stands only where the tool line says not found on the
@@ -182,7 +182,7 @@ closed, which the comment on it says. Exit 2 with one line on stderr on an
 argument it does not know.
 
 It needs python3, bash, git and gh, and nothing else. gh, and bash for the
-call of bin/devloop-tool-state, are looked up on PATH on every system, and
+call of libexec/devloop-tool-state, are looked up on PATH on every system, and
 where PATH holds none, that command is not started and the message is the
 system's for a file that is not there, naming it. On macOS and Linux bash is
 looked up for that call alone, the bound running by its first line,
@@ -190,13 +190,13 @@ looked up for that call alone, the bound running by its first line,
 the same. Under Windows bash runs the bound of every command, and where PATH
 holds none, no command is started and the message names bash, where a start
 with the bare name bash in the command line gives [WinError 2] with the text
-of Windows, naming nothing, as the head of bin/devloop-auto-mode-question
+of Windows, naming nothing, as the head of libexec/devloop-auto-mode-question
 says with the lines of CPython. The self-test runs every outcome against a
 stand-in for gh that answers from scripted files, as the self-test of
-bin/devloop-auto-mode-question does - the stand-in first on the path, a
+libexec/devloop-auto-mode-question does - the stand-in first on the path, a
 launcher of sh on macOS and Linux and of cmd on Windows, the configuration
 of gh pointing at an empty directory, no token in the environment - and
-against the real bin/devloop-tool-state beside this program, with a tool
+against the real libexec/devloop-tool-state beside this program, with a tool
 that stands on the self-test's own path and one that does not, one installed
 by a stand-in for go into a folder the search path does not reach, and a
 browser in a project without its package, which the program cannot read;
@@ -223,7 +223,7 @@ among them. The cases on the limit over the whole call: where
 DEVLOOP_ISSUES_CLOCK names a file, the self-test's loader puts that file in
 the place of the program's clock, the seconds since its start, and the
 stand-in for gh adds to it the seconds a case gives an answer, as the
-stand-in of bin/devloop-arm does, so that the cases wait for nothing; the
+stand-in of libexec/devloop-arm does, so that the cases wait for nothing; the
 loader alone reads that variable, and no setting of the environment moves
 the clock in operation. A call of gh and a call of the tool state program
 are not started with nine of the ninety-five seconds left, and every command
@@ -231,7 +231,7 @@ of an issue is started with ten; and the tool state program, started with a
 few seconds left, the fewest a command starts with set to those few by the
 loader, has those and not its 72: the clock of that case starts at 0 and the
 blocking relation of its issue takes the ninety-five less those few on it,
-as the list does in the case of bin/devloop-auto-mode-question, so that the
+as the list does in the case of libexec/devloop-auto-mode-question, so that the
 two calls of gh before the tool state program start with the ninety-five
 left and have their sixty. And no bash on PATH: under Windows no command
 started and the message naming bash; on macOS and Linux gh called and the
@@ -253,10 +253,10 @@ TOOL_STATE = os.path.join(HERE, "devloop-tool-state")
 BOUNDED = os.path.join(HERE, "devloop-bounded")
 LABELS = ["raised-here", "needs-human"]
 SECONDS = 60
-# the limits for bin/devloop-tool-state, above what that program takes: under --build one query, sixty seconds and the two its bound may take to return, and ten for the program itself; under --installed the ninety-five seconds of that program's whole call, the two and the ten, more than this program's own call ever has left
+# the limits for libexec/devloop-tool-state, above what that program takes: under --build one query, sixty seconds and the two its bound may take to return, and ten for the program itself; under --installed the ninety-five seconds of that program's whole call, the two and the ten, more than this program's own call ever has left
 BUILD_SECONDS = 72
 INSTALLED_SECONDS = 107
-# the limit over the whole call and the fewest seconds of it a command starts with, as bin/devloop-arm holds them
+# the limit over the whole call and the fewest seconds of it a command starts with, as libexec/devloop-arm holds them
 LIMIT = 95
 STEP = 10
 BEGAN = time.monotonic()
@@ -298,7 +298,7 @@ def quoted(word):
 
 
 def under_bound(seconds, words):
-    """The call that runs the words of a command under bin/devloop-bounded
+    """The call that runs the words of a command under libexec/devloop-bounded
     with the seconds: on macOS and Linux the bound by its first line, a
     list; on Windows one command line, bash found on PATH running the bound,
     every word in double quotes and the command's own path with forward
@@ -316,14 +316,14 @@ def run(args, d, env=None, seconds=None):
     """The output of a command, or None with the command shown and the
     message. The first word is found on PATH through shutil.which, as a
     shell finds it; where PATH holds none, nothing is started and the
-    message names it. The command runs under bin/devloop-bounded with the
+    message names it. The command runs under libexec/devloop-bounded with the
     seconds, SECONDS where none are given, or with what is left of the LIMIT
     of the whole call where that is less, its output into two files and its
     input empty: one that does not answer is ended by the bound with
     everything it started, exit 124 and the bound's line on stderr, read
     here as no answer within the seconds it had. Where fewer than STEP
     seconds of LIMIT are left the command is not started and answers as one
-    that did not answer, in the words of bin/devloop-arm; and under
+    that did not answer, in the words of libexec/devloop-arm; and under
     Windows, where PATH holds no bash to run the bound, it is not started
     and the message names bash."""
     shown = " ".join(args)
@@ -373,17 +373,17 @@ def not_decided(command, message):
 
 
 def tool_line(tool, d):
-    """The first line of bin/devloop-tool-state --build TOOL, and whether
+    """The first line of libexec/devloop-tool-state --build TOOL, and whether
     it says found; (line, found, failure) with failure the command and the
     message where the program did not answer."""
     env = dict(os.environ)
     env["CLAUDE_PROJECT_DIR"] = d
     out, shown, err, r = run(["bash", TOOL_STATE, "--build", tool], d, env, BUILD_SECONDS)
-    shown = "bin/devloop-tool-state --build %s" % tool
+    shown = "libexec/devloop-tool-state --build %s" % tool
     if r is None:
         return None, False, (shown, err)
     if r.returncode == 2:
-        return "not read, because bin/devloop-tool-state refused the tool: %s" % one_line(r.stderr.strip() or err or ""), False, None
+        return "not read, because libexec/devloop-tool-state refused the tool: %s" % one_line(r.stderr.strip() or err or ""), False, None
     if r.returncode not in (0, 1):
         return None, False, (shown, err or "ended with %d" % r.returncode)
     first = (r.stdout.split("\n") or [""])[0].strip()
@@ -393,7 +393,7 @@ def tool_line(tool, d):
 
 
 def folder_line(tool, command, d):
-    """The first line of bin/devloop-tool-state --installed COMMAND TOOL,
+    """The first line of libexec/devloop-tool-state --installed COMMAND TOOL,
     the folder the command's installer writes to, read where the search
     path does not reach the tool: (line, failure), the line only where it
     says found at, None where it says not found or not read or the program
@@ -402,7 +402,7 @@ def folder_line(tool, command, d):
     env = dict(os.environ)
     env["CLAUDE_PROJECT_DIR"] = d
     out, shown, err, rr = run(["bash", TOOL_STATE, "--installed", command, tool], d, env, INSTALLED_SECONDS)
-    shown = "bin/devloop-tool-state --installed '%s' %s" % (command, tool)
+    shown = "libexec/devloop-tool-state --installed '%s' %s" % (command, tool)
     if rr is None:  # the folder read: the program did not answer
         return None, (shown, err)
     if rr.returncode == 2:  # the folder read: the command's installer or the tool refused, nothing to tell
@@ -473,7 +473,7 @@ def read(d, after_install=False):
         if not stands:
             print("closed: no")
             continue
-        # the comment names when devloop closed: at a start, or after an install during a session, --after-install, in the wording docs/rationale.md holds under "## `bin/devloop-install-issues`"
+        # the comment names when devloop closed: at a start, or after an install during a session, --after-install, in the wording docs/rationale.md holds under "## `libexec/devloop-install-issues`"
         comment = ("devloop closed this issue %s, the tool standing on this machine now: %s"
                    % ("after an install during a session" if after_install else "at the start of a session", line))
         out, shown, err, _ = run(["gh", "issue", "close", str(number), "--comment", comment], d)
@@ -487,7 +487,7 @@ def read(d, after_install=False):
 # ------------------------------------------------------------- the self-test
 
 # The stand-in for gh: a Python program behind the launcher the system runs
-# off PATH, as in the self-test of bin/devloop-auto-mode-question. It answers
+# off PATH, as in the self-test of libexec/devloop-auto-mode-question. It answers
 # the issue list, the blocking relation of one issue and the closing of one
 # issue from scripted files under $DEVLOOP_ISSUES_SCRIPT, logs every call,
 # and marks a call no answer was scripted for. Where a file .hang stands
@@ -497,7 +497,7 @@ def read(d, after_install=False):
 # the two files whether either still stands. Where a file .t stands beside
 # the scripted answer it adds the seconds in it to the self-test's clock, the
 # file $DEVLOOP_ISSUES_CLOCK names, before it answers, as the stand-in for gh
-# of bin/devloop-arm does.
+# of libexec/devloop-arm does.
 STAND_IN = r'''import os
 import re
 import sys
@@ -539,7 +539,7 @@ sys.exit(int(open(a + ".rc", encoding="utf-8").read().strip()))
 LAUNCHER_SH = '#!/bin/sh\nexec "%s" "%s" "$@"\n'
 LAUNCHER_CMD = '@"%s" "%%~dp0gh-stand-in.py" %%*\r\n'
 # The opening of a stand-in of sh, for go and for the project's Playwright,
-# which bin/devloop-tool-state calls from bash: where the file named .hang
+# which libexec/devloop-tool-state calls from bash: where the file named .hang
 # stands under $DEVLOOP_ISSUES_SCRIPT it does not answer, starts a second
 # process and stands with it, each writing a mark into a file of its own, six
 # hundred marks at most; without that file the stand-in goes on to its answer.
@@ -602,7 +602,7 @@ def selftest():
         present = os.path.join(T, "home", "bin", "devloop-selftest-present")
         open(present, "w").close()
         os.chmod(present, os.stat(present).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
-        # the stand-in for go, answering go env GOBIN with a folder the search path does not reach, and the tool standing in that folder: an sh script, since bin/devloop-tool-state calls go from bash, on Windows under Git Bash as on the others
+        # the stand-in for go, answering go env GOBIN with a folder the search path does not reach, and the tool standing in that folder: an sh script, since libexec/devloop-tool-state calls go from bash, on Windows under Git Bash as on the others
         go_bin = os.path.join(T, "home", "go", "bin")
         os.makedirs(go_bin)
         infolder = os.path.join(go_bin, "devloop-selftest-infolder")
@@ -835,11 +835,11 @@ def selftest():
         # a tool in no form the program reads
         fresh(); issues((10, "Install", "install-tool: a b\ninstall-command: x\n")); blocking(10)
         expect("a tool in no form the program reads: not read with its message, not closed, 0", go(), 0,
-               "issue: 10", "tool: not read, because bin/devloop-tool-state refused the tool: devloop-tool-state: a TOOL is a bare word as it is called - letters, digits, dot, hyphen, plus and underscore - or VENDOR:NAME for a browser, got 'a b'",
+               "issue: 10", "tool: not read, because libexec/devloop-tool-state refused the tool: devloop-tool-state: a TOOL is a bare word as it is called - letters, digits, dot, hyphen, plus and underscore - or VENDOR:NAME for a browser, got 'a b'",
                "closed: no")
         fresh(); issues((11, "Install", "install-tool: chrome:webkit\ninstall-command: x\n")); blocking(11)
         expect("a browser of a vendor the program refuses: not read with its message, not closed, 0", go(), 0,
-               "issue: 11", "tool: not read, because bin/devloop-tool-state refused the tool: devloop-tool-state: a browser is named VENDOR:NAME with playwright, puppeteer or cypress as the vendor, and cypress:binary for Cypress, got 'chrome:webkit'",
+               "issue: 11", "tool: not read, because libexec/devloop-tool-state refused the tool: devloop-tool-state: a browser is named VENDOR:NAME with playwright, puppeteer or cypress as the vendor, and cypress:binary for Cypress, got 'chrome:webkit'",
                "closed: no")
         # several, in the order of the numbers, one closed and one not
         fresh(); issues((20, "Second", body_absent), (12, "First", body_present)); blocking(12, "open"); blocking(20, "open"); close(12)
@@ -895,7 +895,7 @@ def selftest():
         open(os.path.join(S, "query.hang"), "w").close()
         got, hung = loaded("BUILD_SECONDS=%d" % longer, "")
         expect("the tool state program does not answer within its limit under --build: not decided, the command, no answer within the seconds, the group not printed, 2", got, 2,
-               "issues: not decided", "command: bin/devloop-tool-state --build playwright:webkit",
+               "issues: not decided", "command: libexec/devloop-tool-state --build playwright:webkit",
                "message: no answer within %d seconds" % longer, absent=("issue: 21",))
         standing_still("the tool state program does not answer under --build: its bound, the query and the process the query started ended, none standing once the program has returned",
                        "marks.query", "marks.started")
@@ -905,7 +905,7 @@ def selftest():
         open(os.path.join(S, "query.hang"), "w").close()
         got, hung = loaded("STEP=%d" % longer, "", clock=0)
         expect("the tool state program started with a few of the 95 seconds left has those and not its 72: not decided, the command, no answer within those seconds, the group not printed, 2", got, 2,
-               "issues: not decided", "command: bin/devloop-tool-state --build playwright:webkit",
+               "issues: not decided", "command: libexec/devloop-tool-state --build playwright:webkit",
                "message: no answer within %d seconds" % longer, absent=("issue: 21",))
         standing_still("the tool state program started with a few of the 95 seconds left: its bound, the query and the process the query started ended, none standing once the program has returned",
                        "marks.query", "marks.started")
@@ -921,7 +921,7 @@ def selftest():
         got, hung = loaded("INSTALLED_SECONDS=%d" % longer, "")
         expect("the tool state program does not answer within its limit under --installed: not decided, the command, no answer within the seconds, the group not printed, 2", got, 2,
                "issues: not decided",
-               "command: bin/devloop-tool-state --installed 'go install example.invalid/x/cmd/devloop-selftest-infolder@latest' devloop-selftest-infolder",
+               "command: libexec/devloop-tool-state --installed 'go install example.invalid/x/cmd/devloop-selftest-infolder@latest' devloop-selftest-infolder",
                "message: no answer within %d seconds" % longer, absent=("issue: 22",))
         standing_still("the tool state program does not answer under --installed: its bound, go and the process go started ended, none standing once the program has returned",
                        "marks.go", "marks.started")
@@ -948,7 +948,7 @@ def selftest():
         takes("issues", 50); takes("blocking.15", 36)
         got, _ = loaded("SECONDS=60", "", clock=0)
         expect("the list after 50 seconds and the blocking relation after 36 more, nine of the 95 left: the tool state program not started, not decided with no time left, the group not printed, 2", got, 2,
-               "issues: not decided", "command: bin/devloop-tool-state --build devloop-selftest-present",
+               "issues: not decided", "command: libexec/devloop-tool-state --build devloop-selftest-present",
                "message: no time left within the 95 seconds of this call", absent=("issue: 15",))
         called("nine of the 95 seconds left: the tool state program not started, nothing closed",
                listed, "api repos/{owner}/{repo}/issues/15/dependencies/blocking")
@@ -968,7 +968,7 @@ def selftest():
             called("no bash on PATH under Windows: nothing started")
         else:
             expect("no bash on PATH on macOS and Linux: not decided, the tool state program and the system's message naming bash, the group not printed, 2", got, 2,
-                   "issues: not decided", "command: bin/devloop-tool-state --build devloop-selftest-present", no_bash, absent=("issue: 7",))
+                   "issues: not decided", "command: libexec/devloop-tool-state --build devloop-selftest-present", no_bash, absent=("issue: 7",))
             called("no bash on PATH on macOS and Linux: the listing and the blocking relation called, the tool state program not started",
                    listed, "api repos/{owner}/{repo}/issues/7/dependencies/blocking")
     finally:

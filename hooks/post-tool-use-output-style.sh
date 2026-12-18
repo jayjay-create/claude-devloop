@@ -14,7 +14,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # no style applies: docs/skill-conventions.md, "Environment constraints,
 # measured", the point "The transcript names the output style in effect". The
 # last attachment is the session's. The input is read through
-# bin/devloop-command-reader, which decodes the JSON; every hook reads it so,
+# libexec/devloop-command-reader, which decodes the JSON; every hook reads it so,
 # and a check in .github/workflows/stock-take.yml holds them to that.
 # PostToolUse runs once a tool has run, so this blocks nothing: it hands the
 # run the facts as context, and the run says them to the person in their
@@ -25,7 +25,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # the first call of a session can fail: the event is read off the input and
 # answered under its own name. In a subagent nothing is read: subagents run
 # their own system prompt and no output style.
-INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
+INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
 EVENT=$(printf '%s\n' "$INPUT" | sed -n 's/^event: //p' | head -1)
 case "$EVENT" in PostToolUse|PostToolUseFailure) ;; *) exit 0 ;; esac
 printf '%s\n' "$INPUT" | grep -q '^agent_id: ' && exit 0

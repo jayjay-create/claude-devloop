@@ -22,9 +22,9 @@ record on the main branch is the state itself and not an account of it:
 nothing on the platform says what the user allowed. The guard on the mark,
 `hooks/pre-tool-use-mark-guard.sh`, reads all five and start condition 1
 when the mark is written: the record of the mode through
-`bin/devloop-install-record --unattended`, the install guard's reader, off
+`libexec/devloop-install-record --unattended`, the install guard's reader, off
 the main branch as last fetched, and the four conditions through
-`bin/devloop-start-conditions` without a range, the program the skills read
+`libexec/devloop-start-conditions` without a range, the program the skills read
 the start conditions with, which reads the two other records through the
 same reader, the second with `--dependency`; it blocks the write where the
 record of the mode does not say yes — a section, a line or a value missing
@@ -36,4 +36,4 @@ is none of the five and no start condition: without it the run starts, and auto
 mode can then refuse an install, which the run treats as the refusal it is;
 where the install went by one of the ways the rule names, the refusal leaves an
 issue, and the question on the rule meets the person at their next start with
-`--auto`, `bin/devloop-auto-mode-question` deciding it off that issue.
+`--auto`, `libexec/devloop-auto-mode-question` deciding it off that issue.

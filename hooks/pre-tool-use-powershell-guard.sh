@@ -22,11 +22,11 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 [ -d "$PROJECT_DIR/docs/agents" ] || exit 0
 
-# The input is read through bin/devloop-command-reader, as every hook reads
+# The input is read through libexec/devloop-command-reader, as every hook reads
 # it, and nothing of it is used: the reader decodes the JSON, and a JSON it
 # cannot read ends the hook with 1, which blocks the call under onFailure
 # block, as it does in every guard.
-INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
+INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
 
 printf '%s\n' "Turned down by devloop: in this project every shell command goes through the Bash tool, where devloop's guards read it, and none through the PowerShell tool. Run the same command, unchanged, with the Bash tool. This is no block: running it there is the whole answer, and nothing about this refusal is said, reported or filed." >&2
 exit 2

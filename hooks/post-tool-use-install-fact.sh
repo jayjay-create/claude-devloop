@@ -10,7 +10,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # redirections of the call, and the folder it installed into, no date - and a
 # line that stands there already is not written a second time. The guard reads
 # the command and where it lands at PreToolUse and leaves the facts through
-# bin/devloop-install-note, keyed by the session and the tool call; this hook
+# libexec/devloop-install-note, keyed by the session and the tool call; this hook
 # reads no command and resolves no place itself, so that there is one reading,
 # the guard's, and it writes the line through that program too, which holds
 # where the line goes and how it reads, and which the run calls for an install
@@ -34,7 +34,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # and names what cut its output, the pipe the guard noted, or sent it away,
 # the redirection; and where the line of an install alone stood already and
 # its output was sent away, the context says that alone, as it does behind a
-# refusal. The input is read through bin/devloop-command-reader, which decodes
+# refusal. The input is read through libexec/devloop-command-reader, which decodes
 # the JSON; every hook reads it so, and a check in
 # .github/workflows/stock-take.yml holds them to that. Where the line cannot
 # be written - the tree on the default branch, which the branch guard holds
@@ -47,14 +47,14 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # program said behind words of its own, "the install went through, and", so
 # that the two read as one sentence. Where it wrote, it hands the run the line
 # as context.
-INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
+INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
 EVENT=$(printf '%s\n' "$INPUT" | sed -n 's/^event: //p' | head -1)
 TOOL=$(printf '%s\n' "$INPUT" | sed -n 's/^tool: //p' | head -1)
 [ "$TOOL" = "Bash" ] || exit 0
 SID=$(printf '%s\n' "$INPUT" | sed -n 's/^session_id: //p' | head -1)
 TUID=$(printf '%s\n' "$INPUT" | sed -n 's/^tool_use_id: //p' | head -1)
 [ -n "$SID" ] && [ -n "$TUID" ] || exit 0
-NOTE="$HERE/../bin/devloop-install-note"
+NOTE="$HERE/../libexec/devloop-install-note"
 case "$EVENT" in
   PostToolUse|PostToolUseFailure) ;;
   *) "$NOTE" drop "$SID" "$TUID"; exit 0 ;;
@@ -73,7 +73,7 @@ US=$(printf '\037')
 NL=$'\n'
 # The program as the run types it to write a line, a home directory written
 # as ~, each argument in single quotes.
-CALL="$(cd "$HERE/../bin" && pwd)/devloop-install-note"
+CALL="$(cd "$HERE/../libexec" && pwd)/devloop-install-note"
 if [ -n "${HOME:-}" ] && [ "$HOME" != "/" ]; then
   case "$CALL" in "$HOME"/*) CALL="~${CALL#"$HOME"}" ;; esac
 fi

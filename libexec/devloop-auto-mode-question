@@ -38,13 +38,13 @@ Usage
         records a refusal, from the install guard at PermissionDenied and
         from nowhere else: WAY the way of the rule the command took, ID the
         tool call's id, the command on stdin as the JSON string literal
-        bin/devloop-command-reader prints on its command: line, one line.
+        libexec/devloop-command-reader prints on its command: line, one line.
         Exit 0 where the line stands afterwards, 2 where it could not be
         written, with the reason.
     devloop-auto-mode-question --self-test
 
 DIR is the project directory; without it CLAUDE_PROJECT_DIR, and without that
-the current directory, as bin/devloop-install-record takes it.
+the current directory, as libexec/devloop-install-record takes it.
 
 Where the record stands. One file, devloop-auto-mode-denials, in the git
 directory the project's worktrees share - git rev-parse --git-common-dir,
@@ -57,7 +57,7 @@ tabs. The path and the form of the line live here, and they have one other
 reader: the job hooks on every system in .github/workflows/stock-take.yml
 reads the record of its throwaway project and holds the line to its form.
 
-What decides the question. First the rule, bin/devloop-auto-mode-rule read
+What decides the question. First the rule, libexec/devloop-auto-mode-rule read
 beside this program, run with the interpreter running this one: exit 0, the
 rule stands, ends it with 1, and gh is not called. Then the record: no git
 directory, no file or no line ends it with 1, and gh is not called. Then the
@@ -78,13 +78,13 @@ with 60 seconds, or with what is left of the ninety-five seconds of the
 whole call where that is less, below.
 The title and the body of an issue are read with CRLF as with LF: every
 carriage return in them is read as a line feed before a command is looked for,
-as bin/devloop-install-issues reads a body, so that a command recorded over
+as libexec/devloop-install-issues reads a body, so that a command recorded over
 several lines, which carries line feeds alone, is found in an issue whose text
 carries CRLF.
 
 The limit over the whole call. The program holds ninety-five seconds over its
-call, counted from its start, as bin/devloop-arm and
-bin/devloop-start-conditions hold theirs: a call of gh has its sixty seconds,
+call, counted from its start, as libexec/devloop-arm and
+libexec/devloop-start-conditions hold theirs: a call of gh has its sixty seconds,
 or what is left of the ninety-five where that is less, and none starts once
 fewer than ten of them are left. So the program ends inside the 120 seconds of
 a Bash call, the limit of the call the texts start it in, however many issues
@@ -92,7 +92,7 @@ carry a recorded command and however slowly gh answers for each: the last call
 is back at most two seconds after the ninety-five, the two its bound may take.
 A call that is not started answers as one that did not answer: not decided,
 with the command and the message "no time left within the 95 seconds of this
-call", the words of bin/devloop-arm; one that had less than sixty seconds and
+call", the words of libexec/devloop-arm; one that had less than sixty seconds and
 did not answer within them says "no answer within N seconds" with the seconds
 it had. What the rule program and git take, both asked before gh and neither
 over a network, counts on the same clock and stands under no bound. Sixty
@@ -100,8 +100,8 @@ seconds a call alone do not hold the program inside those 120 seconds: it asks
 the list and one call for every issue found, a hundred and one at most.
 
 How a gh that does not answer is ended. Each call of gh runs under
-bin/devloop-bounded, the program beside this one, as bin/devloop-arm and
-bin/devloop-start-conditions run it, with its sixty seconds, or with what is
+libexec/devloop-bounded, the program beside this one, as libexec/devloop-arm and
+libexec/devloop-start-conditions run it, with its sixty seconds, or with what is
 left of the ninety-five seconds of the whole call where that is less, the
 paragraph above: a gh that has not ended by then is ended with everything it
 started, its process group sent SIGTERM and, where something of it stands a
@@ -132,7 +132,7 @@ as a process gh started holds it.
 
 On exit 0, one line per key, in this order:
     question: yes
-    read: 1|2             the exit of bin/devloop-auto-mode-rule read
+    read: 1|2             the exit of libexec/devloop-auto-mode-rule read
     rule: <its line>
     issue: <number>
     kind: task|class
@@ -165,7 +165,7 @@ holds. Where PATH holds no bash under Windows, no call of gh is started and
 the message is the one for gh, naming bash, where a start with the bare name
 bash in the command line gives that [WinError 2], naming nothing. The
 self-test runs every outcome against a stand-in for gh that answers from
-scripted files, as the self-test of bin/devloop-arm does: the stand-in comes
+scripted files, as the self-test of libexec/devloop-arm does: the stand-in comes
 first on the path, the configuration of gh points at an empty directory, no
 token stands in the environment, and nothing of it reaches GitHub; the
 settings of this machine are not touched, CLAUDE_CONFIG_DIR pointing under the
@@ -193,7 +193,7 @@ no limit of the first.
 The cases on the limit over the whole call: where DEVLOOP_QUESTION_CLOCK names
 a file, the self-test's loader puts that file in the place of the program's
 clock, the seconds since its start, and the stand-in adds to it the seconds a
-case gives an answer, as the stand-in of bin/devloop-arm does, so that the
+case gives an answer, as the stand-in of libexec/devloop-arm does, so that the
 cases wait for nothing; the loader alone reads that variable, and no setting
 of the environment moves the clock in operation. A call is not started with
 nine of the ninety-five seconds left and is started with ten; and a call that
@@ -222,7 +222,7 @@ BOUNDED = os.path.join(HERE, "devloop-bounded")
 FILE = "devloop-auto-mode-denials"
 LABELS = ["raised-here", "needs-human"]
 SECONDS = 60
-# the limit over the whole call and the fewest seconds of it a call of gh starts with, as bin/devloop-arm holds them
+# the limit over the whole call and the fewest seconds of it a call of gh starts with, as libexec/devloop-arm holds them
 LIMIT = 95
 STEP = 10
 BEGAN = time.monotonic()
@@ -328,7 +328,7 @@ def quoted(word):
 
 
 def under_bound(seconds, words):
-    """The call that runs the words of a command under bin/devloop-bounded
+    """The call that runs the words of a command under libexec/devloop-bounded
     with the seconds: on macOS and Linux the bound by its first line, a
     list; on Windows one command line, bash found on PATH running the bound,
     every word in double quotes and the command's own path with forward
@@ -348,13 +348,13 @@ def gh(args, d):
     the extensions of PATHEXT, so that gh.exe and a gh.cmd are found alike,
     where subprocess alone would find gh.exe and nothing else - and where
     PATH holds none, nothing is started and the message names gh. It runs
-    under bin/devloop-bounded with SECONDS, or with what is left of the
+    under libexec/devloop-bounded with SECONDS, or with what is left of the
     LIMIT of the whole call where that is less, its output into two files
     and its input empty: a gh that does not answer is ended by the bound
     with everything it started, exit 124 and the bound's line on stderr,
     read here as no answer within the seconds it had. Where fewer than STEP
     seconds of LIMIT are left it is not started and answers as a call that
-    did not answer, in the words of bin/devloop-arm; and under Windows,
+    did not answer, in the words of libexec/devloop-arm; and under Windows,
     where PATH holds no bash to run the bound, it is not started and the
     message names bash."""
     shown = "gh " + " ".join(args)
@@ -440,7 +440,7 @@ def question(d):
         number = issue.get("number")
         if not isinstance(number, int):
             continue
-        # with CRLF as with LF: a carriage return in the title or the body read as a line feed, as bin/devloop-install-issues reads a body
+        # with CRLF as with LF: a carriage return in the title or the body read as a line feed, as libexec/devloop-install-issues reads a body
         text = ((issue.get("title") or "") + "\n" + (issue.get("body") or "")).replace("\r\n", "\n").replace("\r", "\n")
         for _, way, _, cmd in recorded:
             if cmd in text:
@@ -488,7 +488,7 @@ def question(d):
 # so that the self-test reads off the two files whether either still stands.
 # Where a file .t stands beside the scripted answer it adds the seconds in it
 # to the self-test's clock, the file $DEVLOOP_QUESTION_CLOCK names, before it
-# answers, as the stand-in for gh of bin/devloop-arm does.
+# answers, as the stand-in for gh of libexec/devloop-arm does.
 STAND_IN = r'''import os
 import re
 import sys

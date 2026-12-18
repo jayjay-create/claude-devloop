@@ -5,12 +5,12 @@ not go through with nobody there, a check class's tool under a no, `secrets`
 with nobody there, an install auto mode refused — its body carries, each at the
 start of a line of its own and exactly so, beside what the issue says otherwise:
 
-    install-tool: <the tool as `bin/devloop-tool-state` names it: a command as it is called, `yq`, or a browser for tests as `VENDOR:NAME`, `playwright:webkit`>
+    install-tool: <the tool as `libexec/devloop-tool-state` names it: a command as it is called, `yq`, or a browser for tests as `VENDOR:NAME`, `playwright:webkit`>
     install-command: <the install command alone, as it was handed over, without the change into the project's directory before it>
 
-At every start `bin/devloop-install-issues` reads every open issue
+At every start `libexec/devloop-install-issues` reads every open issue
 labelled `raised-here` and `needs-human` that carries both lines, reads
-with `bin/devloop-tool-state --build` whether the tool stands on this
+with `libexec/devloop-tool-state --build` whether the tool stands on this
 machine now — on the search path for a command, in the vendor's folder for
 a browser, whichever way it got there — and closes the issue itself where it
 does, with a comment naming the line it read; a task the issue held is free
@@ -30,7 +30,7 @@ runs from wherever they are and, behind it, what it asks where it asks, in
 doubt what it may ask; the issue names a terminal and never Claude Code with
 `!` in front, whatever the surface this run is on, since an issue is read
 later and perhaps on another surface, and under `windows`, the `system:` of
-the line `${CLAUDE_PLUGIN_ROOT}/bin/devloop-surface` prints, the step has them
+the line `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` prints, the step has them
 open Git Bash, the terminal that comes with Git for Windows, and type the
 command there. The second: that they type `/devloop:start-work` in Claude
 Code. Then that devloop closes this issue itself and takes the task up again,

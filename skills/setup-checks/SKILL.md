@@ -1,7 +1,7 @@
 ---
 name: setup-checks
 description: Build out this project's check suite
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
 shell: bash
 ---
 
@@ -16,9 +16,9 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text language-opening`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
 
 Turn every class in `docs/agents/checks.md` that still says `empty` into either
 `filled` or `skipped`, in one of the two forms a skip has: `skipped (state):`
@@ -67,25 +67,25 @@ mode is not set up in this repository — at the end of the sharpening in
 for step 8 alone: nothing above it runs, and step 9 goes back to the place
 that called. Everything else below applies unchanged.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text project-language`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text body-through-file`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text missing-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
 
 ## When a command does not answer
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text command-does-not-answer`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## When the main branch cannot be fetched or fast-forwarded
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text fetch-three-times`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-three-times`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text set-aside-back`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-back`
 
 ## A guard's block is not a decline
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text guard-block-intro`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text guard-block-intro`
 
 - **The command really is an install this class needs.** The guard did what it
   was built for. With the user there this is the question step 3 puts where
@@ -117,7 +117,7 @@ that called. Everything else below applies unchanged.
   its own, which is why the run writes an issue with the reason and goes on
   with the other tasks; how they install the tool themselves, step by step,
   by "Where the person types a command devloop hands them" above and the line
-  `${CLAUDE_PLUGIN_ROOT}/bin/devloop-surface` prints then, with neither the
+  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` prints then, with neither the
   sentence on „fertig“ nor the request to say here, nobody being there: under
   `terminal` and under `desktop`, where the command asks nothing, here in
   Claude Code, the install command typed with `!` in front, form A, backed as
@@ -145,7 +145,7 @@ that called. Everything else below applies unchanged.
 Neither case is a reason to write the class differently from what it is. What
 tells them apart is what the command would have done, not what the guard matched.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-issue`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-issue`
 
 **The guard on the table is neither of these, and this skill is the one its
 message names.** Two hooks hold the `Status` column to its four forms: one
@@ -157,11 +157,11 @@ in step 1 on a row in no allowed form, and commit again.
 
 ## How to ask
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text how-to-ask`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
 
 ## With nobody there
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mark`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
 This skill is reached with nobody there on one of its four ways only, and the
 mark says so: for a single class, on the branch of a skill that commits — a
@@ -519,7 +519,7 @@ own, and no recommendation, as every question of this step:
 On the first: hand them the command, backed and as it runs from wherever
 they are, once more as a line of its own, last in the message that ends the
 turn, with where they type it by "Where the person types a command devloop
-hands them" above and the line `${CLAUDE_PLUGIN_ROOT}/bin/devloop-surface`
+hands them" above and the line `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface`
 prints before this handover — under `terminal` and under `desktop`, where the
 command asks nothing, in Claude Code with `!` in front, form A, the line given
 with the `!` and the text saying so, and under `terminal`, in a sentence of
@@ -532,7 +532,7 @@ in doubt B, with what it may ask —, and that
 once it has run the run reads that the tool is there and sets the check up;
 wait for the form's signal, the first of the two signs under A, the answered
 output or their word, and their word under B; then
-read with `${CLAUDE_PLUGIN_ROOT}/bin/devloop-tool-state --installed`, the
+read with `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-tool-state --installed`, the
 command as handed over and the tool, both its lines, never `command -v`:
 the first reads the folder the installer writes to, the second whether the
 search path reaches the tool, which is where the chain calls it, `go
@@ -572,13 +572,13 @@ and what was declined, or both tools where the question offered another and
 they chose the check off — not `empty`. With nobody there neither record says
 no: the unattended mode does not start under one.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text path-steps`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text path-steps`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text fetch-and-run`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-and-run`
 
 ## Cut the branch, after the last question and before the first write
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text cut-branch`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text cut-branch`
 
 Not on the single-class route: there the branch is the caller's,
 as the opening says, and this step is skipped — no branch of the name above is
@@ -631,7 +631,7 @@ hook says it did not write, its message says why: where the install did not
 stand alone in its call, so that the call's exit was not its own, the run
 reads whether the tool stands in the folder the message names, and where it
 does, writes the line with the call of
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-note` the message gives; where the
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-note` the message gives; where the
 tree stood on the main branch, the file was missing or it could not be
 replaced, the message carries the line, and the run puts it there as it
 stands, through the same program once the branch stands, the file stands or
@@ -643,7 +643,7 @@ Claude Code with `!` in front or run in a terminal outside it, and in no
 call of this run either way. Its line is this step's to write,
 under the same heading `Installed outside the project` of `environment.md`
 and in the form the hook writes, by the program the hook writes it with:
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-install-note put` with the folder step 3
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-note put` with the folder step 3
 read the tool at and the install command alone, in single quotes, without
 the change into the project's directory the question put before it, for a
 browser download as for a tool; the program writes the line in its form and
@@ -653,11 +653,11 @@ step after a merge, the caller's where this skill was called for one class,
 since step 3 stands before the cut and writes nothing, and the program
 writes nothing on the main branch.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text backed-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text backed-command`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-alone`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-alone`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-not-through`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-not-through`
 
 This is where it matters most: a check class is filled by naming a tool, so
 this is the likeliest place in the whole workflow for a wrong path to be typed,
@@ -671,7 +671,7 @@ for the two fixed targets that belong to a class, `test-one` for unit and
 `fmt-write` for format, which stand as failing placeholders until the class
 that owns them is filled here. A class with no tool gets no target.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text canonical-targets`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text canonical-targets`
 
 Turning a strict tool on a codebase that has never seen it produces hundreds of
 findings at once, and fixing them in one commit makes the change unreviewable.
@@ -702,7 +702,7 @@ red on a tool that is not there.
 
 ## Step 5 — Every target renders a verdict and changes nothing
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text verdict-target`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text verdict-target`
 
 It looks like protection and is none. Before writing `filled`, prove the target
 can fail: break something on purpose, watch it go red, put it back.
@@ -751,7 +751,7 @@ Both target columns hold bare target names — `lint`, not `make lint` and not
 `` `lint` ``. The runner comes from the `runner:` line in the frontmatter. A `-`
 means the class cannot work that way.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text status-forms`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text status-forms`
 
 Spelled exactly, with nothing else in the cell: the two guards on the table
 name a cell in any other form — `Filled`, `filled` in backticks, the
@@ -811,7 +811,7 @@ and a run that came here for a single class from a build has skipped this step
 altogether, by the line at the top of it. Arming is a mutation of its own and
 cannot merge:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text arming-command`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text arming-command`
 
 `gh pr merge --auto` is not a substitute: the tool drops that flag whenever the
 pull request is already mergeable and merges on the spot.
@@ -853,7 +853,7 @@ and force-push, which lands nothing anywhere and is not the merge this step
 may not perform, and call the program again, whose next reading is `BLOCKED`
 with arming accepted.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text empty-read`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text empty-read`
 
 The same distinction holds one step earlier: a required name missing from the
 rollup is an answer and waiting helps, a rollup query that did not answer is not
@@ -895,7 +895,7 @@ naming a case.
 Then the handover, and do not go on to the next step on top of an unmerged
 suite:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text merge-handover`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text merge-handover`
 
 **Once the merge is proven, on either way to it: fetch, fast-forward the
 local main branch and switch to it, and delete `devloop-checks` locally and,
@@ -912,7 +912,7 @@ install guard reads the record and where step 8 cuts; and a later cut under
 this name meets no landed branch, which a squash merge leaves with a commit
 of its own and the cut would otherwise switch back to.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text branch-deletion`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text branch-deletion`
 
 **Step 8 follows now, at a first setup and on the route from the step after
 a merge alike, once no class is `empty`.** The proven merge is what it
@@ -933,7 +933,7 @@ branch as much as with them — all but where GitHub offers no protection for
 this repository, read before the question below, where the statement stands
 in its place.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text mode-set-up`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mode-set-up`
 
 **Read the state before asking; never carry an impression of it.** Whether the
 main branch is gated at all — both queries from step 7, since
@@ -955,7 +955,7 @@ gate binds where a side answered with a gate that binds, whatever the other
 did — a ruleset that binds with the classic query unanswered, the case of an
 account without admin rights — and it does not bind where none binds and
 every query that could show one answered: the reading `build-work` gives
-start condition 2 under "Unattended mode" and `bin/devloop-start-conditions`
+start condition 2 under "Unattended mode" and `libexec/devloop-start-conditions`
 reads, through which the guard on the mark reads it, so that this step never
 finds the mode not set up where the program finds condition 2 holding. Where
 no answer showed a gate that binds and a query that could show one did not
@@ -966,7 +966,7 @@ way. Then the three records, as the paragraph above reads them. Where the
 mode is set up by all five, say that it is and skip the rest of this step —
 unless `build-work` on its direct route or `plan-work` at the end of
 Stage 1 called this step for the question on the rule for the classifier of
-auto mode alone, where `${CLAUDE_PLUGIN_ROOT}/bin/devloop-auto-mode-question`
+auto mode alone, where `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-question`
 ended with 0 there: then put that one question, in its form for a start
 with `--auto` below, and nothing else of this step. The rule is no
 condition of the mode: without it the run starts, and a refusal of auto
@@ -1104,7 +1104,7 @@ mode reads as an exception to its own rules, and it can stand in their
 settings alone: the page "Configure auto mode" of Claude Code says the
 classifier reads no `autoMode` from a project's `.claude/settings.json` or
 `settings.local.json`. Which form the question takes is decided first, by
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-auto-mode-question`, run once, with the
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-question`, run once, with the
 shell: it ends with 1 where the rule stands already, `read: 0` on its
 second line, and then the question is not put, or where no open issue of
 this project carries an install auto mode refused in a run without them,
@@ -1165,7 +1165,7 @@ form:
   stays open; that the command, named, asks — a password —, in doubt what it may
   ask, and is therefore typed in the terminal "Where the person types a
   command devloop hands them" names for the situation the line of
-  `${CLAUDE_PLUGIN_ROOT}/bin/devloop-surface` has before the question, a
+  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` has before the question, a
   second terminal window, not the one Claude Code runs in, under `terminal`
   alone; that `/devloop:start-work` typed here afterwards closes the
   issue and takes the task up again, or sets the check up again, or both; and
@@ -1187,7 +1187,7 @@ rule, that a wall of numbers is illegible where names read at a glance,
 does not meet this question, since the command before the number says what
 it is about, and the issue's title names the problem, the same refused
 install again. On the yes,
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-auto-mode-rule write`
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-rule write`
 enters the rule, as the next paragraph says, and where it ends with 0 the
 run closes every issue the program named, `gh issue close` without a
 comment, since no wording for one is approved. A task an issue held is free
@@ -1208,12 +1208,12 @@ stored on a no, in either form: whoever changed their mind would have to
 know of a file nothing in devloop shows.
 
 It is not put where the rule stands in the file already, word for word under
-`autoMode.allow`: `${CLAUDE_PLUGIN_ROOT}/bin/devloop-auto-mode-rule read`
+`autoMode.allow`: `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-rule read`
 says so with exit 0 and writes nothing, and the program above reads it
 first. Where an earlier wording of the rule stands there instead, the rule
 counts as not standing, the new one allowing more: `read` ends with 1, and
 the question is put as where no rule stands. On the yes,
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-auto-mode-rule write` enters it, and
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-rule write` enters it, and
 nothing else does: the rule word for word as one entry of `autoMode.allow`,
 the list created with `"$defaults"` before the rule where the file or the
 list is missing, the rule appended where a list stands, the rule in the
@@ -1251,7 +1251,7 @@ The question itself is put as it was the first time, alone in its call, with
 the line under its no that belongs to this second asking. The install
 question:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-question`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-question`
 
 The question on the dependency file is the one step 3 describes, field for
 field, with the line above in its question field and one line changed: its
@@ -1309,7 +1309,7 @@ is what point 1 is for:
 `setup-project` does, and only with the user there, which is what holds a
 record that opens a guard:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text install-record`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-record`
 
 **The record of the answer about the mode.** A section of its own in
 `docs/agents/environment.md`, in the shape of the install record — one key
@@ -1344,7 +1344,7 @@ That section and the workflow file below are written with the editing tool,
 by the rule the build carries for every file whose content is text about
 commands:
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text editing-tool`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text editing-tool`
 
 **What this step writes lands through a branch of its own**,
 `devloop-unattended`, the third of the fixed names under "Cut the branch"
@@ -1438,4 +1438,4 @@ are.
 
 ---
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text closing`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

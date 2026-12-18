@@ -1,14 +1,14 @@
 #!/bin/sh
 # Prints shared/<name>.md, the text a skill inserts at load, with every
 # ${CLAUDE_PLUGIN_ROOT} in it replaced by the plugin's directory, the one
-# above this program's bin/. Claude Code substitutes that variable in a
+# above this program's libexec/. Claude Code substitutes that variable in a
 # skill's own text; whether it does so in what an insert line printed is not
 # measured, and a shared text naming a program of the plugin by it has to
 # reach the model as a path either way.
 # See docs/skill-conventions.md, "Text shared between skills".
 #
 # And with every ${DEVLOOP_SURFACE} in it replaced by the line of
-# bin/devloop-surface, the program beside this one, which reads the surface
+# libexec/devloop-surface, the program beside this one, which reads the surface
 # of Claude Code and the system this load runs on. One text carries that
 # word, shared/skill-name.md in its rule on the two forms of a handover, and
 # the program is started for a text that carries it and for no other, so that
@@ -41,9 +41,9 @@ if ! grep -qF '${DEVLOOP_SURFACE}' "$file"; then
   sed "s|\${CLAUDE_PLUGIN_ROOT}|$esc|g" "$file" || exit 2
   exit 0
 fi
-# The line of bin/devloop-surface, taken only in its own form, whole and
+# The line of libexec/devloop-surface, taken only in its own form, whole and
 # alone: what else the program printed would land in the text of a skill.
-line=$("$root/bin/devloop-surface" 2>/dev/null) || line=""
+line=$("$root/libexec/devloop-surface" 2>/dev/null) || line=""
 printf '%s\n' "$line" | LC_ALL=C grep -qxE 'surface: [a-z-]+ \| system: [a-z]+ \| handover: [a-z]+' || line=""
 [ "$(printf '%s\n' "$line" | grep -c '')" -eq 1 ] || line=""
 [ -n "$line" ] || line="surface: unknown | system: unknown | handover: unknown"

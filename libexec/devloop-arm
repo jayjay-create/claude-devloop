@@ -33,10 +33,10 @@
 # follows decides: on CLEAN, HAS_HOOKS, UNSTABLE or a second UNKNOWN the gate
 # and the rollup as above, the rollup asked once more where it did not
 # answer.
-# Every call to gh runs under bin/devloop-bounded with ten seconds, and none
+# Every call to gh runs under libexec/devloop-bounded with ten seconds, and none
 # starts once fewer than ten of the call's ninety-five seconds are left, so
 # that the call stays under the 100 seconds build-work step 6 gives a call
-# under bin/devloop-bounded. The last line says how it ended:
+# under libexec/devloop-bounded. The last line says how it ended:
 #   0 armed: GitHub accepted the arming;
 #   1 refused: GitHub refused it, its message and the state read after it;
 #   3 past its gate: every required check has completed and nothing is
@@ -313,7 +313,7 @@ finish() { echo "$2"; exit "$1"; }
 tick() { if [ -n "${DEVLOOP_ARM_CLOCK:-}" ]; then read -r NOW <"$DEVLOOP_ARM_CLOCK"; else NOW=$SECONDS; fi; }
 pause() { if [ -n "${DEVLOOP_ARM_CLOCK:-}" ]; then tick; echo $((NOW + $1)) >"$DEVLOOP_ARM_CLOCK"; else sleep "$1"; fi; }
 
-# ghb ARGUMENT ...: gh under bin/devloop-bounded; its output in OUT, its
+# ghb ARGUMENT ...: gh under libexec/devloop-bounded; its output in OUT, its
 # stderr in ERR, its exit code in RC. Where the call could run past the
 # program's limit it is not started and answers as a call that did not.
 ghb() {

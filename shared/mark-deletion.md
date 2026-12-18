@@ -9,7 +9,7 @@ to start; where the deletion itself is refused, say that the mark stands. A
 shell command and not the editing tool, since the tree may stand on the main
 branch, where the branch guard blocks the editing tool on purpose. Then, every
 change this run set aside at a fetch comes back, where it set any aside: the
-`set-aside:` lines of `${CLAUDE_PLUGIN_ROOT}/bin/devloop-setup-state`, run
+`set-aside:` lines of `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state`, run
 without `--fetch`, name each with its entry, the session that set it aside and
 the file, and this run's are the ones carrying this session's identifier,
 `DEVLOOP_SESSION_ID`, or `none` where the variable is not set. For each file of

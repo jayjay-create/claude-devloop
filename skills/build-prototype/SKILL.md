@@ -1,7 +1,7 @@
 ---
 name: build-prototype
 description: Build something throwaway to settle a design question
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/bin/devloop-text *)
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
 shell: bash
 ---
 
@@ -16,17 +16,17 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text language-opening`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
 
 A prototype is **throwaway code that answers a question**. The question decides the shape.
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text project-language`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
 ## When a command does not answer
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text command-does-not-answer`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## With nobody there
 
@@ -79,7 +79,7 @@ handing it over — that is three git commands they did not ask to learn.
 Give them **one action**. For a single HTML file, the exact command that opens
 it in a browser, checkout included, as one line, handed over by "Where the
 person types a command devloop hands them" above and the line
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-surface` prints before the handover: under
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` prints before the handover: under
 `terminal` and under `desktop` typed in Claude Code with `!`
 in front — form A, the command asking nothing and ending by itself, under
 `terminal` with the sentence on „fertig“ —, and under `panel`, `windows` and
@@ -105,4 +105,4 @@ different options beat three that converge.
 
 ---
 
-!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text closing`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

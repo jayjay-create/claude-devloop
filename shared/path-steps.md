@@ -1,6 +1,6 @@
 **The steps that put a folder on the search path go by the surface and the
 system**, the fields `surface:` and `system:` of the line
-`${CLAUDE_PLUGIN_ROOT}/bin/devloop-surface` prints, the program run once more
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` prints, the program run once more
 before the steps are said; `handover:` decides nothing here. `surface:` reads
 `terminal`, Claude Code in a terminal that is not VS Code's; `terminal-vscode`,
 Claude Code in the terminal of VS Code; `panel-vscode`, the graphical panel of

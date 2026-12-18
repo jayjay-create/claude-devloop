@@ -43,8 +43,8 @@ GitHub once per entry of the matrix; here it runs once, on this system, and
 the output says so.
 
 The second run. The step whose name opens with
-"every self-test under bin/", in .github/workflows/stock-take.yml the step
-of the job hooks on every system that runs the self-tests under bin/ and
+"every self-test under libexec/", in .github/workflows/stock-take.yml the step
+of the job hooks on every system that runs the self-tests under libexec/ and
 the hooks, runs twice here: once as every step, and right after that once
 more with RUNNER_OS reading Windows and behind a stand-in for uname first on
 the step's PATH, a file in this program's throwaway directory that answers
@@ -66,22 +66,22 @@ the steps of the file that ran. One line before it says what the run is and
 what it does not reach. The stand-in answers uname and nothing else: OSTYPE,
 the forms of pwd and HOME, os.name in the programs written in Python and the
 tools of Git Bash stay those of this system, and what hangs on them stays
-with the job under windows-latest. OSTYPE is not set: bin/devloop-bounded
+with the job under windows-latest. OSTYPE is not set: libexec/devloop-bounded
 takes its look at /proc off OSTYPE, and with msys there under Linux its look
 is kill with the signal 0 alone, so that its case
 "does not end, all of it ended on the SIGTERM" would be red by construction
 wherever nobody reaps an orphaned process, the watchdog waiting a second out
 there, and for no fault of the program; and OSTYPE would bring no branch of a
 program to run, since the one program that takes Windows off OSTYPE,
-bin/devloop-command-reader, names its system in its self-test through
+libexec/devloop-command-reader, names its system in its self-test through
 DEVLOOP_READER_OS, and of the self-tests it would bring one case alone into
-its form for Windows, the last of bin/devloop-surface, which is left out
+its form for Windows, the last of libexec/devloop-surface, which is left out
 below. A case of a
 self-test that holds the answer of uname against a second source of the
 system would be red behind the stand-in by construction and not for a fault;
 so the second run sets DEVLOOP_UNAME_STAND_IN, to what the stand-in answers,
 and such a case reads the variable and is left out with a line that says so,
-today the last case of the self-test of bin/devloop-surface, which holds
+today the last case of the self-test of libexec/devloop-surface, which holds
 uname against bash's OSTYPE. On GitHub nothing sets the variable, and the
 step runs every case there. Under Windows itself the second run is
 left out, said and counted as not run by design: the first run is the run
@@ -199,7 +199,7 @@ block of milestone 12 in docs/defects.md on the numbers kept between two
 listings. That reaches what
 the step's shell started and waits for, what has lost its parent, what
 stands in a process group of its own, as the command and the watchdog of
-bin/devloop-bounded do under the hooks step, and what was started in a
+libexec/devloop-bounded do under the hooks step, and what was started in a
 session of its own, as this program starts a step one level down in its own
 self-test. It does not reach a process that left the step's session and its
 parent on purpose, a daemon, at the timeout or at the job's end: no listing
@@ -229,7 +229,7 @@ at the timeout, as it does where something still holds the step's output
 five seconds after that, and a line of its own says so at the job's end.
 A step in a session of its own is reached by no signal sent to this
 program's process group, Ctrl-C at a terminal and the SIGTERM of
-bin/devloop-bounded among them, so that this program takes SIGINT, SIGTERM
+libexec/devloop-bounded among them, so that this program takes SIGINT, SIGTERM
 and SIGHUP in hand: ended by one of them, it ends the step that runs the
 same way and what the steps of the job before it left behind, ignores the
 three from the first of them on, so
@@ -245,7 +245,7 @@ Under Windows none of this is built: a step runs under no holder,
 at the timeout its one process is ended and nothing it started, the program
 then waits for the step's output to close, a step that has ended is counted
 once its output has closed, and nothing a step left behind is looked for;
-that is left on purpose, since no skill, hook or program under bin/ starts
+that is left on purpose, since no skill, hook or program under libexec/ starts
 this program, it runs under Windows by hand alone, and holding a step with
 everything it starts would take a job object of Windows that only a machine
 under Windows could measure.
@@ -310,7 +310,7 @@ does for Windows off uname -s runs on the machine before the push,
 in the plan a record of its own behind its step and under Windows left out,
 and then run, in the file the program takes by default under the throwaway
 root, a step that asks uname and runs the self-test of
-bin/devloop-surface: the line before the second run, its own line, the count
+libexec/devloop-surface: the line before the second run, its own line, the count
 of the last line, RUNNER_OS reading Windows there and uname -s answered by
 the stand-in, every other call of uname and OSTYPE as in the first run,
 DEVLOOP_UNAME_STAND_IN set there to what the stand-in answers and unset in
@@ -327,7 +327,7 @@ without DEVLOOP_UNAME_STAND_IN in its environment, as every step that runs
 it starts it: the program hands the variable on to its first run as it
 hands on every variable, so that the self-test, started with it, reports
 two cases red, the one on the variable of the second run and the one on the
-last case of the self-test of bin/devloop-surface, which the first run then
+last case of the self-test of libexec/devloop-surface, which the first run then
 leaves out as well. Nothing of it reaches GitHub.
 """
 
@@ -347,7 +347,7 @@ OUTPUT_SECONDS = 5
 EXCLUDED = ("what the checkout holds", "what the container needs, under Alpine alone")
 DEFAULT_WORKFLOW = ".github/workflows/stock-take.yml"
 # the second run, "The second run" in the head: the opening of the name of the step that runs once more, the words its second record carries behind the step's name, what the stand-in answers uname -s with, as Git Bash answers on windows-latest, docs/skill-conventions.md, "Environment constraints, measured", the point "On windows-latest the bash of Git for Windows answers", and the system on which the second run is left out, the first run being that run there
-SECOND_RUN = "every self-test under bin/"
+SECOND_RUN = "every self-test under libexec/"
 SECOND_NAME = ", a second time, as under Git Bash"
 UNAME_ANSWER = "MINGW64_NT-10.0-26100"
 SECOND_NOT_ON = "Windows"
@@ -1393,8 +1393,8 @@ def selftest():
                  "pgrep is not on PATH or did not answer" if left is None else "exit %s; still found: %s; %s" % (p.returncode, left, p.stdout))
         else:
             print("left out under Windows: that this program, ended by a signal while a step runs, ends the step and what the steps before it left behind, and that a step past the timeout which runs this program one level down is ended with the step of that one, since it starts a step in no session of its own there and takes no signal in hand")
-            print("left out under Windows: that a step which ends in time counts with its own exit code after five seconds at most where a process it left holds its output, that what the steps of a job left behind is ended at the job's end, what is said where ps does not answer then, a shell that cannot be started and a step that ends its holder, since this program runs a step there with no holder and looks for nothing a step left behind; left so on purpose: no skill, no hook, no program under bin/ and no README.md starts this program, it is a check before a handover that runs under Windows by hand alone, and building this there takes a job object of Windows over ctypes that a run under Windows alone can measure")
-        # the second run: the step whose name opens with SECOND_RUN run once more behind a stand-in for uname, so that what a program does for Windows off uname -s runs on the machine before the push. First in the plan, where the system is a word handed in, Windows among them; then run, in the file the program takes by default under its root, here the throwaway directory, its block asking uname and running the self-test of bin/devloop-surface, whose last case holds the answer of uname against bash's OSTYPE
+            print("left out under Windows: that a step which ends in time counts with its own exit code after five seconds at most where a process it left holds its output, that what the steps of a job left behind is ended at the job's end, what is said where ps does not answer then, a shell that cannot be started and a step that ends its holder, since this program runs a step there with no holder and looks for nothing a step left behind; left so on purpose: no skill, no hook, no program under libexec/ and no README.md starts this program, it is a check before a handover that runs under Windows by hand alone, and building this there takes a job object of Windows over ctypes that a run under Windows alone can measure")
+        # the second run: the step whose name opens with SECOND_RUN run once more behind a stand-in for uname, so that what a program does for Windows off uname -s runs on the machine before the push. First in the plan, where the system is a word handed in, Windows among them; then run, in the file the program takes by default under its root, here the throwaway directory, its block asking uname and running the self-test of libexec/devloop-surface, whose last case holds the answer of uname against bash's OSTYPE
         named = SECOND_RUN + ", in the self-test"
         second = "jobs:\n  g:\n    runs-on: ubuntu-latest\n    defaults:\n      run:\n        shell: bash\n    steps:\n      - name: %s\n        run: |\n          echo \"os=$RUNNER_OS uname=$(uname -s) machine=$(uname -m) ostype=$OSTYPE\"\n          if [ \"${DEVLOOP_UNAME_STAND_IN+set}\" = set ]; then echo \"stand-in variable: set to <$DEVLOOP_UNAME_STAND_IN>\"; else echo \"stand-in variable: not set\"; fi\n          \"$SELFTEST_SURFACE\" --self-test\n      - name: the step after it\n        run: echo after-it\n" % named
         planned = plan(read_yaml(second), "Linux"), plan(read_yaml(second), "Windows")
@@ -1407,7 +1407,7 @@ def selftest():
             default_wf = os.path.join(repo, DEFAULT_WORKFLOW)
             os.makedirs(os.path.dirname(default_wf))
             open(default_wf, "w").write(second)
-            surface = os.path.join(os.path.dirname(os.path.dirname(me)), "bin", "devloop-surface")
+            surface = os.path.join(os.path.dirname(os.path.dirname(me)), "libexec", "devloop-surface")
             asked = subprocess.run(["uname", "-s"], env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True).stdout.strip()
             p = subprocess.run([sys.executable, me], env=dict(env, SELFTEST_SURFACE=surface), capture_output=True, text=True, timeout=120)
             out = p.stdout
@@ -1423,7 +1423,7 @@ def selftest():
                  "\nstand-in variable: not set\n" in one and "stand-in variable: set to" not in one
                  and said[1][1] == UNAME_ANSWER and ("\nstand-in variable: set to <%s>\n" % said[1][1]) in two and "stand-in variable: not set" not in two, out)
             counts = re.findall(r"^SELF-TEST PASSED: (\d+) cases$", out, re.M)
-            case("a case that holds the answer of uname against a second source of the system is left out in the second run with a line: the last case of the self-test of bin/devloop-surface, which the first run runs",
+            case("a case that holds the answer of uname against a second source of the system is left out in the second run with a line: the last case of the self-test of libexec/devloop-surface, which the first run runs",
                  "ok   no stand-in: the system this self-test runs on, " in one and "left out behind a stand-in for uname" not in one
                  and "left out behind a stand-in for uname: no stand-in: the system this self-test runs on, " in two and "ok   no stand-in: " not in two
                  and len(counts) == 2 and int(counts[0]) == int(counts[1]) + 1, out)

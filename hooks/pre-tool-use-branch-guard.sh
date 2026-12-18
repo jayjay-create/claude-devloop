@@ -20,10 +20,10 @@ fi
 [ -n "$DEFAULT" ] || exit 0
 [ "$BRANCH" = "$DEFAULT" ] || exit 0
 
-# The input is read through bin/devloop-command-reader, which decodes the
+# The input is read through libexec/devloop-command-reader, which decodes the
 # JSON and takes the command apart as the shell runs it; every hook reads it
 # so, and a check in .github/workflows/stock-take.yml holds them to that.
-INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
+INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
 TOOL=$(printf '%s\n' "$INPUT" | sed -n 's/^tool: //p' | head -1)
 
 # The index of git's command among the words W, from the index of git; 1 on

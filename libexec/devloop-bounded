@@ -5,10 +5,10 @@
 # moved to the background and goes on running there, not ended, and nothing
 # here has measured that; a skill that repeats it would then start a second
 # one beside the first. GNU timeout does this and is not on a stock macOS.
-# bin/devloop-setup-state bounds its fetch through this program,
-# bin/devloop-arm, bin/devloop-start-conditions and
-# bin/devloop-auto-mode-question every call of gh, bin/devloop-tool-state
-# every query of a vendor or an installer, and bin/devloop-install-issues
+# libexec/devloop-setup-state bounds its fetch through this program,
+# libexec/devloop-arm, libexec/devloop-start-conditions and
+# libexec/devloop-auto-mode-question every call of gh, libexec/devloop-tool-state
+# every query of a vendor or an installer, and libexec/devloop-install-issues
 # every command it runs. See
 # docs/skill-conventions.md, "Environment constraints, measured", the point
 # "A command that reaches the time limit of its call".
@@ -197,7 +197,7 @@
 # redirections, docs/skill-conventions.md, "Environment constraints,
 # measured", the point "Under job control bash can write a line of its own to
 # the shell's stderr". A caller that reads the first line of a bounded
-# command's stderr as its message, as bin/devloop-tool-state does, would take
+# command's stderr as its message, as libexec/devloop-tool-state does, would take
 # that line for it. So the shell's stderr points to /dev/null while it forks
 # at those two starts, and the command has its caller's stderr back before it
 # starts, the comment at the starts below. What goes with it: a line of bash
@@ -440,7 +440,7 @@ selftest() {
   expect "ignores SIGTERM: ended all the same, the line, exit 124" 124 'no answer within 1 seconds: sh -c trap "" TERM; sleep 7353 & sleep 7355'
   [ "$ms" -le 3000 ] || fail "ignores SIGTERM: back after $ms milliseconds, expected at most 3000, the bound of one second and two more"
   released "ignores SIGTERM: what the command started is ended too"
-  # a fetch over a transport that never answers, built as bin/devloop-setup-state builds it, on every system: exec sleep 7341 #, one process under git, started once, for the fetch itself, under GIT_SSH_VARIANT=simple
+  # a fetch over a transport that never answers, built as libexec/devloop-setup-state builds it, on every system: exec sleep 7341 #, one process under git, started once, for the fetch itself, under GIT_SSH_VARIANT=simple
   git_q init -q "$T/repo" && git_q -C "$T/repo" remote add origin "git@localhost:devloop-bounded-selftest-$$/x.git"
   k=$((k+1)); t0=$SECONDS; out=$(cd "$T/repo" && GIT_SSH_VARIANT=simple GIT_SSH_COMMAND='exec sleep 7341 #' "$self" 1 git fetch -q origin 2>&1 3> >(release)); rc=$?; t1=$((SECONDS - t0))
   expect "a fetch over a transport that never answers: the line, exit 124" 124 "no answer within 1 seconds: git fetch -q origin"

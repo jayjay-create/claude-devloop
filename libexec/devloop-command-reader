@@ -6,7 +6,7 @@
 # heredoc for another program or the second command behind a newline. Every
 # hook under hooks/ that reads its input reads it through this program and
 # through nothing else, with the one line
-#   INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
+#   INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
 # HERE being the hook's own directory resolved before any change of
 # directory; a check in .github/workflows/stock-take.yml holds them to that.
 # See docs/skill-conventions.md, "A hook reads its input through one
@@ -43,7 +43,7 @@
 #   command: <tool_input.command as the JSON carries it>   the string literal
 #                between its quotes, escapes intact, one line, for the record
 #                hooks/pre-tool-use-install-guard.sh leaves at a refusal of
-#                auto mode; bin/devloop-auto-mode-question decodes it, and no
+#                auto mode; libexec/devloop-auto-mode-question decodes it, and no
 #                hook reads a command off this line
 #   parsed: yes          the command was taken apart, and its lines follow
 #   parsed: none         the JSON carries no tool_input.command

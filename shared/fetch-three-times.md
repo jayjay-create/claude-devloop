@@ -7,11 +7,11 @@ through when made again, it gets the line "When a command does not answer" gives
 a refusal the second attempt got past. Only the third failure stops the run, and
 what it says then, git's message among it, is given at each place. The command,
 whose output carries the message of every attempt that failed and whose exit
-code is the last attempt's; each attempt runs under `bin/devloop-bounded`, which
-ends it after thirty seconds, the bound `bin/devloop-setup-state` sets for its
+code is the last attempt's; each attempt runs under `libexec/devloop-bounded`, which
+ends it after thirty seconds, the bound `libexec/devloop-setup-state` sets for its
 own fetch:
 
-    ${CLAUDE_PLUGIN_ROOT}/bin/devloop-bounded 30 git fetch -q origin || { sleep 10; ${CLAUDE_PLUGIN_ROOT}/bin/devloop-bounded 30 git fetch -q origin; } || { sleep 10; ${CLAUDE_PLUGIN_ROOT}/bin/devloop-bounded 30 git fetch -q origin; }
+    ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-bounded 30 git fetch -q origin || { sleep 10; ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-bounded 30 git fetch -q origin; } || { sleep 10; ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-bounded 30 git fetch -q origin; }
 
 A fetch that does not come back is a failed attempt too: the program ends it
 after thirty seconds with one line, `no answer within 30 seconds: git fetch -q
@@ -28,7 +28,7 @@ the repetition one short outage stops a run with nobody there until somebody is
 back. This covers the fetch before a fresh cut, before the base of a task is
 read, after a proven merge, before the mark is written and before a pull request
 behind its base is rebased. It does not cover the reading of the setup state at
-the start of a session or a stage, which `bin/devloop-setup-state --fetch` does
+the start of a session or a stage, which `libexec/devloop-setup-state --fetch` does
 itself: there a fetch that fails is said and the state as last fetched is read,
 as the line under that command says.
 
@@ -50,7 +50,7 @@ it was not reached in three attempts, and that they check their connection and
 say when it stands again. The sign-in refused: that GitHub refused the sign-in,
 and how they sign in anew, step by step: that they open the terminal form B of
 "Where the person types a command devloop hands them" names for the situation
-the line of `${CLAUDE_PLUGIN_ROOT}/bin/devloop-surface` has then, a second
+the line of `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` has then, a second
 terminal window, not the one Claude Code runs in, under `terminal` alone,
 because the sign-in puts questions to
 them, and those go only there; that they type there `gh auth login --web
@@ -80,7 +80,7 @@ any case.
       git stash push -m "devloop ${DEVLOOP_SESSION_ID:-none} set aside <file>" -- <file>
 
   The message is the name by which devloop knows the change again:
-  `${CLAUDE_PLUGIN_ROOT}/bin/devloop-setup-state` lists every entry carrying
+  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state` lists every entry carrying
   it on a `set-aside:` line, with the entry, the session that set it aside
   as the mark names it and the file, and every skill that reads the setup at its
   start asks about one still lying there. Then the switch or the fast-forward,

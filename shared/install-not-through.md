@@ -18,7 +18,7 @@ names, in its spelling — brew install, go install, npm install -g, pnpm add -g
 yarn global add, bun add -g, cargo install, gem install, pipx install, uv tool
 install, pip install, playwright install, cypress install, puppeteer browsers
 install, the guard recording such a refusal at the event PermissionDenied
-through `bin/devloop-auto-mode-question` — the run writes an issue beside the
+through `libexec/devloop-auto-mode-question` — the run writes an issue beside the
 cell, for every class, carrying the command as it ran, the message and what
 stands in the way, and the two lines of `install-tool` and `install-command`,
 labelled `raised-here` and `needs-human` and recorded as a blocker of no task,

@@ -8,10 +8,10 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # hold a prompt's session against it. First, before every early exit below,
 # so that the variable stands in every session, one not set up included; the
 # identifier is kept to letters, digits, dot, hyphen and underscore. The input
-# is read through bin/devloop-command-reader, which decodes the JSON; every
+# is read through libexec/devloop-command-reader, which decodes the JSON; every
 # hook reads it so, and a check in .github/workflows/stock-take.yml holds them
 # to that.
-INPUT=$("$HERE/../bin/devloop-command-reader") || exit 1
+INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
 if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
   SID=$(printf '%s\n' "$INPUT" | sed -n 's/^session_id: //p' | head -1 | tr -cd 'A-Za-z0-9._-')
   printf 'export DEVLOOP_SESSION_ID=%s\n' "$SID" >> "$CLAUDE_ENV_FILE"
@@ -21,7 +21,7 @@ cd "$PROJECT_DIR" 2>/dev/null || exit 0
 git rev-parse --git-dir >/dev/null 2>&1 || exit 0
 
 # How far the setup has got, read through the same program the skills read it
-# with, bin/devloop-setup-state: off the default branch as last fetched and
+# with, libexec/devloop-setup-state: off the default branch as last fetched and
 # never off the working tree, and here without --fetch, so that no network is
 # reached at the start of a session. The branch alone cannot tell a project
 # never set up from a setup written and not landed, so the directory in the
@@ -32,7 +32,7 @@ git rev-parse --git-dir >/dev/null 2>&1 || exit 0
 # cause stands in place of the files, joined behind "not read, because", each
 # cause being one whole clause, and the directory alone decides between the
 # last two.
-STATE=$("$HERE/../bin/devloop-setup-state" "$PROJECT_DIR" 2>&1)
+STATE=$("$HERE/../libexec/devloop-setup-state" "$PROJECT_DIR" 2>&1)
 RC=$?
 SETUP=""
 if [ "$RC" -eq 0 ]; then
@@ -58,7 +58,7 @@ BRANCH=$(git branch --show-current 2>/dev/null)
 DIRTY=$(git status --porcelain 2>/dev/null | wc -l | tr -d ' ')
 echo "[ProjectStatus] branch: $BRANCH | uncommitted changes: $DIRTY | devloop: $SETUP"
 
-# The install record line, formed by bin/devloop-install-record --line, so
+# The install record line, formed by libexec/devloop-install-record --line, so
 # that this hook and hooks/subagent-start-install.sh, which gives it to every
 # subagent at its start, print one line from one source and neither carries a
 # copy. The program reads the record as the install guard reads it, off the
@@ -73,7 +73,7 @@ echo "[ProjectStatus] branch: $BRANCH | uncommitted changes: $DIRTY | devloop: $
 # tools, places, routes, the date and the ref; the none line, with the
 # reader's cause, where the record cannot be read; and under a no the line
 # with places none and routes none.
-"$HERE/../bin/devloop-install-record" --line "$PROJECT_DIR"
+"$HERE/../libexec/devloop-install-record" --line "$PROJECT_DIR"
 
 # The language the setup recorded: the section "## Language" of the same file,
 # read through the same program with --language --line, off the default branch
@@ -84,7 +84,7 @@ echo "[ProjectStatus] branch: $BRANCH | uncommitted changes: $DIRTY | devloop: $
 # of it is printed, the exit above. Two forms, both the program's: the line
 # with the language and the date, and the none line with the reader's cause, a
 # value that is no name of a language among the causes.
-"$HERE/../bin/devloop-install-record" --language --line "$PROJECT_DIR"
+"$HERE/../libexec/devloop-install-record" --language --line "$PROJECT_DIR"
 
 # The rule on the shell: where docs/agents/ stands, the condition on which
 # hooks/pre-tool-use-powershell-guard.sh turns down every call of the

@@ -11,10 +11,10 @@ here=$(cd "$(dirname "$0")" && pwd)
 status=0
 while IFS= read -r line || [ -n "$line" ]; do
   case $line in
-    '!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text '*'`')
-      name=${line#'!`${CLAUDE_PLUGIN_ROOT}/bin/devloop-text '}
+    '!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text '*'`')
+      name=${line#'!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text '}
       name=${name%'`'}
-      "$here/../bin/devloop-text" "$name" || status=2
+      "$here/../libexec/devloop-text" "$name" || status=2
       ;;
     *)
       printf '%s\n' "$line"

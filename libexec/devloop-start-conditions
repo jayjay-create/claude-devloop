@@ -10,7 +10,7 @@
 # is written in auto mode and blocks the write where 1, 2, 5, 6 or 7 does not
 # hold or is not established; the record of the mode itself, unattended-mode
 # under ## Unattended mode, is no start condition and is read by the guard
-# through bin/devloop-install-record --unattended, not here.
+# through libexec/devloop-install-record --unattended, not here.
 #
 # Usage: devloop-start-conditions [NUMBER ...]
 #   in the project's directory: CLAUDE_PROJECT_DIR, and without it the
@@ -20,18 +20,18 @@
 #
 # It fetches nothing. The main branch is read as last fetched,
 # refs/remotes/origin/<default>, the default branch resolved exactly as
-# bin/devloop-setup-state resolves it; GitHub is read through gh.
+# libexec/devloop-setup-state resolves it; GitHub is read through gh.
 # One line per condition, 1 to 7 in order:
 #   condition <N> holds
 #   condition <N> does not hold, because <cause>
 #   condition <N> is not established, because <the query> did not answer: <message>
 #   condition 3 is read only with the range of tasks, once they exist
-#   condition 4 is read by the hook beside bin/devloop-permission-mode
+#   condition 4 is read by the hook beside libexec/devloop-permission-mode
 # What each reads:
 #   1  docs/agents/checks.md on the main branch, its rows found as
-#      bin/devloop-check-table finds them, the class the first cell and the
+#      libexec/devloop-check-table finds them, the class the first cell and the
 #      status the seventh. It does not hold where a class is empty, where a
-#      status carries none of the four forms - bin/devloop-check-table
+#      status carries none of the four forms - libexec/devloop-check-table
 #      names those - where the table holds no row, and where the file, the
 #      repository or the branch cannot be read.
 #   2  gh api repos/{owner}/{repo} for .permissions.admin, the classic
@@ -55,10 +55,10 @@
 #      gate; it does not hold where auto-merge is off or both answered and
 #      neither found one; it is not established otherwise, where a query it
 #      needed did not answer.
-#   6, 7  bin/devloop-install-record, without and with --dependency: it does
+#   6, 7  libexec/devloop-install-record, without and with --dependency: it does
 #      not hold where the record does not say yes, with the reader's cause
 #      where it gave one.
-# Every call to gh runs under bin/devloop-bounded with ten seconds, and none
+# Every call to gh runs under libexec/devloop-bounded with ten seconds, and none
 # starts once fewer than ten of the program's ninety-five seconds are left,
 # so that the program ends inside the 120 seconds of a Bash call and inside
 # the 600 seconds of a command hook, the hooks reference under "Common
@@ -74,14 +74,14 @@
 # --self-test produces every form of the lines and every exit code once
 # without GitHub: a stand-in for gh, which the self-test alone puts first on
 # the path, answers each case from the case's script and logs every call, as
-# bin/devloop-arm's does, and DEVLOOP_START_CONDITIONS_CLOCK stands in for the
+# libexec/devloop-arm's does, and DEVLOOP_START_CONDITIONS_CLOCK stands in for the
 # clock in the self-test alone, a file holding the seconds the stand-in's
 # answers add to. It builds a throwaway repository whose main branch as
 # last fetched carries each case's table and records, commits in it under a
 # fixed invented identity, prints one line per case, names every case that
 # does not come out as this head says with what the program printed, and
 # exits 1 at its end where any was red. It needs bash and no GNU tool;
-# .github/workflows/stock-take.yml runs it with every self-test under bin/.
+# .github/workflows/stock-take.yml runs it with every self-test under libexec/.
 set -u
 me=devloop-start-conditions
 
@@ -177,7 +177,7 @@ dependency-answered: 2026-10-25'
   lines() { [ "$(grep -c . < "$T/stdout")" -eq "$2" ] || fail "$1" "$(grep -c . < "$T/stdout") lines on stdout, expected $2"; }
   H1="condition 1 holds"; H2="condition 2 holds"; H3="condition 3 holds"; H5="condition 5 holds"; H6="condition 6 holds"; H7="condition 7 holds"
   L3="condition 3 is read only with the range of tasks, once they exist"
-  L4="condition 4 is read by the hook beside bin/devloop-permission-mode"
+  L4="condition 4 is read by the hook beside libexec/devloop-permission-mode"
 
   # the arguments
   fresh; main_is "$ROWS" "$ENV"; run x
@@ -323,7 +323,7 @@ and_join() { local r=$1; shift; while [ $# -gt 1 ]; do r="$r, $1"; shift; done; 
 # adds to.
 tick() { if [ -n "${DEVLOOP_START_CONDITIONS_CLOCK:-}" ]; then read -r NOW <"$DEVLOOP_START_CONDITIONS_CLOCK"; else NOW=$SECONDS; fi; }
 
-# ghb QUERY ARGUMENT ...: gh under bin/devloop-bounded; its output in OUT, its
+# ghb QUERY ARGUMENT ...: gh under libexec/devloop-bounded; its output in OUT, its
 # exit code in RC, and in FAIL the clause for a line that it did not answer,
 # QUERY naming it. Where the call could run past the program's limit it is
 # not started and answers as a call that did not.
@@ -347,8 +347,8 @@ SETUP=
 cd "$PROJECT_DIR" 2>/dev/null || SETUP="the project directory $PROJECT_DIR cannot be entered"
 [ -n "$SETUP" ] || git rev-parse --git-dir >/dev/null 2>&1 || SETUP="this is not a git repository, so there is no default branch to read the conditions off"
 
-# The default branch, resolved exactly as bin/devloop-setup-state,
-# bin/devloop-install-record and hooks/pre-tool-use-branch-guard.sh resolve
+# The default branch, resolved exactly as libexec/devloop-setup-state,
+# libexec/devloop-install-record and hooks/pre-tool-use-branch-guard.sh resolve
 # it; a check under "Before a handover, run these" holds the copies together.
 DEFAULT=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)
 DEFAULT="${DEFAULT#origin/}"
@@ -361,7 +361,7 @@ fi
 REF="refs/remotes/origin/$DEFAULT"
 
 # Condition 1: the table off the main branch, its rows found as
-# bin/devloop-check-table finds them; that program names a status in none of
+# libexec/devloop-check-table finds them; that program names a status in none of
 # the four forms, and an empty one is read here, since empty is one of them.
 if [ -n "$SETUP" ]; then
   line 1 "does not hold, because $SETUP"
@@ -389,7 +389,7 @@ else
 $FORMS
 EOF
   elif [ "$FRC" -ne 0 ]; then
-    PARTS+=("bin/devloop-check-table could not read the table: $FORMS")
+    PARTS+=("libexec/devloop-check-table could not read the table: $FORMS")
   fi
   if [ "$ROWS" -eq 0 ]; then
     line 1 "does not hold, because docs/agents/checks.md on origin/$DEFAULT holds no row of the table"
@@ -493,7 +493,7 @@ EOF
   fi
 fi
 
-echo "condition 4 is read by the hook beside bin/devloop-permission-mode"
+echo "condition 4 is read by the hook beside libexec/devloop-permission-mode"
 
 # Condition 5: auto-merge on and a gate for it to wait on, a gate found by
 # either query; what is known to be missing is said before what did not
