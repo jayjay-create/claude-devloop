@@ -16636,6 +16636,18 @@ stops holding — the reason is the point, not the verdict.
   branch or its check before the merge reads. Reopen where an entry per change
   is written again, or where a reading finds a name or a reference of these
   kinds broken in a line a branch added.
+- **A table that proves every branch of the code and the texts by a run.**
+  `docs/stock-take.tsv` named every behaviour of the loaded texts, the hooks
+  and the programs and every run that had met it, `scripts/devloop-stock-take`
+  held it against the code on every pull request, and a milestone ended when
+  each of its branches had its run. Rejected because no user had anything of it
+  and the work of every change went into it: the two were 315 KB of program and
+  1.4 MB of table, of 1,293 behaviours of the texts 168 had been met by a run
+  when it went, and of the 199 finds then waiting for a repair 41 had done or
+  could ordinarily do a harm to a user. In its place stand the third and the
+  fourth of the six sentences of `docs/plan.md`, test cases for the code and
+  three fixed runs for the texts. Reopen where several harms of the same kind
+  reach a user that the three runs did not meet.
 
 ## Names that were rejected
 

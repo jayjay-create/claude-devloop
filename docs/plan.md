@@ -1,21 +1,20 @@
 # The plan
 
-This is the plan and not a measurement record: the defects stand in
-`docs/defects.md`, each as one block under its milestone, the facts of the
-stock-take and the runs of devloop stand in `docs/stock-take.tsv`, what holds
-as a rule stands in `docs/skill-conventions.md`, with what was measured of a
-program outside devloop under "Environment constraints, measured", and the
-reasons and cases of the rules in the texts devloop loads, with the wordings
-approved for what a user sees, stand in `docs/rationale.md`. This file says
-where the set is going, in which order, and what "done" means at each step. A
-milestone that is reached is its heading and the line "Done on", which opens
-at the margin with "Done on <day>, pull request #<number>" and says where what
-it built is described; the branch that sets that line takes the rest of the
-section out, since otherwise the history grows back with every milestone
-reached. A reference below names a file and a section, never a line, since
-line numbers drift and section names do not. A line of an archive of the
-roadmap, `docs/roadmap-archive-<n>.md`, is the one exception: an archive never
-changes, so its line numbers do not drift.
+This is the plan and not a measurement record: the defects that do harm stand
+in `docs/defects.md`, each as one block under its milestone, what holds as a
+rule stands in `docs/skill-conventions.md`, with what was measured of a program
+outside devloop under "Environment constraints, measured", and the reasons and
+cases of the rules in the texts devloop loads, with the wordings approved for
+what a user sees, stand in `docs/rationale.md`. This file says where the set is
+going, in which order, and what "done" means at each step. A milestone that is
+reached is its heading and the line "Done on", which opens at the margin with
+"Done on <day>, pull request #<number>" and says where what it built is
+described; the branch that sets that line takes the rest of the section out,
+since otherwise the history grows back with every milestone reached. A
+reference below names a file and a section, never a line, since line numbers
+drift and section names do not. A line of an archive of the roadmap,
+`docs/roadmap-archive-<n>.md`, is the one exception: an archive never changes,
+so its line numbers do not drift.
 
 ## The aim
 
@@ -47,16 +46,10 @@ back mechanically. Beyond that line is the person's.
   (`docs/roadmap.md`, the `settle-the-look` entry under "Where these would
   attach").
 - **What lands on the machine.** A tool the project declares in its own
-  manifest is the project's: it lands inside the repository, and whether a
-  run may enter a check tool there itself is a second permission, asked by the
-  check setup and recorded beside the first. Anything that lands outside the
-  repository lands there under the person's explicit permission only, asked at
-  setup and recorded — at a refresh of the setup as well, where no record
-  stands on the main branch — and asked a second time only where the
-  unattended mode is set up and the record does not say yes; what the project
-  declares stands at setup in the fields of the question it bears on and does
-  not stand in for the question. A compiler or interpreter is the person's
-  under every answer: "Runtimes are not a kind the permission may cover" in
+  manifest is the project's and lands inside the repository. A tool that lands
+  outside it stands by name in the plan the person says yes to, and the last
+  message says what came onto the machine. A compiler or interpreter is the
+  person's: "Runtimes are not a kind the permission may cover" in
   `docs/skill-conventions.md`.
 - **Beyond this machine.** Deployment, configuration, secrets, a first release,
   documentation for the people who will use the thing: nothing here builds
@@ -66,51 +59,96 @@ Handing over means the last message names the one action that starts it, the
 address where it answers, and how to stop it, in the form `build-prototype`
 already uses under "Hand it over so it gets looked at".
 
-## Five sentences
+## Six sentences
 
-1. Done means: the situation that triggers it has been walked once — for code
-   by a test case that runs on every push, for a text the model loads and for
-   what the code does that only a real session shows by a run in
-   `docs/stock-take.tsv`, which carries the date of the run — or its milestone
-   says why it cannot be produced.
-2. First what goes wrong with nobody reading; an abort is loud only with
+1. Before anything is built, and before a repair that adds a special case,
+   three questions are answered, against what the vendors offer today: can
+   Claude Code or GitHub do it already; which user is harmed without it, and is
+   the harm easily undone; what has to be maintained for it from then on. Where
+   the use does not clearly outweigh the upkeep nothing is built, and before
+   such a repair it is asked first whether the part itself can go. An upper
+   limit stands in `docs/size-limits.txt` for the code devloop runs, under
+   `hooks/` and `libexec/`, for the tools under `scripts/` and for every skill
+   as it is loaded, each five percent above the size it had when the limit was
+   set. A check on GitHub is red above a limit, and where a part has shrunk and
+   its limit was left standing; the person alone raises one, and is told then
+   what grew and why the part cannot go.
+2. A find gets a block in `docs/defects.md` only where it has occurred or comes
+   up on a way users ordinarily go, and where it does harm: work is lost;
+   something wrong or unchecked is merged; the run stands still or leaves the
+   user not knowing how to go on; devloop says something untrue that the user
+   acts on; something private becomes public, or something outside the project
+   is damaged; or most runs cost the user time or money for nothing. The block
+   names the case and the harm. A small repair with one right answer and no
+   special case is made at once, without a block; what devloop cannot do yet
+   belongs in this plan; everything else is not recorded, by an audit neither.
+   In doubt there is no block, unless the harm could not be undone.
+3. Code is done when test cases that run on every pull request hold its
+   ordinary way, every error repaired in it and, for a guard, what it must let
+   through; not every branch needs a case.
+4. The texts are tested by three fixed runs from beginning to end: setting up a
+   new project; planning and building with nobody there up to the merge; a
+   small change together with the user. All three run before a milestone ends;
+   after a branch that shortens or rebuilds the text of a skill the ones that
+   reach that skill do, and where none does, the skill is used once. A run has
+   passed where it reached its goal, read off GitHub and the session log, and
+   did no harm the second sentence names but cost; otherwise the cause is
+   repaired and that run made once more, and where it fails again the person
+   decides. The result stands in the pull request and nowhere else, and the
+   milestone says on which system they run. A measuring milestone ends when
+   what it measured stands where it acts: as a point under "Environment
+   constraints, measured" in `docs/skill-conventions.md`, and the decision
+   taken on it in this plan or in the rule it changes.
+5. A duty a run has missed is not repaired by its text as it stands. First it
+   is asked whether the duty prevents a harm the second sentence names, and
+   where it does not, it goes. Otherwise the rule is rewritten, not appended
+   to, where its old text shows the cause, and a hook or a program takes the
+   duty over only where the first sentence lets one be built. Every place
+   deciding the same thing is named in the same change.
+6. First what goes wrong with nobody reading; an abort is loud only with
    somebody watching.
-3. Every branch that can be produced on a bench is walked once on purpose, the
-   unwanted side included; the rest stand with the reason.
-4. A building milestone ends when every branch of its code is held by a test
-   case that runs on every push, and every branch of its texts and what its
-   code does that only a real session shows has its run in
-   `docs/stock-take.tsv`. A measuring milestone ends when what it measured
-   stands where it acts: what a program outside devloop, Claude Code or a
-   platform did as a point under "Environment constraints, measured" in
-   `docs/skill-conventions.md`, what a run of devloop did in
-   `docs/stock-take.tsv`, and the decision taken on it in this plan or in the
-   rule it changes. A text milestone ends with the rewritten rule and, in its
-   pull request, the list of every place that stood on it.
-5. A rule that does not hold in a run is not repaired by its text as it stands:
-   a hook or a program takes the duty over where one can, the rule is
-   rewritten, not appended to, only where its old text shows the cause, and
-   every place deciding the same thing is named in the same change.
 
 The fifth is `docs/skill-conventions.md` twice over: "A rule holds only on the
 path it is written on", and the third rule under "A field is not an answer to a
-question it was not asked". The first is the form the same file gives under
-"A finding that would have passed unsupervised gets written down": where it can
-happen again and cannot be prevented, that is the answer and it gets written
-down as one.
+question it was not asked".
 
 ## The milestones, in this order
 
+Before them four steps take out what the first sentence would not have let in,
+in this order.
+
+1. The six sentences above take effect: the blocks of `docs/defects.md` are
+   sorted by the second, and the table of the runs goes with the tool that held
+   it.
+2. Installs lose their guard, their record, the question on them and the rule
+   written into the person's settings. A tool the work needs stands in the
+   plan, the yes to the plan is the yes to it, the run installs it without a
+   further question, with nobody there too, and its last message names what
+   came onto the machine. Whoever wants to be asked before every install sets
+   that in Claude Code, and `README.md` says how. Reason: Claude Code judges
+   and asks about commands itself, an install is undone with one command, and
+   the guard, the record and what reads them were two fifths of the code
+   devloop runs.
+3. The program that reads commands is built anew, small, for what the remaining
+   guards ask of it, and with it go the hook on the output style, which reads a
+   format no page documents, and the forms of a handover per surface and system
+   that no ordinary way needs.
+4. Milestone 9, the short skills.
+
+After them the milestones below are cut anew, since much of what they cover
+falls with the four steps. Until then their sections stand as they were
+written; where one contradicts a step, the step holds, and a block one names
+that `docs/defects.md` no longer carries did not do a harm the second sentence
+names.
+
 Each carries its kind, what it covers, what ends it and why it stands where it
-stands. What is left to build under a milestone stands in its section of
-`docs/defects.md`, and its orders under "Still to build" once they are cut.
+stands. The harm still to be repaired under a milestone stands in its section
+of `docs/defects.md`, and its orders under "Still to build" once they are cut.
 
 ### 1. Stock-take of what is built (measurement)
 
-Done on 23 September 2026, pull request #131. What it built, the header of
-`scripts/devloop-stock-take` describes in its sections A to F, and the list of
-the defects `docs/skill-conventions.md` under "A defect is a block in
-`docs/defects.md`, the list of the open work".
+Done on 23 September 2026, pull request #131. What it built, a table of the runs
+and the tool that held it, is gone again by the first of the four steps above.
 
 ### 2. Conventions read against their cases (text)
 
@@ -130,18 +168,34 @@ heads of `hooks/pre-tool-use-install-guard.sh` and
 `hooks/post-tool-use-install-fact.sh`, and in `docs/rationale.md` under
 `libexec/devloop-auto-mode-rule`.
 
+### 9. Short skills (build)
+
+First every skill as `scripts/devloop-expand` prints it is shortened: what a
+hook or a program holds, what no ordinary way meets and what is said twice
+goes. Then what is still too long is split, after the measurement of one split
+skill, one run and a reading off the session log of what its other halves
+loaded when called. The measure is the vendor's page on skills: at most 500
+lines for a skill, and after a compaction the first 5,000 tokens of each loaded
+skill, 25,000 in all, "Skill content lifecycle". The limits of
+`docs/size-limits.txt` sink with every branch that shortens. The count of
+skills changes with it.
+
+Ends as the third and the fourth sentence say.
+
+Why here: before every other milestone that is open, since each of them adds to
+these texts, and a user pays for them in every session.
+
 ### 12. Every operating system, every surface (build)
 
 Covers: milestone 3 closes on the person's Mac in the terminal, and this
 milestone brings the hooks, the programs and the guards into a form that runs
-on each system and each surface of Claude Code that counts; whether it takes
-devloop into cloud sessions, the person decides after the measurement in (5). A
-guard for the PowerShell tool is part of it: every command guard stands on the
-tool `Bash` alone in `hooks/hooks.json`, and a hook that matches `Bash` alone
-never fires for the PowerShell tool, which is on by default on Windows with Git
-Bash.
-And it brings the commands that keep a machine awake under Linux and under
-Windows, which `setup-checks` step 8 names for macOS alone, `caffeinate`.
+on each system and each surface of Claude Code that counts; cloud sessions are
+milestone 16's. A guard for the PowerShell tool is part of it: every command
+guard stands on the tool `Bash` alone in `hooks/hooks.json`, and a hook that
+matches `Bash` alone never fires for the PowerShell tool, which is on by
+default on Windows with Git Bash. And it brings the commands that keep a
+machine awake under Linux and under Windows, which `setup-checks` step 8 names
+for macOS alone, `caffeinate`.
 
 The systems that count are macOS, Linux, Alpine and Windows with Git Bash.
 Windows without Git Bash does not count: every skill carries `shell: bash` in
@@ -158,21 +212,18 @@ terminal —, the graphical panel of the extension for VS Code and the local
 sessions of the desktop app, since whoever shuts devloop out of the panel shuts
 out whoever uses VS Code as it opens.
 
-devloop does not reach cloud sessions yet, the cloud threads of a project
-included. A cloud session in an environment Anthropic runs loads a plugin only
-where it is added to the person's claude.ai account, the vendor's page on
-installing plugins under "Install a plugin", the tab "Cloud session". And a
-cloud session
-reads no `~/.claude/settings.json`, where the rule for the run without the
-person stands, the vendor's hooks reference under "Hook locations", while the
-classifier of auto mode reads no `autoMode` from a project's settings,
-`docs/skill-conventions.md`, "Environment constraints, measured", the point
-"The classifier of auto mode reads `autoMode` from the person's own settings".
-A measurement under (5) below takes devloop towards cloud sessions, since a
-plugin that runs only on the person's own computer falls behind the plugins
-that run there as well; after it the person decides whether this milestone
-covers cloud sessions. `README.md` is to say where devloop runs, which (6)
-writes.
+Cloud sessions do not count here, the cloud threads of a project included:
+added to the person's claude.ai account, devloop loads in one with its hooks,
+and GitHub answers most of its calls there with 403 and a command it hands over
+cannot be typed on the machine the session runs on, `docs/skill-conventions.md`,
+"Environment constraints, measured", the points "A plugin added to the person's
+claude.ai account loads in a cloud session with its hooks" and "In a cloud
+session GitHub answers GraphQL with 403". They are milestone 16's, since this
+one would grow by a surface that shares neither the machine nor the way to
+GitHub with the others. What this milestone builds for them is the boundary, a
+protection that is partly there and does not show what is missing being worse
+than none: `README.md` says where devloop runs, which (6) writes, and devloop
+says at the start of a cloud session that it is not built for one.
 
 A command typed with `!` under macOS or Linux that Claude Code runs in
 PowerShell, which takes `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` and `defaultShell`
@@ -184,51 +235,44 @@ permission, its record, its question, its guard, the command reader and the
 handover —, which stand in this milestone's section of `docs/defects.md`, since
 their cases run again here on every system.
 
-Ends with every branch of the code this milestone builds held by a test case
-that runs on every push, and with its run in `docs/stock-take.tsv` for every
-branch of the texts the model loads and for what the code does that only a real
-session shows. The runs, the closing runs of (7):
-one per system in the terminal — macOS, Linux, Alpine and Windows with
-Git Bash —, the cases of milestone 3 included: the guards read, the mark
-written by the run and an install under a yes;
-under a no, the unwanted side: on the person's Mac a command that asks nothing
-handed over in form A, under Linux with `sudo apt install` a command that asks
-handed over in form B, and the next start after an install the person made
-under a no;
-on the person's Mac one run in the graphical panel of the extension for VS
-Code, the command handed over in form B, and one in the local sessions of the
-desktop app, the command handed over as in the terminal, form A where it asks
-nothing; in the terminal form A once with `respondToBashCommands` set to
-`false` and once with the setting as it stands by default; and the steps for
-the PATH once in the graphical panel and once in the desktop app;
-in the virtual machine under Windows with Git Bash, in the terminal a command
-handed over in form B, typed in Git Bash, and in the local sessions of the
-desktop app a command that asks nothing handed over in form B, since `!` runs
-in PowerShell there, and where the desktop app runs no local session on that
-machine, this milestone says why;
-on Windows without Git Bash one run in which the skills refuse to load with the
-vendor's message, and which shows what the guard on the PowerShell tool does
-there, where a hook written for bash runs in PowerShell and a hook with
-"onFailure": "block" that fails blocks the call, the vendor's hooks reference
-under "Block the action when a hook fails" and "Failed hooks on Windows without
-Git Bash";
+Ends as the third and the fourth sentence say. The runs, the closing runs of
+(7): one per system in the terminal — macOS, Linux, Alpine and Windows with Git
+Bash —, the cases of milestone 3 included: the guards read, the mark written by
+the run and an install under a yes; under a no, the unwanted side: on the
+person's Mac a command that asks nothing handed over in form A, under Linux
+with `sudo apt install` a command that asks handed over in form B, and the next
+start after an install the person made under a no; on the person's Mac one run
+in the graphical panel of the extension for VS Code, the command handed over in
+form B, and one in the local sessions of the desktop app, the command handed
+over as in the terminal, form A where it asks nothing; in the terminal form A
+once with `respondToBashCommands` set to `false` and once with the setting as
+it stands by default; and the steps for the PATH once in the graphical panel
+and once in the desktop app; in the virtual machine under Windows with Git
+Bash, in the terminal a command handed over in form B, typed in Git Bash, and
+in the local sessions of the desktop app a command that asks nothing handed
+over in form B, since `!` runs in PowerShell there, and where the desktop app
+runs no local session on that machine, this milestone says why; on Windows
+without Git Bash one run in which the skills refuse to load with the vendor's
+message, and which shows what the guard on the PowerShell tool does there,
+where a hook written for bash runs in PowerShell and a hook with "onFailure":
+"block" that fails blocks the call, the vendor's hooks reference under "Block
+the action when a hook fails" and "Failed hooks on Windows without Git Bash";
 on a bench on which an older version of Claude Code is installed as (7)
 installs one, one session that learns before the first command that the version
-is older;
-once each on the person's Mac the cases a test project can produce that no run
-above names: the refresh of `setup-project` without an install record on the
-main branch, a planning with the record of the mode saying yes and auto-merge
-off, a planning in German with a browser the program does not read and with one
-in the wrong version, a start with `--auto` after a refused install and one
-after two refused installs whose commands ask;
-and in these runs what only a session with the model on its surface shows: the
-form and the place by the line `libexec/devloop-surface` prints before a handover,
-at every place that hands a command over, the merge among them; the word typed
-right after a command in form A in the terminal and no such word in the desktop
-app; the first of the two signs; what the run says where the command did not
-run to its end; the steps for the PATH as `shared/path-steps.md` has them for
-the surface and the system; the terminal the issue for a missing tool names;
-and whether Claude Code asks for permission where the run calls
+is older; once each on the person's Mac the cases a test project can produce
+that no run above names: the refresh of `setup-project` without an install
+record on the main branch, a planning with the record of the mode saying yes
+and auto-merge off, a planning in German with a browser the program does not
+read and with one in the wrong version, a start with `--auto` after a refused
+install and one after two refused installs whose commands ask; and in these
+runs what only a session with the model on its surface shows: the form and the
+place by the line `libexec/devloop-surface` prints before a handover, at every
+place that hands a command over, the merge among them; the word typed right
+after a command in form A in the terminal and no such word in the desktop app;
+the first of the two signs; what the run says where the command did not run to
+its end; the steps for the PATH as `shared/path-steps.md` has them for the
+surface and the system; the terminal the issue for a missing tool names; and
+whether Claude Code asks for permission where the run calls
 `libexec/devloop-surface` before a handover outside auto mode.
 
 The person provides the machines before the milestone ends: the runs under
@@ -270,21 +314,10 @@ left of (5), then (6), then (7).
 (5) The remaining questions of the installation; of its six parts the fourth,
 the fifth and the sixth are to build.
 
-Beside the six parts of (5), a measurement in a cloud session comes first:
-whether devloop, added to the person's claude.ai account, loads
-there with its hooks; whether the server that reviews the actions of auto mode
-in a cloud session, the vendor's page on permission modes under "Server-side
-classifier review", blocks an install without the rule; and, where it does,
-whether a rule that the setup script of the cloud environment writes into
-`~/.claude/settings.json` on the cloud machine takes effect, the vendor's page
-on cloud environments under "Setup scripts". The rule stands only together with
-devloop's hooks, since its wording tells the classifier that a devloop hook
-checks each such install, `docs/rationale.md` under
-`libexec/devloop-auto-mode-rule`.
-
-Then the blocks on the install guard, on `libexec/devloop-tool-state` and on the
-fact hook, the block on scoop among them, and with them the block on the
-folders `shared/backed-command.md` names under Windows, since the guard and
+Beside the six parts of (5), the blocks on the install guard, on
+`libexec/devloop-tool-state` and on the fact hook come first, the block on
+scoop among them, and with them the block on the folders
+`shared/backed-command.md` names under Windows, since the guard and
 `libexec/devloop-tool-state` read the same folders, in several orders whose
 sequence the person lays down when they arise. The hook for the folders for
 browsers is built with these blocks and in no order before them, since it reads
@@ -360,10 +393,7 @@ setting, which turns a run with the person there into one with nobody there;
 and `build-work` step 2 with the person there, the offer of a loose issue once
 the spec is closed.
 
-Ends with every branch of the code this milestone builds held by a test case
-that runs on every push, and with its run in `docs/stock-take.tsv` for every
-branch of the texts the model loads and for what the code does that only a real
-session shows. The runs:
+Ends as the third and the fourth sentence say. The runs:
 two on one fresh project, one through the planning under `--auto` and one on
 the direct route, each meeting the cases the blocks of its section name, read
 off the platform and the session logs;
@@ -391,7 +421,7 @@ the plan Free answers the reading before the question with 403; which sentence
 of step 8 the run meets, the run shows.
 
 Why here: directly after milestone 12 and before milestone 4. The runs of
-milestones 8, 9 and 11 build and merge; on a repaired loop with nobody there
+milestones 8 and 11 build and merge; on a repaired loop with nobody there
 each of them has one open question, as the "Why here" of milestone 11 grounds
 it, where on the loop of today a defect of the merge or of the mode would be a
 second variable in each.
@@ -410,10 +440,7 @@ types it —, the skill-name rule; the session start and `start-work`'s routes;
 the identity of a commit and the titles devloop writes in a user's project;
 and the line at the end of a pull request devloop opens.
 
-Ends with every branch of the code this milestone builds held by a test case
-that runs on every push, and with its run in `docs/stock-take.tsv` for every
-branch of the texts the model loads and for what the code does that only a real
-session shows. The runs:
+Ends as the third and the fourth sentence say. The runs:
 a setup run on a fresh project with the person there through every question
 and the check setup, a refresh of it, and a planning through Stage 1, read off
 the session logs against the output style's rules on where text stands;
@@ -431,10 +458,9 @@ instructions file as well, takes the language from the record; how the person
 begins a session without their instructions file in the context no text of
 this repository says, so the condition alone stands here.
 
-Why here: after milestone 13 and before milestones 8 and 9. Milestone 8
-rewrites both setup skills for the start command and the end-to-end shape, and
-milestone 9 splits every skill over the final text, so the setup's text is to
-be final before either; and what the person reads is the first thing a user of
+Why here: after milestone 13 and before milestone 8, which rewrites both setup
+skills for the start command and the end-to-end shape, so the setup's text is to
+be final before it; and what the person reads is the first thing a user of
 devloop meets.
 
 ### 4. The road to running, measured (measurement)
@@ -469,12 +495,10 @@ on a bench, or this milestone says why it cannot be produced — a lens falling
 over was spontaneous, six of twenty, and there only the form of the report is
 measurable.
 
-Ends with every branch of the code this milestone builds held by a test case
-that runs on every push, and with its run in `docs/stock-take.tsv` for every
-branch of the texts the model loads and for what the code does that only a real
-session shows, or with the reason here why an item was not run.
+Ends as the third and the fourth sentence say, or with the reason here why an
+item was not run.
 
-Why here: the second sentence. Independent of 4; before 9.
+Why here: the sixth sentence. Independent of 4.
 
 ### 6. Completion conditions (build)
 
@@ -496,11 +520,8 @@ Each rewritten end is reached once in a run, with the bench named, or this
 milestone says why not: the end of `untangle-idea`'s map needs an idea whose
 destination is unknown, which two attempts have failed to produce.
 
-Ends with every branch of the code this milestone builds held by a test case
-that runs on every push, and with its run in `docs/stock-take.tsv` for every
-branch of the texts the model loads and for what the code does that only a real
-session shows, and with Stage 1's end naming the frontier, the stack and the
-look.
+Ends as the third and the fourth sentence say, and with Stage 1's end naming
+the frontier, the stack and the look.
 
 Why here: before 8, which adds to Stage 1 and reads its end from here.
 
@@ -535,14 +556,11 @@ reason: a surface can be taken back as long as it is kept apart from the
 function. Either way the choice goes into the file, since a choice left out of
 it is made again by the next task that draws the same.
 
-Ends with every branch of the code this milestone builds held by a test case
-that runs on every push, and with its run in `docs/stock-take.tsv` for every
-branch of the texts the model loads and for what the code does that only a real
-session shows. The runs, on the interface bench from milestone 4: the file read
-out of its stylesheet, a raw value planted on purpose turning the check red and
-green again, a build subagent handed the file, and a later task that draws a
-state the file does not cover, once with nobody there and once with the person
-there.
+Ends as the third and the fourth sentence say. The runs, on the interface bench
+from milestone 4: the file read out of its stylesheet, a raw value planted on
+purpose turning the check red and green again, a build subagent handed the
+file, and a later task that draws a state the file does not cover, once with
+nobody there and once with the person there.
 
 Why here: the mechanism before the content. The content comes from the first
 thing drawn, and that is milestone 8's and 11's; without writer, reader and
@@ -575,36 +593,12 @@ and how to stop it. On a fresh repository the first screen has no page to live
 in, so it is `UI.md`'s second sub-shape, and the cost of bootstrapping a page
 before any code exists is this milestone's to name.
 
-Ends with every branch of the code this milestone builds held by a test case
-that runs on every push, and with its run in `docs/stock-take.tsv` for every
-branch of the texts the model loads and for what the code does that only a real
-session shows. The runs: one per shape on a bench, where the run starts what it
-built and the proof stands in the pull request body.
+Ends as the third and the fourth sentence say. The runs: one per shape on a
+bench, where the run starts what it built and the proof stands in the pull
+request body.
 
-Why here: after 6 and 7, before 9, so that the split in 9 goes once over the
+Why here: after 6 and 7, so that the split in 9 goes once over the
 final text.
-
-### 9. Compaction (build)
-
-First the measurement: one split skill, one run, and a reading off the session
-log of what its other halves loaded when called. Then every skill as
-`scripts/devloop-expand` prints it, read against the limit the vendor's skills
-page names under "Skill content lifecycle" — 5,000 tokens per loaded skill
-re-attached after a compaction, 25,000 in all — and split where it has to be.
-The count of skills changes with it.
-
-Ends with every branch of the code this milestone builds held by a test case
-that runs on every push, and with its run in `docs/stock-take.tsv` for every
-branch of the texts the model loads and for what the code does that only a real
-session shows. The run: the full run on a fresh project on which the gate is
-set up, with the person through Stage 1, alone to the closing sentence, no
-question in between, the mark written and deleted, the merges read off the
-platform.
-
-Why here: last of the rebuilds, over the final text; the long run is the
-measurement the split owes, since `docs/stock-take.tsv` holds no compacted run;
-and the set forbids "alone" before the end of Stage 1, so the run is attended
-that far.
 
 ### 10. The six remaining mechanisms (measurement, then build)
 
@@ -623,10 +617,7 @@ counter-check shows one standing on the road. If they stay here, each survivor
 ends with its own run, so that milestone 11 has one variable.
 
 Ends with a verdict on each of the six standing in this plan or in the rule it
-changes, and the survivors built, every branch of their code held by a test
-case that runs on every push, and with its run in `docs/stock-take.tsv` for
-every branch of their texts the model loads and for what their code does that
-only a real session shows.
+changes, and the survivors built, as the third and the fourth sentence say.
 
 ### 11. From an idea to the running thing (build and run)
 
@@ -636,15 +627,44 @@ alone from there to the closing sentence, with the thing started by the run,
 driven, its proof in the last pull request, and the handover message with the
 one action.
 
-Ends with every branch of the code this milestone builds held by a test case
-that runs on every push, and with its run in `docs/stock-take.tsv` for every
-branch of the texts the model loads and for what the code does that only a real
-session shows. The run: the closing sentence said, the merges read off the
-platform, the run record in the last pull request, and the handover message
-naming the action, the address and how to stop it.
+Ends as the third and the fourth sentence say. The run: the closing sentence
+said, the merges read off the platform, the run record in the last pull
+request, and the handover message naming the action, the address and how to
+stop it.
 
-Why here: last, since it is the aim, and every earlier milestone ends with a
-run of its own, so that this one has one variable.
+Why here: last of the milestones on the person's own computer, since it is the
+aim, and every earlier milestone ends with a run of its own, so that this one
+has one variable.
+
+### 16. Cloud sessions (measurement, then build)
+
+First the reading: what a cloud session loads of a plugin then, what GitHub
+answers there, where a command handed over can be typed, what of an install
+outlives the session, and whether the person can open an application the run
+started there, held against the points on cloud sessions under "Environment
+constraints, measured" in `docs/skill-conventions.md`, since the vendor changes
+what a cloud session loads. After it the person decides whether devloop is
+built for cloud sessions, and whether for the cloud threads of a project as
+well.
+
+On a yes it covers: the calls to GitHub the session turns down, in the programs,
+the hooks, the skills and the shared texts; a handover where the person cannot
+type on the machine the session runs on; tools a session needs and the next one
+does not find again; the rule for auto mode, where the server that reviews the
+actions there refuses an install without it; and what "this machine" means
+under "The aim" and "Where the set ends".
+
+Ends on a no with the decision and its reason standing here, on a yes as the
+third and the fourth sentence say. The run: one in a cloud session on a fresh
+project, from the setup to a merge.
+
+Why here: after milestone 11, since the aim is an application that runs on the
+person's own computer, and nobody but the person uses devloop until it is
+reached, so that no user waits for the cloud; and what the vendor's pages say a
+cloud session loads changed between November and December 2026, so that a build
+made early would be read again. The price is that more calls and more handovers
+stand by then. Numbered sixteen because the entries of `docs/roadmap.md` name
+another milestone fifteen, which the plan no longer carries.
 
 ## Open
 
@@ -663,8 +683,8 @@ that answers it, or says that none does.
   (milestone 7).
 - Whether a split skill loads its other halves when called (milestone 9).
 - What survives a compaction: the block on it in milestone 9's section of
-  `docs/defects.md` holds the vendor's figures, and `docs/stock-take.tsv` holds
-  no compacted run (milestone 9).
+  `docs/defects.md` holds the vendor's figures, and no run was compacted
+  (milestone 9).
 - Whether `Duration` in `checks.md` predicts the platform's time, and whether
   the failure signature after arming is stable; the entry "A run stopped four
   times after arming auto-merge…" of `docs/roadmap-archive-1.md` names both

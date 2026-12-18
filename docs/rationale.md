@@ -1936,16 +1936,11 @@ The rules of this file carry their own reasons.
 ### When this repository is the workflow
 
 - **A lesson about something missing or known to be broken goes into
-  `docs/defects.md` as a block, in the block's form, under the milestone its
-  subject touches that carries no line "Done on" in `docs/plan.md`, or where
-  no such milestone touches it under the first milestone of the plan's order
-  that carries none.** The defects of devloop stand in one file the stock-take
-  tool reads, and a gap in a check lets errors through into the texts of every
-  milestone, so it is closed before the next line "Done on". Case: a block on
-  a gap in the checks, the handover checks reading each skill's `SKILL.md`
-  alone, stood under the last milestone of the plan, so that every milestone
-  before it would have got its line "Done on" with the gap open, pull request
-  #294.
+  `docs/defects.md` as a block where it does a harm the second of the six
+  sentences of `docs/plan.md` names, and nowhere otherwise.** A list that takes
+  every find is read by nobody and gives each the same weight. Case: the list
+  had grown to 442 blocks, 199 of them not repaired, and 27 were left when they
+  were held against that sentence, pull request #303.
 
 ## `shared/arming-command.md`
 
@@ -2028,8 +2023,8 @@ The rules of this file carry their own reasons.
 
 ## `shared/branch-deletion.md`
 
-- **The branch on GitHub is deleted only after `git ls-remote --heads origin
-  <branch>` has printed its line.** A merge by the person's hand, `gh pr merge
+- **The branch on GitHub is deleted only after `git ls-remote origin
+  refs/heads/<branch>` has printed its line.** A merge by the person's hand, `gh pr merge
   --delete-branch` or a setting of the repository may have deleted it already,
   and a deletion then answers `error: failed to push some refs`. Case: the first
   closing run of milestone 3 met that answer after every one of its five merges,
