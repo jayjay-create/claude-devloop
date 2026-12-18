@@ -989,10 +989,11 @@ next time somebody sees it. What this rule is for is the finding nothing was
 watching — a sentence in a skill, a rule, a claim about a platform — where no red
 is coming.
 
-Where it can happen again and cannot be prevented, that is the answer and it gets
-written down as one. A run that spends an hour establishing that something has no
-fix here has produced a result, and dropping it sells the next run the same hour.
-Only "this cannot happen again" needs nothing.
+Where it does such a harm, can happen again and cannot be prevented, that is the
+answer and it gets written down as one. A run that spends an hour establishing
+that something has no fix here has produced a result, and dropping it sells the
+next run the same hour. "This does no harm" and "this cannot happen again" need
+nothing.
 
 **A field is not an answer to a question it was not asked.** A field or a
 status code decides only the question it answers, and a wrong reading of one
@@ -2978,14 +2979,22 @@ carrying the prompt given on the command line; the log of the session under
 message. So the output alone, which is what a report quotes, does not show the
 task; a reader who wants it from the log reads the first user message there.
 
-**Whether a branch still stands on the remote, `git ls-remote --heads origin
-<branch>` says without an error.** Measured on 16 October 2026 with git 2.50.1,
-the roadmap entry "Part B of the decisions of 12 October 2026 at the setup,
-points 7 to 19…": on a name that is not there the command prints nothing, exit
-0. The deletion of a branch that is gone already answers `error: failed to push
-some refs`, which the first closing run of milestone 3 met after every one of
-its five merges, the roadmap entry "The first closing run of milestone 3, made
-on 11 October 2026 in `devloop-test-w` under a record saying no…".
+**Whether a branch still stands on the remote, `git ls-remote origin
+refs/heads/<branch>` says without an error.** Measured on 18 December 2026 with
+git 2.50.1, in a throwaway repository whose remote carried `main` and
+`x/devloop-checks` and no `devloop-checks`: `git ls-remote origin
+refs/heads/devloop-checks` printed nothing, exit 0, and `git ls-remote origin
+refs/heads/x/devloop-checks` the line of that branch, exit 0. The form with
+`--heads origin <branch>`, measured on 16 October 2026 with git 2.50.1, the
+roadmap entry "Part B of the decisions of 12 October 2026 at the setup, points
+7 to 19…", prints nothing, exit 0, on a name that is not there, and takes the
+end of a longer name for it: `git ls-remote --heads origin devloop-checks`
+printed the line of `refs/heads/x/devloop-checks`, exit 0, in the same
+repository on 18 December 2026. The deletion of a branch that is gone already
+answers `error: failed to push some refs`, which the first closing run of
+milestone 3 met after every one of its five merges, the roadmap entry "The
+first closing run of milestone 3, made on 11 October 2026 in `devloop-test-w`
+under a record saying no…".
 
 **Playwright's own dry run says what a browser download fetches and where it
 lands, and downloads nothing.** Measured on 24 October 2026 with Playwright

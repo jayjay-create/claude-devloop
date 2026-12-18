@@ -1,0 +1,29 @@
+# The limits on size that the check size-limits of
+# scripts/devloop-handover-checks holds, by the first of the six sentences of
+# docs/plan.md: on a line a part and its limit in bytes. hooks+libexec is
+# every file git tracks under hooks/ and libexec/ together, scripts every file
+# it tracks under scripts/, and a skill stands under its name and is counted
+# as scripts/devloop-expand prints it; how the check counts the two things in
+# that text that differ from machine to machine, the head of the program says.
+# A limit is 105 percent of the size its part had when the limit was set,
+# rounded up.
+#
+# The person alone raises a limit. No program holds who raises one: a branch
+# that grows a part and raises its line with it is green, and what shows it is
+# this file in the diff of the pull request. A limit that stands more than ten
+# percent above its part is red, and comes down to 105 percent of the part.
+
+hooks+libexec 1126923
+scripts 216995
+build-prototype 30394
+build-work 223274
+cut-into-tasks 48654
+diagnose-bug 42649
+plan-work 118319
+record-lessons 31184
+research 24696
+review-changes 47057
+setup-checks 182257
+setup-project 128100
+start-work 67989
+untangle-idea 66387
