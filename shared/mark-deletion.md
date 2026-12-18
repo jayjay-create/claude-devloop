@@ -48,7 +48,8 @@ reason — the finishing sentence opens it, or the stop that ended the run;
 what was merged, each pull request by its title; what is open and the next
 run takes up — a task not built, a spec still open, a loose `raised-here`
 issue waiting and why, an issue this run filed for a later build, a pull
-request armed and still waiting; and what was installed under their yes. The
+request armed and still waiting; and what was installed, each by name and
+command. The
 second, under a heading for what is theirs to do: what they have to decide
 or do — an issue labelled `needs-human` the run raised, a `skipped (user)`
 row the skill sends there, a change still set aside, the branch with their

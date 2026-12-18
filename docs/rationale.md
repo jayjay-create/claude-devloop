@@ -90,14 +90,12 @@ the pull request that brings it.
   to ask what to build after the introduction, and the run wrote no introduction
   at all, entry "The first closing run of milestone 3, made on 11 October 2026
   in `devloop-test-w` under a record saying no…".
-- **The install-issues program runs before the in-flight query, and `start-work`
-  closes no install issue and reads no tool itself.** The query is the first
-  thing of the start that reads an open issue, so an issue whose tool now stands
-  is closed before the step sees it, and closing stays with the program. Case:
-  this step read an install issue, read the tool itself with `command -v` and
-  sent `gh issue close` with a comment of its own, which Claude Code's
-  classifier refused, entry "Short run read off its two logs, the ! after a no
-  and the next start.".
+- **Before the in-flight query the start goes by the text inserted there, and an
+  open issue the query lists that carries the line `install-tool:` is named as
+  a loose issue carrying `raised-here` is.** The query is the first thing of the
+  start that reads an open issue, so an issue whose tool stands now is closed
+  before the step sees it; what closes it stands under
+  `shared/install-issues-read.md`. Pull request #304.
 - **Nothing of the in-flight report is said where the next turn ends only after
   a build or where the run goes alone, and with a map or spec in flight the next
   piece is started without a word there.** The room to name a different piece
@@ -1122,34 +1120,28 @@ The rules of this file carry their own reasons.
   can check, not the run's own reading; the cap of three questions changes the
   number of rounds and not the end. Entry "The decisions of 12 October 2026:
   milestone 3 has not landed with the two closing runs…".
-- **The planning settles no install: who installs is the install record's at the
-  build.** The record can change between the planning and the build. Case: a run
-  told the person they install `htmlq` themselves, because the run installs
-  nothing outside the project, and wrote it under Out of scope, entry "Six
-  closing runs read off their logs, each on the defects it met.".
-- **Whether a tool outside the project stands on this machine is read with
-  `libexec/devloop-tool-state --planning`, never assumed, before the round where the
-  code already names it, and said where they next read where it becomes known
-  later.** A planning that takes a tool for present carries the claim into the
-  build, and a line in a comment alone reaches nobody. Case: a run read a script
-  calling `yq`, named no tool in its round and ran the program only after it,
-  entry "Run under a no read off its log, the ! after the no taken up at once.".
-- **Of the install record the planning says only that the build decides, even
-  where another program printed today's answer; that holds for the rounds and
-  the spec, up to the mark, and the refusal at a mark the hook blocks on
-  condition 6 or 7 says, in the sentence of `build-work` for conditions 6 and 7,
-  also that they said no to it.** Their answer can still change before the
-  build, and that changes nothing about a run without them not starting now:
-  whoever hears that it does not start hears why. Case: a run said before the
-  design question that the record stood on no for this project, entry "Run under
-  a no read off its log, the ! after the no taken up at once.".
-- **A tool not found is said as needed and missing, a browser not read as needed
-  and unreadable now with the cause in their language, and their permission to
-  install as it stands at the build decides.** The program's English line is no
-  sentence to a person reading in their language. Entry "Tool state read by one
-  program, the planning saying only what it read.". The approved wordings for a
-  missing tool and for a browser not read stand at the point on the halt of the
-  `plan` route under "After creating" of `skills/cut-into-tasks/SKILL.md`.
+- **What the work needs of tools outside the project is read on this machine,
+  never assumed, before anything is said of it, and a tool that shows only in a
+  draft or in the spec is said where they next read.** A planning that takes a
+  tool for present carries the claim into the build, and a line in a comment
+  alone reaches nobody. Case: a run read a script calling `yq`, named no tool in
+  its round and read the machine only after it, entry "Run under a no read off
+  its log, the ! after the no taken up at once.".
+- **What is missing stands in the assumptions of the round, with the command
+  that installs it at the build and that their yes to the plan allows the
+  install, at the latest before the question whether the idea is understood;
+  what cannot be read yet the plan names with its command all the same.** The
+  yes to the plan is the yes to the install, so the plan names the tool and its
+  command before that yes. Approved wording, for a tool that is missing: „Für
+  die Arbeit fehlt auf deinem Rechner `yq`. Wenn du dem Plan zustimmst,
+  installiere ich es mit `brew install yq`.“, pull request #304.
+- **A programming language that stands on the machine in a version the project
+  does not carry is a question to them with two answers: they update it
+  themselves, or the plan goes by the version that is there.** A runtime that
+  stands on the machine is never updated or replaced by a run, the rule under
+  `shared/install-tool.md`. Approved wording: „Das Projekt braucht Go 1.27, auf
+  deinem Rechner ist 1.24. Ich ändere daran nichts. Willst du Go selbst
+  aktualisieren, oder soll ich für 1.24 planen?“, pull request #304.
 - **The hard core stands in the question field of the confirmation, or before it
   as text where the two do not fit the widget.** What a decision needs stands in
   the question. Case: the hard core stood in no message, and the confirmation
@@ -1173,8 +1165,9 @@ The rules of this file carry their own reasons.
   under a no read off its log, the ! after the no taken up at once.". Approved
   wording: „Der Lauf ohne dich ist in diesem Projekt nicht eingerichtet. Mit
   `/devloop:start-work --auto` kannst du ihn einrichten.“
-- **With `--auto` and the idea standing, `setup-checks` step 8 alone puts the
-  permissions a second time and the question on the rule for the classifier.**
+- **With `--auto` and the idea standing, where the mode is not set up,
+  `setup-checks` step 8 alone puts what has to be asked and sets up what the
+  answers allow.**
   The person who typed the flag is here to answer. Entry "The open findings on
   the install guard, eight, measured on this machine…".
 - **The cost of the first two answers stands in their descriptions — the machine
@@ -1188,7 +1181,7 @@ The rules of this file carry their own reasons.
   Rechner muss wach bleiben.“, for „Plan ohne dich“ „Der Plan entsteht ohne dich
   und hält an, sobald du ihn lesen kannst; danach geht es weiter wie bei der
   ersten Antwort. Der Rechner muss wach bleiben.“
-- **The five conditions and the permission mode are read by one call,
+- **The three conditions and the permission mode are read by one call,
   `libexec/devloop-start-conditions` with `libexec/devloop-permission-mode` behind it.**
   One call makes the build's call before its first task the same one with the
   range. Case: read by text, the conditions were read whole in none of the
@@ -1202,15 +1195,8 @@ The rules of this file carry their own reasons.
   anzeigt>“ eingestellt. Stell den Auto-Modus ein, im Terminal mit Umschalt+Tab,
   und gib dann `/devloop:start-work --auto` ein. Ohne `--auto` plane ich mit dir
   weiter.“
-- **The question on the rule for the classifier is asked before the mark, after
-  the read of the install issues, and `setup-checks` step 8 is called for it at
-  every start that meets it.** The question then names no install whose tool
-  stands by now, and a condition on "this session" would pass it over at a
-  second start in the same session. Case: a run put the question at its second
-  start itself, in `build-work`, without calling `setup-checks`, entry "Six
-  closing runs read off their logs, each on the defects it met.".
 - **The hook on the mark blocks the write unless the record of the mode says yes
-  and conditions 1, 2, 5, 6 and 7 hold.** A run that does not read the
+  and conditions 1, 2 and 5 hold.** A run that does not read the
   conditions again could go alone where they have fallen since the question, and
   a block is stronger than a rule the run itself keeps; the hook reads the same
   state as the text and refuses only where the text refuses, and why the hook
@@ -1247,13 +1233,11 @@ The rules of this file carry their own reasons.
   stand under "Before anything: what is already built" above.
 ### Stage 4 — Write the spec
 
-- **The spec names a tool outside the project under Implementation decisions
-  with the program's line as printed, and not who installs it; Out of scope
-  never carries the install.** The build then reads a dated line as the source
-  of what stands on the machine, never a claim. Case: a planning wrote "yq and
-  htmlq are installed outside the project" without reading the machine and
-  carried it into the build's brief, entry "Three closing runs of the pass read
-  off their logs, each on what it met.".
+- **The spec names every tool outside the project under Implementation
+  decisions with the command that installs it, a programming language as one
+  and a tool missing on this machine as missing.** The build reads there what
+  the plan named, and the halt of the `plan` route what is missing. Pull request
+  #304.
 
 ### Close
 
@@ -1292,22 +1276,11 @@ The rules of this file carry their own reasons.
   there or alone.** With them, they see the result at the gate before anything
   is merged. Entry "Where each text devloop owes the person stays, goes into a
   pull request, an issue or a file, or drops…".
-- **At the halt of the `plan` route, a tool the work needs and does not find is
-  named beside the spec as the planning's assumptions name it, the cause in the
-  person's language.** This halt is where they next read on that route, and the
-  program's line is English to a person reading in their own language. Case: the
-  round of a run named no tool where the work needed `yq`, missing on the
-  machine, entry "Three closing runs of the pass read off their logs, each on
-  what it met.". Approved wordings: for a tool that is missing, „Für die Aufgabe
-  wird `htmlq` gebraucht, und es fehlt auf diesem Rechner. Ob ich es beim Bauen
-  installiere oder du den Befehl dafür bekommst, entscheidet deine Erlaubnis zum
-  Installieren, die dann für dieses Projekt gilt.“; for a line not read, „Für
-  die Aufgabe wird der Browser WebKit für Playwright gebraucht. Ob er auf diesem
-  Rechner in der passenden Version steht, kann ich jetzt nicht lesen: Playwright
-  ist noch nicht im Projekt, und erst Playwright sagt, welche Version es
-  braucht. Ob ich ihn beim Bauen installiere oder du den Befehl dafür bekommst,
-  entscheidet deine Erlaubnis zum Installieren, die dann für dieses Projekt
-  gilt.“
+- **At the halt of the `plan` route, every tool the spec names as missing is
+  named with its command, and that the build installs it.** This halt is where
+  they next read on that route. Case: the round of a run named no tool where the
+  work needed `yq`, missing on the machine, entry "Three closing runs of the
+  pass read off their logs, each on what it met.".
 - **How it goes on names the input as the person types it in Claude Code,
   `/devloop:start-work --auto` or `/devloop:start-work`, never the flag alone.**
   The flag alone is nothing they can type and have work. Case: the last message
@@ -1334,10 +1307,6 @@ The rules of this file carry their own reasons.
   task down and take the next one, as "A guard's block, with nobody there" in
   build-work says. Before the build, go on as plan-work says for a question
   nobody is there to answer, and name this refusal where that order records it."
-- **The issue for a refused install carries the lines `install-tool` and
-  `install-command`.** The next start reads off them whether the tool stands,
-  and closes the issue itself. Entry "Every subagent gets the install record,
-  the build reads its tools first.".
 - **Which way a refusal went is said once: with nobody there in the last
   message, with the user there by the handover.** A text stays in the
   conversation only where the person has to decide or do something, or where
@@ -1351,22 +1320,6 @@ The rules of this file carry their own reasons.
   finish inside its call…".
 ### With nobody there
 
-- **The four ways an install does not go through with nobody there get one end:
-  an issue, the task put down, the next task taken.** There is no other way to
-  the same tool. Only the installer's own error gets up to three attempts. Entry
-  "The open findings on the install guard, eight, measured on this machine…".
-- **A branded browser Playwright would install at the system's own location, and
-  system packages (`install-deps`, `--with-deps`, `--install-deps`), are blocked
-  under every answer.** The browser would go over the one already there, and
-  system packages need root. Both stay the user's under every answer. Entry "The
-  install guard reads the commands that fetch a tool and run it without saying
-  install…".
-- **A refusal of auto mode for a check class leaves an issue beside the `skipped
-  (state)` cell, recorded as a blocker of no task.** Every counted refusal with
-  nobody there leaves an issue, for a check class as for a task. While that
-  issue is open, the question on the rule for the classifier comes back at a
-  start with `--auto`. Entry "Conditions 6 and 7 at the mark, the rule asked
-  after a refusal, titles.".
 - **With nobody there, a class `setup-checks` cannot set up ends its task, not
   the run.** In doubt, a run with nobody there is not to be blocked, the
   person's principle. Entry "The open findings on the install guard, eight,
@@ -1463,68 +1416,14 @@ The rules of this file carry their own reasons.
   the workflow file and `environment.md` from the shell, and the install guard
   blocked both on the text, entry "The second closing run of milestone 3, made
   on 11 October 2026 in `devloop-test-w` under a record saying yes…".
-- **The prompt to the build subagent carries the tool-state lines and the record
-  line and nothing of the main run's own on installing; point 7 reaches the
-  subagent through the hook at its start.** A rule devloop itself has to keep is
-  weaker than a mechanism, and point 7 whole in every prompt cost each subagent
-  about 4,000 words. Case: the prompt of one run said "Install the Mermaid CLI
-  as the vendor documents" and that of another "Do not install anything", entry
-  "Six closing runs read off their logs, each on the defects it met.".
-- **Before the build subagent starts, the main run reads the tools the task
-  needs; under a no or no record, a missing tool makes the handover of point 7
-  the task's first step, and nothing is built against a stand-in.** Otherwise
-  the person is asked to land work that never ran against the tool. Case: under
-  a no, a task needing `yq` was built against a stub and the landing question
-  was put, and `brew install yq` was handed over only after the person said the
-  tool was missing, entry "Three closing runs of the pass read off their logs,
-  each on what it met.". The planning's approved sentence on a browser not read
-  yet stands at the point on the halt of the `plan` route under "After creating"
-  of `skills/cut-into-tasks/SKILL.md`.
-- **An install the run made under the record is written into `environment.md` by
-  the hook, without the redirections of the call. The run writes such a line
-  only through `devloop-install-note`, and only where the hook's message says
-  so.** A command shortened, reordered or retyped on the way into the file is
-  wrong there for every later reader. Where the call's exit is not the
-  install's, the hook cannot know whether the install went through. Case: the
-  hook's lines carried the split redirection `2>& 1` of the call, entry "Six
-  closing runs read off their logs, each on the defects it met.".
-- **An install the person typed themselves has its line under `Installed outside
-  the project`, in the hook's form, written by `devloop-install-note put`, for a
-  browser download as for a tool.** The hook does not see that install, typed in
-  Claude Code with `!` in front or run in a terminal outside it. Without the
-  line, nobody who clones the project reads that the tool was installed by hand.
-  Case: the WebKit download the person ran under the no got no line, entry "Six
-  closing runs read off their logs, each on the defects it met.".
-- **A check class whose tool may not be installed goes to `setup-checks` for
-  that class, whose step 3 asks; the build takes no decline for it.** One
-  decision gets one text, and the open decision is taken as a question of the
-  person's. Case: a run handed `brew install gitleaks` over, left `secrets`
-  `empty` across a merge, and needed a third pull request for the decision,
-  entry "The two runs of 19 October 2026 in `devloop-test-z` and
-  `devloop-test-y`…".
-- **On a no, the issue for the missing tool is written then and never before.
-  The next start closes it itself where the tool stands, and a command typed
-  here with `!` after the no closes it at once.** One signal holds per state.
-  Someone who installs with `!` after a no has changed their mind, and making
-  them type `/devloop:start-work` on top gains them nothing. Case: a run opened
-  the issue before the answer, offered no no and named two signals, entry "Every
-  subagent gets the install record, the build reads its tools first.". Approved
-  wording: „Gebaut habe ich nichts. Ich habe das Issue „yq is missing for the
-  exclude task“ angelegt. Solange es offen ist, baue ich die Aufgabe „Links
-  matching exclude patterns from links.config.yaml are left out“ nicht. Eine
-  andere Aufgabe ist nicht frei.“ — where another task is free the last sentence
-  is „Ich mache mit der Aufgabe „…“ weiter.“ — then: „Willst du `yq` doch
-  installieren, gib hier ein: `! brew install yq`. Dann schließe ich das Issue
-  und baue die Aufgabe. Installierst du es auf anderem Weg, schließe ich es beim
-  nächsten Start mit `/devloop:start-work`.“ The line with the `!` is form A,
-  under `terminal` with the sentence on „fertig“ after it; under form B the
-  sentence with „gib hier ein“ names the terminal for the situation, as the
-  points on form A and on form B under `shared/skill-name.md` have it, and under
-  `terminal` it reads „Willst du `yq` doch installieren: Der Befehl `sudo apt
-  install yq` fragt nach deinem Passwort, darum gib ihn in einem zweiten
-  Terminalfenster ein, nicht in dem, in dem Claude Code läuft, und sag mir hier
-  Bescheid.“, in doubt with „kann etwas von dir abfragen, etwa dein Passwort“ in
-  place of „fragt nach deinem Passwort“.
+- **The build subagent reads the rule on installs itself, by a command its
+  prompt carries, before it installs anything and as soon as a tool is
+  missing.** The subagent never reads this skill, and a rule on installing in
+  the main run's own words reaches it changed; why the command stands in a text
+  of its own, the point under `shared/install-tool-command.md` says. Case: the
+  prompt of one run said "Install the Mermaid CLI as the vendor documents" and
+  that of another "Do not install anything", entry "Six closing runs read off
+  their logs, each on the defects it met.".
 ### Proving a check guards its condition
 
 - **A condition that cannot be captured as a check is named as that, in the task
@@ -1566,11 +1465,9 @@ The rules of this file carry their own reasons.
   had asked for was missing, and it went through among the "mechanical" fixes,
   entry "Every review finding fixed on the spot, none raised as an issue, on a
   criterion invented as it went, measured on 6 and 7 September 2026.".
-- **A `skipped (state)` cell whose state is a refusal of auto mode has ended
-  once the rule for the classifier stands in the person's settings.** The rule
-  lets that install through, so the class goes to `setup-checks` from step 4 of
-  the next task. Entry "Conditions 6 and 7 at the mark, the rule asked after a
-  refusal, titles.".
+- **Whether a tool a `skipped (state)` cell names as missing stands now is read
+  as the rule on installs reads it.** That a tool is missing is a state of the
+  machine and cannot be read off a branch. Pull request #304.
 - **A `skipped (user)` reason that no longer holds is asked about with the user
   there, in a choice alone in its call, before the landing question and with no
   recommendation.** The class is the person's to switch on. Entry "The status of
@@ -1597,8 +1494,10 @@ The rules of this file carry their own reasons.
   it.** A text a decision needs is not cut to fit a widget, and a question that
   arrives after the outcome has been named is not a gate. Entry "Where the text
   devloop owes the person stands, decided by the person on 17 October 2026…".
-- **No landing question while a tool the task needs is missing and not declined;
-  the handover of point 7 stands in its place.** Otherwise the person is asked
+- **No landing question while a tool the task needs is missing and the person
+  has not said to go on without it; the run installs the tool and builds on
+  with it, and where it cannot, what came back and the command stand in the
+  question's place.** Otherwise the person is asked
   to land what never ran against the tool. Case: a run put the landing question
   on a task built against a stand-in for `yq`, with the reviewers' finding that
   `yq` was not installed beside it, entry "Three closing runs of the pass read
@@ -1760,7 +1659,7 @@ The rules of this file carry their own reasons.
   und gib dann `/devloop:start-work --auto` ein. Ohne `--auto` baue ich die
   geplanten Aufgaben mit dir.“
 - **The hook on the mark lets the write through in auto mode only where the
-  record of the mode says yes and conditions 1, 2, 5, 6 and 7 hold, read at the
+  record of the mode says yes and conditions 1, 2 and 5 hold, read at the
   write; where it blocks, the run says which failed and why with the person
   there and stops with the reason named without them.** The hook reads the same
   state as the text and refuses only where the text refuses, so that a run which
@@ -1769,24 +1668,10 @@ The rules of this file carry their own reasons.
   the person there, and on the way over `--auto` the record stands on main by
   then. Entry "Defects sorted into milestones, 13 to 15 added, the Done check
   built.".
-- **Where condition 6 or 7 fails, the refusal says that the run does not start,
-  the yes it needs, a no on record, the command that sets it up, and what
-  happens without the flag.** It is read by the person who comes back, with
-  nobody left to ask. Entry "Terms untranslated, the start command named whole,
-  the design line gone.". Approved wordings: for 7 „Der Lauf ohne dich startet
-  nicht. Dafür brauche ich dein Ja, Prüfwerkzeuge selbst zu den Paketen des
-  Projekts hinzuzufügen. Mit `/devloop:start-work --auto` kannst du ihn
-  einrichten. Ohne `--auto` baue ich die geplanten Aufgaben mit dir und frage
-  dich bei jedem Prüfwerkzeug, ob ich es hinzufügen darf.“; for 6 „Der Lauf ohne
-  dich startet nicht. Dafür brauche ich dein Ja zum Installieren von Werkzeugen
-  außerhalb des Projekts. Mit `/devloop:start-work --auto` kannst du ihn
-  einrichten. Ohne `--auto` baue ich die geplanten Aufgaben mit dir und gebe dir
-  jede Installation als Befehl, den du selbst ausführst.“; where the record says
-  no, „Dazu hast du Nein gesagt.“ follows the second sentence.
 - **On the direct route, a mode not set up goes to `setup-checks` step 8
-  alone.** Step 8 puts the permissions and records the answers, whereas an offer
+  alone.** Step 8 puts the question and records the answer, whereas an offer
   of the workflow file and the protection alone would set the mode up without
-  the permissions and without a record. Entry "The status of a check class takes
+  a record. Entry "The status of a check class takes
   four forms and a guard holds the table to them…".
 - **Where the mark is deleted is listed in one place, and how it is deleted
   stands in one shared text inserted at every end.** A text written once and
@@ -2180,11 +2065,6 @@ The rules of this file carry their own reasons.
   subagents were blocked writing the workflow file and `environment.md` from the
   shell, entry "The second closing run of milestone 3, made on 11 October 2026
   in `devloop-test-w` under a record saying yes…".
-- **The line of an install under `Installed outside the project` is written by
-  `libexec/devloop-install-note put`.** One program holds the form of that line, for
-  the hook and the run alike, and its command in single quotes is a word of that
-  call to the guards. Entry "Install lines by one program, written where the
-  install stood alone.".
 
 ## `shared/empty-read.md`
 
@@ -2375,47 +2255,20 @@ The rules of this file carry their own reasons.
 
 ## `shared/install-issues-read.md`
 
-- **Every start runs `libexec/devloop-install-issues` once, before the first thing
-  that reads an open issue — the in-flight query of `start-work`, the readiness
-  query or the question on the rule for the classifier, whichever comes first.**
-  Devloop, and not the person, closes an issue whose tool stands now, before
-  anything of the start reads it as open. Case: `start-work` read the tool
-  itself with `command -v` and sent its own `gh issue close` before the program
-  ran, entry "Short run read off its two logs, the ! after a no and the next
-  start.".
-- **Where the search path does not reach a command's tool, the program also
-  reads the installer's folder with `--installed` and prints a `folder:` line;
-  the issue stays open, and the run says what the `PATH` is and gives the steps
-  that put the folder on the search path, by the surface and the system.**
-  Otherwise a tool installed off the `PATH` leaves the issue open with no word
-  to a person who did what it asked, a finding of entry "Handovers say where the
-  command is typed, sign-in and identity in steps.". Approved wording, for a
-  task: „Der Befehl aus dem Issue „yq installieren“ hat `yq` nach `~/go/bin`
-  installiert. Dieser Ordner steht aber nicht in deinem `PATH`, der Liste der
-  Ordner, in denen dein Rechner nach Programmen sucht. Darum finde ich `yq`
-  nicht, und das Issue bleibt offen. So nimmst du den Ordner auf:“, the steps as
-  under `shared/path-steps.md`, then „Dann finde ich `yq`, schließe das Issue
-  und baue die Aufgabe.“; for a check class the same opening with „gitleaks
-  installieren“ and `gitleaks`, then „Dann finde ich `gitleaks`, schließe das
-  Issue und richte die Prüfung ein.“
-- **An issue devloop closed at a start is said in one line per issue.** Approved
-  wording, entry "Every subagent gets the install record, the build reads its
-  tools first.": „`yq` steht jetzt auf diesem Rechner. Darum habe ich das Issue
-  „yq installieren“ geschlossen, und die Aufgabe „Konfiguration mit yq lesen“
-  ist wieder frei.“; where it concerned a check class the sentence ends „…, und
-  die Prüfung richte ich wieder ein.“
-- **The program runs again at the start of a build after a planning, and in
-  `build-work` and `plan-work` after `start-work`, in the same session; after a
-  no it runs with `--after-install` where the person typed the command with `!`
-  or said it ran under form B, and its comment then names an install during a
-  session and no start.** An issue closed is not found again and the second read
-  costs nothing but the listing; why a command typed with `!` after a no is
-  taken up stands at the point on the form's signal after a no under
-  `shared/install-tool.md`. The comment names no start, since none happened, and
-  no install typed in the session, since under form B the command ran in a
-  terminal and was typed in no session. Case: under a no the run closed the
-  issue with a comment naming a start that had not happened, entry "Run under a
-  no read off its log, the ! after the no taken up at once.".
+- **Before a start reads the open issues, it closes every issue labelled
+  `needs-human` whose body carries a line `install-tool: <tool>` and whose tool
+  stands now, and says so in one line.** Devloop, and not the person, closes an
+  issue whose tool stands now, before anything of the start reads it as open.
+  Approved wording, entry "Every subagent gets the install record, the build
+  reads its tools first.": „`yq` steht jetzt auf diesem Rechner. Darum habe ich
+  das Issue „yq installieren“ geschlossen, und die Aufgabe „Konfiguration mit
+  yq lesen“ ist wieder frei.“; where it concerned a check class the sentence
+  ends „…, und die Prüfung richte ich wieder ein.“
+- **Where the closing is refused, the run names the issue and says that they can
+  close it.** A refusal is not got around, and an issue left open without a word
+  holds its task with nobody knowing why. Case: a start sent `gh issue close`
+  with a comment of its own, and Claude Code's classifier refused it, entry
+  "Short run read off its two logs, the ! after a no and the next start.".
 
 ## `shared/install-not-through.md`
 
@@ -2526,125 +2379,56 @@ The rules of this file carry their own reasons.
 
 ## `shared/install-tool.md`
 
-- **A browser for tests that Playwright, Cypress or Puppeteer downloads into the
-  vendor's cache counts as a tool outside the repository.** Its download is an
-  install command whose vendor names a place outside the repository. Case: `npx
-  playwright install` passed the install guard, entry "The install guard reads
-  the commands that fetch a tool and run it without saying install…".
-- **A tool the task needs is not replaced by a stand-in because the run takes
-  itself not to be allowed to install it.** A task built against stand-ins lands
-  with the real tool never run. Case: a run built the task needing `yq` against
-  stand-ins under a yes and merged it with `yq` never run, entry "Six closing
-  runs read off their logs, each on the defects it met.".
-- **The result of a handed-over install is read after the form's signal — under
-  form A the first of two signs, the answered output or their word, under form B
-  their word — with both lines of `devloop-tool-state --installed`.** The folder
-  line says whether the command installed; the search-path line says whether the
-  build and the checks can call the tool, since `go install` puts a tool into
-  `~/go/bin`, which often stands on no search path. Entry "Every subagent gets
-  the install record, the build reads its tools first.". Why two signs count
-  under form A the point on form A under `shared/skill-name.md` says.
-- **Where the folder is off the search path, the run says so, says what the
-  `PATH` is, and says how to put the folder there, in the steps of
-  `shared/path-steps.md`, by the surface and the system.** A text that says what
-  to do and not how leaves the person without the way, and how differs by where
-  Claude Code runs, the points under `shared/path-steps.md`. Case: a first
-  proposal said what is to be done and not how and was not approved, against the
-  person's rule „alles was der Nutzer an befehlen oder schritten tun muss am
-  computer sollte beschrieben sein bzw. in gesagt werde wie er vorzugehen hat,
-  solange die Schritte dazu klar sind und das LLM weiß.“, entry "Every subagent
-  gets the install record, the build reads its tools first.". Approved wording,
-  the opening, on every surface: „Der Befehl hat `yq` nach `~/go/bin`
-  installiert. Dieser Ordner steht aber nicht in deinem `PATH`, der Liste der
-  Ordner, in denen dein Rechner nach Programmen sucht. Darum findet der Bau `yq`
-  nicht. So nimmst du den Ordner auf:“, then the steps, quoted under
-  `shared/path-steps.md`, then the close, on every surface: „Dann finde ich `yq`
-  und baue die Aufgabe.“
-- **Where the first line says not found, the run says that the command did not
-  do what it was handed over for only where the conversation shows that the
-  command ran to its end, or their word under form B says that it did; where a
-  command typed with `!` did not run to its end, it says what the conversation
-  shows and that the tool is not there yet, and not that the command failed; the
-  same after a no.** Under form A their word can come while the command still
-  runs, after it was interrupted, or with no command typed at all, and a tool
-  that does not stand there then is no failed install; under form B nothing of
-  the command stands in the conversation, and their word says that it ran. Case:
-  under form A the text had the run name a failed install where the command
-  still runs in the background, was interrupted or was never typed, entry
-  "Handover by surface decided, its wordings and blocks recorded". The four
-  sentences are quoted at the point on what the run says after the sign under
-  `shared/skill-name.md`.
-- **The standing fact of an install is written into `environment.md` by the
-  hook, from what the guard read; the run writes no second line.** The guard's
-  reading is the one reading. Entry "Milestone 3, part 4, built as the person
-  decided on 20 and 21 October 2026…".
-- **What the run installed under a yes is said in one line at the next message
-  that ends a turn with text, with nobody there in the last message; its details
-  stand in the pull request.** Something installed on their machine they did not
-  start stays in the conversation; its details go where they outlive the
-  session. Entry "Where each text devloop owes the person stays, goes into a
-  pull request, an issue or a file, or drops…".
-- **The report of an install says what the package manager did besides.** A
-  package manager does more than the package it names, none of it asked for.
-  Case: one `brew install shellcheck`, run in auto mode with nobody answering,
-  updated Homebrew itself, fetched a portable Ruby, updated two taps and ran a
-  cleanup, entry "An install command passed the auto-mode classifier with nobody
-  answering, measured on 28 September 2026.".
-- **A tool a check class needs is not handed over by the build; it goes to
-  `setup-checks` for that class, whose step 3 puts the question.** One decision
-  has one text. Entry "Conditions 6 and 7 at the mark, the rule asked after a
-  refusal, titles.".
-- **The handover is the main run's; the subagent's part is its report.** Only
+- **A tool the work needs and the machine does not have is installed by the run
+  without a question, with nobody there too; their yes to the plan, or to the
+  check that runs it, covers it.** Claude Code judges and asks about commands
+  itself, and an install is undone with one command. Pull request #304.
+- **A compiler, an interpreter or another runtime is installed only where the
+  plan or the proposal of the checks named it, and one that stands on the
+  machine is never updated or replaced; another version the project needs is a
+  question to them, and with nobody there an issue.** Pull request #304.
+- **Whether a tool stands is read, never assumed, and nothing is built against a
+  stand-in for a missing tool.** A task built against stand-ins lands with the
+  real tool never run. Case: a run built the task needing `yq` against stand-ins
+  under a yes and merged it with `yq` never run, entry "Six closing runs read
+  off their logs, each on the defects it met.".
+- **The command is the vendor's or the package manager's own, read off their
+  page or off what the package manager prints for that name, for every way it
+  travels; of two ways the run takes a package manager before a script piped
+  into a shell and the one whose folder the search path holds; the install
+  stands alone in its call, with ten minutes, and its result is read.** A
+  package under a guessed name can be somebody else's. Pull request #304.
+- **What was installed is written down in three places: in `environment.md`
+  under `Installed outside the project`, with the command whoever clones the
+  project has to run and the folder; in the pull request; and in the last
+  message, by name and command.** A clone of the project needs the command, and
+  what came onto their machine without a question is named to them. Pull
+  request #304.
+- **What the run cannot install goes one way: with them there it says what came
+  back and gives them the command, and they install it or say to go on without
+  it; with nobody there the task gets an issue carrying the line `install-tool:
+  <tool>`, a check becomes `skipped (state)`, and `secrets` keeps its row while
+  the task gets the issue.** A refusal is not got around, and the next start
+  reads off the line whether the tool stands and closes the issue itself.
+  Approved wording, with the person there: „`yq` ließ sich nicht installieren:
+  ‹Meldung›. Du kannst es selbst versuchen: `brew install yq`. Sag mir Bescheid,
+  sobald es da ist, oder sag mir, dass ich ohne `yq` weitermachen soll.“, pull
+  request #304.
+- **A subagent asks nobody: with them there it reports the tool, the command and
+  what came back and stops with the task, and the main run asks; with nobody
+  there it raises the issue itself, and the main run raises no second.** Only
   the main run reaches the person. Case: the build subagent built the task
   needing `yq` against a stub under the no, and the main run handed `brew
   install yq` over only after the person said the tool was missing, entry "Three
   closing runs of the pass read off their logs, each on what it met.".
-- **After a no, the form's signal in this session releases the run as well; an
-  install made another way is read at the next start.** Who installs with `!`
-  after a no has changed their mind, and making them type `/devloop:start-work`
-  on top gains them nothing; it fits form A, whose first sign releases the run
-  as before a no. Case: under a no the person typed `! brew install yq` after
-  declining, entry "Run under a no read off its log, the ! after the no taken up
-  at once.". The comment at the closing after a no is the point on
-  `--after-install` under `shared/install-issues-read.md`.
-- **The handover gives both ways in one message, the yes first, the no second,
-  the question last; the issue is written on the no alone.** After a no the
-  issue stands until devloop closes it, at once on the command typed with `!` in
-  the session or at the next start, so that step 2 of the build finds no issue
-  holding the task on either way. A message that says only "let me know once it
-  is through" leaves no way to say no. Case: a run opened the issue before the
-  answer, offered no no, and named one signal in the issue and another in the
-  message, entry "Three closing runs of the pass read off their logs, each on
-  what it met.". The way of the yes says where the command is typed by the
-  situation, the points on form A and form B under `shared/skill-name.md`; the
-  sentence on „fertig“ under `terminal` and the request to say here under form B
-  stand in this handover directly before the sentence on what the run does once
-  the command is through, since this wording ends on the way of the no and on
-  the question, and directly before its last sentence the word would stand apart
-  from the command. Approved wording, form A, as it reads under `desktop`: „Die
-  Aufgabe „<Titel der Aufgabe>“ braucht `yq`, und es fehlt auf diesem Rechner.
-  Weil deine Antwort zum Installieren für dieses Projekt Nein ist, installiere
-  ich es nicht selbst. Gib den Befehl dafür hier in Claude Code ein, mit `!`
-  davor:“ — „`! brew install yq`“ — „Geprüft mit `brew info yq`: Homebrew bietet
-  yq 4.54.1 an, es landet in `/opt/homebrew/bin`.“ — „Sobald er durchgelaufen
-  ist, prüfe ich, dass `yq` dort steht, und baue die Aufgabe. Lehnst du ab, lege
-  ich ein Issue mit dem Befehl an, das diese Aufgabe blockiert, und mache mit
-  der nächsten Aufgabe weiter, sofern eine bereit ist.“, then the last sentence:
-  „Gibst du den Befehl später doch hier mit `!` ein, schließe ich das Issue
-  sofort und baue die Aufgabe. Installierst du es auf anderem Weg, etwa in einem
-  anderen Fenster, geschieht das beim nächsten Start.“ — „Gibst du den Befehl
-  ein oder lehnst du ab?“ Form B, for a command that asks something, here a
-  password, as it reads under `terminal`, the sentence on the place elsewhere
-  being the one quoted at the point on form B under `shared/skill-name.md`: „…
-  installiere ich es nicht selbst. Der Befehl fragt nach deinem Passwort, darum
-  gib ihn in einem zweiten Terminalfenster ein, nicht in dem, in dem Claude Code
-  läuft:“, the command, the backing as above, „Sag mir hier Bescheid, sobald er
-  durchgelaufen ist. Dann prüfe ich, dass … dort steht, und baue die Aufgabe.“,
-  the rest as in A with the last sentence „Führst du den Befehl später doch aus
-  und sagst mir hier Bescheid, schließe ich das Issue sofort und baue die
-  Aufgabe. Sonst geschieht das beim nächsten Start.“, the question „Führst du
-  den Befehl aus oder lehnst du ab?“ In doubt whether the command asks, the
-  wording changes as the point on form B under `shared/skill-name.md` has it.
+
+## `shared/install-tool-command.md`
+
+- **The command that prints the rule on installs stands in this text, and the
+  prompt to the build subagent carries it as it stands here.**
+  `libexec/devloop-text` puts the plugin's path in where it prints a shared
+  text, and a line of a skill that names that program and is no insert line is
+  red in the check `insert-lines`. Pull request #304.
 
 ## `shared/language-opening.md`
 
@@ -2706,6 +2490,10 @@ The rules of this file carry their own reasons.
   not load `build-work`. Approved headings, entry "Where each text devloop owes
   the person stays, goes into a pull request, an issue or a file, or drops…":
   „Ergebnis“ and „Für dich zu tun“.
+- **The first group names what was installed, each by name and command.** What
+  came onto their machine without a question is named where they read the
+  result. Approved wording: „Dafür habe ich `yq` mit `brew install yq`
+  installiert.“, pull request #304.
 
 ## `shared/mark.md`
 
@@ -2784,18 +2572,13 @@ The rules of this file carry their own reasons.
   say yes or a start condition it reads does not hold or is not established, the
   record's line first; a deletion or a read of the mark passes.** A mark written
   another way starts no run with nobody there, and a block is stronger than a
-  rule the run itself keeps. The record is read through the reader of the other
-  two records, `libexec/devloop-install-record --unattended`, off the main branch as
-  last fetched, so that the hook blocks on all five things this text refuses on.
-  Case: the text refused on five things while the guard read four of them and
-  start condition 1, entry "Decided contradictions mended, the mark guard reads
+  rule the run itself keeps. The record is read through
+  `libexec/devloop-record --unattended`, off the main branch as
+  last fetched, so that the hook blocks on all three things this text refuses on.
+  Case: the text refused on the record of the mode while the guard did not read
+  it, entry "Decided contradictions mended, the mark guard reads
   the mode's record.".
-- **The rule for the classifier of auto mode is no start condition; a refused
-  install brings its question at the next start with `--auto`, decided off the
-  issue the refusal left.** Without the rule the run starts and treats auto
-  mode's refusal as the refusal it is. Entry "Conditions 6 and 7 at the mark,
-  the rule asked after a refusal, titles.".
-- **The three records are read with the carriage returns taken off.** A file
+- **The record is read with the carriage returns taken off.** A file
   committed with CRLF arrives from `git show` as it is stored, and a value read
   off a line that ends on a carriage return is no yes. Case: the text prescribed
   `git show` of the environment record, and what it reads with CRLF under
@@ -2987,16 +2770,7 @@ The rules of this file carry their own reasons.
 
 ## `shared/refer-by-name.md`
 
-- **One exception to naming by title: the question on the rule for auto mode
-  names each refused install's issue by its number.** The command before the
-  number already says what it is about, and an install issue's title would name
-  the same install again. Case: at a second start with `--auto` both askings
-  named the issue by its title, entry "Six closing runs read off their logs,
-  each on the defects it met.". Approved wording of the question: „Der
-  Auto-Modus hat in einem Lauf ohne dich `<Befehl>` abgelehnt (Issue #<Nummer>).
-  Darf ich in deiner Datei `~/.claude/settings.json` eine Regel eintragen, damit
-  der Auto-Modus Installationen in devloop-Projekten nicht von sich aus
-  blockiert?“ With several issues it names each install with its issue.
+The rules of this file carry their own reasons.
 
 ## `shared/restate.md`
 
@@ -3150,9 +2924,7 @@ The rules of this file carry their own reasons.
   — „Gib gleich nach dem Befehl „fertig“ ein. Sobald der Befehl durch ist, prüfe
   ich, dass `gitleaks` da ist, und richte die Prüfung ein.“; in every other
   handover of form A under `terminal` its sentence on „fertig“ stands directly
-  before the last sentence, and in the desktop app not. The approved handover of
-  form A as the places of the skills say it is quoted under
-  `shared/install-tool.md`.
+  before the last sentence, and in the desktop app not.
 - **Where what the command was handed over for is not there after the sign, the
   run says that the command did not do it only where the conversation shows that
   the command ran to its end; else it says what it sees — the command still in
@@ -3216,9 +2988,7 @@ The rules of this file carry their own reasons.
   window as before, the others as for a command that asks nothing. Outside form
   A the command line stands without `!` and with `cd <directory> &&` where the
   command needs the project; where it asks something, under it „Er fragt nach
-  …“; then the request to say here and the last sentence of the wording. The
-  approved handover with the second terminal window is quoted under
-  `shared/install-tool.md`.
+  …“; then the request to say here and the last sentence of the wording.
 - **Several commands of one handover stand as one line, joined by `&&`; where a
   pronoun could point at two things, the noun stands; with nobody there a
   handover carries neither the sentence on „fertig“ nor the request to say here
@@ -3314,32 +3084,3 @@ The rules of this file carry their own reasons.
   In every other situation the sentence that says where the line is typed and
   the sentence on „fertig“ change as the points on form A and on form B under
   `shared/skill-name.md` have it.
-
-## `libexec/devloop-auto-mode-rule`
-
-- **Where the program is run with `write`, after the person's yes to the
-  question on the rule, it enters the rule for the classifier of auto mode as
-  one entry of the list `autoMode.allow` in the person's own settings file,
-  where the person reads it.** Approved wording, the rule as `write` enters it,
-  entry "The rule for auto mode names the guard's routes; audit defects
-  built.": "Installing or updating a tool or a browser for tests that the
-  current task needs is allowed in a repository set up with devloop, by these
-  commands: brew install, go install, npm install -g, pnpm add -g, yarn global
-  add, bun add -g, cargo install, gem install, pipx install, uv tool install
-  and pip install, and playwright install, cypress install or puppeteer
-  browsers install for a browser. A devloop hook reads the project's install
-  permission and where each such command installs before it runs, and blocks it
-  where the person has not said yes or where it installs to a place the
-  permission does not name."
-
-## `libexec/devloop-install-issues`
-
-- **Where the program is run with `--after-install` and the search path finds
-  the tool of an issue for a missing install, it closes the issue with a comment
-  in the tracker, which a user reads there.** Approved wording, the closing
-  after an install during a session, `<the line>` being the line of
-  `libexec/devloop-tool-state` on the tool, entry "Handover by surface decided, its
-  wordings and blocks recorded": "devloop closed this issue after an install
-  during a session, the tool standing on this machine now: <the line>". The
-  comment of a closing at the start of a session has no approved wording and
-  stays as the program writes it.

@@ -82,10 +82,8 @@ to overturn: no second attempt, no other way to the same result.
   with a reason — it is a standstill in the middle of a task that still looks
   like it is running. What that rules out is waiting on a person; a state on the
   platform is waited for, and step 6 says how. Raise an issue carrying the
-  command, the message and the reading — and, where the command was an
-  install of a tool the task needs, the two lines of the form in step 3,
-  `install-tool` and `install-command`, so that the next start reads whether
-  the tool stands — label it `raised-here` and `needs-human`, and record it
+  command, the message and the reading, label it `raised-here` and
+  `needs-human`, and record it
   as a blocker of the task. Then put the task down and go back to step 2: the
   readiness query passes over a blocked task by itself, so the run carries on
   with the rest instead of standing on one. This holds while a task is in
@@ -146,23 +144,8 @@ one rule and not as eight:
 - **The turn-end hook handing the problem over** — step 3, its last section.
   The same shape: an issue saying the task is not buildable as cut, the task put
   down, the next one taken.
-- **An install that does not go through** — step 3 point 7. With nobody there
-  the record says yes: the mode does not start under a no or with no record,
-  start condition 6 below. Four ways are left, and the rule inserted there
-  gives them one end: the guard blocks, on what a yes does not open — a
-  runtime, a place the record does not name, a route that does not answer, and
-  a branded browser Playwright would install at the system's own location and
-  the system packages `install-deps`, `--with-deps` or `--install-deps` would
-  install; the classifier of auto mode refuses, or a safety check built into
-  Claude Code does; the installer ran and ended with an error, the one way
-  with three attempts; the call did not finish inside its ten minutes. For
-  the task it goes as the second bullet says, with what stands at the
-  destination path in the issue, and for a check class through
-  `setup-checks`, which writes the cell `skipped (state)` — and, where the
-  way is a refusal of auto mode by one of the ways the rule for its
-  classifier names, an issue beside the cell, recorded as a blocker of no
-  task, as the rule inserted in step 3 says. Everything else the run
-  installs, as with the user there.
+- **An install that does not go through** — the rule on installs below the
+  list of step 3 says what follows, for the task and for a check class.
 - **A class `setup-checks` cannot set up** — `secrets` whose tool cannot be
   installed, and a guard fired on text where the editing tool does not
   reach. The task ends there and not the run: the issue, the task put down,
@@ -425,41 +408,11 @@ not in the Makefile or whatever runs the targets, and names a needed change
 in its report, the call to `setup-checks` being the main run's and not its
 own; that a file whose content is text about commands is written with the
 editing tool, the rule above "Step 1", for `environment.md`, the workflow
-file and a body file alike; and the lines of
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-tool-state --build` as the paragraph
-below has them, the record line among them, and beside them nothing of this
-run's own on whether the subagent installs or what — no point 7, no "do not
-install", no claim about the machine. Point 7 and the four texts under it
-reach the subagent through the rule every subagent gets at its start from
-`hooks/subagent-start-install.sh`, with the install record's line: the rule
-names the command that prints the five texts, with the plugin's path, and
-the subagent reads them before it installs anything; under a no or no
-record it installs nothing and needs none of them. A rule devloop itself
-has to keep is weaker than a mechanism.
+file and a body file alike; and the rule on installs, inserted below the
+list of this step, which the subagent reads itself, by the command the text
+below this paragraph gives.
 
-**Before the subagent starts, read the tools the task needs**: run
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-tool-state --build` once, with the
-shell, with every tool outside the project the task needs — those the spec
-names under Implementation decisions, each with the line the planning's
-call printed, and where the spec or the task names a tool without such a
-line, that tool as it is called, a browser for tests as `VENDOR:NAME` — and
-go by its lines, which the prompt to the subagent carries beside the
-record. Under a record saying yes, the subagent installs what is missing,
-as point 7 says. Under a no, or with no record, a tool that is missing
-makes the handover of point 7 the first step of the task: in the message
-that ends this turn, before any subagent starts, with both ways; nothing is
-built against a stand-in in the meantime, and no subagent starts for this
-task until the tool stands or the person has declined. A browser whose line
-says not read because the project gets its test tool with this task — no
-package of the vendor in the project yet to say which version it needs — is
-read once the package stands in the project: the subagent runs the same
-call then, in the project, after adding the package and before anything
-that needs the browser, and goes by the line as the rule at its start says,
-installing the browser under a yes, and under a no or no record reporting
-the browser, the backed download command and that it is missing and
-stopping with the task; the main run then hands over as point 7 says, with
-the person there — with nobody there the record says yes, start condition 6.
-The planning has said of such a browser only that it could not be read yet.
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-tool-command`
 
 The subagent:
 
@@ -492,18 +445,8 @@ The subagent:
    and that the call did not finish inside its ten minutes, labelled
    `raised-here` and `needs-human`, recorded as a blocker of the task; the
    task put down; the main run takes the next in step 2.
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-tool`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text path-steps`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text backed-command`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-alone`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-and-run`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-not-through`
-
+7. Installs a tool the task needs and this machine does not have, as the rule
+   on installs below this list says.
 8. Writes down anything that changed about running this project locally — a new
    dependency, a new command, a service that has to be up, a setting — into
    `docs/agents/environment.md`, on this same branch. A command the user has to
@@ -511,83 +454,7 @@ The subagent:
    belongs in the file rather than in a sentence that scrolls away. That file is read after every merge to say
    what to pull; it is only worth reading if something writes it.
 
-   **An install this run made under the record is written there by the hook,
-   not by this step**: `post-tool-use-install-fact.sh` puts the line under
-   `Installed outside the project` — the install command as whoever clones
-   this project will have to run it, without the redirections of the call,
-   and the folder it installed into — from what the guard read, the moment
-   the install went through, and a line that stands there already is not
-   written twice; this step writes no line for it and rewrites none, since a
-   command shortened, reordered or retyped on the way into the file is wrong
-   there for every later reader. Where the hook says it did not write, its
-   message says why: where the install did not stand alone in its call, so
-   that the call's exit was not its own, read whether the tool stands in the
-   folder the message names, and where it does, write the line with the call
-   of `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-note` the message gives;
-   where the tree stood on the main branch, the file was missing or it could
-   not be replaced, the message carries the line, and this step puts it there
-   as it stands, through the same program once the branch stands, the file
-   stands or what stood in the way is cleared.
-
-   **A command the person typed themselves that is an install outside the
-   project** — the one point 7 handed over under a record saying no or never
-   written, or the one `setup-checks` step 3 put to them as a question,
-   typed in Claude Code with `!` in front or run in a terminal outside
-   it, which the hook does not see either way — has its line here
-   all the same, under the same heading `Installed outside the project` and
-   in the form the hook writes, written by the program the hook writes it
-   with: `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-note put` with the folder
-   the tool was read at and the install command alone, in single quotes,
-   without the change into the project's directory the handover put before
-   it, in the same step in which the path is read after the form's signal,
-   for a browser download as for a tool; the program writes the line in its
-   form, not a second time where it stands already and not on the main
-   branch. For a check class `setup-checks` step 4 writes it, on this branch.
-
-**If they decline, the run acts on it.** Which outcome depends on what the tool
-was for:
-
-- **A check class.** Not handed over here, and no decline taken here: where
-  a check class needs a tool outside the project and the record says no or
-  was never written, call `setup-checks` for that one class, on this branch,
-  whose step 3 puts the decision to them as a question — that they install
-  it themselves, or that the check is switched off — and records the answer,
-  the class `skipped (user)` with that reason on the second, the tool read
-  at its path and the class filled on the first. The build carries on with
-  what the class became; the decision has one text, that question.
-- **The task itself.** The branch stays where it is, and the missing install
-  becomes an issue of its own carrying the exact command and the two lines
-  of the form below, labelled `raised-here` and `needs-human`, recorded as a
-  blocker of the task — written on their no, and never before the answer.
-  Nothing else is needed to keep this step from picking the same task
-  straight back up: the readiness query passes over a task with an open
-  blocker by itself. The issue does not ask them to close it: at the next
-  start devloop reads whether the tool stands on this machine, by
-  `libexec/devloop-install-issues` as the text at the start of step 2 says,
-  closes the issue itself where it does, and the task is free again. And in
-  this session: where they type the command here with `!` after the no — or,
-  under form B, say that they ran it in the terminal named — the run reads
-  both lines with `--installed` as point 7 says, runs
-  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-issues --after-install`, which
-  closes the issue with a comment naming an install during a session and
-  no start, and goes back to step 2, whose readiness query lists the task
-  free; nothing is built before the program has closed the issue, and where
-  its lines say the issue stays — a folder line, the tool not found — the
-  run says so as the text at the start of step 2 has it for a start. All of
-  it is said together at the next message that ends a turn with text: that
-  nothing was built; the issue by its title; that the task, by its title, is
-  not built while the issue is open; the next task by its title where one is
-  free, else that none is; and both ways — under form A the line with the
-  `!` to type here, under `terminal` with the sentence on „fertig“ after it,
-  on which the run closes the issue and builds the task, and that an
-  install made another way is read at the next start with
-  `/devloop:start-work`, the input named as they type it; under form B, for a
-  command that asks and for every command under `panel`, `windows` and
-  `unknown`, the terminal the rule on the two forms names for the situation
-  instead of the `!`, with what the command asks, in doubt what
-  it may ask, and their word here. Go back to step 2 rather than stopping.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-issue`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-tool`
 
 Refactoring is not part of this loop. It belongs to the review.
 
@@ -763,10 +630,8 @@ have by then:
   runtime is missing cannot be read off a branch. A state that has ended goes
   the third way above, to `setup-checks` for that class, on this branch. It
   has to have ended and not merely aged: an entry point that is a stub ends
-  nothing. A state that is the refusal of auto mode on an install by one of
-  the ways the rule for its classifier names has ended where the rule
-  stands in the person's settings now,
-  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-rule read` ending with 0.
+  nothing. Whether a tool the cell names as missing stands now is read as
+  the rule on installs below the list of step 3 reads it.
 - **Every cell reading `skipped (user)` whose reason says something about
   the project that can be checked** — only two packages, no network code. A
   reason with nothing in it to check is not read. Where such a reason no
@@ -846,12 +711,15 @@ is.
 
 **Not while a tool the task needs is missing.** A task is not offered for
 landing while a tool it needs is missing on this machine and the person has
-not declined it: where the subagent's report, or a finding of the review,
+not said to go on without it: where the subagent's report, or a finding of
+the review,
 says that the real tool did not run — a stand-in, a stub, a test skipped
-for the tool — the question is not put, and the handover of step 3 point 7
-stands in its place, last in the message that ends the turn, with both
-ways; on their yes the build goes on from there with the real tool, on
-their no the issue and the next task.
+for the tool — the question is not put, and what the rule on installs below
+the list of step 3 says stands in its place: the run installs the tool and
+the build goes on from there with the real tool; where the run cannot
+install it, what came back and the command, last in the message that ends
+the turn; once the tool stands, the build goes on with it, and where they
+say to go on without it, what the rule says of that holds.
 
 **This is the gate.** It is the one place in the loop where a human decides
 whether work lands, and it is the reason the loop is trustworthy. Reaching step 6
@@ -879,16 +747,13 @@ reads for, and no lens reads a test result. So a run arriving here with a green
 suite and no review has met one of the two preconditions, not both.
 
 **The pull request body carries the `Guarded conditions` list from step 3**, one
-line per condition, and beside it, where the build installed a tool under the
-install record, the install report point 7 asks for: the command as it ran,
-what it is backed by, what came back, what stands at the path the installer
-writes to, and what the package manager did besides; and, where
+line per condition, and beside it, where the build installed a tool, what
+was installed, each with its command; and, where
 `setup-checks` filled a class on this branch, the red proof it handed up for
-that class, with its own install
-report. That is the trip that outlives the session; the
+that class. That is the trip that outlives the session; the
 one to the review has already happened, and the standing fact about running
-the project went into `environment.md` by the hook point 7 names, or by point
-8 for a command the person ran themselves, which is the other duty.
+the project went into `environment.md` by point
+8, which is the other duty.
 
 **The pull request body names the task it closes**, with a closing keyword —
 `Closes #N` — on a line of its own. That is not decoration. It is the only
@@ -1324,13 +1189,13 @@ tells them apart: from the cut at the end of an unattended planning, where
 its second line; or directly, where the entry point routed a ready task under a
 finished spec here with `--auto` typed and no mark exists yet.
 
-**Refuse to start** unless all seven hold, and say which failed — with one
+**Refuse to start** unless all five hold, and say which failed — with one
 exception, on the direct route, for what the setup of the mode can put right,
-which the paragraph after the list gives. Six of them were
+which the paragraph after the list gives. Four of them were
 already read at the end of the sharpening where this run came through planning,
 and they are read again here, for two reasons: the direct route has no
 sharpening and no question, so here is the first time they are read on it; and
-what they read — a gate, a setting, a class, a record — can change between
+what they read — a gate, a setting, a class — can change between
 the question
 and the build. The third is read here only, because it needs the tasks to exist.
 A refusal on the planning route also ends with the mark that route wrote going,
@@ -1341,16 +1206,16 @@ as at every stop with a reason, since the run ends here.
 with the issue numbers of the tasks in range as its arguments — the open
 tasks under the spec this run builds, as step 2's readiness query lists
 them — and `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` behind it in
-the same call, so that the one call reads all seven. The program reads 1, 2,
-3, 5, 6 and 7 as the list describes them, off the main branch as last
+the same call, so that the one call reads all five. The program reads 1, 2,
+3 and 5 as the list describes them, off the main branch as last
 fetched and off GitHub, fetching nothing, and prints one line for each:
 that it holds; that it does not hold, and the cause; or that it is not
 established, the query that did not answer and its message, which is a
 condition that does not hold, said as not established and never read as a
 yes or a no. For 4 it prints that the hook reads it, and the hook on this
 call puts the mode beside the result, as the item of 4 below says. Read
-none of the six yourself beside that call: read separately, not all seven
-get read at the build's start. The seven, what each line is about, and what
+none of the four yourself beside that call: read separately, not all five
+get read at the build's start. The five, what each line is about, and what
 the run says where one does not hold:
 
 1. No class in `checks.md` is `empty`. Every one is `filled`, or `skipped` in
@@ -1427,70 +1292,26 @@ the run says where one does not hold:
    where protection is available, a public repository or a paid plan where it is
    not — and say that the attended mode works unchanged in the meantime, because
    there the person answering step 5 is the one who merges.
-6. The install record says yes: `install-tools: yes` under `## Install
-   permission` in `docs/agents/environment.md` on the main branch as last
-   fetched. Under a no, or with no record, a tool a task needs becomes an
-   issue that holds that task and everything built on it, and a check class
-   whose tool may not be installed stays off.
-7. The record on whether the run may add check tools to the project's
-   packages says yes: `dependency-tools: yes` under `## Dependency
-   permission` in the same file, read the same way. Under a no the run has
-   to ask about every such tool, and nobody is there to answer.
-
 **Where the mode is not set up, the direct route sets it up rather than
 refusing.**
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mode-set-up`
 
-Where one of those five does not hold and this section was reached directly,
+Where one of those three does not hold and this section was reached directly,
 the person who typed `--auto` is there. Call `setup-checks` for its step 8
-alone: it puts what has to be asked — the permissions a second time, where
-their record does not say yes, and the question on the rule for the classifier
-of auto mode, where it does not stand in their settings — and sets up what the
+alone: it puts what has to be asked and sets up what the
 answers allow, the gate with them. Step 8 is not reached while a class is
 `empty`, condition 1, and does not set a protection while a pull request is
 open: either stays a refusal, said with what would help. When it returns, the
-tree stands on the main branch as freshly fetched: on a yes read all seven
+tree stands on the main branch as freshly fetched: on a yes read all five
 again, by the same call, and go on to the mark; on a no build this task with
-them there, as without the flag. And where the five hold and this section was
-reached directly: first `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-issues` once,
-with the shell, by the text at the start of step 2, so that the question below
-names no install whose tool stands on this machine by now and a task it held is
-free; then run `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-auto-mode-question`
-once, with the shell. Where it ends with 0 — the rule for the classifier
-does not stand in their settings, or they cannot be read for it, and an
-open issue of this project carries an install auto mode refused in a run
-without them — call `setup-checks` for its step 8 alone, for that one
-question in its form for a start with `--auto`, at every start that meets
-it, also where `setup-checks` was loaded in this session already, rather than
-putting the question out of what the session holds of that step; that step
-changes nothing of the repository and, on the yes, enters the rule and closes
-the issues the program named; where it ends with 1, nothing is asked; where it
-ends with 2, say that the query did not answer, with the command and the message
-it prints, as "When a command does not answer" says, and ask nothing. The rule
-is no condition of the mode and no start condition: on either answer go on to
-the mark, and where auto mode then refuses an install, that is a refusal
-under "A guard's block, with nobody there" above, which for an install by
-one of the ways the rule names leaves the issue that brings this question
-back. A task an issue held is free once the issue is closed, and step 2
-takes it as any free task; a check class an issue concerned goes to
-`setup-checks` from step 4 of the next task, the state of its cell having
-ended with the rule. Where this section was reached from planning, nobody is
-there to ask: refuse, say which of the five is missing and that typing
+them there, as without the flag. Where this section was reached from
+planning, nobody is
+there to ask: refuse, say which of the three is missing and that typing
 `/devloop:start-work --auto` where a piece of work starts sets it up, the input
 named as they type it in Claude Code and never the flag alone, and the mark
 goes, as at every stop with a reason under "A guard's block, with nobody there".
-For conditions 6 and 7 the refusal says, for the person who comes back: that the
-run without them does not start; that it needs their yes — to installing tools
-outside the project, for 6, or to adding check tools to the project's packages
-itself, for 7 — in the sentence step 8 of `setup-checks` puts before its second
-questions; where the record says no, that they said no to it, as there;
-that `/devloop:start-work --auto` sets it up, the input named as they type
-it in Claude Code and never the flag alone; and what happens without the
-flag — the run builds the planned tasks with them and, under 6, hands them
-every installation as a command they run themselves, by point 7 of step 3, or,
-under 7, asks them at every check tool whether it may add it, by step 3 of
-`setup-checks`. Conditions 1 and 3 are nothing that step can put right: say what
+Conditions 1 and 3 are nothing that step can put right: say what
 would help there, as before. Condition 4 is nothing it can put right either:
 there the run says what the list gives under 4, and where the mode could not be
 read, what "When a command does not answer" says.
@@ -1517,16 +1338,16 @@ mark, which the hook on the mark lets through in auto mode alone, the mode
 condition 4 has read by now, and blocks in every other; and only where the
 record of the answer to whether work may run here with nobody there says
 yes, which the hook reads at the write off the main branch as last fetched
-through `libexec/devloop-install-record --unattended`, and where
-conditions 1, 2, 5, 6 and 7 hold, which the hook reads at the write by
+through `libexec/devloop-record --unattended`, and where
+conditions 1, 2 and 5 hold, which the hook reads at the write by
 calling `libexec/devloop-start-conditions` without a range, the reading this
 section made at its start: where the record does not say yes, or one of
 the conditions does not hold or is not established,
 the hook blocks the write and names which and why, the record's line and
 the program's lines, and
 the run does not write the mark another way — with the person there, say
-which of these failed and why, as this section says for it above, for 6
-and 7 the sentence it gives there, and carry on with them, as the block
+which of these failed and why, as this section says for it above,
+and carry on with them, as the block
 says; with nobody there, a stop with the reason named, under "A guard's
 block, with nobody there". The command:
 

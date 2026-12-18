@@ -1,60 +1,10 @@
-**Before the first thing of this start that reads an open issue — the
-in-flight query of `start-work`, the readiness query, or the question on the
-rule for the classifier of auto mode, whichever comes first — run
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-install-issues` once, with the shell**, so
-that devloop, and not the person, closes an issue whose tool stands on this
-machine now. The program reads every open issue labelled
-`raised-here` and `needs-human` that carries the two lines of an issue for a
-missing install, `install-tool` and `install-command`, reads with
-`libexec/devloop-tool-state --build` whether the tool stands on this machine
-now, and closes the issue itself where it does, with a comment naming the
-line; where the tool does not stand, or cannot be read, the issue stays, and
-so does what it holds. Where the search path does not reach a command's
-tool, it reads beside that, with `libexec/devloop-tool-state --installed`, the
-issue's command and tool, the folder the command's installer writes to, and
-where
-that line says found it prints it as a line of its own, `folder:`: the
-command installed, `go install` into `~/go/bin` say, and the search path
-does not reach the tool, so the issue stays open and the person has done
-what the issue asked. Read its lines and go by them: an issue closed that
-held a task frees the task, which the readiness query then lists, and
-nothing more is done for it here; an issue closed that concerned a check
-class sends the class to `setup-checks` from step 4 of the next task, as the
-issues after a refusal of auto mode go, the state of its cell having ended
-with the tool. With the person there, say it in one line, at the next
-message that ends a turn with text: that the tool, named, stands on this
-machine now; that the issue, named by its title as "Refer to everything in
-the tracker by its name" says, was therefore closed; and that the task,
-named by its title, is free again — or, where the issue concerned a check
-class, that the check is set up again — one such line per issue closed. With
-nobody there it stands in the last message among what was done. Where a group
-carries a `folder:` line, say, with the person
-there at the next message that ends a turn with text and with nobody there
-in the last message: that the command from the issue, named by its title,
-installed the tool into the folder, both as the line names them; that the
-folder is not in their `PATH`, the term untranslated and said to be the list
-of folders in which their computer looks for programs; that the run
-therefore does not find the tool and the issue stays open; then how they
-put the folder on their search path, step by step, the steps by the surface
-and the system as "The steps that put a folder on the search path" has
-them; and that the run then finds the tool,
-closes the issue and builds the task — or, where the issue concerned a check
-class, closes the issue and sets the check up. The issue is not
-closed by that: the next start reads the search path again, after the
-steps. Where it ends with 2, say that the query did not answer, with the
-command and the message it prints, as "When a command does not answer" says,
-and go on: an issue not read stays open, and the readiness query passes over
-the task it holds. Run again at the start of a build that followed a
-planning in the same session, and in `build-work` and `plan-work` at a
-start that followed `start-work` in the same session: an issue closed is not
-found again, and the second read costs nothing but the listing. And run with
-`--after-install`, where the person, after their no to the handover of a task's
-tool, typed the command here with `!` in the same session, under form A, or
-said under form B that they ran it in the terminal the handover named, after
-the read of both lines with `--installed` that
-`build-work` step 3 point 7 asks for: the program closes the issue where the
-search path finds the tool now, with a comment naming an install during a
-session and no start, prints the `folder:` line where the command installed and
-the search path does not reach the tool, and the run goes by its lines as at a
-start — the task freed goes to step 2 of `build-work`, and the steps where
-a folder line stands.
+**Before this start reads the open issues, it closes those a missing tool no
+longer holds up.** For every open issue labelled `needs-human` whose body
+carries a line `install-tool: <tool>`, read whether the tool stands now:
+`command -v <tool>`, where that finds nothing the folder the command in the
+issue installs into, and for a browser for tests the vendor's own listing.
+Where it stands, close the issue with a comment that says so; the task it
+blocked is free again, and a check it concerned is set up by `setup-checks`.
+Say it in one line, with them there in the next message that ends a turn, with
+nobody there in the last message. Where the closing is refused, name the issue
+and say that they can close it. Every other such issue stays as it is.

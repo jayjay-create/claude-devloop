@@ -146,15 +146,10 @@ setup puts, as step 0 of `setup-project` says, here and where they name their
 idea in answer to the question above.
 
 **If every file of the setup is on the main branch** — no `missing:` line in
-step 1's answer — skip the introduction, and run the program the text below
-names before the in-flight query: the query is the first thing of this start
-that reads an open issue, so an issue for a missing install whose tool stands on
-this machine now is closed by the program before this step sees it, and the task
-it held is free.
+step 1's answer — skip the introduction, and go by the text below
+before the in-flight query.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-issues-read`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text path-steps`
 
 Then run the in-flight query from `docs/agents/issue-tracker.md` and say what it
 found, in at most five lines, where a question of this step follows it — whether
@@ -164,13 +159,9 @@ turn comes only once a task is built, or the run goes alone, nothing of it is
 said: the room to name a different piece would reach them once that piece is
 built. **Name the work; do not number it.** Someone back after a week remembers
 what they were building, not that it was issue nine. An open issue the query
-lists that carries the two lines of an issue for a missing install,
-`install-tool` and `install-command`, is one the program read and left open —
-the tool not standing on this machine, the search path not reaching it, or the
-tool not read — and this skill closes nothing itself and reads no tool itself:
-the issue is named as the list below names a loose issue carrying `raised-here`,
-and what is said of an issue the program closed, or of a folder the search path
-does not reach, the text above says, at the place it names.
+lists that carries the line `install-tool:` is one whose tool does not stand
+on this machine yet; it is named as the list below names a loose issue
+carrying `raised-here`.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
 
@@ -419,10 +410,10 @@ before its first build, there is no sharpening and no question, and the flag is
 the only thing that sets the mode there.
 
 Either stage checks the mode's preconditions before going alone and refuses,
-saying which failed, where one is missing: the planning stage reads the six it
-can before a cut exists, the build reads all seven. Where the mode is not set
-up in this repository — the check setup offers it and records the answer, and
-it needs their yes to two permissions besides — the flag sets it up: the
+saying which failed, where one is missing: the planning stage reads the four it
+can before a cut exists, the build reads all five. Where the mode is not set
+up in this repository — the check setup offers it and records the
+answer — the flag sets it up: the
 stage that would go alone, the planning at the end of the sharpening or the
 build on the route straight to it, calls the check setup for that step
 there, with the person who typed the flag present. On a yes the run goes on

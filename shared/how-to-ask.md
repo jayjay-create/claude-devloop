@@ -8,7 +8,7 @@ or it is not a question:
   this workflow is not theirs to decide either; it gets created and reported. A
   question about what they want has no right answer, and the web holds other
   people's answers to their own version of it, which is never theirs. A
-  question about how this workflow runs — the install permission, auto-merge,
+  question about how this workflow runs — auto-merge,
   the unattended mode, which tool a check class is built on — is put only
   where the answer changes something of theirs, their machine, their
   repository's settings, their project's dependencies or how they want to be
