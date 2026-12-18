@@ -137,12 +137,12 @@ plugin: it takes one name made of lower-case letters, digits and hyphens,
 prints `shared/<name>.md` found relative to its own location, with the two
 replacements its head names, and exits 2 on any other name and on a missing
 file, which aborts the load out loud rather than leaving a rule out quietly.
+The measurement this rests on is under "Environment constraints, measured".
 The programs of the plugin stand under `libexec/`, each called by its full
 path and none on a search path: not under `bin/`, since claude.ai and Cowork
 install no plugin with a directory `bin/` at its top, the vendor's page on
 plugin components under "Executables", and not under `scripts/`, which holds
 the programs devloop is developed with.
-The measurement this rests on is under "Environment constraints, measured".
 What is shared is what `ls shared/` lists. A rule is inserted into every
 skill in which its situation arises; what a skill says beyond the shared
 text — the consequence that holds on its path alone — stays written in that
