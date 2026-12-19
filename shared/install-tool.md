@@ -30,9 +30,10 @@ What was installed, by this run or by them, is written down in three places:
 in `docs/agents/environment.md` on this branch, under `## Installed outside
 the project`, a heading the run adds where it is missing, one line with the
 command whoever clones the project has to run and the folder the tool landed
-in; in the pull request; and, where this run installed it, by name and command
-in the next message that ends a turn, with nobody there in the last message. A
-subagent names it in its report.
+in, the home directory in it written `~`; in the pull request; and, where
+this run installed it, by name and command in the next message that ends a
+turn, with nobody there in the last message. A subagent names it in its
+report.
 
 **What this run cannot install goes one way**: an installer that ended red
 twice, a call that did not finish, a refusal of Claude Code or of a hook, a

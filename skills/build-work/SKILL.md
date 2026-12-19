@@ -96,8 +96,8 @@ nobody there it raises the issue, records it as the blocker and names both
 in its report, and the main run raises no second and takes the next task in
 step 2. With the user there it raises none: its report gives the whole call
 word for word, the message and what is missing, and the main run asks. A
-subagent of the review raises no issue and tries nothing again in either
-mode: it reports the same and whether it read its lens to the end without
+subagent of the review raises no issue and tries no refused call again in
+either mode: it reports the same and whether it read its lens to the end without
 the call, as `review-changes` hands it, and the main run decides by the
 question above, once where several met one refusal. A check chain that does
 not finish inside its call in the subagent ends the task whatever would be
@@ -394,7 +394,7 @@ blocker in the tracker and let the readiness query do its work.
 
 Hand the task to a subagent with a fresh context: the task issue, the spec it
 belongs to, the paths of the control documents, where the mark stands that
-says which mode this run is in — not this conversation — and five rules it
+says which mode this run is in — not this conversation — and six rules it
 reads nowhere else, since it reads this file nowhere: what a refusal is and
 what may still run of a call turned down whole, under "When a command does
 not answer" above, and what follows one in either mode, the question and
@@ -410,9 +410,16 @@ not in the Makefile or whatever runs the targets, and names a needed change
 in its report, the call to `setup-checks` being the main run's and not its
 own; that a file whose content is text about commands is written with the
 editing tool, the rule above "Step 1", for `environment.md`, the workflow
-file and a body file alike; and the rule on installs, inserted below the
-list of this step, which the subagent reads itself, by the command the text
-below this paragraph gives.
+file and a body file alike; that nothing it writes on GitHub or commits
+names the home directory, the user name on this machine or the machine's
+name, the home directory standing as `~` also in a call or a message given
+word for word, and that a body it sends goes into a file and that file
+through the program before `gh` reads it, the rule on a body above "Step
+1", the prompt carrying the call as it stands here, in one line:
+the program `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-body <file>`, then `&&`,
+then the `gh` call with `--body-file <file>`; and the rule on installs,
+inserted below the list of this step, which the subagent reads itself, by
+the command the text below this paragraph gives.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-tool-command`
 
