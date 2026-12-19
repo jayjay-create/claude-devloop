@@ -504,11 +504,13 @@ the pull request that brings it.
   ein und mache mit der Aufgabe weiter. Der Befehl steht auch im Issue.“ In
   doubt whether the command asks, the reason reads as the point on form B under
   `shared/skill-name.md` has it.
-- **A refusal of anything else here ends the task, the safety check of Claude
-  Code among the refusals.** A refusal is answered and not got around. Case:
-  Claude Code's own safety check denied a command of a subagent, and that
-  refusal went nowhere, entry "The two runs of 16 October 2026 in
-  `devloop-test-x` and `devloop-test-y` under the installed 0.141.0…".
+- **A refusal of anything else here goes as a refusal in a build goes: it ends
+  the task where something is missing without the call, the red proof of a
+  class counting as such, and where nothing is the work goes on and the pull
+  request names it.** The skill is reached with nobody there on a task's branch
+  alone, and a class whose red nobody has seen is not proven. The reason for
+  the question stands at the point on the first question after a refusal under
+  `skills/build-work/SKILL.md`. Pull request #305.
 ### Step 1 — Read the current state
 
 - **A row in none of the four status forms is decided again, its old text read
@@ -799,10 +801,8 @@ The rules of this file carry their own reasons.
 
 ### With nobody there
 
-- **A refusal with nobody there — a guard's block, the no of the classifier of
-  auto mode, the no of the hook on permission prompts, the refusal of a safety
-  check built into Claude Code — is tried no second time, reached no other way,
-  and goes back to the caller's order with the command and the message.** Nobody
+- **A refusal with nobody there is tried no second time, reached no other way,
+  and goes back to the caller's order with the call and the message.** Nobody
   is there to answer it; sent back to the order that records a question, it is
   neither a run blocked in doubt nor a clean-looking run over an act nobody
   agreed to. Case: a safety check built into Claude Code denied a planning
@@ -892,8 +892,14 @@ The rules of this file carry their own reasons.
 ### With nobody there
 
 - **A refusal before the build goes through the order for a question nobody can
-  answer — a safety check of Claude Code and a refusal a subagent names among
-  them.** So that a run with nobody there is not blocked in doubt. Case: a
+  answer where the plan rests on what the refused call would have settled, a
+  refusal a subagent names among them; where the plan rests on nothing of it,
+  no step applies, the planning goes on, and a comment on the planning issue
+  names the call and the message.** So that a run with nobody there is not
+  blocked in doubt, and so that the spec carries no decision nobody took: the
+  first step of the order records the less committing option in the spec as a
+  decision taken without an answer, for a call that settled nothing as well.
+  Case: a
   safety check built into Claude Code denied a checking subagent of Stage 3 `rm
   -rf * .git*`; the subagent said so in its report, and the main run neither
   recorded nor said it, entry "The two runs of 16 October 2026 in
@@ -1023,9 +1029,13 @@ The rules of this file carry their own reasons.
 
 - **Every agent of Stage 3 is handed where the mark stands, what a refusal is
   and what follows one, and a refusal a checking agent names is said beside the
-  verdict on its draft.** It reads this skill nowhere, so with nobody there it
+  verdict on its draft, with the call as it was made and the message.** It
+  reads this skill nowhere, so with nobody there it
   could try a refused command again, and a refusal it does not name never
-  reaches the main run. Entry "Where step 8 of `setup-checks` puts the tool of a
+  reaches the main run. Which check refused is named only where the message
+  names it, the point on what a refusal is under
+  `shared/command-does-not-answer.md`. Entry "Where step 8 of `setup-checks`
+  puts the tool of a
   class off for an install not run…".
 - **The design question stands last in the message that ends the turn, as text,
   with what it needs before it and nothing beside or after it.** It is the
@@ -1064,7 +1074,8 @@ The rules of this file carry their own reasons.
 ### With nobody there
 
 - **The cut uses the order of `plan-work` for an unanswered question for one
-  thing only: a refusal goes through it, is tried no second time and is reached
+  thing only: a refusal goes as that skill says of one before the build, is
+  tried no second time and is reached
   no other way.** A refused command retried or routed around gets past the check
   that refused it. Entry "The behaviour with nobody there: a refusal, a command
   that does not finish inside its call…".
@@ -1104,33 +1115,74 @@ The rules of this file carry their own reasons.
 
 ### A guard's block, with nobody there
 
-- **A refusal is any of four things (a guard's block, the classifier's no, the
-  no of the hook on permission prompts, the refusal of a safety check built into
-  Claude Code), and all four go the same way.** None of them is the run's to
-  overturn, so a second attempt and another way to the same result are ruled
-  out. Case: a safety check built into Claude Code denied a planning subagent's
-  `rm -rf` in a test project, the subagent went on without that test run, and no
-  issue and no comment recorded the refusal, entry "The two runs of 16 October
-  2026 in `devloop-test-x` and `devloop-test-y`…". Approved wording, the hook's
-  message: "Refused by devloop: this is a run with nobody there
-  (.claude/unattended.local stands), so no one can answer this permission
-  prompt. Do not try it again or reach the same result another way. In the
-  build, raise an issue carrying this tool call and this refusal, label it
-  raised-here and needs-human, record it as a blocker of the task, then put the
-  task down and take the next one, as "A guard's block, with nobody there" in
-  build-work says. Before the build, go on as plan-work says for a question
-  nobody is there to answer, and name this refusal where that order records it."
-- **Which way a refusal went is said once: with nobody there in the last
-  message, with the user there by the handover.** A text stays in the
+- **After a refusal the first question is whether anything is missing without
+  the call, from the change, its tests, its review or its merge, with the user
+  there and with nobody there, in the main run and in every subagent of the
+  build and of the review. Where nothing is missing the work goes on; where
+  something is, the task gets its issue and the next is taken with nobody
+  there, and with the user there the block is handed over.** A refusal that
+  takes nothing from the work is no reason to put the work down. Case: a
+  finished task with green checks was put down with an issue because a subagent
+  of the review was refused the deletion of its own temporary folder.
+  Pull request #305. The hook's message, as it reads with this rule: "Refused by
+  devloop: this is a run with nobody there (.claude/unattended.local stands), so
+  no one can answer this permission prompt. Do not try what was refused again or
+  reach the same result another way. First ask whether anything is missing
+  without it: from the change, its tests, its review or its merge, or before the
+  build from the plan. If nothing is, go on and name this tool call and this
+  refusal: a subagent in its report, the main run in the pull request of the
+  task, before the build on the planning issue. If something is, a subagent of
+  the review or of the planning says so in its report and raises no issue; in
+  the build, the main run or the build subagent raises an issue carrying this
+  tool call and this refusal, labels it raised-here and needs-human, records it
+  as a blocker of the task, puts the task down and takes the next one, as "A
+  guard's block, with nobody there" in build-work says; before the build, the
+  main run goes on as plan-work says for a question nobody is there to answer.
+  In the build with no task in hand, ask instead whether anything the run does
+  afterwards builds on what was refused: if so, stop with the reason named; if
+  not, go on and name this tool call and this refusal in the last message."
+- **No refusal is the run's to overturn: with nobody there the call is tried no
+  second time and its result reached no other way, and with the user there only
+  their word lifts it. Doing what a guard's message asks is neither and comes
+  first.** A second attempt or another way gets past the check that refused,
+  and a guard's message names the way the guard wants taken, a branch cut
+  before the edit or a commit with the identity git config gives. Case: a
+  safety check built into Claude Code denied a planning subagent's `rm -rf` in a
+  test project, the subagent went on without that test run, and no issue and no
+  comment recorded the refusal, entry "The two runs of 16 October 2026 in
+  `devloop-test-x` and `devloop-test-y`…".
+- **A refusal the work went on past stands with nobody there in the pull
+  request of the task, or in the issue that puts the task down where it gets
+  none, and with the user there in one sentence of the next message that ends a
+  turn; an issue raised is named in the last message.** A text stays in the
   conversation only where the person has to decide or do something, or where
   something failed or is blocked and that changes what they get. Entry "Where
   each text devloop owes the person stays, goes into a pull request, an issue or
   a file, or drops…".
-- **A subagent that meets a refusal, or a check chain that does not finish,
-  raises the issue itself, and the main run raises no second one.** The subagent
-  never reads build-work. It knows the rule only from what step 3 hands it.
-  Entry "The behaviour with nobody there: a refusal, a command that does not
-  finish inside its call…".
+- **Where raising the issue or recording it as the blocker is itself refused,
+  the run stops with the reason named and the mark goes.** Without the issue,
+  or with one that blocks nothing, the task carries no blocker, and the
+  readiness query of step 2 hands the same task out again. The case is read off
+  the text, which had the task put down with the block in the last message
+  alone. Pull request #305.
+- **A subagent of the build goes on where nothing is missing and names the
+  refusal in its report; where something is missing it stops with the task,
+  raises the issue itself with nobody there, and with the user there raises
+  none and reports the whole call, the message and what is missing, so that
+  the main run asks. A subagent of the review raises no issue and tries nothing
+  again in either mode, and the main run decides once where several met one
+  refusal. A check chain that does not finish ends the task whatever would be
+  missing.** A subagent never reads build-work and cannot ask: it knows the
+  rule only from what step 3 or `review-changes` hands it. Entry "The behaviour
+  with nobody there: a refusal, a command that does not finish inside its
+  call…".
+- **Where no task is in hand, the run stops only where something it does
+  afterwards builds on the refused call; otherwise it goes on and names the
+  call and the message in the last message.** A stop over a call nothing rests
+  on ends a run that could have built the next task: a merged branch that stays
+  is read by no later step, a task issue left open over its merge is handed out
+  again by step 2. The case is read off the text, which stopped the run at
+  every refusal with no task in hand. Pull request #305.
 ### With nobody there
 
 - **With nobody there, a class `setup-checks` cannot set up ends its task, not
@@ -1323,6 +1375,10 @@ The rules of this file carry their own reasons.
   drops…".
 ### Step 6 — Merge it
 
+- **With nobody there the pull request carries every refusal the work went on
+  past, one met once it is open as a comment.** The pull request outlives the
+  session; why it is not the last message, the point on where such a refusal
+  stands under "A guard's block, with nobody there" says. Pull request #305.
 - **The pull request body names its task with `Closes #N` on a line of its
   own.** It is the only queryable link between the work and its task, and
   without it the task looks unbuilt and the pull request unattached, both
@@ -1425,6 +1481,11 @@ The rules of this file carry their own reasons.
   after a review finding has none either, and a later round can still turn up
   real findings. Entry "A run stopped four times after arming auto-merge, each
   time on a sentence it wrote itself…".
+- **After a red check on the platform only what the round of step 4 has read
+  is pushed.** The pull request stays armed through the rework, and GitHub
+  merges what lies there once the check is green, also where the task was put
+  down in that round. The case is read off the text, which named the round and
+  the wait and not the push. Pull request #305.
 - **After every merge the issues the pull request claimed are checked closed,
   and closed by hand where the platform did not.** The closing keyword is the
   right link and not a guarantee, and an issue left open over landed work reads
@@ -1602,6 +1663,15 @@ The rules of this file carry their own reasons.
   is said. Case: five applicable lenses over two tasks were carried by two
   reviewers, entry "Three findings against the review step, measured on 9
   September 2026 across two unattended runs.".
+- **Each reviewer is handed, beside its lens and the diff, what a refusal is
+  and what holds for it: no second attempt, no other way and no issue, with the
+  person there or not, and a report that gives the whole call, the message and
+  whether the lens was read to the end. A lens not read to the end over a
+  refusal is not rerun, and what follows is decided where the skill was called
+  from.** A reviewer reads this skill nowhere and cannot ask. Case: a review
+  subagent ran a command that a safety check of Claude Code had refused again
+  in another form, and the build went on without a word to the user, entry "Six
+  closing runs read off their logs, each on the defects it met.".
 ### The report, said to nobody
 
 - **The review's report is said to nobody; what was filed as an issue and why
@@ -1735,9 +1805,10 @@ The rules of this file carry their own reasons.
 
 ## `shared/command-does-not-answer.md`
 
-- **A first attempt that a permission or safety check refused is said in one
-  line, though the second went through.** A check the person controls is not got
-  around in silence. Case: a command refused by the runtime's permission check,
+- **A first attempt that was refused is said in one line where the second went
+  through, and with nobody there a refused call gets no second attempt.** A
+  check the person controls is not got around in silence. Case: a command
+  refused by the runtime's permission check,
   whose message asked for a pause and an explanation of what the permission is
   for, was repeated without a word, answered the second time, and named in no
   report until a question about something else turned it up, entry "A refused
@@ -1756,8 +1827,11 @@ The rules of this file carry their own reasons.
   task is in hand and without the answer the base cannot be read. Entry "The
   behaviour with nobody there: a refusal, a command that does not finish inside
   its call…".
-- **A guard's block is answered, not got around.** A block stepped around leaves
-  a run looking clean over an act nobody agreed to. Case: a run stepped around
+- **A guard's block is answered, not got around, and with nobody there the run
+  still does what its message asks where it can do that alone.** A block
+  stepped around leaves a run looking clean over an act nobody agreed to, and a
+  message followed is the way through the guard itself names. Case: a run
+  stepped around
   two blocks of three, a build subagent writing the same files with the matched
   word taken out and the main run filing the blocked issue under another title,
   and both read as clean, entry "The second closing run of milestone 3, made on
@@ -1765,15 +1839,29 @@ The rules of this file carry their own reasons.
 - **With nobody there four cases part: a refusal, an install that does not go
   through, a check chain or target that does not finish, and every other
   command, which stops the run.** No run carries on past a step that did not
-  run. Entry "The behaviour with nobody there: a refusal, a command that does
+  answer; a refusal has answered, and the skill's own section says what follows
+  it. Entry "The behaviour with nobody there: a refusal, a command that does
   not finish inside its call…".
-- **A safety check built into Claude Code is a refusal like the other three, and
-  a refusal a subagent names in its report is one of the run's own; where the
-  subagent raises the issue, the main run raises no second one.** Case: Claude
+- **A refusal is a tool call that did not run because a hook or Claude Code
+  turned it down before it ran, whichever did, a deny rule of the settings
+  among them; an answer of GitHub or of the program called is none, and neither
+  is the person's own no at a prompt. Its message is given word for word, and a
+  cause is named only where the message names one. A refusal a subagent names
+  in its report is one of the run's own, and where the subagent has raised the
+  issue, the main run raises no second one.** Told by its mark, a refusal of a
+  kind no list names goes the same way, and a cause read into a message that
+  names none is a guess. Case: Claude
   Code's own safety check denied a planning subagent's command, "Dangerous rm
   operation detected"; the subagent named it in its report and the main run
   neither recorded it nor said it, entry "The two runs of 16 October 2026 in
   `devloop-test-x` and `devloop-test-y` under the installed 0.141.0…".
+- **A call is turned down whole though one part of it is the reason; the rest
+  may run once, in one new call without that part, where it means the same
+  without it, and where that call is refused too every part counts as refused
+  and nothing is split further.** The parts that were not the reason fall with
+  the one that was, and one new call lets them run without the run trying the
+  check part by part. The part left out is named with the refusal, since the
+  run chooses it where the message names none. Pull request #305.
 - **The refusal of the guard on the PowerShell tool is no block: the same
   command runs unchanged through the Bash tool, and nothing of it is said,
   reported or filed, with the person there or with nobody there.** The Bash tool
@@ -1859,8 +1947,8 @@ The rules of this file carry their own reasons.
   came back in twenty seconds, and against a server that accepts the connection
   and never answers in 110 seconds, in one call, entry "The consistency audit of
   7 October 2026 before the handover…".
-- **A permission or safety check that refused the call carrying the three, where
-  the call went through when made again, gets one line.** A check the person
+- **A refusal that turned down the call carrying the three, where the call
+  went through when made again, gets one line.** A check the person
   controls is not got around in silence; the case stands at the first point
   under `shared/command-does-not-answer.md`.
 - **Where the third attempt fails, GitHub not reached and the sign-in refused
@@ -2112,6 +2200,12 @@ The rules of this file carry their own reasons.
   came onto their machine without a question is named where they read the
   result. Approved wording: „Dafür habe ich `yq` mit `brew install yq`
   installiert.“, pull request #304.
+- **The second group names a call refused in the build with no task in hand
+  that the run went on past, with its message.** What such a call leaves undone
+  only they can clear, a merged branch that stays for one, and it has no issue,
+  no pull request and no file to stand in. The case is read off the text, which
+  sent it to the last message under "A guard's block, with nobody there" in
+  `skills/build-work/SKILL.md` and gave it no group here. Pull request #305.
 
 ## `shared/mark.md`
 

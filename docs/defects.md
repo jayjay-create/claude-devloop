@@ -202,15 +202,6 @@ quotation marks is one of `docs/roadmap.md` or its archive.
   says what was created and how it goes on, and nothing that did not happen.
 - Found: "Six closing runs read off their logs, each on the defects it met."
 
-### A command a safety check refused is run again in another form
-
-- Wrong: a review subagent ran a command that a safety check of Claude Code had
-  refused again in another form, and the build went on without a word to the
-  user.
-- Should: a refused command is tried no second time and no other way, by a
-  subagent neither, and the refusal raises the issue that blocks the task.
-- Found: "Six closing runs read off their logs, each on the defects it met."
-
 ## Milestone 14
 
 ### In a repository whose main branch is called master the commands name a branch that is not there

@@ -55,60 +55,64 @@ for none.
 
 ## A guard's block, with nobody there
 
-The shared block above says a guard's refusal is answered rather than got around,
-and that where nobody is there the run does not carry on past it. This is the
-third case of a shape this skill already carries twice — the turn-end hook in
-step 3, and a refused arming in step 6. It gets the turn-end hook's answer, an
-issue raised and the next task taken; a refused arming ends the run instead.
+**After a refusal, as the shared block above defines one, the first question
+is whether anything is missing without that call: from the change, its
+tests, its review or its merge.** It is asked with the user there and with
+nobody there, in the main run and in every subagent of the build and of the
+review. No refusal is this run's to overturn: with nobody there the call is
+tried no second time and its result reached no other way, whatever the
+answer, and with the user there only their word lifts it. Doing what a
+guard's message asks is neither and comes first; the question is asked of
+what is missing after it.
 
-**A refusal is any of four things, and the four go the same way here**: a
-guard's block; the refusal of the classifier of auto mode, the second model
-that reads every command there, whose no comes with its own message in the
-tool's result; the no of the hook on permission prompts,
-`hooks/permission-request-unattended.sh`, which answers every prompt of this
-session while the mark stands, with a message of its own; and the refusal
-of a safety check built into Claude Code, whose message says that such a
-check denied the command and not the user. None of the four is this run's
-to overturn: no second attempt, no other way to the same result.
-
-- **With the user there**, the message is the answer. Hand the block over in the
+- **Nothing is missing: the work goes on.** With nobody there the call as it
+  was made, the message and what the call was for stand in the pull request
+  of the task, as step 6 says, or in the issue that puts the task down
+  where it gets none, and not in the last message. With the user there one
+  sentence says it in the next message that ends a turn, and nothing is
+  asked.
+- **Something is missing, with the user there**: the message is the answer.
+  Hand the block over in the
   form the message asks for: the command as it ran, the message that came back,
   and, where the block is held to be a false positive, the reading that rests on.
   The decision is theirs and it goes both ways. Where they lift it, performing the
   act is theirs or their say-so is, and this picks up as soon as they say which;
   where they let it stand, the run does what the message asked and says what that
   costs the task — a step not taken, or a task that cannot be finished as cut.
-- **Unattended there is nobody to decide**, and waiting for them is not a stop
-  with a reason — it is a standstill in the middle of a task that still looks
-  like it is running. What that rules out is waiting on a person; a state on the
-  platform is waited for, and step 6 says how. Raise an issue carrying the
-  command, the message and the reading, label it `raised-here` and
-  `needs-human`, and record it
-  as a blocker of the task. Then put the task down and go back to step 2: the
-  readiness query passes over a blocked task by itself, so the run carries on
-  with the rest instead of standing on one. This holds while a task is in
-  hand, from step 3 to the proof of its merge in step 6.
+- **Something is missing, with nobody there**: raise an issue carrying the
+  command, the message and what is missing, label it `raised-here` and
+  `needs-human`, and record it as a blocker of the task. Then put the task
+  down and go back to step 2: the readiness query passes over a blocked
+  task by itself. This holds while a task is in hand, from step 3 to the
+  proof of its merge in step 6. Where raising that issue or recording it as
+  the blocker is itself refused, the run stops with the reason named and
+  the mark goes, by the text below: without the blocker step 2 hands the
+  same task out again. The last message names the issue among what is
+  theirs to decide or do.
 
-**Which of the two happened** is said with nobody there in the last message,
-the issue raised among what is theirs to decide or do; with the user there
-the handover above says it already.
+**A subagent of the build goes on where nothing is missing and names the
+refusal in its report; where something is, it stops with the task.** With
+nobody there it raises the issue, records it as the blocker and names both
+in its report, and the main run raises no second and takes the next task in
+step 2. With the user there it raises none: its report gives the whole call
+word for word, the message and what is missing, and the main run asks. A
+subagent of the review raises no issue and tries nothing again in either
+mode: it reports the same and whether it read its lens to the end without
+the call, as `review-changes` hands it, and the main run decides by the
+question above, once where several met one refusal. A check chain that does
+not finish inside its call in the subagent ends the task whatever would be
+missing, step 3 point 6 says how.
 
-**Where the refusal meets the build subagent, or any other subagent of the
-build**, the subagent raises the issue and records it as the blocker, stops
-with the task, and names the issue and the refusal in its report; the main
-run raises no second issue and takes the next task in step 2. The subagent
-reads this rule in what step 3 hands it, since it reads this file nowhere.
-A check chain that does not finish inside its call in the subagent goes the
-same way, step 3 point 6 says how.
-
-**Where no task is in hand there is nothing to put down**: in step 1, after a
-merge is proven in step 6, at the queries of step 2 and step 7, and at the
-deletion of the mark where the run ends. There a refusal is a stop with the
-reason named, as every command that does not answer with nobody there is
-under "When a command does not answer" above, and the mark goes as at every
-stop with a reason, by the text below, which every stop in this file with
-the reason named ends on. Step 6 says the same of a refusal there, beside
-the halt on a refused arming.
+**Where no task is in hand, the question is whether anything the run does
+afterwards builds on the call**: in step 1, after a merge is proven in step
+6, at the queries of step 2 and step 7, and at the deletion of the mark
+where the run ends. Where something does — a task issue left open over its
+merge, which step 2 would hand out again — the run stops with the reason
+named, and with nobody there the mark goes as at every stop with a reason,
+by the text below, which every stop in this file with the reason named ends
+on. Where nothing does — a merged branch that stays — the run goes on and
+names the call and the message in the last message, with the user there in
+the next that ends a turn.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
 
@@ -132,15 +136,10 @@ one rule and not as eight:
 
 - **Which task next** — step 2. Not a question in either mode; the rule there
   decides it and says why the same rule serves both.
-- **A refusal** — a guard's block, the classifier's no, the no of the hook on
-  permission prompts, the refusal of a safety check built into Claude Code —
-  the section above "How to ask". With a task in hand, an issue carrying the
-  command, the message and the reading, labelled `raised-here` and
-  `needs-human`, recorded as a blocker of the task; the task is put down and
-  step 2 takes the next; met by a subagent, the subagent raises it. With no
-  task in hand, a stop with the reason named and the mark deleted. Not the
-  guard on the check table: its refusal goes to `setup-checks` for the row,
-  and the commit is made again, as that section says.
+- **A refusal** — the section above "How to ask", which asks first what is
+  missing without the call: the issue and the next task where something is,
+  the work going on where nothing is, and the guard on the check table
+  apart, as it says.
 - **The turn-end hook handing the problem over** — step 3, its last section.
   The same shape: an issue saying the task is not buildable as cut, the task put
   down, the next one taken.
@@ -159,7 +158,7 @@ one rule and not as eight:
   that the call did not finish inside its ten minutes, labelled `raised-here`
   and `needs-human`, recorded as a blocker; the task put down; step 2 takes
   the next; nothing closed from it, no second start; met by the build
-  subagent, the subagent raises it, as at a refusal. In step 1 no task is in
+  subagent, the subagent raises it. In step 1 no task is in
   hand, and the run stops with the reason named and the mark goes: without
   the answer the state of `main` is not known, and no task begins on an
   unknown base.
@@ -173,7 +172,7 @@ one rule and not as eight:
 
 **A question about the work itself that comes up inside a task and passes the
 test** — a choice the task rests on that the spec did not make — is the eighth
-case and gets the same answer as the second and third, not the planning stage's
+case and gets the same answer as the third, not the planning stage's
 order of taking the less committing option. A task is cut from a spec, and a
 task that turns out to need a decision the spec did not take is a task that is
 not buildable as cut. The issue carries the question and the options as far as
@@ -397,12 +396,14 @@ Hand the task to a subagent with a fresh context: the task issue, the spec it
 belongs to, the paths of the control documents, where the mark stands that
 says which mode this run is in — not this conversation — and five rules it
 reads nowhere else, since it reads this file nowhere: what a refusal is and
-what follows one with nobody there, under "A guard's block, with nobody
-there" above, the issue raised by the subagent itself; what a command that
+what may still run of a call turned down whole, under "When a command does
+not answer" above, and what follows one in either mode, the question and
+the paragraph on a subagent of the build under "A guard's block, with
+nobody there" above; what a command that
 does not finish inside its call is, under "When a command does not answer"
 above, with the ten minutes every install and every run of the check chain
-is called with, and that a chain which does not finish ends the task as a
-refusal does, the issue raised by the subagent as well; that the check
+is called with, and that a chain which does not finish ends the task, with
+nobody there by an issue the subagent raises; that the check
 targets belong to the check setup, the rule inserted below the list of this
 step — the subagent changes no check target itself, not in the table and
 not in the Makefile or whatever runs the targets, and names a needed change
@@ -441,8 +442,7 @@ The subagent:
    not finish inside its call is not answered: the subagent reports the
    command, the message and the path of the output file where one is named,
    closes nothing from it and starts it no second time; with nobody there it
-   ends the task as at a refusal, the paragraph on the build subagent under
-   "A guard's block, with nobody there" above: an issue carrying those three
+   ends the task and raises the issue itself: an issue carrying those three
    and that the call did not finish inside its ten minutes, labelled
    `raised-here` and `needs-human`, recorded as a blocker of the task; the
    task put down; the main run takes the next in step 2.
@@ -751,7 +751,10 @@ suite and no review has met one of the two preconditions, not both.
 line per condition, and beside it, where the build installed a tool, what
 was installed, each with its command; and, where
 `setup-checks` filled a class on this branch, the red proof it handed up for
-that class. That is the trip that outlives the session; the
+that class; and, with nobody there, every refusal the work went on past —
+the call as it was made, the message, what it was for, the part left out
+where one was — one met once the pull request is open as a comment on it.
+That is the trip that outlives the session; the
 one to the review has already happened, and the standing fact about running
 the project went into `environment.md` by point
 8, which is the other duty.
@@ -997,11 +1000,10 @@ the run stops here; the merge goes into the second group, handed to them,
 without the handover's sentence on why GitHub does not merge it itself: the
 first group has said it already. A restart that does not answer, or answers with
 an error message, goes as "When a command does not answer" above says. A refusal
-in the sense of "A guard's block, with nobody there" above — a guard's block,
-the classifier's no, the no of the hook on permission prompts, the refusal of a
-safety check built into Claude Code — of the arming or of the restart is not
-that: the task is in hand until its merge is proven, so it goes as that section
-says, the issue, the task put down, the next taken; whether the classifier lets
+of the arming or of the restart is not that: the task is in hand until its
+merge is proven, and its merge is what is missing, so it goes as "A guard's
+block, with nobody there" above says, the issue, the task put down, the next
+taken; whether the classifier lets
 `gh run rerun` through with nobody there is not measured. Start condition 5
 rules the first two out at the start alone, where it reads auto-merge and the
 gate, so that auto-merge switched off or a gate taken away since is met here as
@@ -1079,7 +1081,8 @@ platform is already holding it.
 **A check coming back red is a finding like a review finding, not a reason to
 stop.** Resolve it, rebuild, and let step 4 run again on what changed — that rule
 is written there and it is the one that holds; do not answer this with a second
-review rule here. Then wait again. The pull request stays open and the arming
+review rule here. Push only what that round has read, then wait again. The
+pull request stays open and the arming
 stands through all of it. **There is no cap on the rounds.** Rework after a
 review finding has none either.
 
@@ -1366,7 +1369,9 @@ ends the run; at the second `BEHIND`, the wait that runs out, the value the
 enumeration cannot place and the read that came back with no value, the
 stops of step 6; at a refusal above, where the run came through planning and
 wrote a mark that a refusal here ends; at a stop on a refusal with no task
-in hand, under "A guard's block, with nobody there"; at a stop on a check
+in hand, and at the stop where raising the issue for a task or recording
+its blocker is itself refused, both under "A guard's block, with nobody
+there"; at a stop on a check
 chain that did not finish inside its call in step 1, where no task is in
 hand — in step 3 the task ends instead; at a fetch that fails on its third
 attempt or a fast-forward that fails on what only they can clear, in step 1

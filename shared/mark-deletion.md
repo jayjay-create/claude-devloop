@@ -53,8 +53,10 @@ command. The
 second, under a heading for what is theirs to do: what they have to decide
 or do — an issue labelled `needs-human` the run raised, a `skipped (user)`
 row the skill sends there, a change still set aside, the branch with their
-commits, a mark left standing, a merge handed to them, what to pull locally
-after a merge; where nothing is, this group is left out. There is no group
+commits, a mark left standing, a call refused in the build with no task in
+hand that the run went on past, with its message, a merge handed to them,
+what to pull locally after a merge; where nothing is, this group is left
+out. There is no group
 for reading the git log and none for what was created or changed: where a
 line of the skill, or a text it inserts, sends something to the last
 message, it goes into one of the two by this paragraph, and what fits
