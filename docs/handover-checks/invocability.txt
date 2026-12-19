@@ -1,5 +1,5 @@
 # The count the check "invocability" of scripts/devloop-handover-checks
-# prints for every skill, as "## Who may invoke a skill" in
+# prints for every skill, as "Who may invoke a skill" in
 # docs/skill-conventions.md decides it: 1 where the skill is user-invoked, 0
 # where it is model-invocable. One a line, FILE:COUNT, as the command prints
 # it.

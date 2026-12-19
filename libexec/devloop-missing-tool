@@ -11,8 +11,7 @@
 # EXIT is the status the runner ended with.
 #
 # Exit 0 and the name of the tool on one line where the output says a tool is
-#   missing, in one of two shapes, docs/skill-conventions.md, "Environment
-#   constraints, measured", the point "Where a tool of a recipe is missing":
+#   missing, in one of two shapes, measured with GNU Make 3.81:
 #   (a) a shell naming the word it could not run - "sh: X: command not
 #   found", "/bin/bash: X: command not found", "/bin/sh: X: No such file or
 #   directory" for a path, with "line N" behind the shell where it prints

@@ -14,14 +14,10 @@ files follow in the order of `.claude-plugin/plugin.json`, each skill's
 the hooks in the order of their file names, then the programs under `libexec/` in
 the order of theirs; inside a file the points follow its headings as the file
 writes them, and a file with no heading of its own, a hook or a program among
-them, has its points directly under its path. What a point of a loaded text
-carries and what it leaves out, `docs/skill-conventions.md` says in the
-paragraph "The texts devloop loads carry no date and no history"; a point of a
-hook says in its bold sentence when the run says the text, hands it over or has
-the user type it, a point of a program when the program writes the text, and
-each carries every approved wording with the situation it holds for and exactly
-one reference, the entry after which the wording reads so, and for a new point
-the pull request that brings it.
+them, has its points directly under its path. What a point carries,
+`docs/skill-conventions.md` says under "Where something is written"; a point of
+a hook says in its bold sentence when the run says the text, hands it over or
+has the user type it, a point of a program when the program writes the text.
 
 ## `skills/start-work/SKILL.md`
 
@@ -1519,11 +1515,10 @@ The rules of this file carry their own reasons.
   person stays, goes into a pull request, an issue or a file, or drops…". The
   approved sentence stands at the point under "Step 2 — Propose, in plain words"
   of `skills/setup-checks/SKILL.md`.
-- **The arming call is one, and its copies stand outside the skills.** It stands
+- **The arming call is one, and its copy stands outside the skills.** It stands
   in `shared/arming-command.md`, inserted into the three skills that arm, and
-  its copies in `hooks/pre-tool-use-merge-guard.sh` and
-  `docs/skill-conventions.md` are held to that file by two checks, so a change
-  to one of the three is a change to all three. Entry "Text inserted into a
+  its copy in `hooks/pre-tool-use-merge-guard.sh` is held to that file by a
+  check, so a change to one is a change to both. Entry "Text inserted into a
   skill at load, measured once more on 18 September 2026…".
 - **An unplaceable state, or queries that did not answer for want of rights,
   name no refusal case and no gate.** Neither is evidence about the repository.
@@ -1724,7 +1719,8 @@ The rules of this file carry their own reasons.
 
 - **A lesson about something missing or known to be broken goes into
   `docs/defects.md` as a block where it does a harm the second of the six
-  sentences of `docs/plan.md` names, and nowhere otherwise.** A list that takes
+  sentences of `docs/skill-conventions.md` names, and nowhere otherwise.** A list
+  that takes
   every find is read by nobody and gives each the same weight. Case: the list
   had grown to 442 blocks, 199 of them not repaired, and 27 were left when they
   were held against that sentence, pull request #303.

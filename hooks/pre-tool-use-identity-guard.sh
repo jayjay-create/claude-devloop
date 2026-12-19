@@ -26,9 +26,8 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # a word of its command, so git -c "user.email=x" is read and git commit -m
 # "use git -c user.email" is not. author.name, author.email, committer.name
 # and committer.email overwrite user.name and user.email, without user.email
-# git takes EMAIL, and User.Email reads as user.email:
-# docs/skill-conventions.md, "Environment constraints, measured", the point
-# "git reads the identity of a commit off six keys". Not read: a configuration
+# git takes EMAIL, and User.Email reads as user.email, measured with git
+# 2.50.1. Not read: a configuration
 # file written with the editing tool, with git config --edit or by another
 # program; include.path; GIT_CONFIG_GLOBAL, GIT_CONFIG_SYSTEM,
 # GIT_CONFIG_PARAMETERS, HOME, XDG_CONFIG_HOME and the other detours that
@@ -46,8 +45,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # the address only once its email privacy is switched off and on again, with
 # GitHub's email addresses reference, read first and given in its own words
 # where it says otherwise by then; the hooks of devloop do not fire on a
-# command typed with !, docs/skill-conventions.md, "Environment constraints,
-# measured", the point "A command the person types with `!` reaches no hook",
+# command typed with !, measured with Claude Code 2.1.312,
 # so this guard does not block the line there, where it blocks it when the run
 # calls it. The identity is handed over as one line, the two commands joined
 # by &&: after the first of two commands, each with ! in front, the run would

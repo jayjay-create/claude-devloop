@@ -9,8 +9,6 @@
 # act on the answer - start-work step 1, plan-work and untangle-idea before
 # their first write, setup-project before its refresh - read it with --fetch.
 # The shared texts on a change set aside read the set-aside lines.
-# See docs/skill-conventions.md, "The setup state is read off the default
-# branch".
 #
 # Usage: devloop-setup-state [--fetch] [PROJECT_DIR]
 #        devloop-setup-state --self-test

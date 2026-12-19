@@ -10,9 +10,8 @@
 #   surface: SURFACE | system: SYSTEM | handover: HANDOVER
 #
 # SURFACE, read off the environment variable CLAUDE_CODE_ENTRYPOINT, the same
-# on a hook, on an insert line and in the Bash tool, docs/skill-conventions.md,
-# "Environment constraints, measured", the point "Claude Code names the
-# surface it runs on in one environment variable". Claude Code keeps a value
+# on a hook, on an insert line and in the Bash tool; no page of the vendor
+# names it, and it was measured up to 2.1.329. Claude Code keeps a value
 # its environment carries, claude-vscode and claude-desktop among them, but
 # for two: a cli becomes sdk-cli on the condition on which Claude Code sets
 # sdk-cli and not cli where no value stands, and local_agent is written

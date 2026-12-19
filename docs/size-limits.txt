@@ -1,14 +1,15 @@
 # The limits on size that the check size-limits of
 # scripts/devloop-handover-checks holds, by the first of the six sentences of
-# docs/plan.md: on a line a part and its limit in bytes. hooks+libexec is
-# every file git tracks under hooks/ and libexec/ together, scripts and .github
-# every file it tracks under that directory, skills+shared+output-styles the
-# texts under the three together, and a skill stands under its name and is
-# counted as scripts/devloop-expand prints it; how the check counts the two
-# things in that text that differ from machine to machine, the head of the
-# program says. A limit is 105 percent of the size its part had when the limit
-# was set, rounded up; that of docs/roadmap.md is the very size it has, so that
-# nothing comes into it without the person.
+# docs/skill-conventions.md: on a line a part and its limit in bytes.
+# hooks+libexec is every file git tracks under hooks/ and libexec/ together,
+# scripts and .github every file it tracks under that directory,
+# skills+shared+output-styles the texts under the three together, every
+# document of docs/ stands under its path, and a skill under its name, counted
+# as scripts/devloop-expand prints it; how the check counts the two things in
+# that text that differ from machine to machine, the head of the program says.
+# A limit is 105 percent of the size its part had when the limit was set,
+# rounded up; that of docs/roadmap.md is the very size it has, so that nothing
+# comes into it without the person.
 #
 # The person alone raises a limit. No program in this repository holds who
 # raises one: a branch that grows a part and raises its line with it is green,
@@ -19,7 +20,11 @@ hooks+libexec 690227
 scripts 60202
 .github 11723
 skills+shared+output-styles 462046
-docs/roadmap.md 4005
+docs/roadmap.md 3985
+docs/defects.md 21185
+docs/plan.md 44202
+docs/rationale.md 189577
+docs/skill-conventions.md 15641
 build-prototype 30394
 build-work 175402
 cut-into-tasks 48654

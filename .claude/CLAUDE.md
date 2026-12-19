@@ -1,0 +1,1 @@
+@../docs/skill-conventions.md

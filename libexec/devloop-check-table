@@ -5,7 +5,6 @@
 # two table guards under hooks/ read the table through this program, so that
 # the two cannot disagree about what a form is, and libexec/devloop-start-conditions
 # reads the forms through it for start condition 1.
-# See docs/skill-conventions.md, "The `checks.md` parsers are shell scripts".
 #
 # Usage: devloop-check-table [FILE]
 # The one argument is the table; without it, docs/agents/checks.md under
