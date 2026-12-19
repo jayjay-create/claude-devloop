@@ -60,8 +60,10 @@ docs/size-limits.txt gives it, the first of the six sentences of
 docs/plan.md. The parts are hooks+libexec, the files git tracks under hooks/
 and libexec/ together; scripts, those under scripts/; .github, those under
 .github/; skills+shared+output-styles, the texts under the three together, so
-that a text moved into another file or a new skill counts as well; and every
-skill under its name, as scripts/devloop-expand prints it. Two things in what that
+that a text moved into another file or a new skill counts as well;
+docs/roadmap.md, whose limit is the very size it has, so that nothing comes
+into it without the person; and every skill under its name, as
+scripts/devloop-expand prints it. Two things in what that
 program prints differ from machine to machine, the directory of the plugin
 and the line of libexec/devloop-surface, and each is counted as the word the
 shared texts carry for it, so that a limit holds on every machine what it
@@ -233,7 +235,7 @@ def tracked(*dirs):
 def loaded(skill):
     text = subprocess.run(("scripts/devloop-expand", skill), stdout=subprocess.PIPE).stdout.replace(os.getcwd().encode(), b"${CLAUDE_PLUGIN_ROOT}")
     return len(re.sub(rb"surface: [a-z-]+ \| system: [a-z]+ \| handover: [a-z]+", b"${DEVLOOP_SURFACE}", text))
-size = {"hooks+libexec": tracked("hooks", "libexec"), "scripts": tracked("scripts"), ".github": tracked(".github"), "skills+shared+output-styles": tracked("skills", "shared", "output-styles")}
+size = {"hooks+libexec": tracked("hooks", "libexec"), "scripts": tracked("scripts"), ".github": tracked(".github"), "skills+shared+output-styles": tracked("skills", "shared", "output-styles"), "docs/roadmap.md": tracked("docs/roadmap.md")}
 size.update((f.split("/")[1], loaded(f)) for f in sorted(glob.glob("skills/*/SKILL.md")))
 limit = {}
 try:

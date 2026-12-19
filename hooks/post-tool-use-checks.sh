@@ -14,7 +14,7 @@ INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
 FILE=$(printf '%s\n' "$INPUT" | sed -n 's/^file: //p' | head -1)
 [ -n "$FILE" ] || exit 0
 [ -f "$FILE" ] || exit 0
-REL="${FILE#$PROJECT_DIR/}"
+REL="${FILE#"$PROJECT_DIR"/}"
 
 RUNNER=$(grep -m1 '^runner:' "$CHECKS" | sed 's/^runner:[[:space:]]*//')
 # A carriage return at the line's end is taken off, as hooks/stop-checks.sh
