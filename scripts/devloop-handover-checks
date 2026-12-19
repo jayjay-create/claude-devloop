@@ -62,11 +62,11 @@ and libexec/ together; scripts, those under scripts/; .github, those under
 that a text moved into another file or a new skill counts as well; every
 document docs/*.md, docs/roadmap.md with the very size it has for its limit, so
 that nothing comes into it without the person; and every skill under its name,
-as scripts/devloop-expand prints it. Two things in what that program prints
-differ from machine to machine, the directory of the plugin
-and the line of libexec/devloop-surface, and each is counted as the word the
-shared texts carry for it, so that a limit holds on every machine what it
-holds on the one it was set on. In the file a line is a part and its limit in
+as scripts/devloop-expand prints it. One thing in what that program prints
+differs from machine to machine, the directory of the plugin, and it is
+counted as the word the shared texts carry for it, so that a limit holds on
+every machine what it holds on the one it was set on. In the file a line is
+a part and its limit in
 bytes; a line that starts with # and an empty line are no line of it. Red: a
 part larger than its limit; a limit more than ten percent above its part, so
 that a limit sinks with what it holds; a part without a line; and a line that
@@ -232,8 +232,7 @@ def tracked(*dirs):
     names = subprocess.run(("git", "ls-files", "-z", "--") + dirs, stdout=subprocess.PIPE).stdout.decode("utf-8", "surrogateescape").split("\0")
     return sum(os.path.getsize(n) for n in names if os.path.isfile(n))
 def loaded(skill):
-    text = subprocess.run(("scripts/devloop-expand", skill), stdout=subprocess.PIPE).stdout.replace(os.getcwd().encode(), b"${CLAUDE_PLUGIN_ROOT}")
-    return len(re.sub(rb"surface: [a-z-]+ \| system: [a-z]+ \| handover: [a-z]+", b"${DEVLOOP_SURFACE}", text))
+    return len(subprocess.run(("scripts/devloop-expand", skill), stdout=subprocess.PIPE).stdout.replace(os.getcwd().encode(), b"${CLAUDE_PLUGIN_ROOT}"))
 size = {"hooks+libexec": tracked("hooks", "libexec"), "scripts": tracked("scripts"), ".github": tracked(".github"), "skills+shared+output-styles": tracked("skills", "shared", "output-styles"), **{f: tracked(f) for f in sorted(glob.glob("docs/*.md"))}}
 size.update((f.split("/")[1], loaded(f)) for f in sorted(glob.glob("skills/*/SKILL.md")))
 limit = {}
