@@ -1,0 +1,275 @@
+#!/bin/sh
+# Writes the home directory as ~ in the file of a text that goes to GitHub: an
+# issue body, a pull request body, a comment. shared/body-through-file.md has
+# the run call it before the gh call that reads the file, with && between the
+# two, so that gh does not run where this program ends with an error. Neither
+# gh nor Claude Code takes the home directory out of a text, a call or a
+# message given word for word carries it, and what was public once is not
+# surely taken back.
+#
+# Usage: devloop-body FILE
+#        devloop-body --self-test
+#
+# The home directory is what HOME names, without a slash at its end, and what
+# pwd -P prints for it where that is another path, a home reached through a
+# link. Each is replaced in every form a call or a message of Claude Code
+# gives it on macOS, Linux, Alpine and Windows with Git Bash:
+#   as it stands, /home/max;
+#   for a home on a drive, /c/Users/max or C:\Users\max in HOME, the drive
+#   letter in either case in each of /c/Users/max, C:/Users/max, C:\Users\max
+#   and C:\\Users\\max, the last as a text prints a backslash it escapes;
+#   as Claude Code names the folder of a project after its path, every
+#   character but a letter of ASCII and a digit a hyphen: -home-max, with a
+#   drive D--home-max and -d-home-max.
+# Only whole folder names: after the home the name does not go on, so
+# /home/maximilian, /home/max-old and /home/max.old stay, and a dot that no
+# letter, digit, underscore or hyphen follows ends the name, as at the end of
+# a sentence. A home of two folders or more is replaced wherever it stands,
+# in -I/home/max/include, \n/home/max and /mnt/home/max/x as well, since it
+# carries the user name there too. A home of one folder names nobody and
+# stands in other paths, /root in a container: it is replaced only where a
+# path begins, with no letter, digit, dot, underscore or hyphen before it, so
+# that /mnt/root/x and non-root-user stay. The form with hyphens is replaced
+# before a further hyphen as well, -home-max-project becoming ~-project. The
+# home is compared character for character and built into no pattern, so a
+# blank, a dot or a bracket in it is itself. Nothing else of the file changes:
+# its line endings stay, and so does a last line without one. Under Git Bash
+# awk reads a line without the carriage return before its end, so every
+# carriage return goes through awk as the byte 1, which no text carries.
+#
+# Not replaced, and left to the rule in shared/project-language.md: the user
+# name where it stands without the path, the machine's name, a home reached
+# by another path than those two, a home written in other upper and lower case
+# than HOME has it, and the short name Windows gives a long folder name. And
+# "~/x" inside quotes is no path a shell opens: a command meant to be run is
+# written by the run, with ~ before the quotes.
+#
+# Exit 0 and nothing on stdout: the file carries the home in none of these
+#   forms, written anew only where one stood. Where HOME is not set, empty, /
+#   or no path from the root, nothing is replaced, and one line on stderr
+#   says so.
+# Exit 1 with one line on stderr, the file as it was: FILE is no file, cannot
+#   be read, or names the home and cannot be written.
+# Exit 2 with one line on stderr: no argument, more than one, or an option it
+#   does not know.
+# It needs sh, awk, tr and cat, and no GNU tool. --self-test runs every exit
+# and every form once in a throwaway directory, with made-up homes alone,
+# prints one line per case and exits 1 at the first that does not come out as
+# this head says; a case that needs a link, or a file the system keeps from
+# being read or written, is left out with a line that says so where the system
+# gives neither. It needs mktemp, ln, chmod, mkdir and rm beside.
+set -u
+
+NL='
+'
+
+# a home as a path with slashes and none at its end, a drive as Git Bash
+# writes it; nothing where it is no path below the root
+home_path() {
+  h=$1
+  case $h in
+    [A-Za-z]:[\\/]*) h=$(printf '%s' "$h" | tr '\\' '/'); h=/${h%%:*}${h#*:} ;;
+  esac
+  while :; do case $h in ?*/) h=${h%/} ;; *) break ;; esac; done
+  case $h in /?*) ;; *) h= ;; esac
+  case $h in *"$NL"*) h= ;; esac
+  printf '%s' "$h"
+}
+
+# a path as Claude Code names a project's folder after it: a character
+# outside ASCII is one hyphen, so the bytes that continue one go first
+folder_name() {
+  printf '%s' "$1" | LC_ALL=C tr -d '\200-\277' | LC_ALL=C tr -c 'A-Za-z0-9' '-'
+}
+
+swap() {
+  BODY_HOME=$1 BODY_HOME_NAME=$2 BODY_REAL=$3 BODY_REAL_NAME=$4 BODY_END=$5 LC_ALL=C awk '
+    function add(t, k) { if (t != "") { n++; form[n] = t; hyphens[n] = k; inside[n] = deep } }
+    # every form of the home h, whose name as the folder of a project is s
+    function forms(h, s,    U, L, r, c, m, k, w, v) {
+      deep = (split(h, c, "/") > 2)
+      if (h !~ /^\/[A-Za-z]\/./) { add(h, 0); add(s, 1); return }
+      U = toupper(substr(h, 2, 1)); L = tolower(U); r = substr(h, 4)
+      m = split(r, c, "/"); w = c[1]; v = c[1]
+      for (k = 2; k <= m; k++) { w = w "\\" c[k]; v = v "\\\\" c[k] }
+      add("/" U "/" r, 0); add("/" L "/" r, 0)
+      add(U ":/" r, 0); add(L ":/" r, 0)
+      add(U ":\\" w, 0); add(L ":\\" w, 0)
+      add(U ":\\\\" v, 0); add(L ":\\\\" v, 0)
+      add(U "-" substr(s, 3), 1); add(L "-" substr(s, 3), 1)
+      add("-" U substr(s, 3), 1); add("-" L substr(s, 3), 1)
+    }
+    # whether a folder name goes on with the character c
+    function name(c) { return c ~ /[A-Za-z0-9_-]/ }
+    # the line s with the form t as ~ wherever t stands as whole folder names, and with d 0 only where a path begins
+    function tilde(s, t, k, d,    out, i, len, p, a, b, whole) {
+      out = ""; len = length(t)
+      while ((i = index(s, t)) > 0) {
+        p = (i > 1) ? substr(s, i - 1, 1) : substr(out, length(out), 1)
+        a = substr(s, i + len, 1); b = substr(s, i + len + 1, 1)
+        whole = d || !(name(p) || p == ".")
+        if (k) whole = whole && (a == "-" || !name(a))
+        else whole = whole && !(name(a) || (a == "." && name(b)))
+        if (whole) { out = out substr(s, 1, i - 1) "~"; s = substr(s, i + len) }
+        else { out = out substr(s, 1, i); s = substr(s, i + 1) }
+      }
+      return out s
+    }
+    BEGIN {
+      forms(ENVIRON["BODY_REAL"], ENVIRON["BODY_REAL_NAME"])
+      forms(ENVIRON["BODY_HOME"], ENVIRON["BODY_HOME_NAME"])
+    }
+    {
+      line = $0
+      for (k = 1; k <= n; k++) line = tilde(line, form[k], hyphens[k], inside[k])
+      printf "%s%s", (NR > 1 ? "\n" : ""), line
+    }
+    END { if (NR && ENVIRON["BODY_END"] == "1") printf "\n" }
+  '
+}
+
+selftest() {
+  T=$(mktemp -d "${TMPDIR:-/tmp}/devloop-body.XXXXXX") || exit 1
+  trap 'rm -rf "$T"' EXIT
+  F=$T/body
+  n=0
+  # put TEXT: the file holds TEXT as printf prints it, with no newline but what TEXT carries
+  put() { rm -f "$F"; printf "$1" > "$F"; }
+  # run HOME [ARGUMENT...]: the program with that home, on the file where no argument is given
+  run() {
+    home=$1; shift
+    [ $# -gt 0 ] || set -- "$F"
+    out=$( ( HOME=$home; export HOME; main "$@" ) 2>&1 ); rc=$?
+  }
+  # expect NAME EXIT STDERR TEXT: the exit, what was printed, and the file afterwards, TEXT as printf prints it
+  expect() {
+    n=$((n+1))
+    [ "$rc" -eq "$2" ] || { echo "FAIL $1: exit $rc, expected $2"; printf '%s\n' "$out" | sed 's/^/    /'; exit 1; }
+    [ "$out" = "$3" ] || { echo "FAIL $1: printed '$out', expected '$3'"; exit 1; }
+    got=$(cat "$F" 2>/dev/null; printf x); want=$(printf "$4"; printf x)
+    [ "$got" = "$want" ] || { echo "FAIL $1: the file holds"; printf '%s\n' "${got%x}" | sed 's/^/    /'; echo "  expected"; printf '%s\n' "${want%x}" | sed 's/^/    /'; exit 1; }
+    echo "ok   $1"
+  }
+  NONE="devloop-body: HOME names no folder below the root, nothing replaced"
+
+  put 'x'
+  out=$( (main) 2>&1 ); rc=$?;              expect "no argument: exit 2" 2 "devloop-body: expected the file with the text, or --self-test" 'x'
+  run /home/max "$F" "$F";                   expect "two arguments: exit 2" 2 "devloop-body: expected one argument, the file with the text, got 2" 'x'
+  run /home/max --nope;                      expect "an option it does not know: exit 2" 2 "devloop-body: expected the file with the text, or --self-test, got --nope" 'x'
+  rm -f "$F"
+  run /home/max;                             expect "the file missing: exit 1" 1 "devloop-body: $F is no file" ''
+  run /home/max "$T";                        expect "a directory in its place: exit 1" 1 "devloop-body: $T is no file" ''
+  put ''
+  run /home/max;                             expect "an empty file: exit 0, still empty" 0 "" ''
+
+  put '/Users/max\nit lies in /Users/max\n"/Users/max" and '"'"'/Users/max'"'"' and `/Users/max`\n/Users/max: no such file\n```\ncd /Users/max/proj && ls /Users/max\n```\n'
+  run /Users/max;                            expect "the home alone, at the end of a line, in quotes, before a colon and in a code block" 0 "" '~\nit lies in ~\n"~" and '"'"'~'"'"' and `~`\n~: no such file\n```\ncd ~/proj && ls ~\n```\n'
+  put '/Users/maximilian/x /Users/max-old /Users/max_old /Users/max.old /Users/max2 /Users/max/x (/Users/max) /Users/max, /Users/max. \342\200\236/Users/max\342\200\234'
+  run /Users/max;                            expect "only whole folder names: a name that goes on stays, a dot at the end of a sentence and a quotation mark end it" 0 "" '/Users/maximilian/x /Users/max-old /Users/max_old /Users/max.old /Users/max2 ~/x (~) ~, ~. \342\200\236~\342\200\234'
+  put 'gcc -I/Users/max/include -L/Users/max vscode://file/Users/max/a.c "set -e\\n/Users/max/bin/x" /System/Volumes/Data/Users/max/x -I/Users/maximilian/x'
+  run /Users/max;                            expect "a home of two folders inside a longer word or path" 0 "" 'gcc -I~/include -L~ vscode://file~/a.c "set -e\\n~/bin/x" /System/Volumes/Data~/x -I/Users/maximilian/x'
+  put '/rootfs /root/x /root /mnt/root/x https://host/root/repo --root-dir non-root-user file:///root/a PATH=/bin:/root/bin'
+  run /root;                                 expect "a home /root: /rootfs stays, and so does root inside another path or name" 0 "" '/rootfs ~/x ~ /mnt/root/x https://host/root/repo --root-dir non-root-user file://~/a PATH=/bin:~/bin'
+
+  put 'in /Users/max/proj'
+  run /Users/max/;                           expect "HOME with a slash at its end" 0 "" 'in ~/proj'
+  put 'cd "/Users/max mustermann/proj" and /Users/max/x'
+  run '/Users/max mustermann';               expect "a home with a blank" 0 "" 'cd "~/proj" and /Users/max/x'
+  put '/home/max.m/x /home/maxim/x'
+  run /home/max.m;                           expect "a home with a dot, which stands for no other character" 0 "" '~/x /home/maxim/x'
+  put '/home/m[a]x.*+&|$1/x and /home/max/x'
+  run '/home/m[a]x.*+&|$1';                  expect "a home with the characters of a pattern" 0 "" '~/x and /home/max/x'
+
+  put 'Output is being written to: /tmp/claude-1000/-home-max-proj/3f2a/tasks/b1.output\n/home/max/.claude/projects/-home-max-proj/a.jsonl and -home-max and -home-maximilian-proj and x-home-max-proj\n'
+  run /home/max;                             expect "the folder Claude Code names after a project's path, in an output file's path" 0 "" 'Output is being written to: /tmp/claude-1000/~-proj/3f2a/tasks/b1.output\n~/.claude/projects/~-proj/a.jsonl and ~ and -home-maximilian-proj and x~-proj\n'
+  put '/tmp/claude-1000/-home-max-m-proj/out /home/j\303\266rg/x'
+  run /home/max.m;                           expect "the folder's name of a home with a dot" 0 "" '/tmp/claude-1000/~-proj/out /home/j\303\266rg/x'
+  put '/home/j\303\266rg/x -home-j-rg-proj -home-j--rg-proj'
+  run "$(printf '/home/j\303\266rg')";       expect "a letter outside ASCII is one hyphen in the folder's name" 0 "" '~/x ~-proj -home-j--rg-proj'
+
+  put 'C:\\Users\\max\\proj c:\\Users\\max C:/Users/max/proj /c/Users/max/proj /C/Users/max "C:\\\\Users\\\\max\\\\proj" C:\\Users\\maximilian D:\\Users\\max'
+  run /c/Users/max;                          expect "a home on a drive: the letter in either case, slashes, backslashes and escaped backslashes" 0 "" '~\\proj ~ ~/proj ~/proj ~ "~\\\\proj" C:\\Users\\maximilian D:\\Users\\max'
+  put 'C:\\Users\\max\\proj and /c/Users/max/proj'
+  run 'C:\Users\max';                        expect "HOME as Windows writes it" 0 "" '~\\proj and ~/proj'
+  run 'C:/Users/max/';                       expect "HOME with a drive, slashes and one at its end, over a file that names it no more" 0 "" '~\\proj and ~/proj'
+  put 'gcc -IC:/Users/max/include -IC:\\Users\\max\\include'
+  run /c/Users/max;                          expect "a home on a drive inside a longer word" 0 "" 'gcc -I~/include -I~\\include'
+  put 'D--home-max-proj d--home-max -d-home-max-proj D--home-maximilian'
+  run /d/home/max;                           expect "the folder's name of a home on a drive" 0 "" '~-proj ~ ~-proj D--home-maximilian'
+
+  mkdir -p "$T/real/max" && ln -s "$T/real/max" "$T/link" 2>/dev/null
+  real=$(cd "$T/real/max" && pwd -P)
+  if [ -L "$T/link" ] && [ "$(cd "$T/link" 2>/dev/null && pwd -P)" = "$real" ]; then
+    put "$real/x and $T/link/x and $real-old"
+    run "$T/link";                           expect "a home reached through a link: the path the link leads to as well" 0 "" "~/x and ~/x and $real-old"
+  else
+    echo "left out: a home reached through a link, since this system makes no link to a directory here"
+  fi
+
+  put 'already ~/x and ~ and "~/y"\n'
+  run /home/max;                             expect "a file that carries ~ already" 0 "" 'already ~/x and ~ and "~/y"\n'
+  put 'a /home/max/x\n'
+  run /home/max;                             expect "a first pass" 0 "" 'a ~/x\n'
+  run /home/max;                             expect "a second pass over the same file changes nothing" 0 "" 'a ~/x\n'
+
+  put 'a /Users/max\r\nb /Users/max/x\r\n'
+  run /Users/max;                            expect "line endings of Windows stay" 0 "" 'a ~\r\nb ~/x\r\n'
+  put 'a /Users/max.\r\n/Users/max'
+  run /Users/max;                            expect "the home before a line ending of Windows, a dot between them, and a last line without one" 0 "" 'a ~.\r\n~'
+  put 'a /Users/max\n\n\n'
+  run /Users/max;                            expect "empty lines at the end stay" 0 "" 'a ~\n\n\n'
+  put 'a\n/Users/max'
+  run /Users/max;                            expect "a last line without a line ending stays one" 0 "" 'a\n~'
+
+  put 'a /home/max/x\n'; chmod a-w "$F"
+  if ( : >> "$F" ) 2>/dev/null; then
+    echo "left out: a file that cannot be written and names the home, since this system lets it be written all the same"
+  else
+    run /home/max;                           expect "a file that names the home and cannot be written: exit 1, the file as it was" 1 "devloop-body: $F names the home directory and cannot be written" 'a /home/max/x\n'
+  fi
+  put 'a ~/x\n'; chmod a-w "$F"
+  run /home/max;                             expect "a file that cannot be written and names no home: exit 0" 0 "" 'a ~/x\n'
+  put 'a /home/max/x\n'; chmod a-r "$F"
+  if ( : < "$F" ) 2>/dev/null; then
+    echo "left out: a file that cannot be read, since this system lets it be read all the same"
+  else
+    run /home/max;                           expect "a file that cannot be read: exit 1" 1 "devloop-body: $F cannot be read" ''
+  fi
+
+  put 'a /home/max/x and / and max\n'
+  out=$( ( unset HOME; main "$F" ) 2>&1 ); rc=$?; expect "HOME not set: nothing replaced, a line that says so" 0 "$NONE" 'a /home/max/x and / and max\n'
+  run '';                                    expect "HOME empty: the same" 0 "$NONE" 'a /home/max/x and / and max\n'
+  run /;                                     expect "HOME the root: the same" 0 "$NONE" 'a /home/max/x and / and max\n'
+  run max;                                   expect "HOME no path from the root: the same" 0 "$NONE" 'a /home/max/x and / and max\n'
+  echo "SELF-TEST PASSED: $n cases"
+  exit 0
+}
+
+main() {
+  [ $# -le 1 ] || { echo "devloop-body: expected one argument, the file with the text, got $#" >&2; exit 2; }
+  case ${1-} in
+    --self-test) selftest ;;
+    '') echo "devloop-body: expected the file with the text, or --self-test" >&2; exit 2 ;;
+    -*) echo "devloop-body: expected the file with the text, or --self-test, got $1" >&2; exit 2 ;;
+  esac
+  file=$1
+  [ -f "$file" ] || { echo "devloop-body: $file is no file" >&2; exit 1; }
+  old=$( { cat < "$file" && printf x; } 2>/dev/null ) && [ -n "$old" ] || { echo "devloop-body: $file cannot be read" >&2; exit 1; }
+  old=${old%x}
+  home=$(home_path "${HOME-}")
+  [ -n "$home" ] || { echo "devloop-body: HOME names no folder below the root, nothing replaced" >&2; exit 0; }
+  real=$(cd "$home" 2>/dev/null && pwd -P 2>/dev/null) || real=
+  real=$(home_path "$real")
+  [ "$real" != "$home" ] || real=
+  case $old in *"$NL") end=1 ;; *) end=0 ;; esac
+  new=$(tr '\r' '\001' < "$file" | swap "$home" "$(folder_name "$home")" "$real" "$(folder_name "$real")" "$end" && printf x) || new=
+  [ -n "$new" ] || { echo "devloop-body: $file cannot be read" >&2; exit 1; }
+  new=$(printf '%s' "${new%x}" | tr '\001' '\r' && printf x) || new=
+  [ -n "$new" ] || { echo "devloop-body: $file cannot be read" >&2; exit 1; }
+  new=${new%x}
+  [ "$new" != "$old" ] || exit 0
+  { printf '%s' "$new" > "$file"; } 2>/dev/null || { echo "devloop-body: $file names the home directory and cannot be written" >&2; exit 1; }
+  exit 0
+}
+
+main "$@"

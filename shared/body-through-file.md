@@ -12,7 +12,7 @@ shared block forbids.
 `cat` puts the same text through the shell, where to the guards it is a word of
 its command and no command, as above, and where a backtick, a dollar sign or a
 newline is the shell's to read first, the quoting the file is the channel for —
-the shell carries the `gh` call and nothing else.
+the shell carries the call that sends the file and nothing of its text.
 
 **The file lies outside the repository.** It goes into a directory `mktemp
 -d` makes — under the system's temporary directory, on macOS, Linux, Windows
@@ -24,6 +24,17 @@ stand untracked in `git status --short` and go in with the next `git add`
 of its directory. The branch guard blocks the editing tool on the main branch
 for files under the project alone, so a body is written there on the main branch
 as well, where a planning issue is filed from.
+
+**Before `gh` reads the file, a program writes the home directory in it as
+`~`**, in one call with `gh` and with `&&` between the two, so that nothing is
+sent where the program fails:
+
+    ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-body <file> && gh … --body-file <file>
+
+It finds the home directory in every form a call or a message carries it in,
+the folder Claude Code names after a project's path among them, and nothing
+else: the user name alone and the machine's name the run leaves out itself.
+Where it ends with an error, it says why in one line.
 
 **A title names the problem; it does not quote the command.** The title stays on
 the command line — `gh` has no `--title-file` — so it says what the problem
