@@ -417,7 +417,7 @@ table and before its commit, run
 no allowed form — `Filled`, `filled` in backticks, the `skipped: <reason>` of
 an older table — and prints nothing otherwise, and a cell it names is decided
 again by the paragraph in step 1 before the commit. The turn-end hook names
-such a cell as well, but a commit no longer fails on it.
+such a cell as well, but a commit does not fail on it.
 
 - `Status` becomes `filled` only after you ran the target and saw it fail on
   purpose. `skipped (state):` where you have judged that the class finds

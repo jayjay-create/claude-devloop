@@ -542,8 +542,8 @@ stand there.
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text status-forms`
 
 - That sentence is all the `Status` column takes, spelled exactly: the
-  turn-end hook names a cell in any other form, though a commit no longer
-  fails on it. `empty` means
+  turn-end hook names a cell in any other form, though a commit does not
+  fail on it. `empty` means
   nobody has judged the class yet, and it is what every row says when this
   file is written, with code as without. `filled` and the two forms of
   `skipped` are decisions
