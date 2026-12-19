@@ -1124,23 +1124,35 @@ The rules of this file carry their own reasons.
   takes nothing from the work is no reason to put the work down. Case: a
   finished task with green checks was put down with an issue because a subagent
   of the review was refused the deletion of its own temporary folder.
-  Pull request #305. The hook's message, as it reads with this rule: "Refused by
-  devloop: this is a run with nobody there (.claude/unattended.local stands), so
-  no one can answer this permission prompt. Do not try what was refused again or
-  reach the same result another way. First ask whether anything is missing
-  without it: from the change, its tests, its review or its merge, or before the
-  build from the plan. If nothing is, go on and name this tool call and this
-  refusal: a subagent in its report, the main run in the pull request of the
-  task, before the build on the planning issue. If something is, a subagent of
-  the review or of the planning says so in its report and raises no issue; in
-  the build, the main run or the build subagent raises an issue carrying this
-  tool call and this refusal, labels it raised-here and needs-human, records it
-  as a blocker of the task, puts the task down and takes the next one, as "A
-  guard's block, with nobody there" in build-work says; before the build, the
-  main run goes on as plan-work says for a question nobody is there to answer.
-  In the build with no task in hand, ask instead whether anything the run does
-  afterwards builds on what was refused: if so, stop with the reason named; if
-  not, go on and name this tool call and this refusal in the last message."
+  Pull request #305.
+- **The message of the hook on permission prompts says itself that nothing of
+  the call ran and that the rest may run once, in one new call without the part
+  that is the reason, and a subagent of the review tries no refused call again,
+  where build-work had it try nothing again.** At a refusal the message is the
+  text in front of the run, and a subagent has nothing of build-work beside it:
+  "Do not try what was refused again" stood there with no word on the rest of
+  the call, and read as the whole of it. Case: in a run with nobody there the
+  hook turned down one call each of three subagents of the review, in each of
+  them a deletion alone the reason; each could have run the rest once, by the
+  rule on a call turned down whole in `shared/command-does-not-answer.md`, none
+  did, and for two of them every experiment fell away. Pull request #306. The
+  hook's message, as it reads with this rule: "Refused by devloop: in this run
+  with nobody there (.claude/unattended.local stands) no one answers a
+  permission prompt. Nothing of the call ran. Where one part is the reason, the
+  rest may run once, in one new call without that part, unless it builds on what
+  the part does; name the part with the refusal. Try nothing refused again and
+  reach its result no other way. Then ask whether anything is missing without
+  what did not run: from the change, its tests, review or merge, or before the
+  build from the plan. If nothing is, go on and name the call and this refusal:
+  a subagent in its report, the main run in the task's pull request, before the
+  build on the planning issue. If something is, a review or planning subagent
+  says so in its report and raises no issue; in the build, the main run or the
+  build subagent raises an issue carrying both, labels it raised-here and
+  needs-human, records it as a blocker of the task, puts the task down and takes
+  the next; before the build, the main run goes on as plan-work says for a
+  question nobody is there to answer. In the build with no task in hand, ask
+  instead whether anything afterwards builds on it: if so, stop with the reason
+  named; if not, go on and name both in the last message."
 - **No refusal is the run's to overturn: with nobody there the call is tried no
   second time and its result reached no other way, and with the user there only
   their word lifts it. Doing what a guard's message asks is neither and comes
@@ -1167,15 +1179,14 @@ The rules of this file carry their own reasons.
   alone. Pull request #305.
 - **A subagent of the build goes on where nothing is missing and names the
   refusal in its report; where something is missing it stops with the task,
-  raises the issue itself with nobody there, and with the user there raises
-  none and reports the whole call, the message and what is missing, so that
-  the main run asks. A subagent of the review raises no issue and tries nothing
+  raises the issue itself with nobody there, and with the user there raises none
+  and reports the whole call, the message and what is missing, so that the main
+  run asks. A subagent of the review raises no issue and tries no refused call
   again in either mode, and the main run decides once where several met one
   refusal. A check chain that does not finish ends the task whatever would be
-  missing.** A subagent never reads build-work and cannot ask: it knows the
-  rule only from what step 3 or `review-changes` hands it. Entry "The behaviour
-  with nobody there: a refusal, a command that does not finish inside its
-  call…".
+  missing.** A subagent never reads build-work and cannot ask: it knows the rule
+  only from what step 3 or `review-changes` hands it. Entry "The behaviour with
+  nobody there: a refusal, a command that does not finish inside its call…".
 - **Where no task is in hand, the run stops only where something it does
   afterwards builds on the refused call; otherwise it goes on and names the
   call and the message in the last message.** A stop over a call nothing rests
@@ -1265,9 +1276,17 @@ The rules of this file carry their own reasons.
   the consistency audit of 18 October 2026…".
 ### Step 3 — Build it
 
-- **The build subagent gets five rules it reads nowhere else.** Apart from them
+- **The build subagent gets six rules it reads nowhere else.** Apart from them
   it gets only the task, the spec, the paths and the mark, and it never reads
   build-work. Entry "Install rules reach the build subagent, backed by kind…".
+- **One of the six is that nothing it writes on GitHub or commits names the home
+  directory, the user name on the machine or the machine's name, and that a body
+  goes through `libexec/devloop-body` before `gh` reads it, the call written out
+  in its prompt.** With nobody there the build subagent raises an issue itself,
+  with the call that was refused in it, and writes `environment.md`; of the rule
+  on a body it was handed only that the file is written with the editing tool,
+  and the path of the program it can read nowhere but in its prompt. The case is
+  read off the text. Pull request #306.
 - **The build subagent changes no check target; it names a needed change, and
   the main run calls `setup-checks` on the task's branch.** A change to the
   check targets goes through the review like any other change. Case: a build
@@ -1742,6 +1761,18 @@ The rules of this file carry their own reasons.
   and filed the issue under a renamed title, and the block stood in no message
   and in no issue, entry "The second closing run of milestone 3, made on 11
   October 2026 in `devloop-test-w` under a record saying yes…".
+- **Before `gh` reads the body file, `libexec/devloop-body` writes the home
+  directory in it as `~`, in one call with `gh` and with `&&` between the two.**
+  Neither `gh` nor Claude Code takes the home directory out of a text, and a
+  rule alone is a text a run can miss in the one place where a call or a message
+  stands word for word; whoever has a public project is harmed, and the harm is
+  not surely taken back. With `&&` nothing is sent where the program fails. It
+  finds the path, in every form Claude Code gives it, and nothing else, so the
+  user name alone and the machine's name stay with the rule in
+  `shared/project-language.md`; and it replaces without rebuilding a text, so
+  inside quotes it leaves `"~/…"`, which no shell opens, and the same rule has
+  the run write a command meant to be run itself. Case: the one under
+  `shared/project-language.md`. Pull request #306.
 
 ## `shared/branch-deletion.md`
 
@@ -2058,6 +2089,12 @@ The rules of this file carry their own reasons.
   holds its task with nobody knowing why. Case: a start sent `gh issue close`
   with a comment of its own, and Claude Code's classifier refused it, entry
   "Short run read off its two logs, the ! after a no and the next start.".
+- **The comment that closes the issue names no path.** It is the one text
+  `start-work` writes on GitHub, `start-work` loads neither the rule on the
+  language nor the rule on a body, and `gh issue close` takes the comment on the
+  command line, where no program reads it; a tool that stands now stands under
+  the home directory more often than not. The case is read off the text. Pull
+  request #306.
 
 ## `shared/install-tool.md`
 
@@ -2065,6 +2102,12 @@ The rules of this file carry their own reasons.
   without a question, with nobody there too; their yes to the plan, or to the
   check that runs it, covers it.** Claude Code judges and asks about commands
   itself, and an install is undone with one command. Pull request #304.
+- **The folder a tool landed in is written into `environment.md` with the home
+  directory as `~`.** The file is committed and passes through no program, the
+  folder of an install lies under the home directory more often than not, and
+  the build subagent reads this rule by itself and the rule in
+  `shared/project-language.md` nowhere. The case is read off the text. Pull
+  request #306.
 - **A compiler, an interpreter or another runtime is installed only where the
   plan, the proposal of the checks or a word of theirs named it, one a tool
   brings along included, and one that stands on the machine is never updated or
@@ -2299,7 +2342,25 @@ The rules of this file carry their own reasons.
 
 ## `shared/project-language.md`
 
-The rules of this file carry their own reasons.
+The rule on the language carries its own reason.
+
+- **Nothing written on GitHub or into a committed file names the home directory,
+  the user name on the machine or the machine's name, also where a rule asks for
+  a call or a message as it was made, as it ran or word for word; the home
+  directory is written `~`.** The path of the home directory carries the user
+  name, and what a public repository showed once is not surely taken back: a
+  revision of a comment can be deleted by hand, a notification sent and a copy
+  taken cannot, and a commit message has no such way. The rule stands in this
+  file because it names the same texts, titles, bodies, comments and files, and
+  eleven skills load it, where the rule on a body reaches nine.
+  Case: in a run with nobody there the body of a public pull request carried the
+  full path of the home directory three times, and with it the user name; the
+  run had named the calls that were refused as they were made, as build-work
+  asks, and no rule took a private path out. Pull request #306.
+- **A command meant to be run carries the `~` before its quotes.** Inside quotes
+  a shell does not open `~`, and `libexec/devloop-body` cannot tell the quotes
+  of a command from those of a sentence or of JSON, so it leaves them where they
+  are. The case is read off the text. Pull request #306.
 
 ## `shared/refer-by-name.md`
 
