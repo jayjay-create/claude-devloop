@@ -3,7 +3,7 @@
 # Every self-test under libexec/; every handler of hooks/hooks.json once with a
 # harmless input of its event; the guards on the mark and on the PowerShell
 # tool and the three hooks that hand a command over, each on the path no
-# harmless input reaches; libexec/devloop-text skill-name; and what takes a
+# harmless input reaches; libexec/devloop-text arming-command; and what takes a
 # file of a project apart - four hooks, libexec/devloop-record and two commands
 # the loaded texts prescribe - over a project whose files under docs/agents/
 # are committed with LF and over the same project with CRLF.
@@ -111,66 +111,40 @@ mkdir "$T/none"
 RC=0; OUT=$(cd "$T/none" && printf '%s' "$PS" | CLAUDE_PROJECT_DIR="$T/none" "$ROOT/hooks/pre-tool-use-powershell-guard.sh" 2>&1) || RC=$?
 echo "PreToolUse PowerShell pre-tool-use-powershell-guard.sh, the same call where no docs/agents/ stands: exit $RC"
 [ "$RC" -eq 0 ] && [ -z "$OUT" ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; echo "the guard on the PowerShell tool did not let the call through with nothing said where no docs/agents/ stands"; red=1; }
-# the three hooks that hand a command over, each on the path on which it hands over: the harmless inputs above reach that path of none of them, and the cases over the two projects below run the Stop hook at its last attempt without setting the surface, reading of its message the check's output alone. Each of the three gets one input on that path in the throwaway project - the merge guard gh pr merge 7 --squash; the identity guard a commit with git -c user.email, a command that stands in the JSON alone and is run by nobody; the Stop hook a blocking filled class whose check is red, three times, the third its last attempt, the table and its runner written into the working tree here - and each input twice: without CLAUDE_CODE_ENTRYPOINT, which env -u takes out of the environment, since the variable reads cli where this program runs inside a session of Claude Code, and with it on cli
-# wanted, 2 in all six and of the message the words that carry the place: under Windows Git Bash in both, the system going before the surface, the line without the !; on the three other systems without the variable a terminal and not Claude Code, the line without the !, and with cli Claude Code with ! in front, the line with the !, and the sentence that has them type their word right after the command, a word no message of the other situations carries. The merge guard and the identity guard print a command line, which is read too; the Stop hook names the place alone. A case that comes out otherwise is red and prints the message; the word itself is written by its bytes, so that this file stays ASCII
-F=$'\342\200\236fertig\342\200\234'
+# the three hooks that hand a command over, each on the path on which it hands over: the harmless inputs above reach that path of none of them, and the cases over the two projects below run the Stop hook at its last attempt reading of its message the check's output alone. Each of the three gets one input on that path in the throwaway project - the merge guard gh pr merge 7 --squash; the identity guard a commit with git -c user.email, a command that stands in the JSON alone and is run by nobody; the Stop hook a blocking filled class whose check is red, three times, the third its last attempt, the table and its runner written into the working tree here
+# wanted, in all three: 2, and of the message the words that carry the place, a terminal window of its own and not Claude Code, Git Bash under Windows, and no line on which a ! stands before a command; the merge guard prints the command line on a line of its own, which is read too. A case that comes out otherwise is red and prints the message
 printf '%s\n' '#!/bin/sh' 'echo "lint: probe.txt:1: trailing whitespace"' 'false' > "$P/run-checks.sh"
 printf '%s\n' '---' 'runner: sh run-checks.sh' 'all: check' '---' '' '# Checks' '' '| Class | Per-file | Whole | Files | Duration | Blocking | Status |' '|---|---|---|---|---|---|---|' '| lint | - | lint | - | fast | yes | filled |' > "$P/docs/agents/checks.md"
 # bash_call COMMAND: the input of PreToolUse for a call of the Bash tool with that command, which nothing here runs
 bash_call() { "$PY" -c 'import json, sys; print(json.dumps({"session_id": "s1", "cwd": sys.argv[1], "permission_mode": "default", "tool_use_id": "toolu_hookshand", "hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": sys.argv[2], "description": "probe"}}))' "$P" "$1"; }
 STOP=$("$PY" -c 'import json, sys; print(json.dumps({"session_id": "s1", "cwd": sys.argv[1], "permission_mode": "default", "hook_event_name": "Stop", "stop_hook_active": False}))' "$P")
-# handed HOOK WHAT INPUT TIMES: the hook TIMES times with INPUT, the file of the Stop hook's attempts cleared before, once without CLAUDE_CODE_ENTRYPOINT and once with it on cli; read of the last answer its exit code, the words on the place, the command line where the hook prints one, and the word typed after the command, which stands under cli outside Windows and in no other situation
+# handed HOOK WHAT INPUT TIMES PLACE [LINE]: the hook TIMES times with INPUT, the file of the Stop hook's attempts cleared before; read of the last answer its exit code, PLACE, Git Bash, that no ! stands before a command, and LINE on a line of its own where one is given
 handed() {
-  local hook=$1 what=$2 input=$3 times=$4 ep sit says with place line i rc out r
-  for ep in none cli; do
-    sit=unknown; says="a terminal and not Claude Code"; with="without CLAUDE_CODE_ENTRYPOINT"
-    [ "$ep" = none ] || { sit=terminal; says="Claude Code with ! in front, and the word typed right after the command"; with="with CLAUDE_CODE_ENTRYPOINT=cli"; }
-    [ "${RUNNER_OS:-}" != Windows ] || { sit=windows; says="Git Bash, the system going before the surface"; }
-    line=""
-    case "$hook $sit" in
-      "pre-tool-use-merge-guard.sh terminal") place="hand them the merge command, to type here in Claude Code with ! in front, in a code block of its own with the !"; line="! gh pr merge <number> --squash --repo OWNER/REPO" ;;
-      "pre-tool-use-merge-guard.sh unknown") place="hand them the merge command, to type in a terminal and not here in Claude Code, in a code block of its own without a !"; line="gh pr merge <number> --squash --repo OWNER/REPO" ;;
-      "pre-tool-use-merge-guard.sh windows") place="hand them the merge command, to type in Git Bash, the terminal that comes with Git for Windows, which the text has them open, and not here in Claude Code, in a code block of its own without a !"; line="gh pr merge <number> --squash --repo OWNER/REPO" ;;
-      "pre-tool-use-identity-guard.sh terminal") place='the two commands joined by &&, to type here in Claude Code with ! in front: ! git config --global user.name "NAME" && git config --global user.email "ADDRESS",' ;;
-      "pre-tool-use-identity-guard.sh unknown") place='the two commands joined by &&, to type in a terminal and not here in Claude Code, without a ! in front: git config --global user.name "NAME" && git config --global user.email "ADDRESS",' ;;
-      "pre-tool-use-identity-guard.sh windows") place='the two commands joined by &&, to type in Git Bash, the terminal that comes with Git for Windows, which the text has them open, and not here in Claude Code, without a ! in front: git config --global user.name "NAME" && git config --global user.email "ADDRESS",' ;;
-      "stop-checks.sh terminal") place="with where they type it: in Claude Code with ! in front where it asks nothing and ends by itself, with the sentence that has them type" ;;
-      "stop-checks.sh unknown") place="with where they type it: in a terminal and not in Claude Code, whatever the command asks, the line without a !" ;;
-      "stop-checks.sh windows") place="with where they type it: in Git Bash, the terminal that comes with Git for Windows, which they open, and not in Claude Code, whatever the command asks, the line without a !" ;;
-      *) place="no place is known here for $hook under $sit" ;;
-    esac
-    rm -f "$P/.claude/check-attempts.local"
-    i=0; rc=0; out=""
-    while [ "$i" -lt "$times" ]; do
-      i=$((i + 1)); rc=0
-      if [ "$ep" = cli ]; then
-        out=$(cd "$P" && printf '%s' "$input" | env CLAUDE_CODE_ENTRYPOINT=cli "$ROOT/hooks/$hook" 2>&1) || rc=$?
-      else
-        out=$(cd "$P" && printf '%s' "$input" | env -u CLAUDE_CODE_ENTRYPOINT "$ROOT/hooks/$hook" 2>&1) || rc=$?
-      fi
-    done
-    r=""
-    [ "$rc" -eq 2 ] || r="$r it ended with $rc and not with 2;"
-    case "$out" in *"$place"*) ;; *) r="$r its message does not carry the words on the place, $place;" ;; esac
-    [ -z "$line" ] || grep -qxF -e "$line" <<< "$out" || r="$r its message does not carry the command line $line on a line of its own;"
-    if [ "$sit" = terminal ]; then
-      case "$out" in *"type $F, the word as their language has it, right after the command"*) ;; *) r="$r its message does not carry the sentence on the word typed right after the command;" ;; esac
-    else
-      case "$out" in *"$F"*) r="$r its message carries the word typed after the command, which this situation does not have;" ;; esac
-    fi
-    if [ -z "$r" ]; then
-      echo "$what, $with: exit $rc, the place $says"
-    else
-      echo "$what, $with, did not hand over as its situation has it:$r"; printf '%s\n' "$out" | sed 's/^/    /'; red=1
-    fi
+  local hook=$1 what=$2 input=$3 times=$4 place=$5 line=${6:-} i rc out r
+  rm -f "$P/.claude/check-attempts.local"
+  i=0; rc=0; out=""
+  while [ "$i" -lt "$times" ]; do
+    i=$((i + 1)); rc=0
+    out=$(cd "$P" && printf '%s' "$input" | "$ROOT/hooks/$hook" 2>&1) || rc=$?
   done
+  r=""
+  [ "$rc" -eq 2 ] || r="$r it ended with $rc and not with 2;"
+  case "$out" in *"$place"*) ;; *) r="$r its message does not carry the words on the place, $place;" ;; esac
+  case "$out" in *"under Windows in Git Bash, the terminal that comes with Git for Windows"*) ;; *) r="$r its message does not name Git Bash under Windows;" ;; esac
+  if grep -qE '^[[:space:]]*!|! (gh|git) ' <<< "$out"; then r="$r its message puts a ! before a command;"; fi
+  [ -z "$line" ] || grep -qxF -e "$line" <<< "$out" || r="$r its message does not carry the command line $line on a line of its own;"
+  if [ -z "$r" ]; then
+    echo "$what: exit $rc, a terminal window of its own, Git Bash under Windows, no ! before a command"
+  else
+    echo "$what, did not hand over as the rule has it:$r"; printf '%s\n' "$out" | sed 's/^/    /'; red=1
+  fi
   rm -f "$P/.claude/check-attempts.local"
 }
 S=$SECONDS
-handed pre-tool-use-merge-guard.sh "PreToolUse Bash pre-tool-use-merge-guard.sh, gh pr merge 7 --squash" "$(bash_call "gh pr merge 7 --squash")" 1
-handed pre-tool-use-identity-guard.sh "PreToolUse Bash pre-tool-use-identity-guard.sh, a commit with git -c user.email, read in the JSON alone" "$(bash_call "git -c user.email=probe@example.invalid commit -m probe")" 1
-handed stop-checks.sh "Stop stop-checks.sh, the third attempt at a blocking filled class whose check is red" "$STOP" 3
-echo "note the six cases of the three hooks that hand a command over took $((SECONDS - S)) seconds on this system; this line decides nothing"
+handed pre-tool-use-merge-guard.sh "PreToolUse Bash pre-tool-use-merge-guard.sh, gh pr merge 7 --squash" "$(bash_call "gh pr merge 7 --squash")" 1 "hand them the merge command, to type in a terminal window of its own and not here in Claude Code" "gh pr merge <number> --squash --repo OWNER/REPO"
+handed pre-tool-use-identity-guard.sh "PreToolUse Bash pre-tool-use-identity-guard.sh, a commit with git -c user.email, read in the JSON alone" "$(bash_call "git -c user.email=probe@example.invalid commit -m probe")" 1 'the two commands joined by &&, to type in a terminal window of its own and not here in Claude Code'
+handed stop-checks.sh "Stop stop-checks.sh, the third attempt at a blocking filled class whose check is red" "$STOP" 3 "with where they type it: in a terminal window of its own and not in Claude Code"
+echo "note the three cases of the three hooks that hand a command over took $((SECONDS - S)) seconds on this system; this line decides nothing"
 # the guard on the mark once more, at the same write of the mark in auto mode, where the repository allows the run: here and not beside the block above, since the table of the Stop hook's cases stands in the working tree now, one blocking filled class; it goes onto origin/main with a record that says yes, and a second stand-in for gh answers the queries of conditions 2 and 5 with auto-merge on, an admin and a classic protection that requires a check and holds for admins. Wanted: 0 and nothing said, the answer of libexec/devloop-record read by its key and conditions 1, 2 and 5 holding
 printf '%s\n' '## Unattended mode' '' 'unattended-mode: yes' 'unattended-answered: 2026-11-15' > "$P/docs/agents/environment.md"
 git -C "$P" add docs/agents
@@ -182,33 +156,17 @@ chmod +x "$T/gh-yes/gh"
 RC=0; OUT=$(cd "$P" && printf '%s' "$MARK" | PATH="$T/gh-yes:$PATH" "$ROOT/hooks/pre-tool-use-mark-guard.sh" 2>&1) || RC=$?
 echo "PreToolUse Bash pre-tool-use-mark-guard.sh, the same write where the record says yes and conditions 1, 2 and 5 hold: exit $RC"
 [ "$RC" -eq 0 ] && [ -z "$OUT" ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; echo "the guard on the mark did not let the write of the mark through with nothing said where the record says yes and the conditions hold"; red=1; }
-# libexec/devloop-text skill-name, the text every skill loads with the rule on the two forms of a handover: nothing else runs libexec/devloop-text on any system, and without this one the line it puts into the rule in the place of ${DEVLOOP_SURFACE} is read on none. The program runs twice, without CLAUDE_CODE_ENTRYPOINT and with it on cli, as the six cases above, and both times without TERM_PROGRAM, which reads vscode in the terminal of VS Code and would make the surface terminal-vscode there
-# wanted, in both: exit 0, ${DEVLOOP_SURFACE} nowhere in what the program printed, and the line libexec/devloop-surface prints for this system and this situation, whole, on a line of its own, indented by four blanks as shared/skill-name.md carries the word. Under Windows system windows and handover windows in both, the system going before the surface, surface unknown without the variable and terminal with cli; on the three other systems system macos or linux, surface and handover unknown without the variable and terminal with cli. The system is taken off RUNNER_OS, as the six cases take Windows off it, and not off uname, which the program under test reads itself. A case that comes out otherwise is red and prints what the program printed
-texted() {
-  local entry with sur hand sys want code got miss
-  for entry in none cli; do
-    sur=unknown; hand=unknown; with="without CLAUDE_CODE_ENTRYPOINT"
-    [ "$entry" = none ] || { sur=terminal; hand=terminal; with="with CLAUDE_CODE_ENTRYPOINT=cli"; }
-    case "${RUNNER_OS:-}" in Windows) sys=windows; hand=windows ;; macOS) sys=macos ;; Linux) sys=linux ;; *) sys="no system, RUNNER_OS reading ${RUNNER_OS:-nothing}" ;; esac
-    want="    surface: $sur | system: $sys | handover: $hand"
-    code=0
-    if [ "$entry" = cli ]; then
-      got=$(env -u TERM_PROGRAM CLAUDE_CODE_ENTRYPOINT=cli "$ROOT/libexec/devloop-text" skill-name 2>&1) || code=$?
-    else
-      got=$(env -u TERM_PROGRAM -u CLAUDE_CODE_ENTRYPOINT "$ROOT/libexec/devloop-text" skill-name 2>&1) || code=$?
-    fi
-    miss=""
-    [ "$code" -eq 0 ] || miss="$miss it ended with $code and not with 0;"
-    case "$got" in *'${DEVLOOP_SURFACE}'*) miss="$miss what it printed still carries \${DEVLOOP_SURFACE};" ;; esac
-    grep -qxF -e "$want" <<< "$got" || miss="$miss what it printed does not carry the line$want on a line of its own;"
-    if [ -z "$miss" ]; then
-      echo "libexec/devloop-text skill-name, $with: exit $code, the rule carries the line ${want#    }"
-    else
-      echo "libexec/devloop-text skill-name, $with, did not put the line of its situation into the rule:$miss"; printf '%s\n' "$got" | sed 's/^/    /'; red=1
-    fi
-  done
-}
-texted
+# libexec/devloop-text arming-command, a text that carries ${CLAUDE_PLUGIN_ROOT}: nothing else runs libexec/devloop-text on any system. Wanted: exit 0, the plugin's directory in what it printed, and no ${ left in it. A case that comes out otherwise is red and prints what the program printed
+RC=0; OUT=$("$ROOT/libexec/devloop-text" arming-command 2>&1) || RC=$?
+R=""
+[ "$RC" -eq 0 ] || R="$R it ended with $RC and not with 0;"
+case "$OUT" in *"$ROOT/libexec/"*) ;; *) R="$R what it printed does not carry the plugin's directory, $ROOT;" ;; esac
+case "$OUT" in *'${'*) R="$R what it printed still carries \${;" ;; esac
+if [ -z "$R" ]; then
+  echo "libexec/devloop-text arming-command: exit $RC, the plugin's directory in place of \${CLAUDE_PLUGIN_ROOT}"
+else
+  echo "libexec/devloop-text arming-command did not put the plugin's directory into the text:$R"; printf '%s\n' "$OUT" | sed 's/^/    /'; red=1
+fi
 # what takes a file of a project apart, over two throwaway projects of the same content: the files under docs/agents/ committed with LF in lf and with CRLF in crlf, core.autocrlf false in both, each on main with a local origin whose HEAD is main. The name of each project's directory carries a blank and brackets, which a pattern of the shell reads as its own, except under Windows: Git Bash hands git a path with a bracket as it stands, /d/a/... and not D:/a/..., and git does not find it. Both must answer alike, so a place that leaves a carriage return at a line's end is red in crlf alone. Under Windows the directory in the form of Git Bash, /d/a/..., handed to python unconverted, so that a hook reads its project at the path the three other systems give it
 N=$T; ! command -v cygpath >/dev/null 2>&1 || N=$(cygpath -u "$T")
 NL=$'\n'

@@ -124,20 +124,11 @@ cannot be set up without them; in plain words what is in the way; that this
 check is never switched off by the run on its own, which is why the run
 writes an issue with the reason and goes on with the other tasks; how they
 install the tool themselves, step by step, by "Where the person types a
-command devloop hands them" above and the line
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-surface` prints then, with neither the
-sentence on „fertig“ nor the request to say here, nobody being there: under
-`terminal` and under `desktop`, where the command asks nothing, here in
-Claude Code, the install command typed with `!` in front, form A, and then
-`/devloop:start-work`; that the run then closes the issue, sets the check up
-and goes on with the task; and that the command stands in the issue as well.
-Where the command asks something, `sudo apt install` say, and in doubt, and
-for every command under `panel`, `windows` and `unknown`, form B holds, in
-three steps: the terminal that rule names for the situation opened, with
-what the command asks as the reason where it asks — a password —, in doubt
-what it may ask; the command typed there, without a `!`;
-`/devloop:start-work` typed here in Claude Code; then the same close, the
-issue closed, the check set up, the task gone on with, the command in the
+command devloop hands them" above, in three steps: a terminal window of
+their own opened; the install command typed there, with what it asks where
+it asks — a password —, in doubt what it may ask; `/devloop:start-work`
+typed here in Claude Code; that the run then closes the issue, sets the
+check up and goes on with the task; and that the command stands in the
 issue as well. A refusal of anything else here goes as "A guard's block, with
 nobody there" in `build-work` says, since this skill is reached with nobody
 there on a task's branch alone: it ends the task where something is missing

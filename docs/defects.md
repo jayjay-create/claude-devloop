@@ -22,22 +22,20 @@ says how to read.
   user.name or no user.email, devloop says so when a project is set up and when
   a piece of work is started, before the first commit, and gives the steps, as
   for gh, for git missing or too old in the wording the person approved, word
-  for word: where the command asks nothing, form A, „Für die Arbeit braucht
-  devloop das Programm git in Version 2.31 oder neuer, und auf diesem Rechner
-  ist es noch nicht installiert. Gib den Befehl dafür hier in Claude Code ein,
-  mit `!` davor:“, then the command, then „Geprüft mit `brew info git`:
-  Homebrew bietet git 2.xx an, es landet in `/opt/homebrew/bin`.“, then „Sobald
-  er durchgelaufen ist, prüfe ich, dass git da ist, und mache weiter.“, and
-  under `terminal` „Gib gleich nach dem Befehl „fertig“ ein.“ directly before
-  that last sentence; where git is too old, the first sentence ending „…, und
-  auf diesem Rechner ist git 2.30.2 installiert, das ist zu alt.“ and the rest
-  as in form A or form B, with the command that updates; where the command asks
-  for the password, form B, „… Der Befehl dafür fragt nach deinem Passwort,
-  darum gib ihn in einem zweiten Terminalfenster ein, nicht in dem, in dem
-  Claude Code läuft:“, then the commands of the page, then „Geprüft an
-  git-scm.com: Das ist die Anleitung von git für Ubuntu.“, then „Sag mir hier
-  Bescheid, sobald er durchgelaufen ist. Dann prüfe ich, dass git da ist, und
-  mache weiter.“; where the page gives no command, „Für die Arbeit braucht
+  for word: „Für die Arbeit braucht devloop das Programm git in Version 2.31
+  oder neuer, und auf diesem Rechner ist es noch nicht installiert. Gib den
+  Befehl dafür in einem eigenen Terminalfenster ein, nicht hier in Claude
+  Code:“, then the command, then „Geprüft mit `brew info git`: Homebrew bietet
+  git 2.xx an, es landet in `/opt/homebrew/bin`.“, then „Sag mir hier
+  Bescheid, sobald der Befehl durchgelaufen ist, und schick mir die
+  Fehlermeldung mit, falls eine kommt. Dann prüfe ich, dass git da ist, und
+  mache weiter.“; where git is too old, the first sentence ending „…, und auf
+  diesem Rechner ist git 2.30.2 installiert, das ist zu alt.“ and the rest as
+  above, with the command that updates; where the command asks for the
+  password, the commands of the page in place of the command, under them „Er
+  fragt nach deinem Passwort.“ and „Geprüft an git-scm.com: Das ist die
+  Anleitung von git für Ubuntu.“; where the page gives no command,
+  „Für die Arbeit braucht
   devloop das Programm git in Version 2.31 oder neuer, und auf diesem Rechner
   ist es noch nicht installiert. Installiere es, wie git-scm.com es für dein
   System beschreibt, und sag mir hier Bescheid, sobald das erledigt ist. Dann
@@ -81,8 +79,8 @@ says how to read.
 - Wrong: `build-work` and `plan-work` tell the user to switch into auto mode
   with Shift+Tab in the terminal; in the desktop app that key does not switch
   the mode, so that a user there cannot start the run without them.
-- Should: the text says by the surface how the user switches into auto mode, in
-  a wording the person approves before it is built.
+- Should: the text names both ways into auto mode, that of the terminal and that
+  of the desktop app, in a wording the person approves before it is built.
 - Found: "Every handover and the steps for the PATH follow surface and system"
 
 ### A tool is called missing on a search that could not find it, and dropping the requirement recommended

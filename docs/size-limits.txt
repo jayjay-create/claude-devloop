@@ -5,8 +5,8 @@
 # scripts and .github every file it tracks under that directory,
 # skills+shared+output-styles the texts under the three together, every
 # document of docs/ stands under its path, and a skill under its name, counted
-# as scripts/devloop-expand prints it; how the check counts the two things in
-# that text that differ from machine to machine, the head of the program says.
+# as scripts/devloop-expand prints it; how the check counts the directory of
+# the plugin in that text, the head of the program says.
 # A limit is 105 percent of the size its part had when the limit was set,
 # rounded up; that of docs/roadmap.md is the very size it has, so that nothing
 # comes into it without the person.
@@ -17,23 +17,23 @@
 # percent above its part is red, and comes down to 105 percent of the part.
 
 hooks+libexec 690227
-scripts 60202
+scripts 54422
 .github 11723
 skills+shared+output-styles 462046
-docs/roadmap.md 3985
+docs/roadmap.md 3904
 docs/defects.md 21185
 docs/plan.md 44202
-docs/rationale.md 189577
+docs/rationale.md 175401
 docs/skill-conventions.md 15641
-build-prototype 30394
+build-prototype 26124
 build-work 175402
-cut-into-tasks 48654
-diagnose-bug 42649
+cut-into-tasks 45288
+diagnose-bug 39073
 plan-work 99487
-record-lessons 31184
-research 24696
+record-lessons 28483
+research 21248
 review-changes 47057
 setup-checks 119459
 setup-project 114027
-start-work 55317
-untangle-idea 66387
+start-work 51310
+untangle-idea 63305

@@ -248,57 +248,40 @@ has the user type it, a point of a program when the program writes the text.
   guard reads.".
 ### Step 1 — Explore, change nothing
 
-- **`gh` not signed in: the run says how they sign in, step by step, the sign-in
-  in the terminal form B names for the situation, a second terminal window under
-  `terminal` alone.** The sign-in asks, and its questions go only to the
-  terminal it runs in; which terminal the first step names follows the
-  situation, as the point on form B under `shared/skill-name.md` has it. Case:
-  the step named `gh auth login` and stopped, entry "Handovers say where the
-  command is typed, sign-in and identity in steps.". Approved wording, its first
-  step as it reads under `terminal`: „Für die Arbeit mit GitHub braucht devloop
-  dein GitHub-Konto, und auf diesem Rechner ist es noch nicht angemeldet. Hast
-  du noch kein Konto, legst du es zuerst auf github.com an. So meldest du dich
-  an:“, then „1. Öffne ein zweites Terminalfenster, nicht das, in dem Claude
-  Code läuft. Die Anmeldung stellt dir Fragen, und die gehen nur dort.“ — „2.
-  Gib dort ein: `gh auth login --web --git-protocol https`“ — „3. Folge den
+- **`gh` not signed in: the run says how they sign in, step by step, typed in a
+  terminal window of their own.** No setting up gets around it: the sign-in
+  needs the person's own account and their own browser. Approved wording:
+  „Für die Arbeit mit GitHub braucht devloop dein GitHub-Konto, und auf diesem
+  Rechner ist es noch nicht angemeldet. Hast du noch kein Konto, legst du es
+  zuerst auf github.com an. So meldest du dich an:“, then „1. Öffne ein
+  eigenes Terminalfenster, in dem Claude Code nicht läuft.“, under Windows
+  „1. Öffne Git Bash, das Terminal, das mit Git für Windows kommt.“ — „2. Gib
+  dort ein: `gh auth login --web --git-protocol https`“ — „3. Folge den
   Anweisungen im Terminal und im Browser.“ — „4. Sag mir hier Bescheid, sobald
   das erledigt ist. Dann richte ich das Projekt ein.“
 - **`gh` not installed: the run reads GitHub's guide for the system and hands
-  the command over as it stands there, in the form and at the place the
-  situation has, backed, the backing said in the skill's own words.** A command
-  the run does not know for certain is read at the maker, not guessed and not
-  left out. The forms, their places and
-  their signs are those of the points on form A and on form B under
-  `shared/skill-name.md`. Case: the step referred the person to `cli.github.com`
-  instead of reading the command there, entry "Handovers say where the command
-  is typed, sign-in and identity in steps.". Approved wordings: on a Mac with
-  Homebrew, where the command asks nothing, form A, which holds under `terminal`
-  and under `desktop`, „Für die Arbeit mit GitHub braucht devloop das Programm
-  `gh` von GitHub, und auf diesem Rechner ist es noch nicht installiert. Gib den
-  Befehl dafür hier in Claude Code ein, mit `!` davor:“ — „`! brew install gh`“
-  — „Geprüft mit `brew info gh`: Homebrew bietet gh 2.96.0 an, es landet in
-  `/opt/homebrew/bin`.“ — „Sobald er durchgelaufen ist, prüfe ich, dass `gh` da
-  ist, und sage dir, wie du dich bei GitHub anmeldest.“, under `terminal` with
-  „Gib gleich nach dem Befehl „fertig“ ein.“ directly before that last sentence,
-  and under `panel` and `unknown` the same command in form B, typed in the
-  terminal the rule names, without the `!`; under Debian or Ubuntu, form B, the
-  place as it reads under `terminal`, „Für die Arbeit mit GitHub braucht devloop
-  das Programm `gh` von GitHub, und auf diesem Rechner ist es noch nicht
-  installiert. Der Befehl dafür fragt nach deinem Passwort, darum gib ihn in
-  einem zweiten Terminalfenster ein, nicht in dem, in dem Claude Code läuft:“ —
-  the block of the page — „Geprüft an cli.github.com: Das ist die Anleitung von
-  GitHub für Debian und Ubuntu.“ — „Sag mir hier Bescheid, sobald er
-  durchgelaufen ist. Dann prüfe ich, dass `gh` da ist, und sage dir, wie du dich
-  bei GitHub anmeldest.“; where the page gives nothing: „Für die Arbeit mit
-  GitHub braucht devloop das Programm `gh` von GitHub, und auf diesem Rechner
-  ist es noch nicht installiert. Installiere es, wie cli.github.com es für dein
-  System beschreibt, und sag mir hier Bescheid, sobald das erledigt ist. Dann
-  sage ich dir, wie du dich bei GitHub anmeldest.“ Under `windows` the command
-  goes in form B in Git Bash whatever it asks.
-- **After the signal the run reads whether `gh` is there, with `command -v gh`
-  and `gh --version`, and hands over again where it is not; the command is the
-  person's, and a command with `sudo` always.** At that point no plan and no
-  proposal carries a yes that would cover an install. Pull request #304.
+  the command over as it stands there, backed, as every command is handed
+  over.** A command the run does not know for certain is read at the maker, not
+  guessed and not left out. Approved wordings: on a Mac with Homebrew „Für die
+  Arbeit mit GitHub braucht devloop das Programm `gh` von GitHub, und auf diesem
+  Rechner ist es noch nicht installiert. Gib den Befehl dafür in einem eigenen
+  Terminalfenster ein, nicht hier in Claude Code:“ — „`brew install gh`“ —
+  „Geprüft mit `brew info gh`: Homebrew bietet gh 2.96.0 an, es landet in
+  `/opt/homebrew/bin`.“ — „Sag mir hier Bescheid, sobald der Befehl
+  durchgelaufen ist, und schick mir die Fehlermeldung mit, falls eine kommt.
+  Dann prüfe ich, dass `gh` da ist, und sage dir, wie du dich bei GitHub
+  anmeldest.“; under Debian or Ubuntu the same with the block of the page in
+  place of the command, under it „Er fragt nach deinem Passwort.“ and „Geprüft
+  an cli.github.com: Das ist die Anleitung von GitHub für Debian und Ubuntu.“;
+  where the page gives nothing: „Für die Arbeit mit GitHub braucht devloop das
+  Programm `gh` von GitHub, und auf diesem Rechner ist es noch nicht
+  installiert. Installiere es, wie cli.github.com es für dein System
+  beschreibt, und sag mir hier Bescheid, sobald das erledigt ist. Dann sage ich
+  dir, wie du dich bei GitHub anmeldest.“
+- **After their word the run reads whether `gh` is there, with `command -v gh`
+  and `gh --version`; the command is the person's, and a command with `sudo`
+  always.** At that point no plan and no proposal carries a yes that would
+  cover an install. Pull request #304.
 - **The setup does not read the tracker's labels.** This workflow creates its
   seven in every setup and reads only its own. Entry "The decisions of 12
   October 2026: milestone 3 has not landed with the two closing runs and no run
@@ -478,28 +461,18 @@ has the user type it, a point of a program when the program writes the text.
 - **With nobody there, a `secrets` check that cannot be set up ends the task and
   not the run.** In doubt a run with nobody there is not to be blocked: security
   matters, but not endangering the production run matters a little more, the
-  person's principle. Entry "The open findings on the install guard, eight,
-  measured on this machine…". Approved wording, its first sentences: „Die
-  Prüfung, ob versehentlich Zugangsdaten committet wurden, lässt sich ohne dich
-  nicht einrichten. <in einfachen Worten, was im Weg ist> Diese Prüfung schalte
-  ich nie von mir aus ab, deshalb schreibe ich ein Issue mit dem Grund und mache
-  mit den anderen Aufgaben weiter.“; its end
-  follows the situation, as the points on form A and on form B under
-  `shared/skill-name.md` have it, and carries neither the sentence on „fertig“
-  nor the request to say here, nobody being there; under form A: „So
-  installierst du das Werkzeug selbst, hier in Claude Code:“ — „1. `! brew
-  install gitleaks`“ — „2. `/devloop:start-work`“ — „Dann schließe ich das
-  Issue, richte die Prüfung ein und mache mit der Aufgabe weiter. Der Befehl
-  steht auch im Issue.“; under form B, the first step as it reads under
-  `terminal`, elsewhere with the place form B names for the situation and with
-  the reason only where the command asks: „So installierst du das Werkzeug
-  selbst:“ — „1. Öffne ein zweites Terminalfenster, nicht das, in dem Claude
-  Code läuft, denn der Befehl fragt nach deinem Passwort.“ — „2. Gib dort ein:
-  `sudo apt install gitleaks`“ — „3. Gib hier in Claude Code
-  `/devloop:start-work` ein.“ — „Dann schließe ich das Issue, richte die Prüfung
-  ein und mache mit der Aufgabe weiter. Der Befehl steht auch im Issue.“ In
-  doubt whether the command asks, the reason reads as the point on form B under
-  `shared/skill-name.md` has it.
+  person's principle. Approved wording, its first sentences: „Die Prüfung, ob
+  versehentlich Zugangsdaten committet wurden, lässt sich ohne dich nicht
+  einrichten. <in einfachen Worten, was im Weg ist> Diese Prüfung schalte ich
+  nie von mir aus ab, deshalb schreibe ich ein Issue mit dem Grund und mache
+  mit den anderen Aufgaben weiter.“; then „So installierst du das Werkzeug
+  selbst:“ — „1. Öffne ein eigenes Terminalfenster, in dem Claude Code nicht
+  läuft.“ — „2. Gib dort ein: `brew install gitleaks`“ — „3. Gib hier in
+  Claude Code `/devloop:start-work` ein.“ — „Dann schließe ich das Issue,
+  richte die Prüfung ein und mache mit der Aufgabe weiter. Der Befehl steht
+  auch im Issue.“; where the command asks something, the second step „2. Gib
+  dort ein: `sudo apt install gitleaks`. Der Befehl fragt nach deinem
+  Passwort.“
 - **A refusal of anything else here goes as a refusal in a build goes: it ends
   the task where something is missing without the call, the red proof of a
   class counting as such, and where nothing is the work goes on and the pull
@@ -807,33 +780,17 @@ The rules of this file carry their own reasons.
   `devloop-test-y`…".
 ### Hand it over so it gets looked at
 
-- **The prototype is handed over as one action: a single HTML file opened by one
-  line, typed in Claude Code with `!` in front, form A, under `terminal` and
-  under `desktop`, under `terminal` with the sentence on „fertig“, and typed in
-  the terminal the rule names for the situation, form B, without the `!`, under
-  `panel`, `windows` and `unknown`; a process started in the terminal form B has
-  for the situation, with the address and how they end it.** A command that asks
-  nothing and ends by itself runs under form A where that form holds, and its
-  output reaches the run; one that does not end by itself would hold Claude Code
-  under A. The two forms and the place by the situation stand at the points on
-  form A and on form B under `shared/skill-name.md`. Entry "Handover by surface
-  decided, its wordings and blocks recorded".
+- **The prototype is handed over as one action, as every command is handed
+  over: a single HTML file opened by one line, a process started by one command
+  with the address to visit.** A prototype nobody opens settles nothing.
 
 ## `skills/build-prototype/LOGIC.md`
 
 ### 4. Hand it over
 
 - **A logic demo is handed over as the skill says under "Hand it over so it gets
-  looked at": one action, the command that opens the file, in the form and at
-  the place that section gives for the surface and the system — typed with `!`
-  in front, form A, in a terminal and in the desktop app under macOS or Linux,
-  and typed in a terminal, form B, in the graphical panel of VS Code, under
-  Windows and where the surface or the system is unknown.** A handover names
-  where the command is typed and gives the line; the two forms stand at the
-  points on form A and on form B under `shared/skill-name.md`. Case: this file
-  said "Send them the file, or open it for them" where `SKILL.md` gives one
-  action, the exact command that opens it, entry "Decided contradictions mended,
-  the mark guard reads the mode's record.".
+  looked at": one action, the command that opens the file.** The skill gives one
+  action, and this file says no other.
 
 ## `skills/build-prototype/UI.md`
 
@@ -1620,17 +1577,9 @@ The rules of this file carry their own reasons.
 ### Step 6 — Clean up, or hand it over
 
 - **A command handed over for a diagnosis carries the change into the project's
-  directory and says where it is typed, by the situation: under `terminal` and
-  under `desktop` in Claude Code with `!` where it asks nothing and ends by
-  itself, form A, under `terminal` with the sentence on „fertig“; in the
-  terminal the rule names for the situation where it asks or does not end by
-  itself, in doubt, and for every command under `panel`, `windows` and
-  `unknown`, form B.** No knowledge of commands in a terminal is assumed of the
-  person, so the line runs as it stands wherever it is typed; a command that
-  asks something or does not end by itself cannot run under form A. Both rules
-  stand at length at the points under `shared/skill-name.md`, on a command that
-  runs as it stands and on form A and form B. Entry "Handover by surface
-  decided, its wordings and blocks recorded".
+  directory and is handed over as every command is, with the request to say
+  here what it showed.** No knowledge of commands in a terminal is assumed of
+  the person, so the line runs as it stands wherever it is typed.
 
 ## `skills/review-changes/SKILL.md`
 
@@ -2007,18 +1956,13 @@ The rules of this file carry their own reasons.
   passiert nichts.“. GitHub not reached: „GitHub war bei drei Versuchen nicht
   erreichbar. Prüfe deine Internetverbindung und sag Bescheid, wenn sie wieder
   steht.“
-- **The refused sign-in is handed over step by step in the terminal form B names
-  for the situation, a second terminal window under `terminal` alone, as `gh
-  auth login --web --git-protocol https`, and what the program guides is not
-  described after it.** The sign-in puts questions to the person, which go only
-  to the terminal it runs in; `--git-protocol https` keeps `gh` from asking for
-  the protocol and `--web` takes the way through the browser. A description of
-  another's flow stops being true once its maker changes it. Case: the wording
-  of form B, a second terminal window that is not the one Claude Code runs in,
-  stood where Claude Code runs in no terminal too, entry "Handover by surface
-  decided, its wordings and blocks recorded". The approved wording is quoted at
-  the point on doing something at the computer under `shared/skill-name.md`, and
-  the place by the situation at the point on form B there.
+- **The refused sign-in is handed over step by step, typed in a terminal window
+  of their own, as `gh auth login --web --git-protocol https`, and what the
+  program guides is not described after it.** `--git-protocol https` keeps `gh`
+  from asking for the protocol, `--web` takes the way through the browser, and
+  a description of another's flow stops being true once its maker changes it.
+  The approved wording is quoted at the point on doing something at the
+  computer under `shared/skill-name.md`.
 - **A changed file in the way, and commits of their own on the main branch while
   GitHub has new ones, are their own work: the run asks, and with nobody there
   it sets the file aside and puts the commits on a branch of their own without
@@ -2158,11 +2102,10 @@ The rules of this file carry their own reasons.
   its row while the task gets the issue.** A refusal is not got around, and the
   next start reads off the line whether the tool stands and closes the issue
   itself. Approved wording, with the person there: „`yq` ließ sich nicht
-  installieren: ‹Meldung›. Du kannst es selbst versuchen: `brew install yq`. Sag
-  mir Bescheid, sobald es da ist, oder sag mir, dass ich ohne `yq` weitermachen
-  soll.“, pull request #304; the handover says in addition where the person
-  types the command, in the form `shared/skill-name.md` gives for the
-  situation.
+  installieren: ‹Meldung›. Du kannst es selbst versuchen, in einem eigenen
+  Terminalfenster und nicht hier in Claude Code: `brew install yq`. Sag mir
+  Bescheid, sobald es da ist, oder sag mir, dass ich ohne `yq` weitermachen
+  soll.“, pull request #304.
 - **A subagent asks nobody: with them there it reports the tool, the command and
   what came back and stops with the task, and the main run asks; with nobody
   there it raises the issue itself, and the main run raises no second.** Only
@@ -2282,35 +2225,22 @@ The rules of this file carry their own reasons.
   wenn du ihm erlaubst, ohne dich zu arbeiten.“; the two other cases:
   „Auto-Merge ist in diesem Repository aus.“ and „Die Prüfungen sind schon
   durch, deshalb nimmt GitHub keinen Auto-Merge mehr an.“
-- **The merge command is handed over as every command that asks nothing, by the
-  line `libexec/devloop-surface` prints before that handover: typed here in Claude
-  Code with `!` in front under `terminal` and under `desktop`, in the terminal
-  the rule on the forms names under `panel`, `windows` and `unknown`, in a code
-  block of its own with the repository named on it; the form's signal releases
-  the run, and the landing is read off the platform, never off the output alone
-  and never off their word.** The command asks nothing, so where form A holds it
-  needs no second window, and where `!` is not there or can run in PowerShell
-  the merge is typed in a terminal as every other command is. `gh` resolves the
-  repository from the directory it runs in, and nothing says which folder a `!`
-  command runs in, so the command names the repository. Case: the merge commands
-  of a run carried nothing that made them run from the person's terminal, entry
-  "The second closing run of milestone 3, made on 11 October 2026 in
-  `devloop-test-w` under a record saying yes…". The reasons of the forms, of the
-  two signs and of what the run says where the merge has not landed after the
-  sign stand at the points under `shared/skill-name.md`. Approved wording, form
-  A: „Der Pull Request „Set up devloop: control documents, task runner, labels“
-  ist offen. GitHub kann ihn nicht selbst mergen, weil es noch keine
+- **The merge command is handed over as every command is, in a code block of its
+  own with the repository named on it; their word releases the run, and the
+  landing is read off the platform, never off the output alone and never off
+  their word.** `gh` resolves the repository from the directory it runs in, so
+  the command names it. Approved wording, after the opening that stays as it
+  is, „Der Pull Request „Set up devloop: control documents, task runner,
+  labels“ ist offen. GitHub kann ihn nicht selbst mergen, weil es noch keine
   Pflichtprüfung gibt, auf die es warten könnte. Eine Pflichtprüfung richtet
-  devloop nur ein, wenn du ihm erlaubst, ohne dich zu arbeiten. Merge ihn hier
-  in Claude Code, mit `!` davor:“ — „`! gh pr merge 1 --squash --repo
-  jayjay-create/devloop-test-w`“ — „Sobald er drin ist, geht es weiter. Bis
-  dahin passiert hier nichts.“ The wording keeps what it says and the sentence
-  that says where the command is typed is exchanged by the situation: under
-  `terminal` the sentence on „fertig“ stands directly before its last sentence,
-  and outside form A the command line stands without `!`, followed by the
-  request to say here and the last sentence of the wording; the two sentences
-  are quoted at the points on form A and on form B under `shared/skill-name.md`,
-  and with nobody there the text carries neither.
+  devloop nur ein, wenn du ihm erlaubst, ohne dich zu arbeiten.“: „Merge ihn in
+  einem eigenen Terminalfenster, nicht hier in Claude Code:“ — „`gh pr merge 1
+  --squash --repo jayjay-create/devloop-test-w`“ — „Sag mir hier Bescheid,
+  sobald der Befehl durchgelaufen ist, und schick mir die Fehlermeldung mit,
+  falls eine kommt. Sobald der Pull Request gemergt ist, geht es weiter. Bis
+  dahin passiert hier nichts.“ Where it has not landed then: „Der Pull Request
+  ist noch nicht gemergt. Was stand im Terminal, nachdem du den Befehl
+  eingegeben hast?“
 - **The merge is handed over in one text, inserted wherever a merge is handed
   over.** Places that each said it in their own words lost what the handover
   needs. Case: in one run none of five handovers named the command, entry "The
@@ -2466,136 +2396,43 @@ The rules of this file carry their own reasons.
   guide and gives with the source; what another program guides it does not
   describe.** Nothing is assumed of them between the steps, and a description of
   another's flow stops being true once its maker changes it. Approved wording of
-  the refused sign-in, its first step as it reads under `terminal`, entry
-  "Handovers say where the command is typed, sign-in and identity in steps.":
-  „GitHub hat die Anmeldung abgelehnt. So meldest du dich neu an:“ — „1. Öffne
-  ein zweites Terminalfenster, nicht das, in dem Claude Code läuft. Die
-  Anmeldung stellt dir Fragen, und die gehen nur dort.“ — „2. Gib dort ein: `gh
-  auth login --web --git-protocol https`“ — „3. Folge den Anweisungen im
-  Terminal und im Browser.“ — „4. Sag mir hier Bescheid, sobald das erledigt
-  ist.“
-- **Which of the two forms holds for a command the person types while Claude
-  Code runs, and where it is typed, follows from the situation one program
-  reads, the system before the surface: the line of `libexec/devloop-surface` stands
-  in the rule from the load of the skill, the run runs the program once more
-  before every handover, and no setting of Claude Code is read for the form.**
-  What works differs by where Claude Code runs: in the graphical panel of the
-  extension for VS Code `!` is not there, under Windows a setting can have a
-  command typed with `!` run in PowerShell, and in the panel and in the desktop
-  app Claude Code runs in no terminal window; the system goes before the
-  surface, since under Windows one form holds on every surface, and one program
-  reads the situation so that the derivation stands neither in the rule nor in
-  every hook that hands a command over. The line stands in the rule and not at
-  the start of the session alone, where it would be missing with no repository
-  and after a compaction stand in the summary alone; the program is run again
-  before a handover since a conversation can change its surface, and no setting
-  is read since `respondToBashCommands` can come from a source no program reads,
-  where a reading would be wrong without a sound. Case: in the graphical chat
-  panel the extension for VS Code opens with, the `!` shortcut is not there, so
-  form A had no place there, entry "Handovers say where the command is typed,
-  sign-in and identity in steps.".
-- **Form A, typed in Claude Code with `!` in front, holds for a command that
-  asks nothing under `terminal` and under `desktop` and nowhere else; under
-  `terminal` the text has the person type „fertig“, the word as their language
-  has it, right after the command, in a sentence of its own directly before the
-  last sentence of the handover, and the run goes on from the first of two
-  signs, the answered output or their word; under `desktop` the text carries no
-  such sentence; what the run then reads it reads as before, never off the
-  output alone and never off their word.** With `respondToBashCommands` set to
-  `false`, which can come from a source no program reads, Claude Code does not
-  give the output of a `!` command to the run to answer; a word typed right
-  after the command it holds until the command is through, so the word arrives
-  with the output in the conversation whatever the setting says, and of the two
-  signs the first counts, neither being the evidence that the command did what
-  it was handed over for. In the desktop app the word goes to Claude at once, so
-  the sentence would have the run read too early, and the word is typed as their
-  language has it since the German word in every language would mix two
-  languages in one message. Case: in the terminal with the setting off nothing
-  answered a `!` command, and a „fertig“ typed while a command ran was sent when
-  the command was through, entry "Handover by surface decided, its wordings and
-  blocks recorded". Approved wording, by the example of a check's tool: „Gib den
-  Befehl hier in Claude Code ein, mit `!` davor:“ — „`! brew install gitleaks`“
-  — „Gib gleich nach dem Befehl „fertig“ ein. Sobald der Befehl durch ist, prüfe
-  ich, dass `gitleaks` da ist, und richte die Prüfung ein.“; in every other
-  handover of form A under `terminal` its sentence on „fertig“ stands directly
-  before the last sentence, and in the desktop app not.
-- **Where what the command was handed over for is not there after the sign, the
-  run says that the command did not do it only where the conversation shows that
-  the command ran to its end; else it says what it sees — the command still in
-  the background, the command interrupted before it ended, no command and no
-  output in the conversation — and a „fertig“ that comes after the run has gone
-  on is answered in one sentence.** Their word can come before the command is
-  through, or with no command typed, and Claude Code does not ask the run to
-  answer a command that was interrupted or sent to the background. A run that
-  named a failure there would claim what it does not know and send the person
-  after a fault that is none. Case: under form A the text had the run name a
-  failed install where the command still runs in the background, was interrupted
-  or was never typed, entry "Handover by surface decided, its wordings and
-  blocks recorded". Under `desktop`, where the handover had them type no word,
-  the run asks them to say here once the command is through, in the place of the
-  sentence on „fertig“. Approved wordings, with what the command was handed over
-  for in the place of the tool: the command in the background, „Der Befehl läuft
-  noch im Hintergrund, `yq` ist noch nicht da. Gib noch einmal „fertig“ ein,
-  sobald er durch ist.“; the command interrupted, „Der Befehl wurde abgebrochen,
-  bevor er durch war, und `yq` ist noch nicht da.“, then the same handover once
-  more; nothing of the command in the conversation, „Ich sehe hier keinen Befehl
-  und keine Ausgabe, und `yq` ist noch nicht da.“, then the same handover once
-  more; „fertig“ after the run has gone on already, „`yq` war schon da, ich
-  mache weiter.“
-- **Form B, typed in a terminal and not in Claude Code, holds for a command that
-  asks something under `terminal` and under `desktop` and for every command
-  under `panel`, `windows` and `unknown`, and the place the text names follows
-  the situation: a second terminal window that is not the one Claude Code runs
-  in under `terminal`, a terminal, that of the app for instance, under
-  `desktop`, a terminal, that of VS Code for instance, under `panel`, Git Bash,
-  which the text has them open, under `windows`, and a terminal and nothing more
-  under `unknown`; in doubt B, and B for a command that does not end by
-  itself.** A command that asks, or runs until they end it, would hold Claude
-  Code under A; in the panel `!` is not there, under Windows a command typed
-  with `!` can run in PowerShell, and where the surface or the system is unknown
-  nothing is measured, so every command goes in form B there. A second terminal
-  window that is not the one Claude Code runs in is the place in a terminal
-  alone, since in the panel and in the desktop app Claude Code runs in no
-  terminal window. Case: the wording of form B, a second terminal window that is
-  not the one Claude Code runs in, stood where Claude Code runs in no terminal
-  too, entry "Handover by surface decided, its wordings and blocks recorded". In
-  doubt the text names what the command may ask, since a reason saying that it
-  asks would claim what the run does not know: the wordings of form B then carry
-  „kann etwas von dir abfragen, etwa dein Passwort“ in place of „fragt nach
-  deinem Passwort“. Approved wordings, each followed by the command without `!`;
-  where the command asks something, by „Er fragt nach deinem Passwort.“ or by
-  what it asks; then by „Sag mir hier Bescheid, sobald der Befehl durchgelaufen
-  ist.“ and by the last sentence of the wording: the graphical panel of the
-  extension for VS Code, macOS and Linux, „Gib den Befehl in einem Terminal ein,
-  etwa im Terminal von VS Code:“; Windows, every surface, „Öffne Git Bash, das
-  Terminal, das mit Git für Windows kommt, und gib den Befehl dort ein:“; the
-  desktop app, macOS and Linux, for a command that asks something, „Gib den
-  Befehl in einem Terminal ein, etwa im Terminal dieser App:“; the system or the
-  surface unknown, „Gib den Befehl in einem Terminal ein:“. Inside a sentence of
-  an approved wording the place is named so: for a command that asks nothing, in
-  the terminal and in the desktop app under macOS and Linux, „hier in Claude
-  Code ein, mit `!` davor“; in the graphical panel, „in einem Terminal, etwa im
-  Terminal von VS Code“; under Windows, „Öffne Git Bash, das Terminal, das mit
-  Git für Windows kommt“; the system or the surface unknown, „in einem
-  Terminal“; for a command that asks something, in the desktop app, „in einem
-  Terminal, etwa im Terminal dieser App“, in the terminal the second terminal
-  window as before, the others as for a command that asks nothing. Outside form
-  A the command line stands without `!` and with `cd <directory> &&` where the
-  command needs the project; where it asks something, under it „Er fragt nach
-  …“; then the request to say here and the last sentence of the wording.
-- **Several commands of one handover stand as one line, joined by `&&`; where a
-  pronoun could point at two things, the noun stands; with nobody there a
-  handover carries neither the sentence on „fertig“ nor the request to say here
-  once the command is through; that Claude Code can be set to run a `!` command in
-  PowerShell under macOS or Linux does not count; and the hooks of devloop do
-  not fire on a `!` command.** Handed over as two commands, each with `!`,
-  Claude answers after the first and the run goes on before the second is typed.
-  A `!` command runs in PowerShell under macOS and Linux only where somebody set
-  the PowerShell tool on and `defaultShell` to "powershell", and counting that
-  would do away with form A everywhere. Case: the identity was handed over as
-  two commands, each with `!` in front, so that the run answered after the first
-  and could commit before the address was set, entry "Handover by surface
-  decided, its wordings and blocks recorded".
+  the refused sign-in, entry "Handovers say where the command is typed, sign-in
+  and identity in steps.": „GitHub hat die Anmeldung abgelehnt. So meldest du
+  dich neu an:“ — „1. Öffne ein eigenes Terminalfenster, in dem Claude Code
+  nicht läuft.“, under Windows „1. Öffne Git Bash, das Terminal, das mit Git
+  für Windows kommt.“ — „2. Gib dort ein: `gh auth login --web
+  --git-protocol https`“ — „3. Folge den Anweisungen im Terminal und im
+  Browser.“ — „4. Sag mir hier Bescheid, sobald das erledigt ist.“
+- **Where the person types a command devloop hands them is a terminal window of
+  its own and not Claude Code, on every surface and whatever the command does,
+  under Windows Git Bash; the command stands in a code block of its own without
+  `!`, several commands as one line joined by `&&`, the noun where a pronoun
+  could point at two things; under it what it asks, and where it does not end
+  by itself that it runs until they end it and how; then the request to say
+  here once it is through and to send the error message along, which drops
+  with nobody there, and last what the run does then; what the command was to
+  bring about the run reads itself, never off their word, and where it is not
+  there it says so and asks what stood in the terminal after the command.** One
+  place on every surface and every system, the person's decision, needs no
+  program that reads where Claude Code runs and leaves a run no form to get
+  wrong, and since a command typed there reaches the run only through their
+  word, the run reads the result itself. Approved wordings, by the example of a
+  check's tool: „Gib den Befehl in einem eigenen Terminalfenster ein, nicht
+  hier in Claude Code:“ — „`brew install gitleaks`“ — „Sag mir hier Bescheid,
+  sobald der Befehl durchgelaufen ist, und schick mir die Fehlermeldung mit,
+  falls eine kommt. Dann prüfe ich, dass `gitleaks` da ist, und richte die
+  Prüfung ein.“; under Windows in place of the first sentence „Öffne Git Bash,
+  das Terminal, das mit Git für Windows kommt, und gib den Befehl dort ein:“,
+  and in every other wording that names the place inside a sentence „in Git Bash
+  (dem Terminal, das mit Git für Windows kommt)“ for „in einem eigenen
+  Terminalfenster“; under the command, where it asks something, „Er fragt nach
+  deinem Passwort.“, in doubt „Er kann etwas von dir abfragen, etwa dein
+  Passwort.“; for a command that does not end by itself „Der Befehl läuft, bis
+  du ihn mit Strg+C beendest.“, on a Mac „Ctrl+C“, and then „Sag mir hier
+  Bescheid, sobald er läuft, und schick mir die Fehlermeldung mit, falls eine
+  kommt.“;
+  where the tool is not there afterwards, „`yq` ist noch nicht da. Was stand im
+  Terminal, nachdem du den Befehl eingegeben hast?“
 
 ## `shared/status-forms.md`
 
@@ -2662,24 +2499,20 @@ The rules of this file carry their own reasons.
   both, the two commands joined by `&&`, and says with it why their commits need
   a name and an address and which address it proposes; for an account older than
   the day its wording names it adds the note on that address.** Approved
-  wording, in the terminal on a Mac, the number and the name of the address
-  invented, entry "Handover by surface decided, its wordings and blocks
-  recorded": „Deine Commits brauchen einen Namen und eine E-Mail-Adresse, und
-  git kennt auf diesem Rechner noch keine. Was in einem Commit steht, wird mit
-  dem Push öffentlich. Darum schlage ich als Adresse die vor, die GitHub dafür
-  bereitstellt. Sie verrät deine eigene Adresse nicht. Gib den Befehl hier in
-  Claude Code ein, mit `!` davor, und setze deinen Namen ein. Er gilt für alle
-  Projekte auf diesem Rechner:“ —
-  „`! git config --global user.name "Vorname Nachname" && git config --global user.email "1234567+beispiel@users.noreply.github.com"`“
+  wording, the number and the name of the address invented: „Deine Commits
+  brauchen einen Namen und eine E-Mail-Adresse, und git kennt auf diesem
+  Rechner noch keine. Was in einem Commit steht, wird mit dem Push öffentlich.
+  Darum schlage ich als Adresse die vor, die GitHub dafür bereitstellt. Sie
+  verrät deine eigene Adresse nicht. Gib den Befehl in einem eigenen
+  Terminalfenster ein, nicht hier in Claude Code, und setze deinen Namen ein.
+  Er gilt für alle Projekte auf diesem Rechner:“ —
+  „`git config --global user.name "Vorname Nachname" && git config --global user.email "1234567+beispiel@users.noreply.github.com"`“
   — „Statt dieser Adresse kannst du auch deine eigene eintragen. Dann steht sie
-  in jedem Commit öffentlich.“ — „Gib gleich nach dem Befehl „fertig“ ein.
-  Sobald der Befehl durch ist, prüfe ich, dass git beides kennt, und committe
-  noch einmal.“; for an account that old, in addition, after GitHub's page,
-  which the run reads every time, „Dein GitHub-Konto ist älter als der 18.
-  Juli 2017. Einem so alten Konto gibt GitHub diese Adresse erst, wenn du den
-  Schutz deiner E-Mail-Adresse in den Einstellungen einmal aus- und wieder
-  einschaltest:
+  in jedem Commit öffentlich.“ — „Sag mir hier Bescheid, sobald der Befehl
+  durchgelaufen ist, und schick mir die Fehlermeldung mit, falls eine kommt.
+  Dann prüfe ich, dass git beides kennt, und committe noch einmal.“; for an
+  account that old, in addition, after GitHub's page, which the run reads every
+  time, „Dein GitHub-Konto ist älter als der 18. Juli 2017. Einem so alten Konto
+  gibt GitHub diese Adresse erst, wenn du den Schutz deiner E-Mail-Adresse in
+  den Einstellungen einmal aus- und wieder einschaltest:
   https://docs.github.com/en/account-and-profile/reference/email-addresses-reference“.
-  In every other situation the sentence that says where the line is typed and
-  the sentence on „fertig“ change as the points on form A and on form B under
-  `shared/skill-name.md` have it.

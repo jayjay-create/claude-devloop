@@ -245,8 +245,6 @@ writes one:
 
 - Claude Code does nothing between two messages. A background agent alone comes
   back by itself, and only while the machine is awake; a closed lid ends that.
-- A command typed with `!` reaches no hook. The graphical panel of VS Code has
-  no `!`, and under Windows such a command can run in PowerShell.
 - In a cloud session a plugin added to the claude.ai account loads with its
   hooks. GitHub answers REST there and GraphQL with 403, and the person cannot
   type a command on that machine.

@@ -58,27 +58,18 @@ if [ "$COUNT" -gt "$MAX" ]; then
 fi
 
 if [ "$COUNT" -eq "$MAX" ]; then
-  # Where a command is typed follows the surface and the system:
-  # libexec/devloop-surface is called here, at the last attempt, where the message
-  # hands over, and on no other path of this hook, and its field handover:
-  # decides; a line that does not come, or one of another form, is read as
-  # unknown. The sentence that has them type their word and the request to say
-  # here, the run says to the user in the wording docs/rationale.md holds
-  # under "## `shared/skill-name.md`", the points "Form A, typed in Claude
-  # Code with" and "Form B, typed in a terminal and not in Claude Code".
-  HANDOVER=$("$HERE/../libexec/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z-]* | system: [a-z]* | handover: \([a-z]*\)$/\1/p') || HANDOVER=""
-  ELSE="the line without a !, with what it asks named and the request to say here once it is through"
-  case "$HANDOVER" in
-    terminal) WHERE="in Claude Code with ! in front where it asks nothing and ends by itself, with the sentence that has them type „fertig“, the word as their language has it, right after the command, else in a second terminal window, not the one Claude Code runs in, $ELSE; with nobody there neither that sentence nor that request" ;;
-    desktop) WHERE="in Claude Code with ! in front where it asks nothing and ends by itself, with no sentence that has them type a word after it, else in a terminal, for instance the terminal of this app, $ELSE; with nobody there without that request" ;;
-    panel) WHERE="in a terminal, for instance the terminal of VS Code, and not in Claude Code, whatever the command asks, $ELSE; with nobody there without that request" ;;
-    windows) WHERE="in Git Bash, the terminal that comes with Git for Windows, which they open, and not in Claude Code, whatever the command asks, $ELSE; with nobody there without that request" ;;
-    *) WHERE="in a terminal and not in Claude Code, whatever the command asks, $ELSE; with nobody there without that request" ;;
-  esac
+  # Where a command is typed is the same on every surface and every system, as
+  # "Where the person types a command devloop hands them" in
+  # shared/skill-name.md has it, and the message carries every duty of that
+  # rule itself, since this hook also fires in a session that has loaded no
+  # skill. What the run says to the user there, it says in the wording
+  # docs/rationale.md holds under "## `shared/skill-name.md`", the point "Where
+  # the person types a command devloop hands them".
+  WHERE="in a terminal window of its own and not in Claude Code - under Windows in Git Bash, the terminal that comes with Git for Windows, which they open - in a code block of its own without a !, several commands as one line joined by &&, the noun where a pronoun could point at two things; under it what it asks where it asks something, in doubt what it can ask, and where it does not end by itself that it runs until they end it and how; then the request to say here once it is through and to send the error message along should one come, without that request where nobody is there; last what you do then. What the command was to bring about you read yourself and never off their word; where it is not there, say so and ask what stood in the terminal after the command"
   echo "Still failing after $MAX attempts. Stop trying. Do not run another variation of what already failed.
 
 Hand this to the human in a form they can act on in one step. Pick whichever fits:
-  - a command, as it runs from wherever they are, with where they type it: $WHERE - and what to look for in the output
+  - a command, as it runs from wherever they are, and what to look for in the output, with where they type it: $WHERE
   - a small script that gathers the versions, paths and environment this needs, ready to run
   - a smaller case that reproduces the failure away from the rest of the project
   - a named question only they can answer, with what each answer would change

@@ -34,53 +34,13 @@ done <<< "$INPUT"
 # reads it as a path. The handover it asks for is shared/merge-handover.md's,
 # every duty of it in the message and none of its reasons; the gate is read
 # where no gate: line stands, and the restart comes only with auto-merge on.
-# The form and the place of the handover follow the surface and the system:
-# libexec/devloop-surface is called here, on the path that hands the merge over,
-# and at no other command this hook reads, and its field handover: decides -
-# terminal, the command typed in Claude Code with ! in front and the sentence
-# that has them type their word right after it; desktop, the same without that
-# sentence; panel, windows and unknown, the command without the ! typed in a
-# terminal, that of VS Code for instance, in Git Bash, or in a terminal and
-# nothing more, with the request to say here once it is through. A line that
-# does not come, or one of another form, is read as unknown. Under form A the
-# stage goes on from the first of two signs, the answered output or their
-# word. What the handover has the run say to the user, it says in the wording
-# docs/rationale.md holds under "## `shared/merge-handover.md`", the point
-# "The merge command is handed over as every command that asks nothing".
-HANDOVER=$("$HERE/../libexec/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z-]* | system: [a-z]* | handover: \([a-z]*\)$/\1/p') || HANDOVER=""
-LINE="gh pr merge <number> --squash --repo OWNER/REPO"
-SIGNS="the stage goes on from the first of two signs, the command's output once you are given it to answer, or their word"
-# What the run asks for where the command still runs in the background: under terminal their word once more, under desktop, where the handover had them type no word, the request to say here once the command is through; what the run says to the user there, it says in the wording docs/rationale.md holds under "## `shared/skill-name.md`", the point "Where what the command was handed over for"
-case "$HANDOVER" in desktop) AGAIN="that they say here once the command is through" ;; *) AGAIN="that they type „fertig“ once more as soon as it is through" ;; esac
-NOTRUN="Where it has not landed then, say that the command did not merge it only where the conversation shows that the command ran to its end; else say what you see - where the conversation has in the place of the output that the command runs in the background, that it still runs there and the pull request is not merged yet, and $AGAIN; where it shows the command interrupted, or holds no command and no output, that, and that the pull request is not merged yet, and then the same text once more. "
-GOES="and say that as soon as it is in the stage goes on and nothing moves here until then"
-case "$HANDOVER" in
-  terminal)
-    WHERE="to type here in Claude Code with ! in front, in a code block of its own with the ! and with no --delete-branch:"
-    LINE="! $LINE"
-    AFTER="then have them type „fertig“, the word as their language has it, right after the command, in a sentence of its own directly before the last one, $GOES - $SIGNS."
-    ALONE=", without the sentence on „fertig“" ;;
-  desktop)
-    WHERE="to type here in Claude Code with ! in front, in a code block of its own with the ! and with no --delete-branch:"
-    LINE="! $LINE"
-    AFTER="$GOES - $SIGNS, and the text has them type no word after the command."
-    ALONE="" ;;
-  panel)
-    WHERE="to type in a terminal, for instance the terminal of VS Code, and not here in Claude Code, in a code block of its own without a ! and with no --delete-branch:"
-    AFTER="then ask them to say here once the command is through, $GOES - their word is what the stage goes on from."
-    NOTRUN=""
-    ALONE=", without the request to say here" ;;
-  windows)
-    WHERE="to type in Git Bash, the terminal that comes with Git for Windows, which the text has them open, and not here in Claude Code, in a code block of its own without a ! and with no --delete-branch:"
-    AFTER="then ask them to say here once the command is through, $GOES - their word is what the stage goes on from."
-    NOTRUN=""
-    ALONE=", without the request to say here" ;;
-  *)
-    WHERE="to type in a terminal and not here in Claude Code, in a code block of its own without a ! and with no --delete-branch:"
-    AFTER="then ask them to say here once the command is through, $GOES - their word is what the stage goes on from."
-    NOTRUN=""
-    ALONE=", without the request to say here" ;;
-esac
+# Where the merge is typed is the same on every surface and every system, as
+# "Where the person types a command devloop hands them" in shared/skill-name.md
+# has it, and the message carries every duty of that rule itself, since this
+# hook also fires in a session that has loaded no skill. What the handover has
+# the run say to the user, it says in the wording docs/rationale.md holds under
+# "## `shared/merge-handover.md`", the point "The merge command is handed over
+# as every command is".
 ROOT=$(cd "$HERE/.." && pwd)
 ESC=$(printf '%s\n' "$ROOT" | sed 's/[\&|]/\\&/g')
 {
@@ -88,6 +48,6 @@ sed "s|\${CLAUDE_PLUGIN_ROOT}|$ESC|g" <<'MSG'
 Blocked: merging is not yours to perform, in any form. Arm the platform instead, with the program that reads the pull request's state and arms it in one call and cannot merge:
 ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-arm <number>
 MSG
-printf '%s\n' "gh pr merge --auto is not a substitute: the tool drops that flag whenever the pull request is already mergeable and merges on the spot. The program's last line says how it ended. not started: no required check registered in sixty seconds, which is no refusal case at all - run it once more, and if that ends the same, say the gate is there and no check registered in two minutes, not that the pull request is past its gate. behind: fetch, rebase onto the base and force-push, which lands nothing and is no merge, then run it again. no answer: do not arm another way - name the command and the message it printed and hand the merge over on that. A value on a cannot be placed: line is named as it read and made none of the three cases. The three cases: refused:, GitHub's answer on the line before, and where a gate stands and gh api repos/OWNER/REPO -q .allow_auto_merge reads false, auto-merge is switched off on the repository - that field answers this case and no other, and past its gate: with the field false is this case too; no required check:, no gate for it to wait on, whatever the field reads; past its gate:, a gate this pull request is already past, the required check green and nothing outstanding. Whether a gate stands is read off the gate: lines, or, where the program printed none, off gh api repos/OWNER/REPO/branches/main/protection - a 404 means none only with Branch not protected in its body - and gh api repos/OWNER/REPO/rules/branches/main, a gate found by either being a gate. Where a gate: line says a query did not answer, or neither of those two answered, say the rights did not allow finding out rather than naming a case. Then hand the user the merge in one text, in their language: that the pull request, named by its title, is open; say which case it was, in the one sentence on why GitHub does not merge it itself; hand them the merge command, $WHERE" "$LINE" "$AFTER That text stands last in the message that ends the turn, what else the turn owes them before it and nothing beside it or after it - no second question, no proposal, nothing on what comes after the merge - and nothing in it as if something had gone wrong. Whether it landed is then read off gh pr view <number> --json state,mergedAt, MERGED with a time in it, never off the output alone and never off their word. ${NOTRUN}With nobody there, that text stands among what is theirs to do in the last message instead$ALONE; past its gate: with a rerun: line, the field reading true, is no stop at first, foreign: lines beside it or not: restart once each run its rerun: lines name, gh run rerun <id> without --failed and without --job, then run the program again, and GitHub merges, never you; past its gate: again after that, or with no rerun: line, is a stop with the reason named, and that text then carries no sentence on the case. This holds even if the user just said to merge: their yes authorises the merge, not you performing it."
+printf '%s\n' "gh pr merge --auto is not a substitute: the tool drops that flag whenever the pull request is already mergeable and merges on the spot. The program's last line says how it ended. not started: no required check registered in sixty seconds, which is no refusal case at all - run it once more, and if that ends the same, say the gate is there and no check registered in two minutes, not that the pull request is past its gate. behind: fetch, rebase onto the base and force-push, which lands nothing and is no merge, then run it again. no answer: do not arm another way - name the command and the message it printed and hand the merge over on that. A value on a cannot be placed: line is named as it read and made none of the three cases. The three cases: refused:, GitHub's answer on the line before, and where a gate stands and gh api repos/OWNER/REPO -q .allow_auto_merge reads false, auto-merge is switched off on the repository - that field answers this case and no other, and past its gate: with the field false is this case too; no required check:, no gate for it to wait on, whatever the field reads; past its gate:, a gate this pull request is already past, the required check green and nothing outstanding. Whether a gate stands is read off the gate: lines, or, where the program printed none, off gh api repos/OWNER/REPO/branches/main/protection - a 404 means none only with Branch not protected in its body - and gh api repos/OWNER/REPO/rules/branches/main, a gate found by either being a gate. Where a gate: line says a query did not answer, or neither of those two answered, say the rights did not allow finding out rather than naming a case. Then hand the user the merge in one text, in their language: that the pull request, named by its title, is open; say which case it was, in the one sentence on why GitHub does not merge it itself; hand them the merge command, to type in a terminal window of its own and not here in Claude Code - under Windows in Git Bash, the terminal that comes with Git for Windows, which the text has them open - in a code block of its own without a ! and with no --delete-branch:" "gh pr merge <number> --squash --repo OWNER/REPO" "then ask them to say here once the command is through and to send the error message along should one come, and say that as soon as the pull request is merged the stage goes on and nothing moves here until then - their word is what the stage goes on from. That text stands last in the message that ends the turn, what else the turn owes them before it and nothing beside it or after it - no second question, no proposal, nothing on what comes after the merge - and nothing in it as if something had gone wrong. Whether it landed is then read off gh pr view <number> --json state,mergedAt, MERGED with a time in it, never off the output alone and never off their word; where it has not landed then, say so and ask what stood in the terminal after the command. With nobody there, that text stands among what is theirs to do in the last message instead, without the request to say here; past its gate: with a rerun: line, the field reading true, is no stop at first, foreign: lines beside it or not: restart once each run its rerun: lines name, gh run rerun <id> without --failed and without --job, then run the program again, and GitHub merges, never you; past its gate: again after that, or with no rerun: line, is a stop with the reason named, and that text then carries no sentence on the case. This holds even if the user just said to merge: their yes authorises the merge, not you performing it."
 } >&2
 exit 2

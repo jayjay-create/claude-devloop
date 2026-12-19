@@ -72,8 +72,9 @@ in this order.
 3. The hooks, the forms of a handover per surface and system, and the checks on
    devloop's own development are held against the first sentence, in three
    branches with one audit over all three before the last is pushed. The checks
-   are done, pull request #307. Next, the forms that no ordinary way needs go.
-   Last, the program that reads commands goes, the hooks left looking a pattern
+   are done, pull request #307, and so are the forms, pull request #309: every
+   command handed over is typed in a terminal window of the person's own. Last,
+   the program that reads commands goes, the hooks left looking a pattern
    up in the text of a call, and five hooks go with it: the one on the output
    style, whose format no page documents; the one on merging, which holds what
    auto mode and the protection of the main branch refuse; the two on the check

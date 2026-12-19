@@ -44,24 +44,15 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # 18 July 2017, the note that GitHub gives an account that old
 # the address only once its email privacy is switched off and on again, with
 # GitHub's email addresses reference, read first and given in its own words
-# where it says otherwise by then; the hooks of devloop do not fire on a
-# command typed with !, measured with Claude Code 2.1.312,
-# so this guard does not block the line there, where it blocks it when the run
-# calls it. The identity is handed over as one line, the two commands joined
-# by &&: after the first of two commands, each with ! in front, the run would
-# have its turn while user.email is not set. What the run says to the user
-# with the line, it says in the wording docs/rationale.md holds under "##
-# `hooks/pre-tool-use-identity-guard.sh`". Where the line is typed follows the
-# surface and the system - libexec/devloop-surface is called here, on the path
-# that blocks and hands over, and at no other command this hook reads, and its
-# field handover: decides: terminal, in Claude Code with ! in front and with
-# the sentence that has them type their word right after the command; desktop,
-# the same without that sentence; panel, windows and unknown, the line without
-# the ! in a terminal, that of VS Code for instance, in Git Bash, or in a
-# terminal and nothing more, with the request to say here once it is through;
-# a line that does not come, or one of another form, is read as unknown. Every
-# block leaves through the lines at the end, so that the message stands once,
-# with what was read filled in.
+# where it says otherwise by then. The line is typed in a terminal window of
+# the user's own, on every surface and every system, as "Where the person types
+# a command devloop hands them" in shared/skill-name.md has it, so this guard
+# does not see it there, where it blocks it when the run calls it; the message
+# carries every duty of that rule itself, since this hook also fires in a
+# session that has loaded no skill. What the run says to the user with the
+# line, it says in the wording docs/rationale.md holds under "##
+# `hooks/pre-tool-use-identity-guard.sh`". Every block leaves through the lines
+# at the end, so that the message stands once, with what was read filled in.
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 cd "$PROJECT_DIR" 2>/dev/null || exit 0
@@ -193,32 +184,5 @@ done <<< "$INPUT"
 
 [ -n "$READ" ] || exit 0
 
-# The form and the place of the handover, read on this path alone.
-HANDOVER=$("$HERE/../libexec/devloop-surface" 2>/dev/null | sed -n 's/^surface: [a-z-]* | system: [a-z]* | handover: \([a-z]*\)$/\1/p') || HANDOVER=""
-LINE="git config --global user.name \"NAME\" && git config --global user.email \"ADDRESS\""
-# What the run asks for where the command still runs in the background: under terminal their word once more, under desktop, where the handover had them type no word, the request to say here once the command is through; the same handover once more follows a command interrupted and a command that stands nowhere, not one in the background; what the run says to the user in each of these, it says in the wording docs/rationale.md holds under "## `shared/skill-name.md`", the point "Where what the command was handed over for"
-case "$HANDOVER" in desktop) AGAIN="that they say here once the command is through" ;; *) AGAIN="that they type „fertig“ once more as soon as it is through" ;; esac
-SIGNS="Go on from the first of two signs, the command's output once you are given it to answer, or their word, and commit again once git config gives both; where it does not give both then, say that the command did not set them only where the conversation shows that the command ran to its end, and otherwise say what you see - that the command still runs in the background, and $AGAIN, or that it was interrupted, or that no command and no output stands here, and after either of these two the same handover once more"
-WORD="Ask them to say here once the command is through, without that request where nobody is there, and commit again once git config gives both"
-case "$HANDOVER" in
-  terminal)
-    WHERE="to type here in Claude Code with ! in front"
-    LINE="! $LINE"
-    AFTER="Directly before that last sentence have them type „fertig“, the word as their language has it, right after the command, without that sentence where nobody is there. $SIGNS." ;;
-  desktop)
-    WHERE="to type here in Claude Code with ! in front"
-    LINE="! $LINE"
-    AFTER="Have them type no word after the command. $SIGNS." ;;
-  panel)
-    WHERE="to type in a terminal, for instance the terminal of VS Code, and not here in Claude Code, without a ! in front"
-    AFTER="$WORD." ;;
-  windows)
-    WHERE="to type in Git Bash, the terminal that comes with Git for Windows, which the text has them open, and not here in Claude Code, without a ! in front"
-    AFTER="$WORD." ;;
-  *)
-    WHERE="to type in a terminal and not here in Claude Code, without a ! in front"
-    AFTER="$WORD." ;;
-esac
-
-echo "Blocked by devloop: this command sets the identity of a commit itself — $READ — instead of using the one git config gives. Commit with that identity, and do not set another one another way: not with git -c, --author, the variables GIT_AUTHOR_…, GIT_COMMITTER_…, EMAIL or GIT_CONFIG_…, and not with git config user.name or user.email. Not with an address from your session's context either: what stands in a commit becomes public with the push. Where git config gives no identity, git takes one from the machine or refuses to commit; then hand the user the one line that sets both, the two commands joined by &&, $WHERE: $LINE, with NAME theirs to fill in and ADDRESS the noreply address GitHub gives their account, built from gh api user as ID+LOGIN@users.noreply.github.com. Say with it, before the line, that their commits need a name and an email address and git knows none on this machine yet, that what stands in a commit becomes public with the push, which is why you propose the address GitHub provides for that, and that this address does not reveal their own; with the line, that they put their name in and that the line holds for every project on this machine; after the line, the note that they may put their own address there instead and that it then stands public in every commit; where created_at of that same call lies before 18 July 2017, say after that note that their account is older than that day and that GitHub gives an account that old this address only once its email privacy is switched off and on again, as GitHub's email addresses reference says, https://docs.github.com/en/account-and-profile/reference/email-addresses-reference, giving that link, which you read first and whose own words you give where they now say otherwise; and last, that once the command is through you check that git knows both and commit again. $AFTER" >&2
+echo "Blocked by devloop: this command sets the identity of a commit itself — $READ — instead of using the one git config gives. Commit with that identity, and do not set another one another way: not with git -c, --author, the variables GIT_AUTHOR_…, GIT_COMMITTER_…, EMAIL or GIT_CONFIG_…, and not with git config user.name or user.email. Not with an address from your session's context either: what stands in a commit becomes public with the push. Where git config gives no identity, git takes one from the machine or refuses to commit; then hand the user the one line that sets both, the two commands joined by &&, to type in a terminal window of its own and not here in Claude Code - under Windows in Git Bash, the terminal that comes with Git for Windows, which the text has them open - in a code block of its own without a ! in front: git config --global user.name \"NAME\" && git config --global user.email \"ADDRESS\", with NAME theirs to fill in and ADDRESS the noreply address GitHub gives their account, built from gh api user as ID+LOGIN@users.noreply.github.com. Say with it, before the line, that their commits need a name and an email address and git knows none on this machine yet, that what stands in a commit becomes public with the push, which is why you propose the address GitHub provides for that, and that this address does not reveal their own; with the line, that they put their name in and that the line holds for every project on this machine; after the line, the note that they may put their own address there instead and that it then stands public in every commit; where created_at of that same call lies before 18 July 2017, say after that note that their account is older than that day and that GitHub gives an account that old this address only once its email privacy is switched off and on again, as GitHub's email addresses reference says, https://docs.github.com/en/account-and-profile/reference/email-addresses-reference, giving that link, which you read first and whose own words you give where they now say otherwise; and last, the request to say here once the command is through and to send the error message along should one come, without that request where nobody is there, and that you then check that git knows both and commit again. After their word read whether git config gives both and commit again once it does; where it does not, say so and ask what stood in the terminal after the command." >&2
 exit 2
