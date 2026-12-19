@@ -79,8 +79,8 @@ says how to read.
 - Wrong: `build-work` and `plan-work` tell the user to switch into auto mode
   with Shift+Tab in the terminal; in the desktop app that key does not switch
   the mode, so that a user there cannot start the run without them.
-- Should: the text says by the surface how the user switches into auto mode, in
-  a wording the person approves before it is built.
+- Should: the text names both ways into auto mode, that of the terminal and that
+  of the desktop app, in a wording the person approves before it is built.
 - Found: "Every handover and the steps for the PATH follow surface and system"
 
 ### A tool is called missing on a search that could not find it, and dropping the requirement recommended

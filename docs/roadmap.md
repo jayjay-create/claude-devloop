@@ -31,11 +31,10 @@ f2c4a58:docs/roadmap-archive-1.md`.
   or not at all; a style, a hook and a tool of the plugin were each measured
   and did not change that. It goes into the question or into the message that
   ends the turn.
-- **Reading a setting of Claude Code to choose the form of a handover.** A
-  program cannot read `--settings`, the server's settings or the system's
-  policies, so the answer would be wrong there without a sound.
-- **The sentence on „fertig“ in the desktop app as well.** The app sends the
-  word at once and not after the command, so the run reads too early.
+- **A handed-over command typed with `!` in Claude Code.** It saves the person
+  one change of window and costs a program that reads the surface off a variable
+  no page documents, a text for each surface, and the cases of a command that
+  was interrupted or went to the background.
 - **A limit on passes over the check chain inside one task.** A number the run
   counts against itself holds nothing and looks like a safeguard.
   `hooks/stop-checks.sh` catches a run that fails on the same classes.

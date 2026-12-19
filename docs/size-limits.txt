@@ -20,7 +20,7 @@ hooks+libexec 690227
 scripts 54422
 .github 11723
 skills+shared+output-styles 462046
-docs/roadmap.md 3985
+docs/roadmap.md 3904
 docs/defects.md 21185
 docs/plan.md 44202
 docs/rationale.md 175401

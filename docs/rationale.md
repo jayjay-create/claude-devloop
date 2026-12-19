@@ -2422,9 +2422,15 @@ The rules of this file carry their own reasons.
   sobald der Befehl durchgelaufen ist, und schick mir die Fehlermeldung mit,
   falls eine kommt. Dann prüfe ich, dass `gitleaks` da ist, und richte die
   Prüfung ein.“; under Windows in place of the first sentence „Öffne Git Bash,
-  das Terminal, das mit Git für Windows kommt, und gib den Befehl dort ein:“;
-  under the command, where it asks something, „Er fragt nach deinem
-  Passwort.“, in doubt „Er kann etwas von dir abfragen, etwa dein Passwort.“;
+  das Terminal, das mit Git für Windows kommt, und gib den Befehl dort ein:“,
+  and in every other wording that names the place inside a sentence „in Git Bash
+  (dem Terminal, das mit Git für Windows kommt)“ for „in einem eigenen
+  Terminalfenster“; under the command, where it asks something, „Er fragt nach
+  deinem Passwort.“, in doubt „Er kann etwas von dir abfragen, etwa dein
+  Passwort.“; for a command that does not end by itself „Der Befehl läuft, bis
+  du ihn mit Strg+C beendest.“, on a Mac „Ctrl+C“, and then „Sag mir hier
+  Bescheid, sobald er läuft, und schick mir die Fehlermeldung mit, falls eine
+  kommt.“;
   where the tool is not there afterwards, „`yq` ist noch nicht da. Was stand im
   Terminal, nachdem du den Befehl eingegeben hast?“
 
