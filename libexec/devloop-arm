@@ -2,11 +2,10 @@
 # Reads the state of a pull request and arms GitHub's auto-merge on it in one
 # call, so that nothing lies between the reading and the arming: a required
 # check can go green between a reading of BLOCKED in one call and the arming
-# in the next, and GitHub then refuses the arming, docs/skill-conventions.md,
-# "Environment constraints, measured", the point "A required check can be
-# through before the arming that follows a reading". build-work step 6 says
-# what a run does with each answer, and docs/skill-conventions.md, "Arming
-# auto-merge is allowed; merging is not", why the arming is this mutation.
+# in the next, and GitHub then refuses the arming. build-work step 6 says what
+# a run does with each answer. The arming is this mutation because it cannot
+# merge: gh pr merge --auto merges at once where nothing holds the pull
+# request, a red check that is not required among them, pkg/cmd/pr/merge of gh.
 #
 # Usage: devloop-arm [NUMBER]
 #   in the repository's directory; without NUMBER the pull request of the

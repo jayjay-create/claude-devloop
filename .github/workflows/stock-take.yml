@@ -53,8 +53,7 @@ jobs:
       # PermissionRequest in hooks/hooks.json carries "onFailure": "block"; no
       # handler under PreToolUse carries an if field, since the vendor calls
       # that filter best-effort and the guards hold hard prohibitions; and the
-      # reader's self-test is green. docs/skill-conventions.md, "A hook reads
-      # its input through one program".
+      # reader's self-test is green.
       - name: hooks read through the reader, handlers block on failure and carry no if field, the reader's self-test
         run: |
           libexec/devloop-command-reader --self-test
@@ -120,9 +119,8 @@ jobs:
           print("skills/, shared/ and output-styles/ must carry no date, and they carry:"); print("\n".join(finds)); sys.exit(1)
           PY
 
-      # The checks under "Before a handover, run these" in
-      # docs/skill-conventions.md, by the program that holds them, each against
-      # the answer it has when it is green or against its list under
+      # The checks on devloop's own files, by the program that holds them, each
+      # against the answer it has when it is green or against its list under
       # docs/handover-checks/ of the lines read and found right. Red where a
       # check answers otherwise or writes to stderr, every find printed with
       # what makes it green.

@@ -5,7 +5,6 @@
 # skill's own text; whether it does so in what an insert line printed is not
 # measured, and a shared text naming a program of the plugin by it has to
 # reach the model as a path either way.
-# See docs/skill-conventions.md, "Text shared between skills".
 #
 # And with every ${DEVLOOP_SURFACE} in it replaced by the line of
 # libexec/devloop-surface, the program beside this one, which reads the surface

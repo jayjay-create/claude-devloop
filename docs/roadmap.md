@@ -51,8 +51,7 @@ f2c4a58:docs/roadmap-archive-1.md`.
 - **Checks that prove every line or every branch.** A table of runs for every
   branch, a case for every line that reads a file and lists of the lines that
   carry a wording cost more than the code they held, and no user had anything
-  of them. The third and the fourth of the six sentences of `docs/plan.md`
-  stand in their place.
+  of them. The third and the fourth of the six sentences stand in their place.
 - **A guard of devloop's own on installs.** Claude Code judges and asks about
   commands itself, an install is undone with one command, and the guard was two
   fifths of the code. Reopened where an install a run made did a harm that

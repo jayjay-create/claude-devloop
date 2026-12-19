@@ -80,8 +80,9 @@ Write the lesson where whoever builds the workflow would read it:
 
 | The failure was | Where it goes |
 |---|---|
-| A rule about how a skill must be written, or a property of the environment somebody measured | `docs/skill-conventions.md` |
-| Something missing or known to be broken | a block in `docs/defects.md`, only where it does a harm the second of the six sentences of `docs/plan.md` names, in the form `docs/skill-conventions.md` gives in its paragraph "A defect is a block in `docs/defects.md`, the list of what does harm"; where it does none, nowhere |
+| A rule about how a skill must be written | `docs/skill-conventions.md` |
+| What Claude Code, GitHub, git or a system does, as somebody measured it | a comment at the code that depends on it; where a text alone does, the last section of `docs/skill-conventions.md` |
+| Something missing or known to be broken | a block in `docs/defects.md`, only where it does a harm the second of the six sentences of `docs/skill-conventions.md` names, in the form that file gives in its paragraph "A defect is a block in `docs/defects.md`, the list of what does harm"; where it does none, nowhere |
 | A name that should not be proposed again | the "Names that were rejected" section of `docs/roadmap.md` |
 | Something a user of the plugin needs to know | `README.md` |
 

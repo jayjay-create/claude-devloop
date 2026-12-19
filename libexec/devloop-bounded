@@ -7,9 +7,6 @@
 # one beside the first. GNU timeout does this and is not on a stock macOS.
 # libexec/devloop-setup-state bounds its fetch through this program, and
 # libexec/devloop-arm and libexec/devloop-start-conditions every call of gh.
-# See
-# docs/skill-conventions.md, "Environment constraints, measured", the point
-# "A command that reaches the time limit of its call".
 #
 # Usage: devloop-bounded SECONDS COMMAND [ARGUMENT ...]
 #        devloop-bounded --self-test
@@ -79,8 +76,7 @@
 # SIGKILL, through a helper that ends with the group, and exits once the
 # command is reaped: Claude Code ends a hook that runs past its limit with
 # SIGTERM to the hook's process group and SIGKILL to that group five seconds
-# later, docs/skill-conventions.md, "Environment constraints, measured", the
-# point "Claude Code ends a hook that runs past its limit", which reaches
+# later, read in its program at 2.1.321, which reaches
 # this program and not the groups of the command and the watchdog, so that
 # without this program's own SIGKILL a command that ignores SIGTERM would
 # outlive such an end.
@@ -126,9 +122,7 @@
 #
 # What stands of the group: a process of it that has not ended. Under Linux
 # kill with the signal 0 to the group finds an ended process nobody has
-# reaped, a zombie, as well, docs/skill-conventions.md, "Environment
-# constraints, measured", the point "A process that has ended and that nobody
-# has reaped": in a container whose process 1 does not reap, as tail -f
+# reaped, a zombie, as well: in a container whose process 1 does not reap, as tail -f
 # /dev/null keeps the container of a job on GitHub, a process of the command
 # that has lost its parent and ended on the SIGTERM stands in the group so,
 # and a watchdog that looked by that kill alone would look out its whole
@@ -137,7 +131,7 @@
 # helper that ends the group where this program is ended itself looks the
 # same way and waits its half second for no zombie. On macOS and under
 # Windows with Git Bash the look is kill with 0, which counts no ended
-# process there, the same point: read in bsd/kern/kern_sig.c line 1715 of
+# process there, read in bsd/kern/kern_sig.c line 1715 of
 # xnu-12377.121.6, and for Git Bash in winsup/cygwin/signal.cc lines 363 to
 # 364 and pinfo.cc lines 597 to 599 of the runtime named above.
 # What the look does not reach: where /proc is not there, or names the shell
@@ -165,14 +159,13 @@
 # a member of the group the mount names with gid=, base.c line 759. Under
 # noaccess the entry is listed and nothing in it opens, EPERM, base.c lines
 # 775 to 790; under invisible and ptraceable it is not listed, lines 3602 to
-# 3603, and does not open, ENOENT, lines 779 to 787 and 3527 to 3529; what a
-# container measured of it, docs/skill-conventions.md, "Environment
-# constraints, measured", the point "Under hidepid Linux keeps from a shell".
+# 3603, and does not open, ENOENT, lines 779 to 787 and 3527 to 3529;
+# a container of alpine:3.22 showed the same.
 # So the look reads the table of mounts first, /proc/self/mounts, once for a
 # bound, with read and no process started: the kernel prints hidepid= there
 # for every value but off, fs/proc/inode.c lines 179 to 180, and the last
-# line that mounts a proc on /proc decides, the mount that lies on top, the
-# same point. With hidepid= on that line, or with no such line or a table
+# line that mounts a proc on /proc decides, the mount that lies on top.
+# With hidepid= on that line, or with no such line or a table
 # that cannot be read, the answer of kill stands: such a process has its
 # second, and the watchdog waits for a zombie there, also for a shell from
 # which the kernel keeps nothing, as root's. No case of the self-test brings
@@ -192,9 +185,7 @@
 # that race can fail with EPERM though the group is made; the parent does not
 # read its result, and the child writes "child setpgid (N to N): Operation
 # not permitted" to the shell's stderr, line 1747, before the command's
-# redirections, docs/skill-conventions.md, "Environment constraints,
-# measured", the point "Under job control bash can write a line of its own to
-# the shell's stderr". A caller that reads a bounded command's stderr as
+# redirections. A caller that reads a bounded command's stderr as
 # its message, as libexec/devloop-start-conditions does, would carry that
 # line in it. So the shell's stderr points to /dev/null while it forks
 # at those two starts, and the command has its caller's stderr back before it
@@ -250,15 +241,13 @@
 # that does not answer; that case runs on all four systems. Without the
 # variable git asks a transport it does not know by name with -G first, its
 # input and output on /dev/null, and waits for it, connect.c lines 1412 to
-# 1425 of git-for-windows/git at v2.56.0.windows.4,
-# docs/skill-conventions.md, "Environment constraints, measured", the point
-# "git asks a transport it does not know by name"; and under Windows git
+# 1425 of git-for-windows/git at v2.56.0.windows.4; and under Windows git
 # hands a child its three standard handles and no other, compat/mingw.c lines
 # 2234 to 2292 and 2355 to 2373 there, so that a transport standing in that
 # first call holds nothing this self-test reads and could run on unseen. The
 # second is a transport of several processes, sh -c "sleep 7337 & wait" --, a
 # shell that waits for its sleep, where a shell given the sleep alone execs
-# into it and is one process under git, the same point, which git asks with
+# into it and is one process under git, which git asks with
 # -G first and which stands there: it runs on macOS, Linux and Alpine, where
 # the bound ends the whole group, and is left out under Windows with Git
 # Bash, where its sleep is a process that a process of Git Bash under git

@@ -1,12 +1,9 @@
 # The plan
 
-This is the plan and not a measurement record: the defects that do harm stand
-in `docs/defects.md`, each as one block under its milestone, what holds as a
-rule stands in `docs/skill-conventions.md`, with what was measured of a program
-outside devloop under "Environment constraints, measured", and the reasons and
-cases of the rules in the texts devloop loads, with the wordings approved for
-what a user sees, stand in `docs/rationale.md`. This file says where the set is
-going, in which order, and what "done" means at each step. A milestone that is
+This file says where the set is going, in which order, and what "done" means at
+each step. What else stands in which file, `docs/skill-conventions.md` says
+under "Where something is written". The six sentences a milestone or a step
+names are those it carries under "Before anything is built". A milestone that is
 reached is its heading and the line "Done on", which opens at the margin with
 "Done on <day>, pull request #<number>" and says where what it built is
 described; the branch that sets that line takes the rest of the section out,
@@ -29,9 +26,9 @@ The set ends at what a run can do in one session on one machine and can read
 back mechanically. Beyond that line is the person's.
 
 - **Started in this session, on this machine.** Nothing the set starts survives
-  the session: "Nothing resumes on its own", and the machine has to be awake
-  (`docs/skill-conventions.md`, "Environment constraints, measured"). Keeping
-  something running past the session is the person's.
+  the session: Claude Code does nothing on its own between two messages, and the
+  machine has to be awake. Keeping something running past the session is the
+  person's.
 - **Proof read by the run.** An exit code and output for a tool that runs to
   completion; an answer on a port for a service; state and text read out of the
   page for an interface. Not a screenshot: a screenshot needs someone to look
@@ -58,69 +55,12 @@ Handing over means the last message names the one action that starts it, the
 address where it answers, and how to stop it, in the form `build-prototype`
 already uses under "Hand it over so it gets looked at".
 
-## Six sentences
-
-1. Before anything is built, and before a repair that adds a special case,
-   three questions are answered, against what the vendors offer today: can
-   Claude Code or GitHub do it already; which user is harmed without it, and is
-   the harm easily undone; what has to be maintained for it from then on. Where
-   the use does not clearly outweigh the upkeep nothing is built, and before
-   such a repair it is asked first whether the part itself can go. An upper
-   limit stands in `docs/size-limits.txt` for the code devloop runs, under
-   `hooks/` and `libexec/`, for the tools under `scripts/` and for `.github/`,
-   for every skill as it is loaded and for all the texts under `skills/`,
-   `shared/` and `output-styles/` together, each five percent above the size it
-   had when the limit was set, and for `docs/roadmap.md`, at the very size it
-   has. A check on GitHub is red above a limit, and where one stands more than
-   ten percent above its part; the person alone raises one, is asked at the
-   merge, and is told then what grew and why the part cannot go.
-2. A find gets a block in `docs/defects.md` only where it has occurred or comes
-   up on a way users ordinarily go, and where it does harm: work is lost;
-   something wrong or unchecked is merged; the run stands still or leaves the
-   user not knowing how to go on; devloop says something untrue that the user
-   acts on; something private becomes public, or something outside the project
-   is damaged; or most runs cost the user time or money for nothing. The block
-   names the case and the harm. A small repair with one right answer and no
-   special case is made at once, without a block; what devloop cannot do yet
-   belongs in this plan; everything else is not recorded, by an audit neither.
-   In doubt there is no block, unless the harm could not be undone.
-3. Code is done when test cases that run on every pull request hold its
-   ordinary way, every error repaired in it and, for a guard, what it must let
-   through; not every branch needs a case.
-4. The texts are tested by three fixed runs from beginning to end: setting up a
-   new project; planning and building with nobody there up to the merge; a
-   small change together with the user. All three run before a milestone ends;
-   after a branch that shortens or rebuilds the text of a skill the ones that
-   reach that skill do, and where none does, the skill is used once. A run has
-   passed where it reached its goal, read off GitHub and the session log, and
-   did no harm the second sentence names but cost; otherwise the cause is
-   repaired and that run made once more, and where it fails again the person
-   decides. They are made on the installed copy, so after the merge; their
-   result stands in the next pull request, the one that repairs what they found
-   or ends the milestone, and nowhere else, and the milestone says on which
-   system they run. A measuring milestone ends when what it measured stands
-   where it acts: as a point under "Environment constraints, measured" in
-   `docs/skill-conventions.md`, and the decision taken on it in this plan or in
-   the rule it changes.
-5. A duty a run has missed is not repaired by its text as it stands. First it
-   is asked whether the duty prevents a harm the second sentence names, and
-   where it does not, it goes. Otherwise the rule is rewritten, not appended
-   to, where its old text shows the cause, and a hook or a program takes the
-   duty over only where the first sentence lets one be built. Every place
-   deciding the same thing is named in the same change.
-6. First what goes wrong with nobody reading; an abort is loud only with
-   somebody watching.
-
-The fifth is `docs/skill-conventions.md` twice over: "A rule holds only on the
-path it is written on", and the third rule under "A field is not an answer to a
-question it was not asked".
-
 ## The milestones, in this order
 
 Before them four steps take out what the first sentence would not have let in,
 in this order.
 
-1. Done on 18 December 2026, pull request #303. The six sentences above hold,
+1. Done on 18 December 2026, pull request #303. The six sentences hold,
    the blocks of `docs/defects.md` are sorted by the second, and the table of
    the runs is gone with the tool that held it.
 2. Done on 18 December 2026, pull request #304. Installs have no guard, no
@@ -160,9 +100,8 @@ and the tool that held it, is gone again by the first of the four steps above.
 
 ### 2. Conventions read against their cases (text)
 
-Done on 19 September 2026, pull request #128. What it rewrote stands in
-`docs/skill-conventions.md`: its opening paragraph, "Works with nothing else
-installed" and "Who may invoke a skill".
+Done on 19 September 2026, pull request #128. What holds of it stands in
+`docs/skill-conventions.md`.
 
 ### 3. Informed permission to install (build)
 
@@ -217,12 +156,9 @@ out whoever uses VS Code as it opens.
 Cloud sessions do not count here, the cloud threads of a project included:
 added to the person's claude.ai account, devloop loads in one with its hooks,
 and GitHub answers most of its calls there with 403 and a command it hands over
-cannot be typed on the machine the session runs on, `docs/skill-conventions.md`,
-"Environment constraints, measured", the points "A plugin added to the person's
-claude.ai account loads in a cloud session with its hooks" and "In a cloud
-session GitHub answers GraphQL with 403". They are milestone 16's, since this
-one would grow by a surface that shares neither the machine nor the way to
-GitHub with the others. What this milestone builds for them is the boundary, a
+cannot be typed on the machine the session runs on. They are milestone 16's,
+since this one would grow by a surface that shares neither the machine nor the
+way to GitHub with the others. What this milestone builds for them is the boundary, a
 protection that is partly there and does not show what is missing being worse
 than none: `README.md` says where devloop runs, which (6) writes, and devloop
 says at the start of a cloud session that it is not built for one.
@@ -477,10 +413,8 @@ not a measurement. After 3, because the interface shape needs a driver.
 
 ### 5. What goes wrong with nobody reading (build)
 
-The defects in the class the conventions describe under "A finding that would
-have passed unsupervised gets written down" as "the finding nothing was
-watching … where no red is coming", which stand as blocks in this milestone's
-section of `docs/defects.md`. Per item: built, and its situation produced once
+The defects nothing watches and no check turns red on, which stand as blocks in
+this milestone's section of `docs/defects.md`. Per item: built, and its situation produced once
 on a bench, or this milestone says why it cannot be produced — a lens falling
 over was spontaneous, six of twenty, and there only the form of the report is
 measurable.
@@ -598,9 +532,7 @@ of it is built: his repository pinned at a commit, each of the six read against
 the runs the old roadmap records, to see what it would have changed and what it
 would have broken. The grilling mechanism is milestone 6's and is not counted
 here. Then only what survives, each with its bench run; the worktree mechanism
-first needs the experiment "One build task at a time" names — two build agents
-in one working directory, measured and standing under "Environment constraints,
-measured" in `docs/skill-conventions.md`.
+first needs an experiment, two build agents in one working directory.
 
 Recommended: the counter-check here, the builds after milestone 11, unless the
 counter-check shows one standing on the road. If they stay here, each survivor
@@ -631,9 +563,8 @@ has one variable.
 First the reading: what a cloud session loads of a plugin then, what GitHub
 answers there, where a command handed over can be typed, what of an install
 outlives the session, and whether the person can open an application the run
-started there, held against the points on cloud sessions under "Environment
-constraints, measured" in `docs/skill-conventions.md`, since the vendor changes
-what a cloud session loads. After it the person decides whether devloop is
+started there, held against the last section of `docs/skill-conventions.md`,
+since the vendor changes what a cloud session loads. After it the person decides whether devloop is
 built for cloud sessions, and whether for the cloud threads of a project as
 well.
 
