@@ -55,8 +55,8 @@ finding of the review about the table, for a state that has ended, or for
 what the user answered there about a class they had switched off — for the
 class it names, for the class whose row it concerns where it names none, and
 otherwise for the table, its `runner:` line or its section on what the checks
-do not cover. And any skill whose commit the guard on the table refused, for
-the row that guard named. From the step after a merge, for the
+do not cover. And any skill the turn-end hook sent here on its branch, for
+the row of the table it named. From the step after a merge, for the
 classes still `empty` once the repository has code: the tree stands on the
 main branch, so cut a branch as at a first setup and land it in step 7; step 8
 is reached where no class is `empty` any more, which is how a project set up
@@ -82,28 +82,6 @@ that called. Everything else below applies unchanged.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-back`
 
-## A guard's block is not a decline
-
-**The guard matched on the text of a command, and the command does not do what
-the guard holds.** Then nothing is blocking the class, and `skipped` would be
-an entry that is not true: a class standing as skipped while nothing hinders
-it, which the next reader takes for a decision somebody made. Do not skip it.
-Put the text through the editing tool rather than through the shell, and where
-that does not reach, stop with the reason named — with nobody there the task
-ends as at `secrets` under "With nobody there" below and not the run: the
-issue carrying the command, the message and what is in the way, the task put
-down, the next taken, the class as it stands.
-
-That is no reason to write the class differently from what it is.
-
-**The guard on the table is not that case, and this skill is the one its
-message names.** Two hooks hold the `Status` column to its four forms: one
-reports a cell in none of them once the editing tool has written the table,
-the other refuses a `git commit` while the table in the working tree carries
-one. Where either answers a write or a commit of this skill's own, nothing is
-handed on and nothing becomes an issue: decide the row again, by the paragraph
-in step 1 on a row in no allowed form, and commit again.
-
 ## How to ask
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
@@ -114,7 +92,7 @@ in step 1 on a row in no allowed form, and commit again.
 
 This skill is reached with nobody there on one of its four ways only, and the
 mark says so: for a single class, on the branch of a skill that commits — a
-build, or a skill whose commit the guard on the table refused. Step 7 is
+build, or a run the turn-end hook sent here for a row of the table. Step 7 is
 never reached that way, so nothing of this skill's waits on a merge with
 nobody to say it has landed. Three things are left that would have been a
 question. An install that does not go through goes as the rule on installs
@@ -202,8 +180,8 @@ missing — is read on the machine, not on the
 branch.
 
 **A row whose status carries none of the four forms is decided again, and
-its old text is read as a hint and no more.** The guard on the table sends
-every such row here — a table in an older form carries `skipped: <reason>`, a
+its old text is read as a hint and no more.** The turn-end hook names every
+such row and sends it here — a table in an older form carries `skipped: <reason>`, a
 row written by hand a word that does not exist — and what the row becomes is one
 of four:
 
@@ -433,10 +411,13 @@ means the class cannot work that way.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text status-forms`
 
-Spelled exactly, with nothing else in the cell: the two guards on the table
-name a cell in any other form — `Filled`, `filled` in backticks, the
-`skipped: <reason>` of an older table — and no commit goes through while one
-stands.
+Spelled exactly, with nothing else in the cell. After every write to the
+table and before its commit, run
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-check-table`: it names every cell in
+no allowed form — `Filled`, `filled` in backticks, the `skipped: <reason>` of
+an older table — and prints nothing otherwise, and a cell it names is decided
+again by the paragraph in step 1 before the commit. The turn-end hook names
+such a cell as well, but a commit no longer fails on it.
 
 - `Status` becomes `filled` only after you ran the target and saw it fail on
   purpose. `skipped (state):` where you have judged that the class finds

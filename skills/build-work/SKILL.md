@@ -116,13 +116,6 @@ the next that ends a turn.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
 
-**The guard on the check table is the exception, in both modes.** Where a
-`git commit` is refused because `docs/agents/checks.md` carries a status in no
-allowed form, that is not a block in the sense of this section: nothing is
-handed to the user, no issue is raised and no task is put down. Call
-`setup-checks` for the row the message names, on the branch this work stands
-on, and make the commit again once it has written the row.
-
 ## How to ask
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
@@ -138,8 +131,7 @@ one rule and not as eight:
   decides it and says why the same rule serves both.
 - **A refusal** — the section above "How to ask", which asks first what is
   missing without the call: the issue and the next task where something is,
-  the work going on where nothing is, and the guard on the check table
-  apart, as it says.
+  the work going on where nothing is.
 - **The turn-end hook handing the problem over** — step 3, its last section.
   The same shape: an issue saying the task is not buildable as cut, the task put
   down, the next one taken.
@@ -147,10 +139,7 @@ one rule and not as eight:
   list of step 3 says what follows, for the task and for a check class.
 - **A class `setup-checks` cannot set up** — `secrets` whose tool cannot be
   installed: the rule on installs below the list of step 3 says what
-  follows. And a guard fired on text where the editing tool does not
-  reach: the task ends there and not the run: the issue, the task put down,
-  the next taken, as "A guard's block is not a decline" in that skill says;
-  the class stays as it stands.
+  follows.
 - **A check chain that does not finish inside its call** — step 1, step 3
   point 6, and every run of a target in `setup-checks` step 4 and 5. The task
   ends and not the run where a task is in hand: an issue carrying the
@@ -551,13 +540,9 @@ person, and then goes quiet. That is enforcement and not instruction — it runs
 the chain itself and nothing here has to co-operate with it — and it is the one
 thing bounding a build that goes round in circles.
 
-**It cannot tell whether anybody is there.** It reads nothing from the turn: it
-discards its input, and the only variable it uses is `CLAUDE_PROJECT_DIR`. It
-reads no mark either: `.claude/unattended.local` records the mode, but the hook
-does not look for it — `--auto` is a word typed to a skill, not a flag the
-harness passes down, and whether the hook should read the file is not decided.
-So the difference is drawn here, in the text, and the message is read
-differently depending on who is present — which the run reads off the mark.
+**It cannot tell whether anybody is there**, so its message at three asks for
+a handover and a wait and says that a run with nobody there does what this
+section says instead. Which of the two holds, the run reads off the mark.
 
 - **With the user there**, the message is the answer. Hand the problem over in
   the form it asks for and wait.

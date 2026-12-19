@@ -278,16 +278,6 @@ for p in libexec/* scripts/*; do [ -x "$p" ] || echo "$p: not executable"; done;
       "lines",
       "silence: every file under libexec/ and scripts/ is executable in the working tree and stands as 100755 in what git records, git update-index --chmod=+x, and git tracks every file there; where it does not, scripts/__pycache__/ is the first place to look")
 
-check("arming-guard",
-      "The arming command in the merge guard's message is the one in shared/arming-command.md",
-      "hooks/pre-tool-use-merge-guard.sh",
-      r'''
-sed 's/^    //' shared/arming-command.md | grep -cFx -f - hooks/pre-tool-use-merge-guard.sh
-''',
-      "answer",
-      "1: the line of shared/arming-command.md stands in the hook whole and unchanged, without the four blanks of its indentation",
-      want=lambda root, got: ["1"])
-
 check("default-branch",
       "The default branch is resolved in libexec/devloop-record, in libexec/devloop-setup-state and in libexec/devloop-start-conditions exactly as hooks/pre-tool-use-branch-guard.sh resolves it",
       "libexec/devloop-record, libexec/devloop-setup-state, libexec/devloop-start-conditions and hooks/pre-tool-use-branch-guard.sh",
@@ -298,16 +288,6 @@ grep -l '^DEFAULT=\$(git symbolic-ref' libexec/devloop-record libexec/devloop-se
       "answer",
       "1 and 4: the lines from DEFAULT=$(git symbolic-ref to the fi that closes the fallback read the same in all four files, and all four carry the line DEFAULT=$(git symbolic-ref; four checksums of nothing are one line too, which is what the 4 holds",
       want=lambda root, got: ["1", "4"])
-
-check("status-forms",
-      "The sentence naming the four forms a status takes is, in both table guards, the one in shared/status-forms.md",
-      "hooks/post-tool-use-table-guard.sh and hooks/pre-tool-use-table-guard.sh",
-      r'''
-for f in hooks/post-tool-use-table-guard.sh hooks/pre-tool-use-table-guard.sh; do grep -cFx -f shared/status-forms.md "$f"; done
-''',
-      "answer",
-      "1 twice, the post guard first: the one line of shared/status-forms.md stands whole and unchanged in the message of each",
-      want=lambda root, got: ["1", "1"])
 
 check("unattended-finish",
       "The unattended finish is not stated in the readiness query's vocabulary alone",

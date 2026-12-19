@@ -54,15 +54,4 @@ echo "[ProjectStatus] branch: $BRANCH | uncommitted changes: $DIRTY | devloop: $
 # the reader's cause, a value that is no name of a language among the causes.
 "$HERE/../libexec/devloop-record" --language --line "$PROJECT_DIR"
 
-# The rule on the shell: where docs/agents/ stands, the condition on which
-# hooks/pre-tool-use-powershell-guard.sh turns down every call of the
-# PowerShell tool, the session is told at its start that every shell command
-# goes through the Bash tool, so that the model seldom tries the other tool at
-# all. Where the setup stands on the default branch and docs/agents/ not in
-# the tree, the status above says set up or set up in part and the guard turns
-# nothing down, so the line is not printed there: it would say what does not
-# hold.
-if [ -d "$PROJECT_DIR/docs/agents" ]; then
-  echo "[Shell] every shell command in this project goes through the Bash tool, where devloop's guards read it: a call of the PowerShell tool is turned down here, and the same command then runs unchanged through the Bash tool, which is no block to report"
-fi
 exit 0

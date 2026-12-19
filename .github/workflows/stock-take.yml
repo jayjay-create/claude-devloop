@@ -46,29 +46,13 @@ jobs:
         with:
           persist-credentials: false
 
-      # Every hook reads its input through libexec/devloop-command-reader and
-      # through nothing else, the one line below standing once in each,
-      # hooks/stop-checks.sh excepted, which discards its input with cat
-      # >/dev/null; every handler under PreToolUse and the one under
-      # PermissionRequest in hooks/hooks.json carries "onFailure": "block"; no
-      # handler under PreToolUse carries an if field, since the vendor calls
-      # that filter best-effort and the guards hold hard prohibitions; and the
-      # reader's self-test is green.
-      - name: hooks read through the reader, handlers block on failure and carry no if field, the reader's self-test
+      # Every handler under PreToolUse and the one under PermissionRequest in
+      # hooks/hooks.json carries "onFailure": "block", and no handler under
+      # PreToolUse carries an if field, since the vendor calls that filter
+      # best-effort and the guards hold hard prohibitions.
+      - name: handlers block on failure and carry no if field
         run: |
-          libexec/devloop-command-reader --self-test
-          LINE='INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1'
-          HERE='HERE=$(cd "$(dirname "$0")" && pwd)'
-          red=0
-          for f in hooks/*.sh; do
-            if [ "$f" = hooks/stop-checks.sh ]; then
-              [ "$(grep -cFx 'cat >/dev/null' "$f")" -eq 1 ] && ! grep -qF 'devloop-command-reader' "$f" || { echo "$f: reads its input, and it is the one hook that discards it"; red=1; }
-            else
-              [ "$(grep -cFx "$LINE" "$f")" -eq 1 ] && [ "$(grep -cFx "$HERE" "$f")" -eq 1 ] || { echo "$f: does not read its input through the one line"; red=1; }
-            fi
-            grep -nE '\$\(cat\)|<&0|/dev/stdin|cat \| |^cat$' "$f" && { echo "$f: reads its input another way"; red=1; }
-          done
-          python3 - <<'PY' || red=1
+          python3 - <<'PY'
           import json, sys
           h = json.load(open("hooks/hooks.json"))["hooks"]
           bad = [x["command"] for ev in ("PreToolUse", "PermissionRequest") for g in h[ev] for x in g["hooks"] if x.get("onFailure") != "block"]
@@ -78,7 +62,6 @@ jobs:
           if filtered:
               print("handlers under PreToolUse with an if field:", filtered); sys.exit(1)
           PY
-          exit $red
 
       # README.md says the state of today and carries no date,
       # docs/skill-conventions.md, "README.md carries no date". Red where it
@@ -194,7 +177,7 @@ jobs:
           { command -v python3 && python3 --version; } || echo "no python3 on PATH"
           echo "pgrep: $(command -v pgrep || echo 'not on PATH')"
           git config --show-origin --get core.autocrlf || echo "core.autocrlf unset"
-          git ls-files --eol libexec/devloop-command-reader hooks/pre-tool-use-mark-guard.sh
+          git ls-files --eol libexec/devloop-field hooks/pre-tool-use-mark-guard.sh
 
       - name: every self-test under libexec/ and the hooks in throwaway projects, scripts/devloop-hook-tests
         run: scripts/devloop-hook-tests

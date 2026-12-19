@@ -16,9 +16,9 @@
 # and the person is asked at the merge. A limit that stands more than ten
 # percent above its part is red, and comes down to 105 percent of the part.
 
-hooks+libexec 690227
+hooks+libexec 206609
 scripts 54422
-.github 11723
+.github 10349
 skills+shared+output-styles 462046
 docs/roadmap.md 3904
 docs/defects.md 21185
@@ -29,11 +29,11 @@ build-prototype 26124
 build-work 175402
 cut-into-tasks 45288
 diagnose-bug 39073
-plan-work 99487
+plan-work 94558
 record-lessons 28483
 research 21248
-review-changes 47057
-setup-checks 119459
-setup-project 114027
+review-changes 44021
+setup-checks 112648
+setup-project 107774
 start-work 51310
 untangle-idea 63305

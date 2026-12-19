@@ -1464,11 +1464,6 @@ The rules of this file carry their own reasons.
   person stays, goes into a pull request, an issue or a file, or drops…". The
   approved sentence stands at the point under "Step 2 — Propose, in plain words"
   of `skills/setup-checks/SKILL.md`.
-- **The arming call is one, and its copy stands outside the skills.** It stands
-  in `shared/arming-command.md`, inserted into the three skills that arm, and
-  its copy in `hooks/pre-tool-use-merge-guard.sh` is held to that file by a
-  check, so a change to one is a change to both. Entry "Text inserted into a
-  skill at load, measured once more on 18 September 2026…".
 - **An unplaceable state, or queries that did not answer for want of rights,
   name no refusal case and no gate.** Neither is evidence about the repository.
   Case: with two reasons for a refused arming known to the skill, a gate the run
@@ -1829,15 +1824,6 @@ The rules of this file carry their own reasons.
   the one that was, and one new call lets them run without the run trying the
   check part by part. The part left out is named with the refusal, since the
   run chooses it where the message names none. Pull request #305.
-- **The refusal of the guard on the PowerShell tool is no block: the same
-  command runs unchanged through the Bash tool, and nothing of it is said,
-  reported or filed, with the person there or with nobody there.** The Bash tool
-  is the channel decided once for every shell command, where the guards of
-  devloop on commands read it, and a command sent to the PowerShell tool would
-  pass no guard. A refusal answered by doing what its message says leaves
-  nothing for the person to decide, and a report or an issue on it would be
-  noise. Entry "A guard turns down the PowerShell tool, every skill declares
-  shell bash".
 
 ## `shared/criterion.md`
 
@@ -2122,12 +2108,10 @@ The rules of this file carry their own reasons.
 
 ## `shared/mark-deletion.md`
 
-- **The mark goes with a shell command, and nothing is said of it where it goes
-  through.** A text reaches the person only where they have to decide or do
-  something, something failed, something changed they did not start, or it is
-  the result; a mark deleted is none of those. Entry "Where each text devloop
-  owes the person stays, goes into a pull request, an issue or a file, or
-  drops…".
+- **The mark goes with `libexec/devloop-mark delete`, and nothing is said of it
+  where it goes through.** `rm -f .claude/unattended.local` misses the mark
+  from a directory below the top and ends without a word, and a mark deleted
+  is nothing the person has to decide or do.
 - **Every change this run set aside at a fetch comes back where the mark goes;
   each pop takes the entry its line names when the program is run again just
   before it, and an entry no line of this run's names is never popped.** The

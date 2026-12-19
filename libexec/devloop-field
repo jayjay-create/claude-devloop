@@ -1,9 +1,10 @@
 #!/bin/sh
 # Prints the value of one text field of the JSON a hook gets on stdin, the
-# field named by the one argument, with \", \\ and \/ resolved; any other
-# escape stays as it stands. Neither python nor jq is on every system a hook
-# runs on, so sed reads it. Line breaks between the tokens go first. A name
-# is matched only where a quote closes it and a colon follows, which no
+# field named by the one argument, with \", \\, \/, \n and \t resolved and \r
+# dropped, so that a command over several lines arrives as several lines; any
+# other escape stays as it stands. Neither python nor jq is on every system a
+# hook runs on, so sed reads it. Line breaks between the tokens go first. A
+# name is matched only where a quote closes it and a colon follows, which no
 # quote inside a string value can do, since there every quote stands behind
 # a backslash; where the name stands more than once, the last one is read.
 # Nothing is printed where the field is missing or holds no string.
@@ -15,4 +16,8 @@ case "${1:-}" in
   ''|*[!A-Za-z0-9_]*) echo "devloop-field: expected the name of one field, letters, digits and _, and got ${1:-nothing}" >&2; exit 2 ;;
 esac
 [ "$#" -eq 1 ] || { echo "devloop-field: expected the name of one field and got $# arguments" >&2; exit 2; }
-LC_ALL=C tr -d '\n\r' | LC_ALL=C sed -nE 's/.*"'"$1"'"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | LC_ALL=C sed -E 's/\\(["\\/])/\1/g'
+# An escaped backslash stands as \001 while the others are read, so that \\n
+# stays a backslash and an n; a line break and a tab stand as \002 and \003
+# until tr writes them.
+S=$(printf '\001'); N=$(printf '\002'); T=$(printf '\003')
+LC_ALL=C tr -d '\n\r' | LC_ALL=C sed -nE 's/.*"'"$1"'"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | LC_ALL=C sed -e 's/\\\\/'"$S"'/g' -e 's/\\n/'"$N"'/g' -e 's/\\t/'"$T"'/g' -e 's/\\r//g' -e 's/\\\(["\/]\)/\1/g' -e 's/'"$S"'/\\/g' | LC_ALL=C tr '\002\003' '\n\t'

@@ -1,5 +1,7 @@
 #!/bin/bash
-set -uo pipefail
+# No pipefail: grep -q ends at its first match, and the stage before it,
+# cut off then, would turn a match in a long command into a pass.
+set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 
 # Two duties, both on the permission mode of the session, which only a hook's

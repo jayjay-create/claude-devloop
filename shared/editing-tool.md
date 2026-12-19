@@ -5,11 +5,9 @@ says of that file. Not a heredoc, not `echo`, `cat`, `printf`, `sed` or
 `tee`: each puts the text through the shell, and a change bundled into a shell
 command goes past the per-file hooks entirely, which is harmless for a version
 marker and not for content; and prose gets quoting wrong, a backtick, a dollar
-sign, a newline. To the guards a quoted text is a word of its command and no
-command, so nothing of this is for them. On
-the main branch the branch guard blocks
-the editing tool for files under the project on purpose, and none of these files
-is written there: the two land through a branch, and a body file lies outside
-the repository. Not a rule for every change: where the shell is the right
+sign, a newline. On the main branch the branch guard blocks the editing tool
+for files under the project on purpose, and none of these files is written
+there: the two land through a branch, and a body file lies outside the
+repository. Not a rule for every change: where the shell is the right
 instrument, it stays, and which of the two a change wants is not decided in
 advance — the rule is about these files, whose content is text about commands.

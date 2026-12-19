@@ -103,13 +103,8 @@ not the run's call. Where nobody is there to hear it, the run still does what
 the message asks where it can do that alone, and what is left goes as the
 skill's own section for a refusal with nobody there says.
 
-**The refusal of the guard on the PowerShell tool is no block.** The Bash
-tool is the channel for every shell command, decided once, as the editing
-tool is for `environment.md`: where devloop is set up, its guard turns down
-every call of the PowerShell tool, and that refusal is answered by running
-the same command, unchanged, with the Bash tool, where the guards read it.
-Nothing of it is said, reported or filed, with the person there or with
-nobody there, and it is neither a second attempt nor a way around a guard.
+**Every shell command of this set is written for bash and goes to the Bash
+tool**, also where Claude Code offers the PowerShell tool beside it.
 
 **With nobody there to tell, the report is still written.** An unattended run
 has no one to explain a refusal or a silence to, so the command and the

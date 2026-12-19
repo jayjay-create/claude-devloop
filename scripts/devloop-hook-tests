@@ -1,10 +1,11 @@
 #!/bin/bash
 # devloop-hook-tests: the tests of the hooks and of the programs under libexec/.
 # Every self-test under libexec/; every handler of hooks/hooks.json once with a
-# harmless input of its event; the guards on the mark and on the PowerShell
-# tool and the three hooks that hand a command over, each on the path no
-# harmless input reaches; libexec/devloop-text arming-command,
-# libexec/devloop-mark and libexec/devloop-field; and what takes a
+# harmless input of its event; the guard on the mark and the two hooks that
+# hand a command over, each on the path no harmless input reaches; the branch
+# guard and the identity guard on commands they block and let through;
+# libexec/devloop-text arming-command, libexec/devloop-mark and
+# libexec/devloop-field; and what takes a
 # file of a project apart - four hooks, libexec/devloop-record and two commands
 # the loaded texts prescribe - over a project whose files under docs/agents/
 # are committed with LF and over the same project with CRLF.
@@ -54,15 +55,11 @@ p = sys.argv[1]
 h = json.load(open("hooks/hooks.json"))["hooks"]
 base = {"session_id": "s1", "cwd": p, "permission_mode": "default", "tool_use_id": "toolu_hooks1"}
 inputs = {
-    ("PreToolUse", "Bash"): dict(base, hook_event_name="PreToolUse", tool_name="Bash", tool_input={"command": "ls", "description": "list"}),
-    ("PreToolUse", "PowerShell"): dict(base, hook_event_name="PreToolUse", tool_name="PowerShell", tool_input={"command": "ls", "description": "list"}),
     ("PreToolUse", "Bash|PowerShell"): dict(base, hook_event_name="PreToolUse", tool_name="Bash", tool_input={"command": "ls", "description": "list"}),
     ("PreToolUse", "Edit|Write|MultiEdit"): dict(base, hook_event_name="PreToolUse", tool_name="Write", tool_input={"file_path": p + "/README.md", "content": "# project\n"}),
     ("PermissionRequest", ""): dict(base, hook_event_name="PermissionRequest", tool_name="Bash", tool_input={"command": "ls"}),
     ("SessionStart", ""): dict(base, hook_event_name="SessionStart", source="startup"),
     ("PostToolUse", "Edit|Write|MultiEdit"): dict(base, hook_event_name="PostToolUse", tool_name="Edit", tool_input={"file_path": p + "/README.md", "old_string": "a", "new_string": "b"}, tool_response={"filePath": p + "/README.md"}),
-    ("PostToolUse", ""): dict(base, hook_event_name="PostToolUse", tool_name="Bash", tool_input={"command": "ls", "description": "list"}, tool_response={"stdout": "", "stderr": "", "interrupted": False}),
-    ("PostToolUseFailure", ""): dict(base, hook_event_name="PostToolUseFailure", tool_name="Bash", tool_input={"command": "ls", "description": "list"}, error="Exit code 1", is_interrupt=False),
     ("Stop", ""): dict(base, hook_event_name="Stop", stop_hook_active=False),
 }
 for event, groups in h.items():
@@ -82,37 +79,24 @@ while IFS=$'\t' read -r EVENT MATCHER CMD INPUT; do
   HOOK="${CMD/\$\{CLAUDE_PLUGIN_ROOT\}/$ROOT}"
   RC=0; OUT=$(cd "$P" && printf '%s' "$INPUT" | "$HOOK" 2>&1) || RC=$?
   n=$((n + 1))
-  # the guard on the PowerShell tool turns every call down where docs/agents/ stands, as it does in this project, so its answer to the harmless input is 2; its message is read below
-  WANT=0; [ "$EVENT $MATCHER" != "PreToolUse PowerShell" ] || WANT=2
   echo "$EVENT $MATCHER $(basename "$HOOK"): exit $RC"
-  [ "$RC" -eq "$WANT" ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; red=1; }
+  [ "$RC" -eq 0 ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; red=1; }
 done <<< "$LIST"
 echo "$n handlers started"
 # a stand-in for gh that refuses every call at once, so that nothing reaches GitHub and no query waits on its bound
 mkdir "$T/gh"
 printf '#!/bin/sh\necho "stand-in for gh in devloop-hook-tests: GitHub is not reached here" >&2\nexit 1\n' > "$T/gh/gh"
 chmod +x "$T/gh/gh"
-# the guard on the PowerShell tool: git push origin main sent to the PowerShell tool is turned down with 2 and the message that has the model run the same command with the Bash tool where docs/agents/ stands, as in the project here, and let through with 0 and nothing said in a directory where none stands
-PS=$("$PY" -c 'import json, sys; print(json.dumps({"session_id": "s1", "cwd": sys.argv[1], "permission_mode": "default", "tool_use_id": "toolu_hooksps", "hook_event_name": "PreToolUse", "tool_name": "PowerShell", "tool_input": {"command": "git push origin main", "description": "push"}}))' "$P")
-RC=0; OUT=$(cd "$P" && printf '%s' "$PS" | "$ROOT/hooks/pre-tool-use-powershell-guard.sh" 2>&1) || RC=$?
-echo "PreToolUse PowerShell pre-tool-use-powershell-guard.sh, git push origin main where docs/agents/ stands: exit $RC"
-printf '%s\n' "$OUT" | sed 's/^/    /'
-case "$OUT" in *"Run the same command, unchanged, with the Bash tool."*) ok=yes ;; *) ok=no ;; esac
-[ "$RC" -eq 2 ] && [ "$ok" = yes ] || { echo "the guard on the PowerShell tool did not turn the call down with its message where docs/agents/ stands"; red=1; }
-mkdir "$T/none"
-RC=0; OUT=$(cd "$T/none" && printf '%s' "$PS" | CLAUDE_PROJECT_DIR="$T/none" "$ROOT/hooks/pre-tool-use-powershell-guard.sh" 2>&1) || RC=$?
-echo "PreToolUse PowerShell pre-tool-use-powershell-guard.sh, the same call where no docs/agents/ stands: exit $RC"
-[ "$RC" -eq 0 ] && [ -z "$OUT" ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; echo "the guard on the PowerShell tool did not let the call through with nothing said where no docs/agents/ stands"; red=1; }
-# the three hooks that hand a command over, each on the path on which it hands over: the harmless inputs above reach that path of none of them, and the cases over the two projects below run the Stop hook at its last attempt reading of its message the check's output alone. Each of the three gets one input on that path in the throwaway project - the merge guard gh pr merge 7 --squash; the identity guard a commit with git -c user.email, a command that stands in the JSON alone and is run by nobody; the Stop hook a blocking filled class whose check is red, three times, the third its last attempt, the table and its runner written into the working tree here
-# wanted, in all three: 2, and of the message the words that carry the place, a terminal window of its own and not Claude Code, Git Bash under Windows, and no line on which a ! stands before a command; the merge guard prints the command line on a line of its own, which is read too. A case that comes out otherwise is red and prints the message
+# the two hooks that hand a command over, each on the path on which it hands over: the harmless inputs above reach that path of neither, and the cases over the two projects below run the Stop hook at its last attempt reading of its message the check's output alone. Each of the two gets one input on that path in the throwaway project - the identity guard a commit with git -c user.email, a command that stands in the JSON alone and is run by nobody; the Stop hook a blocking filled class whose check is red, three times, the third its last attempt, the table and its runner written into the working tree here
+# wanted, in both: 2, and of the message the words that carry the place, a terminal window of its own and not Claude Code, Git Bash under Windows, and no line on which a ! stands before a command. A case that comes out otherwise is red and prints the message
 printf '%s\n' '#!/bin/sh' 'echo "lint: probe.txt:1: trailing whitespace"' 'false' > "$P/run-checks.sh"
 printf '%s\n' '---' 'runner: sh run-checks.sh' 'all: check' '---' '' '# Checks' '' '| Class | Per-file | Whole | Files | Duration | Blocking | Status |' '|---|---|---|---|---|---|---|' '| lint | - | lint | - | fast | yes | filled |' > "$P/docs/agents/checks.md"
 # bash_call COMMAND: the input of PreToolUse for a call of the Bash tool with that command, which nothing here runs
 bash_call() { "$PY" -c 'import json, sys; print(json.dumps({"session_id": "s1", "cwd": sys.argv[1], "permission_mode": "default", "tool_use_id": "toolu_hookshand", "hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": sys.argv[2], "description": "probe"}}))' "$P" "$1"; }
 STOP=$("$PY" -c 'import json, sys; print(json.dumps({"session_id": "s1", "cwd": sys.argv[1], "permission_mode": "default", "hook_event_name": "Stop", "stop_hook_active": False}))' "$P")
-# handed HOOK WHAT INPUT TIMES PLACE [LINE]: the hook TIMES times with INPUT, the file of the Stop hook's attempts cleared before; read of the last answer its exit code, PLACE, Git Bash, that no ! stands before a command, and LINE on a line of its own where one is given
+# handed HOOK WHAT INPUT TIMES PLACE: the hook TIMES times with INPUT, the file of the Stop hook's attempts cleared before; read of the last answer its exit code, PLACE, Git Bash, and that no ! stands before a command
 handed() {
-  local hook=$1 what=$2 input=$3 times=$4 place=$5 line=${6:-} i rc out r
+  local hook=$1 what=$2 input=$3 times=$4 place=$5 i rc out r
   rm -f "$P/.claude/check-attempts.local"
   i=0; rc=0; out=""
   while [ "$i" -lt "$times" ]; do
@@ -124,7 +108,6 @@ handed() {
   case "$out" in *"$place"*) ;; *) r="$r its message does not carry the words on the place, $place;" ;; esac
   case "$out" in *"under Windows in Git Bash, the terminal that comes with Git for Windows"*) ;; *) r="$r its message does not name Git Bash under Windows;" ;; esac
   if grep -qE '^[[:space:]]*!|! (gh|git) ' <<< "$out"; then r="$r its message puts a ! before a command;"; fi
-  [ -z "$line" ] || grep -qxF -e "$line" <<< "$out" || r="$r its message does not carry the command line $line on a line of its own;"
   if [ -z "$r" ]; then
     echo "$what: exit $rc, a terminal window of its own, Git Bash under Windows, no ! before a command"
   else
@@ -133,10 +116,9 @@ handed() {
   rm -f "$P/.claude/check-attempts.local"
 }
 S=$SECONDS
-handed pre-tool-use-merge-guard.sh "PreToolUse Bash pre-tool-use-merge-guard.sh, gh pr merge 7 --squash" "$(bash_call "gh pr merge 7 --squash")" 1 "hand them the merge command, to type in a terminal window of its own and not here in Claude Code" "gh pr merge <number> --squash --repo OWNER/REPO"
 handed pre-tool-use-identity-guard.sh "PreToolUse Bash pre-tool-use-identity-guard.sh, a commit with git -c user.email, read in the JSON alone" "$(bash_call "git -c user.email=probe@example.invalid commit -m probe")" 1 'the two commands joined by &&, to type in a terminal window of its own and not here in Claude Code'
 handed stop-checks.sh "Stop stop-checks.sh, the third attempt at a blocking filled class whose check is red" "$STOP" 3 "with where they type it: in a terminal window of its own and not in Claude Code"
-echo "note the three cases of the three hooks that hand a command over took $((SECONDS - S)) seconds on this system; this line decides nothing"
+echo "note the two cases of the two hooks that hand a command over took $((SECONDS - S)) seconds on this system; this line decides nothing"
 # a second one, which answers the queries of conditions 2 and 5: auto-merge on, an admin, a classic protection that requires a check and holds for admins
 mkdir "$T/gh-yes"
 printf '%s\n' '#!/bin/sh' 'case "$*" in' '  "api repos/{owner}/{repo} "*) echo "true true" ;;' '  "api repos/{owner}/{repo}/branches/"*/protection*) echo true; echo checks ;;' '  "api repos/{owner}/{repo}/rules/branches/"*) ;;' '  *) echo "stand-in for gh in devloop-hook-tests: no answer for gh $*" >&2; exit 1 ;;' 'esac' > "$T/gh-yes/gh"
@@ -230,8 +212,50 @@ guard PowerShell auto "$MCALL"
 held "$G through the PowerShell tool in auto mode" 0 =
 guard Bash default "$ROOT/libexec/devloop-permission-mode"
 held "hooks/pre-tool-use-mark-guard.sh, libexec/devloop-permission-mode in the mode default" 0 '={"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"devloop: the permission mode of this session is default, shown in the status bar as manual mode on."}}'
-guard Bash default "rm -f .claude/unattended.local"
-held "hooks/pre-tool-use-mark-guard.sh, rm -f .claude/unattended.local in the mode default" 0 =
+# the command shared/mark-deletion.md gives, the plugin's directory put in
+DC=$(sed -n 's/^    \(.*devloop-mark delete\)$/\1/p' shared/mark-deletion.md)
+guard Bash default "${DC/\$\{CLAUDE_PLUGIN_ROOT\}/$ROOT}"
+held "hooks/pre-tool-use-mark-guard.sh, the deletion of shared/mark-deletion.md in the mode default" 0 =
+# the branch guard B on main and on work and the identity guard I, at calls that stand in the JSON alone and are run by nobody. on HOOK EXIT COMMAND [TOOL]: the hook at a call of TOOL, Bash where none is given, its exit code wanted; Write takes COMMAND as a file
+on() {
+  local i t=${4:-Bash} l
+  i=$(MSYS2_ARG_CONV_EXCL='*' "$PY" -c 'import json, sys
+t, c, p = sys.argv[1:]
+d = {"session_id": "s1", "cwd": p, "permission_mode": "default", "hook_event_name": "PreToolUse", "tool_name": t}
+d["tool_input"] = {"file_path": c, "content": "x"} if t == "Write" else {"command": c, "description": "probe"}
+sys.stdout.write(json.dumps(d))' "$t" "$3" "$P")
+  RC=0; OUT=$(cd "$P" && printf '%s' "$i" | "$ROOT/hooks/pre-tool-use-$1-guard.sh" 2>&1) || RC=$?
+  l=$(printf '%s' "$3" | tr '\n' '/'); [ "$t" != Write ] || l="a file outside the project"
+  held "the $1 guard, $t: $l" "$2"
+}
+git -C "$P" checkout -q main
+on branch 2 $'cd docs\ngit commit -m x'
+on branch 2 'git add -A && git commit -m x'
+on branch 2 'git -C "a b" commit -m x'
+on branch 2 'git -c core.editor=true commit --amend'
+on branch 2 $'git add -A && \\\n  git commit -m x'
+on branch 2 'git commit -m x' PowerShell
+on branch 0 'git push origin main'
+on branch 0 'git log --grep commit'
+on branch 0 'git commit-graph write'
+on branch 0 'gh pr create --title "git commit on save" --body-file f'
+on branch 0 "$T/outside.md" Write
+git -C "$P" checkout -q work
+on branch 0 'git commit -m x'
+on identity 2 'git -c "user.email=a@x.invalid" commit -m x'
+on identity 2 'git -c user.email=a@x.invalid commit -m x'
+on identity 2 'git commit -m "a; b" --author "A <a@x.invalid>"'
+on identity 2 'GIT_AUTHOR_EMAIL=a@x.invalid git commit -m x'
+on identity 2 '$env:GIT_AUTHOR_EMAIL = "a@x.invalid"; git commit -m x' PowerShell
+on identity 2 'git config user.email a@x.invalid'
+on identity 2 'EMAIL=a@x.invalid git commit -m x'
+on identity 0 'git config user.email'
+on identity 0 'git config user.email 2>/dev/null'
+on identity 0 'git log --author alice'
+on identity 0 'git commit --amend --reset-author --no-edit'
+on identity 0 'git commit -m "use git -c user.email=x to test"'
+on identity 0 $'git commit -m "Set up\n\ngit config user.email a@x.invalid sets it"'
+on identity 0 $'# don\'t set it here\ngit commit -m "$(cat <<\'EOF\'\nSet up\n\nThe test runs git -c user.email=t@x.invalid commit\nEOF\n)"'
 # libexec/devloop-mark with no record and no table on origin/main and gh refusing: every cause, the record's first, and no mark
 ran env PATH="$T/gh:$PATH" "$ROOT/libexec/devloop-mark" build
 held "libexec/devloop-mark build, no record and gh refusing" 1 "the record of the answer to whether work may run here with nobody there does not say yes, because there is no docs/agents/environment.md on origin/main as last fetched${NL}condition 1 does not hold, because there is no docs/agents/checks.md on origin/main as last fetched${NL}condition 2 is not established, because gh api repos/{owner}/{repo}/branches/main/protection did not answer: stand-in for gh" "${NL}condition 5 is not established, because gh api repos/{owner}/{repo} did not answer: stand-in for gh" "${NL}the mark .claude/unattended.local is not written"
@@ -239,7 +263,7 @@ case "$OUT" in "the record of the answer"*) ;; *) echo "RED  $w: libexec/devloop
 ran test -e .claude/unattended.local
 held "libexec/devloop-mark build, no record: no mark written" 1 =
 ran "$ROOT/libexec/devloop-mark" builds
-held "libexec/devloop-mark builds, an argument that is neither build nor plan" 2 "=devloop-mark: expected one argument, build or plan, and got builds"
+held "libexec/devloop-mark builds, an argument that is none of build, plan and delete" 2 "=devloop-mark: expected one argument, build, plan or delete, and got builds"
 # libexec/devloop-field on a path with a blank, brackets, quotes, a backslash and an umlaut, alone and before a content that carries a field file_path itself; the umlaut unescaped in the JSON, as Claude Code writes it, the path in python's escapes, which no system's arguments change
 FIELD() { "$PY" -c 'import json, sys
 p = "/x/a b [c]/\"q\" \\d \u00fc.md"
@@ -251,6 +275,10 @@ RC=0; OUT=$(FIELD path 2>&1) || RC=$?
 held 'libexec/devloop-field file_path, the path alone' 0 '=/x/a b [c]/"q" \d ü.md'
 RC=0; OUT=$(FIELD content 2>&1) || RC=$?
 held 'libexec/devloop-field file_path, the path before a content carrying file_path' 0 '=/x/a b [c]/"q" \d ü.md'
+RC=0; OUT=$("$PY" -c 'import json; print(json.dumps({"tool_input": {"command": "cd src\ngit status"}}))' | "$ROOT/libexec/devloop-field" command 2>&1) || RC=$?
+held 'libexec/devloop-field command, a value with a line break' 0 "=cd src${NL}git status"
+RC=0; OUT=$("$PY" -c 'import json; print(json.dumps({"tool_input": {"command": "printf a\\nb"}}))' | "$ROOT/libexec/devloop-field" command 2>&1) || RC=$?
+held 'libexec/devloop-field command, a backslash before an n that is no line break' 0 '=printf a\nb'
 for w in lf crlf; do
   Q="$N/$w [x]"; [ "$RUNNER_OS" != Windows ] || Q="$N/$w"
   mkdir -p "$Q/docs/agents" "$Q/src"
@@ -285,11 +313,17 @@ for w in lf crlf; do
   for i in 1 2 3 4; do
     hook stop-checks.sh stop -
     case $i in
-      3) held "hooks/stop-checks.sh, a blocking filled class whose check is red, the third time" 2 "Still failing after 3 attempts" "$RAN" ;;
+      3) held "hooks/stop-checks.sh, a blocking filled class whose check is red, the third time" 2 "Still failing after 3 attempts" "$RAN" "A run with nobody there does not wait: it" ;;
       4) held "hooks/stop-checks.sh, the fourth time" 0 = ;;
       *) held "hooks/stop-checks.sh, a blocking filled class whose check is red, time $i" 2 "Checks are failing (attempt $i of 3)" "$RAN" ;;
     esac
+    case "$OUT" in *"four forms"*) echo "RED  $w: hooks/stop-checks.sh names a status of the table, time $i"; red=1 ;; esac
   done
+  # the status Filled, written by hand: one red entry naming the cell; the table back after
+  sed 's/| filled |/| Filled |/' "$Q/docs/agents/checks.md" > "$T/t" && mv "$T/t" "$Q/docs/agents/checks.md"
+  hook stop-checks.sh stop -
+  held "hooks/stop-checks.sh, a status Filled" 2 "four forms ---${NL}lint: Filled${NL}Call setup-checks for each row named here; nobody else writes this table."
+  git -C "$Q" checkout -q -- docs/agents/checks.md
   # libexec/devloop-mark in the session s1, gh the stand-in on which 2 and 5 hold: from src/ with plan, then by the command of shared/mark-command.md; nothing printed, and the commit of origin/main, the argument and the session on the three lines
   ran env PATH="$T/gh-yes:$PATH" CLAUDE_CODE_SESSION_ID=s1 bash -c 'unset CLAUDE_PROJECT_DIR; cd src && "$0" plan' "$ROOT/libexec/devloop-mark"
   held "libexec/devloop-mark plan from src/, the record yes and 1, 2 and 5 holding" 0 =
@@ -306,7 +340,13 @@ for w in lf crlf; do
   printf '%s\n' "$(git -C "$Q" rev-parse origin/main)" build > "$Q/.claude/unattended.local"
   hook permission-request-unattended.sh perm s2
   held "hooks/permission-request-unattended.sh, a mark without a third line, another session asking" 0 '"behavior":"deny"'
-  rm -f "$Q/.claude/unattended.local"
+  # the deletion of shared/mark-deletion.md from src/, then where no mark stands
+  ran env CLAUDE_PLUGIN_ROOT="$ROOT" bash -c "unset CLAUDE_PROJECT_DIR; cd src && $DC"
+  held "libexec/devloop-mark delete from src/, by the command of shared/mark-deletion.md" 0 =
+  ran test -e .claude/unattended.local
+  held "libexec/devloop-mark delete from src/: no mark left" 1 =
+  ran "$ROOT/libexec/devloop-mark" delete
+  held "libexec/devloop-mark delete, no mark" 0 =
   ran bash -c "$C2"
   held "shared/mode-set-up.md, the command with git show: the lines of the record and no carriage return" 0 "=$E"
   # of what git log -p prints, the lines the file has lost: those that open with a - and are no head of a file

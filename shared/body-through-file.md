@@ -2,15 +2,10 @@
 An issue body, a pull request body, a comment: write it to a file and pass
 `--body-file`, rather than setting it as a string in the command. Prose gets
 quoting wrong — a backtick, a dollar sign, a newline — and a body the shell
-mangled is not the body that was written. To the guards a quoted string is a
-word of its command and no command; the file stays the channel all the same, for
-the quoting. Narrowing what reaches a guard is written down here rather than
-worked out at the block, and that is what separates it from the rewording the
-shared block forbids.
+mangled is not the body that was written.
 
 **The file itself is written with the editing tool.** A heredoc, an `echo` or a
-`cat` puts the same text through the shell, where to the guards it is a word of
-its command and no command, as above, and where a backtick, a dollar sign or a
+`cat` puts the same text through the shell, where a backtick, a dollar sign or a
 newline is the shell's to read first, the quoting the file is the channel for —
 the shell carries the call that sends the file and nothing of its text.
 
@@ -39,11 +34,9 @@ Where it ends with an error, it says why in one line.
 **A title names the problem; it does not quote the command.** The title stays on
 the command line — `gh` has no `--title-file` — so it says what the problem
 is, "gitleaks cannot be set up", and the command belongs in the body, where it
-can be copied. A title is a word of its command and no command to the guards, so
-a title naming `sudo` or `make install` passes. Where a guard blocks the call
-all the same, the title is not changed: the block is reported with the command
-as it ran and the message that came back, as the shared block on a guard says,
-and the issue is not filed under another title — not through a substitution that
-reads a file, not set plainly and edited afterwards, not with the word taken
-out. Each of those is a spelling that gets through, the one move that block
-forbids.
+can be copied. Where a guard blocks the call, the title is not changed: the
+block is reported with the command as it ran and the message that came back,
+as the shared block on a guard says, and the issue is not filed under another
+title — not through a substitution that reads a file, not set plainly and
+edited afterwards, not with the word taken out. Each of those is a spelling
+that gets through, the one move that block forbids.

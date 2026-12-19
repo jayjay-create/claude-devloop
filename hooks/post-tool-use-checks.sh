@@ -6,12 +6,8 @@ PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 CHECKS="$PROJECT_DIR/docs/agents/checks.md"
 [ -f "$CHECKS" ] || exit 0
 
-# The input is read through libexec/devloop-command-reader, which decodes the
-# JSON; every hook reads it so, and a check in
-# .github/workflows/stock-take.yml holds them to that. This hook reads the
-# file the editing tool wrote and nothing else of its input.
-INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
-FILE=$(printf '%s\n' "$INPUT" | sed -n 's/^file: //p' | head -1)
+# Of its input the hook reads the file the editing tool wrote and nothing else.
+FILE=$("$HERE/../libexec/devloop-field" file_path)
 [ -n "$FILE" ] || exit 0
 [ -f "$FILE" ] || exit 0
 REL="${FILE#"$PROJECT_DIR"/}"

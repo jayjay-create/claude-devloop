@@ -165,16 +165,6 @@ says how to read.
 - Found: the runs of 3 and 4 October 2026; the hang rests on the account of the
   run and is not measured
 
-### At its limit the hook on the end of a turn tells a run with nobody there to wait for a person
-
-- Wrong: `hooks/stop-checks.sh` does not read the mark
-  `.claude/unattended.local`, so that at its limit it tells a run with nobody
-  there to hand the problem to a person and wait, in the middle of a task that
-  still looks like it is running.
-- Should: the hook reads the mark as `hooks/permission-request-unattended.sh`
-  reads it and tells such a run what it does instead of waiting.
-- Found: #275
-
 ### A run decides what is the user's to decide
 
 - Wrong: three runs settled a decision about the idea themselves in the

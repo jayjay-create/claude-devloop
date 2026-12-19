@@ -14,10 +14,20 @@ RUNNER=$(grep -m1 '^runner:' "$CHECKS" | sed 's/^runner:[[:space:]]*//')
 # table out with CRLF, or it was committed so, the runner's last word would
 # carry it and no check would run.
 RUNNER="${RUNNER%$'\r'}"
-[ -n "$RUNNER" ] || exit 0
 
 FAILED=""
-while IFS='|' read -r _ class _ target _ _ blocking status _; do
+# A status in none of its four forms, read through libexec/devloop-check-table:
+# one red entry beside the red classes, counted with them, since a class
+# whose status is not filled runs in no hook and setup-checks alone writes the
+# table.
+CELLS=$("$HERE/../libexec/devloop-check-table" "$CHECKS" 2>/dev/null)
+if [ -n "$CELLS" ]; then
+  FAILED="
+--- docs/agents/checks.md: a status in none of its four forms ---
+$CELLS
+Call setup-checks for each row named here; nobody else writes this table."
+fi
+[ -n "$RUNNER" ] && while IFS='|' read -r _ class _ target _ _ blocking status _; do
   class=$(echo "$class" | sed -e "s/^[[:space:]]*//" -e "s/[[:space:]]*$//" -e "s/\`//g")
   target=$(echo "$target" | sed -e "s/^[[:space:]]*//" -e "s/[[:space:]]*$//" -e "s/\`//g")
   blocking=$(echo "$blocking" | sed -e "s/^[[:space:]]*//" -e "s/[[:space:]]*$//" -e "s/\`//g")
@@ -76,7 +86,9 @@ Hand this to the human in a form they can act on in one step. Pick whichever fit
 
 Say what you were trying to do, what you tried, and what the failure actually
 says. Name the candidate causes a diagnosis already ruled out, so nobody spends
-the time again. Then wait for them. Failing checks:$FAILED" >&2
+the time again. Then wait for them. A run with nobody there does not wait: it
+does what build-work says for it under \"When the turn-end hook hands the
+problem over\". Failing checks:$FAILED" >&2
   exit 2
 fi
 
