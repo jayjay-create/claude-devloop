@@ -5,7 +5,8 @@ each as one block under a milestone of `docs/plan.md`. Which find gets a block,
 the second of the six sentences of that file says; the form of a block and when
 it leaves the list, `docs/skill-conventions.md` in the paragraph "A defect is a
 block in `docs/defects.md`, the list of what does harm". An entry named in
-quotation marks is one of `docs/roadmap.md` or its archive.
+quotation marks is one of the old roadmap, which the head of `docs/roadmap.md`
+says how to read.
 
 ## Milestone 12
 

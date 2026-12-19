@@ -264,10 +264,10 @@ standing.
 
 **And the third one does not become a check.** Whether a sentence has considered
 the other mode is a question of meaning, and a search for the other mode's name
-would be keyed on wording and mostly noise — the same defect this file records
-under the handover checks. It belongs with the questions asked before writing,
-not in the list run before a handover. Nobody should build a check for it later
-and take the case for covered.
+would be keyed on wording and mostly noise, and would lose what it watches with
+every wording that is improved. It belongs with the questions asked before
+writing, not in the list run before a handover. Nobody should build a check for
+it later and take the case for covered.
 
 **A text that said the should already is no repair as it stands.** Where a run
 missed what a text said already, that text does not count as the repair, as it
@@ -756,9 +756,6 @@ Much of this set is taken from https://github.com/mattpocock/skills (MIT), under
     git clone --depth 1 https://github.com/mattpocock/skills /tmp/pocock
     cat /tmp/pocock/skills/engineering/<name>/SKILL.md
 
-`docs/roadmap.md` says for each unbuilt skill whether it is taken verbatim or
-adapted, and from which of his.
-
 **Verbatim means verbatim.** Where his text cannot be improved, copy it and
 change only the frontmatter and any reference to a skill we renamed. Rewriting
 it in different words loses the precision and gains nothing.
@@ -793,8 +790,8 @@ checks are green: `stock-take`, a job that keeps the name of a tool that is
 gone because main requires it by that name and that runs the checks of
 `.github/workflows/stock-take.yml` on the merged state, and `hooks on every
 system (ubuntu-latest)`, `(macos-latest)`, `(windows-latest)` and `(alpine)`,
-the second job of the same workflow, which runs every self-test under
-`libexec/` and every hook once on each system; the branch protection on main
+the second job of the same workflow, which runs
+`scripts/devloop-hook-tests` on each system; the branch protection on main
 requires them, for admins too, so `gh pr merge` is refused while one is pending
 or red. What each step of that job feeds, and where it is red, the step's name
 in the workflow says.
@@ -808,9 +805,8 @@ expected number.
 
 **The case has not been seen since the editing tool exists.** It came from a
 file pasted through the shell; a file written with the editing tool is neither
-pasted nor terminated by hand, and `docs/roadmap.md` records no occurrence of
-it, dated or otherwise. Kept, because obeying it costs nothing: where a file
-does go through the shell, the count at the end of each block is still the
+pasted nor terminated by hand. Kept, because obeying it costs nothing: where a
+file does go through the shell, the count at the end of each block is still the
 one thing that reports a truncation.
 
 **No wrapped line begins with a number and a period.** A paragraph wrapped so
@@ -897,14 +893,6 @@ all". Three rules follow.
    not become checked by carrying a search command. What is read is the list, in
    words: each place named, and beside it either the change made there or why the
    rule does not hold there.
-
-   **A dated measurement in `docs/roadmap.md` is not one of the places.** It
-   records what was read on a day, and changing it falsifies the record. That
-   covers measurements and not status: a line saying something is unbuilt is a
-   claim about now, and one round of reading found such a line two days after
-   the thing had been built. Under "## Known gaps" no line is one of the
-   places, a line of status among them: that section does not change, by "An
-   archive of the roadmap never changes" below.
 
    **Where the same thing stands in several byte-identical copies, this rule is
    not the remedy.** It has to be performed again at every change, and nothing
@@ -1009,23 +997,23 @@ correct; only what they referred to moved. Write the date.
 **`README.md` carries no date.** It says the state of today and is written for
 those who use devloop, and it says nothing of how devloop is built: no sentence
 on since when something holds or how it stood before, no reference to devloop's
-own documents — `docs/plan.md`, `docs/roadmap.md` and its archives
-`docs/roadmap-archive-<n>.md`, this file, `docs/rationale.md`,
-`docs/defects.md` — no file of devloop named as a mechanism, under `libexec/`,
-`scripts/`, `shared/`, `hooks/`, `skills/`, `.github/` or `.claude-plugin/`, no
-history of its tests and no section on the work on devloop; what a user needs
-is said by what it does. `skills/record-lessons/SKILL.md` says the same under
-its table of where a lesson goes — "It is written for people who install the
-plugin, not for whoever builds it, so a lesson about building belongs under
-`docs/`" — and that sentence is the one this rule rests on. The README carried
-eight dates, one of them broken over a line break, before a step read it. Two
-steps of the job `stock-take` in `.github/workflows/stock-take.yml`, the check
-`main` requires, hold the rule, the first the dates and the second the names,
-so that neither can enter the README on a branch and land; what each reads and
-what is no find, its comment says. The rule above, to write the date, holds for
-a measurement in this file; the README and the texts devloop loads into a
-session carry none, and what holds for those texts stands under "The texts
-devloop loads carry no date and no history" below.
+own documents — `docs/plan.md`, `docs/roadmap.md`, this file,
+`docs/rationale.md`, `docs/defects.md` — no file of devloop named as a
+mechanism, under `libexec/`, `scripts/`, `shared/`, `hooks/`, `skills/`,
+`.github/` or `.claude-plugin/`, no history of its tests and no section on the
+work on devloop; what a user needs is said by what it does.
+`skills/record-lessons/SKILL.md` says the same under its table of where a
+lesson goes — "It is written for people who install the plugin, not for whoever
+builds it, so a lesson about building belongs under `docs/`" — and that
+sentence is the one this rule rests on. The README carried eight dates, one of
+them broken over a line break, before a step read it. Two steps of the job
+`stock-take` in `.github/workflows/stock-take.yml`, the check `main` requires,
+hold the rule, the first the dates and the second the names, so that neither
+can enter the README on a branch and land; what each reads and what is no find,
+its comment says. The rule above, to write the date, holds for a measurement in
+this file; the README and the texts devloop loads into a session carry none,
+and what holds for those texts stands under "The texts devloop loads carry no
+date and no history" below.
 
 **The texts devloop loads carry no date and no history.** Every file under
 `skills/`, `shared/` and `output-styles/` is read into a session, and a run
@@ -1034,9 +1022,8 @@ holds, how it stood before, which run broke it or which entry of the roadmap
 decided it tells the run nothing it does, and is read at every load. So these
 files carry the rule and at most a short reason that says what the rule
 prevents, and nothing else of its story: no date, no "since" or "until then",
-no reference to an entry of `docs/roadmap.md`, no case with its run or its
-measurement, no earlier or quoted old wording, and no reference to
-`docs/roadmap.md` or an archive of it, this file, `docs/plan.md` or
+no case with its run or its measurement, no earlier or quoted old wording, and
+no reference to `docs/roadmap.md`, this file, `docs/plan.md` or
 `docs/defects.md` that is neither a rule nor a reason. What a run needs in
 order to act stays — where it writes, which file it reads, the table of
 `record-lessons` that says where a lesson goes. The reason and the case of a
@@ -1050,36 +1037,36 @@ its case in one sentence, exactly one reference and every approved wording with
 the situation it holds for. The case sentence may carry what a measurement gave
 and the circumstance the case happened under; a case that a reading of the
 texts found says what the text had a run do, and not that a run did it. The
-reference names by its head the entry of `docs/roadmap.md` or of an archive
-that carries the case, by which the entry is found; where the case is a block
-of `docs/defects.md` and the entry its Found names does not carry it, the entry
-that mended the block, and of several that mended it one after another the one
-after which the rule stands as it reads; without a case the entry that carries
-the rule as it reads or approved a wording; where no entry carries it, the
-commit whose message does, as commit "<subject>", `<short form>`; and for a new
-point the pull request that brings it. A point carries no number or letter of a
-decision, no version, no date, no further reference and no sentence on an
-earlier wording, and what several points explain stands at length at one of
-them, which the others name. The measurement of a case — what a program outside
-devloop, Claude Code or a platform did, with the day, what ran and what came
-out, or a place read at a vendor with the day it was read, a file of devloop
-named by the path it had then — stands in this file under "Environment
-constraints, measured" and not in the point; what devloop's own code, a hook or
-a run of devloop did is a case of its point and no measurement. The frontmatter
-of a skill sets the skill up and is no rule of its text, as the vendor's skills
-page says under "Frontmatter reference", read raw on 19 November 2026:
-"Configure a skill with YAML" frontmatter "between `---` markers at the top of
-`SKILL.md`, and write the skill's instructions as Markdown after the closing
-`---`"; the reasons of its lines stand in this file under "## Frontmatter" and
-not in `docs/rationale.md`. The history stands in the commits. A step of the
-job `stock-take` in `.github/workflows/stock-take.yml`, the check `main`
-requires, holds the dates, in every form the step on `README.md` reads. History
-written without a date — "until then", an entry named by its subject, a run
-described — it does not see; that half is held by reading, under the third rule
-of "A field is not an answer to a question it was not asked" for every change.
-The comments of the hooks under `hooks/` and of every program under `libexec/`
-and `scripts/`, each program with its head, its docstrings where it is written
-in Python and the names of the cases of its self-test, the awk program of
+reference names by its head the entry of the old roadmap that carries the case;
+where the case is a block of `docs/defects.md` and the entry its Found names
+does not carry it, the entry that mended the block, and of several that mended
+it one after another the one after which the rule stands as it reads; without a
+case the entry that carries the rule as it reads or approved a wording; where
+no entry carries it, the commit whose message does, as commit "<subject>",
+`<short form>`; and for a new point the pull request that brings it. A point
+carries no number or letter of a decision, no version, no date, no further
+reference and no sentence on an earlier wording, and what several points
+explain stands at length at one of them, which the others name. The measurement
+of a case — what a program outside devloop, Claude Code or a platform did, with
+the day, what ran and what came out, or a place read at a vendor with the day
+it was read, a file of devloop named by the path it had then — stands in this
+file under "Environment constraints, measured" and not in the point; what
+devloop's own code, a hook or a run of devloop did is a case of its point and
+no measurement. The frontmatter of a skill sets the skill up and is no rule of
+its text, as the vendor's skills page says under "Frontmatter reference", read
+raw on 19 November 2026: "Configure a skill with YAML" frontmatter "between
+`---` markers at the top of `SKILL.md`, and write the skill's instructions as
+Markdown after the closing `---`"; the reasons of its lines stand in this file
+under "## Frontmatter" and not in `docs/rationale.md`. The history stands in
+the commits. A step of the job `stock-take` in
+`.github/workflows/stock-take.yml`, the check `main` requires, holds the dates,
+in every form the step on `README.md` reads. History written without a date —
+"until then", an entry named by its subject, a run described — it does not see;
+that half is held by reading, under the third rule of "A field is not an answer
+to a question it was not asked" for every change. The comments of the hooks
+under `hooks/` and of every program under `libexec/` and `scripts/`, each
+program with its head, its docstrings where it is written in Python and the
+names of the cases of its self-test, the awk program of
 `libexec/devloop-command-reader` included, and the comments of the workflow
 under `.github/`, carry no date and no history either: a comment says what the
 code does and why, names an approved wording by the place where
@@ -1089,15 +1076,12 @@ the code does is no history and stays, such as the day in
 `hooks/pre-tool-use-identity-guard.sh` that decides whether the run adds the
 note for an old account. The approved wording of a text a hook has the run give
 a user stands in `docs/rationale.md` under the hook's file, and that of a text
-a program under `libexec/` gives a user itself under the program's file. The
-check `comment-dates` of `scripts/devloop-handover-checks` holds the dates in
-these comments, a date that belongs to what the code does standing in its list;
-history written without a date, the names of the cases of a self-test, every
-other string of a program in Python and a comment behind code in the body of a
-heredoc are held by reading. What a hook, a program or a step of the workflow
-prints and the names of the steps of the workflow carry no date and no history
-either, but a date that belongs to what the code does; the check holds the
-comments alone, and these too are held by reading.
+a program under `libexec/` gives a user itself under the program's file. No
+program holds this: the comments, and with them the names of the cases of a
+self-test, are held by reading. What a hook, a program or a step of the
+workflow prints and the names of the steps of the workflow carry no date and no
+history either, but a date that belongs to what the code does; these too are
+held by reading.
 
 **The person approves a text to a user before the build, and no text to
 Claude.** Before a build the person approves only a text from which an action
@@ -1115,23 +1099,17 @@ substance: at most 72 characters, no date, no version number, no "milestone 3,
 part 4", no "the person", no "as decided", written as the owner of the
 repository writes a title of their own. The head of a new point under
 "## Decisions taken against" in `docs/roadmap.md` names the way that was
-rejected and keeps the same limits. `scripts/devloop-titles` holds the title of
-a pull request and every head a branch adds to `docs/roadmap.md`: in the last
-step of the job `stock-take` in `.github/workflows/stock-take.yml`, the check
-`main` requires, and as the check `titles` of `scripts/devloop-handover-checks`
-before a handover, so that a head is held before the push. Before a merge,
-`scripts/devloop-titles --title '<title>'` holds the title the pull request is
-given. What the program reads, its head says, and not this paragraph. A
-commit's first line is not held: a squash merge takes the title of the pull
-request, so the one title that lands is the one read.
+rejected and keeps the same limits. `scripts/devloop-titles --title '<title>'`
+holds the title of a pull request: in the last step of the job `stock-take` in
+`.github/workflows/stock-take.yml`, the check `main` requires, and by hand
+before a merge. A head is read with the branch that brings it, and a commit's
+first line is not held: a squash merge takes the title of the pull request, so
+the one title that lands is the one read.
 
 **A run's date is copied from the session log of that run, not from memory.**
 A run's date is the day its session log opens, read in the log's own timezone
 and written out; a date set down from recollection, or from the paragraph the
-record was written under, is the neighbour's date and not the run's. Two dated
-measurements in `docs/roadmap-archive-1.md`, held against the logs of the runs
-they record, stand each on the wrong day: one run dated the day after its log
-begins, one the day before.
+record was written under, is the neighbour's date and not the run's.
 
 **A defect is a block in `docs/defects.md`, the list of what does harm.** Which
 find gets one, the second of the six sentences of `docs/plan.md` says. A block
@@ -1189,26 +1167,20 @@ A new block is written by these rules:
 4. Where a later block narrows the `Should` of an earlier one, the `Should`
    of the earlier block asks the whole of what the two demand.
 5. Before a `Should` is written, the repository is searched for a short piece
-   of its subject, the archives of the roadmap included. Where the `Should`
+   of its subject. Where the `Should`
    contradicts a point under "## Decisions taken against" in
    `docs/roadmap.md`, or a later decision, the decision holds.
 
-**An archive of the roadmap never changes.** An archive,
-`docs/roadmap-archive-<n>.md`, is `docs/roadmap.md` as it stood when it was
-archived, byte for byte and every line at its number, so that a reference to a
-line of it holds for good. The section "## Known gaps" of `docs/roadmap.md`
-does not change either, and no branch adds an archive: what a change did, its
-pull request says, and an entry per change is written no more. At the end of
-`docs/roadmap.md` the sections "## Decisions taken against" and "## Names that
-were rejected" stay and take what is new, since they record what was rejected
-so that it is not proposed again as new: a way that was rejected and would be
-proposed again goes as a point under the first, a rejected name under the
-second. The rest of the file, "## Built and exercised", "## Named, not built as
-skills" and "## Known gaps", stays as it stands. A new decision of the person
-stands where it takes effect, in the milestone in `docs/plan.md`, in the rule
-in this file, in the point in `docs/rationale.md` or in a comment at the code
-it governs, with its reason in one sentence and without a date. No program
-holds this.
+**Nothing is written down about what a change did.** Its pull request says it,
+and git keeps it. `docs/roadmap.md` holds the ways and the names that were
+rejected and nothing else: a way goes in only where it is likely to be proposed
+again and would do harm then, and where no sentence of `docs/plan.md` and no
+point there rules it out already, in at most three sentences. The check
+`size-limits` is red on every byte that file grows by until the person raises
+its limit. A new decision of the person stands where it takes effect, in the
+milestone in `docs/plan.md`, in the rule in this file, in the point in
+`docs/rationale.md` or in a comment at the code it governs, with its reason in
+one sentence and without a date.
 
 **A figure taken from a command is copied out of that command's output.**
 Printing the command is half of the proof, and pasting what it answered is the
@@ -1500,63 +1472,23 @@ apart reads it with CRLF as the same file with LF, the carriage return at a
 line's end taken off before the line is compared or falling into a field that
 is read over, a carriage return elsewhere in a line left as it stands, except
 in a command a loaded text prescribes, where `tr -d '\r'` takes every carriage
-return off, which POSIX defines for `tr` and not for `sed`, and the step on
-line endings measures on all four systems; what devloop itself writes into the
-project and reads again is read as it was written. The places that stand on it
-are named one by one in one place, so that they are kept there alone: the last
-step of the job hooks on every system in `.github/workflows/stock-take.yml`,
-where every line of a place carries its anchor, a line `` # reads: `FILE`
-"TEXT" `` over the call of hold of the case that reads it, and every line that
-reads a file of the project and is no place stands at the head of the step with
-its reason; a step of the job `stock-take` holds both, below. That last step
-reads each of them in the three forms on every pull request, on all four
-systems, and is red where one reads CRLF otherwise than LF; it counts the
-carriage returns of every input over the file's bytes with Python in binary
-mode, and it shows before the first place that its way of comparing a reading
-tells CRLF from LF, red where an input carries none or the comparison does not
-tell them apart. Measured on `windows-latest` on 18 November 2026, in the green
-run of that step: under Git Bash `grep -c` with a carriage return as its
-pattern counted 0 in a file whose bytes carry 4, and a reading taken up as the
-step takes up every reading kept its carriage return. Read off the log of run
-44259689177 of pull request #251, the roadmap entry "A guard turns down the
-PowerShell tool, every skill declares shell bash", of 18 November 2026: the
-line on the standards file and the four cargo configurations counted "5 2 2 3
-3" on windows-latest and "6 2 2 3 3" on macos-latest and in alpine; read at the
-code, the command that dropped the carriage return was the `grep -v` that
-wrote the history of the standards file, since grep there takes the carriage
-return off before it matches, as the count of `grep -c` shows, and writes its
-lines without it, after which `sed` gave one back to every line that ends in
-another character and none to the empty line; not measured under Windows. So
-the step writes that history with Python in binary mode. Measured on
+return off, which POSIX defines for `tr` and not for `sed`; what devloop itself
+writes into the project and reads again is read as it was written. The places
+of the four that still stand, the record off the main branch, the runner off
+the check table in both hooks and the two commands,
+`scripts/devloop-hook-tests` runs on all four systems over a project whose
+files are committed with LF and over the same project with CRLF, and it reads
+off `git ls-files --eol` that git holds them so before a case reads them; a
+place added later is held to the rule by reading. Measured on `windows-latest`
+on 18 November 2026: under Git Bash `grep -c` with a carriage return as its
+pattern counted 0 in a file whose bytes carry 4, and an output taken up with
+`$( )` kept its carriage return. So an input with CRLF is written by Python in
+binary mode, and no carriage return is counted with `grep`. Measured on
 `windows-latest`, the roadmap entry "The install programs keep a file's line
-ending and say pip is not read" of 25 November 2026, in the job hooks on every
-system with GNU Awk 5.4.1: under Git Bash this awk reads a file without the
-carriage return before each line feed and writes what it prints as it stands,
-and `head` and `tail` read the bytes as they stand; of a file at CRLF that put
-of `bin/devloop-install-note` had appended the heading to, the five lines awk
-had read out of the file and printed back ended on LF alone, and the two it
-printed with a carriage return of its own on CRLF. So put sets the file
-together from `head`, `printf` and `tail`, and awk prints two numbers and no
-byte of a line. A place added later is
-held to the rule by that step only where the step is given a case for it, and a
-step of the job `stock-take`, the check `main` requires, finds a place without
-one: every line under `hooks/`, `libexec/`, `skills/` and `shared/` that reads a
-blob of git, or reads with a command of the search, a redirection or an open()
-of Python a path of the project written on the line or held by a variable of
-the same file set from such a path, a blob or the project's root, is red unless
-it carries its anchor over the call of hold of a case or stands among the not
-places. Measured over the 77 commits of the first parent from `919c9de` to
-`b77e3bc`: red at the four places that came in without a case, and at no other
-line, the roadmap entry "A place without a case found by the merge gate, every
-read anchored" of 18 November 2026. It does not see a path of the project that
-reaches a program from another
-file, as an argument without a default or what a function returns, nor a
-reading that none of the words of the search names. Not places: the record of
-the refusals of auto mode, which Python writes and reads in text mode and the
-step of the self-tests and the hooks reads through `tr -d`; the stash message
-and the lists git forms itself, `git status --short` among them; the output of
-a tool a hook or a program starts; and a file under the home directory, the one
-under `CARGO_HOME` among them.
+ending and say pip is not read" of 25 November 2026, with GNU Awk 5.4.1: under
+Git Bash this awk reads a file without the carriage return before each line
+feed and writes what it prints as it stands, and `head` and `tail` read the
+bytes as they stand.
 
 **A hook reads its input through one program, and the command as the shell runs
 it.** Every hook under `hooks/` that reads its input reads it through
@@ -2015,14 +1947,13 @@ the one exception.** No commit sets an identity of its own — no `git -c` or
 `GIT_COMMITTER_` variable — so that the person's address stays out of the
 repository and no commit goes under a wrong name; in a project set up with
 devloop the guard on the identity of a commit holds it. devloop's own
-self-tests and the step "hooks on every system" of
-`.github/workflows/stock-take.yml` commit in throwaway repositories of their
-own with a fixed identity that is made up, and may; which one each uses, its
-code says, and none is a real address. A repository that the test removes
+self-tests and `scripts/devloop-hook-tests` commit in throwaway repositories of
+their own with a fixed identity that is made up, and may; which one each uses,
+its code says, and none is a real address. A repository that the test removes
 itself and that never reaches GitHub touches neither half of the rule, and the
-runners carry no identity, so that the fixed one is what lets the step commit
-there at all. Every commit an order makes itself, in a throwaway repository
-too, keeps the rule unchanged.
+runners carry no identity, so that the fixed one is what lets them commit there
+at all. Every commit an order makes itself, in a throwaway repository too,
+keeps the rule unchanged.
 
 **A hook cannot force wording.** `SessionStart` stdout arrives as context.
 There is an `initialUserMessage` field for seeding a turn, and an Anthropic bug
@@ -2833,10 +2764,9 @@ variable, and `TERM_PROGRAM` for `cli` alone, the graphical panel carrying
 windows-latest, image windows-2025-vs2026 in version 20261116.315.1, under the
 bash of Git for Windows, GNU bash 5.3.15, by a workflow of its own, the roadmap
 entry "The guard reads a folder of Windows and asks only the installer on
-PATH": `uname -s` answers MINGW64_NT-10.0-26100. So the stand-in for `uname`
-behind which `scripts/devloop-run-workflow` runs the step of the self-tests a
-second time answers `uname -s` with that text, the roadmap entry "The
-self-tests run again as Git Bash, and the job has thirty minutes".
+PATH": `uname -s` answers MINGW64_NT-10.0-26100. So the programs under
+`libexec/` and `scripts/devloop-hook-tests` take Windows off an answer that
+opens with `MINGW`.
 
 **GitHub runs a step without a shell as `bash -e {0}` on Linux and macOS, and a
 step under `shell: bash` with `-o pipefail` as well.** Read on 31 October 2026
@@ -2859,40 +2789,9 @@ enforce early exit from pipelines"; under `jobs.<job_id>.defaults.run`, "Use
 jobs.<job_id>.defaults.run to provide default shell and working-directory to
 all run steps in the job", and under `defaults.run`, "a default setting
 defined in a job will override a default setting that has the same name
-defined in a workflow". So `scripts/devloop-run-workflow` runs every `run:`
-block with the shell the file gives the step, the step's `shell:`, else the
-job's `defaults.run.shell`, else the workflow's, else none: the job
-`stock-take` runs as `bash -e {0}` and `hooks on every system` as `bash
---noprofile --norc -eo pipefail {0}`.
-
-**On macOS a process is shown the environment of no program of the system while
-System Integrity Protection is on, and under Linux `/proc/PID/environ` gives
-it.** Measured on 15 November 2026 on the person's Mac, macOS 26.6.2 with
-System Integrity Protection on, Python 3.14.7, and in `alpine:3.22` with Python
-3.12.16, the roadmap entry "A step counts by its own exit, what it left ends
-with its job": a process started through python3 after a fork, setsid and a
-second fork with a mark in its environment, and another process of the same
-user reading whether the mark stands in that environment. On macOS the mark
-was not found for a sleep of the system, by sysctl with KERN_PROCARGS2, which
-answered with the two arguments and no string behind them, by `ps e -p PID -o
-command` and by `ps -E -ww -o command= -p PID`; for a bash of the system the
-same; for a python3 that is no program of the system it was found by all
-three. In `alpine:3.22`, read off `/proc/PID/environ`, it was found for the
-sleep, the bash and the python3. Why macOS does not show it, read in
-`bsd/kern/kern_sysctl.c` of xnu at xnu-12377.121.6, lines 1480 to 1499: the
-kernel leaves the environment out of its answer unless the process read is the
-reader itself, is not restricted by its code signature, System Integrity
-Protection is off or the reader carries the entitlement
-com.apple.private.read-environment-variables, line 1346; restricted is the flag
-CS_RESTRICT, `bsd/kern/kern_cs.c` lines 1738 to 1742, and csops showed it set
-for the sleep and the bash and not set for the python3. GitHub's runner reads
-the environment of another process in `src/Runner.Common/ProcessExtensions.cs`
-at v2.338.2 off `/proc/PID/environ` where `/proc` is a directory, lines 296 to
-316, and otherwise off the output of `ps e -p PID -o command`, lines 319 to
-354. So `scripts/devloop-run-workflow` ties a process to its step by parent,
-session and process group and not by a mark in the step's environment, and
-nothing is built for a process that left the step's session and its parent on
-purpose.
+defined in a workflow". So the job `stock-take` runs as `bash -e {0}` and
+`hooks on every system` as `bash --noprofile --norc -eo pipefail {0}`, and
+`scripts/devloop-hook-tests`, a program of its own, sets both options itself.
 
 **On windows-latest the bash of Git for Windows finds no `pgrep` on `PATH`.**
 Read off the log of the job hooks on every system (windows-latest) of run
@@ -3088,9 +2987,9 @@ is not a check.** It is read once, explained away, and after that skipped — an
 the checks standing beside it are read a little less each time, because a list
 with a known-red line in it is a list you scan rather than run. Where a check
 comes back red in the ordinary case, move it to the moment its answer can go
-either way, or delete it. That is the same failure as a check keyed on wording
-further down this page, arriving from the other side: there the check goes quietly
-green and stops watching, here it goes loudly red and stops being read.
+either way, or delete it. That is the same failure as a check keyed on wording,
+arriving from the other side: there the check goes quietly green and stops
+watching, here it goes loudly red and stops being read.
 
 `installed_plugins.json` carries `gitCommitSha` for the installed version beside
 the version itself, so reading that field against `git rev-parse origin/main`
@@ -3146,30 +3045,27 @@ comes to report a checksum of nothing and look like it passed. Keep them to what
 POSIX gives you.
 
 **One program holds them, on every pull request and by itself.**
-`scripts/devloop-handover-checks` carries every check under this heading but
-one, the run of the workflow's steps, each under a name, and a paragraph below
-that speaks of a check gives that name in backticks. How a command runs, what
-is green, the lists under `docs/handover-checks/` for the checks whose lines
+`scripts/devloop-handover-checks` carries every check under this heading, each
+under a name, and a paragraph below that speaks of a check gives that name in
+backticks. How a command runs, what is green, the lists under
+`docs/handover-checks/` for the checks whose lines
 somebody has to judge, what a find carries and how the program ends, its head
 says. The job `stock-take` of `.github/workflows/stock-take.yml` runs the
-program as a step on every pull request, and after it the program's self-test,
-which walks every check green and red, so that no red case has to be made by
-hand. During a change it runs by itself as well,
-`scripts/devloop-handover-checks` from the root of the repository, in a few
-seconds, and after any edit to a skill it is run so. The paragraphs below keep
-what the program cannot say: why a check is held, and what a line it prints
-means; a check the program says everything of has none. A check that runs only
-where somebody starts it costs work at every handover, and a line gone from an
-output somebody reads says nothing.
+program as a step on every pull request. The program has no self-test: whoever
+writes a check or changes one sees it red once by hand. During a change it runs
+by itself as well, `scripts/devloop-handover-checks` from the root of the
+repository, in a few seconds, and after any edit to a skill it is run so. The
+paragraphs below keep what the program cannot say: why a check is held, and
+what a line it prints means; a check the program says everything of has none. A
+check that runs only where somebody starts it costs work at every handover, and
+a line gone from an output somebody reads says nothing.
 
 **The checks are counted by the program, and by no sentence here.**
 `scripts/devloop-handover-checks` gives on its first line the count of the
-checks it holds; the run of the workflow's steps is the one check beside them,
-and its command block the one block under this heading. A count written into a
-sentence drifts without a sound: one check was split into three blocks while
-the sentence that counted them stayed where it was, the change after it carried
-the error forward, and on 9 September 2026 the sentence read thirteen against
-fourteen checks.
+checks it holds. A count written into a sentence drifts without a sound: one
+check was split into three blocks while the sentence that counted them stayed
+where it was, the change after it carried the error forward, and on 9 September
+2026 the sentence read thirteen against fourteen checks.
 
 Invocability is set deliberately, not by omission: `invocability`. The list
 `docs/handover-checks/invocability.txt` carries for every skill what "## Who
@@ -3257,16 +3153,12 @@ The sentence naming the four forms a status takes is, in both table guards, the
 one in `shared/status-forms.md`: `status-forms`. A hook cannot insert text, so
 each carries a copy in its message.
 
-The steps of the workflow run here as GitHub runs them.
-`scripts/devloop-run-workflow` reads `.github/workflows/stock-take.yml` and
-runs every `run:` block of its two jobs with the shell the file gives the step,
-so that a step of the file runs on this machine before the pull request shows
-it, and a step added to the file runs without a change to the program. Which
-steps it leaves out, what it sets in the runner's place, the second run of the
-self-tests as under Git Bash and how it ends, its head says. It takes a few
-minutes, the self-tests among the steps:
+The hooks and the programs under `libexec/` are tested by a program of their
+own, which the job `hooks on every system` runs on the four systems and which
+runs on this machine before a push as well, in under a minute; what it runs,
+its head says:
 
-    scripts/devloop-run-workflow .github/workflows/stock-take.yml
+    scripts/devloop-hook-tests
 
 **A change to one skill is a question about all of them.** How that is done is
 not written here — it is the third rule under "A field is not an answer to a
@@ -3281,77 +3173,6 @@ The checks above find only what shows up as a difference between a skill and
 what it is meant to carry. Where the shared text itself carries a wrong
 reading, every skill agrees with it — see "A finding that would have passed
 unsupervised gets written down".
-
-No sentence tells a run to ask for permission to reach the next stage, or to
-put a question as an either-or: `offers`. It finds an offer by its wording,
-and every line it prints needs an eye on it: some are real offers that stay,
-and the point is that each one gets looked at rather than assumed. The lines
-looked at and left standing are those of `docs/handover-checks/offers.txt`; a
-line that file does not carry is red until somebody has looked at it. Run the
-program after **any** edit to a skill, not only before a handover — a rule
-added at one anchor and a sentence contradicting it further down the same file
-is how three of these got in. The shared files are read with the skills,
-because an offer inserted into seven skills is an offer in seven skills — the
-missing-command rule ends on one, and it comes out here once instead of seven
-times.
-
-Every place a run hands the user something to do says where a no leads:
-`handovers`. The check above finds offers by their wording and misses one
-written in other words: the rule that a build hands over an install command
-was three sentences long, said what happens once it has run, and said nothing
-about declining — and none of the phrasings `offers` looks for appears in it.
-This one looks for the other half, the sentence that describes the yes. Every
-line it prints needs an eye on it, and it is read for two things: whether the
-no is there too, and whether what it promises about carrying on is something
-this run can actually do. The lines read so are those of
-`docs/handover-checks/handovers.txt`.
-
-**A check keyed to wording loses what it watches every time the wording is
-improved.** A handover of an install command read "picks up as soon as they say
-it has run", and that sentence was the defect: success came off the user's word
-rather than off the result. Rewriting it to "picks up once the tool is where
-that command puts it" fixed the defect and dropped the site out of this check,
-which is the one site the check was written for, until `picks up once` was
-added to the phrasings. So the phrasings get added as they are coined, and a
-line disappearing from this output is read as a question rather than as
-progress: the program puts the question, a line of the list that the check
-prints no more being red on the pull request that took it.
-
-**Two forms come out of this check, and the boundary between them is what a
-reader has to see, or they will rewrite one into the other.** What releases the
-run is the signal of the handover's form — their word, and for a command typed
-with `!` under form A the first of two signs, the answered output of the
-command or their word, as "Where the person types a command devloop hands them"
-above has it — so a line resuming on it is not by itself the defect. **What
-their word may not be is the evidence that the act succeeded.** Where the act
-has an outcome the run can read, the signal releases it and the outcome
-decides; where what is being waited for is a decision of theirs, there is no
-outcome to read, the word is the thing itself, and resuming on it is the only
-possible form rather than a defect. The lines of
-`docs/handover-checks/handovers.txt` fall out like this, and the file holds
-them and with them their number:
-
-- **The outcome is read, one step later.** The merge handover, the one line
-  `shared/merge-handover.md` carries into `build-work` step 6, `setup-checks`
-  step 7 and `setup-project` step 8, and the diverged-base handover in
-  `build-work` step 1. The form's signal releases the run; whether the merge
-  landed is then a query like any other under "Never assert state — query it",
-  which the shared text says outright — `MERGED` with a time in it, read off
-  the platform, never off the output alone and never off their word — and
-  `setup-checks` says in the clause before its insert line, "do not go on to
-  the next step on top of an unmerged suite". **These stay exactly as they
-  are.** Of this kind too is the one line `shared/fetch-three-times.md` carries
-  into the four skills that fetch before a cut, a task's base, after a merge,
-  at the mark or before a rebase: the person clears what stood in the way, the
-  connection or the sign-in, and says so, and the fetch or the fast-forward is
-  run again on their word and its outcome decides.
-- **There is no outcome, and there cannot be.** `build-work`'s lifted guard
-  block: what is waited for is which of two ways they want it to go. A decision
-  leaves nothing on disk to look at. The word is the whole of it.
-
-So the question to ask of a line in this output is not which wording it uses. It
-is whether the act behind it leaves a result anywhere, and if it does, whether
-something reads that result before the run carries on.
 
 The unattended finish is not stated in the readiness query's vocabulary alone:
 `unattended-finish`. The place that states it names the loose issues too, and
@@ -3371,41 +3192,3 @@ quietly pass; it makes the extract empty and the check print, which is the
 failure worth having. What it cannot see is a section that names the label and
 states the finish wrongly anyway. It asserts the element is present, which is the
 strongest thing a static check can assert about prose.
-
-**The check below it, `second-statement`, is keyed on wording, and there is no
-drift-safe way to write
-it.** What it looks for is a second statement of step 2's decision, and a second
-statement can be written in any words at all — there is no identifier, no
-heading and no structure that distinguishes one from a paragraph that legitimately
-mentions the same situation. So it carries the same standing note as the handover
-check above: **the phrasings get added as they are coined, and a line disappearing
-from this output is read as a question rather than as progress.** Every line it
-prints needs an eye on it, and the question to ask of each is whether it is the
-decision being made a second time or a place that quotes or qualifies it; a
-line read so and found sound stands in
-`docs/handover-checks/second-statement.txt`.
-
-What it prints today that file holds; where it prints nothing, the phrasings
-stay, so that a second statement of the finish in those words still prints.
-
-No comment under `hooks/`, `libexec/`, `scripts/` and `.github/` carries a date but
-one that belongs to what the code does: `comment-dates`. A comment is read by
-whoever changes the code under it, and a date in it is the mark of history,
-which a comment does not carry, "The texts devloop loads carry no date and no
-history" above; of that rule the date is the part a program can find. The
-check has no command: the program reads the comments itself, and what it takes
-for a comment and for a date its head says. Every line it prints needs an eye
-on it, and the question to ask of each is whether the date says when something
-was decided, measured or changed, which goes out of the comment, or whether
-the code itself works with that date or names it as an example of a form it
-reads. A line read so and found to belong to what the code does stands in
-`docs/handover-checks/comment-dates.txt`, its reason above it. A line of the
-other kind the check prints, for a line on which a quote, a bracket or a
-heredoc opens that is closed nowhere below it, says that the reading of that
-file has lost its place: the file is mended, or, where the file is right and
-the program reads it wrong, the line goes into the list with that reason. What
-the check does not see is held by reading: history written without a date, the
-names of the cases of a self-test, every other string of a program in Python,
-a program in another language among them, and a comment behind code in the
-body of a heredoc, the awk program of `libexec/devloop-command-reader` among
-those; the head of the program names all of it.

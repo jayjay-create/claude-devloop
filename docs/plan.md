@@ -12,9 +12,7 @@ reached is its heading and the line "Done on", which opens at the margin with
 described; the branch that sets that line takes the rest of the section out,
 since otherwise the history grows back with every milestone reached. A
 reference below names a file and a section, never a line, since line numbers
-drift and section names do not. A line of an archive of the roadmap,
-`docs/roadmap-archive-<n>.md`, is the one exception: an archive never changes,
-so its line numbers do not drift.
+drift and section names do not.
 
 ## The aim
 
@@ -42,9 +40,8 @@ back mechanically. Beyond that line is the person's.
   them, record the choice and check every later change against the record;
   what a later task draws that the record does not cover it decides by the
   record where nobody is there, as milestone 7 says. It cannot decide whether
-  something looks right: "No check can answer 'does this look right'"
-  (`docs/roadmap.md`, the `settle-the-look` entry under "Where these would
-  attach").
+  something looks right: no check can answer that, it can only say whether the
+  recorded names are used.
 - **What lands on the machine.** A tool the project declares in its own
   manifest is the project's and lands inside the repository. A tool that lands
   outside it stands by name in the plan or in the proposal of the checks the
@@ -73,10 +70,10 @@ already uses under "Hand it over so it gets looked at".
    `hooks/` and `libexec/`, for the tools under `scripts/` and for `.github/`,
    for every skill as it is loaded and for all the texts under `skills/`,
    `shared/` and `output-styles/` together, each five percent above the size it
-   had when the limit was set. A check on GitHub is red above a limit, and
-   where one stands more than ten percent above its part; the person alone
-   raises one, is asked at the merge, and is told then what grew and why the
-   part cannot go.
+   had when the limit was set, and for `docs/roadmap.md`, at the very size it
+   has. A check on GitHub is red above a limit, and where one stands more than
+   ten percent above its part; the person alone raises one, is asked at the
+   merge, and is told then what grew and why the part cannot go.
 2. A find gets a block in `docs/defects.md` only where it has occurred or comes
    up on a way users ordinarily go, and where it does harm: work is lost;
    something wrong or unchecked is merged; the run stands still or leaves the
@@ -132,11 +129,18 @@ in this order.
    `shared/install-tool.md` says how, `README.md` says how to be asked before
    every install all the same, and why devloop guards none stands in
    `docs/roadmap.md` under "Decisions taken against".
-3. The program that reads commands is built anew, small, for what the remaining
-   guards ask of it, and with it go the hook on the output style, which reads a
-   format no page documents, and the forms of a handover per surface and system
-   that no ordinary way needs. The checks on devloop's own development that ask
-   a case or a list for every line are weighed with it by the first sentence.
+3. The hooks, the forms of a handover per surface and system, and the checks on
+   devloop's own development are held against the first sentence, in three
+   branches with one audit over all three before the last is pushed. The checks
+   are done, pull request #307. Next, the forms that no ordinary way needs go.
+   Last, the program that reads commands goes, the hooks left looking a pattern
+   up in the text of a call, and five hooks go with it: the one on the output
+   style, whose format no page documents; the one on merging, which holds what
+   auto mode and the protection of the main branch refuse; the two on the check
+   table, whose rows the hook at the end of a turn reads already; and the one on
+   the PowerShell tool, since a pattern is found whatever the shell. The three
+   runs of the fourth sentence are made once, after the last branch and not
+   after the second, since the last changes what most hooks read.
 4. Milestone 9, the short skills.
 
 After them the milestones below are cut anew, in the order the sixth sentence
@@ -158,9 +162,7 @@ and the tool that held it, is gone again by the first of the four steps above.
 
 Done on 19 September 2026, pull request #128. What it rewrote stands in
 `docs/skill-conventions.md`: its opening paragraph, "Works with nothing else
-installed" and "Who may invoke a skill". The claims it marked as without
-evidence stand there under "Writing long files" and in `docs/roadmap.md` under
-"Named, not built as skills".
+installed" and "Who may invoke a skill".
 
 ### 3. Informed permission to install (build)
 
@@ -282,18 +284,6 @@ versions of the systems, Windows as Windows 11 Pro, since the job hooks on
 every system covers the x64 side of the hooks and the programs on every pull
 request and a snapshot gives every run the same clean start, the Windows before
 Git for Windows for the run without Git Bash and after it for the run with.
-
-The case of the block on the numbers `scripts/devloop-run-workflow` kept from
-one listing to the next, a number given out again between two listings,
-cannot be forced and does not hold milestone 12 up: a number comes back only
-once the counter has run through the numbers there are, on macOS 99999, which
-`bsd/sys/proc_internal.h` of xnu-12377.121.6 defines as `PID_MAX`, and under
-Linux by default 32768, which `include/linux/threads.h` of Linux at v7.0.14
-defines as `PID_MAX_DEFAULT`, 0x8000, for a kernel not built with
-`CONFIG_BASE_SMALL` and 0x1000 for one that is, so that no run of the milestone
-meets the case between two listings 0.05 seconds apart; a forced run would take
-a small limit of numbers in a namespace of its own under Linux and is not built,
-and it cannot be made on macOS.
 
 The case of the block on the fifteen minutes of the job hooks on every system
 cannot be forced, since GitHub chooses the runner a job gets and
@@ -527,7 +517,7 @@ Why here: before 8, which adds to Stage 1 and reads its end from here.
 
 ### 7. The look, recorded and checked (build)
 
-`settle-the-look`, named and not built under "Named, not built as skills",
+`settle-the-look`, named and not built,
 with its two halves. **The file**: a sixth control document under
 `docs/agents/` — the colours and what each is for, the type sizes, the spacing
 steps, the corner radii, a primary button against a secondary one, how a field
@@ -586,8 +576,8 @@ class to grant. `start-work`'s promise — "code that is built, checked and
 merged" — moves with the aim, and so do the three lines that say what the set
 does today: the descriptions in `.claude-plugin/plugin.json` and
 `.claude-plugin/marketplace.json`, "From idea to merged, reviewed code", and
-`start-work`'s own description line, "from idea to merged", which the
-roadmap's table repeats. After the last task of a spec closes, the run
+`start-work`'s own description line, "from idea to merged". After the last
+task of a spec closes, the run
 starts the thing, reads the proof, and hands over the one action, the address
 and how to stop it. On a fresh repository the first screen has no page to live
 in, so it is `UI.md`'s second sub-shape, and the cost of bootstrapping a page
@@ -603,9 +593,9 @@ final text.
 ### 10. The six remaining mechanisms (measurement, then build)
 
 First the counter-check that the entry "Matt Pocock's skill set read in full
-against this one…" of `docs/roadmap-archive-1.md` says it owes before anything
+against this one…" of the old roadmap says it owes before anything
 of it is built: his repository pinned at a commit, each of the six read against
-the runs the roadmap records, to see what it would have changed and what it
+the runs the old roadmap records, to see what it would have changed and what it
 would have broken. The grilling mechanism is milestone 6's and is not counted
 here. Then only what survives, each with its bench run; the worktree mechanism
 first needs the experiment "One build task at a time" names — two build agents
@@ -663,8 +653,8 @@ person's own computer, and nobody but the person uses devloop until it is
 reached, so that no user waits for the cloud; and what the vendor's pages say a
 cloud session loads changed between November and December 2026, so that a build
 made early would be read again. The price is that more calls and more handovers
-stand by then. Numbered sixteen because the entries of `docs/roadmap.md` name
-another milestone fifteen, which the plan no longer carries.
+stand by then. Numbered sixteen because another milestone fifteen stood here
+once.
 
 ## Open
 
@@ -685,7 +675,7 @@ that answers it, or says that none does.
   (milestone 9).
 - Whether `Duration` in `checks.md` predicts the platform's time, and whether
   the failure signature after arming is stable; the entry "A run stopped four
-  times after arming auto-merge…" of `docs/roadmap-archive-1.md` names both
+  times after arming auto-merge…" of the old roadmap names both
   (milestone 13).
 - Whether an idea whose destination is unknown can be produced on demand
   (milestone 6).
