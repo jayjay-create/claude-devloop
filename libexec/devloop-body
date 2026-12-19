@@ -33,7 +33,9 @@
 # before a further hyphen as well, -home-max-project becoming ~-project. The
 # home is compared character for character and built into no pattern, so a
 # blank, a dot or a bracket in it is itself. Nothing else of the file changes:
-# its line endings stay, and so does a last line without one.
+# its line endings stay, and so does a last line without one. Under Git Bash
+# awk reads a line without the carriage return before its end, so every
+# carriage return goes through awk as the byte 1, which no text carries.
 #
 # Not replaced, and left to the rule in shared/project-language.md: the user
 # name where it stands without the path, the machine's name, a home reached
@@ -212,13 +214,15 @@ selftest() {
 
   put 'a /Users/max\r\nb /Users/max/x\r\n'
   run /Users/max;                            expect "line endings of Windows stay" 0 "" 'a ~\r\nb ~/x\r\n'
+  put 'a /Users/max.\r\n/Users/max'
+  run /Users/max;                            expect "the home before a line ending of Windows, a dot between them, and a last line without one" 0 "" 'a ~.\r\n~'
   put 'a /Users/max\n\n\n'
   run /Users/max;                            expect "empty lines at the end stay" 0 "" 'a ~\n\n\n'
   put 'a\n/Users/max'
   run /Users/max;                            expect "a last line without a line ending stays one" 0 "" 'a\n~'
 
   put 'a /home/max/x\n'; chmod a-w "$F"
-  if [ -w "$F" ]; then
+  if ( : >> "$F" ) 2>/dev/null; then
     echo "left out: a file that cannot be written and names the home, since this system lets it be written all the same"
   else
     run /home/max;                           expect "a file that names the home and cannot be written: exit 1, the file as it was" 1 "devloop-body: $F names the home directory and cannot be written" 'a /home/max/x\n'
@@ -226,7 +230,7 @@ selftest() {
   put 'a ~/x\n'; chmod a-w "$F"
   run /home/max;                             expect "a file that cannot be written and names no home: exit 0" 0 "" 'a ~/x\n'
   put 'a /home/max/x\n'; chmod a-r "$F"
-  if [ -r "$F" ]; then
+  if ( : < "$F" ) 2>/dev/null; then
     echo "left out: a file that cannot be read, since this system lets it be read all the same"
   else
     run /home/max;                           expect "a file that cannot be read: exit 1" 1 "devloop-body: $F cannot be read" ''
@@ -258,7 +262,9 @@ main() {
   real=$(home_path "$real")
   [ "$real" != "$home" ] || real=
   case $old in *"$NL") end=1 ;; *) end=0 ;; esac
-  new=$(swap "$home" "$(folder_name "$home")" "$real" "$(folder_name "$real")" "$end" < "$file" && printf x) || new=
+  new=$(tr '\r' '\001' < "$file" | swap "$home" "$(folder_name "$home")" "$real" "$(folder_name "$real")" "$end" && printf x) || new=
+  [ -n "$new" ] || { echo "devloop-body: $file cannot be read" >&2; exit 1; }
+  new=$(printf '%s' "${new%x}" | tr '\001' '\r' && printf x) || new=
   [ -n "$new" ] || { echo "devloop-body: $file cannot be read" >&2; exit 1; }
   new=${new%x}
   [ "$new" != "$old" ] || exit 0
