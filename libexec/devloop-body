@@ -21,20 +21,23 @@
 #   as Claude Code names the folder of a project after its path, every
 #   character but a letter of ASCII and a digit a hyphen: -home-max, with a
 #   drive D--home-max and -d-home-max.
-# Only whole folder names, and only where a path begins. Before the home
-# stands no letter, digit, dot, underscore or hyphen: under a home /root,
-# /mnt/root/x and non-root-user stay. After it the name does not go on:
+# Only whole folder names: after the home the name does not go on, so
 # /home/maximilian, /home/max-old and /home/max.old stay, and a dot that no
 # letter, digit, underscore or hyphen follows ends the name, as at the end of
-# a sentence. The form with hyphens is replaced before a further hyphen as
-# well, -home-max-project becoming ~-project. The home is compared character
-# for character and built into no pattern, so a blank, a dot or a bracket in
-# it is itself. Nothing else of the file changes: its line endings stay, and
-# so does a last line without one.
+# a sentence. A home of two folders or more is replaced wherever it stands,
+# in -I/home/max/include, \n/home/max and /mnt/home/max/x as well, since it
+# carries the user name there too. A home of one folder names nobody and
+# stands in other paths, /root in a container: it is replaced only where a
+# path begins, with no letter, digit, dot, underscore or hyphen before it, so
+# that /mnt/root/x and non-root-user stay. The form with hyphens is replaced
+# before a further hyphen as well, -home-max-project becoming ~-project. The
+# home is compared character for character and built into no pattern, so a
+# blank, a dot or a bracket in it is itself. Nothing else of the file changes:
+# its line endings stay, and so does a last line without one.
 #
 # Not replaced, and left to the rule in shared/project-language.md: the user
 # name where it stands without the path, the machine's name, a home reached
-# under another mount point, a home written in other upper and lower case
+# by another path than those two, a home written in other upper and lower case
 # than HOME has it, and the short name Windows gives a long folder name. And
 # "~/x" inside quotes is no path a shell opens: a command meant to be run is
 # written by the run, with ~ before the quotes.
@@ -79,9 +82,10 @@ folder_name() {
 
 swap() {
   BODY_HOME=$1 BODY_HOME_NAME=$2 BODY_REAL=$3 BODY_REAL_NAME=$4 BODY_END=$5 LC_ALL=C awk '
-    function add(t, k) { if (t != "") { n++; form[n] = t; hyphens[n] = k } }
+    function add(t, k) { if (t != "") { n++; form[n] = t; hyphens[n] = k; inside[n] = deep } }
     # every form of the home h, whose name as the folder of a project is s
     function forms(h, s,    U, L, r, c, m, k, w, v) {
+      deep = (split(h, c, "/") > 2)
       if (h !~ /^\/[A-Za-z]\/./) { add(h, 0); add(s, 1); return }
       U = toupper(substr(h, 2, 1)); L = tolower(U); r = substr(h, 4)
       m = split(r, c, "/"); w = c[1]; v = c[1]
@@ -95,13 +99,13 @@ swap() {
     }
     # whether a folder name goes on with the character c
     function name(c) { return c ~ /[A-Za-z0-9_-]/ }
-    # the line s with the form t as ~ wherever t stands as whole folder names at the beginning of a path
-    function tilde(s, t, k,    out, i, len, p, a, b, whole) {
+    # the line s with the form t as ~ wherever t stands as whole folder names, and with d 0 only where a path begins
+    function tilde(s, t, k, d,    out, i, len, p, a, b, whole) {
       out = ""; len = length(t)
       while ((i = index(s, t)) > 0) {
         p = (i > 1) ? substr(s, i - 1, 1) : substr(out, length(out), 1)
         a = substr(s, i + len, 1); b = substr(s, i + len + 1, 1)
-        whole = !(name(p) || p == ".")
+        whole = d || !(name(p) || p == ".")
         if (k) whole = whole && (a == "-" || !name(a))
         else whole = whole && !(name(a) || (a == "." && name(b)))
         if (whole) { out = out substr(s, 1, i - 1) "~"; s = substr(s, i + len) }
@@ -115,7 +119,7 @@ swap() {
     }
     {
       line = $0
-      for (k = 1; k <= n; k++) line = tilde(line, form[k], hyphens[k])
+      for (k = 1; k <= n; k++) line = tilde(line, form[k], hyphens[k], inside[k])
       printf "%s%s", (NR > 1 ? "\n" : ""), line
     }
     END { if (NR && ENVIRON["BODY_END"] == "1") printf "\n" }
@@ -160,6 +164,8 @@ selftest() {
   run /Users/max;                            expect "the home alone, at the end of a line, in quotes, before a colon and in a code block" 0 "" '~\nit lies in ~\n"~" and '"'"'~'"'"' and `~`\n~: no such file\n```\ncd ~/proj && ls ~\n```\n'
   put '/Users/maximilian/x /Users/max-old /Users/max_old /Users/max.old /Users/max2 /Users/max/x (/Users/max) /Users/max, /Users/max. \342\200\236/Users/max\342\200\234'
   run /Users/max;                            expect "only whole folder names: a name that goes on stays, a dot at the end of a sentence and a quotation mark end it" 0 "" '/Users/maximilian/x /Users/max-old /Users/max_old /Users/max.old /Users/max2 ~/x (~) ~, ~. \342\200\236~\342\200\234'
+  put 'gcc -I/Users/max/include -L/Users/max vscode://file/Users/max/a.c "set -e\\n/Users/max/bin/x" /System/Volumes/Data/Users/max/x -I/Users/maximilian/x'
+  run /Users/max;                            expect "a home of two folders inside a longer word or path" 0 "" 'gcc -I~/include -L~ vscode://file~/a.c "set -e\\n~/bin/x" /System/Volumes/Data~/x -I/Users/maximilian/x'
   put '/rootfs /root/x /root /mnt/root/x https://host/root/repo --root-dir non-root-user file:///root/a PATH=/bin:/root/bin'
   run /root;                                 expect "a home /root: /rootfs stays, and so does root inside another path or name" 0 "" '/rootfs ~/x ~ /mnt/root/x https://host/root/repo --root-dir non-root-user file://~/a PATH=/bin:~/bin'
 
@@ -173,7 +179,7 @@ selftest() {
   run '/home/m[a]x.*+&|$1';                  expect "a home with the characters of a pattern" 0 "" '~/x and /home/max/x'
 
   put 'Output is being written to: /tmp/claude-1000/-home-max-proj/3f2a/tasks/b1.output\n/home/max/.claude/projects/-home-max-proj/a.jsonl and -home-max and -home-maximilian-proj and x-home-max-proj\n'
-  run /home/max;                             expect "the folder Claude Code names after a project's path, in an output file's path" 0 "" 'Output is being written to: /tmp/claude-1000/~-proj/3f2a/tasks/b1.output\n~/.claude/projects/~-proj/a.jsonl and ~ and -home-maximilian-proj and x-home-max-proj\n'
+  run /home/max;                             expect "the folder Claude Code names after a project's path, in an output file's path" 0 "" 'Output is being written to: /tmp/claude-1000/~-proj/3f2a/tasks/b1.output\n~/.claude/projects/~-proj/a.jsonl and ~ and -home-maximilian-proj and x~-proj\n'
   put '/tmp/claude-1000/-home-max-m-proj/out /home/j\303\266rg/x'
   run /home/max.m;                           expect "the folder's name of a home with a dot" 0 "" '/tmp/claude-1000/~-proj/out /home/j\303\266rg/x'
   put '/home/j\303\266rg/x -home-j-rg-proj -home-j--rg-proj'
@@ -184,6 +190,8 @@ selftest() {
   put 'C:\\Users\\max\\proj and /c/Users/max/proj'
   run 'C:\Users\max';                        expect "HOME as Windows writes it" 0 "" '~\\proj and ~/proj'
   run 'C:/Users/max/';                       expect "HOME with a drive, slashes and one at its end, over a file that names it no more" 0 "" '~\\proj and ~/proj'
+  put 'gcc -IC:/Users/max/include -IC:\\Users\\max\\include'
+  run /c/Users/max;                          expect "a home on a drive inside a longer word" 0 "" 'gcc -I~/include -I~\\include'
   put 'D--home-max-proj d--home-max -d-home-max-proj D--home-maximilian'
   run /d/home/max;                           expect "the folder's name of a home on a drive" 0 "" '~-proj ~ ~-proj D--home-maximilian'
 

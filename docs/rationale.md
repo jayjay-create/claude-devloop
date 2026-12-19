@@ -1766,7 +1766,11 @@ The rules of this file carry their own reasons.
   Neither `gh` nor Claude Code takes the home directory out of a text, and a
   rule alone is a text a run can miss in the one place where a call or a message
   stands word for word; whoever has a public project is harmed, and the harm is
-  not surely taken back. With `&&` nothing is sent where the program fails. It
+  not surely taken back. With `&&` nothing is sent where the program fails. A
+  home of two folders or more is found inside a longer word or path as well,
+  `-I` directly before it in a compiler's call for one, since the user name
+  stands there too; a home of one folder, `/root` in a container, only where a
+  path begins, since it names nobody and stands in other paths. The program
   finds the path, in every form Claude Code gives it, and nothing else, so the
   user name alone and the machine's name stay with the rule in
   `shared/project-language.md`; and it replaces without rebuilding a text, so
@@ -2092,8 +2096,8 @@ The rules of this file carry their own reasons.
 - **The comment that closes the issue names no path.** It is the one text
   `start-work` writes on GitHub, `start-work` loads neither the rule on the
   language nor the rule on a body, and `gh issue close` takes the comment on the
-  command line, where no program reads it; a tool that stands now stands under
-  the home directory more often than not. The case is read off the text. Pull
+  command line, where no program reads it; a tool that stands now can stand
+  under the home directory. The case is read off the text. Pull
   request #306.
 
 ## `shared/install-tool.md`
@@ -2104,7 +2108,7 @@ The rules of this file carry their own reasons.
   itself, and an install is undone with one command. Pull request #304.
 - **The folder a tool landed in is written into `environment.md` with the home
   directory as `~`.** The file is committed and passes through no program, the
-  folder of an install lies under the home directory more often than not, and
+  folder of an install can lie under the home directory, and
   the build subagent reads this rule by itself and the rule in
   `shared/project-language.md` nowhere. The case is read off the text. Pull
   request #306.
