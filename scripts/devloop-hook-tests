@@ -209,7 +209,7 @@ texted() {
   done
 }
 texted
-# what takes a file of a project apart, over two throwaway projects of the same content: the files under docs/agents/ committed with LF in lf and with CRLF in crlf, core.autocrlf false in both, each on main with a local origin whose HEAD is main. The name of each project's directory carries a blank and brackets, which a pattern of the shell reads as its own. Both must answer alike, so a place that leaves a carriage return at a line's end is red in crlf alone. Under Windows the directory in the form of Git Bash, /d/a/..., handed to python unconverted, so that a hook reads its project at the path the three other systems give it
+# what takes a file of a project apart, over two throwaway projects of the same content: the files under docs/agents/ committed with LF in lf and with CRLF in crlf, core.autocrlf false in both, each on main with a local origin whose HEAD is main. The name of each project's directory carries a blank and brackets, which a pattern of the shell reads as its own, except under Windows: Git Bash hands git a path with a bracket as it stands, /d/a/... and not D:/a/..., and git does not find it. Both must answer alike, so a place that leaves a carriage return at a line's end is red in crlf alone. Under Windows the directory in the form of Git Bash, /d/a/..., handed to python unconverted, so that a hook reads its project at the path the three other systems give it
 N=$T; ! command -v cygpath >/dev/null 2>&1 || N=$(cygpath -u "$T")
 NL=$'\n'
 E=$(printf '%s\n' '## Unattended mode' '' 'unattended-mode: yes' 'unattended-answered: 2026-11-15' '' '## Language' '' 'language: German' 'language-recorded: 2026-11-14')
@@ -259,7 +259,7 @@ held() {
   if [ -z "$r" ]; then echo "ok   $what"; else echo "RED  $what:$r"; printf '%s\n' "$OUT" | sed 's/^/    /'; red=1; fi
 }
 for w in lf crlf; do
-  Q="$N/$w [x]"
+  Q="$N/$w [x]"; [ "$RUNNER_OS" != Windows ] || Q="$N/$w"
   mkdir -p "$Q/docs/agents" "$Q/src"
   git init -q --bare "$Q.git"; git -C "$Q.git" symbolic-ref HEAD refs/heads/main
   git -C "$Q" init -q; git -C "$Q" checkout -q -b main 2>/dev/null || true
