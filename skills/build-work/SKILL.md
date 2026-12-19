@@ -61,8 +61,9 @@ tests, its review or its merge.** It is asked with the user there and with
 nobody there, in the main run and in every subagent of the build and of the
 review. No refusal is this run's to overturn: with nobody there the call is
 tried no second time and its result reached no other way, whatever the
-answer. Doing what a guard's message asks is neither and comes first; the
-question is asked of what is missing after it.
+answer, and with the user there only their word lifts it. Doing what a
+guard's message asks is neither and comes first; the question is asked of
+what is missing after it.
 
 - **Nothing is missing: the work goes on.** With nobody there the call as it
   was made, the message and what the call was for stand in the pull request
@@ -83,8 +84,9 @@ question is asked of what is missing after it.
   `needs-human`, and record it as a blocker of the task. Then put the task
   down and go back to step 2: the readiness query passes over a blocked
   task by itself. This holds while a task is in hand, from step 3 to the
-  proof of its merge in step 6. Where raising that issue is itself refused,
-  the run stops with the reason named: without the issue step 2 hands the
+  proof of its merge in step 6. Where raising that issue or recording it as
+  the blocker is itself refused, the run stops with the reason named and
+  the mark goes, by the text below: without the blocker step 2 hands the
   same task out again. The last message names the issue among what is
   theirs to decide or do.
 
@@ -170,7 +172,7 @@ one rule and not as eight:
 
 **A question about the work itself that comes up inside a task and passes the
 test** — a choice the task rests on that the spec did not make — is the eighth
-case and gets the same answer as the second and third, not the planning stage's
+case and gets the same answer as the third, not the planning stage's
 order of taking the less committing option. A task is cut from a spec, and a
 task that turns out to need a decision the spec did not take is a task that is
 not buildable as cut. The issue carries the question and the options as far as
@@ -1367,7 +1369,9 @@ ends the run; at the second `BEHIND`, the wait that runs out, the value the
 enumeration cannot place and the read that came back with no value, the
 stops of step 6; at a refusal above, where the run came through planning and
 wrote a mark that a refusal here ends; at a stop on a refusal with no task
-in hand, under "A guard's block, with nobody there"; at a stop on a check
+in hand, and at the stop where raising the issue for a task or recording
+its blocker is itself refused, both under "A guard's block, with nobody
+there"; at a stop on a check
 chain that did not finish inside its call in step 1, where no task is in
 hand — in step 3 the task ends instead; at a fetch that fails on its third
 attempt or a fast-forward that fails on what only they can clear, in step 1

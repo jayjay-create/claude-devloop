@@ -1136,9 +1136,11 @@ The rules of this file carry their own reasons.
   the build, the main run or the build subagent raises an issue carrying this
   tool call and this refusal, labels it raised-here and needs-human, records it
   as a blocker of the task, puts the task down and takes the next one, as "A
-  guard's block, with nobody there" in build-work says, also for a refusal with
-  no task in hand; before the build, the main run goes on as plan-work says for
-  a question nobody is there to answer."
+  guard's block, with nobody there" in build-work says; before the build, the
+  main run goes on as plan-work says for a question nobody is there to answer.
+  In the build with no task in hand, ask instead whether anything the run does
+  afterwards builds on what was refused: if so, stop with the reason named; if
+  not, go on and name this tool call and this refusal in the last message."
 - **No refusal is the run's to overturn: with nobody there the call is tried no
   second time and its result reached no other way, and with the user there only
   their word lifts it. Doing what a guard's message asks is neither and comes
@@ -1157,11 +1159,12 @@ The rules of this file carry their own reasons.
   something failed or is blocked and that changes what they get. Entry "Where
   each text devloop owes the person stays, goes into a pull request, an issue or
   a file, or drops…".
-- **Where raising the issue is itself refused, the run stops with the reason
-  named.** Without the issue the task carries no blocker, and the readiness
-  query of step 2 hands the same task out again. The case is read off the text,
-  which had the task put down with the block in the last message alone. Pull
-  request #305.
+- **Where raising the issue or recording it as the blocker is itself refused,
+  the run stops with the reason named and the mark goes.** Without the issue,
+  or with one that blocks nothing, the task carries no blocker, and the
+  readiness query of step 2 hands the same task out again. The case is read off
+  the text, which had the task put down with the block in the last message
+  alone. Pull request #305.
 - **A subagent of the build goes on where nothing is missing and names the
   refusal in its report; where something is missing it stops with the task,
   raises the issue itself with nobody there, and with the user there raises
@@ -2197,6 +2200,12 @@ The rules of this file carry their own reasons.
   came onto their machine without a question is named where they read the
   result. Approved wording: „Dafür habe ich `yq` mit `brew install yq`
   installiert.“, pull request #304.
+- **The second group names a call refused in the build with no task in hand
+  that the run went on past, with its message.** What such a call leaves undone
+  only they can clear, a merged branch that stays for one, and it has no issue,
+  no pull request and no file to stand in. The case is read off the text, which
+  sent it to the last message under "A guard's block, with nobody there" in
+  `skills/build-work/SKILL.md` and gave it no group here. Pull request #305.
 
 ## `shared/mark.md`
 

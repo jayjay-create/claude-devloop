@@ -24,7 +24,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # another way, has it ask first whether anything is missing without the call,
 # and says what follows on either answer, in the build and before it, for the
 # main run and for a subagent of the review or of the planning, which raises
-# no issue.
+# no issue, and what the question is in the build with no task in hand.
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 cd "$PROJECT_DIR" 2>/dev/null || exit 0
@@ -37,6 +37,6 @@ if [ -n "$SID" ] && [ -n "$THIRD" ] && [ "$THIRD" != "$SID" ]; then
   exit 0
 fi
 cat <<'MSG'
-{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"deny","message":"Refused by devloop: this is a run with nobody there (.claude/unattended.local stands), so no one can answer this permission prompt. Do not try what was refused again or reach the same result another way. First ask whether anything is missing without it: from the change, its tests, its review or its merge, or before the build from the plan. If nothing is, go on and name this tool call and this refusal: a subagent in its report, the main run in the pull request of the task, before the build on the planning issue. If something is, a subagent of the review or of the planning says so in its report and raises no issue; in the build, the main run or the build subagent raises an issue carrying this tool call and this refusal, labels it raised-here and needs-human, records it as a blocker of the task, puts the task down and takes the next one, as \"A guard's block, with nobody there\" in build-work says, also for a refusal with no task in hand; before the build, the main run goes on as plan-work says for a question nobody is there to answer."}}}
+{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"deny","message":"Refused by devloop: this is a run with nobody there (.claude/unattended.local stands), so no one can answer this permission prompt. Do not try what was refused again or reach the same result another way. First ask whether anything is missing without it: from the change, its tests, its review or its merge, or before the build from the plan. If nothing is, go on and name this tool call and this refusal: a subagent in its report, the main run in the pull request of the task, before the build on the planning issue. If something is, a subagent of the review or of the planning says so in its report and raises no issue; in the build, the main run or the build subagent raises an issue carrying this tool call and this refusal, labels it raised-here and needs-human, records it as a blocker of the task, puts the task down and takes the next one, as \"A guard's block, with nobody there\" in build-work says; before the build, the main run goes on as plan-work says for a question nobody is there to answer. In the build with no task in hand, ask instead whether anything the run does afterwards builds on what was refused: if so, stop with the reason named; if not, go on and name this tool call and this refusal in the last message."}}}
 MSG
 exit 0

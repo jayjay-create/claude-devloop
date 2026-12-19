@@ -122,7 +122,7 @@ go through goes as the rule on installs in `build-work` step 3 and
 4 says. A check chain or a check target that does not finish inside its call goes
 as the block above says: the task's end where a task is in hand, the run's stop
 in `build-work` step 1. Every other command that does not answer stops the run
-there, rather than carrying on past a step that did not run.
+there, rather than carrying on past a step that did not answer.
 
 **The same holds for every tool call, every skill this run calls and every
 background agent.** A tool that failed, a skill that is not installed, an agent
