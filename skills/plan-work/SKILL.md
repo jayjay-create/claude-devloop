@@ -215,20 +215,21 @@ asks the question with somebody there.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
 
-**A refusal before the build goes through the same order**: a guard's block,
-the no of the classifier of auto mode, the no of the hook on permission
-prompts, which answers every prompt of this session while the mark stands,
-`hooks/permission-request-unattended.sh`, or the refusal of a safety check
-built into Claude Code; and a refusal a subagent of this skill names in its
+**A refusal before the build goes through the same order, where the plan
+rests on what the refused call would have settled**, and a refusal a
+subagent of this skill names in its
 report, a drafting or a checking agent of Stage 3 say, as one of the run's
-own. None of them is tried again or reached another way. The thing the
-refused command would have settled is the question, and the step the order
-stops at records the refusal where it records the question — the command as
-it ran and the message that came back, in the spec beside the decision, on
+own. None is tried again or reached another way. The thing the
+refused call would have settled is the question, and the step the order
+stops at records the refusal where it records the question — the call as
+it was made and the message that came back, in the spec beside the decision, on
 the issue that carries the cut part, or in the spec as undecided; where the
-whole of the work hangs on it, the stop above, with the refusal named. In the
-build the same refusal becomes an issue against the task, "A guard's block,
-with nobody there" in `build-work`; here there is no task yet to put down.
+whole of the work hangs on it, the stop above, with the refusal named. Where
+the plan rests on nothing the call would have settled, no step applies: the
+planning goes on, and a comment on the planning issue names the call and
+the message. In the build the question is what the task lacks without the
+call, "A guard's block, with nobody there" in `build-work`; here there is no
+task yet.
 
 **Two places in Stage 3 are questions of this kind, and are answered here so the
 stage does not have to.** A decision record whose ground no longer holds: alone,
@@ -553,11 +554,10 @@ what stays hidden behind it, how it handles its dependencies, and its trade-offs
 
 **Every agent this stage starts is handed two things more, since it reads this
 file nowhere**: where the mark stands that says which mode this run is in —
-not this conversation — and what a refusal is and what follows one. A guard's
-block, the no of the classifier of auto mode, the no of the hook on permission
-prompts or the refusal of a safety check built into Claude Code is reached no
+not this conversation — and what a refusal is and what follows one, by "When
+a command does not answer" above. It is reached no
 other way, is tried no second time where the mark says the run is alone, and
-is named in the agent's report with the check, the command as it ran, the
+is named in the agent's report with the call as it was made, the
 message that came back and whether a second attempt went through. That holds
 for each drafting and each checking agent and for each rerun; the build subagent
 is handed the same for the same reason.
@@ -578,8 +578,8 @@ return either, state that the draft is unchecked** — with the user there
 among the verdicts before the design question, alone in the comment of this
 stage — and never present a draft as having passed a check that
 did not run. A rerun that returned is not said. A refusal a checking agent
-names in its report is said beside the verdict on its draft — which check
-refused, the command as it ran and the message that came back — with the
+names in its report is said beside the verdict on its draft — the call as
+it was made and the message that came back — with the
 user there among the verdicts before the design question, alone in the
 comment of this stage and by the order for a refusal before the build under
 "With nobody there"; what it kept from running is a check that did not run.

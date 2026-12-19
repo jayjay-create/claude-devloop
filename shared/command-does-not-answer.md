@@ -8,17 +8,14 @@ fast-forwarded" in the skills that fetch, which says why; where it answers,
 the run carries on with
 that answer and says nothing of the first attempt. Where a command that
 did not answer is said — the blocks below say where — it is named as it was
-run, with the message that came back in its place. A first attempt that a
-permission or safety check refused is said, though the second went through:
-Claude Code's permission check, the classifier of auto mode, a safety check
-built into Claude Code. One line names the check, the command, and that the
-second attempt went through, in the next message with which the turn ends
-with text; with nobody there it stands in the pull request of the work it
-happened at, and where there is none, in that work's issue, and not in the
-last message — there only where a second attempt is made at all, since the
-refusals named under "With nobody there to tell" below go as the skill's
-own section for that case says. A check the person controls is not got
-around in silence.
+run, with the message that came back in its place. A first attempt that was
+refused — a block below says what a refusal is — is said where the second
+went through, in one line with the call and the message, in the next message
+with which the turn ends with text; with nobody there a refused call gets no
+second attempt. A check the person controls is not got around in silence. A
+re-read a skill prescribes is no second attempt: waiting ten seconds for a
+value that moves is an instruction being followed, not a command being
+retried.
 
 **Nothing is concluded from an answer that did not come.** Where the output
 would have decided something — the state of a pull request, whether a gate
@@ -68,10 +65,22 @@ what it says — a 404 whose body reads "Branch not protected", a check that com
 back red, a push that was rejected. None of those is a command that did not
 answer.
 
-**A guard's refusal is one of these, and its message says what to do**; doing
-that is the report. A re-read a skill prescribes is not a second attempt either:
-waiting ten seconds for a value that moves is an instruction being followed, not
-a command being retried.
+**A refusal is a tool call that did not run because a hook or Claude Code
+turned it down before it ran**, whichever did: a guard of devloop, the hook
+on permission prompts, the classifier of auto mode, a safety check or a deny
+rule of Claude Code. What GitHub or the program called answers is none, the
+`refused:` line of the program that arms included, and neither is the
+person's own no at a prompt, which is their answer. The message is given
+word for word, and a cause is named only where the message names one.
+
+**A call is turned down whole, though one part of it is the reason.** The
+rest may run once, in one new call without that part, and only where it
+means the same without it: a test run that rests on what the part did does
+not. Left out is the part the message names, or, where it names none, the
+part the run holds to be the reason, and it is named wherever the refusal
+is. Where the new call is refused too, every part counts as refused and
+nothing is split further. The part left out runs in no other form, and what
+follows a refusal is asked of everything that did not run.
 
 **A guard is answered, not got around.** Its block is a message, not a hurdle,
 and the way through is the one the message names. Say what was blocked — the
@@ -90,12 +99,9 @@ channel moves, the words do not, and that is decided there, once, and not at
 the block. Where the block looks wrong, that reading is said and not acted
 on: a refusal held to be a false positive is still a refusal, reported with
 the command and the message as a finding on the guard, and overriding one is
-not the run's call. Where nobody is there to hear it, the run does not carry
-on past it either: the block goes into the issue the section on a guard's
-block names, and where filing that issue is itself the blocked act, the task
-is put down with the block in the run's final report. A block stepped around
-leaves a run looking clean over an act nobody agreed to, which is the whole
-reason this is written down.
+not the run's call. Where nobody is there to hear it, the run still does what
+the message asks where it can do that alone, and what is left goes as the
+skill's own section for a refusal with nobody there says.
 
 **The refusal of the guard on the PowerShell tool is no block.** The Bash
 tool is the channel for every shell command, decided once, as the editing
@@ -108,11 +114,8 @@ nobody there, and it is neither a second attempt nor a way around a guard.
 **With nobody there to tell, the report is still written.** An unattended run
 has no one to explain a refusal or a silence to, so the command and the
 message go into its own report. Four cases part there.
-A refusal — a guard's block, the no of the classifier of auto mode, the no of
-the hook on permission prompts, which answers every prompt while the mark
-stands, and the refusal of a safety check built into Claude Code — goes as the
-skill's own section for the case with nobody there says: in a build with a task
-in hand, an issue and the next task; before the build, through the planning
+A refusal goes as the skill's own section for that case says: in a build by
+whether anything is missing without the call; before the build, through the planning
 stage's order for a question nobody is there to answer. An install that does not
 go through goes as the rule on installs in `build-work` step 3 and
 `setup-checks` step
@@ -127,6 +130,6 @@ that did not come back: say so, name what failed and the message that came
 back, and do not carry on as if it had returned, nor substitute something else
 without saying that the first one did not answer.
 A refusal a subagent names in its report is one of the run's own: the main run
-says it and records it as the blocks above say of a refusal of its own, with the
-person there and with nobody there, and where the skill's own section has the
-subagent raise the issue, as a build does, it raises no second one.
+decides on it and records it as it does a refusal of its own, with the
+person there and with nobody there, and where the subagent has raised the
+issue, as a build's does with nobody there, it raises no second one.

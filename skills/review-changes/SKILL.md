@@ -137,7 +137,13 @@ diff is no answer to a question it was not asked.
 
 ## Run them
 
-One subagent per lens, in parallel, each given only its own lens and the diff.
+One subagent per lens, in parallel, each given only its own lens, the diff
+and the rule on a refusal, since it reads this file nowhere: what one is and
+what may still run of a call turned down whole, by "When a command does not
+answer" above; that it tries a refused call no second time, reaches its
+result no other way and raises no issue, with the person there or not; and
+that its report gives the whole call word for word, the message and whether
+it read its lens to the end without it.
 A reviewer that sees the other lenses starts prioritising across them.
 
 **Start one reviewer for every lens that applies, and say neither number.**
@@ -147,6 +153,13 @@ start or did not return is the failure, and the paragraph below says it.
 If a reviewer fails to return, rerun it; where the rerun does not return
 either, state which lens did not run. Never present a comparison that is
 quietly one lens short. A rerun that returned is not said.
+
+**A lens not read to the end over a refusal is not a reviewer that failed to
+return.** It is not rerun: its section of the report says that it was not
+read to the end, with the call and the message, and a refusal a reviewer
+read past stands under its lens the same way. What follows is decided where
+this skill was called from, by "A guard's block, with nobody there" in
+`build-work`.
 
 ## The report, said to nobody
 

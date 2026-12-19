@@ -138,12 +138,12 @@ what the command asks as the reason where it asks — a password —, in doubt
 what it may ask; the command typed there, without a `!`;
 `/devloop:start-work` typed here in Claude Code; then the same close, the
 issue closed, the check set up, the task gone on with, the command in the
-issue as well. A refusal of anything else here — a guard's block on a
-command that is no install, the classifier's no, the refusal of
-a safety check built into Claude Code, the no of the hook on permission
-prompts while the mark stands — ends the task as "A guard's block, with
+issue as well. A refusal of anything else here goes as "A guard's block, with
 nobody there" in `build-work` says, since this skill is reached with nobody
-there on a task's branch alone. A row in no allowed form whose text does
+there on a task's branch alone: it ends the task where something is missing
+without the call, the red proof of a class counting as such, and where
+nothing is the work goes on and the pull request names it. A row in no
+allowed form whose text does
 not say whose decision it was: it becomes `skipped (user)`, named in the
 pull request. And a row that reads `skipped (user)`: it is never changed
 without them, whatever the caller found. The less committing option is the

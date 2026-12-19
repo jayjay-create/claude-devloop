@@ -45,12 +45,10 @@ A question that has to be seen — the UI branch — cannot be settled alone, si
 its answer is what somebody sees. The planning stage checks before it goes alone
 that none is open; where one comes up anyway, this skill is not the answer: say
 so, and the question goes back to the caller's order for a question with nobody
-there. Do not build variants nobody will look at. A refusal with nobody there —
-a guard's block, the no of the classifier of auto mode, the no of the hook on
-permission prompts, the refusal of a safety check built into Claude Code — is
+there. Do not build variants nobody will look at. A refusal with nobody there is
 tried no second time and reached no other way here either: say so, and it goes
 back to the same order of the caller, where the refusal is named with the
-command as it ran and the message that came back.
+call as it was made and the message that came back.
 
 ## Pick a branch
 
