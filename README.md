@@ -189,8 +189,10 @@ classifier answers in your place what would otherwise be asked. Those are
 conditions for the run being able to finish, not judgements about it: without
 them it would build a task and then sit on a pull request nobody is there to
 merge, stand at a prompt nobody is there to answer, or start a task it cannot
-finish. A prompt that comes during the run anyway is answered no by a hook,
-and the run writes an issue and takes the next task instead of waiting. A run
+finish. A prompt that comes during the run anyway is answered no by a hook.
+Where the task lacks nothing without that command, the run finishes it and
+names the command in the pull request; otherwise it writes an issue and takes
+the next task instead of waiting. A run
 without you is not stopped by what is yours on the main branch either: a file
 you changed and did not commit, which bringing the main branch to GitHub's
 state would overwrite, is set aside in git's stash under a name devloop knows

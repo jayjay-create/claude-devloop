@@ -360,15 +360,16 @@ If a background agent fails to return, say so — do not present a comparison th
 is quietly one draft short. Both happened repeatedly and went unmentioned.
 
 What a run does where a command gives no answer, gives an empty one or is
-refused by a guard stands once, in `shared/command-does-not-answer.md`,
-inserted into every skill under "When a command does not answer"; a fetch
-that something is built on goes by `shared/fetch-three-times.md` in the
-skills that fetch so. Every skill carries the block because the case arises
-in each: a command was refused by the runtime's permission check, the run
-repeated it without a word, got an answer the second time, and mentioned the
-refusal in no report. That a run stops rather than carrying on past a
-guard's block is what no hook can enforce, which is why it stands in the
-text every skill loads and not only in the guard's own message.
+refused stands once, in `shared/command-does-not-answer.md`, which says what
+a refusal is as well, inserted into every skill under "When a command does
+not answer"; a fetch that something is built on goes by
+`shared/fetch-three-times.md` in the skills that fetch so. Every skill
+carries the block because the case arises in each: a command was refused by
+the runtime's permission check, the run repeated it without a word, got an
+answer the second time, and mentioned the refusal in no report. That a run
+does what a guard's message asks rather than getting around the block is
+what no hook can enforce, which is why it stands in the text every skill
+loads and not only in the guard's own message.
 
 **Narrowing what a guard ever sees is a different act, and it stays allowed.**
 A body passed to `gh` through a file rather than as a string on the command
@@ -1939,8 +1940,9 @@ API answers it for the repository in front of you.
 unattended run possible: the run with nobody there begins only in auto mode,
 where the classifier answers in a person's place, and a permission prompt that
 comes anyway is answered no by `hooks/permission-request-unattended.sh` while
-the mark stands, the no going as every refusal goes, an issue against the task
-and the next task taken. Start condition 4 of the mode reads the mode alone,
+the mark stands, the no going as every refusal goes: an issue against the task
+and the next task taken where something is missing without the call, the work
+going on where nothing is. Start condition 4 of the mode reads the mode alone,
 through `libexec/devloop-permission-mode` and the statement
 `hooks/pre-tool-use-mark-guard.sh` puts beside its result off the field
 `permission_mode` of its input, the one place the mode stands; allow rules are
@@ -2481,6 +2483,19 @@ built-in Claude Code safety check, not by the user … What was flagged: Dangero
 rm operation detected", with no hook of devloop and no classifier in it; the
 subagent went on without that test run and said so in its report, and the main
 run recorded the refusal nowhere.
+
+**Claude Code turns a call down whole, and its message need not name the part or
+the rule that was the reason.** Measured on 19 December 2026 in
+`devloop-test-ad` under Claude Code 2.1.353, in the terminal of VS Code on
+macOS: a call of a review subagent that held its experiments and the removal of
+its own temporary directory came back with "Dangerous rm operation detected in
+`rm -rf $T`", and nothing of the call ran; a command that a deny rule in the
+person's settings matched came back with "Permission to use Bash with command …
+has been denied.", which names no rule, and the run gave a cause that was not
+it. The vendor's page on permissions, read the same day, says under "Compound
+commands" that a deny and an ask rule apply when any subcommand matches them. So
+the rest of a call runs once without the part held to be the reason, and a cause
+is named only where the message names one.
 
 **A required check can be through before the arming that follows a reading, and
 GitHub then refuses the arming.** Measured on 16 October 2026 on #16 of
