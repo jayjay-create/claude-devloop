@@ -1,0 +1,18 @@
+#!/bin/sh
+# Prints the value of one text field of the JSON a hook gets on stdin, the
+# field named by the one argument, with \", \\ and \/ resolved; any other
+# escape stays as it stands. Neither python nor jq is on every system a hook
+# runs on, so sed reads it. Line breaks between the tokens go first. A name
+# is matched only where a quote closes it and a colon follows, which no
+# quote inside a string value can do, since there every quote stands behind
+# a backslash; where the name stands more than once, the last one is read.
+# Nothing is printed where the field is missing or holds no string.
+#
+# Usage: devloop-field NAME
+# Exit 2 with one line on stderr where NAME is missing or holds anything but
+# letters, digits and the underscore.
+case "${1:-}" in
+  ''|*[!A-Za-z0-9_]*) echo "devloop-field: expected the name of one field, letters, digits and _, and got ${1:-nothing}" >&2; exit 2 ;;
+esac
+[ "$#" -eq 1 ] || { echo "devloop-field: expected the name of one field and got $# arguments" >&2; exit 2; }
+LC_ALL=C tr -d '\n\r' | LC_ALL=C sed -nE 's/.*"'"$1"'"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | LC_ALL=C sed -E 's/\\(["\\/])/\1/g'

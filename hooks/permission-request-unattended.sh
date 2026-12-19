@@ -1,22 +1,22 @@
 #!/bin/bash
 set -uo pipefail
-HERE=$(cd "$(dirname "$0")" && pwd)
 
 # A no to every permission prompt while the mark of a run with nobody there
 # stands: nobody is there to answer the prompt, and the run treats the no as
 # it treats every refusal, build-work under "A guard's block, with nobody
-# there". The mark's third line names the session that wrote it, read off the
-# hook's input by hooks/session-start.sh, so that a mark a broken-off session
-# left standing touches no later session with a person in it: a third line
-# naming another session passes the prompt on unanswered. A mark without a
-# third line, or with an empty one, and an input without a session_id, which
-# the types of the Agent SDK give as a required field, both answer no, by the
+# there". The mark's third line names the session that wrote it, the
+# CLAUDE_CODE_SESSION_ID libexec/devloop-mark had, and the hook holds it
+# against its own: Claude Code sets the variable in every Bash call and every
+# hook to the session_id of the hook's input (environment variables page,
+# CLAUDE_CODE_SESSION_ID), and in a subagent's Bash call to the session's own,
+# measured on Claude Code 2.1.353. So a mark a broken-off session left
+# standing touches no later session with a person in it: a third line naming
+# another session passes the prompt on unanswered. A mark without a third
+# line, or with an empty one, and an empty variable both answer no, by the
 # rule "In doubt, a run with nobody there is not blocked" in
 # docs/skill-conventions.md: not standing still is not passing, and the no
 # lets the run go on. The project directory is the one every hook of this
-# plugin reads. The input is read only once the mark is found to stand,
-# through libexec/devloop-command-reader, which decodes the JSON; every hook reads
-# it so, and a check in .github/workflows/stock-take.yml holds them to that.
+# plugin reads; the input is not read.
 # The message is a text to the model: the hooks reference says under
 # "PermissionRequest decision control" that the message of a deny tells Claude
 # why the permission was denied. It says that nobody is there to answer the
@@ -33,8 +33,7 @@ PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 cd "$PROJECT_DIR" 2>/dev/null || exit 0
 [ -f ".claude/unattended.local" ] || exit 0
 
-INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
-SID=$(printf '%s\n' "$INPUT" | sed -n 's/^session_id: //p' | head -1)
+SID="${CLAUDE_CODE_SESSION_ID:-}"
 THIRD=$(sed -n '3p' .claude/unattended.local 2>/dev/null)
 if [ -n "$SID" ] && [ -n "$THIRD" ] && [ "$THIRD" != "$SID" ]; then
   exit 0

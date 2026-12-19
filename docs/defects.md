@@ -206,11 +206,10 @@ says how to read.
 ### In a repository whose main branch is called master the commands name a branch that is not there
 
 - Wrong: the commands of `shared/cut-branch.md`, `shared/fetch-three-times.md`,
-  `shared/mode-set-up.md`, `shared/mark-command.md`,
-  `shared/rule-not-written-down.md`, of `build-work` and of both setup skills
-  write `main`, the gate queries among them, while the hooks resolve the main
-  branch; a user whose main branch has another name gets wrong answers on their
-  protection or a run that stands still.
+  `shared/mode-set-up.md`, `shared/rule-not-written-down.md`, of `build-work`
+  and of both setup skills write `main`, the gate queries among them, while the
+  hooks resolve the main branch; a user whose main branch has another name gets
+  wrong answers on their protection or a run that stands still.
 - Should: the texts take the name from the one resolution the hooks use.
 - Found: read off the texts, 5 October 2026
 

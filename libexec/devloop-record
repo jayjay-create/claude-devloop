@@ -8,13 +8,13 @@
 # With --unattended, the section "## Unattended mode": the record of the
 # answer to whether work may run in this repository with nobody there, which
 # setup-checks step 8 writes. Its keys are unattended-mode and
-# unattended-answered; the reason line a no carries is not printed. The guard
-# on the mark, hooks/pre-tool-use-mark-guard.sh, reads it through this program
-# at a write of the mark in auto mode, before the start conditions, and blocks
-# the write where the record does not say yes - a section, a line or a value
-# missing, or a value that is no yes - so that the hook blocks exactly where
-# shared/mode-set-up.md refuses; the record is no start condition, so it is
-# read here and not in libexec/devloop-start-conditions. On exit 0, one key
+# unattended-answered; the reason line a no carries is not printed. The
+# program that writes the mark, libexec/devloop-mark, reads it through this
+# program before the start conditions, and writes no mark where the record
+# does not say yes - a section, a line or a value missing, or a value that is
+# no yes - so that it refuses exactly where shared/mode-set-up.md refuses; the
+# record is no start condition, so it is read here and not in
+# libexec/devloop-start-conditions. On exit 0, one key
 # per line:
 #   ref: origin/<default>
 #   answer: yes|no
@@ -65,8 +65,8 @@
 # return is taken off the end of each line before the section is looked for,
 # in every form of the call; a carriage return anywhere else in a line stays.
 # Left on, the carriage return makes of such a record a file without its
-# section: every form would answer with the cause on the section, and the
-# guard on the mark would block under a record that says yes.
+# section: every form would answer with the cause on the section, and
+# libexec/devloop-mark would write no mark under a record that says yes.
 set -u
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 HEADING=""

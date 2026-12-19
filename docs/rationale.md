@@ -963,14 +963,6 @@ The rules of this file carry their own reasons.
   anzeigt>“ eingestellt. Stell den Auto-Modus ein, im Terminal mit Umschalt+Tab,
   und gib dann `/devloop:start-work --auto` ein. Ohne `--auto` plane ich mit dir
   weiter.“
-- **The hook on the mark blocks the write unless the record of the mode says yes
-  and conditions 1, 2 and 5 hold.** A run that does not read the
-  conditions again could go alone where they have fallen since the question, and
-  a block is stronger than a rule the run itself keeps; the hook reads the same
-  state as the text and refuses only where the text refuses, and why the hook
-  may ask for the record stands at the point on the hook under "Unattended mode"
-  of `skills/build-work/SKILL.md`. Entry "Defects sorted into milestones, 13 to
-  15 added, the Done check built.".
 - **The mark written is not said.** Its reason and its entry stand under "Before
   anything: what is already built" above.
 ### Stage 2 — Read the code
@@ -1503,16 +1495,11 @@ The rules of this file carry their own reasons.
   anzeigt>“ eingestellt. Stell den Auto-Modus ein, im Terminal mit Umschalt+Tab,
   und gib dann `/devloop:start-work --auto` ein. Ohne `--auto` baue ich die
   geplanten Aufgaben mit dir.“
-- **The hook on the mark lets the write through in auto mode only where the
-  record of the mode says yes and conditions 1, 2 and 5 hold, read at the
-  write; where it blocks, the run says which failed and why with the person
-  there and stops with the reason named without them.** The hook reads the same
-  state as the text and refuses only where the text refuses, so that a run which
-  did not read the state again cannot go alone where it fell since the question.
-  A block is stronger than a rule the run itself keeps, the mark is written with
-  the person there, and on the way over `--auto` the record stands on main by
-  then. Entry "Defects sorted into milestones, 13 to 15 added, the Done check
-  built.".
+- **`libexec/devloop-mark` writes the mark only where the record of the mode
+  says yes and conditions 1, 2 and 5 hold, read at the write, and the hook on
+  it lets the program run in auto mode alone.** Read at the write, the state
+  cannot have fallen unseen since the question, and the mode stands only in a
+  hook's input.
 - **On the direct route, a mode not set up goes to `setup-checks` step 8
   alone.** Step 8 puts the question and records the answer, whereas an offer
   of the workflow file and the protection alone would set the mode up without
@@ -2253,16 +2240,6 @@ The rules of this file carry their own reasons.
 
 ## `shared/mode-set-up.md`
 
-- **The guard on the mark blocks its write where the record of the mode does not
-  say yes or a start condition it reads does not hold or is not established, the
-  record's line first; a deletion or a read of the mark passes.** A mark written
-  another way starts no run with nobody there, and a block is stronger than a
-  rule the run itself keeps. The record is read through
-  `libexec/devloop-record --unattended`, off the main branch as
-  last fetched, so that the hook blocks on all three things this text refuses on.
-  Case: the text refused on the record of the mode while the guard did not read
-  it, entry "Decided contradictions mended, the mark guard reads
-  the mode's record.".
 - **The record is read with the carriage returns taken off.** A file
   committed with CRLF arrives from `git show` as it is stored, and a value read
   off a line that ends on a carriage return is no yes. Case: the text prescribed

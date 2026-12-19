@@ -12,7 +12,7 @@ change this run set aside at a fetch comes back, where it set any aside: the
 `set-aside:` lines of `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state`, run
 without `--fetch`, name each with its entry, the session that set it aside and
 the file, and this run's are the ones carrying this session's identifier,
-`DEVLOOP_SESSION_ID`, or `none` where the variable is not set. For each file of
+`CLAUDE_CODE_SESSION_ID`, or `none` where the variable is not set. For each file of
 those, run the program again, without `--fetch`, immediately before its pop, and
 `git stash pop <entry>` with the entry its line for that file names then; an
 entry no line of this run's names is never popped. A pop renumbers the entries

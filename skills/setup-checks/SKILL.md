@@ -636,7 +636,7 @@ did — a ruleset that binds with the classic query unanswered, the case of an
 account without admin rights — and it does not bind where none binds and
 every query that could show one answered: the reading `build-work` gives
 start condition 2 under "Unattended mode" and `libexec/devloop-start-conditions`
-reads, through which the guard on the mark reads it, so that this step never
+reads, through which `libexec/devloop-mark` reads it, so that this step never
 finds the mode not set up where the program finds condition 2 holding. Where
 no answer showed a gate that binds and a query that could show one did not
 answer — a side's own, the query of a ruleset its rules named, or for a

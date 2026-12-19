@@ -74,7 +74,7 @@ any case.
   then it stops as at the two cases above, with git's message and that
   nothing happens until then. On the yes, one entry per file:
 
-      git stash push -m "devloop ${DEVLOOP_SESSION_ID:-none} set aside <file>" -- <file>
+      git stash push -m "devloop ${CLAUDE_CODE_SESSION_ID:-none} set aside <file>" -- <file>
 
   The message is the name by which devloop knows the change again:
   `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state` lists every entry carrying

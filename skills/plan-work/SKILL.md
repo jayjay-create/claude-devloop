@@ -491,23 +491,14 @@ on the route that starts from a finished spec the build is reached without this
 question, and the state read here can change between now and then.
 
 **On either of the first two answers, or on `--auto`, write the mark** — the
-command and what it is for are under "With nobody there" above, `build` on its
-second line for the first answer and for the flag, `plan` for the second, the
-third line, this session's identifier, the same in both — and say nothing of
-it. The hook on the mark lets the command through in auto mode alone, the
-mode condition 4 has read by now, and blocks it in every other; and only
-where the record of the answer to whether work may run here with nobody
-there says yes, which the hook reads at the write off the main branch as
-last fetched through `libexec/devloop-record --unattended`, and
-where conditions 1, 2 and 5 hold, which the hook reads at the write by
-calling `libexec/devloop-start-conditions` without a range, the reading made
-before the question: where the record does not say yes, or one of the
-conditions does not hold or is not established, the hook
-blocks the write and names which and why, the record's line and the
-program's lines, the run does
-not write the mark another way, and since the person is here, say which
-of these failed and why, as `build-work` says for it.
-Then carry on with them.
+command and what it is for are under "With nobody there" above, with `build`
+for the first answer and for the flag and `plan` in its place for the second
+— and say nothing of it. The hook on that command lets the program run in
+auto mode alone, the mode condition 4 has read by now. The program reads the record of
+the mode and conditions 1, 2 and 5 again and writes the mark only where they
+hold; otherwise it names each that failed and why, the run does not write the
+mark another way, and since the person is here, say which of these failed and
+why, as `build-work` says for it. Then carry on with them.
 
 Post the hard core as a comment on the planning issue before moving on — the
 settled answers went there after every round — and the answer to the last
