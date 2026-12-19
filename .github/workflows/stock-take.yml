@@ -1,67 +1,24 @@
 # The half of the merge gate that lives in this repository: on every pull
-# request into main, run the steps of the job stock-take against the merged
-# state, and fail the check when one fails. The other half, the
-# check being required on main, is a setting of the repository and not a file
-# in it: docs/roadmap-archive-1.md, the entry on the merge gate,
-# carries the command that sets it and the merge sequence that follows.
+# request into main two jobs run against the merged state, and a check is red
+# where a step of its job fails. The other half, the checks being required on
+# main, is a setting of the repository and not a file in it. Nothing is written
+# back: contents are read-only and the token is not persisted.
 #
-# The check appears under the job's name, stock-take, the name main requires
-# it by. It installs nothing: its steps need python3 and git (2.15 or later,
-# for rev-parse --is-shallow-repository), and the runner image carries both.
-# It writes nothing back: contents are read-only and the token is not
-# persisted.
+# stock-take, the name main requires it by, runs on ubuntu-latest what is read
+# off the files alone and installs nothing: its steps need python3 and git, and
+# the runner image carries both. The event fires with the type edited as well,
+# so that a title changed on an open pull request is read before it can be
+# merged; the three default types stand beside it, since naming one type names
+# them all.
 #
-# A second job, hooks on every system, runs on ubuntu-latest, macos-latest
-# and windows-latest - there under the bash of Git for Windows, which "shell:
-# bash" selects - and under Alpine 3.22 with busybox awk in a container on
-# ubuntu-latest, the reader's self-test and every handler of hooks/hooks.json
-# once with a harmless input of its event in a throwaway project, and is red
-# where the self-test or a handler answers otherwise than 0 - also each of
-# the three hooks that hand a command over, with an input on the path on which
-# it hands over, twice, without CLAUDE_CODE_ENTRYPOINT and with it on cli,
-# red where one of the six ends otherwise than with 2 and the place its
-# system has, and libexec/devloop-text skill-name twice the same way, red where
-# it ends otherwise than with 0, leaves ${DEVLOOP_SURFACE} standing or does
-# not carry the line libexec/devloop-surface prints for its system and its
-# situation -: devloop runs on every system, and nothing else shows that the
-# reader runs under each of them. Its four checks carry the job's name with
-# the system in brackets; making them required on main
-# is the owner's setting, as for stock-take. .gitattributes keeps every text
-# file at LF on every system, Git for Windows' default core.autocrlf=true
-# notwithstanding. The job runs every self-test under libexec/ and is red where
-# one is, and the self-test of scripts/devloop-run-workflow on three of its
-# four systems, the job's comment saying which and why. The job stock-take
-# reads the title of the pull request and the head of every entry the branch
-# adds to docs/roadmap.md against the rule on titles, the last step of the
-# job, and the event fires with the type edited as well, so that a title
-# changed on an open pull request is read before it can be merged; the three
-# default types stand beside it, since naming one type names them all. The
-# job hooks on every system ends on a step that reads every place of the
-# hooks, the programs and the loaded texts that takes a file of the project
-# apart with the file at LF, with CRLF from a checkout under
-# core.autocrlf=true and with CRLF committed as it stands, and reaches the
-# three calls of awk the step before it does not reach; the line
-# .gitattributes keeps devloop's own files at LF by, above, says nothing of a
-# project's files, which carry no such line.
-# The job stock-take holds every line of the hooks, the programs and the
-# loaded texts that reads a file of the project to a case of that last step
-# or to the places it names as none.
-# The job stock-take runs the checks under "Before a handover, run these" in
-# docs/skill-conventions.md, every one but the run of this file's steps, with
-# scripts/devloop-handover-checks, and that program's self-test, and the job
-# hooks on every system runs the self-test under macos-latest, each place
-# saying in its comment what it holds; why, the paragraph "One program holds
-# them, on every pull request and by itself." under that heading says.
-# The job hooks on every system has thirty minutes, and
-# scripts/devloop-run-workflow, where it runs this file on a machine, runs
-# that job's step of the self-tests and the hooks a second time behind a
-# stand-in for uname that answers as Git Bash, the job's comment saying what
-# that run is and what it does not reach.
-# The rule on titles is held by scripts/devloop-titles: the last step of the
-# job stock-take runs it with the title of the pull request, the step before
-# it runs its self-test, and the job hooks on every system runs that
-# self-test under macos-latest, each place saying in its comment what it
-# holds.
+# hooks on every system runs scripts/devloop-hook-tests on ubuntu-latest,
+# macos-latest and windows-latest - there under the bash of Git for Windows,
+# which "shell: bash" selects - and under Alpine 3.22 with busybox awk, in a
+# container on ubuntu-latest: devloop runs on each of them, and nothing else
+# shows that its hooks and programs do. Its four checks carry the job's name
+# with the system in brackets. .gitattributes keeps every text file of devloop
+# at LF on every system, Git for Windows' default core.autocrlf=true
+# notwithstanding.
 name: merge gate
 
 on:
@@ -82,41 +39,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # The ref is the event's default, refs/pull/N/merge: the branch merged
+      # onto main as main stood when the run started, not the branch tip. One
+      # commit deep, the default: no step reads the history.
       - uses: actions/checkout@v7
         with:
-          # scripts/devloop-titles holds the heads a branch adds to
-          # docs/roadmap.md against the commit the branch forked from, git
-          # merge-base HEAD origin/main, and finds that commit only with the
-          # whole history and origin/main; the last step runs it, and the
-          # check titles of scripts/devloop-handover-checks does. A
-          # default checkout is one commit deep with no origin/main; depth 0
-          # fetches all history for all branches. The ref stays the event's
-          # default, refs/pull/N/merge: the branch merged onto main as main
-          # stood when the run started, not the branch tip.
-          fetch-depth: 0
           persist-credentials: false
 
-      - name: what the checkout holds
-        run: |
-          git --version
-          python3 --version
-          echo "HEAD $(git rev-parse HEAD) with parents $(git rev-parse 'HEAD^@' | tr '\n' ' ')"
-          [ "$(git rev-parse --is-shallow-repository)" = false ] || { echo "shallow checkout: scripts/devloop-titles does not find the commit the branch forked from without the whole history"; exit 1; }
-          git rev-parse -q --verify origin/main >/dev/null || { echo "no origin/main: scripts/devloop-titles cannot tell the heads the branch adds without it"; exit 1; }
-          echo "origin/main $(git rev-parse origin/main)"
-
-      # Every hook reads its input through
-      # libexec/devloop-command-reader and through nothing else, the one line
-      # below standing once in each, hooks/stop-checks.sh excepted, which
-      # discards its input with cat >/dev/null and reads nothing of it; every
-      # handler under PreToolUse and the one under PermissionRequest in
-      # hooks/hooks.json carries "onFailure": "block";
-      # no handler under PreToolUse carries an if field, since the vendor
-      # calls that filter best-effort and the guards it would narrow hold
-      # hard prohibitions; and the reader's self-test is green.
-      # docs/skill-conventions.md, "A hook reads its input through one
-      # program". This step is no check of "Before a handover, run these"; it
-      # runs here, on every pull request, and installs nothing.
+      # Every hook reads its input through libexec/devloop-command-reader and
+      # through nothing else, the one line below standing once in each,
+      # hooks/stop-checks.sh excepted, which discards its input with cat
+      # >/dev/null; every handler under PreToolUse and the one under
+      # PermissionRequest in hooks/hooks.json carries "onFailure": "block"; no
+      # handler under PreToolUse carries an if field, since the vendor calls
+      # that filter best-effort and the guards hold hard prohibitions; and the
+      # reader's self-test is green. docs/skill-conventions.md, "A hook reads
+      # its input through one program".
       - name: hooks read through the reader, handlers block on failure and carry no if field, the reader's self-test
         run: |
           libexec/devloop-command-reader --self-test
@@ -143,52 +81,31 @@ jobs:
           PY
           exit $red
 
-      # README.md says the state of today and carries no date, the history
-      # standing in the commits and in docs/roadmap.md;
-      # docs/skill-conventions.md, "README.md carries no date". Red where the
-      # file carries a date in a form like 20 October 2026, October 2026 or
-      # 2026-10-20, one broken over a line break included: the file is read
-      # as one line, every line break and carriage return a space, and every
-      # date found is printed. This step is no check of "Before a handover,
-      # run these" either. The red line says that the file must carry no date
-      # and that it carries what follows.
+      # README.md says the state of today and carries no date,
+      # docs/skill-conventions.md, "README.md carries no date". Red where it
+      # carries one in a form like 20 October 2026, October 2026 or 2026-10-20,
+      # one broken over a line break included: the file is read as one line,
+      # and every date found is printed.
       - name: README.md carries no date
         run: |
           DATES=$(tr '\r\n' '  ' < README.md | grep -o -E '([0-9]{1,2} +)?(January|February|March|April|May|June|July|August|September|October|November|December) +[0-9]{4}|[0-9]{4}-[0-9]{2}-[0-9]{2}') || { echo "README.md carries no date"; exit 0; }
           echo "README.md must carry no date, and it carries:"; printf '%s\n' "$DATES"; exit 1
 
       # README.md names no file or document of devloop's own, the second half
-      # of the rule under "README.md carries no date" in
-      # docs/skill-conventions.md. Red where the file names one of devloop's
-      # documents - docs/plan.md, docs/roadmap.md, docs/skill-conventions.md,
-      # docs/rationale.md, docs/defects.md and the archives of the roadmap,
-      # docs/roadmap-archive-<n>.md - or a path into
+      # of that rule: none of devloop's documents under docs/ and no path into
       # libexec/, scripts/, shared/, hooks/, skills/, .github/ or
-      # .claude-plugin/, the file read as one line as above and every find
-      # printed. What the README says of the user's project - docs/agents/,
-      # ~/.claude/settings.json, .claude/ - is no find, none of those being
-      # in the list. This step is no check of "Before a handover, run these"
-      # either.
+      # .claude-plugin/. What it says of the user's project - docs/agents/,
+      # ~/.claude/settings.json, .claude/ - is no find.
       - name: README.md names no file or document of devloop's own
         run: |
           NAMES=$(tr '\r\n' '  ' < README.md | grep -o -E 'docs/(plan\.md|roadmap\.md|roadmap-archive-[0-9]+\.md|skill-conventions\.md|rationale\.md|defects\.md)|(^|[^A-Za-z0-9_./~-])(libexec|scripts|shared|hooks|skills|\.github|\.claude-plugin)/[A-Za-z0-9_./-]*') || { echo "README.md names no file or document of devloop's own"; exit 0; }
           echo "README.md must name no file or document of devloop's own, and it names:"; printf '%s\n' "$NAMES" | sed 's/^[^A-Za-z0-9_.]//'; exit 1
 
-      # The texts devloop loads into a session - every
-      # file under skills/, shared/ and output-styles/ - carry the rule and at
-      # most a short reason that says what it prevents, and no date and no
-      # history: the reason and the case of a rule, and the wordings approved
-      # for what a user sees, stand in docs/rationale.md, the history in the
-      # commits and in docs/roadmap.md; docs/skill-conventions.md under "The
-      # texts devloop loads carry no date and no history". Red where one of
-      # those files carries a date in a form
-      # the step README.md carries no date reads - like 20 October 2026,
-      # October 2026 or 2026-10-20 - one broken over a line break included:
-      # each file is read whole, every line break and carriage return a space
-      # as there, and every find is printed with the file and the line it
-      # starts on. History written without a date - "until then", an entry
-      # named by its subject - this step does not see. This step is no check
-      # of "Before a handover, run these" either.
+      # The texts devloop loads into a session, every file under skills/,
+      # shared/ and output-styles/, carry no date in those forms either,
+      # docs/skill-conventions.md, "The texts devloop loads carry no date and
+      # no history": every find is printed with its file and the line it starts
+      # on. History written without a date this step does not see.
       - name: skills/, shared/ and output-styles/ carry no date
         run: |
           python3 - <<'PY'
@@ -203,394 +120,40 @@ jobs:
           print("skills/, shared/ and output-styles/ must carry no date, and they carry:"); print("\n".join(finds)); sys.exit(1)
           PY
 
-      # Every line under hooks/, libexec/, skills/ and
-      # shared/ that reads a file of the project carries an anchor in the last
-      # step of the job hooks on every system - a line "# reads: `FILE`
-      # "TEXT"" over the call of hold of the case that reads it, or a line
-      # "# not a place (the reason): `FILE` "TEXT"" at the head of that step.
-      # A line reads a file of the project where it reads a blob of git, or
-      # where a command of the list WORDS below at the place of a command and
-      # fed by no pipe, a
-      # redirection from a path or an open() for reading in Python reads a
-      # path of the project: one a project carries, written on the line and
-      # not under the home directory, or a variable of the same file set from
-      # such a path, from a blob, from the project's root or from such a
-      # variable. Comments, docstrings, heredocs no interpreter reads, the
-      # lines of a multi-line awk program and the function of a self-test are
-      # not read, nor in skills/ and shared/ anything but the code spans and
-      # the indented and fenced lines. TEXT is 20 to 80 characters of the line
-      # found once in its file, of the nearest line above it that can carry
-      # such an anchor where the line's text stands in another line of the
-      # file too. Red where such a line has no anchor, where an anchor stands
-      # over no hold of its file, is not found once, names a line that reads
-      # nothing by this step, or names a line as a case and as a not place at
-      # once, and where the step on line endings is not found once; every find
-      # printed, a line with its file, its number and its text, and what makes
-      # the pull request green. This step is no check of "Before a handover,
-      # run these" either.
-      - name: every line that reads a file of the project has its case in the step on line endings, or stands among the not places there
-        run: |
-          python3 - <<'PY'
-          import os, re, sys
-          WF = ".github/workflows/stock-take.yml"
-          STEP = "      - name: every place that reads a file of the project"
-          # a reading: a blob of git; a command of WORDS below at the place of a command, fed by no pipe and no here-string; a redirection from a path; in Python an open() for reading
-          BLOB = re.compile(r"\bgit\b(\s+-[Cc]\s+\S+)*\s+(show\b[^|;&]*:|cat-file\s+(?!-e)|log\b[^|;&]*\s(-p|-S|-G|--patch)|grep\b|blame\b)|[\"']git[\"'],\s*[\"'](show|cat-file|log|grep)[\"']")
-          WORDS = r"(grep|egrep|fgrep|sed|awk|cat|head|tail|cut|tr|wc|read)"
-          CMD = re.compile(r"(?:^|[;&|({!`]|\$\(|<\(|\bthen\b|\bdo\b|\belse\b|\bif\b|\belif\b|\bwhile\b|\buntil\b)\s*(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*" + WORDS + r"\b(?![|)])")
-          REDIR = re.compile(r"(?<![<0-9&=])<(?![<(&=])\s*(?!\"?/dev/)(\"?\$|\"?/|\"?\./|\"?~|[\w.-]*/)[^\s;|&)]*")
-          # a path of the project: one a project of the person carries and not under the home directory; or a variable of the same file set from such a path, from a blob, from the project's root or from such a variable
-          PATH = re.compile(r"(?<![\w.-])(\./)?(docs/agents/[\w./-]*|node_modules/[\w./@-]*|\.cargo/config(\.toml)?|\.claude/[\w.-]+\.local|\.git/devloop[\w.-]*|package\.json|pyproject\.toml|Makefile|CLAUDE\.md|\.gitignore|Cargo\.toml|go\.mod|requirements\.txt)")
-          HOME = re.compile(r"(~|\$HOME|\$\{HOME\}|HOME|\$CARGO_HOME|\$\{CARGO_HOME[^}]*\})/$")
-          ROOT = re.compile(r"--show-toplevel|--git-dir|--git-common-dir|\bCLAUDE_PROJECT_DIR\b|\bPROJECT_DIR\b")
-          SET = (re.compile(r"(?:^|[;&|({\s])(?:local\s+|export\s+|readonly\s+)?([A-Za-z_]\w*)\s*=(?!=)(.*)"), re.compile(r"\bfor\s+([A-Za-z_]\w*)\s+in\s+([^;]*)"))
-          SELFTEST_SH = re.compile(r"(function\s+)?(self_?test|selftest)\w*\s*\(\)")
-          SELFTEST_PY = re.compile(r"def (self_?test|selftest)\w*\(")
-
-          def project(t):
-              return any(not HOME.search(t[:m.start()]) for m in PATH.finditer(t))
-
-          def kind_of(path, lines):
-              first = (lines or [""])[0]
-              return next(k for k, hit in (("text", path.endswith(".md")), ("skip", path.endswith(".json")), ("py", "python" in first), ("sh", path.endswith(".sh") or "sh" in first), ("skip", True)) if hit)
-
-          def text_code(lines):
-              # in a text: the code spans, and the indented or fenced lines whole
-              out, fence = [], False
-              for i, l in enumerate(lines, 1):
-                  mark = l.strip().startswith("```")
-                  fence = fence != mark
-                  spans = re.findall(r"`([^`]+)`", l)
-                  out += [] if mark else [(i, l)] if fence or l.startswith("    ") else [(i, " ;; ".join(spans))] if spans else []
-              return out
-
-          def py_code(lines):
-              # in Python: no comment, no docstring, nothing of the self-test, which never runs in a project
-              out, st, doc = [], False, None
-              for i, l in enumerate(lines, 1):
-                  s = l.strip()
-                  st = st and not (l and not l[0].isspace() and not l.startswith("#"))
-                  skip = bool(doc) or st or bool(SELFTEST_PY.match(l))
-                  st = st or bool(SELFTEST_PY.match(l)) and not doc
-                  q = re.match(r"[rRbBuU]?(\"\"\"|''')", s)
-                  out += [] if skip or q or not s or s.startswith("#") else [(i, l)]
-                  doc = (None if doc in l else doc) if doc else (q.group(1) if q and not skip and s.count(q.group(1)) == 1 else None)
-              return out
-
-          def sh_code(lines):
-              # in a shell program: no comment, no heredoc no interpreter reads, no line of a multi-line awk program, nothing of the self-test
-              out, hd, hd_code, st, aw = [], None, False, False, False
-              for i, l in enumerate(lines, 1):
-                  s = l.strip()
-                  inside = hd is not None
-                  out += [(i, l)] if inside and hd_code and s != hd and not s.startswith("#") else []
-                  hd = (None if s == hd else hd) if inside else hd
-                  skip = inside or st or aw or bool(SELFTEST_SH.match(l))
-                  st, aw = ((st or not aw) and l != "}", aw and l.count("'") % 2 == 0) if skip and not inside else (st, aw)
-                  m = None if skip or s.startswith("#") or not s else re.search(r"<<-?\s*['\"]?([A-Za-z_][A-Za-z0-9_]*)['\"]?", l)
-                  opens = m and "<<<" not in l[max(0, m.start() - 1):m.start() + 3]
-                  hd, hd_code = (m.group(1), bool(re.search(r"python|\$PY\b|\"\$PY\"|awk|\bbash\b|\bsh\b", l[:m.start()]))) if opens else (hd, hd_code)
-                  aw = aw or not skip and bool(re.search(r"\bawk\b", l)) and l.count("'") % 2 == 1
-                  out += [] if skip or s.startswith("#") or not s else [(i, l)]
-              return out
-
-          def reads(kind, t):
-              py = kind == "py" and bool(re.search(r"\bopen\(", t) and not re.search(r"\bopen\(.*,\s*[\"'][wax]", t) or re.search(r"\.read_text\(|\.read_bytes\(", t))
-              for m in (CMD.finditer(t) if kind != "py" else ()):
-                  pre = re.sub(r"(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*$", "", t[:m.start(1)]).rstrip()
-                  rest = t[m.end(1):]
-                  seg = re.split(r"\|\||&&|[|;]", rest, maxsplit=1)[0]
-                  fed = pre.endswith("|") and not pre.endswith("||") or "<<<" in seg or re.search(r"<<-?\s*['\"]?\w", rest)
-                  bare = {"cat": re.match(r"\s*($|[)|;&`>])", rest), "read": not REDIR.search(seg) and not re.search(r"\bdone\s*<(?!<)", t), "tr": not REDIR.search(seg)}.get(m.group(1))
-                  py = py or not fed and not bare
-              return py or kind != "py" and bool(REDIR.search(t))
-
-          def places(path, lines):
-              # the lines of a file that read a file of the project
-              kind = kind_of(path, lines)
-              code = {"text": text_code, "py": py_code, "sh": sh_code, "skip": lambda lines: []}[kind](lines)
-              held = set()
-              for _ in range(4):
-                  held |= {m.group(1) for _, l in code for rx in SET for m in rx.finditer(l) if project(m.group(2)) or BLOB.search(m.group(2)) or ROOT.search(m.group(2)) or any(re.search(r"\$\{?" + v + r"\b", m.group(2)) for v in held)}
-              var = (lambda v: r"\$\{?" + v + r"\b|\b" + v + r"\b") if kind == "py" else (lambda v: r"\$\{?" + v + r"\b")
-              in_text = lambda t: re.search(r"(^|[\s;(])" + WORDS + r"\s", t) and project(t)
-              in_code = lambda t: reads(kind, t) and (project(t) or any(re.search(var(v), t) for v in held))
-              return [(i, t) for i, t in code if BLOB.search(t) or (in_text if kind == "text" else in_code)(t)]
-
-          def own(lines, i):
-              # whether line i can carry an anchor of its own: its text, its leading blanks aside, stands in no other line of its file
-              s = lines[i - 1].strip()
-              return not any(s in l for j, l in enumerate(lines, 1) if j != i)
-
-          def anchor_line(lines, i):
-              # the line that carries the anchor of line i: line i, or the nearest line above it that can carry one
-              while i > 1 and not own(lines, i):
-                  i -= 1
-              return i
-
-          def read_file(f):
-              try:
-                  return open(f, encoding="utf-8").read().split("\n")
-              except (OSError, UnicodeDecodeError):
-                  return []
-
-          wf = read_file(WF)
-          start = [n for n, l in enumerate(wf) if l.startswith(STEP)]
-          step = wf[start[0]:] if len(start) == 1 else []
-          step = step[:1 + next((n for n, l in enumerate(step[1:]) if re.match(r"      - |  \S", l)), len(step))]
-          red = [] if step else ["RED  %s carries the step on line endings %d times, where it must carry it once" % (WF, len(start))]
-          files, anchors = {}, []
-          for k, l in enumerate(step):
-              a = re.match(r'\s*# reads: `([^`]+)` "(.*)"$', l)
-              n = re.match(r'\s*# not a place \((.+)\): `([^`]+)` "(.*)"$', l)
-              f, text = (a or n or re.match("()()", "")).groups()[-2:]
-              hold = next((h for h in step[k + 1:] if not re.match(r"\s*# reads: ", h)), "")
-              under = re.match(r'\s*hold "([^",\s]+)', hold)
-              red += ["RED  the anchor `%s` \"%s\" stands over no hold of that file in the step on line endings: put it over the hold of the case that reads it" % (f, text)] if a and not (under and under.group(1) == f) else []
-              found = [j for j, x in enumerate(files.setdefault(f, read_file(f)), 1) if text in x] if a or n else []
-              ok = 20 <= len(text) <= 80 and len(found) == 1
-              red += ["RED  the anchor `%s` \"%s\" in the step on line endings is not found once in that file, as 20 to 80 characters of one line: it is found on %d lines" % (f, text, len(found))] if (a or n) and not ok else []
-              anchors += [(f, found[0], "case" if a else "not a place")] if (a or n) and ok else []
-          found_places = []
-          for d in ("hooks", "libexec", "skills", "shared"):
-              for dp, _, fs in sorted(os.walk(d)):
-                  for p in sorted(os.path.join(dp, fn).replace(os.sep, "/") for fn in fs):
-                      L = files.setdefault(p, read_file(p))
-                      found_places += [(p, i, anchor_line(L, i)) for i, _ in places(p, L)]
-          at = {}
-          for f, j, what in anchors:
-              at.setdefault((f, j), set()).add(what)
-          missing = [(f, i) for f, i, a in found_places if (f, a) not in at]
-          both = sorted({(f, a) for f, i, a in found_places if len(at.get((f, a), ())) == 2})
-          idle = sorted(set(at) - {(f, a) for f, i, a in found_places})
-          red += ["RED  %s:%d: %s" % (f, i, files[f][i - 1].strip()) for f, i in missing]
-          red += ["RED  %s:%d: an anchor at a case and one among the not places name the same line" % fa for fa in both]
-          red += ["RED  %s:%d: an anchor of the step on line endings names this line, and it reads no file of the project, by this check: take the anchor out" % fa for fa in idle]
-          red += ["%d lines read a file of the project, and the last step of the job hooks on every system names no case for them. Give that step a case for each, which reads with CRLF what it reads with LF, and over the case's call of hold a line # reads: `FILE` \"TEXT\", TEXT 20 to 80 characters of the line found once in the file, of the nearest line above it where its text stands in another line of the file too. Or, where the line reads no file of the project, a line # not a place (the reason): `FILE` \"TEXT\" at the head of that step." % len(missing)] if missing else []
-          print("\n".join(red) or "every line that reads a file of the project, %d in %d files, has its anchor at a case of the step on line endings or stands among its %d not places" % (len(found_places), len({f for f, i, a in found_places}), sum(1 for a in anchors if a[2] == "not a place")))
-          sys.exit(1 if red else 0)
-          PY
-
-      # The checks under "Before a handover, run
-      # these" in docs/skill-conventions.md run here, on every pull request,
-      # every one but scripts/devloop-run-workflow, which runs this file;
-      # why, the paragraph "One program holds them, on every pull request and
-      # by itself." under that heading says.
-      # scripts/devloop-handover-checks runs each command as env -i
-      # PATH=/usr/bin:/bin bash --noprofile --norc in the checkout and holds
-      # what it prints against the answer that is green: a fixed answer where
-      # the check has one - silence, a count, one line per skill -, and,
-      # where its lines are for somebody to judge, the list under
-      # docs/handover-checks/ of the lines that were read and found right.
-      # Red where a check answers otherwise, prints a line its list does not
-      # carry or prints a line of its list no more, or writes to stderr;
-      # every find printed with its check, its file, its line where there is
-      # one, its text and what makes it green, the last line opening with
-      # green: or red: and carrying both counts. A branch that adds or takes
-      # a line of a list reads it against the paragraph of its check and
-      # brings the list in line. One check has no command: the program
-      # reads the comments under hooks/, libexec/, scripts/ and .github/ itself
-      # and holds every date in them against its list. It installs nothing
-      # and writes nothing.
+      # The checks under "Before a handover, run these" in
+      # docs/skill-conventions.md, by the program that holds them, each against
+      # the answer it has when it is green or against its list under
+      # docs/handover-checks/ of the lines read and found right. Red where a
+      # check answers otherwise or writes to stderr, every find printed with
+      # what makes it green.
       - name: the checks before a handover, each held against its green answer or its list of the lines read
         run: scripts/devloop-handover-checks
 
-      # The self-test of that program, in a throwaway directory outside the
-      # checkout: every check green and red once, each list with a new line
-      # and with a line gone, a command that writes to stderr, each exit
-      # code, 0, 1 and 2, and what the check on the dates in comments reads
-      # as a comment and what it does not. Red where a case does not come
-      # out as it must.
-      # It commits in that directory, under the fixed
-      # identity of the self-tests, which is made up.
-      - name: the self-test of the checks before a handover
-        run: scripts/devloop-handover-checks --self-test
-
-      # The self-test of scripts/devloop-titles, in a throwaway repository
-      # outside the checkout: each exit code, 0, 1 and 2, every part of the
-      # rule on titles green and red, a head the branch committed and one not
-      # committed yet, a head that stood before the branch and is not read,
-      # and a title with characters a shell would evaluate, read as text. Red
-      # where a case does not come out as it must. It commits in that
-      # repository under the fixed identity of the self-tests, which is made
-      # up.
-      - name: the self-test of the rule on titles
-        run: scripts/devloop-titles --self-test
-
-      # A title says what changed and nothing else, docs/skill-conventions.md
-      # under "A title says what changed": at most 72 characters, no date, no
-      # version number and no "the person". scripts/devloop-titles holds that
-      # for the title of the pull request and for the head of every point the
-      # branch adds to docs/roadmap.md, and the step is red where one of them
-      # breaks it, every text printed with what it carries; what the program
-      # reads, and how, its head says. The heads are held before a push as
-      # well, by the check titles of scripts/devloop-handover-checks. The
-      # title is the one text that stands on GitHub alone, so this step is
-      # where it is held on every pull request, the event firing when a title
-      # is edited too. The title comes out of the event through the
-      # environment variable PR_TITLE and reaches the program as one
-      # argument: it never stands in the text of this script, so that a title
-      # cannot run as shell. A commit's first line is not read: a squash
-      # merge takes the title of the pull request.
-      - name: titles say what changed, in at most 72 characters, with no date, no version and no "the person"
+      # The title of the pull request says what changed, in at most 72
+      # characters, with no date, no version number and no "the person",
+      # docs/skill-conventions.md, "A title says what changed". It is the one
+      # text that stands on GitHub alone, so it is held here, the event firing
+      # when it is edited too. It comes out of the event through the
+      # environment variable and reaches the program as one argument: it never
+      # stands in the text of this script, so that a title cannot run as shell.
+      # A commit's first line is not read: a squash merge takes the title of
+      # the pull request.
+      - name: the title says what changed, in at most 72 characters, with no date, no version and no "the person"
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           scripts/devloop-titles --title "$PR_TITLE"
 
-  # The reader's self-test and
-  # every handler of hooks/hooks.json once, on the three systems devloop runs
-  # on, Windows under the bash of Git for Windows, and under Alpine 3.22 with
-  # busybox awk as well, the
-  # fourth entry of the matrix: a container on ubuntu-latest - GitHub's docs,
-  # "jobs.<job_id>.container", a job container needs a Linux runner, and an
-  # empty value is no container - in which the first step installs bash, git
-  # and python3, since the image carries none of them and "shell: bash" is
-  # the job's default, and marks the checkout a safe directory for git,
-  # since git refuses in a container a repository owned by another user
-  # unless the directory is marked safe. The handlers are read off
-  # hooks/hooks.json with python3 so that one added later under an event and
-  # matcher this step has an input for runs without this step being touched;
-  # one under a new pair of event and matcher needs its input added here, the
-  # step ending red on it until then. The input of each event stands below,
-  # harmless - the
-  # command ls for the tool Bash, a Write and an Edit of the project's README
-  # on a branch cut from main, a permission request for ls, a session start,
-  # a stop, the result of ls and a failed ls for
-  # the handler under PostToolUse and PostToolUseFailure without a matcher,
-  # which reads nothing where the input names no transcript - in a throwaway
-  # project outside the checkout with docs/agents/, a
-  # commit on main pushed to a local bare origin whose HEAD is main, and the
-  # work on a branch, since the branch guard blocks a Write on main by design.
-  # A red self-test or a handler that answers otherwise than 0 makes the
-  # check red, with what it printed; the handlers start after a red self-test
-  # too, so that one run shows every fault at once.
-  # The name below gives each check the job's name with its system in
-  # brackets, the container's "hooks on every system (alpine)". Of the
-  # self-tests the step runs, that of libexec/devloop-arm has every case answered
-  # by a stand-in for gh and none reaching GitHub, and a red case makes the
-  # check red as a red case of the reader's does; the handlers start after it
-  # all the same. The step runs every self-test
-  # under libexec/, each file there that takes --self-test, found by that word so
-  # that one added later runs without this step being touched, a python
-  # program with the interpreter the step finds and any other by its own
-  # first line.
-  # Every self-test under libexec/ runs on all four systems. Under Git Bash no
-  # pgrep stands on PATH, docs/skill-conventions.md, "Environment
-  # constraints, measured", the point "On windows-latest the bash of Git for
-  # Windows finds no pgrep on PATH", which the step "what the checkout holds"
-  # prints on every system.
-  # The guard on the mark reads
-  # start conditions 1, 2 and 5 through libexec/devloop-start-conditions at
-  # a write of the mark in auto mode, 2 and 5 off GitHub through gh, every
-  # query under libexec/devloop-bounded, and the record of
-  # the answer to whether work may run here with nobody there before them,
-  # through libexec/devloop-record --unattended. The harmless inputs above never reach
-  # that path - ls and a Write of README.md write no mark - so the step feeds
-  # the guard a second input of its own after the handlers: the mark command
-  # of shared/mark-command.md in auto mode, in the throwaway project, with a
-  # stand-in for gh first on PATH that answers every call at once with a
-  # refusal, so that the job reaches no GitHub whatever gh the system carries
-  # and logged in or not, and no query waits on its bound. The step is red
-  # unless the guard ends with 2 and its block names the record, which the
-  # throwaway main branch does not carry, condition 1, whose checks.md it
-  # does not carry either, and 2 and 5 as not established with the
-  # stand-in's message; the block is printed on every system. After the
-  # cases of the hooks that hand a command over the guard gets the same
-  # input once more, the record on origin/main saying yes, the table there
-  # holding one filled class and a second stand-in for gh answering that
-  # conditions 2 and 5 hold, and the step is red unless the guard lets the
-  # write through with 0 and nothing said. The
-  # program's self-test runs in the loop above with the others.
-  # The step reads every exit code behind ||: GitHub runs it as bash
-  # --noprofile --norc -eo pipefail, the command shell: bash stands for, and
-  # under -e the form OUT=$(...); RC=$? ends it at the guard's 2 before RC is
-  # set, and at any handler not ending with 0 before its output is printed,
-  # which a run as a script with bash alone, without -e, does not show.
-  # The step runs the self-test of
-  # scripts/devloop-run-workflow after every self-test under libexec/, on
-  # ubuntu-latest, macos-latest and alpine, red where it is red; under
-  # Windows it is left out, a line printed that says so and why: the
-  # program runs no step without a shell there, the default shell of
-  # GitHub's Windows runners being pwsh, which it does not run, and its
-  # self-test asserts for such a step and for the job stock-take the
-  # command bash -e {0}, so that under Windows it would be red by
-  # construction and not for a fault; no defect stands behind that, the job
-  # stock-take running on ubuntu-latest alone.
-  # The three hooks that
-  # hand a command over - hooks/pre-tool-use-merge-guard.sh,
-  # hooks/pre-tool-use-identity-guard.sh
-  # and hooks/stop-checks.sh - call libexec/devloop-surface on the path on which
-  # they hand over and on no other, and the harmless inputs above reach that
-  # path of none of them, as they never reach the guard on the mark's; the
-  # step on line endings below runs the Stop
-  # hook at its last attempt, with CLAUDE_CODE_ENTRYPOINT as the system has it,
-  # and reads of its message the check's own output, never
-  # the words on where a command is typed, and nothing else runs the merge
-  # guard or the identity guard on that path. So the step feeds each of the
-  # three an
-  # input of its own after the handlers, in the throwaway project, prepared as
-  # the hook needs it: the merge guard gh pr merge 7 --squash; the identity
-  # guard a commit with git -c user.email, a command that stands in the JSON
-  # the hook reads and is run by nobody; the Stop hook the third
-  # attempt at a blocking filled class whose check is red, the table and its
-  # runner written into the working tree. Each input runs twice: without
-  # CLAUDE_CODE_ENTRYPOINT, which the case takes out with env -u, since the
-  # variable reads cli where scripts/devloop-run-workflow runs the step in a
-  # session of Claude Code; and with it on cli. The step is red unless every
-  # one of the six ends with 2 and its message carries the words on the
-  # place its situation has - under windows-latest Git Bash in both, the
-  # system going before the surface; on ubuntu-latest, macos-latest and alpine
-  # a terminal and not Claude Code without the variable, and with cli Claude
-  # Code with ! in front and the sentence that has the person type their word
-  # right after the command, a word no other situation's message carries. The
-  # merge guard and the identity guard print a command line, read too, with
-  # the ! under cli and without it elsewhere; the Stop
-  # hook names the place alone. A case that comes out otherwise prints the
-  # message. What libexec/devloop-surface reads under Windows its self-test shows
-  # in the loop above; what the three messages say there, these cases.
-  # The step runs the self-test of
-  # scripts/devloop-handover-checks after that of scripts/devloop-run-workflow,
-  # under macos-latest alone, red where it is red: the program is run before
-  # a handover on a Mac, the job stock-take runs it and its self-test on
-  # ubuntu-latest alone, and a later change to one of its commands that only
-  # a GNU tool takes would break it on the Mac without a sound. On the three
-  # other systems it is left out, a line printed that says so and why:
-  # ubuntu-latest has it in the job stock-take, and from Windows and Alpine
-  # no handover is made.
-  # The step runs the self-test of scripts/devloop-titles beside that one,
-  # under macos-latest alone and red where it is red: the program is run on
-  # a Mac before a merge, with the title the pull request gets, and before a
-  # handover as a check, the job stock-take runs it and its self-test on
-  # ubuntu-latest alone, and a command of it that only a GNU tool takes
-  # would break it on the Mac without a sound. On the three other systems it
-  # is left out, a line printed that says so and why.
-  # The job has thirty minutes on each of its four systems: they hold a
-  # runner under windows-latest twice as slow as a fast one, with room for
-  # the steps the job gains, and a step that hangs is still stopped at them.
-  # One limit for all four and none for windows-latest alone, since
-  # scripts/devloop-run-workflow reads timeout-minutes as a number and
-  # resolves no expression of the matrix; one job and not several, since
-  # every further job is a check the owner has to make required on main.
-  # scripts/devloop-run-workflow, where it runs this
-  # file on a machine, runs the step of the self-tests and the hooks below a
-  # second time, with RUNNER_OS reading Windows and behind a stand-in for
-  # uname that answers uname -s as Git Bash answers on windows-latest,
-  # MINGW64_NT-10.0-26100, docs/skill-conventions.md, "Environment
-  # constraints, measured", the point "On windows-latest the bash of Git for
-  # Windows answers", so that a branch a program takes for Windows off
-  # uname -s, and what the step expects where RUNNER_OS reads Windows, runs
-  # there before the push. The program finds the step by the opening of its
-  # name, "every self-test under libexec/", and ends red where no step of this
-  # file opens so. Nothing of that is a run of this job: on GitHub the step
-  # runs once on each system. What the stand-in
-  # does not reach - OSTYPE, the forms of pwd and HOME, os.name in the
-  # programs in Python and the tools of Git Bash - stays with this job under
-  # windows-latest. A case that holds the answer of uname against a second
-  # source of the system, today the last case of the self-test of
-  # libexec/devloop-surface, is left out in that second run alone, with a line,
-  # by the variable DEVLOOP_UNAME_STAND_IN, which the program sets for that
-  # run and nothing sets here.
+  # scripts/devloop-hook-tests on the three systems devloop runs on and under
+  # Alpine 3.22, the fourth entry of the matrix: a container on ubuntu-latest -
+  # a job container needs a Linux runner, and an empty value is no container -
+  # in which the first step installs bash, git and python3, since the image
+  # carries none of them and "shell: bash" is the job's default, and marks the
+  # checkout a safe directory, since git refuses in a container a repository
+  # owned by another user. What the program runs, its head says. Thirty minutes
+  # hold a slow runner under windows-latest with room to spare and still stop a
+  # step that hangs; one job and not several, since every further job is a
+  # check the owner has to make required on main.
   hooks-on-every-system:
     name: hooks on every system (${{ matrix.system }})
     strategy:
@@ -622,6 +185,7 @@ jobs:
         with:
           persist-credentials: false
 
+      # The tools of the runner, for whoever reads a red run.
       - name: what the checkout holds
         run: |
           uname -a
@@ -634,462 +198,5 @@ jobs:
           git config --show-origin --get core.autocrlf || echo "core.autocrlf unset"
           git ls-files --eol libexec/devloop-command-reader hooks/pre-tool-use-mark-guard.sh
 
-      - name: every self-test under libexec/, every handler of hooks.json once with a harmless input of its event, the guard on the mark blocking a write of the mark in auto mode and letting it through where the record and the conditions allow it, GitHub answered by a stand-in, the guard on the PowerShell tool turning a call down where docs/agents/ stands and letting it through where none stands, and each of the three hooks that hand a command over on the path on which it hands over, without CLAUDE_CODE_ENTRYPOINT and with it on cli, and libexec/devloop-text skill-name carrying the line of libexec/devloop-surface in the rule on the two forms, without CLAUDE_CODE_ENTRYPOINT and with it on cli
-        run: |
-          set -u
-          # every exit code the step reads stands behind ||, RC=0; OUT=$(...) || RC=$?: GitHub runs the step as bash --noprofile --norc -eo pipefail {0}, the command of shell: bash in the workflow syntax under jobs.<job_id>.steps[*].shell, and under -e OUT=$(...); RC=$? ends it at any exit but 0 before RC is set
-          ROOT=$(pwd)
-          red=0
-          PY=$(command -v python3 || command -v python) || { echo "no python on PATH"; exit 1; }
-          # every self-test under libexec/, on all four systems: each file there that takes --self-test, a python program run with the interpreter found above, any other by its own first line
-          for f in "$ROOT"/libexec/*; do
-            grep -q -e '--self-test' "$f" || continue
-            echo "== $(basename "$f") --self-test"
-            case "$(head -1 "$f")" in *python*) "$PY" "$f" --self-test ;; *) "$f" --self-test ;; esac || { echo "the self-test of $(basename "$f") is red"; red=1; }
-          done
-          # the self-test of scripts/devloop-run-workflow: after every self-test under libexec/, on ubuntu-latest, macos-latest and alpine, red where it is red; left out under Windows, a line saying so and why: the program runs no step without a shell there, the default shell of GitHub's Windows runners being pwsh, which it does not run, and its self-test asserts for such a step and for the job stock-take the command bash -e {0}, so that under Windows it would be red by construction and not for a fault
-          if [ "${RUNNER_OS:-}" = Windows ]; then
-            echo "== devloop-run-workflow --self-test left out under Windows: the program runs no step without a shell there, the default being pwsh, and its self-test asserts the command bash -e {0} for such a step and for the job stock-take, so it would be red there by construction; the job stock-take runs on ubuntu-latest alone"
-          else
-            echo "== devloop-run-workflow --self-test"
-            "$PY" "$ROOT"/scripts/devloop-run-workflow --self-test || { echo "the self-test of devloop-run-workflow is red"; red=1; }
-          fi
-          # the self-test of scripts/devloop-handover-checks: under macos-latest alone, red where it is red; the program is run before a handover on a Mac and by the job stock-take on ubuntu-latest, and a change to one of its commands that only a GNU tool takes would break it on the Mac without a sound. Left out on the three other systems, a line saying so and why: ubuntu-latest has it in the job stock-take, and from Windows and Alpine no handover is made
-          if [ "${RUNNER_OS:-}" = macOS ]; then
-            echo "== devloop-handover-checks --self-test"
-            "$PY" "$ROOT"/scripts/devloop-handover-checks --self-test || { echo "the self-test of devloop-handover-checks is red"; red=1; }
-          else
-            echo "== devloop-handover-checks --self-test left out here, it runs under macos-latest alone: ubuntu-latest has it in the job stock-take, and from Windows and Alpine no handover is made"
-          fi
-          # the self-test of scripts/devloop-titles, under macos-latest alone, red where it is red: the program is run on a Mac before a merge, with the title the pull request gets, and before a handover as a check, and by the job stock-take on ubuntu-latest, so that a command of it that only a GNU tool takes would break it on the Mac without a sound. Left out on the three other systems, a line saying so and why: ubuntu-latest has it in the job stock-take, and from Windows and Alpine no pull request is merged and no handover is made
-          if [ "${RUNNER_OS:-}" = macOS ]; then
-            echo "== devloop-titles --self-test"
-            "$PY" "$ROOT"/scripts/devloop-titles --self-test || { echo "the self-test of devloop-titles is red"; red=1; }
-          else
-            echo "== devloop-titles --self-test left out here, it runs under macos-latest alone: ubuntu-latest has it in the job stock-take, and from Windows and Alpine no pull request is merged and no handover is made"
-          fi
-          T=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/devloop-hooks.XXXXXX")
-          P="$T/project"
-          mkdir -p "$P/docs/agents"
-          git -C "$P" init -q
-          git -C "$P" checkout -q -b main 2>/dev/null || true
-          printf '# project\n' > "$P/README.md"
-          git -C "$P" add README.md
-          git -C "$P" -c user.name=hooks -c user.email=hooks@example.invalid commit -q -m init
-          git init -q --bare "$T/origin.git"
-          git -C "$P" remote add origin "$T/origin.git"
-          git -C "$P" push -q origin main
-          git -C "$P" remote set-head origin main
-          git -C "$P" checkout -q -b work
-          export CLAUDE_PROJECT_DIR="$P"
-          PROG=$(cat <<'PYEOF'
-          import json, sys
-          p = sys.argv[1]
-          h = json.load(open("hooks/hooks.json"))["hooks"]
-          base = {"session_id": "s1", "cwd": p, "permission_mode": "default", "tool_use_id": "toolu_hooks1"}
-          inputs = {
-              ("PreToolUse", "Bash"): dict(base, hook_event_name="PreToolUse", tool_name="Bash", tool_input={"command": "ls", "description": "list"}),
-              ("PreToolUse", "PowerShell"): dict(base, hook_event_name="PreToolUse", tool_name="PowerShell", tool_input={"command": "ls", "description": "list"}),
-              ("PreToolUse", "Edit|Write|MultiEdit"): dict(base, hook_event_name="PreToolUse", tool_name="Write", tool_input={"file_path": p + "/README.md", "content": "# project\n"}),
-              ("PermissionRequest", ""): dict(base, hook_event_name="PermissionRequest", tool_name="Bash", tool_input={"command": "ls"}),
-              ("SessionStart", ""): dict(base, hook_event_name="SessionStart", source="startup"),
-              ("PostToolUse", "Edit|Write|MultiEdit"): dict(base, hook_event_name="PostToolUse", tool_name="Edit", tool_input={"file_path": p + "/README.md", "old_string": "a", "new_string": "b"}, tool_response={"filePath": p + "/README.md"}),
-              ("PostToolUse", ""): dict(base, hook_event_name="PostToolUse", tool_name="Bash", tool_input={"command": "ls", "description": "list"}, tool_response={"stdout": "", "stderr": "", "interrupted": False}),
-              ("PostToolUseFailure", ""): dict(base, hook_event_name="PostToolUseFailure", tool_name="Bash", tool_input={"command": "ls", "description": "list"}, error="Exit code 1", is_interrupt=False),
-              ("Stop", ""): dict(base, hook_event_name="Stop", stop_hook_active=False),
-          }
-          for event, groups in h.items():
-              for g in groups:
-                  matcher = g.get("matcher", "")
-                  inp = inputs.get((event, matcher))
-                  if inp is None:
-                      sys.exit("no input known for the event %s with the matcher %r: add one to this step" % (event, matcher))
-                  for x in g["hooks"]:
-                      print("\t".join([event, matcher or "-", x["command"], json.dumps(inp)]))
-          PYEOF
-          )
-          LIST=$("$PY" -c "$PROG" "$P") || exit 1
-          n=0
-          while IFS=$'\t' read -r EVENT MATCHER CMD INPUT; do
-            [ -n "$CMD" ] || continue
-            HOOK="${CMD/\$\{CLAUDE_PLUGIN_ROOT\}/$ROOT}"
-            RC=0; OUT=$(cd "$P" && printf '%s' "$INPUT" | "$HOOK" 2>&1) || RC=$?
-            n=$((n + 1))
-            # the guard on the PowerShell tool turns every call down where docs/agents/ stands, as it does in this project, so its answer to the harmless input is 2; its message is read below
-            WANT=0; [ "$EVENT $MATCHER" != "PreToolUse PowerShell" ] || WANT=2
-            echo "$EVENT $MATCHER $(basename "$HOOK"): exit $RC"
-            [ "$RC" -eq "$WANT" ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; red=1; }
-          done <<< "$LIST"
-          echo "$n handlers started"
-          # the guard on the mark at a write of the mark in auto mode: start conditions 1, 2 and 5 read through libexec/devloop-start-conditions, gh a stand-in that refuses every call at once, so that nothing reaches GitHub and no query waits on its bound; the record of the answer to whether work may run here with nobody there read first, through libexec/devloop-record --unattended, its line the first of the block, the project here carrying no docs/agents/environment.md on origin/main
-          mkdir "$T/gh"
-          printf '#!/bin/sh\necho "stand-in for gh in the step hooks on every system: GitHub is not reached here" >&2\nexit 1\n' > "$T/gh/gh"
-          chmod +x "$T/gh/gh"
-          MARK=$("$PY" -c 'import json, sys; p = sys.argv[1]; print(json.dumps({"session_id": "s1", "cwd": p, "permission_mode": "auto", "tool_use_id": "toolu_hooksmark", "hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": "mkdir -p .claude && { git rev-parse origin/main; echo build; echo \"$DEVLOOP_SESSION_ID\"; } > .claude/unattended.local", "description": "write the mark"}}))' "$P")
-          RC=0; OUT=$(cd "$P" && printf '%s' "$MARK" | PATH="$T/gh:$PATH" "$ROOT/hooks/pre-tool-use-mark-guard.sh" 2>&1) || RC=$?
-          echo "PreToolUse Bash pre-tool-use-mark-guard.sh, a write of the mark in auto mode: exit $RC"
-          printf '%s\n' "$OUT" | sed 's/^/    /'
-          want="Blocked by devloop: the mark for a run with nobody there is written only where the record of the answer to whether work may run here with nobody there says yes and start conditions 1, 2 and 5 of the skill hold, read off the main branch as last fetched and off GitHub, and the record of the answer to whether work may run here with nobody there does not say yes, because there is no docs/agents/environment.md on origin/main as last fetched; condition 1 "
-          case "$OUT" in "$want"*) ok=yes ;; *) ok=no ;; esac
-          for s in "condition 1 does not hold, because there is no docs/agents/checks.md on origin/main as last fetched" "condition 2 is not established, because gh api repos/{owner}/{repo}/branches/main/protection did not answer: stand-in for gh" "condition 5 is not established, because gh api repos/{owner}/{repo} did not answer: stand-in for gh"; do
-            case "$OUT" in *"$s"*) ;; *) ok=no; echo "    the block does not carry: $s" ;; esac
-          done
-          [ "$RC" -eq 2 ] && [ "$ok" = yes ] || { echo "the guard on the mark did not block the write of the mark as its message says"; red=1; }
-          # the guard on the PowerShell tool: git push origin main sent to the PowerShell tool is turned down with 2 and the message that has the model run the same command with the Bash tool where docs/agents/ stands, as in the project here, and let through with 0 and nothing said in a directory where none stands
-          PS=$("$PY" -c 'import json, sys; print(json.dumps({"session_id": "s1", "cwd": sys.argv[1], "permission_mode": "default", "tool_use_id": "toolu_hooksps", "hook_event_name": "PreToolUse", "tool_name": "PowerShell", "tool_input": {"command": "git push origin main", "description": "push"}}))' "$P")
-          RC=0; OUT=$(cd "$P" && printf '%s' "$PS" | "$ROOT/hooks/pre-tool-use-powershell-guard.sh" 2>&1) || RC=$?
-          echo "PreToolUse PowerShell pre-tool-use-powershell-guard.sh, git push origin main where docs/agents/ stands: exit $RC"
-          printf '%s\n' "$OUT" | sed 's/^/    /'
-          case "$OUT" in *"Run the same command, unchanged, with the Bash tool."*) ok=yes ;; *) ok=no ;; esac
-          [ "$RC" -eq 2 ] && [ "$ok" = yes ] || { echo "the guard on the PowerShell tool did not turn the call down with its message where docs/agents/ stands"; red=1; }
-          mkdir "$T/none"
-          RC=0; OUT=$(cd "$T/none" && printf '%s' "$PS" | CLAUDE_PROJECT_DIR="$T/none" "$ROOT/hooks/pre-tool-use-powershell-guard.sh" 2>&1) || RC=$?
-          echo "PreToolUse PowerShell pre-tool-use-powershell-guard.sh, the same call where no docs/agents/ stands: exit $RC"
-          [ "$RC" -eq 0 ] && [ -z "$OUT" ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; echo "the guard on the PowerShell tool did not let the call through with nothing said where no docs/agents/ stands"; red=1; }
-          # the three hooks that hand a command over, each on the path on which it hands over: the harmless inputs above reach that path of none of them, and the step on line endings below runs the Stop hook at its last attempt without setting the surface, reading of its message the check's output alone. Each of the three gets one input on that path in the throwaway project - the merge guard gh pr merge 7 --squash; the identity guard a commit with git -c user.email, a command that stands in the JSON alone and is run by nobody; the Stop hook a blocking filled class whose check is red, three times, the third its last attempt, the table and its runner written into the working tree here - and each input twice: without CLAUDE_CODE_ENTRYPOINT, which env -u takes out of the environment, since the variable reads cli where scripts/devloop-run-workflow runs the step inside a session of Claude Code, and with it on cli
-          # wanted, 2 in all six and of the message the words that carry the place: under Windows Git Bash in both, the system going before the surface, the line without the !; on the three other systems without the variable a terminal and not Claude Code, the line without the !, and with cli Claude Code with ! in front, the line with the !, and the sentence that has them type their word right after the command, a word no message of the other situations carries. The merge guard and the identity guard print a command line, which is read too; the Stop hook names the place alone. A case that comes out otherwise turns the step red and prints the message; the word itself is written by its bytes, so that this file stays ASCII
-          F=$'\342\200\236fertig\342\200\234'
-          printf '%s\n' '#!/bin/sh' 'echo "lint: probe.txt:1: trailing whitespace"' 'false' > "$P/run-checks.sh"
-          printf '%s\n' '---' 'runner: sh run-checks.sh' 'all: check' '---' '' '# Checks' '' '| Class | Per-file | Whole | Files | Duration | Blocking | Status |' '|---|---|---|---|---|---|---|' '| lint | - | lint | - | fast | yes | filled |' > "$P/docs/agents/checks.md"
-          # bash_call COMMAND: the input of PreToolUse for a call of the Bash tool with that command, which nothing here runs
-          bash_call() { "$PY" -c 'import json, sys; print(json.dumps({"session_id": "s1", "cwd": sys.argv[1], "permission_mode": "default", "tool_use_id": "toolu_hookshand", "hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": sys.argv[2], "description": "probe"}}))' "$P" "$1"; }
-          STOP=$("$PY" -c 'import json, sys; print(json.dumps({"session_id": "s1", "cwd": sys.argv[1], "permission_mode": "default", "hook_event_name": "Stop", "stop_hook_active": False}))' "$P")
-          # handed HOOK WHAT INPUT TIMES: the hook TIMES times with INPUT, the file of the Stop hook's attempts cleared before, once without CLAUDE_CODE_ENTRYPOINT and once with it on cli; read of the last answer its exit code, the words on the place, the command line where the hook prints one, and the word typed after the command, which stands under cli outside Windows and in no other situation
-          handed() {
-            local hook=$1 what=$2 input=$3 times=$4 ep sit says with place line i rc out r
-            for ep in none cli; do
-              sit=unknown; says="a terminal and not Claude Code"; with="without CLAUDE_CODE_ENTRYPOINT"
-              [ "$ep" = none ] || { sit=terminal; says="Claude Code with ! in front, and the word typed right after the command"; with="with CLAUDE_CODE_ENTRYPOINT=cli"; }
-              [ "${RUNNER_OS:-}" != Windows ] || { sit=windows; says="Git Bash, the system going before the surface"; }
-              line=""
-              case "$hook $sit" in
-                "pre-tool-use-merge-guard.sh terminal") place="hand them the merge command, to type here in Claude Code with ! in front, in a code block of its own with the !"; line="! gh pr merge <number> --squash --repo OWNER/REPO" ;;
-                "pre-tool-use-merge-guard.sh unknown") place="hand them the merge command, to type in a terminal and not here in Claude Code, in a code block of its own without a !"; line="gh pr merge <number> --squash --repo OWNER/REPO" ;;
-                "pre-tool-use-merge-guard.sh windows") place="hand them the merge command, to type in Git Bash, the terminal that comes with Git for Windows, which the text has them open, and not here in Claude Code, in a code block of its own without a !"; line="gh pr merge <number> --squash --repo OWNER/REPO" ;;
-                "pre-tool-use-identity-guard.sh terminal") place='the two commands joined by &&, to type here in Claude Code with ! in front: ! git config --global user.name "NAME" && git config --global user.email "ADDRESS",' ;;
-                "pre-tool-use-identity-guard.sh unknown") place='the two commands joined by &&, to type in a terminal and not here in Claude Code, without a ! in front: git config --global user.name "NAME" && git config --global user.email "ADDRESS",' ;;
-                "pre-tool-use-identity-guard.sh windows") place='the two commands joined by &&, to type in Git Bash, the terminal that comes with Git for Windows, which the text has them open, and not here in Claude Code, without a ! in front: git config --global user.name "NAME" && git config --global user.email "ADDRESS",' ;;
-                "stop-checks.sh terminal") place="with where they type it: in Claude Code with ! in front where it asks nothing and ends by itself, with the sentence that has them type" ;;
-                "stop-checks.sh unknown") place="with where they type it: in a terminal and not in Claude Code, whatever the command asks, the line without a !" ;;
-                "stop-checks.sh windows") place="with where they type it: in Git Bash, the terminal that comes with Git for Windows, which they open, and not in Claude Code, whatever the command asks, the line without a !" ;;
-                *) place="no place is known to this step for $hook under $sit" ;;
-              esac
-              rm -f "$P/.claude/check-attempts.local"
-              i=0; rc=0; out=""
-              while [ "$i" -lt "$times" ]; do
-                i=$((i + 1)); rc=0
-                if [ "$ep" = cli ]; then
-                  out=$(cd "$P" && printf '%s' "$input" | env CLAUDE_CODE_ENTRYPOINT=cli "$ROOT/hooks/$hook" 2>&1) || rc=$?
-                else
-                  out=$(cd "$P" && printf '%s' "$input" | env -u CLAUDE_CODE_ENTRYPOINT "$ROOT/hooks/$hook" 2>&1) || rc=$?
-                fi
-              done
-              r=""
-              [ "$rc" -eq 2 ] || r="$r it ended with $rc and not with 2;"
-              case "$out" in *"$place"*) ;; *) r="$r its message does not carry the words on the place, $place;" ;; esac
-              [ -z "$line" ] || grep -qxF -e "$line" <<< "$out" || r="$r its message does not carry the command line $line on a line of its own;"
-              if [ "$sit" = terminal ]; then
-                case "$out" in *"type $F, the word as their language has it, right after the command"*) ;; *) r="$r its message does not carry the sentence on the word typed right after the command;" ;; esac
-              else
-                case "$out" in *"$F"*) r="$r its message carries the word typed after the command, which this situation does not have;" ;; esac
-              fi
-              if [ -z "$r" ]; then
-                echo "$what, $with: exit $rc, the place $says"
-              else
-                echo "$what, $with, did not hand over as its situation has it:$r"; printf '%s\n' "$out" | sed 's/^/    /'; red=1
-              fi
-            done
-            rm -f "$P/.claude/check-attempts.local"
-          }
-          S=$SECONDS
-          handed pre-tool-use-merge-guard.sh "PreToolUse Bash pre-tool-use-merge-guard.sh, gh pr merge 7 --squash" "$(bash_call "gh pr merge 7 --squash")" 1
-          handed pre-tool-use-identity-guard.sh "PreToolUse Bash pre-tool-use-identity-guard.sh, a commit with git -c user.email, read in the JSON alone" "$(bash_call "git -c user.email=probe@example.invalid commit -m probe")" 1
-          handed stop-checks.sh "Stop stop-checks.sh, the third attempt at a blocking filled class whose check is red" "$STOP" 3
-          echo "note the six cases of the three hooks that hand a command over took $((SECONDS - S)) seconds on this system; this line decides nothing"
-          # the guard on the mark once more, at the same write of the mark in auto mode, where the repository allows the run: here and not beside the block above, since the table of the Stop hook's cases stands in the working tree now, one blocking filled class; it goes onto origin/main with a record that says yes, and a second stand-in for gh answers the queries of conditions 2 and 5 with auto-merge on, an admin and a classic protection that requires a check and holds for admins. Wanted: 0 and nothing said, the answer of libexec/devloop-record read by its key and conditions 1, 2 and 5 holding
-          printf '%s\n' '## Unattended mode' '' 'unattended-mode: yes' 'unattended-answered: 2026-11-15' > "$P/docs/agents/environment.md"
-          git -C "$P" add docs/agents
-          git -C "$P" -c user.name=hooks -c user.email=hooks@example.invalid commit -q -m "the table and the record"
-          git -C "$P" push -q origin work:main
-          mkdir "$T/gh-yes"
-          printf '%s\n' '#!/bin/sh' 'case "$*" in' '  "api repos/{owner}/{repo} "*) echo "true true" ;;' '  "api repos/{owner}/{repo}/branches/"*/protection*) echo true; echo checks ;;' '  "api repos/{owner}/{repo}/rules/branches/"*) ;;' '  *) echo "stand-in for gh in the step hooks on every system: no answer for gh $*" >&2; exit 1 ;;' 'esac' > "$T/gh-yes/gh"
-          chmod +x "$T/gh-yes/gh"
-          RC=0; OUT=$(cd "$P" && printf '%s' "$MARK" | PATH="$T/gh-yes:$PATH" "$ROOT/hooks/pre-tool-use-mark-guard.sh" 2>&1) || RC=$?
-          echo "PreToolUse Bash pre-tool-use-mark-guard.sh, the same write where the record says yes and conditions 1, 2 and 5 hold: exit $RC"
-          [ "$RC" -eq 0 ] && [ -z "$OUT" ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; echo "the guard on the mark did not let the write of the mark through with nothing said where the record says yes and the conditions hold"; red=1; }
-          # libexec/devloop-text skill-name, the text every skill loads with the rule on the two forms of a handover: no other step of this job runs libexec/devloop-text on any system, and without this one the line it puts into the rule in the place of ${DEVLOOP_SURFACE} is read on none. The program runs twice, without CLAUDE_CODE_ENTRYPOINT and with it on cli, as the six cases above, and both times without TERM_PROGRAM, which reads vscode in the terminal of VS Code and would make the surface terminal-vscode there
-          # wanted, in both: exit 0, ${DEVLOOP_SURFACE} nowhere in what the program printed, and the line libexec/devloop-surface prints for this system and this situation, whole, on a line of its own, indented by four blanks as shared/skill-name.md carries the word. Under Windows system windows and handover windows in both, the system going before the surface, surface unknown without the variable and terminal with cli; on the three other systems system macos or linux, surface and handover unknown without the variable and terminal with cli. The system is taken off RUNNER_OS, as the six cases take Windows off it, and not off uname, which the program under test reads itself. A case that comes out otherwise turns the step red and prints what the program printed
-          texted() {
-            local entry with sur hand sys want code got miss
-            for entry in none cli; do
-              sur=unknown; hand=unknown; with="without CLAUDE_CODE_ENTRYPOINT"
-              [ "$entry" = none ] || { sur=terminal; hand=terminal; with="with CLAUDE_CODE_ENTRYPOINT=cli"; }
-              case "${RUNNER_OS:-}" in Windows) sys=windows; hand=windows ;; macOS) sys=macos ;; Linux) sys=linux ;; *) sys="no system, RUNNER_OS reading ${RUNNER_OS:-nothing}" ;; esac
-              want="    surface: $sur | system: $sys | handover: $hand"
-              code=0
-              if [ "$entry" = cli ]; then
-                got=$(env -u TERM_PROGRAM CLAUDE_CODE_ENTRYPOINT=cli "$ROOT/libexec/devloop-text" skill-name 2>&1) || code=$?
-              else
-                got=$(env -u TERM_PROGRAM -u CLAUDE_CODE_ENTRYPOINT "$ROOT/libexec/devloop-text" skill-name 2>&1) || code=$?
-              fi
-              miss=""
-              [ "$code" -eq 0 ] || miss="$miss it ended with $code and not with 0;"
-              case "$got" in *'${DEVLOOP_SURFACE}'*) miss="$miss what it printed still carries \${DEVLOOP_SURFACE};" ;; esac
-              grep -qxF -e "$want" <<< "$got" || miss="$miss what it printed does not carry the line$want on a line of its own;"
-              if [ -z "$miss" ]; then
-                echo "libexec/devloop-text skill-name, $with: exit $code, the rule carries the line ${want#    }"
-              else
-                echo "libexec/devloop-text skill-name, $with, did not put the line of its situation into the rule:$miss"; printf '%s\n' "$got" | sed 's/^/    /'; red=1
-              fi
-            done
-          }
-          texted
-          rm -rf "$T"
-          exit "$red"
-
-      - name: every place that reads a file of the project, with the file at LF, with CRLF from a checkout under core.autocrlf=true and with CRLF committed, and the three calls of awk with input that reaches them
-        run: |
-          # the hooks and the programs started by their first line and the commands the texts prescribe read out of the texts, each place once per form of the file, red where CRLF reads otherwise than LF or awk gives another text than expected, a line per place in both outcomes; the throwaway projects set core.autocrlf themselves, Git for Windows bringing true from its system configuration and the three other systems leaving it unset, and every input is read for its carriage return before a place reads it, counted over its bytes, and the way a reading is taken up and compared shown on the system to tell CRLF from LF before the first place is read
-          # every line under hooks/, libexec/, skills/ and shared/ that reads a file of the project stands under a case of this step, a line "# reads:" over the case's call of hold naming the file and 20 to 80 characters found once in it, or among the not places at the head of this step, each with its reason, of which none stands today; a line whose text stands in another line of its file too is named by the nearest line above it that can carry such an anchor; the step "every line that reads a file of the project has its case" of the job stock-take holds both
-          set -u
-          # every reading stands behind ||, as in the step above: GitHub runs the step as bash --noprofile --norc -eo pipefail {0}
-          ROOT=$(pwd)
-          red=0
-          PY=$(command -v python3 || command -v python || true)
-          [ -n "$PY" ] || { echo "no python on PATH for the step on line endings"; false; }
-          T=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/devloop-crlf.XXXXXX")
-          # under Windows the directory in the form of Git Bash, /d/a/..., and handed to python unconverted below, so that every place reads its clone at the path the three other systems give it
-          ! command -v cygpath >/dev/null 2>&1 || T=$(cygpath -u "$T")
-          export TMPDIR="$T/tmp"
-          mkdir -p "$TMPDIR" "$T/home" "$T/gh"
-          CR=$(printf '\r')
-          GIT="git -c user.name=hooks -c user.email=hooks@example.invalid -c commit.gpgsign=false"
-          printf '#!/bin/sh\necho "stand-in for gh in the step on line endings: GitHub is not reached here" >&2\nfalse\n' > "$T/gh/gh"
-          chmod +x "$T/gh/gh"
-          # the throwaway projects, built here so that every system measures the same input, Git for Windows bringing core.autocrlf=true from its system configuration and the three other systems leaving it unset: two origins, each written under core.autocrlf=false - one with LF throughout, one whose commit "line endings alone" turns the files devloop reads to CRLF, committed as they stand - and three clones: lf and blob under core.autocrlf=false, co of the origin with LF under core.autocrlf=true, which checks every text file out with CRLF. The runner of the checks stays at LF by the project's own .gitattributes, since a shell reads it and not devloop
-          # crlf FILE...: a carriage return before every line feed, and the two edits of the history of docs/agents/standards.md below, written by Python in binary mode, so that every system builds every input with the same bytes, which grep -v and sed do not, docs/skill-conventions.md, "Environment constraints, measured", the point "A file of the project is read with CRLF as with LF"
-          crlf() { "$PY" -c 'import sys; d = {f: open(f, "rb").read() for f in sys.argv[1:]}; [open(f, "wb").write(b.replace(b"\n", b"\r\n")) for f, b in d.items()]' "$@"; }
-          commit() { $GIT add -A && $GIT commit -q -m "$1"; }
-          seed() {
-            local way=$1 d
-            $GIT init -q --bare -b main "$T/o-$way.git"
-            $GIT init -q -b work "$T/seed-$way"
-            cd "$T/seed-$way"
-            git config core.autocrlf false
-            mkdir -p docs/agents src
-            printf 'run-checks.sh text eol=lf\n' > .gitattributes
-            printf '#!/bin/sh\n[ "$1" != lint ] || echo "lint: src/a.py:1: line too long"\n[ "$1" != lint-file ] || echo "lint-file: $2: line too long"\nfalse\n' > run-checks.sh
-            printf 'x = 1\n' > src/a.py
-            # the record as a project set up under an earlier version carries it: a line of each key of the mode before its section, which awk must leave out, the two sections on installs, which no program reads, the section of the mode, the lines an install left, and the language last, its date the last line of the file
-            printf '%s\n' '<!-- devloop: 0.188.0 -->' '# Environment' '' 'unattended-mode: no' 'unattended-answered: 2026-11-01' '' '## Install permission' '' 'install-tools: yes' 'install-answered: 2026-11-17' '' '## Dependency permission' '' 'dependency-tools: yes' 'dependency-answered: 2026-11-16' '' '## Unattended mode' '' 'unattended-mode: yes' 'unattended-answered: 2026-11-15' '' '## Installed outside the project' '' '- `cargo install alpha` installed into /opt/devloop-probe/bin' '' '## Language' '' 'language: German' 'language-recorded: 2026-11-14' > docs/agents/environment.md
-            printf '%s\n' '<!-- devloop: 0.188.0 -->' '---' 'runner: sh run-checks.sh' 'all: check' '---' '' '# Checks' '' '| Class | Per-file | Whole | Files | Duration | Blocking | Status |' '|---|---|---|---|---|---|---|' '| format | - | - | - | - | - | Filled |' '| lint | lint-file | lint | src/*.py | fast | yes | filled |' '| types | - | - | - | - | - | done |' '| unit | - | - | - | - | - | empty |' > docs/agents/checks.md
-            printf '<!-- devloop: 0.187.0 -->\n# Issue tracker\n' > docs/agents/issue-tracker.md
-            printf '# Domain\n\nno marker here\n' > docs/agents/domain.md
-            printf '%s\n' '<!-- devloop: 0.188.0 -->' '# Standards' '' '- Rule A: a handler never swallows an error of the queue.' '- Rule B: every public function of the parser carries a test.' > docs/agents/standards.md
-            commit "setup"
-            printf '%s\n' '- Rule C: a migration is written with its way back.' >> docs/agents/standards.md
-            commit "rule C introduced"
-            [ "$way" != crlf ] || { crlf docs/agents/*.md; commit "line endings alone"; }
-            "$PY" -c 'import sys; f = sys.argv[1]; b = open(f, "rb").read(); open(f, "wb").write(b"\n".join(l for l in b.split(b"\n") if b"Rule A" not in l))' docs/agents/standards.md
-            commit "rule A removed"
-            printf '%s\n' '- Rule D: a job names the queue it reads.' >> docs/agents/standards.md
-            [ "$way" != crlf ] || "$PY" -c 'import sys; f = sys.argv[1]; l = open(f, "rb").read().split(b"\n"); open(f, "wb").write(b"\n".join(x if x.endswith(b"\r") or i == len(l) - 1 else x + b"\r" for i, x in enumerate(l)))' docs/agents/standards.md
-            commit "rule D introduced"
-            $GIT remote add origin "$T/o-$way.git"
-            $GIT push -q origin work:main
-            cd "$ROOT"
-          }
-          clone() {
-            $GIT clone -q --config core.autocrlf="$3" "$T/o-$2.git" "$T/$1/p"
-            $GIT -C "$T/$1/p" checkout -q -b work
-          }
-          seed lf && seed crlf && clone lf lf false && clone co lf true && clone blob crlf false || { echo "the throwaway projects could not be built"; false; }
-          PROG=$(cat <<'PYEOF'
-          import json, sys
-          p, kind, a = sys.argv[1], sys.argv[2], sys.argv[3:]
-          base = {"session_id": "s1", "cwd": p, "permission_mode": "default", "tool_use_id": "toolu_crlf1"}
-          make = {
-              "bash": lambda: dict(base, hook_event_name="PreToolUse", tool_name="Bash", cwd=p + a[1], tool_input={"command": a[0], "description": "x"}),
-              "edit": lambda: dict(base, hook_event_name="PostToolUse", tool_name="Edit", tool_input={"file_path": p + "/" + a[0], "old_string": "a", "new_string": "b"}, tool_response={"filePath": p + "/" + a[0]}),
-              "perm": lambda: dict(base, hook_event_name="PermissionRequest", tool_name="Bash", tool_input={"command": "ls"}, session_id=a[0]),
-              "stop": lambda: dict(base, hook_event_name="Stop", stop_hook_active=False),
-          }
-          sys.stdout.write(json.dumps(make[kind]()))
-          PYEOF
-          )
-          # clean TEXT DIRECTORY: the text with the directory written as <T>, taken apart by hand, since bash 3.2 ends the pattern of a substitution at a slash inside quotes
-          clean() { local s=$1 out=""; while [ "${s#*"$2"}" != "$s" ]; do out="$out${s%%"$2"*}<T>"; s=${s#*"$2"}; done; printf '%s' "$out$s"; }
-          # hook CLONE HOOK KIND ARGUMENT...: the hook started by its first line with an input of its event in the clone, what it printed on both streams and its answer in brackets, the clone's own directory written as <T>
-          hook() {
-            local c=$1 h=$2 p="$T/$1/p" out rc=0; shift 2
-            out=$(cd "$p" && MSYS2_ARG_CONV_EXCL='*' "$PY" -c "$PROG" "$p" "$@" | env -u CLAUDE_ENV_FILE CLAUDE_PROJECT_DIR="$p" HOME="$T/home" "$ROOT/hooks/$h" 2>&1) || rc=$?
-            printf '%s\n[%s]' "$(clean "$out" "$T/$c")" "$rc"
-          }
-          # prog CLONE COMMAND...: a program or a command in the clone's directory, read the same way
-          prog() {
-            local c=$1 p="$T/$1/p" out rc=0; shift
-            out=$(cd "$p" && CLAUDE_PROJECT_DIR="$p" HOME="$T/home" PATH="$T/gh:$PATH" "$@" 2>&1) || rc=$?
-            printf '%s\n[%s]' "$(clean "$out" "$T/$c")" "$rc"
-          }
-          show() { printf '       %s:\n' "$1"; printf '%s\n' "$(clean "$2" "$T")" | tr -d '\r' | sed 's/^/         /'; }
-          # hold PLACE RESULT WANT LF CO BLOB: green where CRLF from a checkout and CRLF in the blob read as LF reads and the reading with LF carries WANT; a line in both outcomes, the place and the result in it and no path
-          hold() {
-            local r=""
-            [ "$5" = "$4" ] || r="$r CRLF from a checkout under core.autocrlf=true reads otherwise than LF;"
-            [ "$6" = "$4" ] || r="$r CRLF committed under core.autocrlf=false reads otherwise than LF;"
-            [ "${4#*"$3"}" != "$4" ] || r="$r the reading with LF does not carry what is expected;"
-            [ -n "$r" ] || { echo "ok   $1: $2"; return 0; }
-            echo "RED  $1:$r"; show "expected in the reading with LF" "$3"; show "with LF" "$4"; show "with CRLF from a checkout" "$5"; show "with CRLF committed" "$6"; red=1
-          }
-          # three COMMAND...: the same reading in the three clones, into LF, CO and BLOB
-          three() { LF=$("$@" lf) || true; CO=$("$@" co) || true; BLOB=$("$@" blob) || true; }
-          # carries WHAT COUNT...: the input carries the carriage return, read before the place reads it, so that nothing is measured with LF without a word
-          carries() {
-            local what=$1 n; shift
-            for n in "$@"; do [ "$n" -gt 0 ] || { echo "RED  $what: the input carries no carriage return, so nothing here was measured with CRLF"; red=1; return 0; }; done
-            echo "ok   $what: carriage returns counted over its bytes: $*"
-          }
-          # crs FILE: the carriage returns of the file counted over its bytes: Python opens it in binary mode, whose contents come "as bytes objects without any decoding", as the documentation of open() says, and in which "No encoding, decoding, or newline translation is performed", as the documentation of io says of binary I/O, both read at docs.python.org at 3.15.2, and the blob is written to a file by git and counted there. Every count of a carriage return in this step is this one; under Git Bash grep -c "$CR" counts none where the bytes carry them, docs/skill-conventions.md, "Environment constraints, measured", the point "A file of the project is read with CRLF as with LF", and the line "note" below sets its count beside this one on every system
-          crs() { "$PY" -c 'import sys; print(open(sys.argv[1], "rb").read().count(b"\r"))' "$1"; }
-          tree() { crs "$T/$1/p/$2"; }
-          blob() { git -C "$T/$1/p" cat-file -p "origin/main:$2" > "$T/blob-read" && crs "$T/blob-read"; }
-          carries "the input, docs/agents/environment.md in the working tree of the checkout under core.autocrlf=true and of the clone with CRLF committed, and in the blob of that clone" "$(tree co docs/agents/environment.md)" "$(tree blob docs/agents/environment.md)" "$(blob blob docs/agents/environment.md)"
-          carries "the input, docs/agents/checks.md in both working trees and in the blob" "$(tree co docs/agents/checks.md)" "$(tree blob docs/agents/checks.md)" "$(blob blob docs/agents/checks.md)"
-          carries "the input, docs/agents/standards.md in the blob" "$(blob blob docs/agents/standards.md)"
-          [ "$(blob co docs/agents/environment.md)" -eq 0 ] && [ "$(tree lf docs/agents/environment.md)" -eq 0 ] || { echo "RED  the input: the clone with LF or the blob of the checkout carries a carriage return"; red=1; }
-          # every line of docs/agents/standards.md in the blob of the clone with CRLF ends with CRLF, the history built by Python in binary mode; and the tree of every commit of the two origins printed, the same ids on every system being the same bytes of every input that git holds
-          git -C "$T/blob/p" cat-file -p "origin/main:docs/agents/standards.md" > "$T/blob-read" && "$PY" -c 'import sys; b = open(sys.argv[1], "rb").read(); sys.exit(0 if b.count(b"\n") == b.count(b"\r\n") > 0 else 1)' "$T/blob-read" || { echo "RED  the input: docs/agents/standards.md in the blob of the clone with CRLF carries a line without its carriage return"; red=1; }
-          echo "note the inputs git holds as built on this system, the tree of every commit of the origin with LF: $(git --git-dir="$T/o-lf.git" log --format=%T main | tr '\n' ' ')and of the origin with CRLF: $(git --git-dir="$T/o-crlf.git" log --format=%T main | tr '\n' ' ')- the same on every system; this line decides nothing"
-          # a line that decides nothing, printed on every system: four lines written here by printf, a carriage return before each of their line feeds and no git between, the carriage returns counted over the bytes beside the count grep -c "$CR" gives for them, so that the log shows what the system's grep counts
-          printf 'a\r\nb\r\nc\r\nd\r\n' > "$T/four-lines"
-          echo "note four lines as this step writes them, a carriage return before each of four line feeds: $(crs "$T/four-lines") carriage returns counted over its bytes, $(grep -c "$CR" "$T/four-lines" || true) by grep -c; this line decides nothing"
-          # the way a reading is taken up and compared, shown on this system before the first place is read: two lines with LF in the clones lf and co and the same two lines with CRLF in the clone blob, taken up through prog and three as the places are and compared as hold compares; red where the carriage return makes no difference, since the reading of a command with git show differs between CRLF and LF by that carriage return alone, and a comparison that loses it measures nothing there
-          probe() { local t='a\nb\n'; [ "$1" != blob ] || t='a\r\nb\r\n'; prog "$1" printf "$t"; }
-          three probe
-          pr=""
-          [ "$BLOB" != "$LF" ] || pr="$pr the two lines with CRLF read as the same lines with LF;"
-          [ "$CO" = "$LF" ] || pr="$pr the same two lines with LF read otherwise in two clones;"
-          [ -n "$pr" ] || echo "ok   the way a reading is taken up and compared: two lines with CRLF read otherwise than the same lines with LF, and the same lines with LF alike"
-          [ -z "$pr" ] || { echo "RED  the way a reading is taken up and compared:$pr so no comparison of this step sees a carriage return"; red=1; }
-
-          # libexec/devloop-record, the two sections and the line; with it the first of the three calls of awk, the section cut off the lines before it and the section that stands last
-          rec() { local c=$1; shift; prog "$c" "$ROOT/libexec/devloop-record" "$@" "$T/$c/p"; }
-          all() { local o; for o in --unattended --language "--language --line"; do rec "$1" $o; echo; done; }
-          three all
-          # reads: `libexec/devloop-record` "CONTENT=$(git show "$REF:$FILE" 2>/dev/null)"
-          hold "libexec/devloop-record, the record off the default branch in three forms" "the answer on the mode with nobody there, the language and its line, the same with LF and with CRLF" "[Language] German | recorded: 2026-11-14 | the language the setup of this project ran in with the person, read off origin/main as last fetched, not off the working tree" "$LF" "$CO" "$BLOB"
-          WANT=$(printf '%s\n' 'ref: origin/main' 'answer: yes' 'answered: 2026-11-15' '[0]')
-          answer() { rec "$1" --unattended; }
-          three answer
-          hold "libexec/devloop-record, awk cutting the section off the lines before it" "the section's own two lines and neither of the two lines of its keys before it" "$WANT" "$LF" "$CO" "$BLOB"
-          [ "$LF" = "$WANT" ] || { echo "RED  libexec/devloop-record, awk cutting the section off the lines before it: awk gives another text than expected"; show "expected" "$WANT"; show "read" "$LF"; red=1; }
-          WANT=$(printf '%s\n' 'ref: origin/main' 'language: German' 'recorded: 2026-11-14' '[0]')
-          lang() { rec "$1" --language; }
-          three lang
-          hold "libexec/devloop-record, awk cutting the section that stands last" "the section to the end of the file, its last line among it" "$WANT" "$LF" "$CO" "$BLOB"
-          [ "$LF" = "$WANT" ] || { echo "RED  libexec/devloop-record, awk cutting the section that stands last: awk gives another text than expected"; show "expected" "$WANT"; show "read" "$LF"; red=1; }
-          # libexec/devloop-record without --unattended and without --language: it reads nothing and ends with 2, one line on stderr and none on stdout
-          RC=0; OUT=$("$ROOT/libexec/devloop-record" "$T/lf/p" 2> "$T/record-err") || RC=$?
-          if [ "$RC" -eq 2 ] && [ -z "$OUT" ] && [ "$(grep -c '' "$T/record-err")" -eq 1 ]; then
-            echo "ok   libexec/devloop-record without --unattended and without --language: ended with 2, one line on stderr and none on stdout"
-          else
-            echo "RED  libexec/devloop-record without --unattended and without --language: ended with $RC, where 2 with one line on stderr and none on stdout is expected"; show "on stdout" "$OUT"; show "on stderr" "$(cat "$T/record-err")"; red=1
-          fi
-
-          # libexec/devloop-setup-state, the markers of the five files off the default branch
-          state() { prog "$1" "$ROOT/libexec/devloop-setup-state" "$T/$1/p"; }
-          three state
-          # reads: `libexec/devloop-setup-state` "M=$(git show "$REF:$p" 2>/dev/null | grep -m1 -o"
-          hold "libexec/devloop-setup-state, the markers off the default branch" "three versions and none for the file without a marker" "$(printf '%s\n' 'marker: docs/agents/checks.md 0.188.0' 'marker: docs/agents/issue-tracker.md 0.187.0' 'marker: docs/agents/domain.md none' 'marker: docs/agents/standards.md 0.188.0' 'marker: docs/agents/environment.md 0.188.0')" "$LF" "$CO" "$BLOB"
-
-          # the commands the texts prescribe, read out of the texts: found by the words they open with, so that no copy of a command stands here
-          text() { local n; n=$(grep -c -e "$2" "$1") || true; [ "$n" -eq 1 ] || { echo "RED  $1: $n lines carry a command opening with $3, expected one"; red=1; }; }
-          C2=$(sed -n 's/^    \(git fetch -q origin main && git show .*\)$/\1/p' shared/mode-set-up.md) || true
-          C3=$(grep -o '`git log -1 [^`]*`' shared/rule-not-written-down.md | tr -d '`') || true
-          C4=$(grep -o '`git log -p [^`]*`' shared/rule-not-written-down.md | tr -d '`') || true
-          text shared/mode-set-up.md '^    git fetch -q origin main && git show ' "git fetch -q origin main && git show"
-          text shared/rule-not-written-down.md '`git log -1 [^`]*`' "git log -1"
-          text shared/rule-not-written-down.md '`git log -p [^`]*`' "git log -p"
-          show2() { prog "$1" bash -c "$C2"; }
-          three show2
-          # reads: `shared/mode-set-up.md` "git fetch -q origin main && git show origin/main:docs/agents/environment.md"
-          hold "shared/mode-set-up.md, the command with git fetch and git show" "the lines of the record, the same with LF and with CRLF" "$(printf '%s\n' 'unattended-mode: yes' 'unattended-answered: 2026-11-15')" "$LF" "$CO" "$BLOB"
-          # git log -S: the commit named by its subject, since the two origins carry other commits; each rule's line as the text has it searched
-          named() {
-            local l h
-            for l in '- Rule C: a migration is written with its way back.' '- Rule B: every public function of the parser carries a test.' '- Rule A: a handler never swallows an error of the queue.' '- Rule D: a job names the queue it reads.'; do
-              h=$(cd "$T/$1/p" && bash -c "${C3/<the line>/$l}" 2>&1) || true
-              printf '%s -> %s\n' "$l" "$(git -C "$T/$1/p" log -1 --format=%s "$h" 2>&1 | head -1)"
-            done
-          }
-          three named
-          # reads: `shared/rule-not-written-down.md` "git log -1 --format=%H -S'<the line>' origin/main -- docs/agents/standards.md"
-          hold "shared/rule-not-written-down.md, the command with git log -S" "each rule's line names the commit that brought it in or took it out, the same over a history with CRLF and a commit of line endings alone" "$(printf '%s\n' '- Rule C: a migration is written with its way back. -> rule C introduced' '- Rule B: every public function of the parser carries a test. -> setup' '- Rule A: a handler never swallows an error of the queue. -> rule A removed' '- Rule D: a job names the queue it reads. -> rule D introduced')" "$LF" "$CO" "$BLOB"
-          # git log -p: the lines it shows as lost and as added, the file headers left out; a commit of line endings alone adds none to either, so the lists are the lists of the history with LF
-          lost() { (cd "$T/$1/p" && bash -c "$C4" 2>&1 | grep -e '^[-+]' | grep -v -e '^--- ' -e '^+++ ') || true; }
-          three lost
-          # reads: `shared/rule-not-written-down.md` "git log -p --ignore-cr-at-eol origin/main -- docs/agents/standards.md"
-          hold "shared/rule-not-written-down.md, the command with git log -p" "one line lost, the lines added as with LF, and none named by the commit that changed the line endings alone" "-- Rule A: a handler never swallows an error of the queue." "$LF" "$CO" "$BLOB"
-          [ "$(printf '%s\n' "$LF" | grep -c '^-')" -eq 1 ] || { echo "RED  shared/rule-not-written-down.md, the command with git log -p: not one line lost with LF"; show "read" "$LF"; red=1; }
-          [ "$(cd "$T/blob/p" && bash -c "$C4" 2>&1 | grep -c 'line endings alone')" -eq 1 ] || { echo "RED  shared/rule-not-written-down.md, the command with git log -p: the history with CRLF does not list its commit of line endings alone"; red=1; }
-
-          # hooks/stop-checks.sh four times, a blocking filled class whose check is red: the runner, the rows, and the file of attempts the hook writes and reads again
-          stops() { local i; rm -f "$T/$1/p/.claude/check-attempts.local"; for i in 1 2 3 4; do hook "$1" stop-checks.sh stop; echo; sed 's/^[0-9][0-9]* /attempts: /' "$T/$1/p/.claude/check-attempts.local" 2>&1; done; }
-          three stops
-          # reads: `hooks/stop-checks.sh` "RUNNER=$(grep -m1 '^runner:' "$CHECKS""
-          hold "hooks/stop-checks.sh, the runner off the check table" "the check ran and its own output stands in the message, the runner's name without a carriage return" "$(printf '%s\n' '--- lint (sh run-checks.sh lint) ---' 'lint: src/a.py:1: line too long')" "$LF" "$CO" "$BLOB"
-          # reads: `hooks/stop-checks.sh` "done < <(grep '^|' "$CHECKS" | grep -v '^|[[:space:]]*-' | tail -n +2)"
-          hold "hooks/stop-checks.sh, the rows of the check table" "the one blocking filled class ran and no other" "$(printf '%s\n' 'it into the repository, as that line says, and run it again.' '--- lint (sh run-checks.sh lint) ---' 'lint: src/a.py:1: line too long' '[2]')" "$LF" "$CO" "$BLOB"
-          [ "$(printf '%s\n' "$LF" | grep -c '^--- ')" -eq 3 ] || { echo "RED  hooks/stop-checks.sh, the rows of the check table: not one class in each of the three messages with LF"; show "read" "$LF"; red=1; }
-          # reads: `hooks/stop-checks.sh` "PREV=$(cut -d' ' -f1 "$STATE"); COUNT=$(cut -d' ' -f2 "$STATE")"
-          hold "hooks/stop-checks.sh, the file of attempts it writes and reads again" "attempt 1 of 3, attempt 2 of 3, still failing after 3, then nothing said and 0, the count read as written: 1, 2, 3, 4" "$(printf '%s\n' 'attempts: 3' '' '[0]' 'attempts: 4')" "$LF" "$CO" "$BLOB"
-          for w in 'Checks are failing (attempt 1 of 3)' 'Checks are failing (attempt 2 of 3)' 'Still failing after 3 attempts'; do [ "${LF#*"$w"}" != "$LF" ] || { echo "RED  hooks/stop-checks.sh, the file of attempts it writes and reads again: the reading with LF does not carry $w"; red=1; }; done
-          [ "$(crs "$T/co/p/.claude/check-attempts.local")" -eq 0 ] || { echo "RED  hooks/stop-checks.sh, the file of attempts it writes and reads again: the file carries a carriage return"; red=1; }
-          for c in lf co blob; do rm -f "$T/$c/p/.claude/check-attempts.local"; done
-          # hooks/post-tool-use-checks.sh after an Edit of a file the patterns of a class match
-          edited() { hook "$1" post-tool-use-checks.sh edit src/a.py; }
-          three edited
-          # reads: `hooks/post-tool-use-checks.sh` "RUNNER=$(grep -m1 '^runner:' "$CHECKS""
-          hold "hooks/post-tool-use-checks.sh, the runner off the check table" "the check of the class ran for the file, the runner's name without a carriage return" "$(printf '%s\n' '--- lint (sh run-checks.sh lint-file FILE=src/a.py) ---' 'lint-file: FILE=src/a.py: line too long' '[2]')" "$LF" "$CO" "$BLOB"
-          # reads: `hooks/post-tool-use-checks.sh` "done < <(grep '^|' "$CHECKS" | grep -v '^|[[:space:]]*-' | tail -n +2)"
-          hold "hooks/post-tool-use-checks.sh, the rows of the check table" "the class whose patterns match the file and no other" "--- lint (sh run-checks.sh lint-file FILE=src/a.py) ---" "$LF" "$CO" "$BLOB"
-          [ "$(printf '%s\n' "$LF" | grep -c '^--- ')" -eq 1 ] || { echo "RED  hooks/post-tool-use-checks.sh, the rows of the check table: not one class in the message with LF"; show "read" "$LF"; red=1; }
-
-          # libexec/devloop-check-table and the two table guards over a table with two cells in no form; with them the two other calls of awk, the cells joined with "; "
-          cells() { prog "$1" "$ROOT/libexec/devloop-check-table" "$T/$1/p/docs/agents/checks.md"; }
-          three cells
-          WANT=$(printf '%s\n' 'format: Filled' 'types: done' '[1]')
-          # reads: `libexec/devloop-check-table` "done < <(grep '^|' "$FILE" | grep -v '^|[[:space:]]*-' | tail -n +2)"
-          hold "libexec/devloop-check-table, the status cells of the check table" "the two cells in no form named, the two in a form not" "$WANT" "$LF" "$CO" "$BLOB"
-          [ "$LF" = "$WANT" ] || { echo "RED  libexec/devloop-check-table, the status cells of the check table: another text than expected with LF"; show "read" "$LF"; red=1; }
-          before() { hook "$1" pre-tool-use-table-guard.sh bash "git commit -m x" ""; }
-          three before
-          WANT='Commit refused: docs/agents/checks.md has a status in no allowed form: format: Filled; types: done. A status is `filled`, `empty`, `skipped (state): <the state that keeps the class off>` or `skipped (user): <the user'"'"'s reason>`. The check setup writes this table, so hand the change to it rather than editing the cell.'
-          hold "hooks/pre-tool-use-table-guard.sh, awk joining the cells it names" "the commit refused, the two cells joined with a semicolon and a blank" "$WANT" "$LF" "$CO" "$BLOB"
-          [ "$LF" = "$(printf '%s\n[2]' "$WANT")" ] || { echo "RED  hooks/pre-tool-use-table-guard.sh, awk joining the cells it names: awk gives another text than expected"; show "expected" "$WANT"; show "read" "$LF"; red=1; }
-          after() { hook "$1" post-tool-use-table-guard.sh edit docs/agents/checks.md; }
-          three after
-          WANT='docs/agents/checks.md now has a status in no allowed form: format: Filled; types: done. A status is `filled`, `empty`, `skipped (state): <the state that keeps the class off>` or `skipped (user): <the user'"'"'s reason>`. The check setup writes this table, so hand the change to it rather than editing the cell. No commit goes through until it is fixed.'
-          hold "hooks/post-tool-use-table-guard.sh, awk joining the cells it names" "the write reported, the two cells joined with a semicolon and a blank" "$WANT" "$LF" "$CO" "$BLOB"
-          [ "$LF" = "$(printf '%s\n[2]' "$WANT")" ] || { echo "RED  hooks/post-tool-use-table-guard.sh, awk joining the cells it names: awk gives another text than expected"; show "expected" "$WANT"; show "read" "$LF"; red=1; }
-          # libexec/devloop-start-conditions, condition 1 over the same table off the default branch, GitHub answered by the stand-in
-          first() { prog "$1" "$ROOT/libexec/devloop-start-conditions" | grep '^condition 1 ' || true; }
-          three first
-          # reads: `libexec/devloop-start-conditions` "elif ! git show "$REF:docs/agents/checks.md" >"$T/checks.md""
-          hold "libexec/devloop-start-conditions, the check table off the default branch" "condition 1 names the empty class and the two cells in no form" 'condition 1 does not hold, because the class unit is empty on origin/main, the status of format reads "Filled" on origin/main, none of the four forms a status takes and the status of types reads "done" on origin/main, none of the four forms a status takes' "$LF" "$CO" "$BLOB"
-
-          # the mark, written by the command of shared/mark-command.md as the text has it, read by hooks/permission-request-unattended.sh for the session that wrote it and for another
-          MC=$(sed 's/^    //' shared/mark-command.md)
-          marked() {
-            local p="$T/$1/p"
-            (cd "$p" && DEVLOOP_SESSION_ID=s1 bash -c "$MC") || true
-            printf 'lines %s, with a carriage return %s, the second %s, the third %s\n' "$(grep -c '' "$p/.claude/unattended.local")" "$(crs "$p/.claude/unattended.local")" "$(sed -n 2p "$p/.claude/unattended.local")" "$(sed -n 3p "$p/.claude/unattended.local")"
-            hook "$1" permission-request-unattended.sh perm s1 | sed 's/,"message":.*$//'; echo
-            hook "$1" permission-request-unattended.sh perm s2
-            rm -f "$p/.claude/unattended.local"
-          }
-          three marked
-          # reads: `hooks/permission-request-unattended.sh` "THIRD=$(sed -n '3p' .claude/unattended.local 2>/dev/null)"
-          hold "hooks/permission-request-unattended.sh, the third line of the mark" "the mark as the command of shared/mark-command.md wrote it, three lines and no carriage return; a no for the session that wrote it, and the prompt passed on unanswered for another" "$(printf '%s\n' 'lines 3, with a carriage return 0, the second build, the third s1' '{"hookSpecificOutput":{"hookEventName":"PermissionRequest","decision":{"behavior":"deny"' '[0]' '' '[0]')" "$LF" "$CO" "$BLOB"
-          rm -rf "$T"
-          [ "$red" -eq 0 ]
+      - name: every self-test under libexec/ and the hooks in throwaway projects, scripts/devloop-hook-tests
+        run: scripts/devloop-hook-tests

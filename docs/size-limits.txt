@@ -15,8 +15,8 @@
 # percent above its part is red, and comes down to 105 percent of the part.
 
 hooks+libexec 690227
-scripts 217396
-.github 105585
+scripts 60202
+.github 11723
 skills+shared+output-styles 462046
 build-prototype 30394
 build-work 175402
