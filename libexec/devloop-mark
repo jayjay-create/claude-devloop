@@ -1,90 +1,84 @@
 #!/bin/bash
 # Writes the mark of a run with nobody there, .claude/unattended.local, and
-# writes it only where the repository allows such a run: the record of the
-# answer to whether work may run here with nobody there says yes, read through
-# libexec/devloop-record --unattended, and start conditions 1, 2 and 5 of
-# build-work under "Unattended mode" hold, read through
-# libexec/devloop-start-conditions without a range - the readings the skills
-# make, so that a mark never stands where they refuse. Condition 4, the
-# permission mode, only a hook's input carries: hooks/pre-tool-use-mark-guard.sh
-# blocks a call of this program with build or plan in every mode but auto.
-# With delete it takes the mark away from where build and plan write it, so
-# that a run in a directory below the top deletes the mark it wrote.
+# writes it only where such a run may go: the person wants to be there for
+# the idea alone or for the idea and the design, git config devloop.presence
+# reading idea or design, as the setup stores their answer; no mark of
+# another session stands, since two runs in one directory share a checkout;
+# and the two start conditions on GitHub, the gate and auto-merge, hold, read
+# through libexec/devloop-start-conditions. The permission mode of the session
+# only a hook's input carries: hooks/pre-tool-use-mark-guard.sh blocks a call
+# of this program with check or build in every mode but auto. With check the
+# program reads all of it and writes nothing, so that what is in the way is
+# met while the person is still there. With delete it takes the mark away,
+# whoever wrote it, from where build writes it, so that a run in a directory
+# below the top deletes the mark it wrote.
 #
-# Usage: devloop-mark build|plan|delete
+# Usage: devloop-mark check|build|delete
 #   in the project's directory, CLAUDE_PROJECT_DIR, and without it the current
-#   directory, as the two readers take it; the mark goes into .claude at the
-#   top of that repository, from a directory below it too.
+#   directory; the mark goes into .claude at the top of that repository, from
+#   a directory below it too.
 #
 # delete: nothing printed, exit 0, a mark there or not; where it cannot be
 # deleted, one line with the cause, exit 1.
 #
-# Where the record says yes and the three conditions hold: three lines - the
-# commit of the default branch as last fetched, named as the record's reader
-# names it, build or plan, and CLAUDE_CODE_SESSION_ID, the session that writes
-# it - nothing printed, exit 0. Otherwise nothing is written; one line for the
-# record and for each condition that does not hold or is not established, with
-# its cause, a reading that failed among them, then a line saying that the
-# mark is not written; exit 1. Exit 2 with one line on stderr: an argument
-# other than build, plan or delete, none, or more than one.
+# check and build, where everything holds: nothing printed, exit 0, and with
+# build the mark holds one line, CLAUDE_CODE_SESSION_ID, the session that
+# writes it. Otherwise nothing is written; one line for each thing that does
+# not hold or is not established, with its cause, a reading that failed among
+# them, and with build a last line saying that the mark is not written;
+# exit 1. Exit 2 with one line on stderr: an argument that is none of the
+# three, none, or more than one.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
-if [ "$#" -ne 1 ] || { [ "$1" != build ] && [ "$1" != plan ] && [ "$1" != delete ]; }; then
-  echo "devloop-mark: expected one argument, build, plan or delete, and got ${*:-nothing}" >&2
-  exit 2
-fi
+case "$#:${1:-}" in
+  1:check|1:build|1:delete) ;;
+  *) echo "devloop-mark: expected one argument, check, build or delete, and got ${*:-nothing}" >&2; exit 2 ;;
+esac
+TOP=$(cd "${CLAUDE_PROJECT_DIR:-$PWD}" 2>/dev/null && git rev-parse --show-toplevel 2>/dev/null)
+MARK="$TOP/.claude/unattended.local"
 if [ "$1" = delete ]; then
-  TOP=$(cd "${CLAUDE_PROJECT_DIR:-$PWD}" 2>/dev/null && git rev-parse --show-toplevel 2>/dev/null)
   [ -n "$TOP" ] || { echo "the mark is not deleted: no repository was found at ${CLAUDE_PROJECT_DIR:-$PWD}"; exit 1; }
-  ERR=$(rm -f "$TOP/.claude/unattended.local" 2>&1) || { echo "the mark $TOP/.claude/unattended.local is not deleted: ${ERR:-rm ended with an error and said nothing}"; exit 1; }
+  ERR=$(rm -f "$MARK" 2>&1) || { echo "the mark $MARK is not deleted: ${ERR:-rm ended with an error and said nothing}"; exit 1; }
   exit 0
 fi
-KIND=$1
-NL='
-'
-FAILS=""
-fail() { FAILS="$FAILS$1$NL"; }
+FAILS=0
+fail() { printf '%s\n' "$1"; FAILS=1; }
 
-# The record first, its line the first of the output.
-RECORD=$("$HERE/devloop-record" --unattended 2>&1); RRC=$?
-REF=""
-if [ "$RRC" -ne 0 ]; then
-  CAUSE=$(printf '%s\n' "$RECORD" | sed -n 's/^cause: //p' | head -1)
-  fail "the record of the answer to whether work may run here with nobody there does not say yes, because ${CAUSE:-the record could not be read, and its reader gave no cause}"
-else
-  ANSWER=$(printf '%s\n' "$RECORD" | sed -n 's/^answer: //p' | head -1)
-  REF=$(printf '%s\n' "$RECORD" | sed -n 's/^ref: //p' | head -1)
-  ANSWERED=$(printf '%s\n' "$RECORD" | sed -n 's/^answered: //p' | head -1)
-  [ "$ANSWER" = yes ] || fail "the record of the answer to whether work may run here with nobody there does not say yes, because the record says no (unattended-mode: no on $REF as last fetched, answered ${ANSWERED:-none})"
+# What the person is there for, its line the first of the output.
+PRESENCE=""
+[ -z "$TOP" ] || PRESENCE=$(git -C "$TOP" config devloop.presence 2>/dev/null)
+case "$PRESENCE" in
+  idea|design) ;;
+  every) fail "the person is there for every decision: git config devloop.presence reads every" ;;
+  '') fail "what the person is there for is not recorded on this machine: git config devloop.presence reads nothing" ;;
+  *) fail "what the person is there for cannot be read: git config devloop.presence reads $PRESENCE, where idea, design and every are the only values" ;;
+esac
+
+# A mark that stands: this session's own is written again, any other is
+# another run's, one still going or one that broke off.
+if [ -n "$TOP" ] && [ -f "$MARK" ] && [ "$(sed -n 1p "$MARK" 2>/dev/null)" != "${CLAUDE_CODE_SESSION_ID:-}" ]; then
+  fail "the mark of another session stands: a run with nobody there began in this directory and has not ended, or broke off"
 fi
 
-# Conditions 1, 2 and 5, every one that does not hold or is not established
+# The gate and auto-merge, each that does not hold or is not established
 # named; one the program printed no line for counts as not established.
 LINES=$("$HERE/devloop-start-conditions" 2>&1)
-for C in 1 2 5; do
-  LINE=$(printf '%s\n' "$LINES" | grep -m1 "^condition $C ")
+for C in gate auto-merge; do
+  LINE=$(printf '%s\n' "$LINES" | grep -m1 "^$C ")
   case "$LINE" in
-    "condition $C holds") ;;
-    '') fail "libexec/devloop-start-conditions printed no line for condition $C" ;;
+    "$C holds") ;;
+    '') fail "libexec/devloop-start-conditions printed no line for $C" ;;
     *) fail "$LINE" ;;
   esac
 done
 
-if [ -z "$FAILS" ]; then
-  TOP=""; COMMIT=""
-  if cd "${CLAUDE_PROJECT_DIR:-$PWD}" 2>/dev/null; then
-    TOP=$(git rev-parse --show-toplevel 2>/dev/null)
-    COMMIT=$(git rev-parse --verify --quiet "refs/remotes/$REF^{commit}" 2>/dev/null)
-  fi
-  if [ -z "$TOP" ] || [ -z "$COMMIT" ]; then
-    fail "the commit of $REF as last fetched could not be read"
-  elif mkdir -p "$TOP/.claude" 2>/dev/null && printf '%s\n%s\n%s\n' "$COMMIT" "$KIND" "${CLAUDE_CODE_SESSION_ID:-}" > "$TOP/.claude/unattended.local" 2>/dev/null; then
+[ "$1" = build ] || exit "$FAILS"
+if [ "$FAILS" -eq 0 ]; then
+  if mkdir -p "$TOP/.claude" 2>/dev/null && printf '%s\n' "${CLAUDE_CODE_SESSION_ID:-}" > "$MARK" 2>/dev/null; then
     exit 0
-  else
-    rm -f "$TOP/.claude/unattended.local"
-    fail "the file $TOP/.claude/unattended.local could not be written"
   fi
+  rm -f "$MARK"
+  fail "the file $MARK could not be written"
 fi
-printf '%s' "$FAILS"
 echo "the mark .claude/unattended.local is not written"
 exit 1

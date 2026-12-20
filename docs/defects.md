@@ -74,15 +74,6 @@ says how to read.
 - Found: "The bound ends a process group, its self-tests run under Windows
   too", where what the runtime of Git for Windows does is read and measured
 
-### In the desktop app the way devloop names into auto mode does not work
-
-- Wrong: `build-work` and `plan-work` tell the user to switch into auto mode
-  with Shift+Tab in the terminal; in the desktop app that key does not switch
-  the mode, so that a user there cannot start the run without them.
-- Should: the text names both ways into auto mode, that of the terminal and that
-  of the desktop app, in a wording the person approves before it is built.
-- Found: "Every handover and the steps for the PATH follow surface and system"
-
 ### A tool is called missing on a search that could not find it, and dropping the requirement recommended
 
 - Wrong: the run declared `re2js` missing on `brew search`, which searches
@@ -120,41 +111,6 @@ says how to read.
   exit code that was read is reported.
 - Found: "Six closing runs read off their logs, each on the defects it met."
 
-### With nobody there a red base, or a step of diagnose-bug that waits for a person, stops the run
-
-- Wrong: `build-work` step 1 says nothing of a red base with nobody there, and
-  `diagnose-bug`, which it sends a red test to, waits for a person at its step
-  6 and at a missing control document, so that the run stands still until
-  somebody looks.
-- Should: a run with nobody there repairs the base or files an issue and takes
-  the next task, and `diagnose-bug` says so for itself.
-- Found: read off the texts, 23 September and 17 October 2026
-
-### The first build of a project set up without code meets a red base that nothing clears
-
-- Wrong: step 1 of build-work reads every red check as a base to clear, with
-  diagnose-bug and three ways out, while a project set up without code carries
-  a check target that fails saying the suite is not configured until
-  setup-checks has filled a class, the path of the first build, so the first
-  build of such a project meets a red base no revert and no fix clears.
-- Should: step 1 tells a check failing for want of any filled class from a red
-  base and says what follows, the build going on with the suite set up after
-  its merge by step 6, or the first build waits for setup-checks and the text
-  that describes its path says so
-- Found: read off the texts, 2 October 2026
-
-### With nobody there the planning stops where a draft fails an item of its list
-
-- Wrong: `plan-work` stops with nobody there where the recommended draft fails
-  an item it was drafted against or no draft passes, and leaves the choice to a
-  person in a later session; one run stopped so, another redrafted three times
-  against the text.
-- Should: the run drafts again with the failed items named; where a second
-  round leaves no draft that carries every item, it cuts what hangs on that
-  item out of the scope, files it as an issue and plans and builds the rest.
-- Found: "The first planning run alone, measured on 14 September 2026 in
-  `devloop-test-o`" and the runs of 3 and 4 October 2026
-
 ### A gh call that waits for input hangs and ends a run with nobody there
 
 - Wrong: a `gh` call whose title reaches it as several unquoted words waits for
@@ -174,21 +130,21 @@ says how to read.
   two kinds of checks without the question they call for. The user gets
   something else than they asked for.
 - Should: a decision about the idea, or on which checks a project gets, is a
-  question with a recommendation, a yes is carried out, and a task that turns
-  out to need a decision is put down with an issue; the run settles only what
-  has a right answer to look up.
+  question with a recommendation, and a yes is carried out; where a task turns
+  out to need a decision the spec did not take, the user is asked where they
+  are there, and with nobody there the run takes the solution most easily
+  taken back and names it in the pull request and in its last message; alone
+  the run settles only what has a right answer to look up.
 - Found: "Six closing runs read off their logs, each on the defects it met.",
   "Short run read off its two logs, the ! after a no and the next start." and
   the runs of 16 and 19 October 2026
 
-### The halt after the planning says things of the plan that are not so
+### A verdict on a draft is restated as no failure before the question on the design
 
-- Wrong: two runs called a plan read that nobody had read and handed over a way
-  to try something not built yet, and two restated an item a checking agent had
-  failed as no failure, one of them in the message before the question on the
-  design, so that the user decides on a plan they take for checked.
-- Should: every verdict stands as the checking agent returned it, and the halt
-  says what was created and how it goes on, and nothing that did not happen.
+- Wrong: two runs restated an item a checking agent had failed as no failure,
+  one of them in the message before the question on the design, so that the
+  user decides on a plan they take for checked.
+- Should: every verdict stands as the checking agent returned it.
 - Found: "Six closing runs read off their logs, each on the defects it met."
 
 ## Milestone 14
@@ -196,23 +152,11 @@ says how to read.
 ### In a repository whose main branch is called master the commands name a branch that is not there
 
 - Wrong: the commands of `shared/cut-branch.md`, `shared/fetch-three-times.md`,
-  `shared/mode-set-up.md`, `shared/rule-not-written-down.md`, of `build-work`
-  and of both setup skills write `main`, the gate queries among them, while the
+  of `build-work` and of `setup-project` write `main`, the gate queries among them, while the
   hooks resolve the main branch; a user whose main branch has another name gets
   wrong answers on their protection or a run that stands still.
 - Should: the texts take the name from the one resolution the hooks use.
 - Found: read off the texts, 5 October 2026
-
-### The check on GitHub is green while tests are skipped for want of a tool
-
-- Wrong: a tool the tests need outside the project was not installed in the
-  workflow file, so that 7 of 26 and later 10 of 72 tests were skipped there
-  and the required check was green; in another project the end-to-end class was
-  made not blocking for the same reason.
-- Should: the workflow file installs every tool a blocking check needs to run
-  its tests, one whose absence only skips them included.
-- Found: "Six closing runs read off their logs, each on the defects it met."
-  and the two runs of 19 October 2026
 
 ### The check on known weaknesses in packages is skipped though the project carries packages
 
@@ -270,29 +214,14 @@ says how to read.
 - Found: the first closing run of milestone 3 and "A finding announced as filed
   is not always filed."
 
-### A wrong finding of a lens is repaired all the same
-
-- Wrong: no step holds a finding against the code before it is repaired or
-  filed; a lens called a decision of the spec a mistake because it had not been
-  given the spec, and with nobody there such a finding becomes a change.
-- Should: a finding is checked against the code it names and the decisions of
-  the spec, by an agent that did not find it, and dropped where they do not
-  bear it out.
-- Found: "A lens checked against a decision it had not been given, measured on
-  9 September 2026." and #293
-
 ### A change to the checks themselves is merged without a review
 
-- Wrong: `setup-checks`, called on its own, changed four check targets and two
-  documentation files and landed them with no review: its step 7 opens a pull
-  request of its own and arms it, and no step of the skill reviews the diff,
-  while a call for a single class from a build skips step 7 and the diff
-  reaches the review of `build-work` step 4 on the build's branch. Unattended
-  the check chain stands in for the person at the gate, and on this route the
-  chain changes without anything reading the change.
+- Wrong: `setup-project` lands what `setup-checks` wrote on its branch, the
+  check targets among it, with no review: no step of either skill reads the
+  diff. Called by a build the diff reaches the review of
+  `build-work` step 4 on the task's branch.
 - Should: a change to the check targets themselves goes through the diff review
-  like any other change, on the route of `skills/setup-checks/SKILL.md` step 7
-  too.
+  like any other change, in the setup of a project with code too.
 - Found: "A change to the check chain itself went to the main branch
   unreviewed, measured on 12 September 2026 in `devloop-test-o` on issue 49."
 

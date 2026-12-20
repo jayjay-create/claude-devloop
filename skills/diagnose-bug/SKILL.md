@@ -241,9 +241,8 @@ reason — and say you did. A test at a place the spec does not name is a review
 finding; a place named because a real failure happened there is not.
 
 **If no honest place exists at all, that is itself the finding.** The structure
-of the code is what is preventing this from being pinned down. File it as an
-issue labelled `raised-here`, say why, and go on — it came out of this work, and
-nothing else in the issue carries that.
+of the code is what is preventing this from being pinned down. Say so in one
+line of the pull request body, with why, and go on.
 
 Where one exists:
 
@@ -262,7 +261,8 @@ Where one exists:
 Before this is done, all five:
 
 - The original failure no longer reproduces — re-run the command from step 1.
-- The regression test passes, or the absence of an honest place for it is filed.
+- The regression test passes, or the absence of an honest place for it stands
+  in the pull request body.
 - Every tagged line of instrumentation is gone. Search for the marker.
 - Every throwaway harness, fixture and replay script is deleted.
 - The candidate that turned out to be right is stated in the commit and in the
@@ -290,7 +290,17 @@ Hand it over in one of these forms, whichever fits:
 Say what you were trying to do, what you tried, and what the failure actually
 says. Then wait.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text finding-not-in-conversation`
+**With nobody there** — `.claude/unattended.local` names this session,
+`CLAUDE_CODE_SESSION_ID` — nothing is waited for, at no stop of these steps:
+what would be handed over goes into an issue labelled `raised-here` and
+`needs-human`, recorded as a blocker of the task, and the build puts the task
+down and takes the next, as its section on a refusal with nobody there says.
+Where no task is in hand, the base being red, the run stops with the reason
+named.
+
+**What this finds beside the bug is not left in the conversation**: it goes
+into the report to the build that called this, which hands it to its review,
+or, where no build called it, into the message that hands over.
 
 ---
 

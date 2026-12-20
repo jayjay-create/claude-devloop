@@ -42,7 +42,9 @@
 #     outstanding, read before arming or after a refusal; one "required:"
 #     line per check, one "rerun:" line per run on GitHub Actions that
 #     carries one, one "foreign:" line per check no such run carries;
-#   4 no required check: both gate queries answered and name none;
+#   4 no required check: both gate queries answered and name none, or GitHub
+#     offers no protection for this repository, a private one on its free plan,
+#     which it answers with 403 and "make this repository public";
 #   5 not started: sixty seconds of reading, no BLOCKED, and a required check
 #     still without an entry or not completed, or the required checks not
 #     known because a gate query did not answer;
@@ -240,6 +242,10 @@ GH
   fresh; ans protection d 1 '' 'gh: Branch not protected (HTTP 404)'; states CLEAN; run 7
   calls "no required check: neither gate query names one, nothing armed" pr state protection rules
   expect "no required check: neither gate query names one, nothing armed" 4 "gate: protection: Branch not protected" "gate: rulesets: no required check" "no required check: neither gate query names one, at CLEAN; nothing armed"
+  U='gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)'
+  fresh; ans protection d 1 '' "$U"; ans rules d 1 '' "$U"; states CLEAN; run 7
+  calls "no required check: GitHub offers no protection for the repository" pr state protection rules
+  expect "no required check: GitHub offers no protection for the repository" 4 "gate: protection: not offered for this repository" "gate: rulesets: not offered for this repository" "no required check: neither gate query names one, at CLEAN; nothing armed"
   fresh; ans state d 0 CLEAN '' 9; ans rollup d 0 ''; run 7
   calls "not started: sixty seconds without BLOCKED, the required check without an entry" pr state protection rules rollup state rollup state rollup state rollup state rollup state rollup
   expect "not started: sixty seconds without BLOCKED, the required check without an entry" 5 "read 6 at 59s: CLEAN" "not started: no BLOCKED in 60 seconds, the last reading CLEAN, waiting on: checks (no entry); nothing armed"
@@ -351,6 +357,7 @@ gate() {
   else
     case $ERR in
       *"Branch not protected"*) said="protection: Branch not protected" ;;
+      *"make this repository public"*) said="protection: not offered for this repository" ;;
       *) KNOWN=no; said="protection: did not answer: $ERR" ;;
     esac
   fi
@@ -360,8 +367,10 @@ gate() {
     NAMES=$(printf '%s\n%s\n' "$NAMES" "$OUT" | sed '/^$/d' | sort -u)
     echo "gate: rulesets: $(names "$OUT")"
   else
-    KNOWN=no
-    echo "gate: rulesets: did not answer: $ERR"
+    case $ERR in
+      *"make this repository public"*) echo "gate: rulesets: not offered for this repository" ;;
+      *) KNOWN=no; echo "gate: rulesets: did not answer: $ERR" ;;
+    esac
   fi
 }
 

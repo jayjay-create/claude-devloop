@@ -20,11 +20,14 @@ those rules. Then do nothing else.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
 
-Produces five short files under `docs/agents/`, the task runner with its fixed
-targets, and a pointer block in `CLAUDE.md`. It fills no check class:
-`checks.md` leaves here with all nine `empty`, in a project with code as in one
-without, and where there is code the check setup follows as a step of its own,
-from the close.
+Produces five short files under `docs/agents/`, the task runner with its
+fixed targets and a pointer block in `CLAUDE.md`, and protects the main
+branch where step 9 says so — all of it on the one branch `devloop-setup`,
+in one pull request that GitHub merges by itself where the protection
+stands. It fills no check class itself: in a project with code it calls
+`setup-checks` on that branch, which decides every class, and in one without
+`checks.md` leaves here with all nine `empty`, for the first task that
+brings code to decide.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
@@ -59,12 +62,15 @@ there and is not.
 Where no `missing:` line stands in the answer, every file is
 on the main branch and this is not a first setup. Do not run the steps below:
 they ask questions that were answered once already, and re-asking them is how
-a working project gets talked into changing its mind.
+a working project gets talked into changing its mind — all but where one of
+the two sections after this one brought the run here.
 Where every file is missing, this is a first setup, whatever the tree holds, and
-the steps below run; a branch `devloop-setup` an earlier run left with something
-written on it is met at the cut, which says what happens with it. Where some
-file is present and some missing, this is a refresh all the same, and a file
-missing there is written from its template in step 6 the way a first setup
+the steps below run. Where a branch `devloop-setup` stands then with something
+written on it, an earlier run broke off: switch to it before step 1, and go on
+with what it carries. A question it answers is not put again, a file and a
+class decided there stay as they are, and only what is missing is written.
+Where some file is present and some missing, this is a refresh all the same, and
+a file missing there is written from its template in step 6 the way a first setup
 writes it; the two or three lines below name it.
 
 Where `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-record --language`, run after
@@ -80,16 +86,12 @@ that names no language and is written in none the run can tell is asked
 again. Where the record stands, whatever it says, nothing is asked and
 nothing is written over it: the person's language changes with what they
 write, not with the record. The section written is named under what
-changed, below, and so stands in the pull request step 8 opens.
+changed, below, and so stands in the pull request step 10 opens.
 
-Where that program answers that the value is no name of a language — the
-section stands and `language:` carries something else — the record stands
-as well, so nothing is asked and nothing is written over it; the refresh
-says that the record of the language cannot be read, with the program's
-cause, and says it where nothing changed too, a finding being said whatever
-else is, as "How to ask" says of reporting; the line at the session start
-reads none until the record is
-mended, and `start-work` asks the language where nothing shows it.
+Where that program answers that the value is no name of a language, the record
+stands as well, so nothing is asked and nothing is written over it; the
+refresh says that the record of the language cannot be read, with the
+program's cause, and says it where nothing changed too.
 
 Cut the branch after the last question and before the first write, under the
 same name and rule as a first setup — the step below that stands between the
@@ -106,38 +108,85 @@ The files hold two kinds of content, and only one of them is yours:
   These come from the templates below and go stale when the workflow changes.
 - **The project's**: the rows of the check table with their real targets and
   statuses, the glossary, the coding rules, the notes on running it locally,
-  and the two records in `environment.md` — `## Language`, and the one the
-  check setup writes, `## Unattended mode`.
+  and the record in `environment.md`, `## Language`.
   These were decided here and are never overwritten; a record missing on the
   main branch is not overwritten by being written, the language above.
 
-Where `environment.md` carries a section `## Install permission` or
-`## Dependency permission`, the refresh takes it out, heading and lines:
-nothing reads either, and a run that met one would take it for holding. What
+Where `environment.md` carries a section `## Install permission`,
+`## Dependency permission` or `## Unattended mode`, the refresh takes it out,
+heading and lines: a run that met one would take it for holding, and what
+the third recorded is the person's own now, stored as step 4 stores it. What
 was taken out is named under what changed, below. A section `## Installed
 outside the project` stays as it stands.
 
 Rewrite the first kind from the current templates — the marker line that
 step 6 puts above each file's top heading among it, written anew with the
-running version — leave the second untouched,
+running version; the tracker commands need `gh` from 2.94 on, so read
+`gh --version` first, as step 1 does and with what it hands over where the
+version is older — leave the second untouched,
 and say in two or three lines what actually changed — named, not counted; a
 language record written where none stood is among what
 changed, and so is a section taken out, each named;
-these lines stand in the body of the pull request step 8 opens as well. One
-thing outside those files is this workflow's too: the two paths under `.claude/`
-that Step 5 keeps out of the repository. Check `.gitignore` covers both, since a
-project set up before one of them existed has only the other. If nothing
-changed, say that and stop where the person typed the refresh; reached from
-the entry point, say nothing and go back to it. Then land it the way Step 8
-describes.
+these lines stand in the body of the pull request step 10 opens as well. Two
+things outside those files are this workflow's too: the two paths under
+`.claude/` that step 5 keeps out of the repository — check `.gitignore`
+covers both, since a project set up before one of them existed has only the
+other — and the `check` target, written anew in the form of step 5 where it
+stands in an older one. If nothing changed, say that and stop where the
+person typed the refresh; reached from the entry point, say nothing and go
+back to it. Then land it as step 10 says; a refresh runs neither step 8 nor
+step 9.
+
+## Changing what the person is there for
+
+Reached in a project that is set up: by the person's own word, that they
+want to be there for something else than they chose, or that the check on
+GitHub can start now; from the entry point, where no answer is stored on this
+machine; and from a stage that was about to go alone and found the protection
+or auto-merge gone, with the answer that is stored. Of the steps below only the
+ones named here run. Read the protection first, as step 3 does. Take the
+answer from what they said or from what is stored; where they want another
+than the one stored and do not say which, or nothing is stored, put question
+1 of step 4, under its condition on step 3 alone, and store it as that step
+does. Then:
+
+- **One of the first two answers, and no gate that binds**: run step 9. What
+  it writes lands through step 10 in a pull request of its own, on the
+  branch a refresh cuts — after `setup-checks`, called on that branch, where
+  a class is still `empty` and the project holds code. Where nothing is to
+  be written, the workflow file standing on the main branch already with its
+  job `check` and no class `empty`, no branch is cut, and points 1, 3 and 4
+  of step 9 run alone.
+- **One of the first two answers, and a gate that binds**: auto-merge is
+  switched on as step 9 does it, and nothing else.
+- **The third answer**: nothing is taken back. The protection stays, and
+  every task comes to them.
+
+Where they changed the answer, one sentence confirms it in the next message
+that ends a turn: under the first, that everything runs by itself after the
+idea from now on; under the second, that it does so once they have chosen the
+design; under the third, that they are asked at every decision.
+
+What step 3 finds in the way — no protection offered, an account that may
+not protect — is said as step 4 says it, and `every` is stored.
+
+## Where only the checks are open
+
+Reached in a project that is set up, holds code and carries a class still
+`empty`, from the entry point or from `setup-checks` typed by the person with
+the main branch checked out. Cut the branch as a refresh does, run step 8 and
+step 10, and go back to where this was called from; the next message that ends
+a turn says which checks run now, and which are off and why, in ordinary
+words. Where the main branch holds no code, the code standing on
+a branch of the person's, nothing is cut: say that the checks are decided on
+the branch that carries the code, and stop.
 
 ## Step 0 — Get on with it, and put what is about to happen into the first question
 
 What is about to happen is said in the first question this setup puts, and
 nothing is said before it: text before a tool call can land in a collapsed note,
 and why the questions come now is part of what the first question needs, as "How
-to ask" above says. Someone seeing this for the first time meets it where they
-answer, not above six commands they watch run.
+to ask" above says.
 
 Where the user has typed nothing but the command, their language is taken from
 what is already in front of you, as the opening of this file says — their own
@@ -155,16 +204,9 @@ answer is written in holds; and it holds from then on, the first question
 of the setup coming in it. An answer that names no language and is written
 in none the run can tell — "Webshop" — decides nothing: the same question
 is put again, in the same form, and nothing else is said. The run
-never guesses, and the question comes only where it would otherwise have to:
-whoever answers through the widget's buttons alone writes nothing their
-language could show in, and a first setup that runs in the wrong language is
-the first thing a new user meets. Where something shows the language, it is
-not asked: `start-work` asks the same question where nothing shows it and
-no record of the language stands, before its introduction or before it
-judges the idea, and an answer to it shows it; the refresh puts it where the
-record is missing on the main branch, as "Refreshing an existing setup"
-says. Step 6 writes the language this setup ran in into `environment.md`,
-so that every later session reads it.
+never guesses. Where something shows the language, an answer to the same
+question of `start-work` among it, it is not asked. Step 6 writes the language
+this setup ran in into `environment.md`, so that every later session reads it.
 
 At a first setup the first question carries one sentence, by how this setup
 began. Where it began with an idea in hand — from the entry point, where the
@@ -174,12 +216,11 @@ their idea is begun. Where the person typed this skill themselves, that this
 project is being set up. It stands in the question field, before the
 question line, where the question goes through the choice widget, and in its
 message before it where it is put as text; whichever question comes first
-carries it — the one on what is wrong below, or one of step 4. Where this
-setup puts no question, it stands in the message with which its turn ends,
-before the merge handover.
-Nothing else of what it does is said there: not that it takes a few minutes,
-and not that it asks along the way, which changes no answer. A refresh carries
-neither: it says what changed where it lands.
+carries it — the one on what is wrong below, the one of step 2, or one of
+step 4. Where this setup puts no question, it stands in the message with
+which its turn ends.
+Nothing else of what it does is said there, and a refresh carries neither
+sentence.
 
 **Do not introduce the workflow itself, and name no stages.** Whoever arrives
 here either typed the command or said what they wanted built, and in the
@@ -193,9 +234,10 @@ the user either said what they want built or typed the command themselves; a
 question with one sensible answer is noise, and it teaches them that their
 answers do not matter.
 
-Stop only where something is genuinely undecided and you would otherwise guess:
-this is not a git repository, there is no remote, or the working directory does
-not look like the project they meant. Then say what is wrong and ask about that.
+Stop only where something is genuinely undecided and you would otherwise
+guess: the working directory does not look like the project they meant. Then
+say what is wrong and ask about that. A folder that is no git repository
+yet, or has no repository on GitHub, is not that case: step 2 asks about it.
 
 Say nothing ahead of time about what to do at a confirmation prompt: before any
 can come nothing can be decided, and by the time one comes what was said is
@@ -255,7 +297,19 @@ which field.
   proposal carries a yes
   at this point, so the command is the person's, and a command with `sudo`
   is theirs always.
-- Is there code? Count source files outside config and docs
+- Which `gh` it is, once it is signed in: `gh --version`. The commands step 6
+  writes for ordering work need 2.94 or newer, compared number by number:
+  2.103 is newer than 2.94. Where it is older, hand over the command that
+  updates it by the rules for the one that installs it, above: the system
+  read, GitHub's own guide for it, the command as it stands there — on a Mac
+  with Homebrew `brew upgrade gh`, backed as `brew install gh` is. Say: that
+  for the work with GitHub devloop needs the program `gh` from version 2.94
+  on and that on this machine version so-and-so is installed; where they
+  type it; the command; the backing or the source; and that the run then
+  reads the version again and goes on. After their word read `gh --version`
+  again: where it is new enough, go on with this step; where not, as "Where
+  the person types a command devloop hands them" says.
+- Is there code, as step 5 counts it for the `check` target
 - Existing control documents: `CLAUDE.md`, `AGENTS.md`, `CONTEXT.md`, `docs/adr/`, `README.md`
 - Task runner: `Makefile`, `justfile`, `Taskfile.yml`, `scripts` in `package.json`
 - Languages and manifests: `pyproject.toml`, `package.json`, `go.mod`, `Cargo.toml`, `pom.xml`
@@ -263,177 +317,138 @@ which field.
 - How the project runs locally: `docker-compose.yml`, `.env.example`, README
 
 Not the labels of the tracker: nothing reads them — this workflow creates its
-seven in step 6 in every setup and reads only its own.
+seven in step 6 in every setup and reads only its own. And nothing of what
+this step found is said: it decides nothing and is no result, and what a
+question turns on stands in that question's fields.
 
-## Step 2 — Nothing of what you found is said
+## Step 2 — The repository on GitHub, before any other question
 
-Nothing of what step 1 found is said: it decides nothing and is no result, and
-what a question of step 4 turns on stands in that question's fields.
+Everything below reads GitHub, so the repository stands there first, with
+its main branch on it. A repository this run creates makes the project a new
+one in what follows; every other project was on GitHub already.
 
-## Step 3 — The empty case
+- **The repository stands on GitHub, and the main branch with it**: nothing
+  is asked and nothing is said. With several remotes that could be the one,
+  ask which.
+- **No repository on GitHub** — no remote, or a folder that is no git
+  repository yet: ask about it first and alone, a choice in the form step 4
+  describes. In the question line: that the project needs a repository on
+  GitHub, where devloop keeps the tasks and the pull requests, and whether
+  to create it under the name of the folder; another name is typed in place
+  of an answer. The answers: create it private; create it public; and no,
+  with where that leads: the setup stops here, since the workflow cannot run
+  without a tracker, and nothing is lost. Merging straight to the main
+  branch is no substitute. On a yes: `git init -b main` where this is no git
+  repository; an empty commit where it has none, `git commit --allow-empty
+  -m "Start the repository"`, the one commit this setup makes on the main
+  branch, since a branch stands on GitHub only with a commit on it; then `gh
+  repo create NAME --private --source=. --push`, with `--public` in place of
+  `--private` where they chose that: `gh` needs one of the two where it does
+  not ask itself.
+- **The repository stands on GitHub and the main branch does not**: the
+  empty commit where there is none, then `git push -u origin main`.
 
-Finding no code is not an obstacle. `checks.md` leaves this skill with all
-nine classes `empty` in every project, so here it is what it is everywhere;
-what differs is the close: say at the end that the check suite gets built once
-there is something to check. Step 4 is not skipped: it skips the one question
-that needs code to answer, and that question says so in its own condition.
-Question 3 needs code: nothing runs yet, and `environment.md` says so. Every
-other question is put under its condition, as with code.
+The tracker must support blocking relationships between issues, since
+`build-work` picks the next task by which blockers are closed; GitHub Issues
+do, whether or not any exist yet. Where the remote is no such tracker, stop
+the setup and say exactly that.
+
+## Step 3 — Read the protection
+
+Read here, once the repository stands on GitHub, and read again wherever a
+step below turns on it, never remembered. This is the one place that says
+how:
+
+- **Whether GitHub offers a protection here**: `gh api
+  repos/OWNER/REPO/rules/branches/main`, which needs no special rights. `[]`
+  or a list: it is offered. HTTP 403 whose body says "Upgrade to GitHub Pro
+  or make this repository public": it is not. What decides is the body and
+  not the status, since a 403 comes from a GitHub CLI locked out of an
+  organization too; any other answer is a command that did not answer, as
+  "When a command does not answer" says.
+- **Whether a gate stands that binds the account this runs as**:
+  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions`, its line on the
+  gate and no other. `holds`: a required check stands on the main
+  branch, and this account cannot step past it. `does not hold`: none binds;
+  a protection this account can step over counts as none and is not
+  mentioned. `is not established`: a query did not answer, and the line
+  names it. With an account that may not protect the branch that is the
+  second case of step 4; otherwise it is a command that did not answer.
+- **Whether this account may protect the branch**: `gh api repos/OWNER/REPO
+  -q .permissions.admin`.
+- **Whether auto-merge is on**: `gh api repos/OWNER/REPO -q
+  .allow_auto_merge`.
+
+Nothing of it is said, and nothing of it goes into a file: a protection
+written down goes stale at its next change.
 
 ## Step 4 — Questions
 
-Only these, each only under its condition. No question of this step carries a
-recommendation: none decides about the product being built — question 1 decides
-where this workflow keeps its work, question 3 asks a fact only they know,
-question 4 how their repository is ordered, and question 2 decides how
-this workflow runs, whether it merges by itself —
-and a recommendation stands only on a question about the product, "How to ask"
-above. One form for a choice, and the form is where its content goes: the choice
+Only these, each only under its condition, and none with a recommendation:
+none decides about the product being built, "How to ask" above. A choice
 goes through the harness's choice widget, and everything that carries the
 decision stands in the widget's own fields — the question field with the
-question line at its end, a header, and for each answer a label and a line, its
-description — within the bound the output style of devloop sets, since what does
-not fit arrives cut. Nothing stands in the run's message before the widget: a
-paragraph above the options does not get read, and text before the call can land
-in a collapsed note. Questions 1, 2 and 4 are such choices, and several of them
-may share one widget call. Question 3 is
-open and has no options, so it is put as text, last in the message that ends the
-turn, with what it needs before it. Nothing here asks about check classes or the
-tools that fill them: that mapping
-is the check setup's own question.
+question line at its end, a header, and for each answer a label and a line —
+within the bound the output style of devloop sets, since what does not fit
+arrives cut. Nothing stands in the run's message before the widget. Questions
+1 and 3 are such choices and may share one call. Question 2 is open, so it
+is put as text, last in the message that ends the turn, with what it needs
+before it. Nothing here asks about check classes or their tools: that is the
+check setup's own question.
 
-1. **Issue tracker** — only if there is no remote, or several candidates.
-   With exactly one remote: take it and move on, saying nothing of it.
-   The tracker must *support* blocking relationships between issues; GitHub
-   Issues and comparable trackers do, whether or not any exist yet. A text file
-   never does — `build-work` picks the next task by which blockers are closed.
-   If there is no remote at all, do not stop yet — offer to create one, since
-   that is a single command and the user is right here. Ask for the name and
-   whether it should be private, then `gh repo create NAME --private --source=.
-   --push`. On a no, say plainly that the workflow cannot run without a tracker
-   and stop, rather than merging straight to the main branch as a substitute.
-   Where they want it public, the command carries `--public` in place of
-   `--private`: `gh` needs such a flag where it does not ask itself.
-   If no suitable tracker is available at all, stop the setup and say exactly
-   that: every later step publishes specs and tasks there and picks up work from
-   there.
-2. **Auto-merge** — only where two things hold together: the remote has it
-   switched off (`gh api repos/OWNER/REPO -q .allow_auto_merge` returns
-   false), and a gate stands on the main branch already — a required check,
-   or a review the protection requires — found by one of the two queries
-   below. The gate is read in every project, before this condition is
-   decided, and read again in step 8, off the two queries the program asks
-   and prints at a mergeable value or, where it asks neither, asked there;
-   nothing of it goes into `environment.md`, step 6 saying why.
+1. **What the person is there for** — where step 3 found that GitHub offers
+   a protection here, and that a gate that binds stands or this account may
+   protect the branch; and not where `git config devloop.presence` answers
+   with one of the three values below already, a setup broken off after the
+   answer.
+   - **In the header**: being there.
+   - **In the question field**: what they want to be there for in this
+     project, and that they can change the choice at any time by saying so.
+   - **In the first answer, label and line**: only the idea — it is always
+     settled together, since only they can decide it; planning, build and
+     merge then run by themselves; and what is open on the way is decided
+     without them, which they learn of at the end.
+   - **In the second answer, label and line**: the idea and the design —
+     they also choose the technical structure from several drafts; build and
+     merge then run by themselves.
+   - **In the third answer, label and line**: every decision — they are
+     asked whenever something is to be decided, and they release every task
+     before it is merged.
 
-   **That setting alone is not the gate, and reporting only that setting is how
-   a run comes to a halt in the middle of a task.** Auto-merge can only be
-   switched on for a pull request that cannot already be merged — something has
-   to be outstanding for it to wait on. With no required check and no required
-   review there is nothing outstanding, the request is refused, and the merge
-   step has nowhere to go. Read what this repository can actually do:
+   In a project that was on GitHub already and has no gate that binds, the
+   lines of the first two answers go on: that for this `main` gets
+   protected, and that changes then go in through a pull request only, for
+   everybody on the project, them included.
 
-   - `gh api repos/OWNER/REPO -q .visibility` — public or private.
-   - `gh api repos/OWNER/REPO/branches/main/protection` — classic branch
-     protection. A 404 means none only where the message in the body says
-     "Branch not protected"; the endpoint needs admin on the repository, so any
-     other message is a query that did not answer.
-   - `gh api repos/OWNER/REPO/rules/branches/main` — rulesets, at repository and
-     organisation level, needing no special rights. It is blind to classic
-     protection as the one above is blind to rulesets, so a gate found by either
-     is a gate and only both coming back negative means there is none.
-   - **Whether the gate found above binds the account this runs as** — and this
-     decides whether any of it applies here. This workflow runs as whatever
-     account the tooling is authenticated with, and a gate that account can step
-     past is not a gate; it is a gate for everybody else. Reporting the
-     protection without this reports something that is not true where it
-     matters. Each kind of gate answers it in its own place, and the classic
-     endpoint can no more answer for a ruleset than it can see one:
-     - Classic protection: `gh api repos/OWNER/REPO/branches/main/protection -q
-       .enforce_admins.enabled`, with `gh api repos/OWNER/REPO -q
-       .permissions.admin` for whether this account is one of those that would
-       walk past it. Off and admin means it does not bind here.
-     - A ruleset: each rule `rules/branches/main` returns carries a
-       `ruleset_id`; read `gh api repos/OWNER/REPO/rulesets/RULESET_ID -q
-       .current_user_can_bypass`. It answers for the account asking, which is
-       the account that would merge. `never` binds. Anything else does not, and
-       `pull_requests_only` least of all: in GitHub's words that actor "can then
-       choose to bypass any branch protections and merge that pull request",
-       which is the step this gate exists to hold. The value decides it and
-       is named nowhere. Do not reach for `bypass_actors` instead — it can read
-       `null` on a ruleset that answers everything else, and a run reading it
-       would take that for nobody. The list at `repos/OWNER/REPO/rulesets` does
-       not carry the field at all; only the single-ruleset reply does.
+   Store the answer at once: `git config devloop.presence idea`, `design` or
+   `every`. It is the person's on this machine and not the project's, holds
+   in every worktree and needs no commit.
 
-     Neither ruleset reading needs admin, where the classic endpoint does: in
-     GitHub's words, "Anyone with read access to a repository can view its
-     active rulesets."
-   - **Put the two sides together the way the existence question is put
-     together.** Classic protection and rulesets "work alongside each other, and
-     all applicable rules are enforced", so a gate binds here if either side
-     binds, and only both sides coming back bypassable means this account walks
-     through. So the gate binds here where a side answered with a gate that
-     binds, whatever the other did — a ruleset that binds with the classic
-     query unanswered, the case of an account without admin rights — and it
-     does not bind where none binds and every query that could show one
-     answered: the reading `build-work` gives start condition 2 under
-     "Unattended mode" and `libexec/devloop-start-conditions` reads. Where no answer
-     showed a gate that binds and a query that could show one did not answer —
-     `protection` needing admin and returning anything but "Branch not
-     protected", a ruleset reply that does not come back, the query of a ruleset
-     its rules named, or for a classic gate without `enforce_admins` the query
-     for `.permissions.admin` — that is a third outcome and not a quiet no: the
-     binding could not be determined, rather than a claimed gate or one ruled
-     out. It is not said, and not written into `environment.md`.
-
-   Whether a plan allows protection on a private repository has changed before
-   and will again, so do not carry a table of it: those two queries answer it
-   for this repository, today.
-
-   Where no gate stands, the question is not put. GitHub accepts no auto-merge
-   on a pull request that can already be merged, so with auto-merge on and
-   nothing for it to wait on every merge goes to the person all the same,
-   whatever they answered, the second of the three cases of step 8; and
-   whether it is switched on is decided where a gate is set up, in step 8 of
-   the check setup, by the question on work without them, whose yes switches
-   auto-merge on itself and sets the required check up.
-
-   Where a gate stands and auto-merge is off, a choice through the widget: in
-   the user's language, every point in a field of its own, no recommendation,
-   and nothing on the run with nobody there.
-
-   - **In the header: a name for the subject**, as telling as it can be, of
-     twelve characters at most.
-   - **In the question line**: that auto-merge is switched off, and whether
-     the run may switch it on.
-   - **In the yes, label and line**: switch it on; GitHub then merges by
-     itself as soon as every required check is green — and where the
-     protection requires a review by another person instead of a check, the
-     line names that review as what GitHub waits for.
-   - **In the no, label and line**: leave it off; every merge is then made by
-     the person by hand.
-
-   On the yes, `gh api -X PATCH repos/OWNER/REPO -F allow_auto_merge=true`,
-   read back with the query above: the answer of the PATCH is not the state,
-   since a PATCH can answer `false` with exit 0; `-F` sends a typed value where
-   `-f` sends a string.
-
-   Of what was found, step 8 says the one sentence of the merge handover
-   that fits the case, read again there off the program's `gate:` lines, or
-   off both queries asked there where it printed none, and nothing more; none of
-   it goes into a file, step 6 saying why. Never withhold anything over it and
-   never make it a condition — the user decides what their repository is for,
-   and this step's job is that they decide it knowing what holds.
-3. **Local environment** — always where there is code, unless you could read it
+   **Where step 3 found otherwise, the question is not put and `every` is
+   stored.** The person is told why in the message that ends the
+   turn, before the merge handover of step 10, which then goes without its
+   own sentence on why GitHub does not merge:
+   - GitHub offers no protection here: that work without them is not
+     possible in this project, because GitHub offers no protection of the
+     main branch for this repository; the two things that change it — making
+     the repository public, or keeping it private on the plan GitHub names,
+     GitHub Pro where `gh api repos/OWNER/REPO -q .owner.type` answers
+     `User` and GitHub Team where it answers `Organization`; and that
+     everything goes on with them.
+   - This account may not protect the branch, and no gate that binds stands:
+     that it does not work without them in this project, because their
+     GitHub account may not protect `main` here; that only somebody with
+     admin rights for the repository can; and that everything therefore runs
+     with them.
+2. **Local environment** — always where there is code, unless you could read it
    all from `docker-compose.yml` or the README. Which processes, in what order,
    on what ports. What the run read in the code — the compose file, the
    README, the scripts — stands before the question in the message that puts
    it, as what was found and not as a recommended answer.
-4. **Where glossary and decision records live** — only if something already lives
+3. **Where glossary and decision records live** — only if something already lives
    elsewhere. Otherwise `CONTEXT.md` at the root and `docs/adr/`. Decide it
-   here and create nothing yet: this is the last question of the setup, the
-   branch is cut once it is answered, and the two places are made in step 6,
-   under `domain.md`, on that branch.
+   here and create nothing yet: the two places are made in step 6, under
+   `domain.md`, on the branch cut after the last question.
 
 Never ask about the user's preferred language or tone here: the one question on
 the language is step 0's, put before the setup begins, and tone is asked
@@ -447,21 +462,21 @@ nowhere.
 
 This workflow keeps two files of local state under `.claude/`:
 `check-attempts.local`, written and read by the turn-end hook, which is the only
-hook that reads a file of its own; and `unattended.local`, the mark an unattended
-run writes for itself where it steps out of the flow and reads at every place it
-forks on the mode, and which the hook on permission prompts reads, holding the
-session its third line names against the prompt's. Neither belongs in the
-repository. Make sure `.gitignore` covers both — add the paths if it does not,
-create the file if there is none — and do it here, where it is known, rather
-than leaving a later step to notice. A refresh does the same, since a project
-set up before the second file existed has only the first.
+hook that reads a file of its own; and `unattended.local`, the mark an
+unattended run writes for itself where it steps out of the flow and reads at
+every place it forks on the mode, and which the hook on permission prompts
+reads, holding the session it names against the prompt's. Neither belongs in the
+repository. Make sure `.gitignore` covers both and `.DS_Store`, which a Mac puts
+into a folder it shows and which counts as code otherwise: add the lines that
+are missing, and create the file if there is none. A refresh does the same,
+since a project set up before the second file existed has only the first.
 
 
 If there is no task runner, create a `Makefile`. If there is one with
 different names, add thin targets that call the existing commands; leave the
 existing ones untouched. What this step creates is what stands without a
 decision about any class: the runner itself, `check`, `test-one`,
-`services-up`, `fmt-write` and the two `.gitignore` lines above. No target for
+`services-up`, `fmt-write` and the three `.gitignore` lines above. No target for
 a check class: those are the check setup's, made one per class it fills under
 the names in the table below, and a class it does not fill gets **no** target.
 
@@ -469,14 +484,51 @@ the names in the table below, and a class it does not fill gets **no** target.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text canonical-targets`
 
-While no class is filled, `check` must fail rather than pass, and say that the
-check suite is not configured. A green `check` over nothing is a false all-clear.
-`test-one` and `fmt-write` are made the same way — each a target that fails
-and says that the class it belongs to, unit and format, is not configured — so
-that the names exist from here on and say what is missing rather than being
-missing; the check setup gives each its command when it fills that class.
-`services-up` comes from the answer to question 3, and where nothing has to
-run it says so.
+**`check` has one form, the same in every project, and nobody edits it
+afterwards.** It reads the table of `checks.md`, holds up on GitHub what is
+unchecked and lets through what has nothing to check. With a class `empty`,
+or with a status in no allowed form, and code in the project it is red and
+names the classes. With a class
+`empty` and no code it is green and says that there is nothing to check yet.
+Otherwise it runs the whole target of every class that is `filled` and
+`Blocking: yes`, and is red where one of them is. Code is every file git
+knows or sees as new, except `*.md`, `LICENSE*`, `.gitignore`,
+`.gitattributes`, `.editorconfig`, what lies under `.claude/`,
+`.github/workflows/checks.yml` and the task runner's own file; in doubt it
+is code. In a `Makefile` these lines stand as they are, every line of the
+recipe beginning with a tab; for another task runner build the same after
+them, with that runner's file in the place of `Makefile`:
+
+```make
+.PHONY: check
+
+check:
+	@plan=$$(tr -d '\r' < docs/agents/checks.md | awk -F'|' 'NF >= 8 { if (!seen++) next; for (i = 2; i <= 8; i++) gsub(/^[ \t`]+|[ \t`]+$$/, "", $$i); if ($$2 ~ /^[-:]+$$/) next; if ($$8 !~ /^(filled$$|skipped \((state|user)\):)/) print "empty", $$2; else if ($$7 == "yes" && $$8 == "filled" && $$4 != "-" && $$4 != "") print "run", $$4; else print "off", $$2 }'); \
+	if [ -z "$$plan" ]; then echo "check: docs/agents/checks.md holds no row of the check table"; exit 1; fi; \
+	undecided=$$(printf '%s\n' "$$plan" | awk '$$1 == "empty" { printf "%s ", $$2 }'); \
+	if [ -n "$$undecided" ]; then \
+	  files=$$(git ls-files --cached --others --exclude-standard) || files=unreadable; \
+	  if printf '%s\n' "$$files" | grep -v -E '\.md$$|^LICENSE[^/]*$$|^\.gitignore$$|^\.gitattributes$$|^\.editorconfig$$|^\.claude/|^\.github/workflows/checks\.yml$$|^Makefile$$' | grep -q .; then \
+	    echo "check: this project holds code, and these check classes are not decided yet: $$undecided"; \
+	    echo "check: run /devloop:setup-checks on this branch, which decides them"; \
+	    exit 1; \
+	  fi; \
+	  echo "check: nothing to check yet, this project holds no code"; \
+	  exit 0; \
+	fi; \
+	red=; \
+	for target in $$(printf '%s\n' "$$plan" | awk '$$1 == "run" { print $$2 }'); do \
+	  $(MAKE) "$$target" || red="$$red $$target"; \
+	done; \
+	if [ -n "$$red" ]; then echo "check: red:$$red"; exit 1; fi
+```
+
+`test-one` and `fmt-write` are made as targets that fail and say that the
+class they belong to, unit and format, is not set up yet, so that the names
+exist from here on and say what is missing rather than being missing; the
+check setup gives each its command when it fills that class. `services-up`
+comes from the answer to question 2, and where nothing has to run it says
+so.
 
 ## Step 6 — The five files under `docs/agents/`
 
@@ -541,22 +593,13 @@ stand there.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text status-forms`
 
-- That sentence is all the `Status` column takes, spelled exactly: the
-  turn-end hook names a cell in any other form, though a commit does not
-  fail on it. `empty` means
-  nobody has judged the class yet, and it is what every row says when this
-  file is written, with code as without. `filled` and the two forms of
-  `skipped` are decisions
-  the check setup records, under its own rules — a target that exists, calls a
-  real checking tool and has been seen going red, a state of the project or
-  of this machine that keeps the class off, or the user's own reason; a
-  reason is one line, plain ASCII, no `|`, because the parsers
-  split the row on it by position. Never guess a status, and never write one
-  here.
-- `Blocking` is `yes` or `no` on a row whose `Status` is `filled`, and `-` on
-  every other row, since a class with no target cannot block anything: one
-  value for a row that is not filled, in this rule, in the column and in the
-  rows above.
+- That sentence is all the `Status` column takes, spelled exactly. `empty`
+  means nobody has judged the class yet, and it is what every row says when
+  this file is written, with code as without. `filled` and the two forms of
+  `skipped` are decisions the check setup records, under its own rules.
+  Never guess a status, and never write one here.
+- `Blocking` is `-` on every row written here, since a class with no target
+  cannot block anything.
 - The section "What these checks do not cover" is mandatory. Written here it
   carries one line: that no class is decided yet. The check setup rewrites it
   from the table it writes.
@@ -586,12 +629,14 @@ setup's turn ends, before the merge handover.
 
 `raised-here` exists because nothing else in an issue can carry that fact. The
 author is the account the tooling runs as, which is the user's either way, so it
-cannot tell one from the other — and how a loose issue gets treated turns
-entirely on which it is. Anything without the label is from outside, and that is
+cannot tell one from the other — and how an issue under no spec gets treated
+turns entirely on which it is: one this workflow raised is the person's to
+decide and the start asks them about it, one from outside is offered as work.
+Anything without the label is from outside, and that is
 then a reading rather than a guess — all but the one issue devloop files
 without it on purpose: the issue of a change set aside at a fetch whose
-bring-back met a change from GitHub, labelled `needs-human` alone so that no
-build takes it up as work. That one is not
+bring-back met a change from GitHub, labelled `needs-human` alone because the
+start asks about it by a question of its own. That one is not
 from outside, and it is left all the same.
 
 For GitHub, write these in verbatim, with OWNER and REPO filled in. Later steps
@@ -600,19 +645,25 @@ read them from here; do not leave the reader to guess the API.
     ## Ordering work
 
     Tasks are sub-issues of their spec. Dependencies are real, queryable
-    relationships — never prose in the body.
+    relationships — never prose in the body. The three options below take
+    issue numbers, several with commas between them, and `gh` has them from
+    2.94.0 on; an older one does not know them.
 
-    Get an issue's node ID:
+    Create a task under its spec, naming in the same call the tasks it waits
+    for; leave `--blocked-by` out where it waits for none:
 
-        gh api graphql -f query='{repository(owner:"OWNER",name:"REPO"){issue(number:N){id}}}' -q '.data.repository.issue.id'
+        gh issue create --title "TITLE" --body-file FILE --parent SPEC --blocked-by MUST_FINISH_FIRST
 
-    Attach a task to its spec:
+    Create an issue that other issues wait for, with its labels:
 
-        gh api graphql -f query='mutation{addSubIssue(input:{issueId:"PARENT_ID",subIssueId:"CHILD_ID"}){issue{number}}}'
+        gh issue create --title "TITLE" --body-file FILE --label raised-here,needs-human --blocking WAITING
 
-    Record that one task waits for another:
+    Record on an issue that exists that it belongs under a spec, waits for
+    another, or is waited for:
 
-        gh api graphql -f query='mutation{addBlockedBy(input:{issueId:"WAITING_ID",blockingIssueId:"MUST_FINISH_FIRST_ID"}){issue{number}}}'
+        gh issue edit N --parent SPEC
+        gh issue edit WAITING --add-blocked-by MUST_FINISH_FIRST
+        gh issue edit MUST_FINISH_FIRST --add-blocking WAITING
 
     Ask which task is ready — open, zero open blockers, and no open pull
     request already building it:
@@ -626,11 +677,10 @@ read them from here; do not leave the reader to guess the API.
         gh api graphql -f query='{repository(owner:"OWNER",name:"REPO"){issues(states:OPEN,first:50){totalCount nodes{number title author{login} parent{number} subIssues(first:50){totalCount nodes{state}} labels(first:10){nodes{name}}}} pullRequests(states:OPEN,first:50){totalCount nodes{number title isDraft viewerDidAuthor author{login} closingIssuesReferences(first:10){nodes{number state}}}}}}' -q '"open: \(.data.repository.issues.totalCount) issues, \(.data.repository.pullRequests.totalCount) pull requests (50 of each shown)", (.data.repository.issues.nodes[] | "issue \(.number) | parent: \(.parent.number // "-") | tasks open/total: \([.subIssues.nodes[] | select(.state=="OPEN")] | length)/\(.subIssues.totalCount) | labels: \([.labels.nodes[].name] | join(",")) | by: \(.author.login // "-") | \(.title)"), (.data.repository.pullRequests.nodes[] | "pull request \(.number) | draft: \(.isDraft) | mine: \(.viewerDidAuthor) | by: \(.author.login) | closes: \(if (.closingIssuesReferences.nodes|length)==0 then "-" else ([.closingIssuesReferences.nodes[] | "\(.number) \(.state)"] | join("; ")) end) | \(.title)")'
 
     A spec is an open issue with children. An unfinished planning carries
-    `being-planned`. A loose issue has neither. **An open pull request is work
-    that is built and has not landed** — the ordinary way a session ends, not an
-    exception, because a build opens the pull request and then either arms the
-    platform or hands the merge over, and nothing moves until the user says it
-    has landed.
+    `being-planned`. An issue under no spec has neither. **An open pull request is work
+    that is built and has not landed**: a build waits for the merge in the same
+    answer, so one that stands open is one whose wait ran out, whose checks went
+    red, or that GitHub does not merge by itself.
 
     What those two return, beside what each value is read for:
 
@@ -666,28 +716,18 @@ read them from here; do not leave the reader to guess the API.
       only open ones come back: merged ones come back as well. Filter on each
       node's own `state`; never on the argument name.
 
-    Ask which `raised-here` issues carry a given line of `standards.md`. The
-    close of a review asks this of every rule there before it takes one out,
-    and a rule any issue cites stays; the line goes in verbatim, as it stands
-    in the file:
-
-        gh issue list --label raised-here --state all --limit 500 --json number,body -q 'map(select(.body | contains("THE LINE")) | .number)'
-
-The mutation is `addBlockedBy` with the fields `issueId` and `blockingIssueId`.
-There is no `addIssueBlockedBy`; guessing that name fails.
-
 For any other tracker, work out the equivalent and write it down the same way.
 If it has no queryable blocking relationship, stop the setup — see above.
 
 ### `domain.md`
 
-First the two places question 4 of step 4 decided on, where nothing lived
+First the two places question 3 of step 4 decided on, where nothing lived
 elsewhere: **create both as files that git can carry, and say you did.**
 `CONTEXT.md` gets a heading and a line saying it stays empty until the first
 term comes up; `docs/adr/` gets a `README.md` saying what belongs in it. A bare
 `mkdir` leaves an empty directory, git does not track one, and nobody who
 clones the repository ever sees it. Then where the glossary and the decision
-records live — the two just created, or what question 4 found living elsewhere
+records live — the two just created, or what question 3 found living elsewhere
 — checked to be there before the pointer is written: a pointer to something
 that does not exist is the one outcome to avoid. That terms go into
 the glossary the moment they come up, not collected later. The three tests for writing a
@@ -711,13 +751,12 @@ Processes, order, ports, which terminal window stays occupied. What to pull afte
 which kind of change: new dependency, schema change, new setting, server code,
 frontend only. Which runs cost money and which path is free.
 
-This file carries no section on what checks a merge, and who. No part of devloop
-reads it; the protection is read off the platform — by `libexec/devloop-arm` on its
-`gate:` lines, by start condition 5 of `build-work`, by `plan-work` reading the
-conditions of the unattended mode; a protection written down goes stale at its
-next change, in step 8 of the check setup at the latest; and what the person
-needs in a case the merge handover tells them. A section an earlier setup wrote
-stays as it stands, and a refresh leaves it: nothing reads it.
+This file carries no section on what checks a merge, and who, and none on
+what the person is there for. The protection is read off the platform
+wherever it is needed, since one written down goes stale at its next change;
+what the person is there for is theirs on this machine, stored as step 4
+says. A section on the protection that an earlier setup wrote stays as it
+stands, and a refresh leaves it: nothing reads it.
 
 And the language this setup ran in with the person, as a section of its own,
 one key and one value per line, ASCII only: the English
@@ -747,12 +786,6 @@ it as it stands and writes it where it is missing on the main branch, as
 "Refreshing an existing setup" says; the person's language changes with what
 they write, never with the record.
 
-One more section of this file is not written here. `## Unattended mode`
-holds the answer on whether
-work may run in this repository with nobody there. The check setup puts that
-question and writes the section, in the same shape. A
-refresh leaves it as it stands.
-
 ## Step 7 — Pointer block in CLAUDE.md
 
 Append to an existing `CLAUDE.md`, delete nothing. Create it if absent.
@@ -765,140 +798,139 @@ Append to an existing `CLAUDE.md`, delete nothing. Create it if absent.
     - docs/agents/standards.md — coding rules
     - docs/agents/environment.md — running it locally
 
-## Step 8 — Land the setup on the main branch
+## Step 8 — The checks, where there is code
 
-The setup must be on the main branch before any other work starts. A task branch
-cut afterwards would not carry `docs/agents/`, and every other skill would find
-nothing.
+Where the project holds code, call `setup-checks` now, on this branch and
+for every class. It decides all nine, puts its own question, commits here
+and comes back without landing anything; steps 9 and 10 carry its work in
+the one pull request. Where there is no code, nothing is done here: every
+class stays `empty`, `check` is green over that, and the first task that
+brings code decides them.
 
-**Never merge yourself.** Open a pull request and arm the platform to merge it
-once the gates pass — performing the merge is a shared-state action, and the same
-rule holds in every later stage. Arming is a mutation of its own and cannot
-merge:
+## Step 9 — Protect the main branch
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text arming-command`
+This step sets up what lets GitHub merge by itself: a workflow file that
+runs `check` on every pull request, auto-merge, and a protection of the main
+branch that requires that check. It runs at a first setup, before step 10
+lands the branch, and alone where "Changing what the person is there for"
+calls it.
 
-`gh pr merge --auto` is not a substitute: the tool drops that flag whenever the
-pull request is already mergeable and merges on the spot.
+**What is set, read off step 3 afresh:**
 
-Commit, open a pull request, arm it, and then prove the merge where it happens —
-`gh pr view --json state,mergedAt`, `MERGED` with a time in it — before offering
-anything on top of it. A report of success is not evidence, and the git log
-immediately after arming is not evidence either: the platform has not merged at
-that moment, so the log can only carry it after a fetch, once the platform says
-it did. **Once the merge is proven, fetch, fast-forward the local main branch
-and switch to it, and delete `devloop-setup` locally and, by the rule below,
-on the remote, before anything follows.** The fetch is tried
-three times, by the command under "When the main branch cannot be fetched or
-fast-forwarded" above; where the third attempt fails too, or the
-fast-forward fails, stop as that section says, opening with that the merge
-has landed on GitHub and nothing is lost, and that only the local main
-branch cannot be brought to that state, and the check setup is not offered,
-as it is not on a blocked merge below: nothing is built on a main branch
-not brought to the state that landed. The check setup that
-follows in a project with code cuts its branch from there; a refresh cuts
-under this step's own name, and a branch a squash merge left standing keeps
-a commit of its own, so that the cut would switch back to it. If a check gate
-blocks the merge, say so and stop here; do not
-offer the next step on top of unmerged setup. **This step does not wait inside
-its answer**: nothing reaches it unattended — that mode refuses to start while
-any class in `checks.md` is `empty`, and this setup is what makes a `checks.md`
-possible at all — so there is a person here, and the waiting form in
-`build-work` step 6 is written for the case where there is not.
+- **A gate that binds stands already**: no second one is set and no workflow
+  file is written. Auto-merge is switched on, point 3 below, where the
+  person chose one of the first two answers of step 4, and nothing else is
+  done. One gate is the exception: one that requires the check `check` while
+  no `.github/workflows/checks.yml` stands on the main branch. An earlier
+  run of this setup set it before its session ended, the workflow file
+  stands on this branch or is written now, and the points below go on
+  without setting anything a second time.
+- **None binds**: the points below run — in a new project always, and in one
+  that was on GitHub already only where the person chose one of the first
+  two answers. With the third answer there, nothing of this step is done.
+- **No protection offered, or an account that may not protect**: nothing of
+  this step is done, and step 4 has said why.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text branch-deletion`
+**In this order:**
 
-Arming can also be refused, and for three different reasons. Auto-merge may be
-switched off on the repository — `gh api repos/OWNER/REPO -q .allow_auto_merge`
-returns false, and that is the only one this field answers: it reads true in a
-repository with a required check and in one without alike. Switched off is the
-ordinary state at a first setup, question 2 of step 4 being put only where a
-gate stands already, and the check setup's step 8 switches it on where it sets a
-gate up, so nothing here asks them to. Switched off, it is this case only where
-a gate stands, as the handover has it: where none does, the program answers
-`no required check:` at a mergeable value, and the case is the second, whatever
-the field reads. Or there may be no gate for it to wait on at all. Or there is
-a gate, auto-merge is on and this pull request is already past it: the
-required check has gone green, nothing is outstanding, and GitHub will not arm
-what it would merge on the spot.
-The program reads `mergeStateStatus` once a second and arms in the pass that
-reads `BLOCKED`, the state that accepts it, since a reading in one call and the
-arming in the next leave room for it to move; its last line says how it ended.
-`CLEAN`, `HAS_HOOKS` and `UNSTABLE` mean nothing is outstanding — which is
-either everything having run or nothing having started, and a freshly pushed
-branch is the second — and the program arms on none of them. The head commit's
-`statusCheckRollup`, which it reads, separates them: it sees Actions check runs
-and older commit statuses alike, since `StatusCheckRollupContext` is a union of
-`CheckRun` and `StatusContext`. The required names come from the same two gate
-queries — `required_status_checks.contexts` for classic protection,
-`parameters.required_status_checks[].context` for a ruleset — which it runs
-itself and prints on its `gate:` lines. A required name with no entry, an entry
-whose `status` is not `COMPLETED`, or a status context still `PENDING` or
-`EXPECTED`, means the check has not run yet: not a refusal case, so it reads on,
-sixty seconds a call, and arms on the `BLOCKED` it moves to; where it ends with
-`not started:`, call it once more, two minutes in all. Only every required check
-`COMPLETED` makes this a pull request past its gate, `past its gate:`; two
-minutes run out is not taken for a gate already passed. `UNKNOWN` is a missing
-answer rather than a state: GitHub computes mergeability when it is asked for,
-so the program reads again a few seconds later and uses that second value; a
-second `UNKNOWN` is not read a third time but goes to the rollup. `BEHIND` means
-the branch is behind the base and the required check ran against a state that is
-not what would be merged, and the program ends with `behind:` — fetch, three
-attempts, by the command under "When the main branch cannot be fetched
-or fast-forwarded" above, and where the third fails too, stop as that section
-says, opening with that the pull request has to be brought up to the latest
-state of the main branch before it can be merged and that this is not possible
-just now, nothing armed and no merge handed over; then rebase onto the base and
-force-push, which lands nothing anywhere and is not the merge this step may not
-perform, and call the program again, whose next reading is `BLOCKED` with arming
-accepted.
+1. Read whether the check can start at all: `gh api
+   repos/OWNER/REPO/actions/permissions -q .enabled`. Where it reads
+   `false`, nothing of this step is done, and the person is told as below.
+2. Write `.github/workflows/checks.yml`, with the editing tool and never
+   from the shell. It runs on every pull request, in one job whose id and
+   whose `name:` are both `check`, so that the check GitHub reports carries
+   the name the protection requires. The job checks the repository
+   out, installs, and then runs `check` and nothing else. What it installs:
+   first the project's own dependencies, then every tool a blocking check
+   needs that exists only outside a project, one whose absence would only
+   skip tests among them, each with its vendor's installation line for
+   GitHub's machine. In a project without code there is nothing to install.
+   Then commit and push the branch, as step 10 begins.
+3. Switch auto-merge on where it is off, `gh api -X PATCH repos/OWNER/REPO
+   -F allow_auto_merge=true`, and read it back as step 3 reads it: a PATCH
+   can answer `false` with exit 0, so its answer is not the state, and `-F`
+   sends a typed value where `-f` sends a string. Where it reads `false`
+   then, no protection is set: that is a command that did not answer, named
+   with that reading, and step 10 hands the merge over.
+4. Set the protection of the main branch: the check `check` required, and
+   `enforce_admins` on. A protection that stands there and does not bind is
+   not written over: what it requires stays required, and the check and
+   `enforce_admins` are added to it. Read it back as step 3 reads it: the
+   line on the gate says `holds`. Where it does not, the protection did
+   not take; that is a command that did not answer, and step 10 hands the
+   merge over.
+5. Read which pull requests are open besides this one, `gh pr list --state
+   open --json number,title`. The protection is set all the same, and the
+   close names them.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text empty-read`
+**Where the check cannot hold the branch, a protection of this setup's own is
+taken back**, never one that stood before it; one that requires `check` alone
+while no `.github/workflows/checks.yml` stands on the main branch is this
+setup's own too, left by a session that broke off. Otherwise nobody could bring
+anything into `main`. A pull request that is armed is disarmed first, `gh pr
+merge <number> --disable-auto`, which merges nothing: without the required check
+GitHub would merge it as it stands. What step 4 stored stays. The person is
+told, in the message that ends the turn:
 
-The same distinction holds one step earlier: a required name missing from the
-rollup is an answer and waiting helps, a rollup query that did not answer is not
-and waiting does not, and the program ends with `no answer:` where the second
-did not answer either.
+- **It cannot start** — point 1 read `false`, or step 10 says so: in place of
+  what step 10 says there and before the merge handover, which then goes
+  without its own sentence on why GitHub does not merge, that the check does
+  not start on GitHub and `main` is therefore not protected; that GitHub
+  Actions is often switched off for the repository, which stands there under
+  Settings, Actions, General; that for now everything runs with them; and that
+  they simply say so once the check can start, and the protection is set up
+  then.
+- **It stays red** — the same checks after the third repair in step 10: that
+  the checks do not go green on GitHub, after three attempts either; which are
+  red, each with its cause; where the protection was taken back, that `main` is
+  therefore not protected yet; that the pull request stays open; and that they
+  simply say so once the cause is gone, and it goes on then. On that word the
+  protection is set again by point 4 and step 10 goes on with the pull request
+  that stands.
 
-A value in none of those groups is put in none of them: the program names it
-on a `cannot be placed:` line and arms all the same; name it as it read and
-say it cannot be placed, rather than turning it into one of the three cases,
-two of which are the program's own answer, since it arms on no mergeable value
-— `no required check:` and `past its gate:` — and the first GitHub's,
-`refused:`, or, where a gate stands and auto-merge is off, `past its gate:` as
-well. Then read whether a gate exists off the two queries of step 4,
-`branches/main/protection`, where a 404 means none only with "Branch not
-protected" in the body, and `rules/branches/main`, which is blind to classic
-protection: off the program's `gate:` lines where it read a mergeable value and
-printed them, and asked here where it printed none, not off the reading of
-step 4. A gate found by either is a gate. Where neither query answered, say the
-rights did not allow finding out rather than naming a case. None of the three is
-something this step changes. Then the handover, the same text the build step and
-the check setup hand a merge over with:
+## Step 10 — Land it
+
+The setup must be on the main branch before any other work starts: a task
+branch cut before that would not carry `docs/agents/`, and every other skill
+would find nothing. The body of the pull request says what the setup wrote
+and carries what `setup-checks` handed up in step 8: the red proof of every
+class it filled, and what it installed.
+
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text land-setup`
+
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text wait-for-merge`
+
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rerun-once`
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text merge-handover`
 
-## Step 9 — Close
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text branch-deletion`
 
-Five lines at most: which files you wrote, which targets you created, and that
-every check class is `empty`.
+## Step 11 — Close, and go on
 
-Then name **no command**, and do not ask permission to carry on. Say what
-happens next, in plain words, and do it, since nothing here is the user's to
-decide:
+Once the merge is proven, in the message that ends the turn:
 
-- Code in the repository: say that the setup is done and that the checks are
-  now set up as a step of their own, then run `setup-checks`. Every project
-  with code takes this route, since no class is filled here; which classes,
-  with what tools and at what cost is that skill's to present, not this
-  close's.
-- No code: say the check suite is better built once there is something to
-  check, and that it comes up by itself once code has landed. Then, if they
-  have already said what they want built, say the setup is done and carry
-  straight on into planning it; if they have not, say the setup is done and
-  ask what to build — that one is a real question, and it is the only one
-  here. Either way the next stage is `plan-work` — never send them back to the
-  entry point they came from, which would run this setup again.
+- **Where this run protected the main branch**: that the project is set up,
+  and that `main` is protected and GitHub merges a change only once the
+  check is green. In a private repository — `gh api repos/OWNER/REPO -q
+  .visibility` not reading `public` — also that every check spends minutes
+  of their quota at GitHub. Step 9 run alone says the same without that the
+  project is set up.
+- **Where it did not**: that the project is set up. What stood in the way of
+  a protection has been said by then.
+- **Where step 9 found other pull requests open**: that these were open
+  already and need "Update branch" on GitHub once, so that the new check
+  runs there too, each named by its title.
+- **Where step 8 ran**: which checks run now, and which are switched off and
+  why, each in ordinary words.
+- The sentence on the seven labels, as step 6 says.
+
+Then name **no command**, and do not ask permission to carry on. Go on at
+once: with the idea where they have named it already, and otherwise with the
+one real question here, what to build. Either way the next stage is
+`plan-work` — never the entry point they came from, which would run this
+setup again. A refresh, and step 9 run alone, go back to where they were
+called from.
 
 ---
 

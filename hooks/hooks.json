@@ -1,5 +1,5 @@
 {
-  "description": "Session status with the language the setup recorded. The checks of a file the editing tool wrote, and at the end of a turn every blocking check and the forms of the check table. Guards that look a pattern up in the text of a call: writing and committing on the main branch, a command that sets the identity of a commit itself, and the mark of a run with nobody there, written in auto mode alone, with the permission mode stated beside libexec/devloop-permission-mode. And a no to every permission prompt while that mark stands.",
+  "description": "Session status with the language the setup recorded and what the person is there for. The checks of a file the editing tool wrote, and at the end of a turn every blocking check and the forms of the check table. Guards that look a pattern up in the text of a call: writing and committing on the main branch, a command that sets the identity of a commit itself, and the mark of a run with nobody there, written in auto mode alone. And a no to every permission prompt while that mark stands.",
   "hooks": {
     "PreToolUse": [
       { "matcher": "Edit|Write|MultiEdit",

@@ -66,11 +66,14 @@ never opens this file.
 
 **Standards.** Does the change follow this project's rules?
 
-`standards.md` is the source. Beyond it, look for: dead code, duplicated logic,
-names that mislead, comments that restate the code instead of explaining it,
-inconsistent error handling, silent failures, magic values, functions doing
-several things, leaked internals, missing edge cases, and public interfaces that
-force the caller to know how they work inside.
+`standards.md` is the source. **This lens looks for unneeded code in the
+change in so many words**: what can be deleted, or replaced by something the
+project, the standard library or a dependency already there has, the whole
+repository searched before anything is called unused. Beyond that, look for:
+duplicated logic, names that mislead, comments that restate the code instead
+of explaining it, inconsistent error handling, silent failures, magic values,
+functions doing several things, leaked internals, missing edge cases, and
+public interfaces that force the caller to know how they work inside.
 
 **Skip anything a tool already enforces.** Formatting and lint findings are noise
 here — the check suite catches them. Read "What these checks do not cover" in
@@ -138,12 +141,30 @@ diff is no answer to a question it was not asked.
 ## Run them
 
 One subagent per lens, in parallel, each given only its own lens, the diff
-and the rule on a refusal, since it reads this file nowhere: what one is and
-what may still run of a call turned down whole, by "When a command does not
-answer" above; that it tries a refused call no second time, reaches its
-result no other way and raises no issue, with the person there or not; and
-that its report gives the whole call word for word, the message and whether
-it read its lens to the end without it.
+and what follows, since it reads this file nowhere:
+
+- **What a finding is**: the command at the end of the rule under "What
+  happens to a finding" below, and that it runs it and reads what it prints
+  before the diff, and names for every finding its kind, with the sentence
+  kind a asks for.
+- **The spec and the task**, or the issue where the work has no spec, and the
+  titles of the other open tasks of the spec, off the readiness query.
+- **The findings on file**, each by its title and its case: every open issue
+  carrying `raised-here`, and every closed one that carries `wont-do` too,
+  which the person answered by leaving it as it is:
+
+      gh issue list --state all --label raised-here --limit 500 --json number,state,title,body,labels -q '.[] | select(.state == "OPEN" or any(.labels[]; .name == "wont-do")) | "\(.number) \(.state) \(.title)\n\(.body)\n"'
+
+- **From the second round on**: the commits added since the round before in
+  place of the diff, that only harm counts, and the harm the earlier rounds
+  found.
+- **The rule on a refusal**: what one is and what may still run of a call
+  turned down whole, by "When a command does not answer" above; that it tries
+  a refused call no second time, reaches its result no other way and raises
+  no issue, with the person there or not; and that its report gives the whole
+  call word for word, the message and whether it read its lens to the end
+  without it.
+
 A reviewer that sees the other lenses starts prioritising across them.
 
 **Start one reviewer for every lens that applies, and say neither number.**
@@ -164,10 +185,10 @@ this skill was called from, by "A guard's block, with nobody there" in
 ## The report, said to nobody
 
 The report is said to nobody: the findings reach the person at the close of the
-step that owns the gate, as that step presents them, and stay where "What
-happens to a finding" below sends them. The report is what the split is made
-from. One section per lens, in the order above. Under each: the findings, worst
-first, and the single worst one named.
+step that owns the gate, as that step presents them, and go where "What
+happens to a finding" below sends them. The report is what that is decided
+from. One section per lens, in the order above. Under each: the findings, each
+with its kind, worst first, and the single worst one named.
 
 **Then stop, and stop means all three of these.** No sentence after the last
 lens. No verdict over the whole thing — no cross-lens ranking, no "looks good
@@ -185,36 +206,17 @@ absence. It goes no further than the report.
 
 ## What happens to a finding
 
-- **Fix it now** if the fix is obvious and revisits nothing that was decided: a
-  missed error type, a wrong branch, a check that cannot fail.
-
-  Fixing means **removing or replacing** — never rewriting a line that carries
-  behaviour. Deleting a dead credential is a fix; tidying the URL next to it
-  while you are there is a change, and it belongs in a finding no matter how
-  small it looks.
-- **File it as an issue** if fixing it would revisit a design decision, change an
-  interface, or exceed the task. What you filed and why reaches the person at
-  the close of the step that owns the gate, where that step shows what was
-  filed, and not here, the report being said to nobody; **label it
-  `raised-here`** — it came out of this work, not from outside, and nothing else
-  in the issue carries that.
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text findings`
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text finding-on-check-table`
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text criterion`
-
-**A finding against something the task issue itself asked for is never fixed
-silently.** A condition the issue names, a test decision it records: where the
-finding is that one of those is missing or unmet, **the destination does not
-change** — the fix is usually obvious and the first half sends it there — but it
-is named as a finding against the task's own terms at the caller's close,
-where the findings reach the person, and not as the split is made; **it does not
-go into the report above**, which still stops at the last lens and says nothing
-after it. This is a duty to say so, not a second route to the issue tracker:
-fixed silently, such a finding goes through among the mechanical ones and
-reaches the close as nothing at all.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text finding-not-in-conversation`
+**A finding against something the task issue itself asked for is never
+repaired silently.** A condition the issue names, a test decision it records:
+where one of those is missing or unmet, it is harm of kind c and is repaired
+like any other, and it is named besides as a finding against the task's own
+terms at the caller's close, where the findings reach the person; **it does
+not go into the report above**, which still stops at the last lens. Repaired
+silently, it reaches the close as nothing at all.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rule-not-written-down`
 

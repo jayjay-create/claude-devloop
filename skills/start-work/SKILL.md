@@ -160,20 +160,17 @@ said: the room to name a different piece would reach them once that piece is
 built. **Name the work; do not number it.** Someone back after a week remembers
 what they were building, not that it was issue nine. An open issue the query
 lists that carries the line `install-tool:` is one the text above left open;
-it is named as the list below names a loose issue carrying `raised-here`.
+it is named as the list below names an issue that holds a task up.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
 
 - **An open pull request comes first**, ahead of every issue. It is work that is
   built and has not landed — closer to done than anything else on the list, and
-  the one thing that must not be started a second time. That is the ordinary end
-  of a session with somebody in it, not an exception: a build opens the pull
-  request and then hands the merge over, and nothing moves until the user says it
-  has landed. **Unattended it is not the ordinary end** — there the run waits for
-  the merge in the same answer, so a pull request still open at the start of an
-  unattended session is one whose wait ran out or whose checks went red, and it
-  is still armed. Read the platform for where it stands before deciding anything
-  about it, and do not arm it a second time. Name it by title and say which of
+  the one thing that must not be started a second time. A build waits for the
+  merge in the same answer, so one that still stands open is one whose wait
+  ran out, whose checks went red, or that GitHub does not merge by itself.
+  Read the platform for where it stands before deciding anything about it, and
+  do not arm it a second time. Name it by title and say which of
   these it is, read off the query's own columns and not off its branch name:
   - **`mine: true`, not a draft, `closes:` an open issue** — built, and waiting
     to land. This is the normal case.
@@ -198,15 +195,17 @@ it is named as the list below names a loose issue carrying `raised-here`.
   done reads as progress; "has open tasks" reads as a warning.
 - A planning left unfinished: its title, and which stage it last got through —
   read its comments, one is posted per finished stage.
-- Loose issues nobody has picked up: their titles, and which carry
-  `raised-here` — those came out of earlier work here and are waiting to be
-  taken up, while the rest arrived from outside as suggestions and are not
-  named beside work in flight, all but the issue devloop files without the
-  label for a change set aside whose bring-back met a change from GitHub,
-  labelled `needs-human` alone, which is not from outside and is not named here
-  either: the question on a change still set aside and the last message of the
-  run that filed it are where they meet it. Past three or four, name the newest,
-  and not how many others there are.
+- An open issue carrying `raised-here` that holds a task up for a reason of
+  its own — a tool that is missing, a call that was refused, a check chain
+  that does not finish or stays red: its title. Every other open issue
+  carrying `raised-here` is theirs to decide, and the question below is put
+  about it. An issue without the label arrived from
+  outside and is not named beside work in flight, and neither is the issue
+  devloop files without the label for a change set aside whose bring-back met
+  a change from GitHub, labelled `needs-human` alone: the question on a change
+  still set aside and the last message of the run that filed it are where they
+  meet it. Past three or four, name the newest, and not how many others there
+  are.
 
 **If nothing of devloop's own is in flight**, one of two things. Nothing of
 devloop's own in flight means no open pull request of yours but a draft,
@@ -222,8 +221,10 @@ would they like to build?
 
 **If an open pull request of yours is waiting to land, that comes before all of
 it.** It is one command from done and nothing else on the list is, and starting
-something new leaves it sitting there for another week. Say it is waiting and
-offer to land it. On a yes, that is `build-work` at step 6 and nothing before
+something new leaves it sitting there for another week. Where GitHub holds it
+already, `gh pr view <number> --json autoMergeRequest` answering anything but
+`null`, its landing is decided: nothing is asked, and `build-work` takes it up
+at step 6. Otherwise say it is waiting and offer to land it. On a yes, that is `build-work` at step 6 and nothing before
 it — their yes here is the gate, rather than an inference about what some
 earlier session did before opening it. On a no it stays open and nothing is
 lost, because the state is in the tracker and in git; that is not said. Take the
@@ -231,6 +232,34 @@ next thing on the list, saying which as the paragraph below says. **A draft is
 not this case** — it was never offered, so there is nothing to land, and it is
 left where it is. **Neither is one that reads `mine: false`** — that is somebody
 else's to land.
+
+**Then every open issue carrying `raised-here` that is theirs to decide is
+asked about, before everything else of this step and also where a spec is in
+flight.** One that holds a task up for a reason of its own, as the list above
+has it, is none of these, and what this step says of it stays. Read the body
+of each and ask through the harness's choice widget, in their language: one
+question per issue, the newest three in one call and the rest at a later
+start, nothing said before the call, every point in a field of its own and no
+recommendation.
+
+- **In the header**: a name for what is open, of twelve characters at most.
+- **In the question field**: that something is open from the last work, the
+  consequence in one sentence, and the question line, what is to happen with
+  it.
+- **In the first answer, label and line**: leave it as it is; it stays as it
+  is, and they are not asked about it again. Where the issue holds a task
+  up, recorded as its blocker, the line says instead that it is merged as it
+  is, and that they are not asked about it again.
+- **In the second answer, label and line**: change it; that is built next.
+- **In the third answer, label and line**: decide later; it stays open, and
+  they can build something else now.
+
+On the first, close the issue with the label `wont-do` and a comment, in
+English, carrying their answer: every later review is handed it as a finding
+they have answered, and a task it held up is free again and is built as it
+stands. On the second it goes on in step 5. On the third it stays open, and
+this step goes on as if it did not stand there, also in what counts as
+devloop's own in flight.
 
 **If a map or a spec is in flight, do not ask a question at all.** Name the free
 tickets or tasks by title, say which one comes next and what it unblocks, in one
@@ -287,8 +316,9 @@ start work that may already be sitting in a pull request.
 **Stop here until they answer — but only where a question was asked.** Nothing
 of devloop's own in flight means a question and a stop: the offer of an open
 issue devloop did not write, or the open question. An open pull request of
-yours waiting to land means a question and a stop too, the offer to land it
-above. Anything else of devloop's own in flight, a map or a spec, means no
+yours GitHub does not hold means a question and a stop too, the offer to land it
+above, and so does an issue that is theirs to decide. Anything else of
+devloop's own in flight, a map or a spec, means no
 question, so there is nothing to wait for: report where they stopped and which
 piece you are taking where the paragraph on a map or a spec in flight says so,
 and take it.
@@ -318,32 +348,29 @@ If step 1 found a file of the setup missing on the main branch — one or all
 five — run `setup-project` now, then continue. Do not ask the user to run it:
 it reads the same answer and takes a first setup or a refresh from there.
 
-If every file was there and a row of `docs/agents/checks.md` reads `empty` while
-the repository has code — count source files outside config and docs, as the
-setup does — run `setup-checks`, and continue, saying nothing before it: that
-the project is set up and not every check is decided yet, so that comes first,
-stands at the start of the message that puts the question of its step 2, as that
-step says, and not as text of this step. Do not ask: an undecided check approves
-nothing, and the offer of the unattended mode in that skill's step 8 is reached
-only once no class is `empty`. Four ways lead here, and this step reads the
-state and not the way to it, so that any other way gets the same answer — a
-setup that landed before its check setup ran; a session that ended after a merge
-before `build-work` step 6 read the table, which is where a project set up
-without code gets its suite once the first merge lands code, and where the
-classes a first work left `empty` are filled, after every merge; a check setup
-in which the person chose some classes first, in `setup-checks` step 2, and
-whose session ended before its step 9 took up the rest; and a project set up
-without code whose code came without a merge of `build-work` — written and
-pushed by the person themselves, or merged in a pull request of their own — for
-which step 6 never runs, so that this step is the one place that reads it — and
-all four get the same answer, since none leaves anything to decide.
+If every file was there and a row of `docs/agents/checks.md` reads `empty`
+while the project holds code — its `check` target is red over that and names
+the classes — run `setup-project`, which has a section for it, and continue, saying nothing before it and
+without asking: an undecided check approves nothing, and why its question
+comes now stands in the message that puts it. The case is rare, since the
+setup decides every class in a project with code and the first task that
+brings code does in one without: it is left by code that came another way,
+written and pushed or merged by the person themselves, and by a project set
+up before the checks were decided so. This step reads the state and not the
+way to it.
+
+If `git config devloop.presence` answers nothing, the project having been set
+up on another machine or before the setup asked — or if what they asked for is
+to change what they are there for, or they say the check on GitHub can start
+now — run `setup-project`, which has a section for it, and continue.
 
 ## Step 5 — Build it
 
 Which stage you enter depends on what step 2 found, and getting it wrong costs a
 skill load and a correction the user watches happen:
 
-- **An open pull request of yours they said to land** — nothing new starts on
+- **An open pull request of yours that GitHub holds, or that they said to
+  land** — nothing new starts on
   top of it. `build-work` picks up at its step 6, which is where reading the
   gate, arming the platform and handing the merge over already live; none of it
   is repeated here.
@@ -351,14 +378,14 @@ skill load and a correction the user watches happen:
   straight to `build-work`.
 - **A planning left unfinished** — `plan-work` picks it up at the stage its
   comments say it reached.
-- **Loose issues carrying `raised-here`, with no task left open under a spec** —
-  work this project already raised against itself, and it goes to `build-work`,
-  which is where the ordering of loose issues is written. **Not to `plan-work`.**
-  An issue that already says what is wrong does not need a spec written around
-  it, and sending it there stands a fresh candidate beside it as an equal
-  choice. Loose issues from outside they did not take up are left, the way
-  step 2 leaves them, and so
-  is the issue of a change set aside that step 2 does not name.
+- **An issue they answered in step 2 with changing it** — `build-work`, which
+  builds it before every other task, and **not `plan-work`**: its body says
+  what is wrong and how one sees it solved, and needs no spec written around
+  it. One that says it carries a question of the planning goes to `plan-work`
+  from the start instead, with that issue as the planning issue. Several go
+  one after the other, those for the build first. An issue from outside they
+  did not take up is left, the way step 2 leaves it, and so is the issue of a
+  change set aside that step 2 does not name.
 - **An open issue devloop did not write that they said to take up** —
   `plan-work` from the start, with that issue as the planning issue: its
   paragraph on the planning issue says what it does with an issue someone
@@ -367,58 +394,15 @@ skill load and a correction the user watches happen:
   carries through to the tasks and into the build.
 
 Each stage says what it is doing next and does it. None of them asks permission
-to reach the following one; the decisions sit inside the stages. The one question
-a stage puts at a boundary — how the work runs on from the end of the sharpening
-— is not permission to go on: it goes on whatever the answer.
-
-**`--auto` travels with that choice.** Where it was typed, it is the word the
-stage reads, and the section at the end of this file says what it means;
-that the run goes on alone is not said here: they typed the flag, and the run
-going alone is their own choice. The stage then writes the mark that carries it
-further, so the word need not survive past that point.
+to reach the following one; the decisions sit inside the stages. Whether a
+stage runs with them or alone is what they chose for this project, and the
+stage reads it itself.
 
 ## How to talk while doing all this
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
-
-## Unattended
-
-    /devloop:start-work --auto
-
-The flag means: do alone everything that can be done alone. Sharpening the idea
-is the one part that cannot — it needs what only the user knows — so it runs
-with them whatever was typed. From the point where the idea stands, everything
-after it can: reading the code, the drafts, the design choice, the seams, the
-spec, the cut, the build, the merge. Each of those has something to be checked
-against instead of somebody to ask — the design against the user stories and
-exclusions settled in the sharpening, by an agent per draft; the seams against
-the code; the cut against the spec; the build against the check suite — and that
-check, not a claim that a mistake stopped costing anything, is what carries them
-alone.
-
-Without the flag, the planning stage asks once, at the end of the sharpening,
-how this piece of work should run from there, with three answers that differ by
-where the user is needed: everything built without them; the plan made without
-them and seen before anything is built; or everything put to them as it arises.
-With the flag that question is not asked — the flag is its answer — so the flag
-and an answer can never disagree. On the route that goes straight to a build,
-because a finished spec already has ready tasks or because an earlier run halted
-before its first build, there is no sharpening and no question, and the flag is
-the only thing that sets the mode there.
-
-Either stage checks the mode's preconditions before going alone and refuses,
-saying which failed, where one is missing: the planning stage reads the four it
-can before a cut exists, the build reads all five. Where the mode is not set
-up in this repository — the check setup offers it and records the
-answer — the flag sets it up: the
-stage that would go alone, the planning at the end of the sharpening or the
-build on the route straight to it, calls the check setup for that step
-there, with the person who typed the flag present. On a yes the run goes on
-alone; on a no it carries on with them.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
 ---
 

@@ -2,9 +2,8 @@
 # Names every cell of the Status column of docs/agents/checks.md that carries
 # none of the four forms a status has: filled, empty, skipped (state): <the
 # state that keeps the class off>, skipped (user): <the user's reason>.
-# hooks/stop-checks.sh, setup-checks and libexec/devloop-start-conditions, for
-# start condition 1, read the table through this program, so that they cannot
-# disagree about what a form is.
+# hooks/stop-checks.sh and setup-checks read the table through this program, so
+# that they cannot disagree about what a form is.
 #
 # Usage: devloop-check-table [FILE]
 # The one argument is the table; without it, docs/agents/checks.md under

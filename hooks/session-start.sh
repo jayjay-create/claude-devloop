@@ -54,4 +54,16 @@ echo "[ProjectStatus] branch: $BRANCH | uncommitted changes: $DIRTY | devloop: $
 # the reader's cause, a value that is no name of a language among the causes.
 "$HERE/../libexec/devloop-record" --language --line "$PROJECT_DIR"
 
+# What the person is there for in this project, as the setup stored their
+# answer on this machine, so that a session knows it without a question and
+# takes a word of theirs that changes it, in whatever session it falls. A
+# value that is none of the three counts as none.
+case "$(git config devloop.presence 2>/dev/null)" in
+  idea) echo "[Presence] idea | the person settles the idea; planning, build and merge run without them" ;;
+  design) echo "[Presence] design | the person settles the idea and chooses the design; build and merge run without them" ;;
+  every) echo "[Presence] every | the person is asked at every decision and releases every task" ;;
+  *) echo "[Presence] none | not recorded on this machine; /devloop:start-work asks for it" ;;
+esac
+echo "[Presence] where the person says they want to decide more or less from now on, and no run is going alone, run setup-project for \"Changing what the person is there for\" alone"
+
 exit 0

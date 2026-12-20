@@ -289,19 +289,6 @@ grep -l '^DEFAULT=\$(git symbolic-ref' libexec/devloop-record libexec/devloop-se
       "1 and 4: the lines from DEFAULT=$(git symbolic-ref to the fi that closes the fallback read the same in all four files, and all four carry the line DEFAULT=$(git symbolic-ref; four checksums of nothing are one line too, which is what the 4 holds",
       want=lambda root, got: ["1", "4"])
 
-check("unattended-finish",
-      "The unattended finish is not stated in the readiness query's vocabulary alone",
-      "skills/build-work/SKILL.md",
-      r'''
-for spec in "skills/build-work/SKILL.md:^## Unattended mode"; do
-  f=${spec%%:*}; h=${spec#*:}
-  awk -v h="$h" '$0 ~ h {n=1;next} n&&/^## /{exit} n' "$f" |
-    grep -q 'raised-here' || echo "$f: the unattended finish does not mention loose raised-here issues"
-done
-''',
-      "lines",
-      'silence: the section "## Unattended mode" of skills/build-work/SKILL.md names the loose issues by their label, raised-here, and the heading stands as the check names it')
-
 def answer(root, c, path):
     """What the command of a check prints, on stdout and on stderr, the empty lines left out."""
     p = subprocess.run([shutil.which("bash", path=path), "--noprofile", "--norc", "-c", c["command"]], cwd=root, env={"PATH": path}, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)

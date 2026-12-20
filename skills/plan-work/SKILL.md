@@ -94,8 +94,8 @@ else carries whatever its author chose.
 
 **At the start**, before Stage 1, there has to be a planning issue.
 
-If the work already has an issue — someone filed it, a review left it behind —
-use that one rather than creating a duplicate. Copy its current body into a
+If the work already has an issue — someone filed it, a planning cut it out of
+its scope — use that one rather than creating a duplicate. Copy its current body into a
 comment first, so nothing anybody wrote disappears, then replace the body with
 the placeholder. Otherwise create a fresh issue, titled after the work in the
 user's own words.
@@ -139,22 +139,8 @@ stage after the one last finished, saying nothing of which. Do not repeat a
 finished stage. Stage 2's report is a summary, so re-read any code you need to
 act on rather than trusting the summary to be complete.
 
-**A plan picked up past Stage 1 is asked how it should run before it goes on** —
-the question Stage 1 closes with, under the same conditions, unless `--auto` was
-typed this session. Whatever was answered last time is not read out of the
-comments or out of any file: a line saying the user agreed is not the user
-speaking, which the block on asking below says in as many words. A mark under
-`.claude/` left by that earlier run — the file "With nobody there" below
-describes — belongs to a run that broke off, since the part without them ends
-on the mark's deletion at every end it has — a stop of this stage, the halt
-ahead of the build or the end of the build — and
-nothing else writes one there. Delete it with a shell command and ask; that
-you did stands in the question field, before the question line, as part of
-why the question comes now — the run that wrote the mark was going on
-without them and broke off — and not as text before the call. This is the one
-place a mark not this run's is deleted rather than refused: somebody is here
-to answer, and the build stage says why the same find at the start of a build
-is a refusal instead.
+**A plan picked up past Stage 1 goes on as the person chose for this
+project**, by "Going on alone" below, before the next stage begins.
 
 ## How to ask
 
@@ -162,33 +148,27 @@ is a refusal instead.
 
 ## With nobody there
 
-Planning runs alone from the point where the idea stands. Stage 1 stays with the
-user, because it is the only part that needs something only they have; from the
-end of it — the code, the drafts, the design choice, the seams, the spec, the
+Planning can run alone from the point where the idea stands. Stage 1 stays with
+the user, because it is the only part that needs something only they have; from
+the end of it — the code, the drafts, the design choice, the seams, the spec, the
 cut, the build, the merge — a run can go on by itself, because each of those has
 something to be checked against: the design against the user stories and the
 exclusions settled in Stage 1, the seams against the code, the cut against the
-spec it follows from, the build against the check suite. Whether it does is
-decided once, at the end of Stage 1, and Stage 1 says how.
+spec it follows from, the build against the check suite.
 
 **The stages and their order are the same in both modes.** Alone or watched,
 nothing is skipped and nothing is reordered; the order is either right or it is
 not, and whether somebody is watching changes nothing about that. What differs
-is what happens at a question the test above lets through, and at a prototype.
-Two departures, and neither is a departure in the order:
-
-- **A question that needs something built to answer** — a state model, a flow
-  that only shows its shape when it runs — is settled by building the throwaway
-  and reading what it does. With the user there, it is offered first, because it
-  costs real time and they are in the room to say no. Alone, the run builds it
-  itself, drives it itself, reads the result and records the question and the
-  answer on the planning issue; `build-prototype` says how, under its own
-  section for the case. A question that needs someone to *look* — what a screen
-  should feel like, which of two layouts reads better — is not this case, and
-  the end of Stage 1 makes sure none is open before the run goes alone.
-- **The question at the end of Stage 1 itself** is asked only where the
-  mode is set up in this repository; where it is not, it has one possible
-  answer and is not asked.
+is what happens at a question the test above lets through, and at a prototype:
+a question that needs something built to answer — a state model, a flow
+that only shows its shape when it runs — is settled by building the throwaway
+and reading what it does. With the user there, it is offered first, because it
+costs real time and they are in the room to say no. Alone, the run builds it
+itself, drives it itself, reads the result and records the question and the
+answer on the planning issue; `build-prototype` says how, under its own
+section for the case. A question that needs someone to *look* — what a screen
+should feel like, which of two layouts reads better — is not this case, and
+the end of Stage 1 makes sure none is open before the run goes alone.
 
 **A question the test lets through, with nobody there, goes through this order,
 and stops at the first step that applies:**
@@ -198,13 +178,18 @@ and stops at the first step that applies:**
    the option later work can walk back from most cheaply: the smaller interface,
    the thing not built, the setting left off.
 2. **Where no option is less committing, cut the part that hangs on the question
-   out of the scope**, file the question as an issue of its own labelled
-   `raised-here`, and plan the rest — but only where the rest is still a result
-   on its own, something someone could look at and say whether it works. Say in
-   the spec what was cut and which issue carries it.
+   out of the scope**, raise an issue for the person for it, as the text below
+   this list has one — the question as its case, what was cut as its
+   consequence, the options as its solutions, and in so many words that it
+   carries a question of the planning, by which the start sends it back here
+   — and plan the rest — but only where the rest is still a result on its
+   own, something someone could look at and say whether it works. Say in the
+   spec what was cut and which issue carries it.
 3. **Only where neither holds, record the question in the spec as undecided**
    and plan on it. That is the last resort and it is written down as one, so
    whoever reads the spec sees that the work rests on an open question.
+
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text issue-for-the-person`
 
 Where the whole of the work hangs on the question and no option is less
 committing, the run stops, with the question named, the planning issue left
@@ -235,37 +220,20 @@ task yet.
 stage does not have to.** A decision record whose ground no longer holds: alone,
 the decision is neither extended nor remade — the part of the work resting on it
 goes through the order above, most often its second step. And a design choice
-where the check leaves nothing standing, or takes away the draft the comparison
-recommended: alone, that is a stop with the reason named. Choosing among drafts
-is the largest decision in the plan, and a comparison that recommended a draft
-now known not to carry the stories is not a comparison to pick the next one
-from.
+where the check takes away the draft the comparison recommended, or leaves
+nothing standing: Stage 3 says how the run goes on.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
-**The mark.** When a run steps out of the flow — at the end of Stage 1, on an
-answer that sends it alone or on `--auto` — it writes the mark, with a shell
-command and not the editing tool, since the tree stands on the main branch at
-that moment and the branch guard blocks the editing tool there on purpose.
-First the fetch, three attempts, by the command under "When the main branch
-cannot be fetched or fast-forwarded" above; where the third fails too, stop
-as that section says, opening with that the run cannot read just now where
-the main branch stands on GitHub and that for that nothing is begun here,
-since nothing is fast-forwarded here and only the fetch can fail — the run
-without them does not begin, and no mark is written. On a fetch that
-answered, the mark:
+The mark goes wherever the part without them ends, a stop with a reason, their
+word to stop or the finish of a build, by the one text that stands at the stop
+above and at the endings of the build. It carries no limit and enforces
+nothing; it answers the one question a run cannot re-derive later, which is
+why it may be a file where a count may not.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-command`
+## Going on alone
 
-A mark carrying another run's commit: `build-work` says what that means at the
-start of a build. It is deleted wherever the unattended part ends — the halt
-before the first build, a stop with a reason, the user's word to stop, the
-finish of a build — by the one text that stands at the stop above and at the
-endings of the cut and the build, and a session that simply ends cannot
-delete it, which is what the rule under "Picking up an interrupted plan" is
-for. It carries no limit and enforces nothing; it answers the one question a
-run cannot re-derive later, which is why it may be a file where a count may
-not.
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text go-alone`
 
 ## Stage 1 — Sharpen the idea
 
@@ -308,14 +276,14 @@ the idea is understood. The command is read off the vendor's page or off what
 the package manager prints for that name, never written from memory. Where it
 needs `sudo` or asks for a password, the build cannot run it: say that the
 command is theirs and why, and where they type it, and go on with the
-planning. What cannot be read yet, a browser for tests before its package
+planning; where the run is to go alone, the program stands before it does,
+since the build would stand still over it. What cannot be read yet, a browser for tests before its package
 stands in the project, say, the plan names all the same, with its command. A
 programming language that stands on the machine in a version the project does
 not carry is a question to them with two answers: they update it themselves,
 or the plan goes by the version that is there. A tool that shows only in a
 draft or in the spec stands in the spec and, with them there, in the next
-message that ends a turn; otherwise in the halt before the first build, or in
-the last message.
+message that ends a turn; otherwise in the last message.
 
 Two things are not the user's job:
 
@@ -339,9 +307,9 @@ start one unasked, it costs real time and they are in the room. That is
 `build-prototype`. On a no the question is still open: either settle it on their
 word and record that it was decided without seeing anything, or carry it into
 the spec as undecided. Do not quietly pick one and move on. **A question of the
-second kind left open means the idea does not stand**, and the question at the
-end of this stage on how the work runs is then not asked: the run stays with
-them, since alone it would meet a question nobody present can answer.
+second kind is settled before the idea stands**: seen, or decided on their word.
+Alone, the run would meet a question nobody present can answer, so only under
+`every` may it go into the spec as undecided.
 
 When a decision is hard to reverse, would surprise someone without the reasoning,
 and came out of a real trade-off, offer a decision record. Only then.
@@ -359,151 +327,38 @@ style of devloop sets; where they do not, the hard core is not cut to fit —
 it stands as written in the message that ends the turn, and the question
 stands last in that message, as text, with the same two answers.
 
+**Under it stand the checks and the programs**, where a class in `checks.md`
+is `empty`: which checks this project gets, each in ordinary words with its
+tool, and which it does not, with the reason. In a project without code the
+language and the framework are settled by then, as questions of a round like
+any other; on these and on the entry points the checks are judged as
+`setup-checks` judges them in its steps 1 to 3, read in
+`${CLAUDE_PLUGIN_ROOT}/skills/setup-checks/SKILL.md`. With them, whatever the
+classes say, every program outside the project the work needs and this machine
+does not have, as read above. Their yes to the idea is their yes to these too:
+nobody asks about them again.
+
 **Then ask whether the idea is understood, in a call that carries this
-question and no other**, with the hard core shown in it and before the
-question on how the work runs from here, and where that question is not put
-as well — a choice through the harness's choice widget, in their language,
-every point in a field of its own and no recommendation, or the same as text
-where the hard core does not fit. In the header: a
-name for the subject, as telling as it can be, of twelve characters at most.
-In the question line:
-whether the idea is understood so, as the hard core puts it. In the yes,
-label and line: yes, it is right so, and the run plans on that ground.
-In the no, label and line: no, something is still missing, and the run asks
-on until it is right. On the no the frontier is not empty: ask what is missing,
-and the answer opens the next round. Only on the yes does the idea stand.
+question and no other**, with the hard core shown in it — a choice through the
+harness's choice widget, in their language, every point in a field of its own
+and no recommendation, or the same as text where the hard core does not fit.
+In the header: a name for the subject, as telling as it can be, of twelve
+characters at most. In the question line: whether the idea is understood so, as
+the hard core puts it, and, where checks or programs stand under it, whether
+it is to be checked and installed so. In the yes, label and line: yes, it is
+right so; and what follows on it: where the run goes alone from here, the line
+"Going on alone" above gives; under `design`, that they get the drafts to
+choose from next; otherwise that the run plans on that ground. In the no,
+label and line: no, something is still missing, and the run asks on until it
+is right. On the no the frontier is not empty: ask what is missing, and the
+answer opens the next round. Only on the yes does the idea stand.
 
-**Then ask once, in a widget call that carries this question and no other, how
-this piece of work should run from here** — but only where the unattended
-mode is set up in this repository,
-and only where the idea stands by the three conditions above.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mode-set-up`
-
-Where the mode is not set up, the question has one possible answer and is not
-asked. Without the flag the run carries on with them, and what it says about the
-mode is read in this order. Where the record of the answer says `no` — their no,
-a protection the platform refused, or checks that do not pass on the platform —
-nothing, and nothing about the other conditions either. Otherwise, where a class
-in `checks.md` is `empty`, nothing. Otherwise, where the record is a yes with
-something fallen away since, auto-merge switched off on the platform, say, one
-line: that work without them is not set up in this project, and that typing
-`/devloop:start-work --auto` where a piece of work starts sets it up, the input
-named as they type it in Claude Code and never the flag alone. The line reaches
-them in the next message that ends a turn with text, and not in a comment on the
-planning issue alone. It does not list what is missing: the flag asks what has
-to be asked and sets up the rest. The next such message is the one after the
-read of the conditions, the one the question on the mode would have stood in,
-not a later one, and the line gives no reason. No mechanism holds the moment or
-the words: a hook sees no message of the run, and the one program behind the
-line, `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions`, names what does not
-hold, which is what the line leaves out. Where no record stands — a setup broken
-off before the question among it — nothing: a line there would speak of an
-option they never took up. Where `--auto` was typed this session and the idea
-stands, the run does not stop at that: the person who typed it is here, so call
-`setup-checks` for its step 8 alone, which puts what has to be asked
-and sets up what the answers allow. It is not reached while a class
-in `checks.md` is `empty`, and sets no protection while a pull request is open;
-either is said, with what would help, and the run carries on with them. When it
-returns, the tree stands on the main branch as freshly fetched: on a yes the
-conditions below are read again and the run goes alone; on a no it carries on
-with them. Where the mode is set up and `--auto` was typed this session, the
-question is not asked either: the flag is its answer, and that the run goes on
-alone from here is not said. So the flag and an answer can never disagree —
-where one exists, the other was never given.
-
-Three answers. What tells them apart is where the user is needed and where not,
-so each is said by that and not by what the run does at each stage:
-
-- **Full flexibility.** Everything is built without them, through to a finished
-  solution; they read the result afterwards.
-- **The plan without them, seen before anything is built.** The planning runs
-  without them and stops once there is a plan to read. They look at it, and from
-  there it is the first answer again.
-- **Full control.** Everything is put to them as it arises and they decide,
-  exactly as it goes now. Nothing is lost by this and nothing has to be set up
-  later.
-
-Say what the first two cost for this piece of work, in the description of each
-of the two, beside what it means: the machine has to stay awake for as long as
-the run works. That the design gets chosen against the written list and not
-against their taste is not said there; the choice itself stands in Stage 3 as it
-stands. That the run stops where no draft carries the stories is not said there
-either: it foretells a failure nobody knows will come; the stop itself stands in
-Stage 3 as it stands. Do not repeat what the mode costs the repository — the
-workflow file, the protected branch, the minutes — that was said and agreed when
-the mode was set up. Recommend none of the three: which one fits is a question
-of their time and of how much they want to see, and the run cannot weigh that
-for them.
-
-**This question stands outside the test under "How to ask", the way the landing
-question at the end of a build does.** It is not a question about whether the
-next stage happens — it happens on every answer, so "moving to the next stage is
-never a question" holds — but about who is in the room while it does, and that
-is nobody's to decide but theirs. It is defined here, in the one place it is
-asked, rather than as an exception written into the shared block: one sentence
-here touches one file, an exception there touches six.
-
-**Before asking, read four of the five preconditions of the unattended mode**, so
-the question is not put and then found to have had one answer all along. The
-five stand numbered in `build-work` under "Unattended mode"; the third — no task
-in range blocked by anything outside it — cannot be read before a cut exists and
-stays at the build. The other four can be read now: no class in `checks.md` is
-`empty`; a failing gate genuinely blocks a merge on the remote and binds this
-account — both queries, since each is blind to one kind of protection, and the
-binding read per kind, as that list spells out; Claude Code runs in auto mode,
-read by running `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` in the one
-call with `libexec/devloop-start-conditions` below, and reading the mode the hook on
-that call puts beside its result, as condition 4 of that list says; and the
-repository can merge without a person, auto-merge on (`gh api repos/OWNER/REPO
--q .allow_auto_merge`) and a gate for it to wait on. For the gate and
-auto-merge, read
-the state; do not read `environment.md`'s account of it — the repository says
-whether it still holds.
-Read the three beside the mode, and the mode itself, by one call: run
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions` once, with the shell and
-without an argument, since no task exists yet, and
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` behind it in that call, so
-that the build's call before its first task is the same one with the range. It
-reads them as that list describes them, off the main branch as last fetched and
-off GitHub, fetching nothing, and prints one line for each: that it holds; that
-it does not hold, and the cause; or that it is not established, the query that
-did not answer and its message, which is a condition that does not hold, said as
-not established and never read as a yes or a no. For 3 it prints that it is read
-only with the range, and for 4 that the hook reads it, which it does on this
-call, as said above. Read none of the three yourself beside that call. Where the
-mode is not set up, the paragraph above has said what is said, and nothing is
-added here. Where it is set up and a class is `empty`, the two answers that send
-the run alone fall away and the question is not asked; say which one failed and
-what helps there, and carry on with them. Where it is set up and condition 4
-fails — the mode is not `auto`, `dontAsk` and `bypassPermissions` included, or
-it could not be read, no statement beside the result or the statement that the
-input carried no `permission_mode` — the question is not asked either, and where
-`--auto` was typed this session the flag does not send the run alone: say that
-the run without them does not start; that Claude Code has to run in auto mode,
-the mode set now named as the status bar shows it; how to switch, Shift+Tab in
-the terminal, and then to type `/devloop:start-work --auto`, the input named as
-they type it in Claude Code and never the flag alone; and that without the flag
-the planning goes on with them — and carry on with them. Where the mode could
-not be read, "When a command does not answer" holds and no wording of its own.
-The build reads all five again when it starts, for two reasons written there:
-on the route that starts from a finished spec the build is reached without this
-question, and the state read here can change between now and then.
-
-**On either of the first two answers, or on `--auto`, write the mark** — the
-command and what it is for are under "With nobody there" above, with `build`
-for the first answer and for the flag and `plan` in its place for the second
-— and say nothing of it. The hook on that command lets the program run in
-auto mode alone, the mode condition 4 has read by now. The program reads the record of
-the mode and conditions 1, 2 and 5 again and writes the mark only where they
-hold; otherwise it names each that failed and why, the run does not write the
-mark another way, and since the person is here, say which of these failed and
-why, as `build-work` says for it. Then carry on with them.
+Under `idea` this is the last question that is theirs: whether the run can go
+alone is read before it is put, and the mark is written on the yes, as "Going
+on alone" says.
 
 Post the hard core as a comment on the planning issue before moving on — the
-settled answers went there after every round — and the answer to the last
-question where it was asked, as a
-record of what happened, not as something a later run may act on.
+settled answers went there after every round.
 
 ## Stage 2 — Read the code
 
@@ -593,14 +448,22 @@ the design question, it has answered it. The reply also has to be answerable by
 what the question offers: which design, not "does this fit". The verdicts stand
 in the message, so that they choose knowing which draft carries what; they may
 still choose a draft that failed an item, and the spec then records that item as
-knowingly given up. **Write nothing until they have answered.**
+knowingly given up. **Write nothing until they have answered.** Under
+`design` this is the last question that is theirs: whether the run can go alone
+is read before it is put, the line "Going on alone" gives stands before the
+question in that message, as what follows on their choice, and the mark is
+written once they have chosen.
 
 **Alone, the recommendation is taken where it passed every item**, and the
 comment of this stage below says which draft was taken and that it carried
 every story, built nothing excluded and broke no constraint; no message
-does. Where the recommended draft failed an item, or no draft passed, the run
-stops — "With nobody there" says why that is a stop and not a second-best
-pick.
+does. Where it failed an item, the comparison is made again over the drafts
+that passed every item, and its recommendation is taken. Where none passed,
+the drafts are made once more, each agent handed the items the first ones
+failed, and checked the same way. Where none passes then either, what hangs on
+the failed items leaves the scope by the second step of the order under "With
+nobody there", and the draft that carries the rest is taken; only where the
+rest is no result on its own is it a stop with the reason named.
 
 If a drafting agent fails, rerun it; where the rerun fails too, state that the
 comparison is one design short, as the paragraph on a checking agent says
@@ -649,7 +512,9 @@ No new questions. Write down what was decided, in these sections:
   invented here. Every tool outside the project that the work needs stands
   here with the command that installs it and what that install brings along
   of runtimes, a programming language named as one and a tool missing on this
-  machine named as missing: the build reads here what the plan named.
+  machine named as missing: the build reads here what the plan named. So do the
+  checks the person agreed to with the idea, each class with its tool or the
+  reason it is off: the check setup reads them here and does not ask again.
 - **Test decisions** — the placed seams and what gets checked at each.
 - **Out of scope** — what someone might reasonably expect and will not get,
   starting from the hard core of Stage 1 and adding what the design and the
@@ -657,8 +522,8 @@ No new questions. Write down what was decided, in these sections:
 - **Missing checks** — every class in `checks.md` this work would need and that is
   not `filled`, each with where it stands: for `skipped (state)` the state that
   keeps it off; for `skipped (user)` that the user switched it off, and why;
-  for `empty` that the checks are set up after the first merge that lands
-  code. A missing class is filled by `setup-checks` and never by a task as
+  for `empty` that the checks agreed to are set up in the first task that
+  brings code. A missing class is filled by `setup-checks` and never by a task as
   work of its own, in both modes: where a task ends a state, the build fills
   the class before that task is released, at the end of its step 4. Planning
   does not call `setup-checks` and raises no issue for a class — an issue

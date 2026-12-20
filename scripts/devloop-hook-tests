@@ -6,8 +6,8 @@
 # guard and the identity guard on commands they block and let through;
 # libexec/devloop-text arming-command, libexec/devloop-mark and
 # libexec/devloop-field; and what takes a
-# file of a project apart - four hooks, libexec/devloop-record and two commands
-# the loaded texts prescribe - over a project whose files under docs/agents/
+# file of a project apart - four hooks, libexec/devloop-record and the two
+# commands on the mark the loaded texts prescribe - over a project whose files under docs/agents/
 # are committed with LF and over the same project with CRLF.
 #
 # Started as scripts/devloop-hook-tests, from any directory, without an
@@ -116,9 +116,9 @@ handed() {
 }
 handed pre-tool-use-identity-guard.sh "PreToolUse Bash pre-tool-use-identity-guard.sh, a commit with git -c user.email, read in the JSON alone" "$(bash_call "git -c user.email=probe@example.invalid commit -m probe")" 1 'the two commands joined by &&, to type in a terminal window of its own and not here in Claude Code'
 handed stop-checks.sh "Stop stop-checks.sh, the third attempt at a blocking filled class whose check is red" "$STOP" 3 "with where they type it: in a terminal window of its own and not in Claude Code"
-# a second one, which answers the queries of conditions 2 and 5: auto-merge on, an admin, a classic protection that requires a check and holds for admins
+# a second one, which answers the queries of the two start conditions: auto-merge on, an admin, a classic protection that requires a check and holds for admins
 mkdir "$T/gh-yes"
-printf '%s\n' '#!/bin/sh' 'case "$*" in' '  "api repos/{owner}/{repo} "*) echo "true true" ;;' '  "api repos/{owner}/{repo}/branches/"*/protection*) echo true; echo checks ;;' '  "api repos/{owner}/{repo}/rules/branches/"*) ;;' '  *) echo "stand-in for gh in devloop-hook-tests: no answer for gh $*" >&2; exit 1 ;;' 'esac' > "$T/gh-yes/gh"
+printf '%s\n' '#!/bin/sh' 'case "$*" in' '  "api repos/{owner}/{repo} "*) echo "true true" ;;' '  "api repos/{owner}/{repo}/branches/"*/protection*) echo true; echo checks ;;' '  "api repos/{owner}/{repo}/rules/branches/"*) ;;' '  *) echo "stand-in for gh in devloop-hook-tests: GitHub is not reached here for gh $*" >&2; exit 1 ;;' 'esac' > "$T/gh-yes/gh"
 chmod +x "$T/gh-yes/gh"
 # libexec/devloop-text arming-command, a text that carries ${CLAUDE_PLUGIN_ROOT}: nothing else runs libexec/devloop-text on any system
 RC=0; OUT=$("$ROOT/libexec/devloop-text" arming-command 2>&1) || RC=$?
@@ -134,14 +134,12 @@ fi
 # what takes a file of a project apart, over two throwaway projects of the same content: the files under docs/agents/ committed with LF in lf and with CRLF in crlf, core.autocrlf false in both, each on main with a local origin whose HEAD is main. The name of each project's directory carries a blank and brackets, which a pattern of the shell reads as its own, except under Windows: Git Bash hands git a path with a bracket as it stands, /d/a/... and not D:/a/..., and git does not find it. Both must answer alike, so a place that leaves a carriage return at a line's end is red in crlf alone. Under Windows the directory in the form of Git Bash, /d/a/..., handed to python unconverted, so that a hook reads its project at the path the three other systems give it
 N=$T; ! command -v cygpath >/dev/null 2>&1 || N=$(cygpath -u "$T")
 NL=$'\n'
-E=$(printf '%s\n' '## Unattended mode' '' 'unattended-mode: yes' 'unattended-answered: 2026-11-15' '' '## Language' '' 'language: German' 'language-recorded: 2026-11-14')
+E=$(printf '%s\n' '## Language' '' 'language: German' 'language-recorded: 2026-11-14')
 A='- Rule A: a handler never swallows an error of the queue.'
 B='- Rule B: every public function of the parser carries a test.'
 RAN="--- lint (sh run-checks.sh lint) ---${NL}ran lint"
-# the three commands the loaded texts prescribe, read out of the texts, so that no copy of one stands here; the third calls libexec/devloop-mark
-C2=$(sed -n 's/^    \(git fetch -q origin main && git show .*\)$/\1/p' shared/mode-set-up.md)
-C4=$(grep -o '`git log -p [^`]*`' shared/rule-not-written-down.md | tr -d '`') || true
-MC=$(sed 's/^    //' shared/mark-command.md)
+# the command that writes the mark, read out of the text that prescribes it, so that no copy of it stands here
+MC=$(sed -n 's/^    \(.*devloop-mark build\)$/\1/p' shared/go-alone.md)
 # crlf FILE...: a carriage return before every line feed, written by python in binary mode, so that every system builds the same bytes
 crlf() { "$PY" -c 'import sys
 for f in sys.argv[1:]:
@@ -194,25 +192,27 @@ if m != "-":
 sys.stdout.write(json.dumps(d))' "$1" "$2" "$3" "$P")
   RC=0; OUT=$(cd "$P" && printf '%s' "$i" | "$ROOT/hooks/pre-tool-use-mark-guard.sh" 2>&1) || RC=$?
 }
-# the call shared/mark-command.md gives, the plugin's directory put in
-MCALL=$(sed 's/^    //' shared/mark-command.md); MCALL=${MCALL/\$\{CLAUDE_PLUGIN_ROOT\}/$ROOT}
-G="hooks/pre-tool-use-mark-guard.sh, the call of libexec/devloop-mark in shared/mark-command.md"
+# the call shared/go-alone.md gives, the plugin's directory put in
+MCALL=${MC/\$\{CLAUDE_PLUGIN_ROOT\}/$ROOT}
+G="hooks/pre-tool-use-mark-guard.sh, the call of libexec/devloop-mark build in shared/go-alone.md"
 guard Bash default "$MCALL"
-held "$G in the mode default" 2 "Blocked by devloop: the mark for a run with nobody there is written only in auto mode, and this session is in default, shown in the status bar as manual mode on. Do not write the mark another way."
+held "$G in the mode default" 2 "Blocked by devloop: a run with nobody there begins only in auto mode, and this session is in default, shown in the status bar as manual mode on. Do not write its mark another way."
 guard Bash - "$MCALL"
-held "$G with no permission_mode" 2 "only in auto mode, and the permission mode of this session could not be read: the hook input carried no permission_mode. Do not write the mark another way."
+held "$G with no permission_mode" 2 "only in auto mode, and the permission mode of this session could not be read: the hook input carried no permission_mode. Do not write its mark another way."
 guard Bash auto "$MCALL"
 held "$G in auto mode" 0 =
+guard Bash acceptEdits "$MCALL"
+held "$G in the mode acceptEdits" 2 "this session is in acceptEdits, shown in the status bar as accept edits on."
+guard Bash auto "$ROOT/libexec/devloop-mark check"
+held "hooks/pre-tool-use-mark-guard.sh, libexec/devloop-mark check in auto mode" 0 =
 guard PowerShell default "$MCALL"
 held "$G through the PowerShell tool in the mode default" 2 "this session is in default, shown in the status bar as manual mode on."
 guard PowerShell auto "$MCALL"
 held "$G through the PowerShell tool in auto mode" 0 =
-guard Bash default "$ROOT/libexec/devloop-mark plan"
-held "hooks/pre-tool-use-mark-guard.sh, libexec/devloop-mark plan in the mode default" 2 "only in auto mode"
-guard Bash default "$ROOT/libexec/devloop-permission-mode"
-held "hooks/pre-tool-use-mark-guard.sh, libexec/devloop-permission-mode in the mode default" 0 '={"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"devloop: the permission mode of this session is default, shown in the status bar as manual mode on."}}'
-guard Bash auto "$ROOT/libexec/devloop-permission-mode"
-held "hooks/pre-tool-use-mark-guard.sh, libexec/devloop-permission-mode in auto mode" 0 "is auto, shown in the status bar as auto mode on."
+guard Bash default "ls -l && $ROOT/libexec/devloop-mark 'check'"
+held "hooks/pre-tool-use-mark-guard.sh, libexec/devloop-mark 'check' behind another command in the mode default" 2 "only in auto mode"
+guard Bash default "$ROOT/libexec/devloop-mark builds"
+held "hooks/pre-tool-use-mark-guard.sh, libexec/devloop-mark builds in the mode default" 0 =
 # the command shared/mark-deletion.md gives, the plugin's directory put in
 DC=$(sed -n 's/^    \(.*devloop-mark delete\)$/\1/p' shared/mark-deletion.md)
 guard Bash default "${DC/\$\{CLAUDE_PLUGIN_ROOT\}/$ROOT}"
@@ -259,14 +259,15 @@ on identity 0 'git commit --amend --reset-author --no-edit'
 on identity 0 'git commit -m "use git -c user.email=x to test"'
 on identity 0 $'git commit -m "Set up\n\ngit config user.email a@x.invalid sets it"'
 on identity 0 $'# don\'t set it here\ngit commit -m "$(cat <<\'EOF\'\nSet up\n\nThe test runs git -c user.email=t@x.invalid commit\nEOF\n)"'
-# libexec/devloop-mark with no record and no table on origin/main and gh refusing: every cause, the record's first, and no mark
+# libexec/devloop-mark with no answer recorded and gh refusing: every cause, the answer's first, and no mark
 ran env PATH="$T/gh:$PATH" "$ROOT/libexec/devloop-mark" build
-held "libexec/devloop-mark build, no record and gh refusing" 1 "the record of the answer to whether work may run here with nobody there does not say yes, because there is no docs/agents/environment.md on origin/main as last fetched${NL}condition 1 does not hold, because there is no docs/agents/checks.md on origin/main as last fetched${NL}condition 2 is not established, because gh api repos/{owner}/{repo}/branches/main/protection did not answer: stand-in for gh" "${NL}condition 5 is not established, because gh api repos/{owner}/{repo} did not answer: stand-in for gh" "${NL}the mark .claude/unattended.local is not written"
-case "$OUT" in "the record of the answer"*) ;; *) echo "RED  $w: libexec/devloop-mark build, no record: the record's line is not the first"; red=1 ;; esac
+held "libexec/devloop-mark build, no answer recorded and gh refusing" 1 "=what the person is there for is not recorded on this machine: git config devloop.presence reads nothing${NL}gate is not established, because gh api repos/{owner}/{repo}/branches/main/protection did not answer: stand-in for gh in devloop-hook-tests: GitHub is not reached here${NL}auto-merge is not established, because gh api repos/{owner}/{repo} did not answer: stand-in for gh in devloop-hook-tests: GitHub is not reached here${NL}the mark .claude/unattended.local is not written"
+ran env PATH="$T/gh:$PATH" "$ROOT/libexec/devloop-mark" check
+held "libexec/devloop-mark check, no answer recorded and gh refusing" 1 "git config devloop.presence reads nothing${NL}gate is not established" "${NL}auto-merge is not established"
 ran test -e .claude/unattended.local
-held "libexec/devloop-mark build, no record: no mark written" 1 =
-ran "$ROOT/libexec/devloop-mark" builds
-held "libexec/devloop-mark builds, an argument that is none of build, plan and delete" 2 "=devloop-mark: expected one argument, build, plan or delete, and got builds"
+held "libexec/devloop-mark build, no answer recorded: no mark written" 1 =
+ran "$ROOT/libexec/devloop-mark" plan
+held "libexec/devloop-mark plan, an argument that is none of the three" 2 "=devloop-mark: expected one argument, check, build or delete, and got plan"
 # libexec/devloop-field on a path with a blank, brackets, quotes, a backslash and an umlaut, alone and before a content that carries a field file_path itself; the umlaut unescaped in the JSON, as Claude Code writes it, the path in python's escapes, which no system's arguments change
 FIELD() { "$PY" -c 'import json, sys
 p = "/x/a b [c]/\"q\" \\d \u00fc.md"
@@ -295,11 +296,8 @@ for w in lf crlf; do
   printf '# Issue tracker\n' > "$Q/docs/agents/issue-tracker.md"; printf '# Domain\n' > "$Q/docs/agents/domain.md"
   printf '%s\n' '# Standards' '' "$A" "$B" > "$Q/docs/agents/standards.md"
   commit setup
-  # the history of docs/agents/standards.md: a commit that takes rule A out, and in crlf one before it that changes the line endings and nothing else
+  # in crlf a commit that changes the line endings and nothing else
   [ "$w" = lf ] || { crlf "$Q"/docs/agents/*.md; commit "line endings alone"; }
-  printf '%s\n' '# Standards' '' "$B" > "$Q/docs/agents/standards.md"
-  [ "$w" = lf ] || crlf "$Q/docs/agents/standards.md"
-  commit "rule A removed"
   git -C "$Q" remote add origin "$Q.git"; git -C "$Q" push -q origin main; git -C "$Q" remote set-head origin main
   # read before a case reads it, so that nothing is measured with LF alone without a word: the line ending git holds for each of the five files
   [ "$(git -C "$Q" ls-files --eol docs/agents | grep -c "^i/$w ")" -eq 5 ] || { echo "RED  $w: git does not hold the five files under docs/agents/ with that line ending"; red=1; }
@@ -308,9 +306,14 @@ for w in lf crlf; do
   hook pre-tool-use-branch-guard.sh bash "git commit -m x"
   held "hooks/pre-tool-use-branch-guard.sh, git commit -m x on main" 2 "Blocked: committing on the main branch."
   hook session-start.sh start -
-  held "hooks/session-start.sh, a project that is set up" 0 "[ProjectStatus] branch: main | " " | devloop: set up${NL}[Language] German | recorded: 2026-11-14 | "
-  ran "$ROOT/libexec/devloop-record" --unattended "$Q"
-  held "libexec/devloop-record --unattended, the answer yes" 0 "=ref: origin/main${NL}answer: yes${NL}answered: 2026-11-15"
+  held "hooks/session-start.sh, a project that is set up" 0 "[ProjectStatus] branch: main | " " | devloop: set up${NL}[Language] German | recorded: 2026-11-14 | " "${NL}[Presence] none | "
+  for v in idea design every Idea; do
+    git -C "$Q" config devloop.presence "$v"; hook session-start.sh start -
+    case $v in Idea) s=none ;; *) s=$v ;; esac
+    held "hooks/session-start.sh, devloop.presence $v" 0 "${NL}[Presence] $s | " "${NL}[Presence] where the person says"
+  done
+  ran "$ROOT/libexec/devloop-record" --language "$Q"
+  held "libexec/devloop-record --language" 0 "=ref: origin/main${NL}language: German${NL}recorded: 2026-11-14"
   hook post-tool-use-checks.sh edit src/a.py
   held "hooks/post-tool-use-checks.sh, an Edit of a file the patterns of a filled class match, its check red" 2 "--- lint (sh run-checks.sh lint-file FILE=src/a.py) ---${NL}ran lint-file FILE=src/a.py"
   for i in 1 2 3 4; do
@@ -327,22 +330,36 @@ for w in lf crlf; do
   hook stop-checks.sh stop -
   held "hooks/stop-checks.sh, a status Filled" 2 "four forms ---${NL}lint: Filled${NL}Call setup-checks for each row named here; nobody else writes this table."
   git -C "$Q" checkout -q -- docs/agents/checks.md
-  # libexec/devloop-mark in the session s1, gh the stand-in on which 2 and 5 hold: from src/ with plan, then by the command of shared/mark-command.md; nothing printed, and the commit of origin/main, the argument and the session on the three lines
-  ran env PATH="$T/gh-yes:$PATH" CLAUDE_CODE_SESSION_ID=s1 bash -c 'unset CLAUDE_PROJECT_DIR; cd src && "$0" plan' "$ROOT/libexec/devloop-mark"
-  held "libexec/devloop-mark plan from src/, the record yes and 1, 2 and 5 holding" 0 =
+  # libexec/devloop-mark in the session s1, gh the stand-in on which both start conditions hold: from src/ with the answer design, then with the answer idea by the command of shared/go-alone.md; nothing printed, and the session on the one line; check writes nothing
+  git -C "$Q" config devloop.presence design
+  ran env PATH="$T/gh-yes:$PATH" CLAUDE_PROJECT_DIR="$Q" CLAUDE_CODE_SESSION_ID=s1 "$ROOT/libexec/devloop-mark" check
+  held "libexec/devloop-mark check, everything holding" 0 =
+  ran test -e .claude/unattended.local
+  held "libexec/devloop-mark check: no mark written" 1 =
+  ran env PATH="$T/gh-yes:$PATH" CLAUDE_CODE_SESSION_ID=s1 bash -c 'unset CLAUDE_PROJECT_DIR; cd src && "$0" build' "$ROOT/libexec/devloop-mark"
+  held "libexec/devloop-mark build from src/, the answer design" 0 =
   ran cat .claude/unattended.local
-  held "libexec/devloop-mark plan from src/: the mark in the project's .claude" 0 "=$(git -C "$Q" rev-parse origin/main)${NL}plan${NL}s1"
+  held "libexec/devloop-mark build from src/: the mark in the project's .claude" 0 =s1
+  rm -f "$Q/.claude/unattended.local"; git -C "$Q" config devloop.presence idea
   ran env PATH="$T/gh-yes:$PATH" CLAUDE_PLUGIN_ROOT="$ROOT" CLAUDE_PROJECT_DIR="$Q" CLAUDE_CODE_SESSION_ID=s1 bash -c "$MC"
-  held "libexec/devloop-mark build, by the command of shared/mark-command.md" 0 =
+  held "libexec/devloop-mark build, the answer idea, by the command of shared/go-alone.md" 0 =
   ran cat .claude/unattended.local
-  held "libexec/devloop-mark build: the three lines of the mark" 0 "=$(git -C "$Q" rev-parse origin/main)${NL}build${NL}s1"
+  held "libexec/devloop-mark build: the one line of the mark" 0 =s1
+  ran env PATH="$T/gh-yes:$PATH" CLAUDE_PROJECT_DIR="$Q" CLAUDE_CODE_SESSION_ID=s1 "$ROOT/libexec/devloop-mark" build
+  held "libexec/devloop-mark build, the mark of this session standing already" 0 =
+  ran env PATH="$T/gh-yes:$PATH" CLAUDE_PROJECT_DIR="$Q" CLAUDE_CODE_SESSION_ID=s2 "$ROOT/libexec/devloop-mark" build
+  held "libexec/devloop-mark build, the mark of another session standing" 1 "=the mark of another session stands: a run with nobody there began in this directory and has not ended, or broke off${NL}the mark .claude/unattended.local is not written"
+  ran env PATH="$T/gh-yes:$PATH" CLAUDE_PROJECT_DIR="$Q" CLAUDE_CODE_SESSION_ID=s2 "$ROOT/libexec/devloop-mark" check
+  held "libexec/devloop-mark check, the mark of another session standing" 1 "=the mark of another session stands: a run with nobody there began in this directory and has not ended, or broke off"
+  ran cat .claude/unattended.local
+  held "libexec/devloop-mark build, the mark of another session standing: it stays" 0 =s1
   hook permission-request-unattended.sh perm s1
   held "hooks/permission-request-unattended.sh, the mark carrying the session that asks" 0 '"behavior":"deny"'
   hook permission-request-unattended.sh perm s2
   held "hooks/permission-request-unattended.sh, the mark carrying another session" 0 =
-  printf '%s\n' "$(git -C "$Q" rev-parse origin/main)" build > "$Q/.claude/unattended.local"
+  : > "$Q/.claude/unattended.local"
   hook permission-request-unattended.sh perm s2
-  held "hooks/permission-request-unattended.sh, a mark without a third line, another session asking" 0 '"behavior":"deny"'
+  held "hooks/permission-request-unattended.sh, an empty mark, another session asking" 0 '"behavior":"deny"'
   # the deletion of shared/mark-deletion.md from src/, then where no mark stands
   ran env CLAUDE_PLUGIN_ROOT="$ROOT" bash -c "unset CLAUDE_PROJECT_DIR; cd src && $DC"
   held "libexec/devloop-mark delete from src/, by the command of shared/mark-deletion.md" 0 =
@@ -352,17 +369,15 @@ for w in lf crlf; do
   held "libexec/devloop-mark delete, no mark" 0 =
   hook permission-request-unattended.sh perm s1
   held "hooks/permission-request-unattended.sh, no mark" 0 =
-  ran bash -c "$C2"
-  held "shared/mode-set-up.md, the command with git show: the lines of the record and no carriage return" 0 "=$E"
-  # of what git log -p prints, the lines the file has lost: those that open with a - and are no head of a file
-  ran bash -c "$C4"
-  L=""; while IFS= read -r l; do case "$l" in "--- "*) ;; -*) L="$L$l$NL" ;; esac; done <<< "$OUT"; OUT=$L
-  held "shared/rule-not-written-down.md, the command with git log -p: one line lost, that of the rule taken out, and no carriage return" 0 "=-$A$NL"
-  # the record on origin/main says no
-  sed 's/mode: yes/mode: no/' "$Q/docs/agents/environment.md" > "$T/t" && mv "$T/t" "$Q/docs/agents/environment.md"
-  commit "the answer no"; git -C "$Q" push -q origin main
-  ran env PATH="$T/gh-yes:$PATH" CLAUDE_PROJECT_DIR="$Q" "$ROOT/libexec/devloop-mark" build
-  held "libexec/devloop-mark build, the record saying no" 1 "because the record says no" "is not written"
+  # an answer under which no mark is written, every and a value that is none of the three
+  for v in every Idea; do
+    git -C "$Q" config devloop.presence "$v"
+    ran env PATH="$T/gh-yes:$PATH" CLAUDE_PROJECT_DIR="$Q" "$ROOT/libexec/devloop-mark" build
+    case $v in
+      every) held "libexec/devloop-mark build, the answer every" 1 "=the person is there for every decision: git config devloop.presence reads every${NL}the mark .claude/unattended.local is not written" ;;
+      *) held "libexec/devloop-mark build, an answer that is none of the three" 1 "where idea, design and every are the only values" "is not written" ;;
+    esac
+  done
 done
 rm -rf "$T"
 exit "$red"
