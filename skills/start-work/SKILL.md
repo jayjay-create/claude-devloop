@@ -160,7 +160,7 @@ said: the room to name a different piece would reach them once that piece is
 built. **Name the work; do not number it.** Someone back after a week remembers
 what they were building, not that it was issue nine. An open issue the query
 lists that carries the line `install-tool:` is one the text above left open;
-it is named as the list below names a loose issue carrying `raised-here`.
+it is named as the list below names an issue that holds a task up.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
 
@@ -198,15 +198,17 @@ it is named as the list below names a loose issue carrying `raised-here`.
   done reads as progress; "has open tasks" reads as a warning.
 - A planning left unfinished: its title, and which stage it last got through —
   read its comments, one is posted per finished stage.
-- Loose issues nobody has picked up: their titles, and which carry
-  `raised-here` — those came out of earlier work here and are waiting to be
-  taken up, while the rest arrived from outside as suggestions and are not
-  named beside work in flight, all but the issue devloop files without the
-  label for a change set aside whose bring-back met a change from GitHub,
-  labelled `needs-human` alone, which is not from outside and is not named here
-  either: the question on a change still set aside and the last message of the
-  run that filed it are where they meet it. Past three or four, name the newest,
-  and not how many others there are.
+- An open issue carrying `raised-here` that holds a task up for a reason of
+  its own — a tool that is missing, a call that was refused, a check chain
+  that does not finish or stays red: its title. Every other open issue
+  carrying `raised-here` is theirs to decide, and the question below is put
+  about it. An issue without the label arrived from
+  outside and is not named beside work in flight, and neither is the issue
+  devloop files without the label for a change set aside whose bring-back met
+  a change from GitHub, labelled `needs-human` alone: the question on a change
+  still set aside and the last message of the run that filed it are where they
+  meet it. Past three or four, name the newest, and not how many others there
+  are.
 
 **If nothing of devloop's own is in flight**, one of two things. Nothing of
 devloop's own in flight means no open pull request of yours but a draft,
@@ -231,6 +233,32 @@ next thing on the list, saying which as the paragraph below says. **A draft is
 not this case** — it was never offered, so there is nothing to land, and it is
 left where it is. **Neither is one that reads `mine: false`** — that is somebody
 else's to land.
+
+**Then every open issue carrying `raised-here` that is theirs to decide is
+asked about, before everything else of this step and also where a spec is in
+flight.** One that holds a task up for a reason of its own, as the list above
+has it, is none of these, and what this step says of it stays. Read the body
+of each and ask through the harness's choice widget, in their language: one
+question per issue, the newest three in one call and the rest at a later
+start, nothing said before the call, every point in a field of its own and no
+recommendation.
+
+- **In the header**: a name for what is open, of twelve characters at most.
+- **In the question field**: that something is open from the last work, the
+  consequence in one sentence, and the question line, what is to happen with
+  it.
+- **In the first answer, label and line**: leave it as it is; it stays as it
+  is, and they are not asked about it again.
+- **In the second answer, label and line**: change it; that is built next.
+- **In the third answer, label and line**: decide later; it stays open, and
+  they can build something else now.
+
+On the first, close the issue with the label `wont-do` and a comment, in
+English, carrying their answer: every later review is handed it as a finding
+they have answered, and a task it held up is free again and is built as it
+stands. On the second it goes on in step 5. On the third it stays open, and
+this step goes on as if it did not stand there, also in what counts as
+devloop's own in flight.
 
 **If a map or a spec is in flight, do not ask a question at all.** Name the free
 tickets or tasks by title, say which one comes next and what it unblocks, in one
@@ -288,7 +316,8 @@ start work that may already be sitting in a pull request.
 of devloop's own in flight means a question and a stop: the offer of an open
 issue devloop did not write, or the open question. An open pull request of
 yours waiting to land means a question and a stop too, the offer to land it
-above. Anything else of devloop's own in flight, a map or a spec, means no
+above, and so does an issue that is theirs to decide. Anything else of
+devloop's own in flight, a map or a spec, means no
 question, so there is nothing to wait for: report where they stopped and which
 piece you are taking where the paragraph on a map or a spec in flight says so,
 and take it.
@@ -351,14 +380,14 @@ skill load and a correction the user watches happen:
   straight to `build-work`.
 - **A planning left unfinished** — `plan-work` picks it up at the stage its
   comments say it reached.
-- **Loose issues carrying `raised-here`, with no task left open under a spec** —
-  work this project already raised against itself, and it goes to `build-work`,
-  which is where the ordering of loose issues is written. **Not to `plan-work`.**
-  An issue that already says what is wrong does not need a spec written around
-  it, and sending it there stands a fresh candidate beside it as an equal
-  choice. Loose issues from outside they did not take up are left, the way
-  step 2 leaves them, and so
-  is the issue of a change set aside that step 2 does not name.
+- **An issue they answered in step 2 with changing it** — `build-work`, which
+  builds it before every other task, and **not `plan-work`**: its body says
+  what is wrong and how one sees it solved, and needs no spec written around
+  it. One that says it carries a question of the planning goes to `plan-work`
+  from the start instead, with that issue as the planning issue. Several go
+  one after the other, those for the build first. An issue from outside they
+  did not take up is left, the way step 2 leaves it, and so is the issue of a
+  change set aside that step 2 does not name.
 - **An open issue devloop did not write that they said to take up** —
   `plan-work` from the start, with that issue as the planning issue: its
   paragraph on the planning issue says what it does with an issue someone

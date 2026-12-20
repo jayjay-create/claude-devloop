@@ -26,8 +26,9 @@ off the conflict markers git left in the file, theirs under
 `Stashed changes` and GitHub's under `Updated upstream`; put the file back as
 the branch holds it, `git checkout HEAD -- <file>`, which leaves the stash
 standing; file an issue labelled `needs-human` and not `raised-here`, since it
-is theirs to decide
-and no build is to take it up as work, its title naming the file and that
+is theirs to decide by the question on the change, and with `raised-here`
+the start would ask about it as about a finding, its title naming the file
+and that
 their change meets a change from GitHub, its body saying that their change
 lay set aside during the run without them, that the same line was changed on
 GitHub meanwhile, their line and the line on GitHub each as it stands, that
@@ -45,12 +46,12 @@ a heading for the result, in bullets or paragraphs: whether the run finished or
 stopped, with the
 reason — the finishing sentence opens it, or the stop that ended the run;
 what was merged, each pull request by its title; what is open and the next
-run takes up — a task not built, a spec still open, a loose `raised-here`
-issue waiting and why, an issue this run filed for a later build, a pull
-request armed and still waiting; and what was installed, each by name and
-command. The
+run takes up — a task not built, with what blocks it, a spec still open, a
+pull request armed and still waiting; and what was installed, each by name
+and command. The
 second, under a heading for what is theirs to do: what they have to decide
-or do — an issue labelled `needs-human` the run raised, a `skipped (user)`
+or do — an issue labelled `needs-human` the run raised, what the run decided
+without them, each with the solution it took, a `skipped (user)`
 row the skill sends there, a change still set aside, the branch with their
 commits, a mark left standing, a call refused in the build with no task in
 hand that the run went on past, with its message, a merge handed to them,
@@ -60,6 +61,6 @@ for reading the git log and none for what was created or changed: where a
 line of the skill, or a text it inserts, sends something to the last
 message, it goes into one of the two by this paragraph, and what fits
 neither stands only in its issue, its pull request or its file — a finding
-fixed against the task's own terms, a rule written to or taken out of
+repaired against the task's own terms, a rule written to or taken out of
 `docs/agents/standards.md`, an issue closed by hand — or nowhere where it
 has none, as a change set aside and put back, or a stale file deleted.

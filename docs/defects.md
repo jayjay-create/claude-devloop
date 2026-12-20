@@ -174,9 +174,11 @@ says how to read.
   two kinds of checks without the question they call for. The user gets
   something else than they asked for.
 - Should: a decision about the idea, or on which checks a project gets, is a
-  question with a recommendation, a yes is carried out, and a task that turns
-  out to need a decision is put down with an issue; the run settles only what
-  has a right answer to look up.
+  question with a recommendation, and a yes is carried out; where a task turns
+  out to need a decision the spec did not take, the user is asked where they
+  are there, and with nobody there the run takes the solution most easily
+  taken back and names it in the pull request and in its last message; alone
+  the run settles only what has a right answer to look up.
 - Found: "Six closing runs read off their logs, each on the defects it met.",
   "Short run read off its two logs, the ! after a no and the next start." and
   the runs of 16 and 19 October 2026
@@ -196,7 +198,7 @@ says how to read.
 ### In a repository whose main branch is called master the commands name a branch that is not there
 
 - Wrong: the commands of `shared/cut-branch.md`, `shared/fetch-three-times.md`,
-  `shared/mode-set-up.md`, `shared/rule-not-written-down.md`, of `build-work`
+  `shared/mode-set-up.md`, of `build-work`
   and of both setup skills write `main`, the gate queries among them, while the
   hooks resolve the main branch; a user whose main branch has another name gets
   wrong answers on their protection or a run that stands still.
@@ -269,17 +271,6 @@ says how to read.
   the last message calls filed is read off the tracker.
 - Found: the first closing run of milestone 3 and "A finding announced as filed
   is not always filed."
-
-### A wrong finding of a lens is repaired all the same
-
-- Wrong: no step holds a finding against the code before it is repaired or
-  filed; a lens called a decision of the spec a mistake because it had not been
-  given the spec, and with nobody there such a finding becomes a change.
-- Should: a finding is checked against the code it names and the decisions of
-  the spec, by an agent that did not find it, and dropped where they do not
-  bear it out.
-- Found: "A lens checked against a decision it had not been given, measured on
-  9 September 2026." and #293
 
 ### A change to the checks themselves is merged without a review
 

@@ -161,12 +161,10 @@ one rule and not as eight:
 
 **A question about the work itself that comes up inside a task and passes the
 test** — a choice the task rests on that the spec did not make — is the eighth
-case and gets the same answer as the third, not the planning stage's
-order of taking the less committing option. A task is cut from a spec, and a
-task that turns out to need a decision the spec did not take is a task that is
-not buildable as cut. The issue carries the question and the options as far as
-they are seen, labelled `raised-here` and `needs-human`, recorded as a blocker;
-the task is put down; step 2 takes the next.
+case, and the rule on findings in step 4 answers it as it answers a finding
+with several solutions: the run takes the solution most easily taken back and
+names it in the pull request and in the last message. The task is not put down
+for it.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
@@ -327,57 +325,20 @@ flight and stops the build dead.
   cannot rank two tasks they have not seen the code for.
 - **None ready** — say which task blocks which, and stop.
 
-**A loose issue is not one of these.** The readiness query returns the tasks
-under a spec; an issue filed on its own — by a review, by a check, by the user —
-sits outside that ordering. It is not a question either. The order is:
+**A run builds the tasks of the spec and nothing else, with the person there
+as with nobody there, and ends when none is ready.** The readiness query
+returns the tasks under a spec, those a review of this run created under it
+among them. An issue under no spec is not taken: an issue for the person,
+which the next start asks them about; an issue from outside, which carries no
+`raised-here` and which the start offers; the issue of a change set aside at
+a fetch, labelled `needs-human` alone. Each stays as it stands, and nothing is
+said of it here.
 
-1. **Anything that leaves built work wrong goes first.** A red check suite, or
-   behaviour already merged that does the wrong thing. Building the next feature
-   on top of that widens what has to be put right. A red suite is not reached
-   here anyway — step 1 stops on it — but merged-and-wrong is, and it counts the
-   same.
-2. **Otherwise the open spec is finished first**, and the loose issue waits. Say
-   it is waiting and why, so nobody has to hold it in their head. An input
-   quietly ignored, a message that could be clearer, a case nobody hits — those
-   wait. And a loose issue whose subject belongs to a task still open under the
-   spec waits for that task specifically: it is cheapest where its ground is
-   being opened anyway, and say that too.
-3. **With the spec closed, take it** — the same rule as several ready tasks,
-   and as there, which and why is not said.
-
-**The announcement names the clause, per issue.** Where loose issues are in
-play, say for each one that waits which of the three above it falls under and
-what follows from that, at the next message that ends a turn with text; for
-one taken now nothing is said, as for a task taken among several. Not that it
-is next, not that it is minor, not that it can wait: a word reached for at the
-moment of deciding reads like a criterion and is not one, and nobody can
-disagree with it because nobody can tell where it came from. An announcement
-that orders loose issues and names no clause is incomplete on its face, which
-is the point of asking for the clause rather than for the decision.
-
-**And blocking is not the criterion here.** Zero open blockers is what the
-readiness query asks of a task under a spec, and it is the first thing this step
-says to run, so it is the criterion nearest to hand when the ordering has to be
-said out loud. Clause 1 asks something else entirely: whether leaving this
-undone leaves work that has already landed doing the wrong thing.
-
-**Except an issue from outside**, which is a suggestion and not an instruction:
-report it and leave it — with nobody there leave it and say nothing of it.
-**`raised-here` is what tells them apart** — this workflow sets it on every
-finding it files, so an issue without it came from somewhere else — all but
-the one it files without it on purpose: the issue of a change set aside at a
-fetch whose bring-back met a change from GitHub, labelled `needs-human`
-alone, its title naming the file and that their change meets a change from
-GitHub, by the text on the mark's deletion. That one is not from outside,
-and it is left as well, with them there as without, and nothing is said of
-it: it is theirs to decide, the last message of the run that filed it named
-it, and the next start asks about the change. Do not infer it from anything
-else: the author is the account the tooling runs as either way, and an
-unlabelled, unassigned issue looks identical whichever it is. If they say to
-take it anyway, take it.
-
-**And an issue that would block an open task is not loose at all** — record the
-blocker in the tracker and let the readiness query do its work.
+**The one exception is an issue the person answered with changing it at the
+start**: it is built before every other task. It has no spec, so the issue
+stands in for the spec and the task in step 3 and in the review. Where it is
+recorded as the blocker of a task, that task is what is built, with the
+change in it, and its pull request closes both.
 
 ## Step 3 — Build it
 
@@ -450,6 +411,11 @@ The subagent:
    type is a fact about the environment, and it
    belongs in the file rather than in a sentence that scrolls away. That file is read after every merge to say
    what to pull; it is only worth reading if something writes it.
+9. Names in its report what it found beside the task, harm in code already
+   there say, and repairs nothing outside the task; step 4 says what follows.
+   A choice the spec did not make it names there too: with nobody there with
+   the solution it took, the one most easily taken back, and with the user
+   there as the question the main run asks.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-tool`
 
@@ -587,29 +553,45 @@ what such an exemption would let through.
 What the diff decides is which lenses apply, and `review-changes` decides that
 from the diff. Whether this step runs is not one of the things it decides.
 
-Each finding goes one of three ways:
+What a finding is and what follows from it stands in one rule, which the
+review loads as well:
 
-- **Fix now** if the fix is obvious and touches nothing that was decided —
-  a missed error type, a wrong branch, a check that always passes.
-- **File as an issue** if fixing it would revisit a design decision, change the
-  interface, or exceed the task. Say which you filed and why. **Label it
-  `raised-here`** — it came out of this work, not from outside, and step 2 has
-  no other way to tell.
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text findings`
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text finding-on-check-table`
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text criterion`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text issue-for-the-person`
 
-**A finding against something this task's own issue asked for is never fixed
-silently.** A condition the issue names, a test decision it records: where the
-finding is that one of those is missing or unmet, **the destination does not
-change** — the fix is usually obvious and the first way out takes it — but it is
-named as a finding against the task's own terms at the close in step 5, and
-not where the findings are split. This is a duty to say so, not a second route
-to the issue tracker: fixed among the rest, such a finding reaches the close as
-nothing at all.
+**A task or an issue that rule asks for is created in one call**, by the
+commands under "Ordering work" in `docs/agents/issue-tracker.md`: the task
+under the spec and blocking every other open task that is not in hand and has
+no open pull request, as the readiness query lists them; the issue for the
+person with its two labels, and blocking the task where the rule makes it the
+blocker. A task blocked so is put down, and step 2 takes the next.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text finding-not-in-conversation`
+**Where the rule has the person asked about the consequence of a decision of
+theirs**, it is a choice through the harness's choice widget, alone in its
+call, every point in a field of its own and no recommendation:
+
+- **In the header**: a name for what is open, of twelve characters at most.
+- **In the question field**: the consequence in one sentence, and the
+  question line, what is to happen with it.
+- **In the first answer, label and line**: leave it as it is; it stays as it
+  is, and they are not asked about it again.
+- **In the second answer, label and line**: change it; it is changed in this
+  task.
+
+On the first the run builds what they decided, raises the issue for the
+person and closes it at once with the label `wont-do` and a comment carrying
+their answer, so that every later review is handed it. On the second it builds
+the change in this task and writes the changed decision into the spec.
+
+**A finding against something this task's own issue asked for is never
+repaired silently.** A condition the issue names, a test decision it records:
+where one of those is missing or unmet, it is harm of kind c and is repaired
+like any other, and it is named besides as a finding against the task's own
+terms at the close in step 5. Repaired among the rest, such a finding reaches
+the close as nothing at all.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rule-not-written-down`
 
@@ -621,7 +603,8 @@ have by then:
   the branch of the task as it stands now — no third-party packages yet, no
   entry point yet — and a state of this machine against the machine: that a
   runtime is missing cannot be read off a branch. A state that has ended goes
-  the third way above, to `setup-checks` for that class, on this branch. It
+  to `setup-checks` for that class, on this branch, as a finding on the
+  check table does. It
   has to have ended and not merely aged: an entry point that is a stub ends
   nothing. Whether a tool the cell names as missing stands now is read as
   the rule on installs below the list of step 3 reads it.
@@ -669,26 +652,27 @@ second round unchanged**: unattended it does not fall away, and how little the
 new commits contain is not a reason. A round that reviews three added lines is
 cheap; the code that lands unread when it is skipped is not.
 
-A second round follows the same three ways out, and it looks only at what is new.
-If it surfaces nothing beyond what the first round already named, carry on
-rather than starting again, and say nothing of it.
+A second round looks only at what is new, and only harm counts in it, as the
+rule above says. If it surfaces none, carry on rather than starting again, and
+say nothing of it.
 
 ## Step 5 — Hand it to the user
 
-Show the diff and the findings — what was fixed, what was filed, what went to
-the check setup and what it did with it — and any
-condition this task left unchecked, with the reason. That last one is what the
+Show the diff and the findings, each with its kind — what was repaired, what
+was removed, what became a task or an issue, what fell with its test, what is
+left as harmless, what went to the check setup and what it did with it — and
+any condition this task left unchecked, with the reason. That last one is what the
 person at the gate is guarding in place of a check, and it does not reach them
 from the pull request body on its own.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text restate`
 
 **A finding against something this task's own issue asked for gets its own
-line**, rather than disappearing into what was fixed: a condition the issue names
-or a test decision it records that the review found missing or unmet. It was
-fixed, and the person at the gate still needs to know the work arrived at review
-without it — that is a fact about how the build went, and "what was fixed" is a
-list long enough to hide it. **Then ask one closed question, as text, last in
+line**, rather than disappearing into what was repaired: a condition the issue
+names or a test decision it records that the review found missing or unmet. It
+was repaired, and the person at the gate still needs to know the work arrived at
+review without it — that is a fact about how the build went, and "what was
+repaired" is a list long enough to hide it. **Then ask one closed question, as text, last in
 the message that ends the turn:** whether this should land. Before it in that
 message stand what it needs, the diff and the findings above, and what else
 this turn owes them; beside it and after it nothing. Say what each answer
@@ -746,6 +730,10 @@ was installed, each with its command; and, where
 that class; and, with nobody there, every refusal the work went on past —
 the call as it was made, the message, what it was for, the part left out
 where one was — one met once the pull request is open as a comment on it.
+And what the rule on findings in step 4 sends there: under `Harmless
+findings` the lines of what was left; a finding that fell, with the test that
+stayed green; and, with nobody there, every finding with its kind and what
+followed, and each solution the run took without them.
 That is the trip that outlives the session; the
 one to the review has already happened, and the standing fact about running
 the project went into `environment.md` by point
@@ -1076,7 +1064,8 @@ is written there and it is the one that holds; do not answer this with a second
 review rule here. Push only what that round has read, then wait again. The
 pull request stays open and the arming
 stands through all of it. **There is no cap on the rounds.** Rework after a
-review finding has none either.
+review finding has none either, short of the same harm coming back after the
+third repair, where the rule on findings in step 4 ends the task.
 
 **What ends it is standstill, not a number of tries.** That is the distinction
 `hooks/stop-checks.sh` makes locally: its count rises only while the failure
@@ -1166,8 +1155,8 @@ before the merge is stale by definition — the merge is what changed it, and th
 is why this step exists at all.
 
 **Step 2 then decides, and this step decides nothing.** What to do with one ready
-task, with several, with none, and with a loose issue lying beside them is
-written there once and read from there. A second statement of a decision is not
+task, with several, with none, and with an issue under no spec lying beside
+them is written there once and read from there. A second statement of a decision is not
 a summary of it. It is the version that gets followed, because it is the one
 being read at the moment of deciding.
 
@@ -1201,7 +1190,7 @@ as at every stop with a reason, since the run ends here.
 `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions` once, with the shell,
 with the issue numbers of the tasks in range as its arguments — the open
 tasks under the spec this run builds, as step 2's readiness query lists
-them — and `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` behind it in
+them, and an issue the person answered with changing it at the start — and `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` behind it in
 the same call, so that the one call reads all five. The program reads 1, 2,
 3 and 5 as the list describes them, off the main branch as last
 fetched and off GitHub, fetching nothing, and prints one line for each:
@@ -1372,23 +1361,15 @@ ends there and the run goes on. Each of those sites says so where it stands.
 A session that simply ends deletes nothing; the planning stage's pick-up
 rule and the refusal above are what meet the mark it leaves.
 
-Then settle what this run turns on: the scope, what happens to the loose issues
-already open, the sentence that will mean it has finished, and the main-branch
-commit it starts from — the same commit the mark carries. None of it is said as
+Then settle what this run turns on: the scope, the sentence that will mean it
+has finished, and the main-branch commit it starts from — the same commit the
+mark carries. **The scope is the open tasks under the spec this run builds,
+those a review of this run adds under it among them, and before them an issue
+the person answered with changing it at the start.** None of it is said as
 the run opens: the message that opens the run ends no turn, and the room to
 object it gave would reach them only at the run's end; what of it they need —
 what was merged, what is open — stands in the last message, by the paragraph
 on it below.
-
-**The loose issues belong in that scope, not in whatever the run meets
-later.** Run the in-flight query before settling anything, take the ones
-carrying `raised-here`, and place each under one of step 2's three clauses
-— clause 1 taken now, clause 2 waiting on the open spec, clause 3 waiting
-for the spec to close. An issue from outside is left, the same as
-everywhere else. Do not build the scope out of the readiness query alone: that
-query returns the tasks under a spec, step 2 says in so many words that a loose
-issue is not one of them, and a scope taken from it is a scope with the loose
-work already missing from it.
 
 **None of it goes into a file — not the scope, not the sentence, not a count.**
 No hook watches for an unattended run, so a file of that kind is read only by
@@ -1401,36 +1382,22 @@ after the planning, the subagent inside the build, the next session that
 finds it. What a run may not be is the reader of its own limit; the mark
 carries no limit.
 
-**There is no ceiling on how many tasks this run may finish.** What ends it is
-that step 2 has nothing left to take, and that is **two** conditions, both of
-which have to hold: nothing ready in scope, **and** no loose `raised-here` issue
-that clause 1 or clause 3 would take now.
+**What ends the run is the answer of step 2's readiness query: no task
+ready.** An issue under no spec does not keep it going; step 2 says that it is
+not taken.
 
-**Do not phrase the finish in the readiness query's terms alone.** "Nothing
-ready" is that query's answer, and step 2 says the query does not see loose
-issues — so a run that finishes on it finishes on a question it never asked.
+Two things bound a single task. The turn-end hook runs the chain itself and
+hands the problem over after three turn-ends with the same classes failing —
+and with nobody there to hand it to, that becomes an issue against the task
+and the next task is taken up; step 3 says how. And the review: where the same
+harm comes back after the third repair, the task is not merged and the next is
+taken up, by the rule on findings in step 4.
 
-**Open loose issues are not by themselves a reason to keep going.** While a spec
-is open, clause 2 is what holds, and a loose issue waiting on it is the ordinary
-state of a healthy run — every finding step 4 files is one of them. There the run
-says they are waiting and why, which clause 2 asks for anyway, and carries on
-with the spec. The two clauses that keep this run working are the other ones:
-something landed and wrong, or a spec closed with a loose issue left beside it.
-
-Work that turns up along the way is taken on where it serves the same goal, and
-a run that stops with ready work left because a number ran out has stopped for
-no reason to do with the work. What does bound a single task is the turn-end
-hook, which runs the chain itself and hands the problem over after three
-turn-ends with the same classes failing — and with nobody there to hand it to,
-that becomes an issue against the task and the next task is taken up. Step 3
-says how.
-
-**Two things bound a task, and the second one ends the run rather than the
-task.** The hook above is the local one. The other is the wait after arming in
-step 6: the checks on the platform are waited for inside one answer, up to a
+**A third bound ends the run rather than the task: the wait after arming in
+step 6.** The checks on the platform are waited for inside one answer, up to a
 bound taken from `Duration` and never under thirty minutes, and three rounds
-against the same failing checks there stop the run. Step 6 says why the two
-answers differ. A wait that merely runs out stops nothing — it is reported, the
+against the same failing checks there stop the run. Step 6 says why its answer
+differs from the hook's. A wait that merely runs out stops nothing — it is reported, the
 pull request stays armed, and step 7 queries with it still open.
 
 **One unattended run per working directory.** Two share a checkout and a main

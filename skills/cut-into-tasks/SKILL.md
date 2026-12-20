@@ -103,12 +103,14 @@ Do not restate the whole spec in every issue. Reference it.
 
 ## Order
 
-Attach every task to the spec as a sub-issue, in the order it should be done.
+Create every task with one call, in the order it should be done: the command
+under "Ordering work" in `docs/agents/issue-tracker.md` that hangs it under the
+spec and names its blockers as it creates it.
 
-Where one task genuinely cannot start before another has landed, record that as a
-**real blocking relationship**, using the command in
-`docs/agents/issue-tracker.md`. Not a sentence in the body — a sentence cannot be
-queried, and the skill that picks up the next task queries.
+Where one task genuinely cannot start before another has landed, that is a
+**real blocking relationship**, named in that call. Not a sentence in the
+body — a sentence cannot be queried, and the skill that picks up the next task
+queries.
 
 **Do not put a build label on a task.** Readiness is the blocker query and
 nothing else: open, with zero open blockers. A label would be a second answer to

@@ -119,7 +119,9 @@ outside the project` stays as it stands.
 
 Rewrite the first kind from the current templates — the marker line that
 step 6 puts above each file's top heading among it, written anew with the
-running version — leave the second untouched,
+running version; the tracker commands need `gh` from 2.94 on, so read
+`gh --version` first, as step 1 does and with what it hands over where the
+version is older — leave the second untouched,
 and say in two or three lines what actually changed — named, not counted; a
 language record written where none stood is among what
 changed, and so is a section taken out, each named;
@@ -255,6 +257,18 @@ which field.
   proposal carries a yes
   at this point, so the command is the person's, and a command with `sudo`
   is theirs always.
+- Which `gh` it is, once it is signed in: `gh --version`. The commands step 6
+  writes for ordering work need 2.94 or newer, compared number by number:
+  2.103 is newer than 2.94. Where it is older, hand over the command that
+  updates it by the rules for the one that installs it, above: the system
+  read, GitHub's own guide for it, the command as it stands there — on a Mac
+  with Homebrew `brew upgrade gh`, backed as `brew install gh` is. Say: that
+  for the work with GitHub devloop needs the program `gh` from version 2.94
+  on and that on this machine version so-and-so is installed; where they
+  type it; the command; the backing or the source; and that the run then
+  reads the version again and goes on. After their word read `gh --version`
+  again: where it is new enough, go on with this step; where not, as "Where
+  the person types a command devloop hands them" says.
 - Is there code? Count source files outside config and docs
 - Existing control documents: `CLAUDE.md`, `AGENTS.md`, `CONTEXT.md`, `docs/adr/`, `README.md`
 - Task runner: `Makefile`, `justfile`, `Taskfile.yml`, `scripts` in `package.json`
@@ -586,12 +600,14 @@ setup's turn ends, before the merge handover.
 
 `raised-here` exists because nothing else in an issue can carry that fact. The
 author is the account the tooling runs as, which is the user's either way, so it
-cannot tell one from the other — and how a loose issue gets treated turns
-entirely on which it is. Anything without the label is from outside, and that is
+cannot tell one from the other — and how an issue under no spec gets treated
+turns entirely on which it is: one this workflow raised is the person's to
+decide and the start asks them about it, one from outside is offered as work.
+Anything without the label is from outside, and that is
 then a reading rather than a guess — all but the one issue devloop files
 without it on purpose: the issue of a change set aside at a fetch whose
-bring-back met a change from GitHub, labelled `needs-human` alone so that no
-build takes it up as work. That one is not
+bring-back met a change from GitHub, labelled `needs-human` alone because the
+start asks about it by a question of its own. That one is not
 from outside, and it is left all the same.
 
 For GitHub, write these in verbatim, with OWNER and REPO filled in. Later steps
@@ -600,19 +616,25 @@ read them from here; do not leave the reader to guess the API.
     ## Ordering work
 
     Tasks are sub-issues of their spec. Dependencies are real, queryable
-    relationships — never prose in the body.
+    relationships — never prose in the body. The three options below take
+    issue numbers, several with commas between them, and `gh` has them from
+    2.94.0 on; an older one does not know them.
 
-    Get an issue's node ID:
+    Create a task under its spec, naming in the same call the tasks it waits
+    for; leave `--blocked-by` out where it waits for none:
 
-        gh api graphql -f query='{repository(owner:"OWNER",name:"REPO"){issue(number:N){id}}}' -q '.data.repository.issue.id'
+        gh issue create --title "TITLE" --body-file FILE --parent SPEC --blocked-by MUST_FINISH_FIRST
 
-    Attach a task to its spec:
+    Create an issue that other issues wait for, with its labels:
 
-        gh api graphql -f query='mutation{addSubIssue(input:{issueId:"PARENT_ID",subIssueId:"CHILD_ID"}){issue{number}}}'
+        gh issue create --title "TITLE" --body-file FILE --label raised-here,needs-human --blocking WAITING
 
-    Record that one task waits for another:
+    Record on an issue that exists that it belongs under a spec, waits for
+    another, or is waited for:
 
-        gh api graphql -f query='mutation{addBlockedBy(input:{issueId:"WAITING_ID",blockingIssueId:"MUST_FINISH_FIRST_ID"}){issue{number}}}'
+        gh issue edit N --parent SPEC
+        gh issue edit WAITING --add-blocked-by MUST_FINISH_FIRST
+        gh issue edit MUST_FINISH_FIRST --add-blocking WAITING
 
     Ask which task is ready — open, zero open blockers, and no open pull
     request already building it:
@@ -626,7 +648,7 @@ read them from here; do not leave the reader to guess the API.
         gh api graphql -f query='{repository(owner:"OWNER",name:"REPO"){issues(states:OPEN,first:50){totalCount nodes{number title author{login} parent{number} subIssues(first:50){totalCount nodes{state}} labels(first:10){nodes{name}}}} pullRequests(states:OPEN,first:50){totalCount nodes{number title isDraft viewerDidAuthor author{login} closingIssuesReferences(first:10){nodes{number state}}}}}}' -q '"open: \(.data.repository.issues.totalCount) issues, \(.data.repository.pullRequests.totalCount) pull requests (50 of each shown)", (.data.repository.issues.nodes[] | "issue \(.number) | parent: \(.parent.number // "-") | tasks open/total: \([.subIssues.nodes[] | select(.state=="OPEN")] | length)/\(.subIssues.totalCount) | labels: \([.labels.nodes[].name] | join(",")) | by: \(.author.login // "-") | \(.title)"), (.data.repository.pullRequests.nodes[] | "pull request \(.number) | draft: \(.isDraft) | mine: \(.viewerDidAuthor) | by: \(.author.login) | closes: \(if (.closingIssuesReferences.nodes|length)==0 then "-" else ([.closingIssuesReferences.nodes[] | "\(.number) \(.state)"] | join("; ")) end) | \(.title)")'
 
     A spec is an open issue with children. An unfinished planning carries
-    `being-planned`. A loose issue has neither. **An open pull request is work
+    `being-planned`. An issue under no spec has neither. **An open pull request is work
     that is built and has not landed** — the ordinary way a session ends, not an
     exception, because a build opens the pull request and then either arms the
     platform or hands the merge over, and nothing moves until the user says it
@@ -665,16 +687,6 @@ read them from here; do not leave the reader to guess the API.
       `includeClosedPrs` argument defaults to false, which does **not** mean
       only open ones come back: merged ones come back as well. Filter on each
       node's own `state`; never on the argument name.
-
-    Ask which `raised-here` issues carry a given line of `standards.md`. The
-    close of a review asks this of every rule there before it takes one out,
-    and a rule any issue cites stays; the line goes in verbatim, as it stands
-    in the file:
-
-        gh issue list --label raised-here --state all --limit 500 --json number,body -q 'map(select(.body | contains("THE LINE")) | .number)'
-
-The mutation is `addBlockedBy` with the fields `issueId` and `blockingIssueId`.
-There is no `addIssueBlockedBy`; guessing that name fails.
 
 For any other tracker, work out the equivalent and write it down the same way.
 If it has no queryable blocking relationship, stop the setup — see above.

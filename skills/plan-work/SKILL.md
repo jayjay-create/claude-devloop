@@ -94,8 +94,8 @@ else carries whatever its author chose.
 
 **At the start**, before Stage 1, there has to be a planning issue.
 
-If the work already has an issue — someone filed it, a review left it behind —
-use that one rather than creating a duplicate. Copy its current body into a
+If the work already has an issue — someone filed it, a planning cut it out of
+its scope — use that one rather than creating a duplicate. Copy its current body into a
 comment first, so nothing anybody wrote disappears, then replace the body with
 the placeholder. Otherwise create a fresh issue, titled after the work in the
 user's own words.
@@ -198,13 +198,18 @@ and stops at the first step that applies:**
    the option later work can walk back from most cheaply: the smaller interface,
    the thing not built, the setting left off.
 2. **Where no option is less committing, cut the part that hangs on the question
-   out of the scope**, file the question as an issue of its own labelled
-   `raised-here`, and plan the rest — but only where the rest is still a result
-   on its own, something someone could look at and say whether it works. Say in
-   the spec what was cut and which issue carries it.
+   out of the scope**, raise an issue for the person for it, as the text below
+   this list has one — the question as its case, what was cut as its
+   consequence, the options as its solutions, and in so many words that it
+   carries a question of the planning, by which the start sends it back here
+   — and plan the rest — but only where the rest is still a result on its
+   own, something someone could look at and say whether it works. Say in the
+   spec what was cut and which issue carries it.
 3. **Only where neither holds, record the question in the spec as undecided**
    and plan on it. That is the last resort and it is written down as one, so
    whoever reads the spec sees that the work rests on an open question.
+
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text issue-for-the-person`
 
 Where the whole of the work hangs on the question and no option is less
 committing, the run stops, with the question named, the planning issue left

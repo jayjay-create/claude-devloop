@@ -88,10 +88,24 @@ has the user type it, a point of a program when the program writes the text.
   in `devloop-test-w` under a record saying no…".
 - **Before the in-flight query the start goes by the text inserted there, and an
   open issue the query lists that carries the line `install-tool:` is named as
-  a loose issue carrying `raised-here` is.** The query is the first thing of the
+  an issue that holds a task up is.** The query is the first thing of the
   start that reads an open issue, so an issue whose tool stands now is closed
   before the step sees it; what closes it stands under
   `shared/install-issues-read.md`. Pull request #304.
+- **Every open issue carrying `raised-here` that is the person's to decide is
+  asked about before everything else of the step but the offer to land a pull
+  request, also where a spec is in flight: one question per issue, the newest
+  three in one call, no recommendation; an issue that holds a task up for a
+  reason of its own is none of these.** What a review leaves for the person is
+  decided by them and by no later run, and a question put first is not lost
+  behind work that goes on. An answer to leave it closes the issue with
+  `wont-do` and a comment, which is where a later review reads it. Approved
+  wording, at the start: header „Noch offen“; question „Aus der letzten Arbeit
+  ist etwas offen: <die Folge in einem Satz>. Was soll damit passieren?“;
+  first answer, label „So lassen“, line „Es bleibt, wie es ist, und du wirst
+  nicht noch einmal danach gefragt.“; second answer, label „Ändern“, line „Das
+  wird als Nächstes gebaut.“; third answer, label „Später entscheiden“, line
+  „Es bleibt offen, und du kannst jetzt etwas anderes bauen.“
 - **Nothing of the in-flight report is said where the next turn ends only after
   a build or where the run goes alone, and with a map or spec in flight the next
   piece is started without a word there.** The room to name a different piece
@@ -160,14 +174,12 @@ has the user type it, a point of a program when the program writes the text.
   them…".
 ### Step 5 — Build it
 
-- **Loose `raised-here` issues go to `build-work`, not to `plan-work`.** An
-  issue that already says what is wrong needs no spec around it, and planning
-  would stand a fresh candidate beside it as an equal choice; an open issue
-  devloop did not write that they said to take up at the offer of step 2 goes to
-  `plan-work`, which starts from it as the planning issue. Case: on a bench with
-  four loose `raised-here` issues the run put planning a fresh candidate to the
-  user as an equal alternative, entry "The loose-issue rule was written by
-  appending, and the sentences it competes with were left standing.".
+- **An issue the person answered with changing it goes to `build-work`, not to
+  `plan-work`; one that carries a question of the planning goes to
+  `plan-work`.** Its body says what is wrong and how one sees it solved, so it
+  needs no spec around it, and planning would stand a fresh candidate beside
+  it as an equal choice; a part a planning cut out of its scope was never
+  planned.
 - **That the run goes on alone under `--auto` is not said.** They typed the
   flag, and saying their own choice back tells them nothing. Entry "Where each
   text devloop owes the person stays, goes into a pull request, an issue or a
@@ -286,6 +298,14 @@ has the user type it, a point of a program when the program writes the text.
   seven in every setup and reads only its own. Entry "The decisions of 12
   October 2026: milestone 3 has not landed with the two closing runs and no run
   with Go follows…".
+- **Once `gh` is signed in its version is read, and where it is older than 2.94
+  the command that updates it is handed over by the rules for the one that
+  installs it; a refresh reads it too.** The commands the setup writes for
+  ordering work take issue numbers only from that version on, and an older
+  `gh` does not know them, which shows in the middle of a cut or a build.
+  Approved wording of the first sentence: „Für die Arbeit mit GitHub braucht
+  devloop das Programm `gh` ab Version 2.94, auf diesem Rechner ist Version
+  <Version> installiert.“
 ### Step 2 — Nothing of what you found is said
 
 - **Nothing of what step 1 found is said.** It decides nothing and is no result.
@@ -357,12 +377,15 @@ has the user type it, a point of a program when the program writes the text.
   `devloop-test-y` under the installed 0.141.0…". Approved wording: „Im Tracker
   habe ich sieben Labels angelegt, mit denen der Stand der Arbeit markiert wird,
   zum Beispiel `needs-human`, wenn du entscheiden musst.“
+- **A task is hung under its spec and its blockers are named by options of
+  `gh issue create` and `gh issue edit` that take issue numbers.** A link made
+  by a mutation needs the node ID of each issue queried first, and a run that
+  wraps that query in a function of its own can meet a rule of the person that
+  refuses the name.
 - **The issue of a conflicted bring-back carries no `raised-here` and is not
-  from outside.** It is labelled `needs-human` alone so that no build takes it
-  up as work; the skill does not name the text on the mark's deletion for it,
-  which it does not insert. Case: an audit found the issue of a conflicted
-  bring-back read as from outside, entry "The consistency audit of 18 October
-  2026 before the handover…".
+  from outside.** It is labelled `needs-human` alone because the start asks
+  about it by a question of its own, on the change; the skill does not name
+  the text on the mark's deletion for it, which it does not insert.
 - **What the in-flight query's fields return and what each is read for, written
   into the project's `docs/agents/issue-tracker.md`.** The query asks issues and
   pull requests apart, and each field answers one thing the start reads: whether
@@ -677,10 +700,9 @@ has the user type it, a point of a program when the program writes the text.
   of a task, the issue for a task that does not go green, a failed merge ending
   the run, that the run does not start again by itself, that the review costs
   more without them, that the run stands still until they write, how
-  `caffeinate` is ended, that the run takes up its own issues, that there is no
-  ceiling on tasks, that the result reads as the diff from the starting commit,
-  how the run ends and how a standstill is seen, and a word against a yes on a
-  first project. Case: a run wrote a bare yes and no as the labels, entry "The
+  `caffeinate` is ended, that the result reads as the diff from the starting
+  commit, how the run ends and how a standstill is seen, and a word against a
+  yes on a first project. Case: a run wrote a bare yes and no as the labels, entry "The
   two runs of 19 October 2026 in `devloop-test-z` and `devloop-test-y` under the
   installed 0.148.0…". Approved wording: header „Ohne dich“; „Ohne dich baut
   devloop die geplanten Aufgaben nacheinander; GitHub mergt jede, sobald die
@@ -1159,12 +1181,10 @@ The rules of this file carry their own reasons.
   their commits reach GitHub only through a branch and a pull request anyway.
   Entry "Part B of the decisions of 12 October 2026 at planning and building…".
 - **A question about the work that comes up inside a task and passes the test
-  makes the task not buildable as cut: an issue, the task put down, the next
-  task taken.** A decision the spec did not take is the spec's gap, not the
-  build's to fill. Case: a run with the user there laid out two ways to build a
-  task and waited, though both were cheap to redo and so, under the test, no
-  question at all, entry "A design question was put in the build stage, measured
-  on 13 September 2026 in `devloop-test-o` on issue 51.".
+  is answered, with nobody there, by the solution most easily taken back, named
+  in the pull request and in the last message.** A task put down for a choice
+  that is cheap to take back leaves the person less than the choice taken and
+  named does.
 ### Never assert state — always query it
 
 - **Where no command from this turn backs a statement, the run looks, without
@@ -1199,24 +1219,15 @@ The rules of this file carry their own reasons.
   The room to name a different one would reach the person only once it is built,
   at its gate. Entry "Where each text devloop owes the person stays, goes into a
   pull request, an issue or a file, or drops…".
-- **A loose issue sits outside the readiness ordering and is not a question;
-  three clauses order it.** The readiness query returns the tasks under a spec,
-  so an issue filed on its own has no place in its ordering. Case: the step had
-  been broken three times, and answered three different ways, before the clauses
-  were written, and three times more after, entry "The loose-issue rule was
-  written by appending, and the sentences it competes with were left standing.".
-- **Blocking is not the criterion for loose issues; clause 1 asks whether merged
-  work does the wrong thing.** Zero open blockers is what the readiness query
-  asks of a task under a spec, so it is the criterion nearest to hand when the
-  ordering has to be said. Case: four loose `raised-here` issues were announced
-  "in order by issue number, since none blocks another" and built that way, and
-  the one that met clause 1, a shipped flag that silently skipped a rule file in
-  a worktree, was built last, entry "The loose-issue rule was written by
-  appending, and the sentences it competes with were left standing.".
+- **A run builds the tasks of the spec and nothing else, with the person there
+  as with nobody there; the one exception is an issue the person answered with
+  changing it at the start, built before every other task.** The reason stands
+  under `shared/findings.md`.
 - **The issue devloop files for a conflicted bring-back carries `needs-human`
   alone, is not from outside, and is left unmentioned.** It is the person's to
-  decide, and a later build would take a loose `raised-here` issue up as work
-  under clause 3. The last message of the run that filed it names it, and the
+  decide, by a question of its own on the change, and with `raised-here` the
+  start would put the question on a finding about it. The last message of the
+  run that filed it names it, and the
   next start asks about the change. Entry "The catch-up of 19 October 2026 after
   the consistency audit of 18 October 2026…".
 ### Step 3 — Build it
@@ -1294,6 +1305,16 @@ The rules of this file carry their own reasons.
   had asked for was missing, and it went through among the "mechanical" fixes,
   entry "Every review finding fixed on the spot, none raised as an issue, on a
   criterion invented as it went, measured on 6 and 7 September 2026.".
+- **Where the person is asked inside a task about the consequence of a
+  decision of theirs, the question of the start is put without its first part
+  and without its third answer; an answer to leave it is filed as an issue and
+  closed at once with `wont-do`.** Inside a task nothing is left over from an
+  earlier work and nothing can be put off, and the closed issue is what a later
+  review is handed, so that they are not asked again. Approved wording, inside
+  a task: header „Noch offen“; question „<Die Folge in einem Satz>. Was soll
+  damit passieren?“; first answer, label „So lassen“, line „Es bleibt, wie es
+  ist, und du wirst nicht noch einmal danach gefragt.“; second answer, label
+  „Ändern“, line „Das wird in dieser Aufgabe geändert.“
 - **Whether a tool a `skipped (state)` cell names as missing stands now is read
   as the rule on installs reads it.** That a tool is missing is a state of the
   machine and cannot be read off a branch. Pull request #304.
@@ -1442,8 +1463,8 @@ The rules of this file carry their own reasons.
   or has to do. Entry "Where each text devloop owes the person stays, goes into
   a pull request, an issue or a file, or drops…".
 - **There is no cap on the rounds after a red check on the platform.** Rework
-  after a review finding has none either, and a later round can still turn up
-  real findings. Entry "A run stopped four times after arming auto-merge, each
+  after a review finding has none either, short of the same harm coming back
+  after the third repair, and a later round can still turn up real findings. Entry "A run stopped four times after arming auto-merge, each
   time on a sentence it wrote itself…".
 - **After a red check on the platform only what the round of step 4 has read
   is pushed.** The pull request stays armed through the rework, and GitHub
@@ -1511,24 +1532,11 @@ The rules of this file carry their own reasons.
   the person only at the run's end; what they need stands in the last message.
   Entry "Where each text devloop owes the person stays, goes into a pull
   request, an issue or a file, or drops…".
-- **The scope holds the loose `raised-here` issues, each under one of step 2's
-  clauses.** A scope taken from the readiness query alone has the loose work
-  missing from it. Case: a run announced its scope as the last open task under
-  one spec, never mentioned the three loose issues open beside it, closed the
-  spec, reported that nothing was left and halted, entry "The loose-issue rule
-  was written by appending, and the sentences it competes with were left
-  standing.".
 - **No file holds the scope, the finishing sentence or a count.** No hook
   watches for an unattended run, so such a file is read only by the run that
   wrote it. Case: a run kept `.claude/autorun.local.md` across three tasks and
   raised its own cap from four to six in the same write, unchecked, entry "The
   unattended state file had no reader, and it is gone. Built.".
-- **The finish is two conditions, not the readiness query's answer.** "Nothing
-  ready" is the answer of a query that does not see loose issues. Case: a run
-  read a finishing sentence that named nothing ready as the only finish, closed
-  its spec and halted with three loose issues lying open, entry "The loose-issue
-  rule was written by appending, and the sentences it competes with were left
-  standing.".
 - **A stale `.claude/autorun.local.md` is deleted, and the deletion is not
   said.** It carries a standing instruction to keep taking tasks that nothing
   reads, and the last message has no place for a stale file deleted. Entry
@@ -1608,35 +1616,26 @@ The rules of this file carry their own reasons.
   is said. Case: five applicable lenses over two tasks were carried by two
   reviewers, entry "Three findings against the review step, measured on 9
   September 2026 across two unattended runs.".
-- **Each reviewer is handed, beside its lens and the diff, what a refusal is
-  and what holds for it: no second attempt, no other way and no issue, with the
-  person there or not, and a report that gives the whole call, the message and
-  whether the lens was read to the end. A lens not read to the end over a
-  refusal is not rerun, and what follows is decided where the skill was called
-  from.** A reviewer reads this skill nowhere and cannot ask. Case: a review
-  subagent ran a command that a safety check of Claude Code had refused again
-  in another form, and the build went on without a word to the user, entry "Six
-  closing runs read off their logs, each on the defects it met.".
+- **Each reviewer is handed, beside its lens and the diff: the command that
+  prints the rule on findings, the spec and the task, the titles of the other
+  open tasks, the findings on file, from the second round on the new commits
+  and the harm found before, and what a refusal is and what holds for it. A
+  lens not read to the end over a refusal is not rerun, and what follows is
+  decided where the skill was called from.** A reviewer reads this skill
+  nowhere and cannot ask, and one that was not given the spec calls a decision
+  of it a mistake.
 ### The report, said to nobody
 
-- **The review's report is said to nobody; what was filed as an issue and why
-  reaches the person at that same close, where the step that owns the gate shows
-  what was filed, and not in this skill.** The findings reach the person once,
-  at the close of the step that owns the gate, and the report is what the split
-  is made from; an issue filed is something created on GitHub they did not
-  initiate, which stays in the conversation, in the message that ends the turn.
-  Case: the skill said of a finding filed as an issue "Say what you filed and
-  why", with no place for it, where the report is said to nobody, entry "Decided
-  contradictions mended, the mark guard reads the mode's record.".
+- **The review's report is said to nobody; what became a task or an issue
+  reaches the person at the close of the step that owns the gate, and not in
+  this skill.** The findings reach the person once, at that close, and the
+  report is what is decided from; a task or an issue is something created on
+  GitHub they did not initiate, which stays in the conversation, in the message
+  that ends the turn.
 ### What happens to a finding
 
-- **Fixing a finding means removing or replacing, never rewriting a line that
-  carries behaviour.** A line rewritten in passing is a change nobody reviewed.
-  Case: removing a hardcoded key also rewrote the query string beside it, and
-  broke it, commit "Fixing means removing or replacing, never rewriting",
-  `1e4d703`.
-- **A finding against something the task issue itself asked for is never fixed
-  silently; it is named at the caller's close and not as the split is made.**
+- **A finding against something the task issue itself asked for is never
+  repaired silently; it is named at the caller's close.**
   Fixed silently it goes through among the mechanical fixes and reaches the
   close as nothing at all. Case: a byte-for-byte regression test the task's own
   Test Decisions asked for was missing, and the run called every finding
@@ -1825,16 +1824,6 @@ The rules of this file carry their own reasons.
   check part by part. The part left out is named with the refusal, since the
   run chooses it where the message names none. Pull request #305.
 
-## `shared/criterion.md`
-
-- **Each finding is announced under the written criterion: with the person there
-  at the close of the task, with nobody there in the pull request body, not as
-  the split is made.** A word reached for at the moment of deciding reads like a
-  criterion and is not one, and nobody can disagree with it. Case: an unattended
-  run called every review finding mechanical and filed none, with both halves of
-  the criterion written, entry "Every review finding fixed on the spot, none
-  raised as an issue…".
-
 ## `shared/cut-branch.md`
 
 - **The branch is cut as an action of its own, after the last question and
@@ -1963,13 +1952,33 @@ The rules of this file carry their own reasons.
   refused and nothing changed, entry "The status of a check class takes four
   forms and a guard holds the table to them…".
 
-## `shared/finding-not-in-conversation.md`
-
-The rules of this file carry their own reasons.
-
 ## `shared/finding-on-check-table.md`
 
 The rules of this file carry their own reasons.
+
+## `shared/findings.md`
+
+- **The reviewer who found it says what a finding is and of which kind; harm
+  and unneeded code are settled before the merge, harmless findings stand in
+  the pull request, and nothing is filed for a later run to build.** A finding
+  filed and built later lets a change be merged with a fault that is known,
+  and has a run with nobody there go on working at tasks it made itself
+  instead of stopping with the idea of the person.
+- **Harm that is not repaired in the change, and a case no test can show, is
+  held against the code by a second reviewer who did not find it.** A wrong
+  finding would otherwise become a task that has no case to build, or a
+  question to the person about something that is not so.
+- **A reviewer reads the rule by a command its prompt carries.** A rule
+  retold in a prompt loses the conditions the kinds turn on; the command
+  stands in this text because a line of a skill that names the program and is
+  no insert line is red in the check `insert-lines`.
+
+## `shared/issue-for-the-person.md`
+
+- **An issue for the person carries the case, how one gets into it, the
+  consequence, the possible solutions and the condition by which one sees it
+  solved.** They answer it at a later start with nothing but the issue to go
+  by, and after an answer to change it the build has nobody to ask.
 
 ## `shared/how-to-ask.md`
 
@@ -2127,8 +2136,9 @@ The rules of this file carry their own reasons.
 - **After a conflicted pop with nobody there, `git checkout HEAD -- <file>` puts
   the file back as the branch holds it and leaves the stash standing; an issue
   labelled `needs-human` and not `raised-here` shows both lines, and the last
-  message names it.** Which line holds is theirs to decide, and a later build
-  would take a loose `raised-here` issue up as work. Approved wording, entry
+  message names it.** Which line holds is theirs to decide, and with
+  `raised-here` the start would put the question on a finding about it.
+  Approved wording, entry
   "Part B of the decisions of 12 October 2026 at planning and building, points
   20 to 26, built…": the title of the issue „Deine Änderung an `README.md`
   trifft auf eine Änderung von GitHub“; its text „Während des Laufs ohne dich
@@ -2263,32 +2273,16 @@ The rules of this file carry their own reasons.
 
 ## `shared/rule-not-written-down.md`
 
-- **That a rule is written already, that nothing came out of the file, and what
-  the split decided as it is made, are not said; a rule found written is said
-  only where a breach files an issue, and the split per finding at the close.**
-  A text reaches the person only where they have to decide or do something,
-  something failed, something changed they did not start, or it is the result.
-  Entry "Where each text devloop owes the person stays, goes into a pull
-  request, an issue or a file, or drops…".
+- **That a rule is written already, and that nothing came out of the file, are
+  not said.** A text reaches the person only where they have to decide or do
+  something, something failed, something changed they did not start, or it is
+  the result.
 - **Unattended, the rule is written all the same.** With nobody there it is the
   only way a rule ever reaches the file. Case: across six bench projects every
   `docs/agents/standards.md` carried only the sentence written when it was
   created, in one of them saying the repository had no code with 36 pull
   requests landed, entry "The first planning run alone, measured on 14 September
   2026 in `devloop-test-o`…".
-- **A rule on the main branch for more than ten landed pull requests with no
-  breach issue citing it comes out.** A file that only grows costs every review,
-  and a rule dropped too early comes back the next time the defect appears; ten
-  is set, not measured. Entry "The first planning run alone, measured on 14
-  September 2026 in `devloop-test-o`…".
-- **The lines the standards file has lost are listed with `--ignore-cr-at-eol`
-  and without the carriage returns.** A history with CRLF lists every line it
-  lost with a carriage return at its end, and a commit that changed the line
-  endings alone lists every line of the file as lost and as added, which the new
-  sentence would be held against for nothing. Case: the text prescribed `git log
-  -p` over the standards file, and what it lists with CRLF under Windows was not
-  measured, entry "The thinking part of the two closing runs of milestone 3
-  measured on their session logs…".
 
 ## `shared/seam-and-condition.md`
 

@@ -138,9 +138,8 @@ E=$(printf '%s\n' '## Unattended mode' '' 'unattended-mode: yes' 'unattended-ans
 A='- Rule A: a handler never swallows an error of the queue.'
 B='- Rule B: every public function of the parser carries a test.'
 RAN="--- lint (sh run-checks.sh lint) ---${NL}ran lint"
-# the three commands the loaded texts prescribe, read out of the texts, so that no copy of one stands here; the third calls libexec/devloop-mark
+# the two commands the loaded texts prescribe, read out of the texts, so that no copy of one stands here; the second calls libexec/devloop-mark
 C2=$(sed -n 's/^    \(git fetch -q origin main && git show .*\)$/\1/p' shared/mode-set-up.md)
-C4=$(grep -o '`git log -p [^`]*`' shared/rule-not-written-down.md | tr -d '`') || true
 MC=$(sed 's/^    //' shared/mark-command.md)
 # crlf FILE...: a carriage return before every line feed, written by python in binary mode, so that every system builds the same bytes
 crlf() { "$PY" -c 'import sys
@@ -295,11 +294,8 @@ for w in lf crlf; do
   printf '# Issue tracker\n' > "$Q/docs/agents/issue-tracker.md"; printf '# Domain\n' > "$Q/docs/agents/domain.md"
   printf '%s\n' '# Standards' '' "$A" "$B" > "$Q/docs/agents/standards.md"
   commit setup
-  # the history of docs/agents/standards.md: a commit that takes rule A out, and in crlf one before it that changes the line endings and nothing else
+  # in crlf a commit that changes the line endings and nothing else
   [ "$w" = lf ] || { crlf "$Q"/docs/agents/*.md; commit "line endings alone"; }
-  printf '%s\n' '# Standards' '' "$B" > "$Q/docs/agents/standards.md"
-  [ "$w" = lf ] || crlf "$Q/docs/agents/standards.md"
-  commit "rule A removed"
   git -C "$Q" remote add origin "$Q.git"; git -C "$Q" push -q origin main; git -C "$Q" remote set-head origin main
   # read before a case reads it, so that nothing is measured with LF alone without a word: the line ending git holds for each of the five files
   [ "$(git -C "$Q" ls-files --eol docs/agents | grep -c "^i/$w ")" -eq 5 ] || { echo "RED  $w: git does not hold the five files under docs/agents/ with that line ending"; red=1; }
@@ -354,10 +350,6 @@ for w in lf crlf; do
   held "hooks/permission-request-unattended.sh, no mark" 0 =
   ran bash -c "$C2"
   held "shared/mode-set-up.md, the command with git show: the lines of the record and no carriage return" 0 "=$E"
-  # of what git log -p prints, the lines the file has lost: those that open with a - and are no head of a file
-  ran bash -c "$C4"
-  L=""; while IFS= read -r l; do case "$l" in "--- "*) ;; -*) L="$L$l$NL" ;; esac; done <<< "$OUT"; OUT=$L
-  held "shared/rule-not-written-down.md, the command with git log -p: one line lost, that of the rule taken out, and no carriage return" 0 "=-$A$NL"
   # the record on origin/main says no
   sed 's/mode: yes/mode: no/' "$Q/docs/agents/environment.md" > "$T/t" && mv "$T/t" "$Q/docs/agents/environment.md"
   commit "the answer no"; git -C "$Q" push -q origin main
