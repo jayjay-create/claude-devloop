@@ -38,6 +38,5 @@ goes as the rule on findings says. A rule written into a file nobody reads is
 worse than a rule not written.
 
 None of this goes into the report of the lenses, which stops at the last lens.
-It is said per finding where the findings reach the person — at the close of
-the task with them, and with nobody there in the pull request that carries the
-rule — and not as the findings are sorted.
+It is said per finding in the pull request that carries the rule, and not as
+the findings are sorted.

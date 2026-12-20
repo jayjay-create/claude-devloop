@@ -120,8 +120,8 @@ was taken out is named under what changed, below. A section `## Installed
 outside the project` stays as it stands.
 
 Rewrite the first kind from the current templates — the marker line that
-step 6 puts above each file's top heading among it, written anew with the
-running version; the tracker commands need `gh` from 2.94 on, so read
+step 6 puts above each file's top heading among it, written anew, so that the
+next start does not refresh again; the tracker commands need `gh` from 2.94 on, so read
 `gh --version` first, as step 1 does and with what it hands over where the
 version is older — leave the second untouched,
 and say in two or three lines what actually changed — named, not counted; a
@@ -162,10 +162,12 @@ does. Then:
 - **The third answer**: nothing is taken back. The protection stays, and
   every task comes to them.
 
-Where they changed the answer, one sentence confirms it in the next message
-that ends a turn: under the first, that everything runs by itself after the
-idea from now on; under the second, that it does so once they have chosen the
-design; under the third, that they are asked at every decision.
+Where they changed the answer, one sentence confirms it, first in the field of
+the next question, or in the message that ends the turn where that comes
+before: under the first, that everything runs by itself after the
+idea from now on; under the second, that it does so after the idea and that,
+where a change alters the architecture, they first choose from several drafts;
+under the third, that they are asked at every decision.
 
 What step 3 finds in the way — no protection offered, an account that may
 not protect — is said as step 4 says it, and `every` is stored.
@@ -409,9 +411,9 @@ check setup's own question.
      together, because they alone can decide it; that planning, build and
      merge then run by themselves; and that what is open on the way is
      decided without them, which they learn of at the end.
-   - **In the second answer, label and line**: the idea and the design —
-     they also choose the technical structure from several drafts; build and
-     merge then run by themselves.
+   - **In the second answer, label and line**: the idea and the architecture —
+     where a change alters the architecture, they also choose from several
+     drafts; build and merge then run by themselves.
    - **In the third answer, label and line**: every decision — they are
      asked whenever something is to be decided, and they release every task
      before it is merged.
@@ -533,19 +535,15 @@ so.
 
 ## Step 6 — The five files under `docs/agents/`
 
-Each of the five records the plugin version it was written from, on a line of
-its own directly above its top heading — below the frontmatter block where a
-file has one, since that block is read by scripts that split on `---`:
+Each of the five records what it was written from, at a first setup and at a
+refresh alike, on a line of its own directly above its top heading — below the
+frontmatter block where a file has one, since that block is read by scripts
+that split on `---`. Write the line as this prints it:
 
-    <!-- devloop: 0.0.0 -->
+    ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state --marker
 
-Write the running version there, read from
-`${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`, at a first setup and at a
-refresh alike. `libexec/devloop-setup-state` reads it off the main branch and
-prints it on a `marker:` line, `none` for a file without one, and the entry
-point compares it with the running version at its step 1 to decide a refresh, so
-that a project set up fresh is not refreshed at its next start for a marker it
-lacks.
+The same program reads it off the main branch at the next start and says by it
+whether a refresh is due.
 
 ### `checks.md`
 

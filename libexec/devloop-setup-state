@@ -11,7 +11,11 @@
 # The shared texts on a change set aside read the set-aside lines.
 #
 # Usage: devloop-setup-state [--fetch] [PROJECT_DIR]
+#        devloop-setup-state --marker
 #        devloop-setup-state --self-test
+# --marker prints the line a file of the setup carries when it is written now:
+# "<!-- devloop: X.Y.Z N -->", the running version and the checksum of what the
+# setup writes, steps 5 and 6 of skills/setup-project/SKILL.md.
 # The one directory argument is the project directory; without it,
 # CLAUDE_PROJECT_DIR, and without that the current directory.
 #
@@ -23,8 +27,14 @@
 #     or   no answer within <N> seconds, reading origin/<default> as last fetched
 #   present: docs/agents/<file>   one line per file of the setup standing on the ref
 #   missing: docs/agents/<file>   one line per file of the setup not standing there
-#   marker: docs/agents/<file> <version>   one line per present file: the version
-#     in its "<!-- devloop: X.Y.Z -->" line, or none where it carries no such line
+#   marker: docs/agents/<file> <version>   one line per present file: what its
+#     "<!-- devloop: X.Y.Z N -->" line carries, the N missing before 0.232.0,
+#     or none where it carries no such line
+#   refresh: yes   where issue-tracker.md carries another checksum than the
+#     running plugin and no newer version, so that a version that changes
+#     nothing the setup writes opens no pull request in any project, and two
+#     people on two versions do not undo each other's refresh
+#     or   no
 #   set-aside: stash@{N} <session> <file>   one line per change a run of devloop
 #     set aside at a fetch and has not brought back: the stash entry, the
 #     session that set it aside as the mark names it or none, and the file;
@@ -73,13 +83,15 @@
 # is as it is. It needs uname beside what the program itself needs.
 set -u
 FETCH=no
+MARKER=no
 SELFTEST=no
 PROJECT_DIR=""
 for a in "$@"; do
   case "$a" in
     --fetch) FETCH=yes ;;
+    --marker) MARKER=yes ;;
     --self-test) SELFTEST=yes ;;
-    --*) echo "devloop-setup-state: $a is not an argument: --fetch, --self-test or the project directory" >&2; exit 2 ;;
+    --*) echo "devloop-setup-state: $a is not an argument: --fetch, --marker, --self-test or the project directory" >&2; exit 2 ;;
     *) [ -z "$PROJECT_DIR" ] || { echo "devloop-setup-state: expected at most one directory, got $PROJECT_DIR and $a" >&2; exit 2; }; PROJECT_DIR="$a" ;;
   esac
 done
@@ -89,6 +101,20 @@ SECS="${DEVLOOP_FETCH_SECONDS:-30}"
 # The bound: libexec/devloop-bounded beside this program, which ends the fetch
 # and everything it started at the bound and exits 124 then.
 HERE=$(cd "$(dirname "$0")" && pwd)
+
+# What the running plugin writes into a marker: its version, and the checksum
+# of the two steps that write the files with the texts they insert, without the
+# carriage returns a checkout under Windows may add.
+VERSION=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' "$HERE/../.claude-plugin/plugin.json" | head -1)
+SUM=$(T=$(tr -d '\r' < "$HERE/../skills/setup-project/SKILL.md" | awk '/^## Step 5 /{p=1} /^## Step 7 /{p=0} p')
+  { printf '%s\n' "$T"; for n in $(printf '%s\n' "$T" | sed -n 's/^!.*devloop-text \([a-z0-9-]*\)`$/\1/p'); do tr -d '\r' < "$HERE/../shared/$n.md"; done; } | cksum | cut -d' ' -f1)
+[ "$MARKER" = no ] || { echo "<!-- devloop: $VERSION $SUM -->"; exit 0; }
+
+# refresh MARKER: yes or no, by the rule in the header
+refresh() {
+  printf '%s\n' "$1" | awk -v v="$VERSION" -v s="$SUM" '{ if ($1 == "none") { print "yes"; exit } if ($2 == s) { print "no"; exit }
+    split($1, a, "."); split(v, b, "."); for (i = 1; i <= 3; i++) if (a[i]+0 != b[i]+0) { print (a[i]+0 > b[i]+0 ? "no" : "yes"); exit } print "yes" }'
+}
 
 selftest() {
   local me T out rc n=0
@@ -122,11 +148,17 @@ selftest() {
   git_q init -q --bare -b main "$T/origin.git"
   git_q clone -q "$T/origin.git" "$T/work" 2>/dev/null
   mkdir -p "$T/work/docs/agents"
-  mark 0.0.1 Checks > "$T/work/docs/agents/checks.md"
+  mark '0.0.1 7' Checks > "$T/work/docs/agents/checks.md"
   printf '# Issues\n' > "$T/work/docs/agents/issue-tracker.md"
   git_q -C "$T/work" add -A && git_q -C "$T/work" commit -q -m setup && git_q -C "$T/work" push -q origin main 2>/dev/null
   git_q clone -q "$T/origin.git" "$T/clone" 2>/dev/null
-  run "$T/clone";                        expect "two files present, three missing, the markers, no fetch" 0 "ref: origin/main" "fetch: not run, reading origin/main as last fetched" "present: docs/agents/checks.md" "present: docs/agents/issue-tracker.md" "missing: docs/agents/domain.md" "missing: docs/agents/standards.md" "missing: docs/agents/environment.md" "marker: docs/agents/checks.md 0.0.1" "marker: docs/agents/issue-tracker.md none"
+  run "$T/clone";                        expect "two files present, three missing, the markers, no fetch" 0 "ref: origin/main" "fetch: not run, reading origin/main as last fetched" "present: docs/agents/checks.md" "present: docs/agents/issue-tracker.md" "missing: docs/agents/domain.md" "missing: docs/agents/standards.md" "missing: docs/agents/environment.md" "marker: docs/agents/checks.md 0.0.1 7" "marker: docs/agents/issue-tracker.md none"
+  expect "no marker on the issue tracker: a refresh" 0 "refresh: yes"
+  for m in "$VERSION $SUM=no" "0.0.1 $SUM=no" "0.0.1 1=yes" "0.0.1=yes" "$VERSION 1=yes" "99.0.0 1=no" "none=yes"; do
+    n=$((n+1)); [ "$(refresh "${m%=*}")" = "${m#*=}" ] || { echo "FAIL the marker ${m%=*}: a refresh ${m#*=} expected"; exit 1; }
+    echo "ok   the marker ${m%=*}: refresh ${m#*=}"
+  done
+  run --marker;                          expect "the line a file is written with" 0 "<!-- devloop: $VERSION $SUM -->"
   # the working tree says the opposite of the ref, and the ref is what is read
   for f in domain standards environment; do printf '# x\n' > "$T/clone/docs/agents/$f.md"; done
   rm "$T/clone/docs/agents/checks.md"
@@ -215,10 +247,12 @@ git rev-parse --verify --quiet "$REF" >/dev/null 2>&1 || { echo "cause: the defa
 echo "ref: origin/$DEFAULT"
 echo "fetch: $FETCHLINE"
 MARKERS=""
+TRACKER=""
 for p in $FILES; do
   if git cat-file -e "$REF:$p" 2>/dev/null; then
     echo "present: $p"
-    M=$(git show "$REF:$p" 2>/dev/null | grep -m1 -o '<!-- devloop: [^ ]* -->' | sed 's/^<!-- devloop: //; s/ -->$//')
+    M=$(git show "$REF:$p" 2>/dev/null | tr -d '\r' | grep -m1 -E -o '<!-- devloop: [^ ]+( [0-9]+)? -->' | sed 's/^<!-- devloop: //; s/ -->$//')
+    [ "$p" != docs/agents/issue-tracker.md ] || TRACKER=${M:-none}
     MARKERS="$MARKERS
 marker: $p ${M:-none}"
   else
@@ -226,6 +260,7 @@ marker: $p ${M:-none}"
   fi
 done
 printf '%s\n' "$MARKERS" | grep -v '^$'
+[ -z "$TRACKER" ] || echo "refresh: $(refresh "$TRACKER")"
 # Every change a run of devloop set aside at a fetch and has not brought back:
 # the stash entries whose message a run wrote as "devloop <session> set aside
 # <file>", which git lists as "On <branch>: <message>"; a branch name carries

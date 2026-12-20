@@ -67,7 +67,7 @@ has none, as a change set aside and put back, or a stale file deleted.
 
 The closing sentence, where everything planned is built: under `idea`, that
 after the next idea everything runs by itself again; under `design`, that
-they choose the design again with the next idea and everything runs by itself
-after that; and under both, that they simply say so where they would rather
+where the next idea alters the architecture they choose from several drafts
+again, and that everything runs by itself after that; and under both, that they simply say so where they would rather
 decide more themselves. Where work is left open: that they type
 `/devloop:start-work` to go on, and that it goes on at this place then.

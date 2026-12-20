@@ -87,8 +87,8 @@ the turn; with nobody there an issue for the person is recorded as the
 blocker of the task, and the run takes the next.
 
 **Every finding is named with its kind where the findings reach the person**:
-at the close of the task with them there, in the pull request body with
-nobody there, and never as mechanical, small or routine. None is left in the
+in the pull request body, and with them there what stays as it is at the
+close of the task as well, and never as mechanical, small or routine. None is left in the
 conversation, and none is explained away as it is named. What the build finds
 beside its task is a finding too: its report names it, and a reviewer says
 what it is.

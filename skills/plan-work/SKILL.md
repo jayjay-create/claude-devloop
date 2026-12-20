@@ -338,6 +338,15 @@ classes say, every program outside the project the work needs and this machine
 does not have, as read above. Their yes to the idea is their yes to these too:
 nobody asks about them again.
 
+**With the hard core it is settled whether the work gets drafts**, read off the
+idea and the code and not asked. It does where one of these holds, each
+answered by a line of its own in the comment below:
+
+- a new project, or a new part that stands on its own and that others build
+  on, and not one more function or file in a part that stands;
+- data stored or exchanged in a new form;
+- an interface other programs use, where the idea leaves its form open.
+
 **Then ask whether the idea is understood, in a call that carries this
 question and no other**, with the hard core shown in it — a choice through the
 harness's choice widget, in their language, every point in a field of its own
@@ -347,18 +356,21 @@ characters at most. In the question line: whether the idea is understood so, as
 the hard core puts it, and, where checks or programs stand under it, whether
 it is to be checked and installed so. In the yes, label and line: yes, it is
 right so; and what follows on it: where the run goes alone from here, the line
-"Going on alone" above gives; under `design`, that they get the drafts to
-choose from next; otherwise that the run plans on that ground. In the no,
+"Going on alone" above gives; under `design`, where the work gets drafts, that
+they get them to choose from next; otherwise that the run plans on that
+ground. In the no,
 label and line: no, something is still missing, and the run asks on until it
 is right. On the no the frontier is not empty: ask what is missing, and the
 answer opens the next round. Only on the yes does the idea stand.
 
-Under `idea` this is the last question that is theirs: whether the run can go
-alone is read before it is put, and the mark is written on the yes, as "Going
+Under `idea`, and under `design` where the work gets no drafts, this is the
+last question that is theirs: whether the run can go alone is read before it
+is put, and the mark is written on the yes, as "Going
 on alone" says.
 
-Post the hard core as a comment on the planning issue before moving on — the
-settled answers went there after every round.
+Post the hard core as a comment on the planning issue before moving on, with
+the three lines on drafts under it — the settled answers went there after
+every round.
 
 ## Stage 2 — Read the code
 
@@ -378,9 +390,19 @@ not a deliverable.
 Post it as a comment on the planning issue, and nowhere else: it is not said
 in the conversation.
 
-## Stage 3 — Draft designs
+## Stage 3 — The design
 
-First write the problem space down: the hard core from Stage 1 — the user stories
+**Where the work gets no drafts, the run settles the design itself, in both
+modes, and asks nothing.** It takes the first of these that carries every user
+story: what the project already has, used or extended the way the code around it
+does it; the standard library or the platform; a dependency already there; as
+little new code as works. The structure the code has is kept, its layers,
+interfaces and conventions. The design is held against every line of the hard
+core and against what Stage 2 found, and then the stage goes on at the seams
+below. Where Stage 2 shows that one of the three lines holds after all, the
+work gets drafts, by the rest of this stage.
+
+**Where it gets drafts**, first write the problem space down: the hard core from Stage 1 — the user stories
 any design has to carry and what is out of scope — together with what Stage 2
 found a design has to respect, what it depends on, and a rough sketch so the
 constraints are concrete. This is one list, not a second one: what Stage 1
@@ -435,6 +457,11 @@ each hides behind how small an interface, on how localised a future change would
 be, and on where each puts the seams.
 
 **End with one recommendation, not a menu.** The user wants a strong read.
+**Where the drafts differ in nothing that would be expensive to change later**
+— the parts, the form of the data, the interface others use —, the
+recommendation is taken with the user there too, and the question below is not
+put; under `design` the run goes alone from there, and the next message that
+ends a turn says so with the line "Going on alone" gives.
 
 **With the user there, ask which design, as text, last in the message that
 ends the turn, and put nothing else beside it or after it.** Before it in
@@ -491,8 +518,8 @@ again, now, on what is true today — and offer to do that here rather than leav
 them stranded. Alone, the part of the work resting on it goes through the order
 under "With nobody there".
 
-Post the chosen design, the reasoning for it, and the placed seams as a comment
-on the planning issue — **and the drafts that were not chosen, with every
+Post the design, the reasoning for it, and the placed seams as a comment
+on the planning issue — **and, where there were drafts, those not chosen, with every
 verdict**, each draft at least as its interface and its trade-offs. A comment
 holding only the winner leaves the verdicts pointing at nothing, and alone that
 comment is the only thing anyone can check the choice against afterwards.

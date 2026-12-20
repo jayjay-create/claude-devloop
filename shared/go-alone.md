@@ -1,7 +1,7 @@
 **Whether the run goes on alone is the person's standing answer and no
 question of this run.** `git config devloop.presence` holds it: under `idea`
 the run goes alone once the idea stands, under `design` once the idea stands
-and the design is chosen, under `every` never. A run that starts behind that
+and, where the work gets drafts, the design is chosen, under `every` never. A run that starts behind that
 point, on a plan past it, a ready task or a pull request of its own, goes
 alone from its start; and where they change the answer while a piece of work is
 in hand with them, the new one holds from the next step on.
@@ -36,7 +36,8 @@ the way, and it is cleared with them first, then the call is made again:
   command does not answer" says.
 
 Where something stays in the way, this piece of work goes on with them, and
-one sentence in the next message that ends a turn says what it is. What they
+one sentence says what it is, first in the field of the next question, or in
+the message that ends the turn where that comes before. What they
 chose stays stored.
 
 **Once that last question is answered, the mark is written**, with the shell,
