@@ -565,11 +565,6 @@ that answers it, or says that none does.
   Source: the vendor's page "Choose a sandbox environment", and Matt Pocock's
   "11 Tips For AI Coding With Ralph Wiggum" on `aihero.dev`, under "Use Docker
   Sandboxes" (milestone 12, the sixth part of (5)).
-- A short route for a small task, past the drafts, the spec and the cut, the
-  review and the required checks staying as they are; and who says a task is
-  small, the person or a measurable criterion, not the run that builds it.
-  Source: `skills/brainstorming/SKILL.md` of `github.com/obra/superpowers` at
-  `522986d`, "Size the Work" (milestone 13).
 - Whether a run reads the comments on its pull request, of people and of other
   tools, before it lands it; with nobody there it merges once the required
   checks pass, whatever the comments say. A rule waits for a project with a

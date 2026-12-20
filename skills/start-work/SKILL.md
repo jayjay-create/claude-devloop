@@ -28,8 +28,8 @@ then go to step 2.
 
 It answers off the main branch as last fetched, fetching first, which is what
 the flag is for: which files of the setup stand there, each by name on a
-`present:` or a `missing:` line, and on a `marker:` line the version each
-present file was written from. The working tree is not read, because a run
+`present:` or a `missing:` line, and on a `refresh:` line whether they are of
+the form this workflow writes now. The working tree is not read, because a run
 writes it: a setup written and not landed looks set up there and is not, and
 every task branch is cut from the main branch.
 
@@ -44,18 +44,16 @@ step beside the command: they act on a line the command printed, and nothing
 else is read for them.
 
 If no `missing:` line stands in the answer, every file of the setup is on the
-main branch: compare the `marker:` line of `docs/agents/issue-tracker.md` with
-the running version. Older means these files were written from templates this
-workflow has since changed. Run `setup-project` to bring them up to date,
-and say nothing before it: the refresh says what changed where it lands. **Do
+main branch. Where the `refresh:` line reads `yes`, they were written from
+templates this workflow has since changed: run `setup-project` to bring them
+up to date, and say nothing before it: the refresh says what changed where it lands. **Do
 not ask.** The refresh touches nothing the project decided for itself, so a no
 protects nothing — and the question costs a second decision in the same reply,
 which is how a bare "yes" stops being an answer to either one. When
 `setup-project` returns, **carry on with step 2 as if nothing had happened** —
 the refresh is an errand, not the answer to why they are here. Reporting what is
 in flight is the thing they came for, and it is exactly what gets dropped when a
-detour ends and the run picks up wherever it left off. A marker reading `none`
-predates the marker; treat it as older.
+detour ends and the run picks up wherever it left off.
 
 If a `missing:` line stands there — one file or all five — the setup has not
 landed on the main branch: step 2 says what that means for the introduction,

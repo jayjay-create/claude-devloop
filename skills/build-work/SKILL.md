@@ -680,12 +680,20 @@ surfaces no harm, carry on rather than starting again, and say nothing of it.
 
 ## Step 5 — Hand it to the user
 
-Show the diff and the findings, each with its kind — what was repaired, what
-was removed, what became a task or an issue, what fell with its test, what is
-left as harmless, what went to the check setup and what it did with it — and
-any condition this task left unchecked, with the reason. That last one is what the
-person at the gate is guarding in place of a check, and it does not reach them
-from the pull request body on its own.
+**First what the change does, as the person meets it**, shown by a run of it
+on this branch: the command, with an input made for it where it needs one, and
+what came back, as it came back — not described and not made up. Where it
+shows on a page or a screen, what to open to see it. Where they see nothing
+change, a rebuild or tests alone, what stays the same and how that was
+checked. Then the command with which they try it themselves, ready to run from
+wherever they are, with a file of theirs named as what they put in. Then in one
+sentence what was checked, the checks and the review. Then what stays as it
+is, each with its kind: every harmless finding left; every condition this task
+left unchecked, with the reason, which the person at the gate guards in place
+of a check; what became a task or an issue; what went to the check setup and
+what it did. Then the command that shows the diff, and not the code: whoever
+wants to read the code reads it there. What was repaired, removed or fell with
+its test goes into the pull request body by step 6, and not here.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text restate`
 
@@ -696,7 +704,7 @@ was repaired, and the person at the gate still needs to know the work arrived at
 review without it — that is a fact about how the build went, and "what was
 repaired" is a list long enough to hide it. **Then ask one closed question, as text, last in
 the message that ends the turn:** whether this should land. Before it in that
-message stand what it needs, the diff and the findings above, and what else
+message stand what it needs, the change shown and what stays as it is, and what else
 this turn owes them; beside it and after it nothing. Say what each answer
 means — yes lands it, no keeps the branch and takes revisions. Say how a
 yes lands it **here**, read off this repository rather than assumed: the platform
@@ -754,8 +762,8 @@ the call as it was made, the message, what it was for, the part left out
 where one was — one met once the pull request is open as a comment on it.
 And what the rule on findings in step 4 sends there: under `Harmless
 findings` the lines of what was left; a finding that fell, with the test that
-stayed green; and, with nobody there, every finding with its kind and what
-followed, and each solution the run took without them.
+stayed green; every finding with its kind and what followed; and, with nobody
+there, each solution the run took without them.
 That is the trip that outlives the session; the
 one to the review has already happened, and the standing fact about running
 the project went into `environment.md` by point

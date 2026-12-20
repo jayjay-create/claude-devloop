@@ -367,8 +367,9 @@ has the user type it, a point of a program when the program writes the text.
   wir immer zusammen, denn das kannst nur du entscheiden. Planung, Bau und
   Merge laufen danach automatisch. Was dabei offen ist, wird ohne dich
   entschieden, und du erfährst es am Ende.“; second answer, label „Bei der
-  Idee und beim Entwurf“, line „Du wählst zusätzlich den technischen Aufbau
-  aus verschiedenen Entwürfen. Bau und Merge laufen danach automatisch.“;
+  Idee und der Architektur“, line „Ändert sich die Architektur, wählst du
+  zusätzlich aus mehreren Entwürfen. Bau und Merge laufen danach
+  automatisch.“;
   third answer, label „Bei jeder Entscheidung“, line „Du wirst immer gefragt,
   wenn etwas zu entscheiden ist. Außerdem gibst du jede Aufgabe frei, bevor
   sie gemergt wird.“; in a project that was on GitHub already and whose `main`
@@ -407,6 +408,10 @@ has the user type it, a point of a program when the program writes the text.
   project.
 ### Step 6 — The five files under `docs/agents/`
 
+- **A refresh is due where what the setup writes has changed, not at every new
+  version.** The marker carries a checksum of the two steps that write the
+  files. Case: the run of 20 December 2026 in `devloop-test-ag` opened, checked
+  and merged a pull request whose only change was the version in five files.
 - **The version marker is written at a first setup and at a refresh alike.** A
   project set up without it reads `none` at its next start and is refreshed for
   it. Case: no place ordered a first setup to write the marker: the paragraph on
@@ -870,7 +875,7 @@ The rules of this file carry their own reasons.
   and where checks or programs stand under it, „Habe ich deine Idee so richtig
   verstanden, und passen die Prüfungen und Programme so?“; „Ja, so stimmt es“
   with the line „Dann plane ich auf dieser Grundlage weiter.“, or under `design`
-  „Als Nächstes bekommst du die Entwürfe zur Auswahl.“, or where the run goes
+  with drafts „Als Nächstes bekommst du die Entwürfe zur Auswahl.“, or where the run goes
   alone the line under `shared/go-alone.md`; „Nein, da fehlt noch etwas“ with
   the line „Dann frage ich weiter, bis es stimmt.“
 - **The checks and the programs stand under the hard core, and the yes to the
@@ -885,7 +890,18 @@ The rules of this file carry their own reasons.
 - **A skipped Stage 2 and Stage 2's report are not said; each stands in the
   comment the stage posts on the planning issue.** Their reason and their entry
   stand under "Before anything: what is already built" above.
-### Stage 3 — Draft designs
+### Stage 3 — The design
+
+- **Drafts are made only where the change settles something expensive to change
+  later, by three lines anybody can hold against the idea.** A decision of the
+  person. Case: the run of 20 December 2026 in `devloop-test-ag` made three
+  drafts for one more option of a command; they differed in how a switch is
+  passed, took a sixth of its cost and put a question only a programmer can
+  answer. The spec and the cut took two percent there and stay for every work.
+  Matt Pocock, whose pattern it is, drafts only where somebody wants to compare
+  interfaces; Anthropic's `feature-dev` is not meant for well-defined, simple
+  tasks; the order in which a design without drafts is sought is that of the
+  skill `ponytail`.
 
 - **Every agent of Stage 3 is handed where the mark stands, what a refusal is
   and what follows one, and a refusal a checking agent names is said beside the
@@ -1232,6 +1248,16 @@ The rules of this file carry their own reasons.
   person stays, goes into a pull request, an issue or a file, or drops…".
 ### Step 5 — Hand it to the user
 
+- **What the change does comes first, shown by a run of it on the branch, with
+  the command to try it and the command that shows the diff; the code itself
+  does not stand there, and what was repaired stands in the pull request.** A
+  decision of the person. Case: the run of 20 December 2026 in
+  `devloop-test-ag` asked whether to merge over three blocks of code and four
+  lists of findings, and the person tried the change out by a command the run
+  had not given. Approved frame: the change shown as it came back;
+  „**Selbst ausprobieren**, mit dem Pfad zu deiner Kalenderdatei:“ with the
+  command, the file named after what the project reads; „**Geprüft:**“;
+  „**So gelassen:**“; „Den Code zeigt `git diff main...<Branch>`.“
 - **The landing question is one closed question, as text, last in the message
   that ends the turn, with what it needs before it and nothing beside or after
   it.** A text a decision needs is not cut to fit a widget, and a question that
@@ -1904,7 +1930,8 @@ The rules of this file carry their own reasons.
   comes before it lands. Approved wordings
   where they change what they are there for: „Ab jetzt wirst du bei jeder
   Entscheidung gefragt.“; „Ab jetzt läuft nach der Idee alles automatisch.“; „Ab
-  jetzt läuft alles automatisch, sobald du den Entwurf gewählt hast.“; with a
+  jetzt läuft nach der Idee alles automatisch. Ändert sich die Architektur,
+  wählst du vorher noch aus mehreren Entwürfen.“; with a
   task in hand then „Die angefangene Aufgabe wird noch fertig gebaut und dir
   dann gezeigt, bevor sie gemergt wird.“
 
@@ -2127,9 +2154,10 @@ The rules of this file carry their own reasons.
 - **The last message closes on one sentence on how it goes on.** Approved
   wordings: everything planned being built, under `idea` „Nach der nächsten Idee
   läuft wieder alles automatisch. Wenn du lieber wieder mitentscheiden willst,
-  gib mir einfach Bescheid.“, under `design` „Bei der nächsten Idee wählst du
-  wieder den Entwurf, danach läuft alles automatisch. Wenn du lieber mehr
-  mitentscheiden willst, gib mir einfach Bescheid.“; with work left open „Wenn
+  gib mir einfach Bescheid.“, under `design` „Ändert die nächste Idee die
+  Architektur, wählst du wieder aus mehreren Entwürfen. Danach läuft alles
+  automatisch. Wenn du lieber mehr mitentscheiden willst, gib mir einfach
+  Bescheid.“; with work left open „Wenn
   du weitermachen willst, tippe `/devloop:start-work`. Dann geht es an dieser
   Stelle weiter.“
 
@@ -2402,6 +2430,11 @@ The rules of this file carry their own reasons.
   five parts before the mode question went into a progress update and into no
   text block in every run, entry "Where the text devloop owes the person stands,
   decided by the person on 17 October 2026…".
+- **What they have just asked for is confirmed first in the field of the next
+  question.** The message that ends the turn may come many questions later.
+  Case: the run of 20 December 2026 in `devloop-test-ag` wrote between two
+  tool calls that they were asked at every decision from now on, and the screen
+  moved on before the person read it.
 
 ## `hooks/pre-tool-use-identity-guard.sh`
 

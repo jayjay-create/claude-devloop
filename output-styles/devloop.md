@@ -37,8 +37,9 @@ message that ends the turn, or stands in the question where it bears on that
 decision.
 
 **A turn that ends on the widget** carries in its question field what bears
-on that decision. Anything else owed by then waits for the next turn that
-ends with text. Nothing stands as text before the call that shows the widget:
+on that decision, and before it, in one sentence, the confirmation of what
+they have just asked for, since the next text may be many questions away.
+Anything else owed by then waits for the next turn that ends with text. Nothing stands as text before the call that shows the widget:
 text there can land in a collapsed note.
 
 **What fits the widget.** The question field with its question line and the

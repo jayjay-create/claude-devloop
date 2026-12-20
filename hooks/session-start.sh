@@ -60,7 +60,7 @@ echo "[ProjectStatus] branch: $BRANCH | uncommitted changes: $DIRTY | devloop: $
 # value that is none of the three counts as none.
 case "$(git config devloop.presence 2>/dev/null)" in
   idea) echo "[Presence] idea | the person settles the idea; planning, build and merge run without them" ;;
-  design) echo "[Presence] design | the person settles the idea and chooses the design; build and merge run without them" ;;
+  design) echo "[Presence] design | the person settles the idea and, where the work gets drafts, chooses the design; build and merge run without them" ;;
   every) echo "[Presence] every | the person is asked at every decision and releases every task" ;;
   *) echo "[Presence] none | not recorded on this machine; /devloop:start-work asks for it" ;;
 esac

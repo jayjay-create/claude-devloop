@@ -105,8 +105,8 @@ first idea is sharpened:
 - **Only the idea.** It is always settled together, since only you can decide
   it. Planning, build and merge then run by themselves; what is open on the way
   is decided without you, and you learn of it at the end.
-- **The idea and the design.** You also choose the technical structure from
-  several drafts; build and merge then run by themselves.
+- **The idea and the architecture.** Where a change alters the architecture,
+  you also choose from several drafts; build and merge then run by themselves.
 - **Every decision.** You are asked whenever something is to be decided, and you
   release every task before it is merged.
 
@@ -122,8 +122,8 @@ before the last question that is yours, so nothing stands in the way once you
 have gone. Leave the window open and the machine awake until the run ends.
 
 What carries a run without you is that each step has something to be checked
-against: the design against the user stories and exclusions you settled, by an
-agent per draft, as a question of fact; the seams against boundaries that exist
+against: the design against the user stories and exclusions you settled, a draft
+by an agent of its own, as a question of fact; the seams against boundaries that exist
 in the code; the cut against the spec it follows from; the build against the
 check suite and the review.
 
@@ -153,13 +153,15 @@ yes to it.
 
 **Read the code.** Read-only, before anything is proposed.
 
-**Draft designs.** Three or four designs written in parallel, each under a
-different constraint — smallest interface, most flexible, optimised for the
+**The design.** Where the work brings a new part, a new form of data or an
+interface other programs use, three or four designs written in parallel, each
+under a different constraint — smallest interface, most flexible, optimised for the
 common caller, cleanest separation. Each is then checked by an agent of its own
 against the stories and exclusions you settled — which story it does not carry,
 which exclusion it builds anyway — as facts, not as a ranking. You get one
 recommendation with those verdicts beside it, not a menu, and you choose; without
-you, a draft is taken that passed every item. This also fixes the
+you, a draft is taken that passed every item. Any other change is built onto
+what the project already has, and nobody is asked. This also fixes the
 seams: where the work will be checked, each placed at a boundary that exists in
 the code.
 
