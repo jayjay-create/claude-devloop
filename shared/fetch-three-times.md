@@ -60,7 +60,7 @@ over: a choice through the harness's choice widget, in their language, alone in
 its call, every point in a field of its own and no recommendation, and it acts
 on the answer. With nobody there it does the thing without asking, as each of
 the two says below: in doubt a run with nobody there is not blocked, git keeps a
-change set aside until it is brought back, and the protection the check setup
+change set aside until it is brought back, and the protection the setup
 puts on the main branch holds against their own direct pushes too, so that their
 commits reach GitHub only through a branch of their own and a pull request in
 any case.

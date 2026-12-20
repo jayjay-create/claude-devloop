@@ -48,7 +48,9 @@ tool, where the rest stands without it; else it gets the issue below and the
 run takes the next one. With nobody there, the task gets an issue with what
 came back, the command, and on a line of its own `install-tool: <tool>`,
 labelled `raised-here` and `needs-human` and recorded as a blocker of the
-task, which is put down for the next one. A check becomes `skipped (state)`
+task, which is put down for the next one; where an open issue with that line
+for the tool stands already, that one is recorded as the blocker and no
+second is written. A check becomes `skipped (state)`
 with the missing tool as its state, and the last message names it with the
 command; only `secrets` is never skipped on a run's own judgement, so its row
 stays as it stands and the task gets the issue. A subagent asks nobody: with

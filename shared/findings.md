@@ -12,7 +12,8 @@ names the kind:
       met;
    d. a rule of `docs/agents/standards.md` that the change breaks;
    e. a test that stays green when the condition it is there for falls away,
-      or that is skipped on GitHub.
+      or that is skipped on GitHub. A test that only misses a variation of
+      the condition, and goes red when the condition falls away, is harmless.
 2. **Unneeded code in the change**: what can be deleted, or replaced by
    something the project, the standard library or a dependency already there
    has, without the behaviour changing. Before calling anything unused, the
@@ -30,9 +31,11 @@ the person carries already.
 
 - **Harm in the change** is repaired before the merge, however large. Where
   it is wrong behaviour, a test shows the case first and is red. Where that
-  test is green, the finding was wrong: nothing is repaired, the test stays,
-  and the pull request names both. Where the case cannot be tested, a second
-  reviewer, one who did not find it, holds it against the code; where the
+  test is green, a second reviewer, one who did not find it, holds the test
+  against the case. Where the test shows the case, the finding was wrong:
+  nothing is repaired, the test stays, and the pull request names both.
+  Where it does not show it, the test is written anew. Where the case cannot
+  be tested, such a second reviewer holds it against the code; where the
   code does not bear it out, it falls the same way.
 - **Unneeded code** is removed before the merge, and the tests stay green.
 - **Harm in code already merged** is first held against the code by such a

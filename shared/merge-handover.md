@@ -5,8 +5,7 @@ and after it nothing: no second question, no proposal, no word on what comes
 after it. What is said: that the pull request, named by its title, is open; why
 GitHub does not merge it itself, in the words that fit the case — where no gate
 stands on the main branch, that there is no required check yet for it to wait
-on, and that devloop sets a required check up only where they allow it to work
-without them; the case holds whether or not auto-merge is on, and what is said
+on; the case holds whether or not auto-merge is on, and what is said
 names neither auto-merge nor whether it is on and uses no term of GitHub's a
 user need not know, since a user hears of auto-merge there for the first time
 and does not understand it; where a gate stands and auto-merge is switched off,

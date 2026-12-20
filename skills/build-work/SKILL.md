@@ -430,6 +430,14 @@ should say differently — the main run calls `setup-checks` for that class on
 the task's branch, before step 4 reads the diff, so that the review reads
 what the check setup committed there with the rest.
 
+**Where the build has ended, a class in `docs/agents/checks.md` reads `empty`
+and the branch carries code** — `check` is red there and names the classes —
+the main run calls `setup-checks` for all of them, on the task's branch and
+before step 4, with the person there as with nobody. That is the first task
+that brings code into a project set up without any, and the review then reads
+the check suite with the rest. A class that is only needed later goes the way
+of `skipped (state)`, read at the end of step 4.
+
 ### Proving a check guards its condition
 
 **Break the condition, watch the check go red, put it back.** That is the whole
@@ -907,10 +915,10 @@ of the three is a fault, and none stops the stage:
 - **Auto-merge switched off at the repository** — `allow_auto_merge` is false
   where a gate stands, whether the program ended on `refused:` or on
   `past its gate:`, as the handover below has it. A setting, not something a
-  build step changes, and not something this step asks them to change: at a
-  first setup it stays off wherever no gate stood, the setup asking about it
-  only where one does, and the check setup's step 8 switches it on where it
-  sets a gate up. The handover below names the case.
+  build step changes, and not something this step asks them to change: the
+  setup switches it on where it protects the main branch, and where a
+  protection stood already, only where they chose to have merges made for
+  them. The handover below names the case.
 - **No gate at all** — no required check, no required review, so the pull request
   is already mergeable and there is no platform gate here. That is this case
   whatever `allow_auto_merge` reads, since the program arms on no mergeable
@@ -958,15 +966,11 @@ at every such stop, and so is `past its gate:` where `allow_auto_merge`, read
 before anything is restarted, is false: that is the first case. So is
 `no required check:`, the second case, which comes as the program's own
 answer and not as a refusal by GitHub. **The third is not, at first**: a run
-without them does not end because a check was quick. At `past its gate:`
-with a `rerun:` line, restart once every run its `rerun:` lines name,
-whatever `foreign:` lines stand beside them — `gh run rerun <id>`, one call
-each, without `--failed` and without `--job`, so that the whole run goes
-again and none of it stands on its old result — and call the program again,
-which arms on the `BLOCKED` the restart brings, a foreign check already
-through staying through; GitHub merges once the check is green again, never
-this run. Only the runs that carry a required check are restarted, and a
-pull request once. A restart after which GitHub merges is said nowhere — not
+without them does not end because a check was quick.
+
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rerun-once`
+
+A restart after which GitHub merges is said nowhere — not
 in the conversation, not in the last message, not in the pull request: it
 changes nothing of what they get. Where the program ends with
 `past its gate:` again after the restart, before GitHub accepted the arming,
@@ -1008,37 +1012,9 @@ rule where a person is waiting with you, and it is the only place it holds.
 Nothing wakes a run: the answer that ends here ends the run, whatever it promised
 about reporting back. So block on the checks instead, which needs nobody:
 
-    ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-bounded 100 gh pr checks <number> --watch --interval 60
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text wait-for-merge`
 
-**The wait is bounded, and the bound is nearly always the floor.** Add up the
-`Duration` cells of the rows in `docs/agents/checks.md` that are `Blocking: yes`
-— that is what this suite costs — and wait that long or thirty minutes, whichever
-is more. **`Duration` measures the local run and not the platform's**: a runner
-has to be set up and a queue waited on before the first target starts there, and
-how much that adds is measured nowhere in this set. A project whose `Duration`
-cells were never kept up gives a number that is too small, which is what the
-floor is for. Those cells hold seconds and single minutes, so the thirty minutes
-is the ordinary answer and the sum is what can raise it, never lower it.
-
-**Nothing in the shell holds that bound, so the run does.** `gh pr checks` has no
-timeout of its own, and `timeout` is not on a stock macOS, the same trap as
-`head -n -1` being a GNU extension. That is what `libexec/devloop-bounded` is for:
-the call above runs under it with 100 seconds, under the 120 seconds Claude
-Code gives one Bash call where nothing sets it, because by Claude Code's
-changelog a call reaching that limit is not ended but moved to the background
-and runs on, and a repeat would then start a second one beside it. A call that
-ends with exit 124 and the program's line, `no answer within 100 seconds:` and
-the command, means the checks are still running: repeat it while time is left
-on the bound, and keep the count of time spent yourself. No two calls run
-beside each other, because each comes back under the harness's limit.
-
-**The checks going green is not the merge.** GitHub merges after them, which
-can take minutes. Read the platform, and read it again across the next few
-minutes rather than once:
-
-    gh pr view <number> --json state,mergedAt,mergeStateStatus
-
-`MERGED` with a time in `mergedAt` is the merge. Everything below this point
+Everything below this point
 depends on it — the fast-forward, the branch deletion, the issue check, step 7's
 query — and none of it may run on a green check alone.
 
@@ -1127,18 +1103,6 @@ Once it has landed:
 - If every task under a spec is now closed, close the spec and say you did. Do
   not ask: every task under it is done, so there is no second sensible answer,
   and reopening an issue is one click if it turns out there was one.
-- Read `docs/agents/checks.md` for a class still `empty` where the
-  repository now has code. That is what a setup without code leaves — all
-  nine `empty`, the suite not built — and the first merge that lands code is
-  where it stops being true. Call `setup-checks`, whole and not for one
-  class, saying nothing before it: that the work is merged and not every
-  check is decided yet, so that comes first, stands at the start of the
-  message that puts the question of its step 2, as that step says. It cuts
-  its own branch from the main branch this step just fast-forwarded, puts its
-  questions, lands the suite through its own step 7 and comes back to step 7
-  here. This never meets nobody: the mode refuses to start while a class is
-  `empty`, so a run that reads `empty` here has a person in it, and no issue
-  stands in for the call.
 - Say what to pull locally: a new dependency means install, a schema change means
   migrate, a new setting means check configuration, server code means restart,
   frontend only means a hard reload. `environment.md` says which apply here.

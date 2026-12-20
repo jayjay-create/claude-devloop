@@ -130,19 +130,6 @@ says how to read.
   the next task, and `diagnose-bug` says so for itself.
 - Found: read off the texts, 23 September and 17 October 2026
 
-### The first build of a project set up without code meets a red base that nothing clears
-
-- Wrong: step 1 of build-work reads every red check as a base to clear, with
-  diagnose-bug and three ways out, while a project set up without code carries
-  a check target that fails saying the suite is not configured until
-  setup-checks has filled a class, the path of the first build, so the first
-  build of such a project meets a red base no revert and no fix clears.
-- Should: step 1 tells a check failing for want of any filled class from a red
-  base and says what follows, the build going on with the suite set up after
-  its merge by step 6, or the first build waits for setup-checks and the text
-  that describes its path says so
-- Found: read off the texts, 2 October 2026
-
 ### With nobody there the planning stops where a draft fails an item of its list
 
 - Wrong: `plan-work` stops with nobody there where the recommended draft fails
@@ -205,17 +192,6 @@ says how to read.
 - Should: the texts take the name from the one resolution the hooks use.
 - Found: read off the texts, 5 October 2026
 
-### The check on GitHub is green while tests are skipped for want of a tool
-
-- Wrong: a tool the tests need outside the project was not installed in the
-  workflow file, so that 7 of 26 and later 10 of 72 tests were skipped there
-  and the required check was green; in another project the end-to-end class was
-  made not blocking for the same reason.
-- Should: the workflow file installs every tool a blocking check needs to run
-  its tests, one whose absence only skips them included.
-- Found: "Six closing runs read off their logs, each on the defects it met."
-  and the two runs of 19 October 2026
-
 ### The check on known weaknesses in packages is skipped though the project carries packages
 
 - Wrong: a run left that check out, "no third-party packages in production,
@@ -274,16 +250,15 @@ says how to read.
 
 ### A change to the checks themselves is merged without a review
 
-- Wrong: `setup-checks`, called on its own, changed four check targets and two
-  documentation files and landed them with no review: its step 7 opens a pull
-  request of its own and arms it, and no step of the skill reviews the diff,
-  while a call for a single class from a build skips step 7 and the diff
-  reaches the review of `build-work` step 4 on the build's branch. Unattended
-  the check chain stands in for the person at the gate, and on this route the
-  chain changes without anything reading the change.
+- Wrong: `setup-checks`, called on its own with the main branch checked out,
+  changes check targets and lands them with no review: its step 7 opens a pull
+  request of its own and arms it, and no step of the skill reviews the diff;
+  the setup of a project with code lands what `setup-checks` wrote on its
+  branch the same way. Called by a build the diff reaches the review of
+  `build-work` step 4 on the task's branch.
 - Should: a change to the check targets themselves goes through the diff review
   like any other change, on the route of `skills/setup-checks/SKILL.md` step 7
-  too.
+  and in the setup of a project with code too.
 - Found: "A change to the check chain itself went to the main branch
   unreviewed, measured on 12 September 2026 in `devloop-test-o` on issue 49."
 

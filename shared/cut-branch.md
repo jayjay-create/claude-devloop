@@ -6,14 +6,12 @@ earlier either: a branch cut before the questions stays behind when the user
 breaks off in the middle of them, looking like work begun and being none.
 
 The branch has a fixed name, one per place this is done: `devloop-setup`
-where this is the setup of the project, `devloop-checks` where it is the
-check setup, and `devloop-unattended` where the check setup sets up the
-unattended mode, in its step 8, which cuts by this same rule after its own
-last question. Not a name made up for the run: the next run has to find the
-branch an earlier one left, and it finds it by this name. Read which of four
-cases holds before cutting, three off git and one off the platform — `git
-branch --list devloop-setup`, with `devloop-checks` or `devloop-unattended`
-in its place — and act on that one. In the first three the cut is a fresh
+where this is the setup of the project, and `devloop-checks` where the check
+setup lands a suite of its own. Not a name made up for the run: the next run
+has to find the branch an earlier one left, and it finds it by this name.
+Read which of four cases holds before cutting, three off git and one off the
+platform — `git branch --list devloop-setup`, with `devloop-checks` in its
+place — and act on that one. In the first three the cut is a fresh
 one, and it is made from the main branch as the remote holds it: fetch — three
 attempts, by the command under "When the main branch cannot be fetched or
 fast-forwarded" in this skill — read whether the main
@@ -25,9 +23,9 @@ fast-forward it before the cut below —
 
 — the first line printing the commit where the branch stands there and
 nothing, exit 1, where it does not, and the second running only where it
-does. This stands here because the setup that lands by the person's hand,
-as a first one does, may end its session before the fetch after the merge,
-and `git switch main` alone then cuts from the state before it. Where the
+does. This stands here because a setup that lands by the person's hand may
+end its session before the fetch after the merge, and `git switch main`
+alone then cuts from the state before it. Where the
 fetch fails on its third attempt, or the switch or the fast-forward fails,
 stop and say so as that section says, opening with that the local main
 branch cannot be brought to the state GitHub holds and that nothing is
@@ -42,9 +40,8 @@ where a changed file is one the fast-forward would change, `error:
 Your local changes to the following files would be overwritten by merge`; a
 changed or new file it does not touch goes through with it and stays as it
 was. Where no main
-branch stands on the remote yet, as in a repository `setup-project` created
-without a commit, there is nothing to fast-forward, and the cut is made
-from the main branch as it stands. The cases:
+branch stands on the remote, there is nothing to fast-forward, and the cut
+is made from the main branch as it stands. The cases:
 
 - **No branch of that name.** Cut it from the main branch:
 
@@ -84,9 +81,9 @@ from the main branch as it stands. The cases:
   the main branch first as above, and tell the user in a line or two: that a
   branch of this name was left by an earlier setup that landed, that nothing
   stood on it beyond what landed, and that it has been removed and cut again.
-  This case is read because the setup that lands with the person merging by hand
-  deletes the branch only once the merge is proven at the platform, never on
-  their word, and a session that ends before that leaves it.
+  This case is read because the branch is deleted only once the merge is
+  proven at the platform, and a session that ends before that — over a merge
+  by the person's hand, or a wait that ran out — leaves it.
 
 - **The branch exists and something was written on it** — a commit of its
   own, or a working tree that is not clean. Switch to it rather than making a

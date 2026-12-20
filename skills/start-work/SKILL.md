@@ -248,7 +248,9 @@ recommendation.
   consequence in one sentence, and the question line, what is to happen with
   it.
 - **In the first answer, label and line**: leave it as it is; it stays as it
-  is, and they are not asked about it again.
+  is, and they are not asked about it again. Where the issue holds a task
+  up, recorded as its blocker, the line says instead that it is merged as it
+  is, and that they are not asked about it again.
 - **In the second answer, label and line**: change it; that is built next.
 - **In the third answer, label and line**: decide later; it stays open, and
   they can build something else now.
@@ -347,25 +349,20 @@ If step 1 found a file of the setup missing on the main branch — one or all
 five — run `setup-project` now, then continue. Do not ask the user to run it:
 it reads the same answer and takes a first setup or a refresh from there.
 
-If every file was there and a row of `docs/agents/checks.md` reads `empty` while
-the repository has code — count source files outside config and docs, as the
-setup does — run `setup-checks`, and continue, saying nothing before it: that
-the project is set up and not every check is decided yet, so that comes first,
-stands at the start of the message that puts the question of its step 2, as that
-step says, and not as text of this step. Do not ask: an undecided check approves
-nothing, and the offer of the unattended mode in that skill's step 8 is reached
-only once no class is `empty`. Four ways lead here, and this step reads the
-state and not the way to it, so that any other way gets the same answer — a
-setup that landed before its check setup ran; a session that ended after a merge
-before `build-work` step 6 read the table, which is where a project set up
-without code gets its suite once the first merge lands code, and where the
-classes a first work left `empty` are filled, after every merge; a check setup
-in which the person chose some classes first, in `setup-checks` step 2, and
-whose session ended before its step 9 took up the rest; and a project set up
-without code whose code came without a merge of `build-work` — written and
-pushed by the person themselves, or merged in a pull request of their own — for
-which step 6 never runs, so that this step is the one place that reads it — and
-all four get the same answer, since none leaves anything to decide.
+If every file was there and a row of `docs/agents/checks.md` reads `empty`
+while the project holds code — its `check` target is red over that and names
+the classes — run `setup-checks`, and continue, saying nothing before it and
+without asking: an undecided check approves nothing, and why its question
+comes now stands in the message that puts it. The case is rare, since the
+setup decides every class in a project with code and the first task that
+brings code does in one without: it is left by code that came another way,
+written and pushed or merged by the person themselves, and by a project set
+up before the checks were decided so. This step reads the state and not the
+way to it.
+
+If what they asked for is to change what they are there for in this project,
+or they say the check on GitHub can start now, run `setup-project`, which
+has a section for it, and continue.
 
 ## Step 5 — Build it
 
