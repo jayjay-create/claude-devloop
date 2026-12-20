@@ -404,10 +404,11 @@ check setup's own question.
    - **In the header**: being there.
    - **In the question field**: what they want to be there for in this
      project, and that they can change the choice at any time by saying so.
-   - **In the first answer, label and line**: only the idea — it is always
-     settled together, since only they can decide it; planning, build and
-     merge then run by themselves; and what is open on the way is decided
-     without them, which they learn of at the end.
+   - **In the first answer, label and line**: only the idea. The line says
+     three things and leaves none out: that the idea is always settled
+     together, because they alone can decide it; that planning, build and
+     merge then run by themselves; and that what is open on the way is
+     decided without them, which they learn of at the end.
    - **In the second answer, label and line**: the idea and the design —
      they also choose the technical structure from several drafts; build and
      merge then run by themselves.

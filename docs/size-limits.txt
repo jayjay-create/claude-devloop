@@ -22,7 +22,7 @@ scripts 54422
 skills+shared+output-styles 399133
 docs/roadmap.md 3681
 docs/defects.md 16104
-docs/plan.md 40574
+docs/plan.md 38383
 docs/rationale.md 164457
 docs/skill-conventions.md 15641
 build-prototype 26124
