@@ -143,17 +143,18 @@ GitHub can start now; from the entry point, where no answer is stored on this
 machine; and from a stage that was about to go alone and found the protection
 or auto-merge gone, with the answer that is stored. Of the steps below only the
 ones named here run. Read the protection first, as step 3 does. Take the
-answer from what they said or from what is stored, put question 1 of step 4,
-under its condition, where neither says which of the three it is, and store it
-as that step does. Then:
+answer from what they said or from what is stored; where they want another
+than the one stored and do not say which, or nothing is stored, put question
+1 of step 4, under its condition on step 3 alone, and store it as that step
+does. Then:
 
 - **One of the first two answers, and no gate that binds**: run step 9. What
   it writes lands through step 10 in a pull request of its own, on the
   branch a refresh cuts — after `setup-checks`, called on that branch, where
   a class is still `empty` and the project holds code. Where nothing is to
-  be written, the workflow file standing on the main branch already and no
-  class `empty`, no branch is cut, and points 1, 3 and 4 of step 9 run
-  alone.
+  be written, the workflow file standing on the main branch already with its
+  job `check` and no class `empty`, no branch is cut, and points 1, 3 and 4
+  of step 9 run alone.
 - **One of the first two answers, and a gate that binds**: auto-merge is
   switched on as step 9 does it, and nothing else.
 - **The third answer**: nothing is taken back. The protection stays, and
@@ -725,13 +726,13 @@ If it has no queryable blocking relationship, stop the setup — see above.
 
 ### `domain.md`
 
-First the two places question 4 of step 4 decided on, where nothing lived
+First the two places question 3 of step 4 decided on, where nothing lived
 elsewhere: **create both as files that git can carry, and say you did.**
 `CONTEXT.md` gets a heading and a line saying it stays empty until the first
 term comes up; `docs/adr/` gets a `README.md` saying what belongs in it. A bare
 `mkdir` leaves an empty directory, git does not track one, and nobody who
 clones the repository ever sees it. Then where the glossary and the decision
-records live — the two just created, or what question 4 found living elsewhere
+records live — the two just created, or what question 3 found living elsewhere
 — checked to be there before the pointer is written: a pointer to something
 that does not exist is the one outcome to avoid. That terms go into
 the glossary the moment they come up, not collected later. The three tests for writing a

@@ -85,9 +85,9 @@ This skill is reached with nobody there from a build alone, on the branch of
 a task, for every class or for a single one. What would have been a question
 goes like this:
 
-- **The proposal of step 2** is not put: the run sets up what it would have
-  proposed, and the pull request names every class with its tool or its
-  reason.
+- **The proposal of step 2** is not put: the run sets up what the spec of
+  the task names, and where it names none what it would have proposed, and
+  the pull request names every class with its tool or its reason.
 - **An install that does not go through** goes as the rule on installs in
   step 4 says. Where that is the tool of `secrets`, the run says, for the
   person who comes back: that the check for credentials committed by
@@ -223,9 +223,9 @@ left, the class becomes `skipped (user):` with their reason.
 
 **The question is put only with the person there, and only where the checks
 have not been named to them yet.** Where the spec of the task names the
-checks and their tools, their yes to them is given already, and nothing is
-asked. With nobody there the run sets up what it would propose, as "With
-nobody there" above says.
+checks and their tools, their yes to them is given already: those are set
+up, and nothing is asked. With nobody there it goes as "With nobody there"
+above says.
 
 Where it is put, it is put as text, last in the message that ends the turn,
 the proposal above standing before it in that message: one point per class
@@ -417,7 +417,7 @@ yes`, and is red while a class is `empty` in a project with code.
 ## Step 7 — Close
 
 Called by another skill, go back to it and say nothing to the person: the
-setup goes on with its step 9, a build with its review, and what was filled
+setup goes on after its step 8, a build with its review, and what was filled
 and what was skipped, each with its reason, is handed up for the caller's
 pull request and its close. Called alone, say how many classes are `filled`
 and how many `skipped`, and why, in ordinary words, and that the checks stand

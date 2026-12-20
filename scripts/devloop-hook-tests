@@ -201,6 +201,10 @@ guard Bash - "$MCALL"
 held "$G with no permission_mode" 2 "only in auto mode, and the permission mode of this session could not be read: the hook input carried no permission_mode. Do not write its mark another way."
 guard Bash auto "$MCALL"
 held "$G in auto mode" 0 =
+guard Bash acceptEdits "$MCALL"
+held "$G in the mode acceptEdits" 2 "this session is in acceptEdits, shown in the status bar as accept edits on."
+guard Bash auto "$ROOT/libexec/devloop-mark check"
+held "hooks/pre-tool-use-mark-guard.sh, libexec/devloop-mark check in auto mode" 0 =
 guard PowerShell default "$MCALL"
 held "$G through the PowerShell tool in the mode default" 2 "this session is in default, shown in the status bar as manual mode on."
 guard PowerShell auto "$MCALL"
@@ -345,6 +349,8 @@ for w in lf crlf; do
   held "libexec/devloop-mark build, the mark of this session standing already" 0 =
   ran env PATH="$T/gh-yes:$PATH" CLAUDE_PROJECT_DIR="$Q" CLAUDE_CODE_SESSION_ID=s2 "$ROOT/libexec/devloop-mark" build
   held "libexec/devloop-mark build, the mark of another session standing" 1 "=the mark of another session stands: a run with nobody there began in this directory and has not ended, or broke off${NL}the mark .claude/unattended.local is not written"
+  ran env PATH="$T/gh-yes:$PATH" CLAUDE_PROJECT_DIR="$Q" CLAUDE_CODE_SESSION_ID=s2 "$ROOT/libexec/devloop-mark" check
+  held "libexec/devloop-mark check, the mark of another session standing" 1 "=the mark of another session stands: a run with nobody there began in this directory and has not ended, or broke off"
   ran cat .claude/unattended.local
   held "libexec/devloop-mark build, the mark of another session standing: it stays" 0 =s1
   hook permission-request-unattended.sh perm s1
