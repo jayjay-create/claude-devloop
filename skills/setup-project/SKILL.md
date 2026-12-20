@@ -65,10 +65,12 @@ they ask questions that were answered once already, and re-asking them is how
 a working project gets talked into changing its mind — all but where one of
 the two sections after this one brought the run here.
 Where every file is missing, this is a first setup, whatever the tree holds, and
-the steps below run; a branch `devloop-setup` an earlier run left with something
-written on it is met at the cut, which says what happens with it. Where some
-file is present and some missing, this is a refresh all the same, and a file
-missing there is written from its template in step 6 the way a first setup
+the steps below run. Where a branch `devloop-setup` stands then with something
+written on it, an earlier run broke off: switch to it before step 1, and go on
+with what it carries. A question it answers is not put again, a file and a
+class decided there stay as they are, and only what is missing is written.
+Where some file is present and some missing, this is a refresh all the same, and
+a file missing there is written from its template in step 6 the way a first setup
 writes it; the two or three lines below name it.
 
 Where `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-record --language`, run after
@@ -202,16 +204,9 @@ answer is written in holds; and it holds from then on, the first question
 of the setup coming in it. An answer that names no language and is written
 in none the run can tell — "Webshop" — decides nothing: the same question
 is put again, in the same form, and nothing else is said. The run
-never guesses, and the question comes only where it would otherwise have to:
-whoever answers through the widget's buttons alone writes nothing their
-language could show in, and a first setup that runs in the wrong language is
-the first thing a new user meets. Where something shows the language, it is
-not asked: `start-work` asks the same question where nothing shows it and
-no record of the language stands, before its introduction or before it
-judges the idea, and an answer to it shows it; the refresh puts it where the
-record is missing on the main branch, as "Refreshing an existing setup"
-says. Step 6 writes the language this setup ran in into `environment.md`,
-so that every later session reads it.
+never guesses. Where something shows the language, an answer to the same
+question of `start-work` among it, it is not asked. Step 6 writes the language
+this setup ran in into `environment.md`, so that every later session reads it.
 
 At a first setup the first question carries one sentence, by how this setup
 began. Where it began with an idea in hand — from the entry point, where the
@@ -224,9 +219,8 @@ message before it where it is put as text; whichever question comes first
 carries it — the one on what is wrong below, the one of step 2, or one of
 step 4. Where this setup puts no question, it stands in the message with
 which its turn ends.
-Nothing else of what it does is said there: not that it takes a few minutes,
-and not that it asks along the way, which changes no answer. A refresh carries
-neither: it says what changed where it lands.
+Nothing else of what it does is said there, and a refresh carries neither
+sentence.
 
 **Do not introduce the workflow itself, and name no stages.** Whoever arrives
 here either typed the command or said what they wanted built, and in the
@@ -468,21 +462,21 @@ nowhere.
 
 This workflow keeps two files of local state under `.claude/`:
 `check-attempts.local`, written and read by the turn-end hook, which is the only
-hook that reads a file of its own; and `unattended.local`, the mark an unattended
-run writes for itself where it steps out of the flow and reads at every place it
-forks on the mode, and which the hook on permission prompts reads, holding the
-session it names against the prompt's. Neither belongs in the
-repository. Make sure `.gitignore` covers both — add the paths if it does not,
-create the file if there is none — and do it here, where it is known, rather
-than leaving a later step to notice. A refresh does the same, since a project
-set up before the second file existed has only the first.
+hook that reads a file of its own; and `unattended.local`, the mark an
+unattended run writes for itself where it steps out of the flow and reads at
+every place it forks on the mode, and which the hook on permission prompts
+reads, holding the session it names against the prompt's. Neither belongs in the
+repository. Make sure `.gitignore` covers both and `.DS_Store`, which a Mac puts
+into a folder it shows and which counts as code otherwise: add the lines that
+are missing, and create the file if there is none. A refresh does the same,
+since a project set up before the second file existed has only the first.
 
 
 If there is no task runner, create a `Makefile`. If there is one with
 different names, add thin targets that call the existing commands; leave the
 existing ones untouched. What this step creates is what stands without a
 decision about any class: the runner itself, `check`, `test-one`,
-`services-up`, `fmt-write` and the two `.gitignore` lines above. No target for
+`services-up`, `fmt-write` and the three `.gitignore` lines above. No target for
 a check class: those are the check setup's, made one per class it fills under
 the names in the table below, and a class it does not fill gets **no** target.
 
@@ -492,8 +486,9 @@ the names in the table below, and a class it does not fill gets **no** target.
 
 **`check` has one form, the same in every project, and nobody edits it
 afterwards.** It reads the table of `checks.md`, holds up on GitHub what is
-unchecked and lets through what has nothing to check. With a class `empty`
-and code in the project it is red and names the classes. With a class
+unchecked and lets through what has nothing to check. With a class `empty`,
+or with a status in no allowed form, and code in the project it is red and
+names the classes. With a class
 `empty` and no code it is green and says that there is nothing to check yet.
 Otherwise it runs the whole target of every class that is `filled` and
 `Blocking: yes`, and is red where one of them is. Code is every file git
@@ -508,7 +503,7 @@ them, with that runner's file in the place of `Makefile`:
 .PHONY: check
 
 check:
-	@plan=$$(tr -d '\r' < docs/agents/checks.md | awk -F'|' 'NF >= 8 { if (!seen++) next; for (i = 2; i <= 8; i++) gsub(/^[ \t`]+|[ \t`]+$$/, "", $$i); if ($$2 ~ /^[-:]+$$/) next; if ($$8 == "empty") print "empty", $$2; else if ($$7 == "yes" && $$8 == "filled" && $$4 != "-" && $$4 != "") print "run", $$4; else print "off", $$2 }'); \
+	@plan=$$(tr -d '\r' < docs/agents/checks.md | awk -F'|' 'NF >= 8 { if (!seen++) next; for (i = 2; i <= 8; i++) gsub(/^[ \t`]+|[ \t`]+$$/, "", $$i); if ($$2 ~ /^[-:]+$$/) next; if ($$8 !~ /^(filled$$|skipped \((state|user)\):)/) print "empty", $$2; else if ($$7 == "yes" && $$8 == "filled" && $$4 != "-" && $$4 != "") print "run", $$4; else print "off", $$2 }'); \
 	if [ -z "$$plan" ]; then echo "check: docs/agents/checks.md holds no row of the check table"; exit 1; fi; \
 	undecided=$$(printf '%s\n' "$$plan" | awk '$$1 == "empty" { printf "%s ", $$2 }'); \
 	if [ -n "$$undecided" ]; then \
@@ -872,25 +867,26 @@ calls it.
 taken back**, never one that stood before it; one that requires `check` alone
 while no `.github/workflows/checks.yml` stands on the main branch is this
 setup's own too, left by a session that broke off. Otherwise nobody could bring
-anything into `main`. What step 4 stored stays. The person is told, in the
-message that ends the turn:
+anything into `main`. A pull request that is armed is disarmed first, `gh pr
+merge <number> --disable-auto`, which merges nothing: without the required check
+GitHub would merge it as it stands. What step 4 stored stays. The person is
+told, in the message that ends the turn:
 
-- **It cannot start** — point 1 read `false`, or step 10 met `not started:`
-  for five minutes after the pull request was opened: in place of what step 10
-  says at that line and before the merge handover, which then goes without its
-  own sentence on why GitHub does not merge, that the check does not start on
-  GitHub and `main` is therefore not protected; that GitHub Actions is often
-  switched off for the repository, which stands there under Settings, Actions,
-  General; that for now everything runs with them; and that they simply say so
-  once the check can start, and the protection is set up then.
-- **It stays red** — the same checks after the third repair in step 10. First
-  disarm the pull request, `gh pr merge <number> --disable-auto`, which merges
-  nothing: without the required check GitHub would merge it red. Say that
+- **It cannot start** — point 1 read `false`, or step 10 says so: in place of
+  what step 10 says there and before the merge handover, which then goes
+  without its own sentence on why GitHub does not merge, that the check does
+  not start on GitHub and `main` is therefore not protected; that GitHub
+  Actions is often switched off for the repository, which stands there under
+  Settings, Actions, General; that for now everything runs with them; and that
+  they simply say so once the check can start, and the protection is set up
+  then.
+- **It stays red** — the same checks after the third repair in step 10: that
   the checks do not go green on GitHub, after three attempts either; which are
-  red, each with its cause; that `main` is therefore not protected yet and the
-  pull request stays open; and that they simply say so once the cause is gone,
-  and it goes on then. On that word the protection is set again by point 4 and
-  step 10 goes on with the pull request that stands.
+  red, each with its cause; where the protection was taken back, that `main` is
+  therefore not protected yet; that the pull request stays open; and that they
+  simply say so once the cause is gone, and it goes on then. On that word the
+  protection is set again by point 4 and step 10 goes on with the pull request
+  that stands.
 
 ## Step 10 — Land it
 

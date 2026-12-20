@@ -36,7 +36,9 @@
 #      where none binds and a query of a side did not answer; it does not
 #      hold where both answered and none binds, no gate at all among that.
 #      A body reading "Branch not protected" is the classic side's answer
-#      that there is none; any other refusal of that query is no answer.
+#      that there is none, and a body that says to make this repository public
+#      is the answer of either side that GitHub offers none here, a private
+#      repository on its free plan; any other refusal is no answer.
 #   auto-merge  .allow_auto_merge of gh api repos/{owner}/{repo} and the two
 #      gate queries above: it holds where auto-merge is on and either query
 #      finds a gate; it does not hold where auto-merge is off or both answered
@@ -177,6 +179,9 @@ GH
   expect "gate: two rulesets, one read once though it carries two rules, neither reading never: does not bind" 1 "gate does not hold, because ruleset 7 requires a check but reads current_user_can_bypass always, and ruleset 9 requires a check but reads current_user_can_bypass pull_requests_only" "$H5"
   fresh; ans protection d 1 '' 'gh: Branch not protected (HTTP 404)'; run
   expect "no gate at all: neither holds" 1 "gate does not hold, because no gate stands on main: its classic protection reads \"Branch not protected\" and no ruleset requires a check" "auto-merge does not hold, because no gate stands on main for it to wait on: its classic protection reads \"Branch not protected\" and no ruleset requires a check"
+  U='gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)'
+  fresh; ans protection d 1 '' "$U"; ans rules d 1 '' "$U"; run
+  expect "GitHub offers no protection for the repository: neither holds" 1 "gate does not hold, because no gate stands on main: GitHub offers no protection for this repository and no ruleset requires a check" "auto-merge does not hold, because no gate stands on main for it to wait on: GitHub offers no protection for this repository and no ruleset requires a check"
   fresh; ans protection d 0 true; run
   expect "a classic protection requiring no check is no gate" 1 "gate does not hold, because no gate stands on main: its classic protection requires no check and no ruleset requires a check" "auto-merge does not hold, because no gate stands on main for it to wait on: its classic protection requires no check and no ruleset requires a check"
   fresh; ans protection d 1 '' 'HTTP 403: Must have admin rights to Repository. (https://api.github.com/repos/o/r/branches/main/protection)'; ans rules d 1 '' 'HTTP 502: Bad Gateway (https://api.github.com/repos/o/r/rules/branches/main)'; run
@@ -284,6 +289,7 @@ if [ -z "$SETUP" ]; then
   else
     case $ERR in
       *"Branch not protected"*) CL=none; CL_SAID="its classic protection reads \"Branch not protected\"" ;;
+      *"make this repository public"*) CL=none; CL_SAID="GitHub offers no protection for this repository" ;;
       *) CL=silent; CL_FAIL=$FAIL ;;
     esac
   fi
@@ -295,7 +301,10 @@ if [ -z "$SETUP" ]; then
     IDS=$(printf '%s\n' "$OUT" | sed '/^$/d' | while read -r id _; do echo "$id"; done | awk '!seen[$0]++')
     if [ -n "$IDS" ]; then RS=yes; else RS=none; fi
   else
-    RS=silent; RS_FAIL=$FAIL
+    case $ERR in
+      *"make this repository public"*) RS=none ;;
+      *) RS=silent; RS_FAIL=$FAIL ;;
+    esac
   fi
 fi
 

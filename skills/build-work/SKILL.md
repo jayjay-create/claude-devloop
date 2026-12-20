@@ -175,9 +175,10 @@ same directory and reads the same file.
 ## Going on alone
 
 **This is read before step 1.** Where the mark names this session, the planning
-went alone already, and nothing is read. Otherwise the run starts here, on a
-ready task, an issue they said to change or a pull request of its own, and no
-question of theirs is left:
+went alone already, and nothing is read; nor where the planning of this session
+went on with them because something stayed in the way. Otherwise the run starts
+here, on a ready task, an issue they said to change or a pull request of its
+own, and no question of theirs is left:
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text go-alone`
 
@@ -210,6 +211,15 @@ is which are `filled`, which are `skipped` with a reason, and which are still
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text editing-tool`
 
 ## Step 1 — Check the base
+
+**First read whose the open changes in the tree are**, `git branch
+--show-current` and `git status --short`. On a branch cut for a task that has
+not landed, `task-N-…` — a session broke off, or the task was put down —, they
+are that task's unfinished work: commit them there as they stand. Where that
+task is built now, its branch is gone on with, rebased onto the main branch, and
+every condition is proven anew; otherwise it waits for its task. Anywhere else
+they are the person's: they stay in the tree as they are and go into no commit
+of a task.
 
 Fetch — three attempts, by the command under "When the main branch cannot
 be fetched or fast-forwarded" above — and compare the local main branch
@@ -383,7 +393,9 @@ the command the text below this paragraph gives.
 
 The subagent:
 
-1. Cuts a branch from the current main branch.
+1. Cuts a branch `task-N-…` from the current main branch, N the number of the
+   task, or goes on with the one that stands for it already, as its prompt says;
+   what its prompt names as the person's open changes goes into no commit.
 2. Works test-first at the seams the spec placed, and at no others: the
    failing test, then just enough code to pass it, one slice at a time. Not every
    test up front — that tests imagined behaviour.
@@ -946,8 +958,9 @@ the gate too: where the program printed no `gate:` line, as at a refusal with
 - `gh api repos/OWNER/REPO/branches/main/protection` sees classic branch
   protection. It does not see a gate set through a ruleset, and it needs admin on
   the repository, so a 404 on its own is ambiguous. Read the message in the body:
-  only "Branch not protected" means there is really no protection. Any other
-  message — a rights refusal above all — means this query did not answer.
+  only "Branch not protected", or that the repository has to be made public for
+  it, means there is really no protection. Any other message — a rights refusal
+  above all — means this query did not answer.
 - `gh api repos/OWNER/REPO/rules/branches/main` sees rulesets, at repository and
   organisation level, and needs no special rights. It does not see classic
   protection.
@@ -1107,8 +1120,9 @@ Once it has landed:
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text branch-deletion`
 
-Build the commit from `git status --short`, never from a reported list of paths —
-a guessed list drops new files silently. Add paths explicitly, never with `-A`.
+Build the commit from `git status --short`, less what step 1 found to be the
+person's, never from a reported list of paths — a guessed list drops new files
+silently. Add paths explicitly, never with `-A`.
 
 ## Step 7 — Back to step 2
 

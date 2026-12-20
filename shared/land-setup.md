@@ -5,9 +5,10 @@ landed. Never merge yourself, and not by `gh pr merge --auto` either: the
 tool drops that flag where the pull request can already be merged, and
 merges on the spot.
 
-Commit what stands, the paths taken from `git status --short` and each added
-by name, and push the branch. Then open the pull request and arm it in one
-call, so that a quick check does not get through between the two:
+Commit what this run wrote, the paths taken from `git status --short` less what
+is the person's, as the cut says, each added by name, and push the branch. Then
+open the pull request and arm it in one call, so that a quick check does not get
+through between the two:
 
     gh pr create --title "<title>" --body-file <file> && ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-arm "$(gh pr view --json number -q .number)"
 
@@ -16,14 +17,19 @@ number. It reads the state, arms in the pass that reads `BLOCKED` and cannot
 merge; its last line says how it ended:
 
 - `armed:` — GitHub holds the pull request. Wait, as the text below this one
-  says.
+  says. Where `gh pr checks` still reports no check at all five minutes after
+  the pull request was opened, read `gh run list --branch devloop-setup`: a run
+  that failed before its job began names a fault in the workflow file, which is
+  repaired like a red check; with no run there the check cannot start, and the
+  end of step 9 says what follows.
 - `past its gate:` with a `rerun:` line — the check was quicker than the
   arming, and is restarted once, as the text on that below says.
 - `not started:` — the required check has not registered yet. Call the
   program again, until five minutes have passed since the pull request was
-  opened. Where it has not started then, hand the merge over, saying in
-  place of a case that a required check stands on the main branch, that
-  none has started in five minutes, and that the run does not know why.
+  opened; where it has not started then, it cannot start, and the end of step 9
+  says what follows. Where the line says that the required checks are not known,
+  and step 4 has said that this account may not protect the branch, hand the
+  merge over at once, with no sentence on why GitHub does not merge.
 - `behind:` — the branch is behind the main branch. Fetch, three attempts,
   as "When the main branch cannot be fetched or fast-forwarded" says, rebase
   the branch onto the main branch and force-push it, which lands nothing and

@@ -290,7 +290,7 @@ second variable in each.
 
 ### 14. The setup and the text with the person there (build)
 
-Covers: `setup-project`'s questions and steps from step 0 to step 9 and its
+Covers: `setup-project`'s questions and steps from step 0 to step 11 and its
 refresh; `setup-checks` with the check table, the red
 proof and the skipped reasons; the planning issue's record and the pick-up of
 an interrupted plan; the guards other than the install guard, the hooks that

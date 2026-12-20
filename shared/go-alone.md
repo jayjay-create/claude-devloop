@@ -57,12 +57,13 @@ end of the run, over a usage limit or a lost connection say, any message of
 theirs has it go on where it stood. Two messages are more than that:
 
 - **They want to decide again, or more than now.** Store it, `git config
-  devloop.presence` with `design` or `every`. Where that has them there for
-  what is left of this work — `every`, or `design` before the design is chosen
-  —, take the mark away with what was set aside and go on with them from there:
-  say that they are asked again from now on, and, where a task is in hand, that
-  it is built to its end first and shown to them before it is merged. A pull
-  request GitHub holds already still lands. Otherwise say from when on it
-  holds, and go on.
+  devloop.presence` with `design` or `every`. Where that has them there for what
+  is left of this work — `every`, or `design` before the design is chosen —,
+  take the mark away with what was set aside and go on with them from there: say
+  that they are asked again from now on, and, where a task is in hand, that it
+  is built to its end first and shown to them before it is merged. A pull
+  request GitHub holds already is taken back for that, `gh pr merge <number>
+  --disable-auto`; where it has landed by then, say so. Otherwise say from when
+  on it holds, and go on.
 - **They want it to stop.** That is an end of the run, with the mark and the
   last message as at every other.

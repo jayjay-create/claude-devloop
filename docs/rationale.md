@@ -194,6 +194,10 @@ has the user type it, a point of a program when the program writes the text.
 
 ### Refreshing an existing setup
 
+- **A setup that broke off goes on with what its branch carries.** The branch
+  holds the decisions on the checks, the tools and the workflow file, and a
+  first setup run over it would ask again and write nine classes `empty` over
+  them.
 - **A refresh cuts its branch after its last question and before its first
   write.** The steps a refresh skips are where the cut is written. Case: the
   first refresh did not cut and ran into the main-branch guard, commit "The
@@ -369,8 +373,9 @@ has the user type it, a point of a program when the program writes the text.
   wenn etwas zu entscheiden ist. Außerdem gibst du jede Aufgabe frei, bevor
   sie gemergt wird.“; in a project that was on GitHub already and whose `main`
   has no protection that binds the account, under the first two answers in
-  addition: „Dafür wird `main` geschützt: Änderungen gehen dann für alle im
-  Projekt, auch für dich, nur noch über einen Pull Request.“
+  addition: „Dafür wird `main` geschützt: Änderungen gehen für alle nur noch
+  über Pull Requests, auch für dich.“ Beside the sentence of step 0 the fields
+  fill thirteen lines with it, the bound for three answers.
 - **Where GitHub offers no protection, or the account may not protect the
   branch and no gate binds, the question is not put, `every` is stored, and
   the person is told why.** A question whose first two answers cannot be kept
@@ -389,13 +394,17 @@ has the user type it, a point of a program when the program writes the text.
   prompt's.** A mark a broken-off session left standing touches no later
   session with a person in it. Entry "The behaviour with nobody there: a
   refusal, a command that does not finish inside its call…".
-- **`check` has one form: red with a class `empty` and code, green with a
-  class `empty` and no code, and otherwise every class that is `filled` and
-  blocking, read off the table.** Red over nothing it would hold the setup's
-  own pull request and every change that brings no code, and green over
-  undecided classes it would let unchecked code through; read off the table,
-  it needs no edit when a class is filled. Measured with GNU Make 3.81 and the
-  awk of macOS 20200816, under sh and under dash, with a table carrying CRLF.
+- **`check` has one form: red with a class `empty`, or a status in no allowed
+  form, and code, green with such a class and no code, and otherwise every class
+  that is `filled` and blocking, read off the table.** Red over nothing it would
+  hold the setup's own pull request and every change that brings no code, and
+  green over undecided classes it would let unchecked code through; read off the
+  table, it needs no edit when a class is filled. Measured with GNU Make 3.81
+  and the awk of macOS 20200816, under sh and under dash, with a table carrying
+  CRLF, and with gawk, mawk and the awk of busybox.
+- **`.DS_Store` goes into `.gitignore`.** A Mac writes it into a folder the
+  Finder shows, and `check` would take it for code and be red in an empty
+  project.
 ### Step 6 — The five files under `docs/agents/`
 
 - **The version marker is written at a first setup and at a refresh alike.** A
@@ -1074,6 +1083,10 @@ The rules of this file carry their own reasons.
   this turn (#74)", `6eaf790`.
 ### Step 1 — Check the base
 
+- **Open changes on the branch of a task a session broke off on are that task's;
+  anywhere else they are the person's and go into no commit.** A run that goes
+  alone breaks off with its window, and the next one would otherwise build the
+  task a second time or merge what the person had not finished.
 - **A local main branch with commits GitHub lacks, whether diverged or ahead
   alone, is never the base of a task.** A task cut from such a branch would land
   on a base GitHub does not have. Case: with nothing new on GitHub, a
@@ -1669,6 +1682,11 @@ The rules of this file carry their own reasons.
 
 ## `shared/cut-branch.md`
 
+- **The person's open changes stay in the tree and out of the branch's
+  commits.** Git carries them over the cut, and a commit built from everything
+  `git status --short` shows would take them along. In a folder the run made a
+  repository of nothing was committed before, and the files in it are the
+  project itself.
 - **The branch is cut as an action of its own, after the last question and
   before anything writes a file.** A run that reads past it hits the main-branch
   guard on every edit; a branch cut before the questions stays behind when the
@@ -1861,7 +1879,9 @@ The rules of this file carry their own reasons.
   the design it opens with „Wenn du gewählt hast, läuft alles automatisch bis
   zum Merge.“
 - **A message of theirs does not stop a run that goes alone, unless it says
-  so.** A question on how far it is would otherwise end it. Approved wordings
+  so.** A question on how far it is would otherwise end it. Where they want to
+  release again, a pull request GitHub holds is taken back, since their word
+  comes before it lands. Approved wordings
   where they change what they are there for: „Ab jetzt wirst du bei jeder
   Entscheidung gefragt.“; „Ab jetzt läuft nach der Idee alles automatisch.“; „Ab
   jetzt läuft alles automatisch, sobald du den Entwurf gewählt hast.“; with a
@@ -1994,6 +2014,12 @@ The rules of this file carry their own reasons.
 
 ## `shared/land-setup.md`
 
+- **The commit carries what the run wrote and nothing of the person's open
+  changes.** They would be merged without the person having released them; why
+  they stay where they are stands under `shared/cut-branch.md`.
+- **A check that never starts is told from one that runs by `gh pr checks`
+  reporting none for five minutes, whatever the arming said.** With the
+  protection set GitHub can take the arming for a check that never comes.
 - **A branch of the setup lands through a pull request that is opened and
   armed in one call, and the run waits for the merge inside its answer, by the
   bounds a build waits by with nobody there.** With the main branch protected
