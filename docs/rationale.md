@@ -1,32 +1,23 @@
-# Reasons, cases and approved wordings of the loaded texts, and the approved wordings of the hooks' and the programs' texts to a user
+# Reasons and approved wordings of the loaded texts, and the approved wordings of the hooks' texts to a user
 
 This file holds the reasons for the rules of the texts devloop loads into a
-session — every file under `skills/`, `shared/` and `output-styles/` — the cases
-those rules stand on, and the wordings the person approved for texts a user
-sees, word for word in the language they were approved in. It also holds the
-approved wordings of the texts a hook under `hooks/` has the run give a user,
-under the hook's file and without the reasons of its code, which stay in its
-comments, and the approved wordings of the texts a program under `libexec/` gives a
-user itself, under the program's file and without the reasons of its code as
-well. It is read by whoever works on devloop and loaded into no session. The
-files follow in the order of `.claude-plugin/plugin.json`, each skill's
-`SKILL.md` before its other files, then `shared/`, then `output-styles/`, then
-the hooks in the order of their file names, then the programs under `libexec/` in
-the order of theirs; inside a file the points follow its headings as the file
-writes them, and a file with no heading of its own, a hook or a program among
-them, has its points directly under its path. What a point carries,
+session — every file under `skills/`, `shared/` and `output-styles/` — and the
+wordings the person approved for texts a user sees, word for word in the
+language they were approved in. It also holds the approved wordings of the
+texts a hook under `hooks/` has the run give a user, under the hook's file and
+without the reasons of its code, which stay in its comments. It is read by
+whoever works on devloop and loaded into no session. The files follow in the
+order of `.claude-plugin/plugin.json`, each skill's `SKILL.md` before its other
+files, then `shared/`, then `output-styles/`, then the hooks in the order of
+their file names; inside a file the points follow its headings as the file
+writes them, and a file with no heading of its own, a hook among them, has its
+points directly under its path. What a point carries,
 `docs/skill-conventions.md` says under "Where something is written"; a point of
 a hook says in its bold sentence when the run says the text, hands it over or
-has the user type it, a point of a program when the program writes the text.
+has the user type it.
 
 ## `skills/start-work/SKILL.md`
 
-### Step 1 — Look
-
-- **Nothing is said before the refresh of an older setup.** The refresh says
-  what changed where it lands, so a sentence before it tells the person nothing
-  they decide or do. Entry "Where each text devloop owes the person stays, goes
-  into a pull request, an issue or a file, or drops…".
 ### Step 2 — Orient them, if the status line says this project is not set up and the idea did not come with the command
 
 - **Where nothing shows the language — nothing the user has written, no
@@ -52,46 +43,30 @@ has the user type it, a point of a program when the program writes the text.
   whatever language the word naming it stands in, since a rule to answer in the
   language the user writes in would read "German" as English; why no document
   counts stands at the point on the record of the language under
-  `skills/setup-project/SKILL.md`, `environment.md`. Case: where the user typed
-  only the command in a project not set up, the text had the run write the
-  introduction and ask what to build in a language nothing shows, entry "Six
-  contradictions settled, the README says what the mark guard reads.". Approved
-  wording of the question: "Nothing in this folder shows which language you
-  write in. Which one should I use? You can simply answer in it."
+  `skills/setup-project/SKILL.md`, `environment.md`. Approved wording of the
+  question: "Nothing in this folder shows which language you write in. Which
+  one should I use? You can simply answer in it."
 - **The introduction covers where it ends up, one promise, nothing to remember,
   and that asking gets an explanation; in the run's own words, and closing on
   the fixed line.** A model paraphrases a fixed paragraph and covers a list of
   points; the closing line is a signature, which it transcribes. Approved
-  wording, entry "The decisions of 12 October 2026: milestone 3 has not landed
-  with the two closing runs and no run with Go follows…": „Am Ende steht Code,
-  der gebaut, geprüft und gemerged ist. Den Rest führe ich. Merken musst du dir
-  nichts, keine Befehle und keine Schritte. Und wenn du irgendwann wissen
-  willst, was gerade passiert, frag einfach.“ / „devloop - from idea to built.“;
-  without an idea given, the second sentence reads „Du bringst nur eine Idee
-  mit, den Rest führe ich“, and at the end stands the question what is to be
-  built; with an idea there is no introduction.
+  wording: „Am Ende steht Code, der gebaut, geprüft und gemerged ist. Du bringst
+  nur eine Idee mit, den Rest führe ich. Merken musst du dir nichts, keine
+  Befehle und keine Schritte. Und wenn du irgendwann wissen willst, was gerade
+  passiert, frag einfach.“ / „devloop - from idea to built.“, and at the end
+  stands the question what is to be built.
 - **At `set up in part` without an idea, the question what they would like to
   build is asked without the introduction and ends the turn; the setup of step 4
   follows once the idea stands.** The question hangs on the idea not having come
   with the command, and not on the introduction, which stays only where nobody
   has been here; a run that reaches the setup and the planning with no idea in
-  hand has nothing to plan. Case: the text put the question what to build only
-  after the introduction, so that a setup in part with no idea reaches step 3
-  unasked, entry "Six contradictions settled, the README says what the mark
-  guard reads.".
-- **When the idea comes with the command there is no introduction, no sentence
-  on the idea as understood and no question; that the setup comes first stands
-  in the setup's first question.** A run that has the idea cannot follow a line
-  asking what to build. Case: the idea came with the command while step 2 said
-  to ask what to build after the introduction, and the run wrote no introduction
-  at all, entry "The first closing run of milestone 3, made on 11 October 2026
-  in `devloop-test-w` under a record saying no…".
+  hand has nothing to plan.
 - **Before the in-flight query the start goes by the text inserted there, and an
   open issue the query lists that carries the line `install-tool:` is named as
   an issue that holds a task up is.** The query is the first thing of the
   start that reads an open issue, so an issue whose tool stands now is closed
   before the step sees it; what closes it stands under
-  `shared/install-issues-read.md`. Pull request #304.
+  `shared/install-issues-read.md`.
 - **Every open issue carrying `raised-here` that is the person's to decide is
   asked about before everything else of the step but the offer to land a pull
   request, also where a spec is in flight: one question per issue, the newest
@@ -108,25 +83,11 @@ has the user type it, a point of a program when the program writes the text.
   gefragt.“; second answer, label „Ändern“, line „Das wird als Nächstes
   gebaut.“; third answer, label „Später entscheiden“, line „Es bleibt offen,
   und du kannst jetzt etwas anderes bauen.“
-- **Nothing of the in-flight report is said where the next turn ends only after
-  a build or where the run goes alone, and with a map or spec in flight the next
-  piece is started without a word there.** The room to name a different piece
-  would reach the person only once that piece is built. Entry "Where each text
-  devloop owes the person stays, goes into a pull request, an issue or a file,
-  or drops…".
 - **The in-flight report does not name a draft, a pull request somebody else
   opened, one that closes no issue, or how many there are past three or four; on
   a no to landing it does not say that the pull request stays open.** None of
   these is work of theirs waiting on a decision, and naming them spends the five
-  lines on things they neither decide nor do. Entry "Where each text devloop
-  owes the person stays, goes into a pull request, an issue or a file, or
-  drops…".
-- **The issue devloop files for a conflicted bring-back, labelled `needs-human`
-  alone, is not from outside and is not named in the in-flight report.** The
-  person meets it in the question on a change still set aside and in the last
-  message of the run that filed it; by its missing `raised-here` alone it would
-  pass for a suggestion from outside. Entry "The catch-up of 19 October 2026
-  after the consistency audit of 18 October 2026…".
+  lines on things they neither decide nor do.
 - **With nothing of devloop's own in flight, an open issue devloop did not write
   is offered through the widget, in the approved fields; on a yes the planning
   starts from it, on a no the open question what to build follows; an issue an
@@ -135,9 +96,7 @@ has the user type it, a point of a program when the program writes the text.
   up, and the offer leaves the decision with the person; whether devloop wrote
   the issue is all that counts, so Renovate's dashboard, which stays open, comes
   back at every start at which nothing runs, and whoever uses Renovate chose
-  that. Case: two lines of the skill disagreed on a stray open issue, entry
-  "Where the text devloop owes the person stands, decided by the person on 17
-  October 2026…". Approved fields, word for word: "Where: the start, nothing of
+  that. Approved fields, word for word: "Where: the start, nothing of
   devloop's own in flight, and an open issue devloop did not write: one without
   raised-here, and not the issue devloop files for a change set aside, labelled
   needs-human alone. Header: a name for the subject, at most twelve characters.
@@ -148,32 +107,27 @@ has the user type it, a point of a program when the program writes the text.
   the planning starts from this issue. No: label "Something else"; line: the
   issue stays open as it is, and they say what they would like to build. No
   recommendation."
-- **An open pull request of theirs waiting to land is offered, and the offer is
-  a question and a stop; "something in flight means no question" holds for a map
-  or a spec alone.** The merge is theirs to do and to decide. Case: the skill
-  said that something in flight means no question and offered to land an open
-  pull request, entry "Decided contradictions mended, the mark guard reads the
-  mode's record.".
+- **An open pull request of theirs that GitHub does not hold is offered, and the
+  offer is a question and a stop; "something in flight means no question" holds
+  for a map or a spec alone.** The merge is theirs to do and to decide.
 - **A ticket or task of a map or a spec in flight is named and started, with no
-  offer to pick it up.** The room to object dropped at the places where the text
-  would come only after the work. Case: the skill said not to ask at all with a
-  map or a spec in flight and in the same case to rank, recommend and offer,
-  entry "Decided contradictions mended, the mark guard reads the mode's
-  record.".
+  offer to pick it up.** The room to name a different one stands only where it
+  reaches them before the work.
 ### Step 4 — Set up, if it is not set up
 
-- **Nothing is said before `setup-checks` is called; why the check setup comes
-  now opens the message of that skill's step 2.** The reason belongs with the
-  question it explains. Entry "Where each text devloop owes the person stays,
-  goes into a pull request, an issue or a file, or drops…". The approved wording
-  is quoted under `skills/setup-checks/SKILL.md`, at the point on the proposal
-  put as text.
+- **Nothing is said before `setup-project` is called for checks still open; why
+  the check setup comes now opens the message of step 2 of `setup-checks`.** The
+  reason belongs with the question it explains. The approved wording is quoted
+  under `skills/setup-checks/SKILL.md`, at the point on the proposal put as
+  text.
 - **This step reads the state, not the way it was reached: any row `empty` while
   there is code calls the check setup, whatever other rows the table holds.**
   Every way to here gets the same answer, so neither a way nobody named nor a
-  table with filled rows beside the empty ones is left waiting. Entry "The
-  status of a check class takes four forms and a guard holds the table to
-  them…".
+  table with filled rows beside the empty ones is left waiting.
+- **Where no answer is stored on this machine to what the person is there for,
+  the question of `setup-project` is put before anything is built.** The answer
+  stands in git's configuration and not in the repository, so a new clone and a
+  project set up earlier carry none.
 ### Step 5 — Build it
 
 - **An open pull request GitHub holds already is taken up without a question.**
@@ -185,10 +139,6 @@ has the user type it, a point of a program when the program writes the text.
   needs no spec around it, and planning would stand a fresh candidate beside
   it as an equal choice; a part a planning cut out of its scope was never
   planned.
-- **Where no answer is stored on this machine to what the person is there for,
-  the question of `setup-project` is put before anything is built.** The answer
-  stands in git's configuration and not in the repository, so a new clone and a
-  project set up earlier carry none.
 
 ## `skills/setup-project/SKILL.md`
 
@@ -198,42 +148,28 @@ has the user type it, a point of a program when the program writes the text.
   holds the decisions on the checks, the tools and the workflow file, and a
   first setup run over it would ask again and write nine classes `empty` over
   them.
-- **A refresh cuts its branch after its last question and before its first
-  write.** The steps a refresh skips are where the cut is written. Case: the
-  first refresh did not cut and ran into the main-branch guard, commit "The
-  refresh runs on a branch too (#18)", `60a7cec`.
 - **A refresh writes the record of the language where none stands on the main
   branch, from the language it runs in, and puts the question on the language
   first where nothing shows it, in the form step 0 puts it; where the record
-  stands it asks nothing and writes nothing over it.** The language belongs to
-  the person who set the project up and does not change from session to session,
-  and a project set up before the record existed meets the refresh at its next
-  start, so the record comes in there, once; a question whose answer is stored
-  is put where the answer is needed, wherever the stored answer is missing; the
-  person's language changes with what they write, never with the record. Case: the setup of a project has recorded
-  no language, so that a later session without an instructions file takes it
-  from devloop's English documents, entry "The language asked first where
-  nothing shows it, a named one holds.".
+  stands it asks nothing and writes nothing over it.** A project set up before
+  the record existed meets the refresh at its next start, so the record comes in
+  there, once; a question whose answer is stored is put where the answer is
+  needed, wherever the stored answer is missing; the person's language changes
+  with what they write, never with the record.
 - **A record of the language whose value is no name of a language stands:
   nothing is asked, nothing is written over it, and the refresh says that the
   record cannot be read, with the program's cause, where nothing changed too.** A record that stands is
   never overwritten, and the program refuses such a value so that it does not
   reach the context of every session on the hook's line; the line then reads
   none, and `start-work` asks the language where nothing shows it, so the person
-  meets the question until the record is mended. Case: the record's reader took
-  any non-empty value as the language, so a record's value landed verbatim in
-  the context line of every session, entry "No document counts for the language,
-  the record's value a name of one.".
+  meets the question until the record is mended.
 - **A refresh takes a section `## Install permission`, `## Dependency
   permission` or `## Unattended mode` out of `environment.md` and names it
   under what changed; a section `## Installed outside the project` stays.** A
   run that met one would take it for holding; nothing reads the first two, and
   what the third recorded is stored with the person, by question 1 of step 4.
-  Pull request #304.
 - **A refresh reached from the entry point with nothing changed says nothing.**
-  There is nothing for the person to decide or do. Entry "Where each text
-  devloop owes the person stays, goes into a pull request, an issue or a file,
-  or drops…".
+  There is nothing for the person to decide or do.
 - **A refresh writes the `check` target anew in the form of step 5.** The form
   is the same in every project, and a target in an older form is red without
   code, which would hold every pull request once the main branch is protected.
@@ -242,36 +178,23 @@ has the user type it, a point of a program when the program writes the text.
 - **Nothing is said before the setup's first question; what is about to happen
   stands in it, in one sentence by how the setup began, and nothing else of what
   it does.** Text before a tool call can land in a collapsed note, and why the
-  questions come now is part of what the first question needs. Entry "Where each
-  text devloop owes the person stays, goes into a pull request, an issue or a
-  file, or drops…". Approved wordings: at a first setup that begins with an idea
-  in hand „Bevor ich mit deiner Idee anfange, richte ich das Projekt ein.“;
-  where the person typed the setup themselves „Ich richte dieses Projekt ein.“
-- **Nothing is said ahead of time about what to do at a confirmation prompt.**
-  Before any can come nothing can be decided, and by the time one comes what was
-  said is forgotten; the decision falls in Claude Code's own prompt, and in auto
-  mode no prompt comes at all. Entry "The decisions of 12 October 2026:
-  milestone 3 has not landed with the two closing runs and no run with Go
-  follows…".
+  questions come now is part of what the first question needs. Approved
+  wordings: at a first setup that begins with an idea in hand „Bevor ich mit
+  deiner Idee anfange, richte ich das Projekt ein.“; where the person typed the
+  setup themselves „Ich richte dieses Projekt ein.“
 - **The user's language is taken from what is in front of the run where they
   typed nothing but the command, and asked only where their instructions file
   does not show it, no document of the project counting, whoever wrote it:
-  first, as one question in English, asked as text and naming no languages,
-  before anything of the setup begins, saying that nothing in this folder shows
-  which language they write in, which one to use, and that they can simply
-  answer in it; a language the answer names holds, and where it names none, the
-  one it is written in; an answer that shows neither is asked again, in the same
-  form; step 6 writes the language the setup ran in into `environment.md`.** A
-  slash command is no language signal, at a first setup no record of the
-  language stands, and a first setup that runs in the wrong language is the
-  first thing a new user meets; step 4 asks about neither language nor tone, the
-  one question on the language being step 0's. Why the question has this form,
-  and its approved wording, stand at the point on the language asked first under
-  `skills/start-work/SKILL.md`, Step 2, and why no document counts at the point
-  on the record of the language under `environment.md`. Case: step 0 asked the
-  language first in English where step 4 said never to ask about the user's
-  language, entry "Six contradictions settled, the README says what the mark
-  guard reads.".
+  first, before anything of the setup begins, in the form the question has in
+  step 2 of `start-work`; step 6 writes the language the setup ran in into
+  `environment.md`.** A slash command is no language signal, at a first setup no
+  record of the language stands, and a first setup that runs in the wrong
+  language is the first thing a new user meets; step 4 asks about neither
+  language nor tone, the one question on the language being step 0's. Why the
+  question has this form, and its approved wording, stand at the point on the
+  language asked first under `skills/start-work/SKILL.md`, Step 2, and why no
+  document counts at the point on the record of the language under
+  `environment.md`.
 ### Step 1 — Explore, change nothing
 
 - **`gh` not signed in: the run says how they sign in, step by step, typed in a
@@ -304,14 +227,6 @@ has the user type it, a point of a program when the program writes the text.
   installiert. Installiere es, wie cli.github.com es für dein System
   beschreibt, und sag mir hier Bescheid, sobald das erledigt ist. Dann sage ich
   dir, wie du dich bei GitHub anmeldest.“
-- **After their word the run reads whether `gh` is there, with `command -v gh`
-  and `gh --version`; the command is the person's, and a command with `sudo`
-  always.** At that point no plan and no proposal carries a yes that would
-  cover an install. Pull request #304.
-- **The setup does not read the tracker's labels.** This workflow creates its
-  seven in every setup and reads only its own. Entry "The decisions of 12
-  October 2026: milestone 3 has not landed with the two closing runs and no run
-  with Go follows…".
 - **Once `gh` is signed in its version is read, and where it is older than 2.94
   the command that updates it is handed over by the rules for the one that
   installs it; a refresh reads it too.** The commands the setup writes for
@@ -320,9 +235,6 @@ has the user type it, a point of a program when the program writes the text.
   Approved wording of the first sentence: „Für die Arbeit mit GitHub braucht
   devloop das Programm `gh` ab Version 2.94, auf diesem Rechner ist Version
   <Version> installiert.“
-- **Nothing of what step 1 found is said.** It decides nothing and is no result.
-  Entry "Where each text devloop owes the person stays, goes into a pull
-  request, an issue or a file, or drops…".
 ### Step 2 — The repository on GitHub, before any other question
 
 - **Where no repository stands on GitHub, the question on it comes first and
@@ -339,24 +251,9 @@ has the user type it, a point of a program when the program writes the text.
   reading keeps the setup from finding no gate where the program that writes
   the mark finds one; a 403 also comes from a GitHub CLI locked out of an
   organization, so the body decides and not the status; and a protection
-  written down goes stale at its next change. Case: on a private repository of
-  an organization on the plan Free the query answered with HTTP 403 and
-  GitHub's message that the feature needs an upgrade or a public repository,
-  entry "The open findings on the install guard, eight, measured on this
-  machine…".
+  written down goes stale at its next change.
 ### Step 4 — Questions
 
-- **No question of the setup's step 4 carries a recommendation; what the run
-  read for question 2 stands before it as what was found.** None decides about
-  the product being built. Entry "Milestone 3, part 1, the install question,
-  built as the person decided on 20 October 2026…".
-- **What carries the decision stands in the widget's fields within the output
-  style's bound, and nothing stands in the message before the widget.** What
-  does not fit arrives cut, a paragraph above the options does not get read, and
-  text before the call can land in a collapsed note. Case: at the first asking
-  of the install question its points arrived cut to their field, entry "The
-  install question put through the harness's choice widget on its first
-  asking…".
 - **What the person is there for is asked once, at the setup, as a choice of
   three, and stored with `git config devloop.presence` as `idea`, `design` or
   `every`.** A decision of the person: the answer is theirs on this machine
@@ -391,18 +288,12 @@ has the user type it, a point of a program when the program writes the text.
   alles mit dir zusammen.“
 ### Step 5 — The task runner and its fixed targets
 
-- **The hook on permission prompts holds the session the mark names against the
-  prompt's.** A mark a broken-off session left standing touches no later
-  session with a person in it. Entry "The behaviour with nobody there: a
-  refusal, a command that does not finish inside its call…".
 - **`check` has one form: red with a class `empty`, or a status in no allowed
   form, and code, green with such a class and no code, and otherwise every class
   that is `filled` and blocking, read off the table.** Red over nothing it would
   hold the setup's own pull request and every change that brings no code, and
   green over undecided classes it would let unchecked code through; read off the
-  table, it needs no edit when a class is filled. Measured with GNU Make 3.81
-  and the awk of macOS 20200816, under sh and under dash, with a table carrying
-  CRLF, and with gawk, mawk and the awk of busybox.
+  table, it needs no edit when a class is filled.
 - **`.DS_Store` goes into `.gitignore`.** A Mac writes it into a folder the
   Finder shows, and `check` would take it for code and be red in an empty
   project.
@@ -413,43 +304,20 @@ has the user type it, a point of a program when the program writes the text.
   pull request, its checks and a merge for nothing.
 - **The version marker is written at a first setup and at a refresh alike.** A
   project set up without it reads `none` at its next start and is refreshed for
-  it. Case: no place ordered a first setup to write the marker: the paragraph on
-  it stood under "Refreshing an existing setup", and steps 5 to 9 named it
-  nowhere, entry "A program answers how far the setup of a project has got,
-  `bin/devloop-setup-state`…".
+  it.
 ### `issue-tracker.md`
 
 - **That seven labels were created, with `needs-human` named as the example, is
   said in one sentence in the message that ends the setup's turn, before the
   merge handover.** Something created that the person did not initiate is said,
-  at the end of the turn. Case: the sentence was said in neither of two runs,
-  entry "The two runs of 16 October 2026 in `devloop-test-x` and
-  `devloop-test-y` under the installed 0.141.0…". Approved wording: „Im Tracker
-  habe ich sieben Labels angelegt, mit denen der Stand der Arbeit markiert wird,
-  zum Beispiel `needs-human`, wenn du entscheiden musst.“
+  at the end of the turn. Approved wording: „Im Tracker habe ich sieben Labels
+  angelegt, mit denen der Stand der Arbeit markiert wird, zum Beispiel
+  `needs-human`, wenn du entscheiden musst.“
 - **A task is hung under its spec and its blockers are named by options of
   `gh issue create` and `gh issue edit` that take issue numbers.** A link made
   by a mutation needs the node ID of each issue queried first, and a run that
   wraps that query in a function of its own can meet a rule of the person that
   refuses the name.
-- **The issue of a conflicted bring-back carries no `raised-here` and is not
-  from outside.** It is labelled `needs-human` alone because the start asks
-  about it by a question of its own, on the change; the skill does not name
-  the text on the mark's deletion for it, which it does not insert.
-- **What the in-flight query's fields return and what each is read for, written
-  into the project's `docs/agents/issue-tracker.md`.** The query asks issues and
-  pull requests apart, and each field answers one thing the start reads: whether
-  a pull request is a draft, whether the account opened it, what it closes. The
-  issue half carries `author{login}`, the `by:` column, so that the start can
-  name who opened an issue devloop did not write where it offers it; it does not
-  tell devloop's issues from others, since devloop writes as the account this
-  runs as, and what tells them apart is what each is: a finding by
-  `raised-here`, a map by `untangle:map`, a spec by its children, the tickets
-  and tasks under them by their parent, an unfinished planning by
-  `being-planned`, the issue of a change set aside by `needs-human` alone. Case:
-  read over the REST endpoint, pull requests came back among the open issues,
-  entry "The stock-take could not see a pull request at all, and that was
-  measured on 31 August 2026.".
 ### `environment.md`
 
 - **The language the setup ran in with the person stands in `environment.md` as
@@ -478,26 +346,14 @@ has the user type it, a point of a program when the program writes the text.
   script reads the start of each line, and to 40 characters since that holds
   every multi-word English name of a language and bounds the line, and the cause
   does not quote the value, since the hook's line would carry it into the
-  context otherwise. Case: the language the setup ran in is recorded nowhere, so
-  that a later session without an instructions file takes it from devloop's
-  English documents, entry "The language asked first where nothing shows it, a
-  named one holds.".
-- **`environment.md` carries no section on what checks a merge, and who.** No
-  part of devloop read it, and a protection written down goes stale at its next
-  change; every place that needs it reads it off the platform. Case: the section
-  was written from question 2 of step 4 and read by no part of devloop, entry
-  "The merge handover: every text a run reads at it held to it, three places
-  made to follow it…".
+  context otherwise.
 ### Step 9 — Protect the main branch
 
 - **The setup protects the main branch itself, before its own pull request is
   opened, with a check that has never run.** A decision of the person: the
   setup is one pull request that GitHub merges. A protection requiring a check
   that has not reported yet does not hold a pull request that brings the
-  workflow file itself. Case: in a fresh private repository with `main`
-  protected by the never-run check `check`, `enforce_admins` on and auto-merge
-  on, GitHub merged the first pull request, which carried the workflow file,
-  after about 30 seconds.
+  workflow file itself.
 - **The protection is set in a new project always, and in one that was on
   GitHub already only where the person chose one of the first two answers;
   where a gate that binds stands, no second is set and no workflow file is
@@ -509,11 +365,6 @@ has the user type it, a point of a program when the program writes the text.
 - **A protection that stands and does not bind is not written over.** What it
   requires is somebody's decision, and the call that sets a protection
   replaces the whole of it.
-- **Auto-merge is switched on with `-F` and read back.** The answer of the PATCH
-  is not the state; `-F` sends a typed value where `-f` sends a string. Case: a
-  PATCH sent to switch auto-merge on in a private repository of an organization
-  on the plan Free answered `false` with exit 0, entry "The open findings on the
-  install guard, eight, measured on this machine…".
 - **The workflow file installs every tool a blocking check needs, one whose
   absence would only skip tests among them.** A check that skips is green over
   what it did not run.
@@ -559,7 +410,7 @@ has the user type it, a point of a program when the program writes the text.
   nobody there, or where the spec named the checks — gets the tool it needs as
   the rule on installs says.** No proposal is put there that a yes could
   cover; why the run installs all the same stands at the first point under
-  `shared/install-tool.md`. Pull request #304.
+  `shared/install-tool.md`.
 
 ### With nobody there
 
@@ -584,17 +435,15 @@ has the user type it, a point of a program when the program writes the text.
   request names it.** The skill is reached with nobody there on a task's branch
   alone, and a class whose red nobody has seen is not proven. The reason for
   the question stands at the point on the first question after a refusal under
-  `skills/build-work/SKILL.md`. Pull request #305.
+  `skills/build-work/SKILL.md`.
 ### Step 1 — Read the current state
 
 - **A row in none of the four status forms is decided again, its old text read
   as a hint, and a row whose text does not say whose decision it was is put to
-  the person.** One shape, `skipped: <reason>`, for both kinds of skip let a run
-  rewrite a reason and take away what the later reading looked for. Case: a run
-  rewrote the `dependencies` reason from a state with its expiry to a permanent
-  one naming an issue, entry "The two runs of milestone 3 on 3 and 4 October
-  2026 under 0.126.0, both with the person there…". Approved wording of the
-  question to the person: header "Prüfung"; question "Die Prüfung <Prüfung in
+  the person.** A skip by a state is read again before every task is released
+  and a skip by the person stands until they change it, so a row that does not
+  say which it is can be kept as neither. Approved wording of the question to
+  the person: header "Prüfung"; question "Die Prüfung <Prüfung in
   Worten> ist abgeschaltet. In der Tabelle steht als Grund: ‚<alter Text>'. Hast
   du das so entschieden?", as in "Die Prüfung, ob mehrere Teile richtig
   zusammenarbeiten, ist abgeschaltet. In der Tabelle steht als Grund: ‚not
@@ -609,20 +458,17 @@ has the user type it, a point of a program when the program writes the text.
   named to them; the message opens with why it comes now.** A text a decision
   needs that does not fit the widget is not cut to fit, why a question comes
   now stands where it is put, and a yes to a spec that names the checks and
-  their tools is a yes to them. Entry "Where each text devloop owes the person
-  stays, goes into a pull request, an issue or a file, or drops…". Approved
-  wordings: in a project set up already, „Das Projekt ist eingerichtet, aber
-  noch nicht alle Prüfungen sind entschieden. Das kommt zuerst.“; called by a
-  build, „Die Aufgabe hat den ersten Code gebracht, deshalb werden jetzt die
-  Prüfungen eingerichtet.“; the question, „Sollen diese Prüfungen so
-  eingerichtet werden? Wenn du eine nicht willst, nenn sie einfach.“ That the caller says nothing
-  before calling is the callers' rule, under `skills/start-work/SKILL.md`.
+  their tools is a yes to them. Approved wordings: in a project set up already,
+  „Das Projekt ist eingerichtet, aber noch nicht alle Prüfungen sind
+  entschieden. Das kommt zuerst.“; called by a build, „Die Aufgabe hat den
+  ersten Code gebracht, deshalb werden jetzt die Prüfungen eingerichtet.“; the
+  question, „Sollen diese Prüfungen so eingerichtet werden? Wenn du eine nicht
+  willst, nenn sie einfach.“
 - **No class is left `empty` for later: what the person does not want becomes
   `skipped (user)`, and such a row is read before a task's release and never
   after a merge.** `check` is red over an `empty` class in a project with
-  code; a reading after a merge ran with nobody there and reached a step that
-  presupposes a person. Entry "The status of a check class takes four forms
-  and a guard holds the table to them…".
+  code; a reading after a merge would run with nobody there and reach a step
+  that presupposes a person.
 - **The proposal names for each check its tool and where it lands: the project's
   packages, or, where it is missing on the machine, the command that installs it
   and what that install brings along of runtimes; where the rule on installs
@@ -632,7 +478,7 @@ has the user type it, a point of a program when the program writes the text.
   reaches beyond the repository is named before their yes, so that the yes
   covers it, and nothing is promised that the rule then hands back to them; why
   the run then installs without a question stands at the first point under
-  `shared/install-tool.md`. Pull request #304. Approved wordings: „Ich schlage
+  `shared/install-tool.md`. Approved wordings: „Ich schlage
   für dein Projekt diese Prüfungen vor:“ — „**Formatierung:** `prettier` sorgt
   dafür, dass der Code überall gleich aussieht. Ich nehme es in die Pakete
   deines Projekts auf.“ — „**Zugangsdaten:** `gitleaks` durchsucht den Code und
@@ -650,91 +496,7 @@ has the user type it, a point of a program when the program writes the text.
 - **How long a check takes to set up is said only where it can change their
   answer: where much code stands already in which it will presumably find
   much.** A word on the effort at every check says neither whose effort it is
-  nor what follows from it, the work being devloop's. Pull request #304.
-- **Everything a class adds stands in the pull request that switches it on,
-  beside its red proof: a tool in the project's packages, a tool on the machine,
-  a test case, a target.** Pull request #304.
-### Step 3 — Prefer tools that live inside the project
-
-- **The check commands are not named to the person as something to grant.** At
-  the moment they read it they could decide nothing, and later it was forgotten;
-  the decision falls in Claude Code's own prompt, and in auto mode no prompt
-  comes. Entry "The decisions of 12 October 2026: milestone 3 has not landed
-  with the two closing runs and no run with Go follows…".
-
-### Step 4 — Put each class in place: its tool, its target, its findings in stages
-
-- **What a class needs stands first: a tool inside the project goes into its
-  manifest, a tool outside it is installed as the rule on installs says, and the
-  class counts as `filled` only once the tool answers.** The reasons stand at
-  the points under `shared/install-tool.md`. Pull request #304.
-- **With nobody there, a target run that does not finish inside its ten minutes
-  ends the task, not the run.** A run that does not finish inside its call is
-  not answered, and nobody is there to decide on it, so the task gets an issue
-  and the run takes the next. Entry "The behaviour with nobody there: a refusal,
-  a command that does not finish inside its call…".
-### Step 5 — Every target renders a verdict and changes nothing
-
-- **The break of the secrets class stays out of the index, read afterwards with
-  `git status --short` and `git ls-files --stage`.** A value that looks like a
-  real key, once in the index, is one commit away from the history. Case: a `git
-  reset` failed without saying so and left the file in the index as
-  intent-to-add, entry "The two runs of milestone 3 on 3 and 4 October 2026
-  under 0.126.0, both with the person there…".
-### Step 6 — Record it
-
-- **"What these checks do not cover" is rewritten from the table just written,
-  not added to.** Lines from an earlier pass describe an earlier table. Case: a
-  repository that had no code still said so after four classes had been filled,
-  commit "Hold one voice, and say where this ends up (#86)", `206a501`.
-
-## `skills/untangle-idea/SKILL.md`
-
-### The Map
-
-- **Where the project is not set up, `setup-project` runs with nothing said
-  before it; why its questions come now stands in its first question.** Text
-  before a tool call can land in a collapsed note, and why the questions come is
-  part of what the first question needs. Entry "Where each text devloop owes the
-  person stays, goes into a pull request, an issue or a file, or drops…". The
-  approved first sentence stands at the point under "Step 0 — Get on with it,
-  and put what is about to happen into the first question" of
-  `skills/setup-project/SKILL.md`.
-### The interview
-
-- **Why a question comes up now reaches the person with the round — the tree,
-  the frontier and how many rounds — and is not said again in each question;
-  where it has not reached them, it is said with the question.** What has
-  reached the person by the time they answer is not said again. Case: a cut took
-  "why it comes up now" out of question 4 of `setup-project` as not carrying the
-  decision, while `shared/how-to-ask.md` and this skill's template still asked
-  it of every question, entry "A rule on the length and the form of a delivered
-  text…".
-### Chart the map
-
-- **Research subagents charting at the same time do not change branches; each
-  writes only its own file and commits only that path.** They share one working
-  directory and its git state, so a checkout by one lands under the other's
-  feet. Case: two research subagents fired at once collided, and a checkout by
-  one left the other's file committed on the wrong branch, commit "Parallel
-  research shares one working directory, and a detour is not the answer (#40)",
-  `034e09e`.
-- **A stray file on another research branch is left there and not mentioned, and
-  history is not rewritten to tidy it.** The ticket's context pointer names the
-  branch its findings stand on, so saying it changes nothing the person acts on,
-  and reshaping branches costs the ability to trust what they say. Entry "Where
-  each text devloop owes the person stays, goes into a pull request, an issue or
-  a file, or drops…".
-### When the map is done
-
-- **When the map is done the run carries straight on into planning and building
-  and offers no room to say stop.** That room would reach the person only once
-  the planning has begun. Entry "Where the text devloop owes the person stands,
-  decided by the person on 17 October 2026…".
-
-## `skills/research/SKILL.md`
-
-The rules of this file carry their own reasons.
+  nor what follows from it, the work being devloop's.
 
 ## `skills/build-prototype/SKILL.md`
 
@@ -744,60 +506,23 @@ The rules of this file carry their own reasons.
   and goes back to the caller's order with the call and the message.** Nobody
   is there to answer it; sent back to the order that records a question, it is
   neither a run blocked in doubt nor a clean-looking run over an act nobody
-  agreed to. Case: a safety check built into Claude Code denied a planning
-  subagent's `rm -rf * .git*`, and the refusal reached neither the record nor
-  the person, entry "The two runs of 16 October 2026 in `devloop-test-x` and
-  `devloop-test-y`…".
-### Hand it over so it gets looked at
-
-- **The prototype is handed over as one action, as every command is handed
-  over: a single HTML file opened by one line, a process started by one command
-  with the address to visit.** A prototype nobody opens settles nothing.
-
-## `skills/build-prototype/LOGIC.md`
-
-### 4. Hand it over
-
-- **A logic demo is handed over as the skill says under "Hand it over so it gets
-  looked at": one action, the command that opens the file.** The skill gives one
-  action, and this file says no other.
-
-## `skills/build-prototype/UI.md`
-
-The rules of this file carry their own reasons.
+  agreed to.
 
 ## `skills/plan-work/SKILL.md`
 
-### Plan a piece of work
-
-- **Where the project is not set up, `setup-project` runs with nothing said
-  before it; why its questions come now stands in its first question.** Text
-  before a tool call can land in a collapsed note. Entry "Where each text
-  devloop owes the person stays, goes into a pull request, an issue or a file,
-  or drops…". The approved first sentence stands at the point under "Step 0 —
-  Get on with it, and put what is about to happen into the first question" of
-  `skills/setup-project/SKILL.md`.
 ### Before anything: what is already built
 
-- **The whole in-flight query, both halves, runs before planning.** An open pull
-  request is work already built and not landed, and a plan written on top of it
-  duplicates it. Case: twice in a row in a test project a session asked only for
-  open issues, reported nothing open and opened a second planning issue for work
-  whose finished pull request sat open against that very issue, entry "The
-  stock-take could not see a pull request at all, and that was measured on 31
-  August 2026.".
 - **Nothing is said where nothing changes for the person — the empty in-flight
   answer, someone else's pull request.** A text stays in the conversation only
   where the person has to decide or do something, something failed or is blocked
   and that changes what they get, the run decided for them and leaves room to
   object, something was created, changed or deleted they did not initiate, or it
   is the result; otherwise it goes into the pull request, the issue or the file
-  at that place, or drops. Entry "Where each text devloop owes the person stays,
-  goes into a pull request, an issue or a file, or drops…".
+  at that place, or drops.
 ### Picking up an interrupted plan
 
-- **Which stage a pick-up continues at is not said.** Its reason and its entry
-  stand under "Before anything: what is already built" above.
+- **Which stage a pick-up continues at is not said.** Its reason stands under
+  "Before anything: what is already built" above.
 ### With nobody there
 
 - **A refusal before the build goes through the order for a question nobody can
@@ -808,35 +533,15 @@ The rules of this file carry their own reasons.
   blocked in doubt, and so that the spec carries no decision nobody took: the
   first step of the order records the less committing option in the spec as a
   decision taken without an answer, for a call that settled nothing as well.
-  Case: a
-  safety check built into Claude Code denied a checking subagent of Stage 3 `rm
-  -rf * .git*`; the subagent said so in its report, and the main run neither
-  recorded nor said it, entry "The two runs of 16 October 2026 in
-  `devloop-test-x` and `devloop-test-y`…".
 - **The mark is deleted by one shared text at every place the unattended part
   ends.** Worded by each skill in its own way, no one search finds every ending.
-  Case: an audit found no shared text on the deletion and a list in `build-work`
-  that missed the stops of `plan-work`, entry "The consistency audit of 4
-  October 2026, read against the entry beside it…".
 ### Stage 1 — Sharpen the idea
 
-- **The settled answers go to the planning issue after every round.** A session
-  that ends inside Stage 1 then leaves the issue with what was settled and not
-  empty. Case: a pick-up in `devloop-test-s` found the issue empty and began
-  Stage 1 again, entry "The two runs milestone 3 ends with, both on 30 September
-  2026…".
-- **Stage 1 ends on the empty frontier, and the idea stands only on the user's
-  confirmation.** The empty frontier is a state of the tree anybody holding it
-  can check, not the run's own reading; the cap of three questions changes the
-  number of rounds and not the end. Entry "The decisions of 12 October 2026:
-  milestone 3 has not landed with the two closing runs…".
 - **What the work needs of tools outside the project is read on this machine,
   never assumed, before anything is said of it, and a tool that shows only in a
   draft or in the spec is said where they next read.** A planning that takes a
   tool for present carries the claim into the build, and a line in a comment
-  alone reaches nobody. Case: a run read a script calling `yq`, named no tool in
-  its round and read the machine only after it, entry "Run under a no read off
-  its log, the ! after the no taken up at once.".
+  alone reaches nobody.
 - **What is missing stands in the assumptions of the round, with the command
   that installs it at the build, what that install brings along of runtimes and
   that their yes to the plan allows the install, at the latest before the
@@ -853,37 +558,27 @@ The rules of this file carry their own reasons.
   install pmd`. Dabei kommt Java mit.“; where the command needs their password,
   as at the checks: „Für die Arbeit fehlt auf deinem Rechner `yq`, und die
   Installation braucht dein Passwort. Deshalb gebe ich dir dafür den Befehl:
-  `sudo apt install yq`.“, pull request #304.
+  `sudo apt install yq`.“
 - **A programming language that stands on the machine in a version the project
   does not carry is a question to them with two answers: they update it
   themselves, or the plan goes by the version that is there.** A runtime that
   stands on the machine is never updated or replaced by a run, the rule under
   `shared/install-tool.md`. Approved wording: „Das Projekt braucht Go 1.27, auf
   deinem Rechner ist 1.24. Ich ändere daran nichts. Willst du Go selbst
-  aktualisieren, oder soll ich für 1.24 planen?“, pull request #304.
-- **The hard core stands in the question field of the confirmation, or before it
-  as text where the two do not fit the widget.** What a decision needs stands in
-  the question. Case: the hard core stood in no message, and the confirmation
-  was asked over a list the person could not see, entry "The two runs of 16
-  October 2026 in `devloop-test-x` and `devloop-test-y`…".
+  aktualisieren, oder soll ich für 1.24 planen?“
 - **Whether the idea is understood is asked alone in its call, the hard core
   shown, no recommendation, and only the yes lets the idea stand.** On the no
-  the frontier is not empty, and what is missing opens the next round. Entry
-  "Part B of the decisions of 12 October 2026 at planning and building…".
-  Approved wording: the question „Habe ich deine Idee so richtig verstanden?“,
-  and where checks or programs stand under it, „Habe ich deine Idee so richtig
-  verstanden, und passen die Prüfungen und Programme so?“; „Ja, so stimmt es“
-  with the line „Dann plane ich auf dieser Grundlage weiter.“, or under `design`
-  with drafts „Als Nächstes bekommst du die Entwürfe zur Auswahl.“, or where the run goes
+  the frontier is not empty, and what is missing opens the next round. Approved
+  wording: the question „Habe ich deine Idee so richtig verstanden?“, and where
+  checks or programs stand under it, „Habe ich deine Idee so richtig verstanden,
+  und passen die Prüfungen und Programme so?“; „Ja, so stimmt es“ with the line
+  „Die Planung geht auf dieser Grundlage weiter.“, or under `design` with drafts
+  „Als Nächstes bekommst du die Entwürfe zur Auswahl.“, or where the run goes
   alone the line under `shared/go-alone.md`; „Nein, da fehlt noch etwas“ with
-  the line „Dann frage ich weiter, bis es stimmt.“
+  the line „Es kommen weitere Fragen, bis es stimmt.“
 - **The checks and the programs stand under the hard core, and the yes to the
   idea is the yes to them.** The first task that brings code decides every
   class, and a run with nobody there can put no question then.
-- **A question somebody has to see something to answer is settled before the
-  idea stands.** Alone, the run would meet it with nobody there.
-- **The mark written is not said.** Its reason and its entry stand under "Before
-  anything: what is already built" above.
 - **Drafts are made only where the change settles something expensive to change
   later, by three lines anybody can hold against the idea.** A decision of the
   person, since drafts that differ only in what is cheap to change later cost
@@ -891,8 +586,8 @@ The rules of this file carry their own reasons.
 ### Stage 2 — Read the code
 
 - **A skipped Stage 2 and Stage 2's report are not said; each stands in the
-  comment the stage posts on the planning issue.** Their reason and their entry
-  stand under "Before anything: what is already built" above.
+  comment the stage posts on the planning issue.** Their reason stands under
+  "Before anything: what is already built" above.
 ### Stage 3 — The design
 
 - **Every agent of Stage 3 is handed where the mark stands, what a refusal is
@@ -902,44 +597,19 @@ The rules of this file carry their own reasons.
   could try a refused command again, and a refusal it does not name never
   reaches the main run. Which check refused is named only where the message
   names it, the point on what a refusal is under
-  `shared/command-does-not-answer.md`. Entry "Where step 8 of `setup-checks`
-  puts the tool of a
-  class off for an install not run…".
-- **The design question stands last in the message that ends the turn, as text,
-  with what it needs before it and nothing beside or after it.** It is the
-  largest decision in the plan, and anything beside it gets waved through with
-  it. Entry "Where the text devloop owes the person stands, decided by the
-  person on 17 October 2026…".
+  `shared/command-does-not-answer.md`.
 - **Alone, where no draft passes, the drafts are made once more with the failed
   items named, and what hangs on the items that fail again leaves the scope.** A
-  stop there would end most runs before anything is built. Case: one planning
-  run alone stopped so, entry "The first planning run alone, measured on 14
-  September 2026 in `devloop-test-o`".
-- **The Stage 3 comment carries the drafts not chosen, with every verdict.** A
-  comment holding only the winner leaves the verdicts pointing at nothing. Case:
-  the Stage 3 comments of two specs held the chosen design alone, one under a
-  spec body saying the rejected alternatives were recorded there, entry
-  "Planning is fenced out of the unattended mode by one sentence…".
+  stop there would end most runs before anything is built.
 - **The list of Stage 3 while the drafting runs, a rerun that returned, the
-  seams and the draft taken alone are not said.** Their reason and their entry
-  stand under "Before anything: what is already built" above.
-### Stage 4 — Write the spec
-
-- **The spec names every tool outside the project under Implementation
-  decisions with the command that installs it, a programming language as one
-  and a tool missing on this machine as missing.** The build reads there what
-  the plan named. Pull request #304.
+  seams and the draft taken alone are not said.** Their reason stands under
+  "Before anything: what is already built" above.
 
 ### Close
 
 - **The call of the cut is not said before it; what the cut created reaches them
-  where it is said.** Its reason and its entry stand under "Before anything:
-  what is already built" above.
-- **The spec is reported by its title, its number riding inside the name.** A
-  bare number is illegible and a name reads at a glance. Case: the line of this
-  skill on the spec's issue number disagreed with `shared/refer-by-name.md`,
-  entry "Where the text devloop owes the person stands, decided by the person on
-  17 October 2026…".
+  where it is said.** Its reason stands under "Before anything: what is already
+  built" above.
 
 ## `skills/cut-into-tasks/SKILL.md`
 
@@ -949,25 +619,7 @@ The rules of this file carry their own reasons.
   thing only: a refusal goes as that skill says of one before the build, is
   tried no second time and is reached
   no other way.** A refused command retried or routed around gets past the check
-  that refused it. Entry "The behaviour with nobody there: a refusal, a command
-  that does not finish inside its call…".
-### Before you create anything
-
-- **The split is said as what was created, not before, and no room to stop it is
-  offered; the number of tasks and which one is ready first stand in that same
-  message, not at the moment of creating.** Text owed at a moment inside the
-  turn waits for the message that ends the turn, and that message comes only
-  once the issues exist and, with the person there, once the first task is
-  built, when re-cutting costs real effort. Case: "After creating" read as a
-  moment of its own, the skill saying there to state the number of tasks and
-  which one is ready first, entry "Decided contradictions mended, the mark guard
-  reads the mode's record.".
-### After creating
-
-- **After the cut the build starts with nothing said about it, with the person
-  there or alone.** With them, they see the result at the gate before anything
-  is merged. Entry "Where each text devloop owes the person stays, goes into a
-  pull request, an issue or a file, or drops…".
+  that refused it.
 
 ## `skills/build-work/SKILL.md`
 
@@ -1627,7 +1279,7 @@ The rules of this file carry their own reasons.
   documents from the person's, and the record holds the language of the person
   who set the project up, which does not change from session to session. Entry
   "No document counts for the language, the record's value a name of one.". The
-  reasons and the cases of the question stand at the points under
+  reasons of the question stand at the points under
   `skills/setup-project/SKILL.md`, step 0, its refresh and `environment.md`, and
   `skills/start-work/SKILL.md`, step 2.
 - **A technical term the person's language uses as it stands is not
@@ -1898,6 +1550,8 @@ The rules of this file carry their own reasons.
   noch in einem anderen Fenster offen?“; „Nein“ with „Dann geht es hier an
   derselben Stelle weiter.“; „Ja“ with „Dann läuft er dort weiter, und hier wird
   nichts geändert.“
+- **The mark written is not said.** Its reason stands at the point on nothing
+  said where nothing changes for the person under `skills/plan-work/SKILL.md`.
 - **The line under the last answer says that everything runs by itself now and
   what keeps the machine awake.** Claude Code keeps a Mac awake itself while it
   works, not with the lid closed, and no other system. Approved wordings: „Ab
