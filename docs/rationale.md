@@ -409,9 +409,8 @@ has the user type it, a point of a program when the program writes the text.
 ### Step 6 — The five files under `docs/agents/`
 
 - **A refresh is due where what the setup writes has changed, not at every new
-  version.** The marker carries a checksum of the two steps that write the
-  files. Case: the run of 20 December 2026 in `devloop-test-ag` opened, checked
-  and merged a pull request whose only change was the version in five files.
+  version.** A refresh that changes nothing but the version costs the person a
+  pull request, its checks and a merge for nothing.
 - **The version marker is written at a first setup and at a refresh alike.** A
   project set up without it reads `none` at its next start and is refreshed for
   it. Case: no place ordered a first setup to write the marker: the paragraph on
@@ -885,23 +884,16 @@ The rules of this file carry their own reasons.
   idea stands.** Alone, the run would meet it with nobody there.
 - **The mark written is not said.** Its reason and its entry stand under "Before
   anything: what is already built" above.
+- **Drafts are made only where the change settles something expensive to change
+  later, by three lines anybody can hold against the idea.** A decision of the
+  person, since drafts that differ only in what is cheap to change later cost
+  much and ask what only a programmer can answer.
 ### Stage 2 — Read the code
 
 - **A skipped Stage 2 and Stage 2's report are not said; each stands in the
   comment the stage posts on the planning issue.** Their reason and their entry
   stand under "Before anything: what is already built" above.
 ### Stage 3 — The design
-
-- **Drafts are made only where the change settles something expensive to change
-  later, by three lines anybody can hold against the idea.** A decision of the
-  person. Case: the run of 20 December 2026 in `devloop-test-ag` made three
-  drafts for one more option of a command; they differed in how a switch is
-  passed, took a sixth of its cost and put a question only a programmer can
-  answer. The spec and the cut took two percent there and stay for every work.
-  Matt Pocock, whose pattern it is, drafts only where somebody wants to compare
-  interfaces; Anthropic's `feature-dev` is not meant for well-defined, simple
-  tasks; the order in which a design without drafts is sought is that of the
-  skill `ponytail`.
 
 - **Every agent of Stage 3 is handed where the mark stands, what a refusal is
   and what follows one, and a refusal a checking agent names is said beside the
@@ -1242,7 +1234,7 @@ The rules of this file carry their own reasons.
   two runs opened their pull requests on fixes no lens had read, entry "The
   second closing run of milestone 3, made on 11 October 2026 in `devloop-test-w`
   under a record saying yes…".
-- **A second round that surfaces nothing new is not mentioned.** A text stays in
+- **A later round that surfaces no harm is not mentioned.** A text stays in
   the conversation only where the person has to decide or do something, or where
   something changes what they get. Entry "Where each text devloop owes the
   person stays, goes into a pull request, an issue or a file, or drops…".
@@ -1251,10 +1243,9 @@ The rules of this file carry their own reasons.
 - **What the change does comes first, shown by a run of it on the branch, with
   the command to try it and the command that shows the diff; the code itself
   does not stand there, and what was repaired stands in the pull request.** A
-  decision of the person. Case: the run of 20 December 2026 in
-  `devloop-test-ag` asked whether to merge over three blocks of code and four
-  lists of findings, and the person tried the change out by a command the run
-  had not given. Approved frame: the change shown as it came back;
+  decision of the person, who decides on the merge by what the change does and
+  not by its code. Approved frame of the question on the merge: the change
+  shown as it came back;
   „**Selbst ausprobieren**, mit dem Pfad zu deiner Kalenderdatei:“ with the
   command, the file named after what the project reads; „**Geprüft:**“;
   „**So gelassen:**“; „Den Code zeigt `git diff main...<Branch>`.“
@@ -1499,12 +1490,12 @@ The rules of this file carry their own reasons.
   is said. Case: five applicable lenses over two tasks were carried by two
   reviewers, entry "Three findings against the review step, measured on 9
   September 2026 across two unattended runs.".
-- **Each reviewer is handed, beside its lens and the diff: the command that
+- **Each reviewer is handed, beside its lens and the diff, or from the second
+  round on beside the new commits and the harm found before: the command that
   prints the rule on findings, the spec and the task, the titles of the other
-  open tasks, the findings on file, from the second round on the new commits
-  and the harm found before, and what a refusal is and what holds for it. A
-  lens not read to the end over a refusal is not rerun, and what follows is
-  decided where the skill was called from.** A reviewer reads this skill
+  open tasks, the findings on file, and what a refusal is and what holds for
+  it. A lens not read to the end over a refusal is not rerun, and what follows
+  is decided where the skill was called from.** A reviewer reads this skill
   nowhere and cannot ask, and one that was not given the spec calls a decision
   of it a mistake.
 ### The report, said to nobody
@@ -1864,24 +1855,17 @@ The rules of this file carry their own reasons.
   stands in this text because a line of a skill that names the program and is
   no insert line is red in the check `insert-lines`.
 - **From the second round on one reviewer reads the new commits, and no lens.**
-  A decision of the person. Case: the run of 20 December 2026 in
-  `devloop-test-ag` made sixteen rounds over four tasks; the twelve after a
-  first one took half its cost, and of their 28 findings one concerned a valid
-  input, which a repair had broken. What one reviewer misses sits at the
-  limits a repair sets: three breaks of that run stood there and were found by
-  one reviewer of five each, so it is told to try them. Trying them, a case
-  for every harm and repairing the cause come from the skills `ponytail` and
-  `ponytail-review` of `github.com/DietrichGebert/ponytail` at `c018488`, the
-  quoted requirement from `code-review` of `github.com/mattpocock/skills` at
-  `6634aff`.
+  A decision of the person, since what a repair can break lies in the new
+  commits and at the limits it sets, and every lens again there costs much and
+  finds little.
 - **A breach of a rule of the project, or of a sentence the run wrote into the
-  spec itself, is harm only where a user gets into it in ordinary use; a
-  requirement of the person always is.** Case: in that run a rule and a
-  sentence it had written while repairing turned broken files nobody could
-  name a source for into further rounds.
-- **The cause is repaired, once every reviewer has reported.** Case: in that
-  run four faults came back round after round in the next variant of the case
-  the reviewer had named, and repairs were committed while others still read.
+  spec itself, that is about what the program does is harm only where a user
+  gets into it in ordinary use; a requirement of the person, or a condition the
+  task had when its build began, always is.** Otherwise rules and sentences the
+  run wrote itself turn inputs nobody uses into further rounds.
+- **The cause is repaired, once every reviewer has reported.** A repair of the
+  one case a reviewer named brings the next variant of the same fault back in
+  the next round.
 
 ## `shared/issue-for-the-person.md`
 
@@ -2430,11 +2414,6 @@ The rules of this file carry their own reasons.
   five parts before the mode question went into a progress update and into no
   text block in every run, entry "Where the text devloop owes the person stands,
   decided by the person on 17 October 2026…".
-- **What they have just asked for is confirmed first in the field of the next
-  question.** The message that ends the turn may come many questions later.
-  Case: the run of 20 December 2026 in `devloop-test-ag` wrote between two
-  tool calls that they were asked at every decision from now on, and the screen
-  moved on before the person read it.
 
 ## `hooks/pre-tool-use-identity-guard.sh`
 

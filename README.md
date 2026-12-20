@@ -5,9 +5,7 @@ application or tool that runs on this machine: started by the run, its answer
 read, its look recorded, and handed to you with one action. Today it gets as
 far as merged, reviewed code.
 
-It covers the main path. The side paths — triaging incoming
-reports and finding refactor candidates — are not built yet. Read "What is
-missing" before you rely on it.
+It covers the main path. Read "What is missing" before you rely on it.
 
 ## What it is for
 
@@ -34,9 +32,10 @@ Three properties hold everywhere:
     /plugin install devloop@jayjay-create
 
 You need a GitHub account, the GitHub CLI `gh` from version 2.94 on signed in to
-it, and git 2.31 or later with your name and email address set. If any of it is missing when
-you start, devloop says so and gives you the steps. To set it up beforehand,
-in your terminal:
+it, and git 2.31 or later with your name and email address set. If `gh` is
+missing, too old or not signed in when you start, devloop says so and gives you
+the steps. It does not check git or the name and address set in it. To set it
+up beforehand, in your terminal:
 
 1. Install `gh` as [cli.github.com](https://cli.github.com) describes for your system.
 2. Sign it in: `gh auth login --web --git-protocol https`, then follow the instructions in the terminal and in the browser.
@@ -88,11 +87,8 @@ last message names both.
 
     /devloop:start-work
 
-That is the only command you ever type.
-
 It sets the project up if that has not happened yet, asks what you want built,
-and takes it from there all the way to merged code. Starting what was built and
-handing it over running is the next stretch of the road: planned, not built.
+and takes it from there all the way to merged code.
 
 You answer questions about the work, and you never have to know which step comes
 next.
@@ -159,8 +155,9 @@ under a different constraint — smallest interface, most flexible, optimised fo
 common caller, cleanest separation. Each is then checked by an agent of its own
 against the stories and exclusions you settled — which story it does not carry,
 which exclusion it builds anyway — as facts, not as a ranking. You get one
-recommendation with those verdicts beside it, not a menu, and you choose; without
-you, a draft is taken that passed every item. Any other change is built onto
+recommendation with those verdicts beside it, not a menu, and you choose, unless
+the drafts differ in nothing that is expensive to change later; without you, a
+draft is taken that passed every item. Any other change is built onto
 what the project already has, and nobody is asked. This also fixes the
 seams: where the work will be checked, each placed at a boundary that exists in
 the code.
@@ -198,8 +195,7 @@ at most thirty minutes or longer where the suite itself takes longer. A check
 that comes back red is reworked, reviewed again and waited on again; three rounds
 against the same failing checks end the run with a report. A wait that simply
 runs out ends nothing: the pull request stays armed and lands by itself. What comes after the merge today is a note on what to
-pull locally; starting the thing, proving it answers and handing it over running
-is planned, not built.
+pull locally.
 
 ## The check suite
 

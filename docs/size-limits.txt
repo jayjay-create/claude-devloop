@@ -11,10 +11,9 @@
 # rounded up; that of docs/roadmap.md is the very size it has, so that nothing
 # comes into it without the person.
 #
-# The person alone raises a limit. No program in this repository holds who
-# raises one: a branch that grows a part and raises its line with it is green,
-# and the person is asked at the merge. A limit that stands more than ten
-# percent above its part is red, and comes down to 105 percent of the part.
+# No program in this repository holds who raises a limit: a branch that grows
+# a part and raises its line with it is green. A limit that stands more than
+# ten percent above its part is red, and comes down to 105 percent of the part.
 
 hooks+libexec 191598
 scripts 54422
