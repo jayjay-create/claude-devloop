@@ -1221,7 +1221,8 @@ The rules of this file carry their own reasons.
   frage nicht noch einmal."
 - **What is changed after the review agents reported gets a round over exactly
   those commits, after every round, before the pull request is opened.** Code
-  written after the reviewers looked would otherwise ride in unreviewed. Case:
+  written after the reviewers looked would otherwise ride in unreviewed. Who
+  reads that round, the points under `shared/findings.md` say. Case:
   two runs opened their pull requests on fixes no lens had read, entry "The
   second closing run of milestone 3, made on 11 October 2026 in `devloop-test-w`
   under a record saying yes…".
@@ -1836,6 +1837,25 @@ The rules of this file carry their own reasons.
   retold in a prompt loses the conditions the kinds turn on; the command
   stands in this text because a line of a skill that names the program and is
   no insert line is red in the check `insert-lines`.
+- **From the second round on one reviewer reads the new commits, and no lens.**
+  A decision of the person. Case: the run of 20 December 2026 in
+  `devloop-test-ag` made sixteen rounds over four tasks; the twelve after a
+  first one took half its cost, and of their 28 findings one concerned a valid
+  input, which a repair had broken. What one reviewer misses sits at the
+  limits a repair sets: three breaks of that run stood there and were found by
+  one reviewer of five each, so it is told to try them. Trying them, a case
+  for every harm and repairing the cause come from the skills `ponytail` and
+  `ponytail-review` of `github.com/DietrichGebert/ponytail` at `c018488`, the
+  quoted requirement from `code-review` of `github.com/mattpocock/skills` at
+  `6634aff`.
+- **A breach of a rule of the project, or of a sentence the run wrote into the
+  spec itself, is harm only where a user gets into it in ordinary use; a
+  requirement of the person always is.** Case: in that run a rule and a
+  sentence it had written while repairing turned broken files nobody could
+  name a source for into further rounds.
+- **The cause is repaired, once every reviewer has reported.** Case: in that
+  run four faults came back round after round in the next variant of the case
+  the reviewer had named, and repairs were committed while others still read.
 
 ## `shared/issue-for-the-person.md`
 

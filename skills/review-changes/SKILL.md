@@ -24,7 +24,8 @@ Several reviewers run in parallel, each with exactly one lens. **Their findings
 are never merged, ranked against each other, or reduced to a single verdict.**
 That separation is the whole point: one lens looking for one kind of problem
 finds things a general review walks past, and ranking across lenses lets the
-loudest kind bury the quietest.
+loudest kind bury the quietest. That is the first round; a later one is the
+single reviewer "Run them" names.
 
 Read `docs/agents/checks.md` and `docs/agents/standards.md` first.
 
@@ -57,10 +58,7 @@ gate names, and it is not said here. Everything below looks at that, not at the
 working tree, and not at whatever changed since.
 
 **How small it is decides nothing here.** A one-line diff gets the lenses its
-content triggers, and the two that always run always run. `build-work` step 4
-says the same thing at the only place this skill is reached from, and it has to
-be said there as well as here: a run that decides a change is too small to review
-never opens this file.
+content triggers, and the two that always run always run.
 
 ## The two lenses that always run
 
@@ -141,23 +139,24 @@ diff is no answer to a question it was not asked.
 ## Run them
 
 One subagent per lens, in parallel, each given only its own lens, the diff
-and what follows, since it reads this file nowhere:
+and what follows, since it reads this file nowhere. **In a later round it is
+one subagent with no lens**, as the rule on findings says, given the commits
+added since the round before, the harm the earlier rounds found, and what
+follows; its report is one section.
 
 - **What a finding is**: the command at the end of the rule under "What
   happens to a finding" below, and that it runs it and reads what it prints
-  before the diff, and names for every finding its kind, with the sentence
-  kind a asks for.
-- **The spec and the task**, or the issue where the work has no spec, and the
-  titles of the other open tasks of the spec, off the readiness query.
+  before the diff, and names for every finding its kind, and for every harm
+  its case.
+- **The spec and the task**, or the issue where the work has no spec, with the
+  sentences the run has added to them since the build began named as such, and
+  the titles of the other open tasks of the spec, off the readiness query.
 - **The findings on file**, each by its title and its case: every open issue
   carrying `raised-here`, and every closed one that carries `wont-do` too,
   which the person answered by leaving it as it is:
 
       gh issue list --state all --label raised-here --limit 500 --json number,state,title,body,labels -q '.[] | select(.state == "OPEN" or any(.labels[]; .name == "wont-do")) | "\(.number) \(.state) \(.title)\n\(.body)\n"'
 
-- **From the second round on**: the commits added since the round before in
-  place of the diff, that only harm counts, and the harm the earlier rounds
-  found.
 - **The rule on a refusal**: what one is and what may still run of a call
   turned down whole, by "When a command does not answer" above; that it tries
   a refused call no second time, reaches its result no other way and raises

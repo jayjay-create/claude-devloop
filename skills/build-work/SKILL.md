@@ -673,14 +673,10 @@ the pull request is opened. What `setup-checks` commits when this step
 calls it gets the round the same way: a check target changed there would
 otherwise land unread.
 
-**The second round is this step, so the paragraph at the top of it holds over the
-second round unchanged**: unattended it does not fall away, and how little the
-new commits contain is not a reason. A round that reviews three added lines is
-cheap; the code that lands unread when it is skipped is not.
-
-A second round looks only at what is new, and only harm counts in it, as the
-rule above says. If it surfaces none, carry on rather than starting again, and
-say nothing of it.
+**A later round is this step, so the paragraph at the top of it holds over it
+unchanged**: unattended it does not fall away, and how little the new commits
+contain is not a reason. Who reads it, the rule on findings above says. If it
+surfaces no harm, carry on rather than starting again, and say nothing of it.
 
 ## Step 5 — Hand it to the user
 

@@ -3,17 +3,21 @@ wrote the code.** Every finding is of one of three kinds, and the reviewer
 names the kind:
 
 1. **Harm**, one of five:
-   a. a wrong result, a crash or lost data in ordinary use. The reviewer says
-      in one sentence how a user gets into the case in ordinary use; where it
-      cannot, the finding is harmless;
+   a. a wrong result, a crash or lost data in ordinary use;
    b. a security hole an attacker can use without first controlling the
       machine, the settings or a service the project uses;
-   c. a requirement of the person, or a condition of the task, that is not
-      met;
-   d. a rule of `docs/agents/standards.md` that the change breaks;
+   c. a requirement of the person, or a condition the task had when its build
+      began, that is not met; the reviewer quotes it;
+   d. a rule of `docs/agents/standards.md`, or a sentence the run has added to
+      the spec or the task since, that the change breaks;
    e. a test that stays green when the condition it is there for falls away,
       or that is skipped on GitHub. A test that only misses a variation of
       the condition, and goes red when the condition falls away, is harmless.
+
+   The reviewer names the case of every harm: the input, the situation or the
+   lines, and what goes wrong there. Under a, and under d where the rule is
+   about what the program does, it says in one sentence how a user gets into
+   the case in ordinary use; where it cannot, the finding is harmless.
 2. **Unneeded code in the change**: what can be deleted, or replaced by
    something the project, the standard library or a dependency already there
    has, without the behaviour changing. Before calling anything unused, the
@@ -29,10 +33,13 @@ the person carries already.
 
 **What follows is the run's to do, never the reviewer's:**
 
-- **Harm in the change** is repaired before the merge, however large. Where
-  it is wrong behaviour, a test shows the case first and is red. Where that
-  test is green, a second reviewer, one who did not find it, holds the test
-  against the case. Where the test shows the case, the finding was wrong:
+- **Harm in the change** is repaired before the merge, however large, and
+  only once every reviewer of the round has reported: a commit before that
+  changes what the others read. What is repaired is the cause, at the one
+  place all its cases pass, and not the reviewer's case alone. Where it is
+  wrong behaviour, a test shows the case first and is red. Where that test is
+  green, a second reviewer, one who did not find it, holds the test against
+  the case. Where the test shows the case, the finding was wrong:
   nothing is repaired, the test stays, and the pull request names both.
   Where it does not show it, the test is written anew. Where the case cannot
   be tested, such a second reviewer holds it against the code; where the
@@ -65,9 +72,15 @@ several solutions and the person has decided nothing on it**, they are asked
 where they are there. With nobody there the run takes the solution most
 easily taken back and names it in the pull request and in the last message.
 
-**From the second review round of a task on, only harm counts, and only in
-the commits added since the round before.** Its reviewers are handed the harm
-the earlier rounds found, and say where a finding is one of those come back.
+**From the second review round of a task on, one reviewer reads the commits
+added since the round before, and only harm counts.** Commits that build what
+the person asked for at the gate are the exception: they get a first round.
+The one reviewer is handed the harm the earlier rounds found and answers two
+questions. Is each of them gone, in its case and in the others of the same
+cause? And does everything that worked before the repair still work? For the
+second it runs the same input on the state before and after: the values just
+below, at and just above every limit the repair sets, and what the callers of
+the changed code pass.
 Where the same harm comes back after the third repair, the task is not
 merged: with the person there the run tells them so, in the message that ends
 the turn; with nobody there an issue for the person is recorded as the

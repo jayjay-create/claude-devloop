@@ -185,7 +185,7 @@ is reported done.
 standards, faithfulness to the spec, security, migrations, test quality, failure
 behaviour. Findings are kept apart and never ranked against each other. What does
 harm is repaired before the merge, however large, and code the change does not
-need is removed. Where every repair would go against a decision of yours you are
+need is removed; what was repaired is read again by one reviewer. Where every repair would go against a decision of yours you are
 asked; a run without you builds what you decided and leaves you an issue. A
 finding about the check table goes to the check setup for that class.
 
