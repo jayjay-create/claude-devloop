@@ -1,6 +1,18 @@
 #!/bin/bash
-set -uo pipefail
+# No pipefail: grep -q ends at its first match, and the stage before it,
+# cut off then, would turn a match in a long command into a pass.
+set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
+
+# Blocks, on the default branch of a project set up with devloop, a write of
+# the editing tool to a file of the project and a call of the Bash or the
+# PowerShell tool that runs git commit: the work is done on a branch cut from
+# it, and a push to it GitHub's protection of the branch holds. The command is
+# searched line by line, a line ending in a backslash joined to the next and
+# every text in quotes taken out of its line, for git, git's own options and
+# commit, so that git log --grep commit, git commit-graph and a title naming
+# git commit pass. What the text does not show passes: a commit through a git
+# alias, inside bash -c "...", or a file written through the shell.
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 cd "$PROJECT_DIR" 2>/dev/null || exit 0
@@ -20,102 +32,24 @@ fi
 [ -n "$DEFAULT" ] || exit 0
 [ "$BRANCH" = "$DEFAULT" ] || exit 0
 
-# The input is read through libexec/devloop-command-reader, which decodes the
-# JSON and takes the command apart as the shell runs it; every hook reads it
-# so, and a check in .github/workflows/stock-take.yml holds them to that.
-INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
-TOOL=$(printf '%s\n' "$INPUT" | sed -n 's/^tool: //p' | head -1)
-
-# The index of git's command among the words W, from the index of git; 1 on
-# the exit where none stands. Between git and its command may stand git's own
-# options, and they are read over: -C <path> and -c <name>=<value>, with or
-# without a space; the six that take a value of their own, --git-dir,
-# --work-tree, --namespace, --super-prefix, --config-env and --exec-path; any
-# other --option, with or without =value; and -p and -P. A word that is no
-# option is git's command, as log is in git log --grep commit, so commit and
-# push are read only as git's command. Read otherwise, git -C <directory>
-# commit would pass unseen.
-git_command() {
-  local j="$1" w
-  while :; do
-    j=$((j + 1)); [ "$j" -lt "${#W[@]}" ] || return 1
-    w="${W[$j]}"
-    case "$w" in
-      -C|-c|--git-dir|--work-tree|--namespace|--super-prefix|--config-env|--exec-path) j=$((j + 1)) ;;
-      -C*|-c*|--*|-p|-P) ;;
-      *) echo "$j"; return 0 ;;
-    esac
-  done
-}
+INPUT=$(cat)
+TOOL=$(printf '%s' "$INPUT" | "$HERE/../libexec/devloop-field" tool_name)
 case "$TOOL" in
   Edit|Write|MultiEdit)
-    FILE=$(printf '%s\n' "$INPUT" | sed -n 's/^file: //p' | head -1)
+    FILE=$(printf '%s' "$INPUT" | "$HERE/../libexec/devloop-field" file_path)
     case "$FILE" in
       /*) case "$FILE" in "$PROJECT_DIR"/*) ;; *) exit 0;; esac;;
     esac
     MSG="Blocked: writing files on the $DEFAULT branch. This workflow requires a branch cut from $DEFAULT, and the change you are about to make would land on $DEFAULT itself. Cut a branch, then do this again. If the user asked for this on $DEFAULT deliberately, say that this is blocked and why, and let them decide — do not work around it."
     ;;
-  Bash)
-    # Every command the shell runs is read for git commit and git push, behind
-    # the wrappers the reader reads over; the same words inside a quoted text
-    # are a word of their command and no command. Standing on the default
-    # branch is still the precondition: this file exits 0 above whenever the
-    # current branch is not the default one, so a push from a task branch is
-    # never read at all — git push origin main from a task branch goes through.
-    # Once it is looking, what decides is not where the run stands but what
-    # the push moves. A push is read for its destination: the refspecs after
-    # the remote, taken as the part behind the last colon with a leading + and
-    # refs/heads/ stripped. A destination that is demonstrably another branch
-    # goes through, deletions included. No readable destination means the
-    # current branch — which here is the default one — so it blocks. Every git
-    # push in the command is read, so one blocking segment blocks the whole
-    # call.
-    US=$(printf '\037')
-    COMMIT=no
-    BLOCKED=no
-    PUSH=no
-    while IFS= read -r LINE; do
-      case "$LINE" in [0-9]*) ;; *) continue ;; esac
-      IFS="$US" read -r ID PARENT REL PIPE FIRST WORDS <<< "$LINE"
-      [ "$FIRST" -gt 0 ] || continue
-      IFS="$US" read -ra W <<< "${WORDS}${US}x"
-      F=$((FIRST - 1))
-      [ "${W[$F]##*/}" = "git" ] || continue
-      C=$(git_command "$F") || continue
-      case "${W[$C]}" in
-        commit) COMMIT=yes ;;
-        push)
-          PUSH=yes
-          REMOTE_SEEN=no
-          NREFS=0
-          j=$C
-          while j=$((j + 1)); [ "$j" -lt $((${#W[@]} - 1)) ]; do
-            TOK="${W[$j]}"
-            case "$TOK" in
-              --all|--mirror) BLOCKED=yes; continue;;
-              -*) continue;;
-            esac
-            if [ "$REMOTE_SEEN" = no ]; then REMOTE_SEEN=yes; continue; fi
-            NREFS=$((NREFS + 1))
-            DST="${TOK##*:}"
-            DST="${DST#+}"
-            DST="${DST#refs/heads/}"
-            case "$DST" in
-              "$DEFAULT"|HEAD|@) BLOCKED=yes;;
-            esac
-          done
-          [ "$NREFS" -eq 0 ] && BLOCKED=yes
-          ;;
-      esac
-    done <<< "$INPUT"
-    [ "$COMMIT" = yes ] || [ "$PUSH" = yes ] || exit 0
-
-    if [ "$COMMIT" = yes ]; then
-      MSG="Blocked: committing on the $DEFAULT branch. This workflow requires a branch cut from $DEFAULT, and the commit you are about to make would land on $DEFAULT itself. Cut a branch, then do this again. If the user asked for this on $DEFAULT deliberately, say that this is blocked and why, and let them decide — do not work around it."
-    else
-      [ "$BLOCKED" = yes ] || exit 0
-      MSG="Blocked: pushing to $DEFAULT. This workflow requires a branch cut from $DEFAULT. This push either names $DEFAULT as its destination or names no destination at all, which sends the current branch — $DEFAULT itself. A push whose destination is demonstrably another branch is not blocked, deletions included. If the user asked for this on $DEFAULT deliberately, or if this command does not move $DEFAULT, say that this is blocked and why, and let them decide — do not run the same act under another command name and do not reword it until this stops matching."
-    fi
+  Bash|PowerShell)
+    COMMAND=$(printf '%s' "$INPUT" | "$HERE/../libexec/devloop-field" command)
+    JOINED=$(printf '%s\n' "$COMMAND" | LC_ALL=C awk '{ if (sub(/\\$/, " ")) printf "%s", $0; else print }')
+    # A value of one of git's own options: no blank and none of ; | & ( ).
+    V="[^[:space:];|&()]+"
+    printf '%s\n' "$JOINED" | LC_ALL=C sed -E "s/\"([^\"\\\\]|\\\\.)*\"|'[^']*'/Q/g" |
+      grep -qE "(^|[^A-Za-z0-9_.-])git(\.exe)?([[:space:]]+(-[Cc][[:space:]]*$V|--(git-dir|work-tree|namespace|super-prefix|config-env|exec-path)[[:space:]]+$V|--?[A-Za-z-]+(=$V)?))*[[:space:]]+commit([^A-Za-z0-9_-]|\$)" || exit 0
+    MSG="Blocked: committing on the $DEFAULT branch. This workflow requires a branch cut from $DEFAULT, and the commit you are about to make would land on $DEFAULT itself. Cut a branch, then do this again. If the user asked for this on $DEFAULT deliberately, say that this is blocked and why, and let them decide — do not work around it."
     ;;
   *)
     exit 0

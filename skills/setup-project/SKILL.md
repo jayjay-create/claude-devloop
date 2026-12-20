@@ -38,14 +38,6 @@ from the close.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-three-times`
 
-## A guard's block is not a decline
-
-**The guard matched on the text of a command, and the command does not do what
-the guard holds.** Then nothing needs a human decision, and raising one would
-put a question to somebody that has no answer to give. Do not raise it. Put
-the text through the editing tool rather than through the shell, and where
-that does not reach, the report is written and the run stops there.
-
 ## How to ask
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
@@ -549,8 +541,9 @@ stand there.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text status-forms`
 
-- That sentence is all the `Status` column takes, spelled exactly: two guards
-  read the column and name a cell in any other form. `empty` means
+- That sentence is all the `Status` column takes, spelled exactly: the
+  turn-end hook names a cell in any other form, though a commit does not
+  fail on it. `empty` means
   nobody has judged the class yet, and it is what every row says when this
   file is written, with code as without. `filled` and the two forms of
   `skipped` are decisions

@@ -1,10 +1,10 @@
 #!/bin/bash
 # Names every cell of the Status column of docs/agents/checks.md that carries
 # none of the four forms a status has: filled, empty, skipped (state): <the
-# state that keeps the class off>, skipped (user): <the user's reason>. The
-# two table guards under hooks/ read the table through this program, so that
-# the two cannot disagree about what a form is, and libexec/devloop-start-conditions
-# reads the forms through it for start condition 1.
+# state that keeps the class off>, skipped (user): <the user's reason>.
+# hooks/stop-checks.sh, setup-checks and libexec/devloop-start-conditions, for
+# start condition 1, read the table through this program, so that they cannot
+# disagree about what a form is.
 #
 # Usage: devloop-check-table [FILE]
 # The one argument is the table; without it, docs/agents/checks.md under
@@ -24,7 +24,7 @@
 # those two are lenient: they strip backticks before they compare and this
 # does not, so `filled` in backticks is named, and so is Filled. Blanks around
 # a cell's content are the table's padding and do not count. It does not
-# check for ASCII: the message of the guards could not say that of a cell
+# check for ASCII: the turn-end hook's message could not say that of a cell
 # whose form is one of the four.
 set -u
 if [ $# -gt 1 ]; then

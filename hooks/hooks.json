@@ -1,18 +1,13 @@
 {
-  "description": "Session status with the session's identifier and the language the setup recorded, the rule that every shell command goes through the Bash tool given at the start of a session where docs/agents/ stands, the check suite, guards on the main branch, on merging, on the check table, on the mark of a run with nobody there and on a command that sets the identity of a commit itself, a guard that turns down every call of the PowerShell tool so that the same command runs through the Bash tool, the permission mode stated beside libexec/devloop-permission-mode, a no to every permission prompt while that mark stands, and the note on PostToolUse and PostToolUseFailure that the output style of devloop does not apply in this session",
+  "description": "Session status with the language the setup recorded. The checks of a file the editing tool wrote, and at the end of a turn every blocking check and the forms of the check table. Guards that look a pattern up in the text of a call: writing and committing on the main branch, a command that sets the identity of a commit itself, and the mark of a run with nobody there, written in auto mode alone, with the permission mode stated beside libexec/devloop-permission-mode. And a no to every permission prompt while that mark stands.",
   "hooks": {
     "PreToolUse": [
       { "matcher": "Edit|Write|MultiEdit",
+        "hooks": [ { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-use-branch-guard.sh" } ] },
+      { "matcher": "Bash|PowerShell",
         "hooks": [ { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-use-branch-guard.sh" },
-                   { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-use-mark-guard.sh" } ] },
-      { "matcher": "PowerShell",
-        "hooks": [ { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-use-powershell-guard.sh" } ] },
-      { "matcher": "Bash",
-        "hooks": [ { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-use-branch-guard.sh" },
-                   { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-use-merge-guard.sh" },
-                   { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-use-table-guard.sh" },
-                   { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-use-mark-guard.sh" },
-                   { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-use-identity-guard.sh" } ] }
+                   { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-use-identity-guard.sh" },
+                   { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-use-mark-guard.sh" } ] }
     ],
     "PermissionRequest": [
       { "hooks": [ { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/permission-request-unattended.sh" } ] }
@@ -22,12 +17,7 @@
     ],
     "PostToolUse": [
       { "matcher": "Edit|Write|MultiEdit",
-        "hooks": [ { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/post-tool-use-checks.sh" },
-                   { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/post-tool-use-table-guard.sh" } ] },
-      { "hooks": [ { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/post-tool-use-output-style.sh" } ] }
-    ],
-    "PostToolUseFailure": [
-      { "hooks": [ { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/post-tool-use-output-style.sh" } ] }
+        "hooks": [ { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/post-tool-use-checks.sh" } ] }
     ],
     "Stop": [
       { "hooks": [ { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/stop-checks.sh" } ] }

@@ -1,21 +1,5 @@
 #!/bin/bash
 HERE=$(cd "$(dirname "$0")" && pwd)
-# The session's identifier, read off the hook's input and persisted for every
-# Bash call of this session as DEVLOOP_SESSION_ID through CLAUDE_ENV_FILE,
-# which a SessionStart hook alone holds (hooks reference, "Persist environment
-# variables"), so that the command in shared/mark-command.md can write it as
-# the third line of the mark and hooks/permission-request-unattended.sh can
-# hold a prompt's session against it. First, before every early exit below,
-# so that the variable stands in every session, one not set up included; the
-# identifier is kept to letters, digits, dot, hyphen and underscore. The input
-# is read through libexec/devloop-command-reader, which decodes the JSON; every
-# hook reads it so, and a check in .github/workflows/stock-take.yml holds them
-# to that.
-INPUT=$("$HERE/../libexec/devloop-command-reader") || exit 1
-if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
-  SID=$(printf '%s\n' "$INPUT" | sed -n 's/^session_id: //p' | head -1 | tr -cd 'A-Za-z0-9._-')
-  printf 'export DEVLOOP_SESSION_ID=%s\n' "$SID" >> "$CLAUDE_ENV_FILE"
-fi
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 cd "$PROJECT_DIR" 2>/dev/null || exit 0
 git rev-parse --git-dir >/dev/null 2>&1 || exit 0
@@ -70,15 +54,4 @@ echo "[ProjectStatus] branch: $BRANCH | uncommitted changes: $DIRTY | devloop: $
 # the reader's cause, a value that is no name of a language among the causes.
 "$HERE/../libexec/devloop-record" --language --line "$PROJECT_DIR"
 
-# The rule on the shell: where docs/agents/ stands, the condition on which
-# hooks/pre-tool-use-powershell-guard.sh turns down every call of the
-# PowerShell tool, the session is told at its start that every shell command
-# goes through the Bash tool, so that the model seldom tries the other tool at
-# all. Where the setup stands on the default branch and docs/agents/ not in
-# the tree, the status above says set up or set up in part and the guard turns
-# nothing down, so the line is not printed there: it would say what does not
-# hold.
-if [ -d "$PROJECT_DIR/docs/agents" ]; then
-  echo "[Shell] every shell command in this project goes through the Bash tool, where devloop's guards read it: a call of the PowerShell tool is turned down here, and the same command then runs unchanged through the Bash tool, which is no block to report"
-fi
 exit 0

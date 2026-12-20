@@ -17,14 +17,7 @@ committed with CRLF reads as the same file with LF:
 a line that is missing and a value
 that is neither `yes` nor `no` are none of them a yes. For this one the
 record on the main branch is the state itself and not an account of it:
-nothing on the platform says what the user allowed. The guard on the mark,
-`hooks/pre-tool-use-mark-guard.sh`, reads all three and start condition 1
-when the mark is written: the record of the mode through
-`libexec/devloop-record --unattended`, off
-the main branch as last fetched, and the two conditions through
-`libexec/devloop-start-conditions` without a range, the program the skills read
-the start conditions with; it blocks the write where the
-record of the mode does not say yes — a section, a line or a value missing
-is no yes — or where one of the conditions does not hold or is not
-established, exactly where this text refuses, the record's line first in its
-block; a deletion or a read of the mark passes.
+nothing on the platform says what the user allowed. The program that writes
+the mark, `libexec/devloop-mark`, reads all three and start condition 1 again,
+the same way, and writes the mark only where they hold; otherwise it names
+every cause and writes nothing, and the mark is not written another way.

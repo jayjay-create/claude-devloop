@@ -963,14 +963,6 @@ The rules of this file carry their own reasons.
   anzeigt>“ eingestellt. Stell den Auto-Modus ein, im Terminal mit Umschalt+Tab,
   und gib dann `/devloop:start-work --auto` ein. Ohne `--auto` plane ich mit dir
   weiter.“
-- **The hook on the mark blocks the write unless the record of the mode says yes
-  and conditions 1, 2 and 5 hold.** A run that does not read the
-  conditions again could go alone where they have fallen since the question, and
-  a block is stronger than a rule the run itself keeps; the hook reads the same
-  state as the text and refuses only where the text refuses, and why the hook
-  may ask for the record stands at the point on the hook under "Unattended mode"
-  of `skills/build-work/SKILL.md`. Entry "Defects sorted into milestones, 13 to
-  15 added, the Done check built.".
 - **The mark written is not said.** Its reason and its entry stand under "Before
   anything: what is already built" above.
 ### Stage 2 — Read the code
@@ -1472,11 +1464,6 @@ The rules of this file carry their own reasons.
   person stays, goes into a pull request, an issue or a file, or drops…". The
   approved sentence stands at the point under "Step 2 — Propose, in plain words"
   of `skills/setup-checks/SKILL.md`.
-- **The arming call is one, and its copy stands outside the skills.** It stands
-  in `shared/arming-command.md`, inserted into the three skills that arm, and
-  its copy in `hooks/pre-tool-use-merge-guard.sh` is held to that file by a
-  check, so a change to one is a change to both. Entry "Text inserted into a
-  skill at load, measured once more on 18 September 2026…".
 - **An unplaceable state, or queries that did not answer for want of rights,
   name no refusal case and no gate.** Neither is evidence about the repository.
   Case: with two reasons for a refused arming known to the skill, a gate the run
@@ -1503,16 +1490,11 @@ The rules of this file carry their own reasons.
   anzeigt>“ eingestellt. Stell den Auto-Modus ein, im Terminal mit Umschalt+Tab,
   und gib dann `/devloop:start-work --auto` ein. Ohne `--auto` baue ich die
   geplanten Aufgaben mit dir.“
-- **The hook on the mark lets the write through in auto mode only where the
-  record of the mode says yes and conditions 1, 2 and 5 hold, read at the
-  write; where it blocks, the run says which failed and why with the person
-  there and stops with the reason named without them.** The hook reads the same
-  state as the text and refuses only where the text refuses, so that a run which
-  did not read the state again cannot go alone where it fell since the question.
-  A block is stronger than a rule the run itself keeps, the mark is written with
-  the person there, and on the way over `--auto` the record stands on main by
-  then. Entry "Defects sorted into milestones, 13 to 15 added, the Done check
-  built.".
+- **`libexec/devloop-mark` writes the mark only where the record of the mode
+  says yes and conditions 1, 2 and 5 hold, read at the write, and the hook on
+  it lets the program run in auto mode alone.** Read at the write, the state
+  cannot have fallen unseen since the question, and the mode stands only in a
+  hook's input.
 - **On the direct route, a mode not set up goes to `setup-checks` step 8
   alone.** Step 8 puts the question and records the answer, whereas an offer
   of the workflow file and the protection alone would set the mode up without
@@ -1842,15 +1824,6 @@ The rules of this file carry their own reasons.
   the one that was, and one new call lets them run without the run trying the
   check part by part. The part left out is named with the refusal, since the
   run chooses it where the message names none. Pull request #305.
-- **The refusal of the guard on the PowerShell tool is no block: the same
-  command runs unchanged through the Bash tool, and nothing of it is said,
-  reported or filed, with the person there or with nobody there.** The Bash tool
-  is the channel decided once for every shell command, where the guards of
-  devloop on commands read it, and a command sent to the PowerShell tool would
-  pass no guard. A refusal answered by doing what its message says leaves
-  nothing for the person to decide, and a report or an issue on it would be
-  noise. Entry "A guard turns down the PowerShell tool, every skill declares
-  shell bash".
 
 ## `shared/criterion.md`
 
@@ -2135,12 +2108,10 @@ The rules of this file carry their own reasons.
 
 ## `shared/mark-deletion.md`
 
-- **The mark goes with a shell command, and nothing is said of it where it goes
-  through.** A text reaches the person only where they have to decide or do
-  something, something failed, something changed they did not start, or it is
-  the result; a mark deleted is none of those. Entry "Where each text devloop
-  owes the person stays, goes into a pull request, an issue or a file, or
-  drops…".
+- **The mark goes with `libexec/devloop-mark delete`, and nothing is said of it
+  where it goes through.** `rm -f .claude/unattended.local` misses the mark
+  from a directory below the top and ends without a word, and a mark deleted
+  is nothing the person has to decide or do.
 - **Every change this run set aside at a fetch comes back where the mark goes;
   each pop takes the entry its line names when the program is run again just
   before it, and an entry no line of this run's names is never popped.** The
@@ -2253,16 +2224,6 @@ The rules of this file carry their own reasons.
 
 ## `shared/mode-set-up.md`
 
-- **The guard on the mark blocks its write where the record of the mode does not
-  say yes or a start condition it reads does not hold or is not established, the
-  record's line first; a deletion or a read of the mark passes.** A mark written
-  another way starts no run with nobody there, and a block is stronger than a
-  rule the run itself keeps. The record is read through
-  `libexec/devloop-record --unattended`, off the main branch as
-  last fetched, so that the hook blocks on all three things this text refuses on.
-  Case: the text refused on the record of the mode while the guard did not read
-  it, entry "Decided contradictions mended, the mark guard reads
-  the mode's record.".
 - **The record is read with the carriage returns taken off.** A file
   committed with CRLF arrives from `git show` as it is stored, and a value read
   off a line that ends on a carriage return is no yes. Case: the text prescribed

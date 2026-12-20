@@ -70,18 +70,11 @@ in this order.
    every install all the same, and why devloop guards none stands in
    `docs/roadmap.md` under "Decisions taken against".
 3. The hooks, the forms of a handover per surface and system, and the checks on
-   devloop's own development are held against the first sentence, in three
-   branches with one audit over all three before the last is pushed. The checks
-   are done, pull request #307, and so are the forms, pull request #309: every
-   command handed over is typed in a terminal window of the person's own. Last,
-   the program that reads commands goes, the hooks left looking a pattern
-   up in the text of a call, and five hooks go with it: the one on the output
-   style, whose format no page documents; the one on merging, which holds what
-   auto mode and the protection of the main branch refuse; the two on the check
-   table, whose rows the hook at the end of a turn reads already; and the one on
-   the PowerShell tool, since a pattern is found whatever the shell. The three
-   runs of the fourth sentence are made once, after the last branch and not
-   after the second, since the last changes what most hooks read.
+   devloop's own development are held against the first sentence, pull requests
+   #307, #309 and #310. A command is handed over for a terminal window of the
+   person's own, and a guard looks a pattern up in the text of a call. Still to
+   do: the three runs of the fourth sentence, once for the three branches
+   together.
 4. Milestone 9, the short skills.
 
 After them the milestones below are cut anew, in the order the sixth sentence
@@ -132,12 +125,9 @@ these texts, and a user pays for them in every session.
 Covers: milestone 3 closes on the person's Mac in the terminal, and this
 milestone brings the hooks, the programs and the guards into a form that runs
 on each system and each surface of Claude Code that counts; cloud sessions are
-milestone 16's. A guard for the PowerShell tool is part of it: every command
-guard stands on the tool `Bash` alone in `hooks/hooks.json`, and a hook that
-matches `Bash` alone never fires for the PowerShell tool, which is on by
-default on Windows with Git Bash. And it brings the commands that keep a
-machine awake under Linux and under Windows, which `setup-checks` step 8 names
-for macOS alone, `caffeinate`.
+milestone 16's. And it brings the commands that keep a machine awake under
+Linux and under Windows, which `setup-checks` step 8 names for macOS alone,
+`caffeinate`.
 
 The systems that count are macOS, Linux, Alpine and Windows with Git Bash.
 Windows without Git Bash does not count: every skill carries `shell: bash` in
@@ -164,55 +154,20 @@ protection that is partly there and does not show what is missing being worse
 than none: `README.md` says where devloop runs, which (6) writes, and devloop
 says at the start of a cloud session that it is not built for one.
 
-A command typed with `!` under macOS or Linux that Claude Code runs in
-PowerShell, which takes `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` and `defaultShell`
-set to "powershell", the vendor's settings reference on `defaultShell`, does
-not count, since counting it would do away with form A everywhere.
-
 This milestone takes the open blocks of milestone 3's subject — the install
-permission, its record, its question, its guard, the command reader and the
-handover —, which stand in this milestone's section of `docs/defects.md`, since
+permission, its record, its question, its guard and the handover —,
+which stand in this milestone's section of `docs/defects.md`, since
 their cases run again here on every system.
 
 Ends as the third and the fourth sentence say. The runs, the closing runs of
-(7): one per system in the terminal — macOS, Linux, Alpine and Windows with Git
-Bash —, the cases of milestone 3 included: the guards read, the mark written by
-the run and an install under a yes; under a no, the unwanted side: on the
-person's Mac a command that asks nothing handed over in form A, under Linux
-with `sudo apt install` a command that asks handed over in form B, and the next
-start after an install the person made under a no; on the person's Mac one run
-in the graphical panel of the extension for VS Code, the command handed over in
-form B, and one in the local sessions of the desktop app, the command handed
-over as in the terminal, form A where it asks nothing; in the terminal form A
-once with `respondToBashCommands` set to `false` and once with the setting as
-it stands by default; and the steps for the PATH once in the graphical panel
-and once in the desktop app; in the virtual machine under Windows with Git
-Bash, in the terminal a command handed over in form B, typed in Git Bash, and
-in the local sessions of the desktop app a command that asks nothing handed
-over in form B, since `!` runs in PowerShell there, and where the desktop app
-runs no local session on that machine, this milestone says why; on Windows
-without Git Bash one run in which the skills refuse to load with the vendor's
-message, and which shows what the guard on the PowerShell tool does there,
-where a hook written for bash runs in PowerShell and a hook with "onFailure":
-"block" that fails blocks the call, the vendor's hooks reference under "Block
-the action when a hook fails" and "Failed hooks on Windows without Git Bash";
-on a bench on which an older version of Claude Code is installed as (7)
-installs one, one session that learns before the first command that the version
-is older; once each on the person's Mac the cases a test project can produce
-that no run above names: the refresh of `setup-project` without an install
-record on the main branch, a planning with the record of the mode saying yes
-and auto-merge off, a planning in German with a browser the program does not
-read and with one in the wrong version, a start with `--auto` after a refused
-install and one after two refused installs whose commands ask; and in these
-runs what only a session with the model on its surface shows: the form and the
-place by the line `libexec/devloop-surface` prints before a handover, at every
-place that hands a command over, the merge among them; the word typed right
-after a command in form A in the terminal and no such word in the desktop app;
-the first of the two signs; what the run says where the command did not run to
-its end; the steps for the PATH as `shared/path-steps.md` has them for the
-surface and the system; the terminal the issue for a missing tool names; and
-whether Claude Code asks for permission where the run calls
-`libexec/devloop-surface` before a handover outside auto mode.
+(7): one per system in the terminal, macOS, Linux, Alpine and Windows with Git
+Bash, and under Windows whether a hook gets a path as `C:\…`, since the branch
+guard lets a file outside the project through only where its path opens with a
+slash; on the person's Mac one in the graphical panel of the extension for VS
+Code and one in the local sessions of the desktop app; on Windows without Git
+Bash one in which the skills refuse to load with the vendor's message, and
+which shows what devloop's hooks do there; and on an older version of Claude
+Code one session that learns before the first command that it is older.
 
 The person provides the machines before the milestone ends: the runs under
 Linux, under Alpine and under Windows, with and without Git Bash, run in
@@ -292,10 +247,10 @@ there and not a reading. It measures the line typed in Git Bash that enters a
 folder into the PATH of the Windows account, how the desktop app is ended
 entirely under Windows and whether the steps bring the new PATH there; reads
 the list under `/` in the panel under Linux and under Windows for the block on
-whether the extension runs the skills; counts the calls of the PowerShell tool
-the guard turned down; and holds the blocks of this milestone that are built
-and never walked against the closing runs, names for each the run that meets
-its case, and puts to the person each that no run of the milestone meets.
+whether the extension runs the skills; and holds the blocks of this milestone
+that are built and never walked against the closing runs, names for each the
+run that meets its case, and puts to the person each that no run of the
+milestone meets.
 
 Where the other blocks of this milestone with Fix none go, the person decides
 when their order arises.
@@ -360,7 +315,7 @@ refresh; `setup-checks`' steps 1 to 7 and 9 with the check table, the red
 proof and the skipped reasons; the planning issue's record and the pick-up of
 an interrupted plan; the guards other than the install guard, the hooks that
 run checks and their registration in `hooks/hooks.json`; the git commands of
-the shared texts; the output style and its hook, the form of a question, the
+the shared texts; the output style, the form of a question, the
 widget's bound and header, the language — a technical term the person's
 language uses as it stands not translated, and the input named as the person
 types it —, the skill-name rule; the session start and `start-work`'s routes;

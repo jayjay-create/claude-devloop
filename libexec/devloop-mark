@@ -1,0 +1,90 @@
+#!/bin/bash
+# Writes the mark of a run with nobody there, .claude/unattended.local, and
+# writes it only where the repository allows such a run: the record of the
+# answer to whether work may run here with nobody there says yes, read through
+# libexec/devloop-record --unattended, and start conditions 1, 2 and 5 of
+# build-work under "Unattended mode" hold, read through
+# libexec/devloop-start-conditions without a range - the readings the skills
+# make, so that a mark never stands where they refuse. Condition 4, the
+# permission mode, only a hook's input carries: hooks/pre-tool-use-mark-guard.sh
+# blocks a call of this program with build or plan in every mode but auto.
+# With delete it takes the mark away from where build and plan write it, so
+# that a run in a directory below the top deletes the mark it wrote.
+#
+# Usage: devloop-mark build|plan|delete
+#   in the project's directory, CLAUDE_PROJECT_DIR, and without it the current
+#   directory, as the two readers take it; the mark goes into .claude at the
+#   top of that repository, from a directory below it too.
+#
+# delete: nothing printed, exit 0, a mark there or not; where it cannot be
+# deleted, one line with the cause, exit 1.
+#
+# Where the record says yes and the three conditions hold: three lines - the
+# commit of the default branch as last fetched, named as the record's reader
+# names it, build or plan, and CLAUDE_CODE_SESSION_ID, the session that writes
+# it - nothing printed, exit 0. Otherwise nothing is written; one line for the
+# record and for each condition that does not hold or is not established, with
+# its cause, a reading that failed among them, then a line saying that the
+# mark is not written; exit 1. Exit 2 with one line on stderr: an argument
+# other than build, plan or delete, none, or more than one.
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd)
+if [ "$#" -ne 1 ] || { [ "$1" != build ] && [ "$1" != plan ] && [ "$1" != delete ]; }; then
+  echo "devloop-mark: expected one argument, build, plan or delete, and got ${*:-nothing}" >&2
+  exit 2
+fi
+if [ "$1" = delete ]; then
+  TOP=$(cd "${CLAUDE_PROJECT_DIR:-$PWD}" 2>/dev/null && git rev-parse --show-toplevel 2>/dev/null)
+  [ -n "$TOP" ] || { echo "the mark is not deleted: no repository was found at ${CLAUDE_PROJECT_DIR:-$PWD}"; exit 1; }
+  ERR=$(rm -f "$TOP/.claude/unattended.local" 2>&1) || { echo "the mark $TOP/.claude/unattended.local is not deleted: ${ERR:-rm ended with an error and said nothing}"; exit 1; }
+  exit 0
+fi
+KIND=$1
+NL='
+'
+FAILS=""
+fail() { FAILS="$FAILS$1$NL"; }
+
+# The record first, its line the first of the output.
+RECORD=$("$HERE/devloop-record" --unattended 2>&1); RRC=$?
+REF=""
+if [ "$RRC" -ne 0 ]; then
+  CAUSE=$(printf '%s\n' "$RECORD" | sed -n 's/^cause: //p' | head -1)
+  fail "the record of the answer to whether work may run here with nobody there does not say yes, because ${CAUSE:-the record could not be read, and its reader gave no cause}"
+else
+  ANSWER=$(printf '%s\n' "$RECORD" | sed -n 's/^answer: //p' | head -1)
+  REF=$(printf '%s\n' "$RECORD" | sed -n 's/^ref: //p' | head -1)
+  ANSWERED=$(printf '%s\n' "$RECORD" | sed -n 's/^answered: //p' | head -1)
+  [ "$ANSWER" = yes ] || fail "the record of the answer to whether work may run here with nobody there does not say yes, because the record says no (unattended-mode: no on $REF as last fetched, answered ${ANSWERED:-none})"
+fi
+
+# Conditions 1, 2 and 5, every one that does not hold or is not established
+# named; one the program printed no line for counts as not established.
+LINES=$("$HERE/devloop-start-conditions" 2>&1)
+for C in 1 2 5; do
+  LINE=$(printf '%s\n' "$LINES" | grep -m1 "^condition $C ")
+  case "$LINE" in
+    "condition $C holds") ;;
+    '') fail "libexec/devloop-start-conditions printed no line for condition $C" ;;
+    *) fail "$LINE" ;;
+  esac
+done
+
+if [ -z "$FAILS" ]; then
+  TOP=""; COMMIT=""
+  if cd "${CLAUDE_PROJECT_DIR:-$PWD}" 2>/dev/null; then
+    TOP=$(git rev-parse --show-toplevel 2>/dev/null)
+    COMMIT=$(git rev-parse --verify --quiet "refs/remotes/$REF^{commit}" 2>/dev/null)
+  fi
+  if [ -z "$TOP" ] || [ -z "$COMMIT" ]; then
+    fail "the commit of $REF as last fetched could not be read"
+  elif mkdir -p "$TOP/.claude" 2>/dev/null && printf '%s\n%s\n%s\n' "$COMMIT" "$KIND" "${CLAUDE_CODE_SESSION_ID:-}" > "$TOP/.claude/unattended.local" 2>/dev/null; then
+    exit 0
+  else
+    rm -f "$TOP/.claude/unattended.local"
+    fail "the file $TOP/.claude/unattended.local could not be written"
+  fi
+fi
+printf '%s' "$FAILS"
+echo "the mark .claude/unattended.local is not written"
+exit 1

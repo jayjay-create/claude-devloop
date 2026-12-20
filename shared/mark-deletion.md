@@ -1,18 +1,17 @@
-**The mark goes with a shell command**, and nothing is said of it where it
-goes:
+**The mark goes with this command**, which finds it from any directory of the
+project, and nothing is said of it where it goes:
 
-    rm -f .claude/unattended.local
+    ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-mark delete
 
 The part without them is over here, and a mark left standing would tell the
 next session's build that a run is still going, so that build would refuse
-to start; where the deletion itself is refused, say that the mark stands. A
-shell command and not the editing tool, since the tree may stand on the main
-branch, where the branch guard blocks the editing tool on purpose. Then, every
+to start; where the call is refused, or the program ends with a line naming
+why the mark could not go, say that the mark stands. Then, every
 change this run set aside at a fetch comes back, where it set any aside: the
 `set-aside:` lines of `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state`, run
 without `--fetch`, name each with its entry, the session that set it aside and
 the file, and this run's are the ones carrying this session's identifier,
-`DEVLOOP_SESSION_ID`, or `none` where the variable is not set. For each file of
+`CLAUDE_CODE_SESSION_ID`, or `none` where the variable is not set. For each file of
 those, run the program again, without `--fetch`, immediately before its pop, and
 `git stash pop <entry>` with the entry its line for that file names then; an
 entry no line of this run's names is never popped. A pop renumbers the entries
