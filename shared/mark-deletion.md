@@ -3,11 +3,10 @@ project, and nothing is said of it where it goes:
 
     ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-mark delete
 
-The part without them is over here, and a mark left standing would tell the
-next session's build that a run is still going, so that build would refuse
-to start; where the call is refused, or the program ends with a line naming
-why the mark could not go, say that the mark stands. Then, every
-change this run set aside at a fetch comes back, where it set any aside: the
+The part without them is over here, and a mark left standing would have the
+next session ask whether this run is still going; where the call is refused,
+or the program ends with a line naming why the mark could not go, say that
+the mark stands. Then, every change this run set aside at a fetch comes back, where it set any aside: the
 `set-aside:` lines of `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state`, run
 without `--fetch`, name each with its entry, the session that set it aside and
 the file, and this run's are the ones carrying this session's identifier,
@@ -41,7 +40,8 @@ their own at a fetch in this run, the last message names that branch, among
 what is theirs to decide or do, and
 offers to open a pull request for them.
 
-**The last message has two groups, and nothing outside them.** The first, under
+**The last message has two groups and a closing sentence, and nothing outside
+them.** The first, under
 a heading for the result, in bullets or paragraphs: whether the run finished or
 stopped, with the
 reason — the finishing sentence opens it, or the stop that ended the run;
@@ -64,3 +64,10 @@ neither stands only in its issue, its pull request or its file — a finding
 repaired against the task's own terms, a rule written to or taken out of
 `docs/agents/standards.md`, an issue closed by hand — or nowhere where it
 has none, as a change set aside and put back, or a stale file deleted.
+
+The closing sentence, where everything planned is built: under `idea`, that
+after the next idea everything runs by itself again; under `design`, that
+they choose the design again with the next idea and everything runs by itself
+after that; and under both, that they simply say so where they would rather
+decide more themselves. Where work is left open: that they type
+`/devloop:start-work` to go on, and that it goes on at this place then.

@@ -5,7 +5,6 @@
 # prints that does not stand here, and on a line that stands here and that it
 # prints no more.
 skills/build-work/SKILL.md:platform and outlives the session that set it — and `start-work` sends such a
-skills/setup-project/SKILL.md:mended, and `start-work` asks the language where nothing shows it.
 skills/setup-project/SKILL.md:not asked: `start-work` asks the same question where nothing shows it and
 shared/closing.md:`start-work` and `setup-project` ask it first, in English, as each says, and
 shared/language-opening.md:`start-work` and `setup-project` ask it first, in English, as each says, and

@@ -43,8 +43,8 @@ log of the run that failed, `gh run view <id> --log-failed`, repair the
 cause, commit, push and wait again, the arming standing through it. A red
 that comes of a tool missing on GitHub's machine is the workflow file being
 wrong, and the tool's installation line goes into that file. The same checks
-red after the third repair is standstill: say what stood still and what was
-tried against it, leave the pull request open, and build nothing on it.
+red after the third repair is standstill: the end of step 9 says what
+follows, the pull request stays open, and nothing is built on it.
 
 **A wait that runs out is no failure.** Say which check was still
 outstanding; the pull request stays armed and lands by itself, and nothing

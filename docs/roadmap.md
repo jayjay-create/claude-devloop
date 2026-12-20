@@ -24,9 +24,6 @@ f2c4a58:docs/roadmap-archive-1.md`.
   repaired.
 - **A handover between sessions, `write-handover`.** The state of a piece of
   work stands in the tracker and in git, and a second record of it goes stale.
-- **Sharpening the first idea before the checks are set up.** The one rule of
-  `start-work` step 4 would become four cases, and the planning would have to
-  call the whole check setup in its middle, with merges by hand.
 - **Text to the user in the middle of a turn.** Claude Code shows it collapsed
   or not at all; a style, a hook and a tool of the plugin were each measured
   and did not change that. It goes into the question or into the message that

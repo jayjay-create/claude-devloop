@@ -168,12 +168,18 @@ for it.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
-It is written at the end of the sharpening in the planning stage, or at the
-start of an unattended build under "Unattended mode" below, and where it
-carries another run's commit, "Unattended mode" says what follows. Every place
-in this file that says "unattended" or "with nobody there" reads that file and
-not the conversation. The build subagent in step 3 works in the same directory
-and reads the same file.
+Every place in this file that says "unattended" or "with nobody there" reads
+that file and not the conversation. The build subagent in step 3 works in the
+same directory and reads the same file.
+
+## Going on alone
+
+**This is read before step 1.** Where the mark names this session, the planning
+went alone already, and nothing is read. Otherwise the run starts here, on a
+ready task, an issue they said to change or a pull request of its own, and no
+question of theirs is left:
+
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text go-alone`
 
 ## Never assert state — always query it
 
@@ -265,8 +271,10 @@ classes are red. Then, for a failure in the unit, integration or end-to-end
 class, run `diagnose-bug` on it; the other six print their own cause and are
 fixed directly. Either way you now have a cause, not a suspicion.
 
-Then say what it is and let the user choose how to clear it, with what each
-answer costs:
+With nobody there the fix goes inside the task's own branch, where the review
+reads it and the check on GitHub holds it, and the pull request names it. With
+the user there, say what it is and let them choose how to clear it, with what
+each answer costs:
 
 - **Undo the change that broke it**, with a revert commit rather than a rewrite,
   so nothing is lost and the history still shows what happened. The base is
@@ -535,9 +543,7 @@ section says instead. Which of the two holds, the run reads off the mark.
 
 **Which of the two happened**: with nobody there the last message names the
 issue, among what is theirs to decide or do, and with the user there the
-hook's handover has said it. A task that came back as an issue rather than
-as a merge is the single most likely outcome this mode has, and it is named
-at the offer for that reason.
+hook's handover has said it.
 
 ## Step 4 — Review it
 
@@ -953,7 +959,7 @@ the run does not know which case this is, and naming one anyway claims what
 nobody read.
 
 In all three the merge itself is still not yours to perform. The handover, the
-same text the two setup skills hand a merge over with:
+same text the setup hands a merge over with:
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text merge-handover`
 
@@ -988,29 +994,20 @@ of the arming or of the restart is not that: the task is in hand until its
 merge is proven, and its merge is what is missing, so it goes as "A guard's
 block, with nobody there" above says, the issue, the task put down, the next
 taken; whether the classifier lets
-`gh run rerun` through with nobody there is not measured. Start condition 5
-rules the first two out at the start alone, where it reads auto-merge and the
-gate, so that auto-merge switched off or a gate taken away since is met here as
-above. It cannot touch the third, which is a state of one pull request and not a
-property of the repository, and it is not reported as a missing gate. A
-`behind:` is worked through there like anywhere else, since the rebase needs
-nobody, and so is the two-minute wait on a check that has not started; a second
-`behind:`, a wait that runs out, a value the enumeration cannot place and a `no
-answer:` are all stops with the reason named — the last of them with the command
-and the message that came back in place of a value, since there is nobody here
-to hand it to.
+`gh run rerun` through with nobody there is not measured. The first two were
+ruled out when the mark was written, so that auto-merge switched off or a gate
+taken away since is met here as above. A `behind:` is worked through there
+like anywhere else, since the rebase needs nobody, and so is the two-minute
+wait on a check that has not started; a second `behind:`, a wait that runs out,
+a value the enumeration cannot place and a `no answer:` are all stops with the
+reason named — the last of them with the command and the message that came back
+in place of a value, since there is nobody here to hand it to.
 
-**Then the wait, and this is where attended and unattended part company.**
-
-**Attended, check once whether it landed** — do not poll in a loop. If it has
-not, say what it is still waiting on and offer the next step; do not block the
-session. Somebody is sitting here, their next message costs nothing, and half an
-hour of a held-open session is half an hour of theirs. That is the whole of the
-rule where a person is waiting with you, and it is the only place it holds.
-
-**Unattended, the wait happens in this answer or it does not happen at all.**
+**Then the wait, in this answer, with them there as with nobody there.**
 Nothing wakes a run: the answer that ends here ends the run, whatever it promised
-about reporting back. So block on the checks instead, which needs nobody:
+about reporting back, and with them there it would leave them to say that a
+merge has landed which GitHub makes by itself. So block on the checks, which
+needs nobody:
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text wait-for-merge`
 
@@ -1037,9 +1034,10 @@ platform is already holding it.
 **A check coming back red is a finding like a review finding, not a reason to
 stop.** Resolve it, rebuild, and let step 4 run again on what changed — that rule
 is written there and it is the one that holds; do not answer this with a second
-review rule here. Push only what that round has read, then wait again. The
-pull request stays open and the arming
-stands through all of it. **There is no cap on the rounds.** Rework after a
+review rule here. Push only what that round has read — with the user
+there, only what step 5 has shown them, since what they released has changed —
+then wait again. The pull request stays open and the arming stands through all
+of it. **There is no cap on the rounds.** Rework after a
 review finding has none either, short of the same harm coming back after the
 third repair, where the rule on findings in step 4 ends the task.
 
@@ -1131,224 +1129,18 @@ that merge and say which pull request it is.
 
 ## Unattended mode
 
-`--auto` replaces the user's approval with a green check suite. Same stages, same
-checks — only the gate differs. This section is reached two ways, and the mark
-tells them apart: from the cut at the end of an unattended planning, where
-`.claude/unattended.local` already stands with this run's commit and `build` on
-its second line; or directly, where the entry point routed a ready task under a
-finished spec here with `--auto` typed and no mark exists yet.
+With nobody there a green check suite stands in the place of the user's
+approval. Same stages, same checks — only the gate differs.
 
-**Refuse to start** unless all five hold, and say which failed — with one
-exception, on the direct route, for what the setup of the mode can put right,
-which the paragraph after the list gives. Four of them were
-already read at the end of the sharpening where this run came through planning,
-and they are read again here, for two reasons: the direct route has no
-sharpening and no question, so here is the first time they are read on it; and
-what they read — a gate, a setting, a class — can change between
-the question
-and the build. The third is read here only, because it needs the tasks to exist.
-A refusal on the planning route also ends with the mark that route wrote going,
-as at every stop with a reason, since the run ends here.
-
-**Read them by one call, on both routes**: run
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions` once, with the shell,
-with the issue numbers of the tasks in range as its arguments — the open
-tasks under the spec this run builds, as step 2's readiness query lists
-them, and an issue the person answered with changing it at the start — and `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` behind it in
-the same call, so that the one call reads all five. The program reads 1, 2,
-3 and 5 as the list describes them, off the main branch as last
-fetched and off GitHub, fetching nothing, and prints one line for each:
-that it holds; that it does not hold, and the cause; or that it is not
-established, the query that did not answer and its message, which is a
-condition that does not hold, said as not established and never read as a
-yes or a no. For 4 it prints that the hook reads it, and the hook on this
-call puts the mode beside the result, as the item of 4 below says. Read
-none of the four yourself beside that call: read separately, not all five
-get read at the build's start. The five, what each line is about, and what
-the run says where one does not hold:
-
-1. No class in `checks.md` is `empty`. Every one is `filled`, or `skipped` in
-   one of its two forms. `empty` means undecided, and an undecided check
-   approves nothing. Nor does a table that holds no row, or a main branch
-   that carries no `checks.md`: on either this condition does not hold.
-2. A failing gate genuinely blocks a merge on the remote — not the model's
-   judgement that it looks fine, and not a rule the account running this can
-   step over. A gate is a required status check: `required_status_checks` in
-   classic protection, or a ruleset's rule of that type; a protection that
-   requires no check is no gate. This runs as whoever the tooling is
-   authenticated with; on a repository the user owns, that is an admin. Each
-   kind of gate says whether it binds in its own place: classic protection in
-   `enforce_admins.enabled` together with `.permissions.admin`, a ruleset in
-   `gh api repos/OWNER/REPO/rulesets/RULESET_ID -q .current_user_can_bypass`,
-   with `RULESET_ID` taken off the rules `rules/branches/main` returned.
-   `never` binds; anything else does not, `pull_requests_only` included, since
-   that is a bypass at the merge itself. Reading only the classic field
-   reports a ruleset gate as absent, because that endpoint 404s where the gate
-   is a ruleset. Ask both sides — a gate binds if either binds — and refuse on
-   a gate that would not apply here: an unattended run has nothing else
-   standing between a red suite and the main branch. So this condition holds
-   where a side answered with a gate that binds, whatever the other did; it
-   does not hold where none binds and every query that could show one answered.
-   Where no answer showed a gate that binds and a query that could show one
-   did not answer — a side's own, the query of a ruleset its rules named, or
-   for a classic gate without `enforce_admins` the repository's query for
-   `.permissions.admin` — this condition is not established; say so rather
-   than reading the silence as a yes or a no. This is also what makes the run
-   able to merge at all: see 5.
-3. No task in range is blocked by anything outside the range.
-4. Claude Code runs in auto mode. Read it by running
-   `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-permission-mode` once, with the shell,
-   in the one call with `libexec/devloop-start-conditions` above:
-   the program prints one line, and the hook on that call puts the mode
-   beside its result, the value and the label the status bar shows for it —
-   the field `permission_mode` of a hook's input is the one place the mode
-   stands, and no file, setting or variable carries it. `auto` holds. Every
-   other mode fails, `dontAsk` and `bypassPermissions` included, since with
-   nobody there the classifier and the hook on permission prompts are what
-   answer in a person's place, and so does a mode that could not be read: no
-   statement beside the result, or the statement that the input carried no
-   `permission_mode`. Allow rules are not read. Where it fails, say so — that
-   the run without them does not start; that Claude Code has to run in auto
-   mode, the mode set now named as the status bar shows it; how to switch,
-   Shift+Tab in the terminal, and then to type `/devloop:start-work --auto`, the
-   input named as they type it in Claude Code and never the flag alone; and that
-   without the flag the planned tasks are built with them — on the direct route
-   and after a planning alike.
-   Where the mode could not be read, "When a command does not answer" holds and
-   no wording of its own: the command, and the message or the missing statement
-   in its place.
-5. The repository can actually merge without a person. Two things have to hold,
-   both read off GitHub and not off `environment.md`: auto-merge is enabled
-   (`gh api repos/OWNER/REPO -q .allow_auto_merge`), and a gate exists for it to
-   wait on. The second takes both queries from step 6, for the reason given
-   there: `gh api repos/OWNER/REPO/branches/main/protection` is blind to rulesets
-   and needs admin, so only a body reading "Branch not protected" means none, and
-   `gh api repos/OWNER/REPO/rules/branches/main` is blind to classic protection.
-   A gate found by either is a gate, a required check as in 2. Where one of
-   the two is known to be missing, auto-merge off or no gate on either side,
-   this condition does not hold, whatever did not answer.
-   Otherwise, where no gate was found and either query did not answer, or the
-   query for `.allow_auto_merge` did not, this condition is not established —
-   say so rather than reading the silence as a yes or a no. Without a gate
-   there is nothing to arm: the platform has no gate to hold the pull request,
-   performing the merge is not the agent's to do, and nobody is present to do
-   it by hand — the run would build a task and then sit on a pull request
-   forever.
-
-   This refusal is about the run being able to finish, not about trusting it.
-   Say which of the two is missing and what would change it — the setup of
-   the mode, which the paragraph after this list reaches,
-   where protection is available, a public repository or a paid plan where it is
-   not — and say that the attended mode works unchanged in the meantime, because
-   there the person answering step 5 is the one who merges.
-
-**Where the mode is not set up, the direct route sets it up rather than
-refusing.**
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mode-set-up`
-
-Where one of those three does not hold and this section was reached directly,
-the person who typed `--auto` is there. Call `setup-checks` for its step 8
-alone: it puts what has to be asked and sets up what the
-answers allow, the gate with them. Step 8 is not reached while a class is
-`empty`, condition 1, and does not set a protection while a pull request is
-open: either stays a refusal, said with what would help. When it returns, the
-tree stands on the main branch as freshly fetched: on a yes read all five
-again, by the same call, and go on to the mark; on a no build this task with
-them there, as without the flag. Where this section was reached from
-planning, nobody is
-there to ask: refuse, say which of the three is missing and that typing
-`/devloop:start-work --auto` where a piece of work starts sets it up, the input
-named as they type it in Claude Code and never the flag alone, and the mark
-goes, as at every stop with a reason under "A guard's block, with nobody there".
-Conditions 1 and 3 are nothing that step can put right: say what
-would help there, as before. Condition 4 is nothing it can put right either:
-there the run says what the list gives under 4, and where the mode could not be
-read, what "When a command does not answer" says.
-
-**Then the mark.** Where this run came through planning, `.claude/unattended.local`
-stands with the commit this run wrote and `build` on its second line; carry on.
-Where it stands with any other commit, another run wrote it — one still going in
-another window, or one that broke off — and this run does not start: say what the
-file holds, that one unattended run per working directory is the rule below, and
-do not delete it, since deleting it would leave that other run reading nothing
-at its next fork. Where it stands with `plan` on its second line, the planning
-that wrote it was told to halt before the build and never cleared its mark; that
-is the same case. The planning stage deletes such a mark instead when it picks
-a plan up, and the difference is who is in the room: there somebody is, here
-nobody may be. Where no mark exists, this is the direct route: write one now,
-with a shell command, since the tree stands on the main branch. First the
-fetch, three attempts, by the command under "When the main branch cannot be
-fetched or fast-forwarded" above; where the third fails too, stop as that
-section says, opening with that the run cannot read just now where the main
-branch stands on GitHub and that for that nothing is begun here — since
-nothing is fast-forwarded here and only the fetch can fail — the run without
-them does not begin, and no mark is written. On a fetch that answered, the
-mark, by the command below, which the hook on it lets run in auto mode alone,
-the mode condition 4 has read by now. The program reads the record of the
-mode and conditions 1, 2 and 5 again and writes the mark only where they
-hold; otherwise it names each that failed and why, and the run does not
-write the mark another way — with the person there, say which of these
-failed and why, as this section says for it above, and carry on with them;
-with nobody there, a stop with the reason named, under "A guard's block,
-with nobody there". The command:
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-command`
-
-**And where the mark is deleted**, so that creation and deletion stand in one
-place, and how, in one shared text, which stands at the rule for every stop
-with a reason under "A guard's block, with nobody there", at the standstill
-in step 6 and at the finishing sentence of this section, and in the planning
-stage and the cut at their endings, and brings back what the run set aside
-at a fetch: at the finishing sentence at the end of this section; at the
-standstill after three rounds in step 6, and at a refused arming there that
-ends the run; at the second `BEHIND`, the wait that runs out, the value the
-enumeration cannot place and the read that came back with no value, the
-stops of step 6; at a refusal above, where the run came through planning and
-wrote a mark that a refusal here ends; at a stop on a refusal with no task
-in hand, and at the stop where raising the issue for a task or recording
-its blocker is itself refused, both under "A guard's block, with nobody
-there"; at a stop on a check
-chain that did not finish inside its call in step 1, where no task is in
-hand — in step 3 the task ends instead; at a fetch that fails on its third
-attempt or a fast-forward that fails on what only they can clear, in step 1
-and in step 6, as "When the main branch cannot be fetched or fast-forwarded"
-says; on the user's word to stop; at the halt before the first build, which
-the cut does before this section is ever reached; and at the stops of the
-planning stage under its "With nobody there", which end the run before any
-build: where the whole of the work hangs on a question and no option is less
-committing, where a refusal before the build leaves the whole of the work
-hanging on it, and where the design choice in its Stage 3 leaves nothing
-standing or takes away the recommended draft. Not at a halt of
-`setup-checks` called with nobody there on the branch of a task: the task
-ends there and the run goes on. Each of those sites says so where it stands.
-A session that simply ends deletes nothing; the planning stage's pick-up
-rule and the refusal above are what meet the mark it leaves.
-
-Then settle what this run turns on: the scope, the sentence that will mean it
-has finished, and the main-branch commit it starts from — the same commit the
-mark carries. **The scope is the open tasks under the spec this run builds,
-those a review of this run adds under it among them, and before them an issue
-the person answered with changing it at the start.** None of it is said as
-the run opens: the message that opens the run ends no turn, and the room to
-object it gave would reach them only at the run's end; what of it they need —
-what was merged, what is open — stands in the last message, by the paragraph
-on it below.
-
-**None of it goes into a file — not the scope, not the sentence, not a count.**
-No hook watches for an unattended run, so a file of that kind is read only by
-the run that wrote it, which is bookkeeping in the coat of a safeguard. **The
-mark is the one file this mode writes, and it is not that kind**: it bounds
-nothing and enforces nothing, it answers a question the run cannot re-derive
-later — which mode it is in, and how far it may go — and it is read at every
-fork by parts of the run that did not write it in the same breath: the build
-after the planning, the subagent inside the build, the next session that
-finds it. What a run may not be is the reader of its own limit; the mark
-carries no limit.
-
-**What ends the run is the answer of step 2's readiness query: no task
-ready.** An issue under no spec does not keep it going; step 2 says that it is
-not taken.
+**The run builds the open tasks under the spec, those a review of this run adds
+under it among them, and before them an issue the person answered with changing
+it at the start. It ends where step 2's readiness query hands out no task.** A
+task blocked by an issue that is theirs to decide is passed over, and the rest
+is built. Nothing of it is said as the run opens: the message that opens the
+run ends no turn, and what of it they need — what was merged, what is open —
+stands in the last message. And no scope and no count goes into a file: the
+mark is the one file this mode writes, and it carries no limit, since a run
+may not be the reader of its own.
 
 Two things bound a single task. The turn-end hook runs the chain itself and
 hands the problem over after three turn-ends with the same classes failing —
@@ -1364,15 +1156,12 @@ against the same failing checks there stop the run. Step 6 says why its answer
 differs from the hook's. A wait that merely runs out stops nothing — it is reported, the
 pull request stays armed, and step 7 queries with it still open.
 
-**One unattended run per working directory.** Two share a checkout and a main
-branch and neither sees what the other is building. Same constraint that already
-allows only one build task at a time, not a second one. The mark is what makes
-it checkable: a second run finds the first one's and does not start.
-
-**A `.claude/autorun.local.md` lying about is stale, not an instruction.** It
-carries a standing instruction to keep taking tasks, and nothing writes or
-reads it. Delete it, and take the scope from this conversation; that it was
-deleted is not said: the last message has no place for it.
+**The mark goes at every end of the run and at none before**: at the finishing
+sentence below, at the standstill in step 6, at every stop with the reason
+named, here as in the planning, and where they take over or say to stop. A halt
+of `setup-checks` on the branch of a task ends the task and not the run. A
+session that simply ends deletes nothing; what meets the mark it leaves stands
+under "Going on alone".
 
 Emit the finishing sentence only when it is completely and unambiguously true —
 never to get out of the loop. Then the mark goes:
@@ -1383,21 +1172,9 @@ never to get out of the loop. Then the mark goes:
 `skipped (user)` row whose reason step 4 found no longer holding was left as
 it stood, since nobody was there to ask. Name each such row where the run
 ends — at the finishing sentence, or at whichever stop ended it — with its
-reason and what holds now, and not in every pull request. And, as the text
-above says: each change of theirs the run set aside at a fetch and still set
-aside, with the issue that shows both lines, and the branch their commits
-went onto, with the offer of a pull request for them.
-
-The last message is written as the text on the mark's deletion above says,
-in two groups and nothing outside them; the rows of the paragraph above go
-into the second. The description stands in that text, inserted at every end
-of the run with nobody there.
-
-A message from them stops the run, and the mark goes on it as above too.
-Neither how to read the diffs nor how to stop the run is said: the last
-message has no group for reading the git log, and at its end nothing is left
-to stop. If the session itself is gone, the mark it left is met by the rules
-above.
+reason and what holds now, and not in every pull request. It goes into the
+second group of that message, with each change of theirs still set aside and
+the branch their commits went onto, as the text above says.
 
 ---
 

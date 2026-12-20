@@ -39,11 +39,10 @@ where the spec of the task has named the checks — gets the tool it needs as
 the rule on installs in step 4 says.
 
 **This skill decides every class that is `empty`, on the branch it is called
-on, and lands nothing where another skill called it.** Four ways lead here:
+on, and lands nothing: that is its caller's.** Four ways lead here:
 
-- **From the setup of a project with code**, step 8 of `setup-project`, on
-  its branch: every class is `empty`, all are decided here, and the setup
-  lands them with the rest.
+- **From `setup-project`**, step 8, on its branch, in a project with code:
+  every class that is `empty` is decided here, and the setup lands them.
 - **From a build, for every class**, in the first task that brings code into
   a project set up without any: on the task's branch and before its review,
   with the person there or with nobody. The build lands them with the task.
@@ -56,17 +55,13 @@ on, and lands nothing where another skill called it.** Four ways lead here:
   names none, and otherwise for the table, its `runner:` line or its section
   on what the checks do not cover. And any skill the turn-end hook sent here
   on its branch, for the row of the table it named.
-- **Alone**, typed by the person or called by the entry point, where a
-  project with code still carries a class `empty`. On a branch that is not
-  the main branch the classes are decided there, and that branch's own pull
-  request lands them. Only with the main branch checked out does this skill
-  cut a branch of its own and land it, in step 7; where the main branch holds
-  no code, the code standing on a branch of the person's, nothing is decided:
-  say that the checks are decided on the branch that carries the code, and
-  stop.
+- **Alone**, typed by the person. On a branch that is not the main branch the
+  classes are decided there, and that branch's own pull request lands them.
+  With the main branch checked out nothing is begun here: run `setup-project`
+  for its section on where only the checks are open, which cuts the branch,
+  calls this skill on it and lands it.
 
-On the first three the branch is the caller's: stay on it rather than
-cutting one, and skip step 7.
+Stay on the branch that is checked out; this skill cuts none.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
@@ -78,12 +73,6 @@ cutting one, and skip step 7.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
-## When the main branch cannot be fetched or fast-forwarded
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-three-times`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-back`
-
 ## How to ask
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
@@ -93,9 +82,8 @@ cutting one, and skip step 7.
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
 This skill is reached with nobody there from a build alone, on the branch of
-a task, for every class or for a single one. Step 7 is never reached that
-way, so nothing of this skill's waits on a merge with nobody to say it has
-landed. What would have been a question goes like this:
+a task, for every class or for a single one. What would have been a question
+goes like this:
 
 - **The proposal of step 2** is not put: the run sets up what it would have
   proposed, and the pull request names every class with its tool or its
@@ -244,12 +232,11 @@ the proposal above standing before it in that message: one point per class
 with what it catches and its tool, and the reasons of the ones that do not
 apply, are what the answer is given on, and they do not fit the harness's
 choice widget by the bound of the output style of devloop. It asks whether
-to set them up so, and which of them they do not want. That message opens
-with why the question comes now: called alone, that the project is set up
-but not every check is decided yet, so that comes first; called by a build,
-that the task has brought the first code into the project, so its checks are
-set up before it is reviewed; called by the setup, nothing, the setup's
-first question having said it.
+they are to be set up so, and that they simply name one they do not
+want. That message opens with why the question comes now: where the project is
+set up already, that not every check is decided yet, so that comes first;
+called by a build, that the task has brought the first code, so the checks are
+set up now; in a first setup nothing, its first question having said it.
 
 There is no "some now and the rest later": `check` is red while a class is
 `empty`, so every class is decided now. A class they do not want in this
@@ -291,14 +278,6 @@ proposal.
 This step does not name the check commands to the person as something to
 grant: the decision falls in Claude Code's own prompt, which offers to allow
 a command permanently, and in auto mode no prompt comes.
-
-## Cut the branch, after the last question and before the first write
-
-Only where this skill was called alone with the main branch checked out, as
-the opening says, under the second of the names below. Everywhere else the
-branch is the caller's or the person's, and this step is skipped.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text cut-branch`
 
 ## Step 4 — Put each class in place: its tool, its target, its findings in stages
 
@@ -385,7 +364,7 @@ command and the message rather than recording a class as proven.
 as what was installed is in step 4. One line per class: what was
 broken, which target ran, what came back, and that it was put back. That is
 the caller's pull request where another skill called, handed up to it with
-the classes, and step 7's where this skill lands a branch of its own. A row
+the classes, and otherwise the one of the branch this stands on. A row
 that turns `filled` with no such line in the pull request that carries it
 reads as written by something else.
 
@@ -435,36 +414,14 @@ such a cell as well, but a commit does not fail on it.
 table, runs the whole target of every row that is `filled` and `Blocking:
 yes`, and is red while a class is `empty` in a project with code.
 
-## Step 7 — Land the suite, where this skill cut its own branch
-
-Skip this step wherever another skill called, and wherever this skill was
-called alone on a branch that is not the main branch. It runs in the one
-case in which this skill cut `devloop-checks`, and that branch has to reach
-the main branch before anything else happens: everything from here on reads
-`checks.md` from there. It lands the way the setup lands its branch, the
-body of its pull request carrying the red proof of step 5 for every class it
-switches on, and what was installed, as step 4 says.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text land-setup`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text wait-for-merge`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rerun-once`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text merge-handover`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text branch-deletion`
-
-## Step 8 — Close
+## Step 7 — Close
 
 Called by another skill, go back to it and say nothing to the person: the
 setup goes on with its step 9, a build with its review, and what was filled
 and what was skipped, each with its reason, is handed up for the caller's
 pull request and its close. Called alone, say how many classes are `filled`
-and how many `skipped`, and why, in ordinary words; on a branch that is not
-the main branch, also that the checks stand on this branch and land with its
-pull request; and after step 7, once the merge is proven, go back to the
-entry point where it called. A class this run could not decide is named
+and how many `skipped`, and why, in ordinary words, and that the checks stand
+on this branch and land with its pull request. A class this run could not decide is named
 either way, with what would settle it: `check` stays red over it.
 
 ---

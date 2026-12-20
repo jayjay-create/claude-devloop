@@ -74,15 +74,6 @@ says how to read.
 - Found: "The bound ends a process group, its self-tests run under Windows
   too", where what the runtime of Git for Windows does is read and measured
 
-### In the desktop app the way devloop names into auto mode does not work
-
-- Wrong: `build-work` and `plan-work` tell the user to switch into auto mode
-  with Shift+Tab in the terminal; in the desktop app that key does not switch
-  the mode, so that a user there cannot start the run without them.
-- Should: the text names both ways into auto mode, that of the terminal and that
-  of the desktop app, in a wording the person approves before it is built.
-- Found: "Every handover and the steps for the PATH follow surface and system"
-
 ### A tool is called missing on a search that could not find it, and dropping the requirement recommended
 
 - Wrong: the run declared `re2js` missing on `brew search`, which searches
@@ -120,28 +111,6 @@ says how to read.
   exit code that was read is reported.
 - Found: "Six closing runs read off their logs, each on the defects it met."
 
-### With nobody there a red base, or a step of diagnose-bug that waits for a person, stops the run
-
-- Wrong: `build-work` step 1 says nothing of a red base with nobody there, and
-  `diagnose-bug`, which it sends a red test to, waits for a person at its step
-  6 and at a missing control document, so that the run stands still until
-  somebody looks.
-- Should: a run with nobody there repairs the base or files an issue and takes
-  the next task, and `diagnose-bug` says so for itself.
-- Found: read off the texts, 23 September and 17 October 2026
-
-### With nobody there the planning stops where a draft fails an item of its list
-
-- Wrong: `plan-work` stops with nobody there where the recommended draft fails
-  an item it was drafted against or no draft passes, and leaves the choice to a
-  person in a later session; one run stopped so, another redrafted three times
-  against the text.
-- Should: the run drafts again with the failed items named; where a second
-  round leaves no draft that carries every item, it cuts what hangs on that
-  item out of the scope, files it as an issue and plans and builds the rest.
-- Found: "The first planning run alone, measured on 14 September 2026 in
-  `devloop-test-o`" and the runs of 3 and 4 October 2026
-
 ### A gh call that waits for input hangs and ends a run with nobody there
 
 - Wrong: a `gh` call whose title reaches it as several unquoted words waits for
@@ -170,14 +139,12 @@ says how to read.
   "Short run read off its two logs, the ! after a no and the next start." and
   the runs of 16 and 19 October 2026
 
-### The halt after the planning says things of the plan that are not so
+### A verdict on a draft is restated as no failure before the question on the design
 
-- Wrong: two runs called a plan read that nobody had read and handed over a way
-  to try something not built yet, and two restated an item a checking agent had
-  failed as no failure, one of them in the message before the question on the
-  design, so that the user decides on a plan they take for checked.
-- Should: every verdict stands as the checking agent returned it, and the halt
-  says what was created and how it goes on, and nothing that did not happen.
+- Wrong: two runs restated an item a checking agent had failed as no failure,
+  one of them in the message before the question on the design, so that the
+  user decides on a plan they take for checked.
+- Should: every verdict stands as the checking agent returned it.
 - Found: "Six closing runs read off their logs, each on the defects it met."
 
 ## Milestone 14
@@ -185,8 +152,7 @@ says how to read.
 ### In a repository whose main branch is called master the commands name a branch that is not there
 
 - Wrong: the commands of `shared/cut-branch.md`, `shared/fetch-three-times.md`,
-  `shared/mode-set-up.md`, of `build-work`
-  and of both setup skills write `main`, the gate queries among them, while the
+  of `build-work` and of `setup-project` write `main`, the gate queries among them, while the
   hooks resolve the main branch; a user whose main branch has another name gets
   wrong answers on their protection or a run that stands still.
 - Should: the texts take the name from the one resolution the hooks use.
@@ -250,15 +216,12 @@ says how to read.
 
 ### A change to the checks themselves is merged without a review
 
-- Wrong: `setup-checks`, called on its own with the main branch checked out,
-  changes check targets and lands them with no review: its step 7 opens a pull
-  request of its own and arms it, and no step of the skill reviews the diff;
-  the setup of a project with code lands what `setup-checks` wrote on its
-  branch the same way. Called by a build the diff reaches the review of
+- Wrong: `setup-project` lands what `setup-checks` wrote on its branch, the
+  check targets among it, with no review: no step of either skill reads the
+  diff. Called by a build the diff reaches the review of
   `build-work` step 4 on the task's branch.
 - Should: a change to the check targets themselves goes through the diff review
-  like any other change, on the route of `skills/setup-checks/SKILL.md` step 7
-  and in the setup of a project with code too.
+  like any other change, in the setup of a project with code too.
 - Found: "A change to the check chain itself went to the main branch
   unreviewed, measured on 12 September 2026 in `devloop-test-o` on issue 49."
 

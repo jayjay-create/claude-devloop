@@ -62,9 +62,8 @@ there and is not.
 Where no `missing:` line stands in the answer, every file is
 on the main branch and this is not a first setup. Do not run the steps below:
 they ask questions that were answered once already, and re-asking them is how
-a working project gets talked into changing its mind — all but where the
-person's own word brought the run here, to change what they are there for:
-the section after this one.
+a working project gets talked into changing its mind — all but where one of
+the two sections after this one brought the run here.
 Where every file is missing, this is a first setup, whatever the tree holds, and
 the steps below run; a branch `devloop-setup` an earlier run left with something
 written on it is met at the cut, which says what happens with it. Where some
@@ -87,14 +86,10 @@ nothing is written over it: the person's language changes with what they
 write, not with the record. The section written is named under what
 changed, below, and so stands in the pull request step 10 opens.
 
-Where that program answers that the value is no name of a language — the
-section stands and `language:` carries something else — the record stands
-as well, so nothing is asked and nothing is written over it; the refresh
-says that the record of the language cannot be read, with the program's
-cause, and says it where nothing changed too, a finding being said whatever
-else is, as "How to ask" says of reporting; the line at the session start
-reads none until the record is
-mended, and `start-work` asks the language where nothing shows it.
+Where that program answers that the value is no name of a language, the record
+stands as well, so nothing is asked and nothing is written over it; the
+refresh says that the record of the language cannot be read, with the
+program's cause, and says it where nothing changed too.
 
 Cut the branch after the last question and before the first write, under the
 same name and rule as a first setup — the step below that stands between the
@@ -142,12 +137,15 @@ step 9.
 
 ## Changing what the person is there for
 
-Reached in a project that is set up, by the person's own word: that they
+Reached in a project that is set up: by the person's own word, that they
 want to be there for something else than they chose, or that the check on
-GitHub can start now. Of the steps below only the ones named here run. Take
-the answer from what they said, put question 1 of step 4 where that does not
-say which of the three it is, and store it as that step does. Then read the
-protection, as step 3 does:
+GitHub can start now; from the entry point, where no answer is stored on this
+machine; and from a stage that was about to go alone and found the protection
+or auto-merge gone, with the answer that is stored. Of the steps below only the
+ones named here run. Read the protection first, as step 3 does. Take the
+answer from what they said or from what is stored, put question 1 of step 4,
+under its condition, where neither says which of the three it is, and store it
+as that step does. Then:
 
 - **One of the first two answers, and no gate that binds**: run step 9. What
   it writes lands through step 10 in a pull request of its own, on the
@@ -161,16 +159,31 @@ protection, as step 3 does:
 - **The third answer**: nothing is taken back. The protection stays, and
   every task comes to them.
 
+Where they changed the answer, one sentence confirms it in the next message
+that ends a turn: under the first, that everything runs by itself after the
+idea from now on; under the second, that it does so once they have chosen the
+design; under the third, that they are asked at every decision.
+
 What step 3 finds in the way — no protection offered, an account that may
 not protect — is said as step 4 says it, and `every` is stored.
+
+## Where only the checks are open
+
+Reached in a project that is set up, holds code and carries a class still
+`empty`, from the entry point or from `setup-checks` typed by the person with
+the main branch checked out. Cut the branch as a refresh does, run step 8 and
+step 10, and go back to where this was called from; the next message that ends
+a turn says which checks run now, and which are off and why, in ordinary
+words. Where the main branch holds no code, the code standing on
+a branch of the person's, nothing is cut: say that the checks are decided on
+the branch that carries the code, and stop.
 
 ## Step 0 — Get on with it, and put what is about to happen into the first question
 
 What is about to happen is said in the first question this setup puts, and
 nothing is said before it: text before a tool call can land in a collapsed note,
 and why the questions come now is part of what the first question needs, as "How
-to ask" above says. Someone seeing this for the first time meets it where they
-answer, not above six commands they watch run.
+to ask" above says.
 
 Where the user has typed nothing but the command, their language is taken from
 what is already in front of you, as the opening of this file says — their own
@@ -359,8 +372,8 @@ how:
   organization too; any other answer is a command that did not answer, as
   "When a command does not answer" says.
 - **Whether a gate stands that binds the account this runs as**:
-  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions`, its line on
-  condition 2 and no other. `holds`: a required check stands on the main
+  `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-start-conditions`, its line on the
+  gate and no other. `holds`: a required check stands on the main
   branch, and this account cannot step past it. `does not hold`: none binds;
   a protection this account can step over counts as none and is not
   mentioned. `is not established`: a query did not answer, and the line
@@ -409,13 +422,8 @@ check setup's own question.
 
    In a project that was on GitHub already and has no gate that binds, the
    lines of the first two answers go on: that for this `main` gets
-   protected, so that changes come in through a pull request only, and that
-   this holds for everybody who works on the project, them included. At 80
-   columns the fields then fill thirteen lines, the most the output style
-   allows three answers; where the sentence of step 0 stands in the question
-   field too, the question being the first of the setup, they pass it by
-   one, and the question goes as text at the end of the turn, as the output
-   style says.
+   protected, and that changes then go in through a pull request only, for
+   everybody on the project, them included.
 
    Store the answer at once: `git config devloop.presence idea`, `design` or
    `every`. It is the person's on this machine and not the project's, holds
@@ -462,7 +470,7 @@ This workflow keeps two files of local state under `.claude/`:
 hook that reads a file of its own; and `unattended.local`, the mark an unattended
 run writes for itself where it steps out of the flow and reads at every place it
 forks on the mode, and which the hook on permission prompts reads, holding the
-session its third line names against the prompt's. Neither belongs in the
+session it names against the prompt's. Neither belongs in the
 repository. Make sure `.gitignore` covers both — add the paths if it does not,
 create the file if there is none — and do it here, where it is known, rather
 than leaving a later step to notice. A refresh does the same, since a project
@@ -674,10 +682,9 @@ read them from here; do not leave the reader to guess the API.
 
     A spec is an open issue with children. An unfinished planning carries
     `being-planned`. An issue under no spec has neither. **An open pull request is work
-    that is built and has not landed** — the ordinary way a session ends, not an
-    exception, because a build opens the pull request and then either arms the
-    platform or hands the merge over, and nothing moves until the user says it
-    has landed.
+    that is built and has not landed**: a build waits for the merge in the same
+    answer, so one that stands open is one whose wait ran out, whose checks went
+    red, or that GitHub does not merge by itself.
 
     What those two return, beside what each value is read for:
 
@@ -853,23 +860,36 @@ calls it.
    `enforce_admins` on. A protection that stands there and does not bind is
    not written over: what it requires stays required, and the check and
    `enforce_admins` are added to it. Read it back as step 3 reads it: the
-   line on condition 2 says `holds`. Where it does not, the protection did
+   line on the gate says `holds`. Where it does not, the protection did
    not take; that is a command that did not answer, and step 10 hands the
    merge over.
 5. Read which pull requests are open besides this one, `gh pr list --state
    open --json number,title`. The protection is set all the same, and the
    close names them.
 
-**Where the check cannot start** — point 1 read `false`, or the protection
-is this run's own and step 10 met `not started:` for five minutes after the
-pull request was opened: take that protection back, never one that stood
-before this run, and tell the person, in place of what step 10 says at that
-line, in the message that ends the turn and before the merge handover, which
-then goes without its own sentence on why GitHub does not merge: that the
-check does not start on GitHub and `main` is therefore not protected; that GitHub Actions is often switched off for the repository,
-which stands there under Settings, Actions, General; that for now
-everything runs with them; and that they simply say so once the check can
-start, and the protection is set up then. What step 4 stored stays.
+**Where the check cannot hold the branch, a protection of this setup's own is
+taken back**, never one that stood before it; one that requires `check` alone
+while no `.github/workflows/checks.yml` stands on the main branch is this
+setup's own too, left by a session that broke off. Otherwise nobody could bring
+anything into `main`. What step 4 stored stays. The person is told, in the
+message that ends the turn:
+
+- **It cannot start** — point 1 read `false`, or step 10 met `not started:`
+  for five minutes after the pull request was opened: in place of what step 10
+  says at that line and before the merge handover, which then goes without its
+  own sentence on why GitHub does not merge, that the check does not start on
+  GitHub and `main` is therefore not protected; that GitHub Actions is often
+  switched off for the repository, which stands there under Settings, Actions,
+  General; that for now everything runs with them; and that they simply say so
+  once the check can start, and the protection is set up then.
+- **It stays red** — the same checks after the third repair in step 10. First
+  disarm the pull request, `gh pr merge <number> --disable-auto`, which merges
+  nothing: without the required check GitHub would merge it red. Say that
+  the checks do not go green on GitHub, after three attempts either; which are
+  red, each with its cause; that `main` is therefore not protected yet and the
+  pull request stays open; and that they simply say so once the cause is gone,
+  and it goes on then. On that word the protection is set again by point 4 and
+  step 10 goes on with the pull request that stands.
 
 ## Step 10 — Land it
 

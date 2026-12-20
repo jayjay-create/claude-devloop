@@ -290,6 +290,14 @@ Hand it over in one of these forms, whichever fits:
 Say what you were trying to do, what you tried, and what the failure actually
 says. Then wait.
 
+**With nobody there** — `.claude/unattended.local` names this session,
+`CLAUDE_CODE_SESSION_ID` — nothing is waited for, at no stop of these steps:
+what would be handed over goes into an issue labelled `raised-here` and
+`needs-human`, recorded as a blocker of the task, and the build puts the task
+down and takes the next, as its section on a refusal with nobody there says.
+Where no task is in hand, the base being red, the run stops with the reason
+named.
+
 **What this finds beside the bug is not left in the conversation**: it goes
 into the report to the build that called this, which hands it to its review,
 or, where no build called it, into the message that hands over.

@@ -5,13 +5,10 @@ edit, and on every edit after that, until it works out what happened. And not
 earlier either: a branch cut before the questions stays behind when the user
 breaks off in the middle of them, looking like work begun and being none.
 
-The branch has a fixed name, one per place this is done: `devloop-setup`
-where this is the setup of the project, and `devloop-checks` where the check
-setup lands a suite of its own. Not a name made up for the run: the next run
+The branch has a fixed name, `devloop-setup`. Not a name made up for the run: the next run
 has to find the branch an earlier one left, and it finds it by this name.
 Read which of four cases holds before cutting, three off git and one off the
-platform — `git branch --list devloop-setup`, with `devloop-checks` in its
-place — and act on that one. In the first three the cut is a fresh
+platform — `git branch --list devloop-setup` — and act on that one. In the first three the cut is a fresh
 one, and it is made from the main branch as the remote holds it: fetch — three
 attempts, by the command under "When the main branch cannot be fetched or
 fast-forwarded" in this skill — read whether the main

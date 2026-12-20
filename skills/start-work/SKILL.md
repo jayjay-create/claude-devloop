@@ -166,14 +166,11 @@ it is named as the list below names an issue that holds a task up.
 
 - **An open pull request comes first**, ahead of every issue. It is work that is
   built and has not landed — closer to done than anything else on the list, and
-  the one thing that must not be started a second time. That is the ordinary end
-  of a session with somebody in it, not an exception: a build opens the pull
-  request and then hands the merge over, and nothing moves until the user says it
-  has landed. **Unattended it is not the ordinary end** — there the run waits for
-  the merge in the same answer, so a pull request still open at the start of an
-  unattended session is one whose wait ran out or whose checks went red, and it
-  is still armed. Read the platform for where it stands before deciding anything
-  about it, and do not arm it a second time. Name it by title and say which of
+  the one thing that must not be started a second time. A build waits for the
+  merge in the same answer, so one that still stands open is one whose wait
+  ran out, whose checks went red, or that GitHub does not merge by itself.
+  Read the platform for where it stands before deciding anything about it, and
+  do not arm it a second time. Name it by title and say which of
   these it is, read off the query's own columns and not off its branch name:
   - **`mine: true`, not a draft, `closes:` an open issue** — built, and waiting
     to land. This is the normal case.
@@ -224,8 +221,10 @@ would they like to build?
 
 **If an open pull request of yours is waiting to land, that comes before all of
 it.** It is one command from done and nothing else on the list is, and starting
-something new leaves it sitting there for another week. Say it is waiting and
-offer to land it. On a yes, that is `build-work` at step 6 and nothing before
+something new leaves it sitting there for another week. Where GitHub holds it
+already, `gh pr view <number> --json autoMergeRequest` answering anything but
+`null`, its landing is decided: nothing is asked, and `build-work` takes it up
+at step 6. Otherwise say it is waiting and offer to land it. On a yes, that is `build-work` at step 6 and nothing before
 it — their yes here is the gate, rather than an inference about what some
 earlier session did before opening it. On a no it stays open and nothing is
 lost, because the state is in the tracker and in git; that is not said. Take the
@@ -317,7 +316,7 @@ start work that may already be sitting in a pull request.
 **Stop here until they answer — but only where a question was asked.** Nothing
 of devloop's own in flight means a question and a stop: the offer of an open
 issue devloop did not write, or the open question. An open pull request of
-yours waiting to land means a question and a stop too, the offer to land it
+yours GitHub does not hold means a question and a stop too, the offer to land it
 above, and so does an issue that is theirs to decide. Anything else of
 devloop's own in flight, a map or a spec, means no
 question, so there is nothing to wait for: report where they stopped and which
@@ -351,7 +350,7 @@ it reads the same answer and takes a first setup or a refresh from there.
 
 If every file was there and a row of `docs/agents/checks.md` reads `empty`
 while the project holds code — its `check` target is red over that and names
-the classes — run `setup-checks`, and continue, saying nothing before it and
+the classes — run `setup-project`, which has a section for it, and continue, saying nothing before it and
 without asking: an undecided check approves nothing, and why its question
 comes now stands in the message that puts it. The case is rare, since the
 setup decides every class in a project with code and the first task that
@@ -360,16 +359,18 @@ written and pushed or merged by the person themselves, and by a project set
 up before the checks were decided so. This step reads the state and not the
 way to it.
 
-If what they asked for is to change what they are there for in this project,
-or they say the check on GitHub can start now, run `setup-project`, which
-has a section for it, and continue.
+If `git config devloop.presence` answers nothing, the project having been set
+up on another machine or before the setup asked — or if what they asked for is
+to change what they are there for, or they say the check on GitHub can start
+now — run `setup-project`, which has a section for it, and continue.
 
 ## Step 5 — Build it
 
 Which stage you enter depends on what step 2 found, and getting it wrong costs a
 skill load and a correction the user watches happen:
 
-- **An open pull request of yours they said to land** — nothing new starts on
+- **An open pull request of yours that GitHub holds, or that they said to
+  land** — nothing new starts on
   top of it. `build-work` picks up at its step 6, which is where reading the
   gate, arming the platform and handing the merge over already live; none of it
   is repeated here.
@@ -393,58 +394,15 @@ skill load and a correction the user watches happen:
   carries through to the tasks and into the build.
 
 Each stage says what it is doing next and does it. None of them asks permission
-to reach the following one; the decisions sit inside the stages. The one question
-a stage puts at a boundary — how the work runs on from the end of the sharpening
-— is not permission to go on: it goes on whatever the answer.
-
-**`--auto` travels with that choice.** Where it was typed, it is the word the
-stage reads, and the section at the end of this file says what it means;
-that the run goes on alone is not said here: they typed the flag, and the run
-going alone is their own choice. The stage then writes the mark that carries it
-further, so the word need not survive past that point.
+to reach the following one; the decisions sit inside the stages. Whether a
+stage runs with them or alone is what they chose for this project, and the
+stage reads it itself.
 
 ## How to talk while doing all this
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
-
-## Unattended
-
-    /devloop:start-work --auto
-
-The flag means: do alone everything that can be done alone. Sharpening the idea
-is the one part that cannot — it needs what only the user knows — so it runs
-with them whatever was typed. From the point where the idea stands, everything
-after it can: reading the code, the drafts, the design choice, the seams, the
-spec, the cut, the build, the merge. Each of those has something to be checked
-against instead of somebody to ask — the design against the user stories and
-exclusions settled in the sharpening, by an agent per draft; the seams against
-the code; the cut against the spec; the build against the check suite — and that
-check, not a claim that a mistake stopped costing anything, is what carries them
-alone.
-
-Without the flag, the planning stage asks once, at the end of the sharpening,
-how this piece of work should run from there, with three answers that differ by
-where the user is needed: everything built without them; the plan made without
-them and seen before anything is built; or everything put to them as it arises.
-With the flag that question is not asked — the flag is its answer — so the flag
-and an answer can never disagree. On the route that goes straight to a build,
-because a finished spec already has ready tasks or because an earlier run halted
-before its first build, there is no sharpening and no question, and the flag is
-the only thing that sets the mode there.
-
-Either stage checks the mode's preconditions before going alone and refuses,
-saying which failed, where one is missing: the planning stage reads the four it
-can before a cut exists, the build reads all five. Where the mode is not set
-up in this repository — the check setup offers it and records the
-answer — the flag sets it up: the
-stage that would go alone, the planning at the end of the sharpening or the
-build on the route straight to it, calls the check setup for that step
-there, with the person who typed the flag present. On a yes the run goes on
-alone; on a no it carries on with them.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
 ---
 

@@ -126,8 +126,8 @@ Covers: milestone 3 closes on the person's Mac in the terminal, and this
 milestone brings the hooks, the programs and the guards into a form that runs
 on each system and each surface of Claude Code that counts; cloud sessions are
 milestone 16's. And it brings the commands that keep a machine awake under
-Linux and under Windows, which `setup-checks` step 8 names for macOS alone,
-`caffeinate`.
+Linux and under Windows, where the run asks the person for it today; on a Mac
+Claude Code does it itself while the lid is open.
 
 The systems that count are macOS, Linux, Alpine and Windows with Git Bash.
 Windows without Git Bash does not count: every skill carries `shell: bash` in
@@ -228,10 +228,9 @@ version the closing runs of this milestone ran on, the highest where they ran
 on more than one, since only that number is measured, and is the one installed
 when (6) is built, with the check by which a session on an older version learns
 so before the first command; the commands that keep a machine awake under Linux
-and under Windows; and the two texts that name the terminal alone, "Shift+Tab
-in the terminal" in `build-work` and `plan-work` and "`/clear` empties it
-without leaving the terminal" in `untangle-idea`; each after the person has
-approved the wordings.
+and under Windows; and the text that names the terminal alone, "`/clear`
+empties it without leaving the terminal" in `untangle-idea`; each after the
+person has approved the wordings.
 
 (7) The virtual machines and the closing runs. It installs on the person's Mac
 and in every virtual machine exactly the version of Claude Code (6) names, with
@@ -257,9 +256,8 @@ when their order arises.
 
 ### 13. The build loop with nobody there (build)
 
-Covers: the question at the end of Stage 1 and in `setup-checks` step 8 with
-its fields and the record it writes; the seven start conditions, read by one
-program at the question and at the build; the mark, its guard and its deletion;
+Covers: what the person is there for, asked by the setup and read by the mark's
+program with the gate and auto-merge; the mark, its guard and its deletion;
 the build step with its subagent, the proof that a check guards its condition
 and the exit codes it reads; the merge — the arming, the two gate queries, the
 three refusal cases, the wait inside one answer, the branch deletion, the
@@ -271,36 +269,18 @@ with nobody there at a red or diverged base, at a failed fast-forward, at a
 question inside a task, in `diagnose-bug` and `build-prototype`, and in its
 last message; the answer Claude Code sends by itself when
 `askUserQuestionTimeout` runs out, as its page "All settings" says under that
-setting, which turns a run with the person there into one with nobody there;
-and `build-work` step 2 with the person there, the offer of a loose issue once
-the spec is closed.
+setting, which turns a run with the person there into one with nobody there.
 
 Ends as the third and the fourth sentence say. The runs:
-two on one fresh project, one through the planning under `--auto` and one on
+two on one fresh project, one through the planning and one on
 the direct route, each meeting the cases the blocks of its section name, read
 off the platform and the session logs;
-a third on a private repository under the plan Free of GitHub, where the mode
-cannot be set up, through `setup-checks` up to its step 8, meeting the case of
-the two blocks of this section on the reading before the question — the HTTP
-403 whose body says to upgrade or to make the repository public, at which no
-question is put and nothing is written —, which the two runs on the fresh
-project cannot meet, since the mode is set up there;
+a third on a private repository under the plan Free of GitHub, where nothing can
+go alone: the setup puts no question and says why;
 and a fourth on a public repository of the person's personal account, by a
 second GitHub account invited as a collaborator with write access and without
-admin rights — a condition the person establishes —, through `setup-checks` up
-to the end of its step 8 and answering yes, meeting the second case of the
-block of this section on the record saying no where the protection is refused
-once it is set: a collaborator may push and merge pull requests and allowing
-auto-merge for the repository is the owner's, as GitHub's page "Permission
-levels for a personal account repository" says under "Collaborator access for a
-repository owned by a personal account", "Create, merge, and close pull
-requests", and under "Owner access for a repository owned by a personal
-account", "Allow or disallow auto-merge for pull requests", and the reading
-before the question needs no special rights, so the question comes, and on the
-yes the switch of auto-merge is refused or reads back false and the record says
-no with that reading as its reason; public, since a private repository under
-the plan Free answers the reading before the question with 403; which sentence
-of step 8 the run meets, the run shows.
+admin rights — a condition the person establishes —, where the account may not
+protect the branch and the setup says so.
 
 Why here: directly after milestone 12 and before milestone 4. The runs of
 milestones 8 and 11 build and merge; on a repaired loop with nobody there
@@ -311,7 +291,7 @@ second variable in each.
 ### 14. The setup and the text with the person there (build)
 
 Covers: `setup-project`'s questions and steps from step 0 to step 9 and its
-refresh; `setup-checks`' steps 1 to 7 and 9 with the check table, the red
+refresh; `setup-checks` with the check table, the red
 proof and the skipped reasons; the planning issue's record and the pick-up of
 an interrupted plan; the guards other than the install guard, the hooks that
 run checks and their registration in `hooks/hooks.json`; the git commands of
@@ -388,8 +368,8 @@ done from not done, and how much it asks for.
 
 Two things enter the end of Stage 1 of `plan-work`, the empty frontier, here
 and are read from here by milestone 8: the stack — language, runtime,
-framework, database — which nothing in the set chooses today, and the look,
-where the work has an interface. Both are questions only the person can
+framework, database —, of which Stage 1 asks about the language and the
+framework in a project without code, and the look, where the work has an interface. Both are questions only the person can
 answer, and the second needs something to look at, which `plan-work` Stage 1
 already says does not let the idea stand while it is open. So the frontier is
 not empty while either is open, and the run does not go alone before it. Where
@@ -590,10 +570,6 @@ that answers it, or says that none does.
   small, the person or a measurable criterion, not the run that builds it.
   Source: `skills/brainstorming/SKILL.md` of `github.com/obra/superpowers` at
   `522986d`, "Size the Work" (milestone 13).
-- A fourth answer to the question at the end of Stage 1 of `plan-work`: the
-  person chooses the design, and the rest runs without them. Source: that
-  question in `skills/plan-work/SKILL.md`, the paragraph that opens with
-  "Three answers" (milestone 13).
 - Whether a finding of `review-changes` stands only with a concrete case, an
   input or a situation and the wrong result it leads to, checked again at the
   lines before it is reported, since with nobody there a wrong finding becomes
