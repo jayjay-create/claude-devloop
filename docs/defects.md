@@ -15,9 +15,7 @@ says how to read.
 - Wrong: a user whose git config gives no `user.name` or no `user.email` is
   told nothing: git guesses an address from the machine's name, the first
   commit carries it and the push makes it public, which cannot be taken back;
-  and with a git before 2.31 `git rev-parse --path-format=absolute` fails.
-  `README.md` says that devloop tells them if any of it is missing, and only
-  `gh` is looked at.
+  only `gh` is looked at.
 - Should: where git is missing or older than 2.31, or where git config gives no
   user.name or no user.email, devloop says so when a project is set up and when
   a piece of work is started, before the first commit, and gives the steps, as
@@ -130,11 +128,8 @@ says how to read.
   two kinds of checks without the question they call for. The user gets
   something else than they asked for.
 - Should: a decision about the idea, or on which checks a project gets, is a
-  question with a recommendation, and a yes is carried out; where a task turns
-  out to need a decision the spec did not take, the user is asked where they
-  are there, and with nobody there the run takes the solution most easily
-  taken back and names it in the pull request and in its last message; alone
-  the run settles only what has a right answer to look up.
+  question with a recommendation, and a yes is carried out; alone the run
+  settles only what has a right answer to look up.
 - Found: "Six closing runs read off their logs, each on the defects it met.",
   "Short run read off its two logs, the ! after a no and the next start." and
   the runs of 16 and 19 October 2026
@@ -189,8 +184,8 @@ says how to read.
   review that came back clean; nothing says that a lens may not change the
   code, and nothing holds the reviewed commit against the branch at the end.
 - Should: a lens reports and changes nothing, and at the end of the review the
-  reviewed commit is held against the branch; where the two differ the review
-  is made again.
+  reviewed commit is held against the branch; where the two differ, the
+  commits between them get a later round, as `shared/findings.md` says.
 - Found: "Reviewing agents built, measured on 11 September 2026 in
   `devloop-test-o` on task 47."
 
@@ -237,9 +232,8 @@ says how to read.
   build over several tasks is compacted wherever the context window is smaller
   than the 410,613 tokens such a run reached.
 - Should: what a run needs after a compaction reaches it again: every skill, as
-  `scripts/devloop-expand` prints it, is read against the limit the vendor
-  names, 5,000 tokens per loaded skill re-attached after a compaction and
-  25,000 in all, and split into several where it has to be.
+  `scripts/devloop-expand` prints it, is read against that limit and split
+  into several where it has to be.
 - Found: "Text inserted into a skill at load, measured on 17 September 2026"
 
 ### Setup, planning and every task in one session cost the user up to 410,613 tokens of context
@@ -258,7 +252,7 @@ says how to read.
 
 ### The last message does not say where what was built lies and how it is tried
 
-- Wrong: the last message of a run named neither the folder of what was built
+- Wrong: the last message of a run with nobody there named neither the folder of what was built
   nor a command that tries it, nor what one sees then, so that the user does
   not know how to go on.
 - Should: the last message says where what was built lies and how it is tried,

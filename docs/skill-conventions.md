@@ -3,9 +3,9 @@
 The rules for whoever changes devloop; `.claude/CLAUDE.md` loads them into every
 session of Claude Code in this repository. A rule comes in only where what it
 prevents does harm and can happen again, and where no program can check it and
-no text met at the work can say it. It has one or two sentences and carries no
-case, no source and no date. One that stands in the way of a change worth making
-is rewritten or taken out in that change, and never stepped past.
+no text met at the work can say it. It carries no case, no source and no date.
+One that stands in the way of a change worth making is rewritten or taken out in
+that change, and never stepped past.
 
 The longer form, with the case of each rule and every measurement, is read with
 `git show cf6a8e6:docs/skill-conventions.md`. A comment that names a heading or
@@ -20,7 +20,7 @@ a point this file does not carry means that form.
    the use does not clearly outweigh the upkeep nothing is built, and before
    such a repair it is asked first whether the part itself can go. An upper
    limit stands in `docs/size-limits.txt` for the code, for every skill, for all
-   the loaded texts together and for every document. The person alone raises
+   the loaded texts together and for every document under `docs/`. The person alone raises
    one, is asked at the merge, and is told then what grew and why the part
    cannot go.
 2. A find gets a block in `docs/defects.md` only where it has occurred or comes
@@ -207,8 +207,9 @@ writes one:
   difference in the command itself and not by what a server answers.
 - `PostToolUse` fires only after a call that succeeded, `PostToolUseFailure`
   after the others.
-- What the project has recorded is read off the default branch as last fetched,
-  and not off the working tree, which the run itself can change.
+- Whether a project is set up and which language it recorded is read off the
+  default branch as last fetched, and not off the working tree, which the run
+  itself can change.
 - A file of the project is read with CRLF as with LF: the carriage return at a
   line's end goes before the line is compared.
 - A program runs under bash 3.2 and under the awk of macOS, mawk, gawk and

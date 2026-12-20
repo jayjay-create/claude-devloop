@@ -39,14 +39,8 @@ back mechanically. Beyond that line is the person's.
   record where nobody is there, as milestone 7 says. It cannot decide whether
   something looks right: no check can answer that, it can only say whether the
   recorded names are used.
-- **What lands on the machine.** A tool the project declares in its own
-  manifest is the project's and lands inside the repository. A tool that lands
-  outside it stands by name in the plan or in the proposal of the checks the
-  person says yes to, one found missing only during the build is installed as
-  well, and the last message says what came onto the machine. A compiler or an
-  interpreter is installed only where it was named and is missing, in a plan
-  written without the person too; one that stands is never updated or replaced,
-  as `shared/install-tool.md` says.
+- **What lands on the machine.** What a run installs, and what it never updates
+  or replaces, `shared/install-tool.md` says.
 - **Beyond this machine.** Deployment, configuration, secrets, a first release,
   documentation for the people who will use the thing: nothing here builds
   them.
@@ -69,12 +63,11 @@ in this order.
    `shared/install-tool.md` says how, `README.md` says how to be asked before
    every install all the same, and why devloop guards none stands in
    `docs/roadmap.md` under "Decisions taken against".
-3. The hooks, the forms of a handover per surface and system, and the checks on
-   devloop's own development are held against the first sentence, pull requests
-   #307, #309 and #310. A command is handed over for a terminal window of the
-   person's own, and a guard looks a pattern up in the text of a call. Still to
-   do: the three runs of the fourth sentence, once for the three branches
-   together.
+3. Done on 20 December 2026, pull requests #307, #309, #310, #312 and #313.
+   The hooks, the forms of a handover per surface and system, and the checks on
+   devloop's own development are held against the first sentence. A command is
+   handed over for a terminal window of the person's own, and a guard looks a
+   pattern up in the text of a call.
 4. Milestone 9, the short skills.
 
 After them the milestones below are cut anew, in the order the sixth sentence
@@ -145,14 +138,12 @@ sessions of the desktop app, since whoever shuts devloop out of the panel shuts
 out whoever uses VS Code as it opens.
 
 Cloud sessions do not count here, the cloud threads of a project included:
-added to the person's claude.ai account, devloop loads in one with its hooks,
-and GitHub answers most of its calls there with 403 and a command it hands over
-cannot be typed on the machine the session runs on. They are milestone 16's,
-since this one would grow by a surface that shares neither the machine nor the
-way to GitHub with the others. What this milestone builds for them is the boundary, a
-protection that is partly there and does not show what is missing being worse
-than none: `README.md` says where devloop runs, which (6) writes, and devloop
-says at the start of a cloud session that it is not built for one.
+they are milestone 16's, since this one would grow by a surface that shares
+neither the machine nor the way to GitHub with the others. What this milestone
+builds for them is the boundary, a protection that is partly there and does
+not show what is missing being worse than none: `README.md` says where devloop
+runs, which (6) writes, and devloop says at the start of a cloud session that it
+is not built for one.
 
 This milestone takes the open blocks of milestone 3's subject — the install
 permission, its record, its question, its guard and the handover —,
@@ -528,15 +519,12 @@ once.
 Not decided here, and not to be read as content. Each names the milestone
 that answers it, or says that none does.
 
-- Whether a process started in the background survives across turns in a
-  devloop run (milestone 4).
 - Whether the classifier lets a start command through unattended, and which
   allow rule has to stand for a start command (milestone 4).
 - Whether a headless browser runs on this machine unattended, and who ends it
   (milestone 4).
 - Whether a look file can be read out of a stylesheet mechanically
   (milestone 7).
-- Whether a split skill loads its other halves when called (milestone 9).
 - What survives a compaction: the block on it in milestone 9's section of
   `docs/defects.md` holds the vendor's figures, and no run was compacted
   (milestone 9).
@@ -544,13 +532,6 @@ that answers it, or says that none does.
   the failure signature after arming is stable; the entry "A run stopped four
   times after arming auto-merge…" of the old roadmap names both
   (milestone 13).
-- Whether an idea whose destination is unknown can be produced on demand
-  (milestone 6).
-- The cost per branch: no milestone names it, each building milestone names
-  its own.
-- Which stack the interface bench gets; the person picks (milestone 4).
-- How many skills and how many control documents there are at the end
-  (milestones 7 and 9); both are counted in several places today.
 - The commit of Pocock's repository the comparison was read at; never pinned
   (milestone 10).
 - Whether `find-refactor-candidates`, which gets built and is reached when
@@ -608,8 +589,8 @@ that answers it, or says that none does.
 - Whether `review-changes` gets a lens on the callers of a changed function
   outside the diff, a lens on behaviour under load and a method for the edge
   cases its standards lens looks for, each read first against the recorded
-  runs, a new lens at the cost of one more subagent per round. Source:
-  `skills/ponytail-review/SKILL.md` of `github.com/DietrichGebert/ponytail` at
+  runs, a new lens at the cost of one more subagent in every first round.
+  Source: `skills/ponytail-review/SKILL.md` of `github.com/DietrichGebert/ponytail` at
   `4b36f09` (milestone 10).
 - Whether one spec over several independent parts of an idea does harm, where
   `plan-work` writes one spec and cuts it only into tasks; a rule waits for a
