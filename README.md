@@ -240,44 +240,27 @@ task names is broken on purpose once, to see the check that guards it go red, an
 what came back is written into the pull request. A check that cannot fail looks
 exactly like a check that passes.
 
-Hooks run without being asked: after every change made with the editing tool,
-the checks for that file, and at the end of every turn, every blocking check;
-a guard that, while the main branch is checked out, blocks the editing tool's
-writes, `git commit` and a `git push` to it — a file written through the shell
-is not stopped, and a push from another branch is not read, and neither is a
-commit or push run through a git alias; a guard that blocks `gh pr merge` in
-every form and names the command that arms auto-merge instead, so that the
-platform merges and not the agent — a merge through `gh api` is not read; a
-guard on the check table that reports a status in no allowed form right after
-the editing tool writes the table, and refuses a commit while the table holds
-one — a shell command that writes the table and commits in one go is read
-before it runs, so that one commit goes through and the next is refused, and a
-commit run through a git alias is not read. Two more: a guard that blocks the
-file marking an unattended run from being written in any mode but auto, and in
-auto mode too wherever your answers and this repository's set-up, read off the
-main branch and GitHub, do not allow a run without you; and a hook that
-answers no to every permission prompt while that mark stands and names the
-session that wrote it, so that a run with nobody there never waits at a prompt
-and a mark left behind touches no later session of yours. And a guard that
-blocks a command setting the identity of a commit itself — `git -c` or
-`--config-env` on `user.name`, `user.email` and the `author` and `committer`
-keys, `--author` on `git commit`, the variables `GIT_AUTHOR_…` and
-`GIT_COMMITTER_…`, `EMAIL` beside a git call, `GIT_CONFIG_KEY_…`, and `git
-config` writing or removing one of those keys — so that every commit carries
-the identity your git configuration gives and no address taken from a
-session's context, which the push would make public; a configuration file
-written another way, an include, a variable that points git at another file
-and an alias are not read. And a guard that turns down every command the agent
-sends to Claude Code's PowerShell tool and has the agent run the same command
-through bash, so that the guards above read it: on Windows, Claude Code sends
-shell commands to PowerShell by default for a claude.ai or Console account,
-where none of these guards would see them. The turn-end hook gives up after
-three attempts at the same failure and hands it to you, rather than looping.
-What it hands you is meant to be actionable in one step: a command to paste, a
-script that gathers the environment, a smaller case that reproduces the
-failure, or a question only you can answer. In an unattended run there is
-nobody to hand it to, so the same report becomes an issue against that task
-and the run carries on with the next one.
+Hooks run without being asked:
+
+- After every change made with the editing tool, the checks for that file; at
+  the end of every turn, every blocking check. After three attempts at the same
+  failure the run stops trying and hands it to you in a form you can act on in
+  one step: a command to type, a script that gathers the environment, a smaller
+  case that reproduces the failure, or a question only you can answer. In an
+  unattended run the same report becomes an issue against that task, and the
+  run goes on with the next one.
+- While the main branch is checked out, the editing tool's writes to the
+  project and `git commit` are blocked, so that work starts on a branch.
+- A command that gives a commit an identity of its own, such as
+  `git commit --author` or `git config user.email` with an address, is blocked.
+  Every commit carries the identity your git configuration gives, and no
+  address from the session becomes public with the push.
+
+The hooks on commands look for these forms in the text of a call and are no
+lock: a git alias or a command inside `bash -c` passes. What keeps unchecked
+code off your main branch is the required check on GitHub. devloop tells the
+agent never to merge itself and lets GitHub merge once that check is green, but
+no hook stops a `gh pr merge`.
 
 ## What it writes into your project
 
@@ -297,10 +280,9 @@ That style says that what devloop owes you is written in whole sentences, and
 where it stands: what you need for a decision in the question, everything else
 in the last message before devloop waits for you, and nothing of it in a
 collapsed note between the steps; and it keeps Claude Code's coding
-instructions. Where another plugin
-forces a style of its own and Claude Code loads it first, devloop's does not
-apply, and the run tells you so once in the session. Disable devloop and your
-style applies again from the next session on.
+instructions. Where another plugin forces a style of its own and Claude Code
+loads it first, devloop's does not apply. Disable devloop and your style
+applies again from the next session on.
 
 ## What is missing
 
