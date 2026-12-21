@@ -5,11 +5,11 @@
 # back: contents are read-only and the token is not persisted.
 #
 # stock-take, the name main requires it by, runs on ubuntu-latest what is read
-# off the files alone and installs nothing: its steps need python3 and git, and
-# the runner image carries both. The event fires with the type edited as well,
-# so that a title changed on an open pull request is read before it can be
-# merged; the three default types stand beside it, since naming one type names
-# them all.
+# off the checkout alone and installs nothing: its steps need python3 and git,
+# and the runner image carries both. The event fires with the type edited as
+# well, so that a title changed on an open pull request is read before it can
+# be merged; the three default types stand beside it, since naming one type
+# names them all.
 #
 # hooks on every system runs scripts/devloop-hook-tests on ubuntu-latest,
 # macos-latest and windows-latest - there under the bash of Git for Windows,
@@ -40,11 +40,13 @@ jobs:
     timeout-minutes: 10
     steps:
       # The ref is the event's default, refs/pull/N/merge: the branch merged
-      # onto main as main stood when the run started, not the branch tip. One
-      # commit deep, the default: no step reads the history.
+      # onto main as main stood when the run started, not the branch tip. Two
+      # commits deep, where the default is one: the step on the version reads
+      # main, the first parent of that merge, and no step reads further back.
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       # Every handler under PreToolUse and the one under PermissionRequest in
       # hooks/hooks.json carries "onFailure": "block", and no handler under
@@ -109,6 +111,28 @@ jobs:
       # what makes it green.
       - name: the checks before a handover, each held against its green answer or its list of the lines read
         run: scripts/devloop-handover-checks
+
+      # A change to anything a user installs comes with another version, since
+      # a copy is laid down by its version, docs/skill-conventions.md, "How a
+      # skill is built". HEAD is the merge and its first parent is main, so
+      # what differs between the two is what the pull request changes. Red
+      # where a file under skills/, shared/, hooks/, libexec/, output-styles/
+      # or .claude-plugin/ is among it and .claude-plugin/plugin.json carries
+      # the version main carries: both versions are printed and every such
+      # file. Whether the version is higher than main's is not read.
+      - name: a pull request that changes what a user installs carries another version than main
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+          def git(*words):
+              return subprocess.run(("git",) + words, check=True, stdout=subprocess.PIPE).stdout.decode("utf-8")
+          changed = git("diff", "--name-only", "HEAD^1", "HEAD", "--", "skills", "shared", "hooks", "libexec", "output-styles", ".claude-plugin").splitlines()
+          main = json.loads(git("show", "HEAD^1:.claude-plugin/plugin.json"))["version"]
+          here = json.load(open(".claude-plugin/plugin.json"))["version"]
+          if not changed: print("the pull request changes nothing a user installs"); sys.exit(0)
+          if here != main: print("the pull request changes what a user installs, and the version: main carries %s, the pull request %s" % (main, here)); sys.exit(0)
+          print("the pull request changes what a user installs and must carry another version than main: main carries %s, the pull request %s, and it changes:" % (main, here)); print("\n".join(changed)); sys.exit(1)
+          PY
 
       # The title of the pull request says what changed, in at most 72
       # characters, with no date, no version number and no "the person",

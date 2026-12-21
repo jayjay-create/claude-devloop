@@ -894,7 +894,7 @@ nothing, the program asks once more and then ends with `no answer:` rather than
 spending the two minutes on it; say so with that command and that message.
 
 **The wait is bounded at two minutes, two calls of the program.** It reads for
-sixty seconds a call, every call to gh in it under `libexec/devloop-bounded` with
+sixty seconds a call, every call to gh in it bounded to
 ten seconds and none started once fewer than ten of 95 are left, so that the
 call stays under the 100 seconds the wait on the checks below gives a call,
 for the reason given there. Where it ends with `not started:`, call it once

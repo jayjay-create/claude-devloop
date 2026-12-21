@@ -52,6 +52,10 @@ twelve characters. Where the text a decision needs does not
 fit, it is not cut to fit: the question is asked as text at the end of the
 turn, with that text before it in the same message.
 
+**Whoever picks an answer in the widget reads it in their own voice**, so
+neither the label of an answer nor the line under it speaks with an "I" that
+is you, the one doing the work.
+
 **What stands last.** A handover or a question a skill wants alone in its
 message, or with nothing beside it, stands last in the message that ends the
 turn. Before it stand the text it needs and what else this turn owes them.

@@ -783,10 +783,6 @@ has the user type it.
 
 ## `shared/body-through-file.md`
 
-- **A body goes through a file passed with `--body-file`, not as a string in the
-  command.** Prose gets quoting wrong, and a body the shell mangled is not the
-  body that was written; to the guards a quoted string is a word of its command
-  and no command, so the file is the channel for the quoting alone.
 - **Before `gh` reads the body file, `libexec/devloop-body` writes the home
   directory in it as `~`, in one call with `gh` and with `&&` between the two.**
   Neither `gh` nor Claude Code takes the home directory out of a text, and a
@@ -804,9 +800,7 @@ has the user type it.
   other skill asks; a language the answer names holds, where it names none, the
   one it is written in, and an answer that shows neither is asked again.** No
   other skill asks since a first question in the block every skill loads would
-  act in every skill. The reasons of the question stand at the points under
-  `skills/setup-project/SKILL.md`, step 0, its refresh and `environment.md`, and
-  `skills/start-work/SKILL.md`, step 2.
+  act in every skill.
 
 ## `shared/command-does-not-answer.md`
 
@@ -856,14 +850,6 @@ has the user type it.
   whether the main branch stands there, switch and fast-forward.** A setup that
   lands by the person's hand may end its session before the fetch after the
   merge, and `git switch main` alone then cuts from the state before it.
-
-## `shared/editing-tool.md`
-
-- **A file whose content is text about commands — `environment.md`, the workflow
-  file, a body file — is written with the editing tool, not from the shell.**
-  The shell goes past the per-file hooks and gets quoting wrong; the guards are
-  not the reason, a quoted text being a word of its command and no command to
-  them.
 
 ## `shared/fetch-three-times.md`
 
@@ -1195,13 +1181,6 @@ has the user type it.
   of a command from those of a sentence or of JSON, so it leaves them where they
   are.
 
-## `shared/rule-not-written-down.md`
-
-- **That a rule is written already, and that nothing came out of the file, are
-  not said.** A text reaches the person only where they have to decide or do
-  something, something failed, something changed they did not start, or it is
-  the result.
-
 ## `shared/set-aside-at-start.md`
 
 - **At a start, a change still set aside is asked about before the answer is
@@ -1295,6 +1274,9 @@ has the user type it.
   it to a colleague, and not in catchwords.** A skill says what a text has to
   carry and the model words it each time, so how it sounds is said once, here,
   for every skill.
+- **Neither the label of an answer in the widget nor the line under it speaks
+  with an "I" of the work.** Whoever picks the answer reads it in their own
+  voice.
 
 ## `hooks/pre-tool-use-identity-guard.sh`
 

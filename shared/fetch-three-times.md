@@ -7,9 +7,10 @@ gets the line "When a command does not answer" gives a refusal the second
 attempt got past. Only the third failure stops the run, and
 what it says then, git's message among it, is given at each place. The command,
 whose output carries the message of every attempt that failed and whose exit
-code is the last attempt's; each attempt runs under `libexec/devloop-bounded`, which
-ends it after thirty seconds, the bound `libexec/devloop-setup-state` sets for its
-own fetch:
+code is the last attempt's; each attempt runs under
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-bounded`, which ends it after thirty
+seconds, the bound `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state` sets for
+its own fetch:
 
     ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-bounded 30 git fetch -q origin || { sleep 10; ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-bounded 30 git fetch -q origin; } || { sleep 10; ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-bounded 30 git fetch -q origin; }
 
@@ -28,9 +29,10 @@ the repetition one short outage stops a run with nobody there until somebody is
 back. This covers the fetch before a fresh cut, before the base of a task is
 read, after a proven merge, before the mark is written and before a pull request
 behind its base is rebased. It does not cover the reading of the setup state at
-the start of a session or a stage, which `libexec/devloop-setup-state --fetch` does
-itself: there a fetch that fails is said and the state as last fetched is read,
-as the line under that command says.
+the start of a session or a stage, which
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-setup-state --fetch` does itself: there
+a fetch that fails is said and the state as last fetched is read, as the line
+under that command says.
 
 **Where the third attempt fails too, or the switch to the main branch or its
 fast-forward fails, what follows depends on what is in the way, and the
