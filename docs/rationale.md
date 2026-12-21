@@ -653,6 +653,11 @@ has the user type it.
   review reads costs a round of the review at every breach.
 ### Step 4 — Review it
 
+- **Nothing of the task goes on before a report that opens with `Reviewed:`.** A
+  line that says the reviewers are at work looks like a review without a finding.
+- **The session reads commit and tree itself before and after every round.** What
+  a reviewer commits would be merged unread, and from the second round on the
+  one reviewer would have only itself to look at.
 - **Where the person is asked inside a task about the consequence of a
   decision of theirs, the question of the start is put without its first part
   and without its third answer; an answer to leave it is filed as an issue and
@@ -744,8 +749,8 @@ has the user type it.
 
 ### Review a change
 
-- **The review runs as an agent of its own, the session waits for it, and what
-  the reviewers cannot know is handed over in a file.** Started by the session,
+- **The review runs as an agent of its own that comes back once, and what the
+  reviewers cannot know is handed over in a file.** Started by the session,
   every reviewer reports to it by itself, and each report costs a request that
   reads the whole session again; a file carries the conditions and the harm as
   they stand, to every reviewer by its path, where Claude Code changes signs in
@@ -773,6 +778,10 @@ has the user type it.
 
 ### Run them
 
+- **The turn of the review stays open until the last reviewer has reported.**
+  Where Claude Code waits for a skill, the first text it ends a turn on goes to
+  the session as its report, and the build would go on over a review that has not
+  read anything yet.
 - **Each reviewer is handed, beside its lens and the diff: the command that
   prints the rule on findings, the spec and the task, the titles of the other
   open tasks, the findings on file, and what a refusal is and what holds for
@@ -780,10 +789,9 @@ has the user type it.
   is decided where the skill was called from.** A reviewer reads this skill
   nowhere and cannot ask, and one that was not given the spec calls a decision
   of it a mistake.
-- **A reviewer changes nothing in the project, a report without a finding names
-  the files read, and commit and tree are read before and after.** A lens that
-  fell over looks like one that found nothing, and what a reviewer commits would
-  be merged unread.
+- **A reviewer changes nothing in the project, and a report without a finding
+  names the files read.** A lens that fell over looks like one that found
+  nothing.
 
 ### The report
 
