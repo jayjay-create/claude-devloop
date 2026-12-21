@@ -122,8 +122,7 @@ something differently for it.
   raises `version`, once per branch, since a copy is laid down by its version.
 - **Who may invoke a skill.** A skill is locked, `disable-model-invocation:
   true`, only where no other skill has to start it, since a locked one refuses
-  the call. `start-work` is what the person types; `record-lessons` no skill
-  starts, and its description would stand in every session for nothing.
+  the call. `start-work` is what the person types.
 - **Works with nothing else installed.** No skill calls into another plugin or
   relies on its hooks. A skill of devloop that is missing is a stop that says
   what mends it.

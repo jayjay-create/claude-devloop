@@ -10,7 +10,6 @@ skills/build-work/SKILL.md:0
 skills/cut-into-tasks/SKILL.md:0
 skills/diagnose-bug/SKILL.md:0
 skills/plan-work/SKILL.md:0
-skills/record-lessons/SKILL.md:1
 skills/research/SKILL.md:0
 skills/review-changes/SKILL.md:0
 skills/setup-checks/SKILL.md:0

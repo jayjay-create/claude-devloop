@@ -111,7 +111,8 @@ skills changes with it.
 Ends as the third and the fourth sentence say. Its audit covers every change
 since `6075ef8`. Its runs also show whether a build that reads the project's
 rules before it writes code avoids the mistake a rule names; where it does not,
-no run writes rules any more, since nothing else speaks for them.
+no run writes rules any more, since nothing else speaks for them. And they show
+whether what the person corrected in one task comes back in a later one.
 
 Why here: before every other milestone that is open, since each of them adds to
 these texts, and a user pays for them in every session.

@@ -778,15 +778,6 @@ has the user type it.
   GitHub they did not initiate, which stays in the conversation, in the message
   that ends the turn.
 
-## `skills/record-lessons/SKILL.md`
-
-### When this repository is the workflow
-
-- **A lesson about something missing or known to be broken goes into
-  `docs/defects.md` as a block where it does a harm the second of the six
-  sentences of `docs/skill-conventions.md` names, and nowhere otherwise.** A
-  list that takes every find is read by nobody and gives each the same weight.
-
 ## `shared/body-through-file.md`
 
 - **Before `gh` reads the body file, `libexec/devloop-body` writes the home

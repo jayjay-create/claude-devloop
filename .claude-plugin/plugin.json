@@ -1,6 +1,6 @@
 {
   "name": "devloop",
-  "version": "0.234.0",
+  "version": "0.235.0",
   "description": "From idea to merged, reviewed code \u2014 a guided development loop for Claude Code",
   "license": "MIT",
   "author": {
@@ -19,7 +19,6 @@
     "./skills/cut-into-tasks",
     "./skills/build-work",
     "./skills/diagnose-bug",
-    "./skills/review-changes",
-    "./skills/record-lessons"
+    "./skills/review-changes"
   ]
 }
