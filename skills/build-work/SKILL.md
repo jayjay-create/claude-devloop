@@ -571,13 +571,23 @@ review reads commits. Then write into a file, as the rule on a body above "Step
 - the `Guarded conditions` list the build handed up;
 - the sentences the run has added to the spec or the task since the build began.
 
-Then call `devloop:review-changes`, named with its prefix, since Claude Code
-ships a review of its own beside it, with the path of that file as its argument.
-It runs as an agent of its own, the call waits for it, and what comes back is
-one report over all its lenses. Where the report says that the commit or the
-tree changed under the review, read what changed: a commit gets a later round,
-and what a reviewer changed in the tree is taken back alone, read with `git
-diff` first, the person's own open changes staying as they are.
+Then read `git rev-parse HEAD` and `git status --short`, and call
+`devloop:review-changes`, named with its prefix, since Claude Code ships a
+review of its own beside it, with the path of that file as its argument. It runs
+as an agent of its own. Where the call comes back before its report, end your
+turn: the one report over all its lenses comes by itself and starts the next.
+
+**Nothing of this task goes on before that report is there**, no repair, no
+question to the person and no pull request. It opens with `Reviewed:` and the
+commit, and in a first round carries a section for every lens. What opens
+otherwise is no report: where it says that the reviewers are still at work,
+theirs are waited for the same way, and where nothing more comes, the review is
+called again.
+
+Then read the commit and the tree again, after every round: a reviewer changes
+nothing, so where the two print something else, a commit gets a later round, and
+what a reviewer changed in the tree is taken back alone, read with `git diff`
+first, the person's own open changes staying as they are.
 
 What a finding is and what follows from it:
 

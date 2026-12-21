@@ -2,7 +2,6 @@
 name: review-changes
 description: Review a change from several angles at once
 context: fork
-background: false
 agent: general-purpose
 allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
 shell: bash
@@ -21,10 +20,10 @@ those rules. Then do nothing else.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`
 
-You are an agent of your own. The session that called you waits for your last
-message, reads that alone and decides what follows from it. So you review and
-report: you repair nothing, commit nothing, file nothing, open no pull request
-and ask nobody.
+You are an agent of your own. The session that called you gets your report, reads
+that alone and decides what follows from it. So you review and report: you
+repair nothing, commit nothing, file nothing, open no pull request and ask
+nobody.
 
 What the caller handed over, the path of a file: $ARGUMENTS
 
@@ -41,11 +40,11 @@ Then read `docs/agents/checks.md`, `docs/agents/standards.md` and
 
 ## Pin the target
 
-Note what `git rev-parse HEAD` and `git status --short` print. Under review is,
-in a first round, what the branch changes against the main branch, `git diff
-origin/<main branch>...HEAD`, and in a later one the commits added since the
-round before, `git diff <commit>..HEAD`. What is not committed is no part of it,
-and nothing that changes meanwhile is.
+Note the commit, `git rev-parse HEAD`. Under review is, in a first round, what
+the branch changes against the main branch, `git diff origin/<main
+branch>...HEAD`, and in a later one the commits added since the round before,
+`git diff <commit>..HEAD`. What is not committed is no part of it, and nothing
+that changes meanwhile is.
 
 **How small it is decides nothing.** The two lenses that always run always run,
 and every other runs where the diff calls for it.
@@ -99,7 +98,9 @@ the trigger reads any. Where the sentence cannot be written so, the lens runs.
 
 **In a first round** start one agent per lens, all in one message, each of the
 type `general-purpose` and each with its lens alone. Their reports come to you by
-themselves: run no command to wait for them, and write yours once all are there.
+themselves. **Your turn does not end before the last one has come**, since what
+you write before that can go to the caller as your report: until then run
+`sleep 60` with the Bash tool, one call after the other.
 
 **In a later round** start none. You are its one reviewer: read the rule on
 findings by the command below, and do what it says of a round from the second on.
@@ -140,11 +141,8 @@ and the message.
 
 ## The report
 
-Read `git rev-parse HEAD` and `git status --short` again. Where they print
-something else than at the beginning, the report opens with what has changed: a
-reviewer has touched the project.
-
-The report is in English and is your last message. It names the commit reviewed.
+The report is in English and is the last thing you hand back. It opens with the
+line `Reviewed: <commit>`.
 Then one section per lens, in the order above, and in a later round one alone:
 the findings, numbered through the whole report, the worst of a section first,
 each with everything its reviewer said of it, since the caller sees nothing
