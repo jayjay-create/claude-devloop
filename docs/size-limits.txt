@@ -20,7 +20,7 @@ scripts 64211
 .github 10349
 skills+shared+output-styles 374034
 docs/roadmap.md 3500
-docs/defects.md 16104
+docs/defects.md 13450
 docs/plan.md 38383
 docs/rationale.md 89601
 docs/skill-conventions.md 14871
@@ -30,7 +30,7 @@ cut-into-tasks 18209
 diagnose-bug 19421
 plan-work 70197
 research 1235
-review-changes 27233
+review-changes 9957
 setup-checks 40109
 setup-project 93496
 start-work 29726

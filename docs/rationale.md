@@ -744,38 +744,52 @@ has the user type it.
 
 ### Review a change
 
+- **The review runs as an agent of its own, the session waits for it, and what
+  the reviewers cannot know is handed over in a file.** Started by the session,
+  every reviewer reports to it by itself, and each report costs a request that
+  reads the whole session again; a file carries the conditions and the harm as
+  they stand, to every reviewer by its path, where Claude Code changes signs in
+  the argument of a skill.
+
+### Pin the target
+
 - **A lens is one reading of the whole diff by a reviewer given no other lens;
   the report's one section per lens is the record of how many ran, and no number
   is said.** A report counting five lenses where two reviewers carried them says
   something untrue about the run's own work, and a number of lenses is nothing
   the person decides or acts on.
-### Pin the target
 
-- **Which commits the review covers is not said; the pull request of the gate
-  names them.** It asks nothing of the person.
 ### The two lenses that always run
 
 - **The spec lens reads each condition against the `Guarded conditions` list; a
   missing entry, a red from somewhere else, or no list at all is a finding.** A
   check that stands beside its condition looks exactly like success.
+
+### The lenses that run when they apply
+
+- **A lens that does not run is named with the words of its trigger, negated item
+  by item.** Whoever holds the diff can check that sentence against it, where a
+  judgement or a narrower fact hides that the lens was called for.
+
 ### Run them
 
-- **Each reviewer is handed, beside its lens and the diff, or from the second
-  round on beside the new commits and the harm found before: the command that
+- **Each reviewer is handed, beside its lens and the diff: the command that
   prints the rule on findings, the spec and the task, the titles of the other
   open tasks, the findings on file, and what a refusal is and what holds for
   it. A lens not read to the end over a refusal is not rerun, and what follows
   is decided where the skill was called from.** A reviewer reads this skill
   nowhere and cannot ask, and one that was not given the spec calls a decision
   of it a mistake.
-### The report, said to nobody
+- **A reviewer changes nothing in the project, a report without a finding names
+  the files read, and commit and tree are read before and after.** A lens that
+  fell over looks like one that found nothing, and what a reviewer commits would
+  be merged unread.
 
-- **The review's report is said to nobody; what became a task or an issue
-  reaches the person at the close of the step that owns the gate, and not in
-  this skill.** The findings reach the person once, at that close, and the
-  report is what is decided from; a task or an issue is something created on
-  GitHub they did not initiate, which stays in the conversation, in the message
-  that ends the turn.
+### The report
+
+- **The report goes to the caller alone; what became a task or an issue reaches
+  the person at the close of the step that owns the gate.** The findings reach
+  the person once, at that close, and the report is what is decided from.
 
 ## `shared/body-through-file.md`
 
@@ -955,8 +969,6 @@ has the user type it.
   question to the person about something that is not so; and a green test
   proves a finding wrong only where it shows the case, which the run that
   wrote the test is the last to see.
-- **A reviewer reads the rule by a command its prompt carries.** A rule retold
-  in a prompt loses the conditions the kinds turn on.
 - **From the second round on one reviewer reads the new commits, and no lens.**
   A decision of the person, since what a repair can break lies in the new
   commits and at the limits it sets, and every lens again there costs much and
@@ -969,6 +981,11 @@ has the user type it.
 - **The cause is repaired, once every reviewer has reported.** A repair of the
   one case a reviewer named brings the next variant of the same fault back in
   the next round.
+
+## `shared/findings-command.md`
+
+- **A reviewer reads the rule by a command its prompt carries.** A rule retold
+  in a prompt loses the conditions the kinds turn on.
 
 ## `shared/go-alone.md`
 

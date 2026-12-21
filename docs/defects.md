@@ -89,12 +89,9 @@ says how to read.
 
 - Wrong: a run that breaks a condition to see its check go red put the code
   back with `git reset --hard` or `git checkout`, without a look at the state,
-  and took uncommitted work with it, two runs, one of them its own repairs; a
-  review lens overwrote a file of the project, put it back with `git checkout`
-  and ended processes it had not started with `pkill`, and nobody was told.
+  and took uncommitted work with it, two runs, one of them its own repairs.
 - Should: what puts a break back takes back that break alone and is read with
-  `git diff` afterwards; a review lens makes its experiments in a copy under
-  `mktemp -d` and ends no process it did not start.
+  `git diff` afterwards.
 - Found: "`git reset --hard` without looking first, measured on 6 September
   2026 in `devloop-test-o`.", "Six closing runs read off their logs, each on
   the defects it met." and "Run under a no read off its log, the ! after the no
@@ -164,40 +161,6 @@ says how to read.
 - Found: "Six closing runs read off their logs, each on the defects it met."
 
 ## Milestone 5
-
-### A review lens that did not read counts as one that found nothing
-
-- Wrong: a lens came back with a placeholder saying there was nothing to say
-  while three others had named real findings, and six of twenty lenses fell
-  over in that run; nothing in the report tells the two apart, so that unread
-  code is merged as reviewed.
-- Should: every finding names the file, the line and the lines of the diff it
-  stands on, a lens that finds nothing names what it read, and a report without
-  either counts as not run and is made again.
-- Found: "A lens fell over and reported 'no findings', measured on 13 September
-  2026 in `devloop-test-o`."
-
-### A review lens changes the branch it reads, and the change is merged unread
-
-- Wrong: a lens committed to the branch and the summary of the review went out
-  over the commit before it, so that code no lens had read was merged inside a
-  review that came back clean; nothing says that a lens may not change the
-  code, and nothing holds the reviewed commit against the branch at the end.
-- Should: a lens reports and changes nothing, and at the end of the review the
-  reviewed commit is held against the branch; where the two differ, the
-  commits between them get a later round, as `shared/findings.md` says.
-- Found: "Reviewing agents built, measured on 11 September 2026 in
-  `devloop-test-o` on task 47."
-
-### A review lens the diff calls for is not run
-
-- Wrong: one run started no security lens over a diff with file paths, which is
-  what calls for it, and another wrote of lenses that had not run in words that
-  do not say why, so that code is merged as reviewed which the lens for it
-  never read.
-- Should: before the merge every lens the diff calls for has run, or the user
-  reads which one did not and why.
-- Found: "Six closing runs read off their logs, each on the defects it met."
 
 ### Findings of a review stay in the conversation, neither repaired nor filed
 
