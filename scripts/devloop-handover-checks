@@ -396,6 +396,15 @@ grep -rn 'libexec/' skills shared | awk '{ l=$0; sub(/^[^:]*:[^:]*:/, "", l); gs
       "lines",
       "silence: before every libexec/ in this line stands ${CLAUDE_PLUGIN_ROOT}/, the path a run calls the program by, or the sentence is written so that it names no program")
 
+check("own-documents",
+      "No loaded text names a document of devloop's own",
+      "skills/, shared/ and output-styles/",
+      r'''
+for f in $(git ls-files docs); do grep -rnF "$f" skills shared output-styles; done
+''',
+      "lines",
+      'silence: this line names no file that stands under docs/ here. A run in the project of a user finds none of them: the texts it loads name docs/agents/ and docs/adr/ of that project alone, "The texts devloop loads carry no date and no history" in docs/skill-conventions.md')
+
 check("shared-bodies",
       "Every shared text is a body",
       "shared/",
