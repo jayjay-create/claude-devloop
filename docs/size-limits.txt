@@ -16,13 +16,13 @@
 # ten percent above its part is red, and comes down to 105 percent of the part.
 
 hooks+libexec 191598
-scripts 54422
+scripts 64211
 .github 10349
 skills+shared+output-styles 399133
 docs/roadmap.md 3681
 docs/defects.md 16104
 docs/plan.md 38383
-docs/rationale.md 164457
+docs/rationale.md 90262
 docs/skill-conventions.md 15641
 build-prototype 26124
 build-work 155908

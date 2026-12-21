@@ -12,8 +12,9 @@ is the ordinary answer and the sum is what can raise it, never lower it.
 
 **Nothing in the shell holds that bound, so the run does.** `gh pr checks` has no
 timeout of its own, and `timeout` is not on a stock macOS, the same trap as
-`head -n -1` being a GNU extension. That is what `libexec/devloop-bounded` is for:
-the call above runs under it with 100 seconds, under the 120 seconds Claude
+`head -n -1` being a GNU extension. That is what
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-bounded` is for: the call above runs
+under it with 100 seconds, under the 120 seconds Claude
 Code gives one Bash call where nothing sets it, because by Claude Code's
 changelog a call reaching that limit is not ended but moved to the background
 and runs on, and a repeat would then start a second one beside it. A call that
