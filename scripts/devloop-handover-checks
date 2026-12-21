@@ -290,7 +290,7 @@ grep -l '^DEFAULT=\$(git symbolic-ref' libexec/devloop-record libexec/devloop-se
       want=lambda root, got: ["1", "4"])
 
 check("cases",
-      "A point of docs/rationale.md, docs/skill-conventions.md and the loaded texts tell no case",
+      "A point of docs/rationale.md, docs/skill-conventions.md and the loaded texts tells no case",
       "docs/rationale.md, docs/skill-conventions.md, skills/, shared/ and output-styles/",
       r'''
 python3 - <<'PY'
@@ -346,6 +346,8 @@ for n, line in enumerate(open("docs/defects.md", encoding="utf-8", errors="repla
         blocks.append(block)
     elif line.startswith("- ") and block:
         block[3].append(re.match(r"- \w*:?", line).group(0))
+    elif block and line.strip() and not line[:1].isspace():
+        print('docs/defects.md:%d: the block "%s" carries a line outside its three items, "%s"' % (n, block[1], line.strip()[:60]))
 for n, title, above, items in blocks:
     m = re.fullmatch(r"## Milestone (\S+)", above or "")
     if items != ["- Wrong:", "- Should:", "- Found:"]:
@@ -357,7 +359,7 @@ for n, title, above, items in blocks:
 PY
 ''',
       "lines",
-      'silence: the block that starts on this line with "### " carries the three list items "- Wrong:", "- Should:" and "- Found:" in this order and no other, "A defect is a block in docs/defects.md" in docs/skill-conventions.md, and stands under a heading "## Milestone <N>" whose milestone docs/plan.md carries as "### <N>. "')
+      'silence: the block that starts on this line with "### " carries the three list items "- Wrong:", "- Should:" and "- Found:" in this order, no other and no line outside them, "A defect is a block in docs/defects.md" in docs/skill-conventions.md, and stands under a heading "## Milestone <N>" whose milestone docs/plan.md carries as "### <N>. "')
 
 check("skill-heads",
       "Every skill's frontmatter names its directory, runs under bash and has a short description",
@@ -393,6 +395,27 @@ grep -rn 'libexec/' skills shared | awk '{ l=$0; sub(/^[^:]*:[^:]*:/, "", l); gs
 ''',
       "lines",
       "silence: before every libexec/ in this line stands ${CLAUDE_PLUGIN_ROOT}/, the path a run calls the program by, or the sentence is written so that it names no program")
+
+check("shared-bodies",
+      "Every shared text is a body",
+      "shared/",
+      r'''
+python3 - <<'PY'
+import glob
+for f in sorted(glob.glob("shared/*.md")):
+    text = open(f, encoding="utf-8", errors="replace").read()
+    lines = text.split("\n")
+    if lines[0].strip() == "---":
+        print("%s:1: a frontmatter opens it" % f)
+    for n, line in enumerate(lines, 1):
+        if line.startswith("#"):
+            print("%s:%d: a heading, %s" % (f, n, line[:60]))
+    if not text.endswith("\n") or text.endswith("\n\n"):
+        print("%s:%d: it ends on %s newline where it ends on one" % (f, len(lines), "no" if not text.endswith("\n") else "more than one"))
+PY
+''',
+      "lines",
+      'silence: the shared text this line names carries no frontmatter and no heading and ends on one newline, since devloop-text puts it into the middle of a skill, "How a skill is built" in docs/skill-conventions.md')
 
 check("no-bin",
       "The plugin has no directory bin/",

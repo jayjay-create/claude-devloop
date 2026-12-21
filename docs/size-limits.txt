@@ -17,7 +17,7 @@
 
 hooks+libexec 191598
 scripts 64211
-.github 12277
+.github 10349
 skills+shared+output-styles 399133
 docs/roadmap.md 3681
 docs/defects.md 16104

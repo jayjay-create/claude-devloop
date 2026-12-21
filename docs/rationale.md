@@ -1274,9 +1274,6 @@ has the user type it.
   it to a colleague, and not in catchwords.** A skill says what a text has to
   carry and the model words it each time, so how it sounds is said once, here,
   for every skill.
-- **Neither the label of an answer in the widget nor the line under it speaks
-  with an "I" of the work.** Whoever picks the answer reads it in their own
-  voice.
 
 ## `hooks/pre-tool-use-identity-guard.sh`
 

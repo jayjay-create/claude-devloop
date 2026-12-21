@@ -2,14 +2,10 @@
 
 The rules for whoever changes devloop; `.claude/CLAUDE.md` loads them into every
 session of Claude Code in this repository. A rule comes in only where what it
-prevents does harm and can happen again, and where no program can check it and
-no text met at the work can say it. It carries no case, no source and no date.
-One that stands in the way of a change worth making is rewritten or taken out in
-that change, and never stepped past.
-
-The longer form, with the case of each rule and every measurement, is read with
-`git show cf6a8e6:docs/skill-conventions.md`. A comment that names a heading or
-a point this file does not carry means that form.
+prevents does harm and can happen again, and where no text met at the work can
+say it; one a program can check stands here as what that check holds. It
+carries no case, no source and no date. One that stands in the way of a change
+worth making is rewritten or taken out in that change, and never stepped past.
 
 ## Before anything is built
 
@@ -93,10 +89,9 @@ something differently for it.
 - A comment says what the code does and why, and a measurement in one sentence
   with the version it was made on. It carries no history, and neither does what
   a program prints.
-- **A title says what changed, and nothing else**, the title of a pull request
-  and the first line of a commit: at most 72 characters, no date, no version, no
-  milestone and no "the person". `scripts/devloop-titles --title '<title>'`
-  reads one.
+- **A title says what changed, and nothing else**, the title of a pull request:
+  at most 72 characters, no date, no version, no milestone and no "the person".
+  `scripts/devloop-titles --title '<title>'` reads one.
 - A count of something stands where the thing is and nowhere else, and a figure
   a command gave is copied out of its output.
 - The person approves, before it is built, a text a user acts on or is shown. A
@@ -106,7 +101,7 @@ something differently for it.
 
     ---
     name: <directory name, exactly>
-    description: <menu entry: verb first, under ten words, no trigger conditions>
+    description: <menu entry: verb first, at most ten words, no trigger conditions>
     allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)
     shell: bash
     ---
@@ -119,8 +114,7 @@ something differently for it.
   Claude Code runs that line wherever it stands, so no skill carries it as an
   example. It runs the program the frontmatter grants and no other: `cat` is
   refused.
-- A shared file is a body: no frontmatter, no heading, one newline at its end,
-  and a program of devloop named as `${CLAUDE_PLUGIN_ROOT}/libexec/<program>`.
+- A shared file is a body: no frontmatter, no heading, one newline at its end.
 - What a run receives is what `scripts/devloop-expand skills/<skill>/SKILL.md`
   prints, and a change to a skill or a shared text is read there.
 - A new skill gets its line in `.claude-plugin/plugin.json` and in
@@ -134,7 +128,8 @@ something differently for it.
   relies on its hooks. A skill of devloop that is missing is a stop that says
   what mends it.
 - A program a loaded text or a hook calls stands in `libexec/`, never in a
-  directory `bin/`, with which claude.ai and Cowork install no plugin.
+  directory `bin/`, with which claude.ai and Cowork install no plugin, and a
+  loaded text names it as `${CLAUDE_PLUGIN_ROOT}/libexec/<program>`.
   `scripts/` holds what devloop is developed with.
 
 ## How a rule is written into a skill
@@ -153,8 +148,6 @@ something differently for it.
   reason of the run's buys an exception, no step is skipped on a claim the step
   itself would check, and a trigger is denied in its own words and not with a
   narrower fact.
-- What a run owes the person has a place: the question, or the message that ends
-  the turn. A text between two tool calls does not reach them.
 - A place that waits for the person says what holds with nobody there.
 - A limit a run counts against itself holds nothing, and neither does a file
   only that run reads. A hook holds it, or it is said as the rule it is.
@@ -194,8 +187,6 @@ writes one:
   REST's `issues` does.
 - A link between two things is read only where a step of devloop writes it. The
   name of a branch is no such link.
-- What only a runner of GitHub shows is measured by a workflow file on a branch
-  of its own, which the person pushes and which is deleted afterwards.
 
 ## Hooks and programs
 
