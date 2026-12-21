@@ -398,8 +398,9 @@ The subagent:
    what its prompt names as the person's open changes goes into no commit.
    On that branch, before it writes any code, it reads
    `docs/agents/standards.md` and keeps to the rules in it. Where a rule
-   contradicts the task or its spec, the task holds, and the subagent names
-   the rule in its report. Where the file is missing, it builds without it.
+   contradicts the task or its spec, it builds what the task says and names the
+   rule in its report; which of the two gives way, the review settles. Where the
+   file is missing, it builds without it.
 2. Works test-first at the seams the spec placed, and at no others: the
    failing test, then just enough code to pass it, one slice at a time. Not every
    test up front — that tests imagined behaviour.
