@@ -556,28 +556,30 @@ hook's handover has said it.
 
 ## Step 4 — Review it
 
-Run `devloop:review-changes` on the diff — the review of this plugin, named
-with its prefix as the harness lists it: the harness lists the review skill
-Claude Code ships beside it, and that one carries the word this step's
-heading uses. The skill Claude Code ships is not the one meant here.
+**This step never falls away, in either mode and however small the diff is.**
+That it is too small, or carries comments only, is a claim of the run whose work
+is to be read. Which lenses apply, the review decides from the diff.
 
-**Unattended this step never falls away, and how small the diff is is not a
-reason.** With nobody at the gate, this is the only reading the change gets
-before it lands on the main branch, and the judgement that it is too small to
-need one is made by whoever wrote it — which is precisely the judgement a review
-exists to check. A comment-only diff is not outside the review either — the
-standards lens is told in as many words to look for comments that restate the
-code instead of explaining it, so that is the diff where that lens has the most
-to do. And the exemption could not be granted from here in any case: "this is
-only comments" is a claim about the diff, made by the run whose claims are what
-is being read, and a change announced as comments that carries code is exactly
-what such an exemption would let through.
+Commit what belongs to the task first, as the end of step 6 says, since the
+review reads commits. Then write into a file, as the rule on a body above "Step
+1" says, what the reviewers cannot know:
 
-What the diff decides is which lenses apply, and `review-changes` decides that
-from the diff. Whether this step runs is not one of the things it decides.
+- the round, and in a later one the commit the round before ended on and every
+  harm found so far, each with its case;
+- the branch, and the task and the spec by their numbers, or the issue where the
+  work has no spec;
+- the `Guarded conditions` list the build handed up;
+- the sentences the run has added to the spec or the task since the build began.
 
-What a finding is and what follows from it stands in one rule, which the
-review loads as well:
+Then call `devloop:review-changes`, named with its prefix, since Claude Code
+ships a review of its own beside it, with the path of that file as its argument.
+It runs as an agent of its own, the call waits for it, and what comes back is
+one report over all its lenses. Where the report says that the commit or the
+tree changed under the review, read what changed: a commit gets a later round,
+and what a reviewer changed in the tree is taken back alone, read with `git
+diff` first, the person's own open changes staying as they are.
+
+What a finding is and what follows from it:
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text findings`
 
@@ -658,22 +660,12 @@ Where the review and this reading find the same cell, that is one call of
 `setup-checks` and not two. Every call opens a second round of this step over
 what it committed, and after that round the table is read once more.
 
-**If the diff changes after this step, this step runs again on what changed.**
-Not the whole diff — the commits added since the last review. The gate below
-decides whether work lands; it does not make unreviewed work reviewed, and code
-written after the reviewers looked would otherwise ride in beside code they saw.
-This is not rare: a red check at the turn-end gate is answered by writing more
-code, and so is a "no, revise" at the gate itself — and so are the fixes of
-this step's own findings: what is changed after the report of the review
-agents gets a round over exactly those commits, after every round, before
-the pull request is opened. What `setup-checks` commits when this step
-calls it gets the round the same way: a check target changed there would
-otherwise land unread.
-
-**A later round is this step, so the paragraph at the top of it holds over it
-unchanged**: unattended it does not fall away, and how little the new commits
-contain is not a reason. Who reads it, the rule on findings above says. If it
-surfaces no harm, carry on rather than starting again, and say nothing of it.
+**What is committed after the review gets a round of its own**, over exactly
+those commits, after every round and before the pull request is opened: the
+repairs of this step's own findings, what answers a red check at the end of a
+turn or a no at the gate, and what `setup-checks` commits when this step calls
+it. The gate decides whether work lands and does not make it read. A later round
+that finds no harm is not said.
 
 ## Step 5 — Hand it to the user
 
@@ -683,14 +675,16 @@ what came back, as it came back — not described and not made up. Where it
 shows on a page or a screen, what to open to see it. Where they see nothing
 change, a rebuild or tests alone, what stays the same and how that was
 checked. Then the command with which they try it themselves, ready to run from
-wherever they are, with a file of theirs named as what they put in. Then in one
-sentence what was checked, the checks and the review. Then what stays as it
-is, each with its kind: every harmless finding left; every condition this task
-left unchecked, with the reason, which the person at the gate guards in place
-of a check; what became a task or an issue; what went to the check setup and
-what it did. Then the command that shows the diff, and not the code: whoever
-wants to read the code reads it there. What was repaired, removed or fell with
-its test goes into the pull request body by step 6, and not here.
+wherever they are, with a file of theirs named as what they put in. Then in
+one sentence what was checked, the checks and the review. Then what stays as
+it is, each with its kind: every harmless finding left; every condition this
+task left unchecked, with the reason, which the person at the gate guards in
+place of a check; every lens the diff calls for that did not run or was not
+read to its end, with the reason; what became a task or an issue; what went to
+the check setup and what it did. Then the command that shows the diff, and not
+the code: whoever wants to read the code reads it there. What was repaired,
+removed or fell with its test goes into the pull request body by step 6, and
+not here.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text restate`
 
@@ -759,8 +753,10 @@ the call as it was made, the message, what it was for, the part left out
 where one was — one met once the pull request is open as a comment on it.
 And what the rule on findings in step 4 sends there: under `Harmless
 findings` the lines of what was left; a finding that fell, with the test that
-stayed green; every finding with its kind and what followed; and, with nobody
-there, each solution the run took without them.
+stayed green; every finding of the report by its number, with its kind and what
+followed; every lens the diff calls for that did not run or was not read to its
+end, with the reason; and, with nobody there, each solution the run took without
+them.
 That is the trip that outlives the session; the
 one to the review has already happened, and the standing fact about running
 the project went into `environment.md` by point

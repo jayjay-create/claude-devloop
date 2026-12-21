@@ -126,6 +126,9 @@ something differently for it.
 - **Who may invoke a skill.** A skill is locked, `disable-model-invocation:
   true`, only where no other skill has to start it, since a locked one refuses
   the call. `start-work` is what the person types.
+- **A skill that does its work through several agents runs as one itself**,
+  `context: fork` and `background: false`, and is handed what it cannot read in a
+  file: the last section says what that changes.
 - **Works with nothing else installed.** No skill calls into another plugin or
   relies on its hooks. A skill of devloop that is missing is a stop that says
   what mends it.
@@ -237,6 +240,11 @@ say what holds for every such text. For whoever writes one:
 
 - Claude Code does nothing between two messages. A background agent alone comes
   back by itself, and only while the machine is awake; a closed lid ends that.
+- An interactive session of Claude Code cannot wait for an agent it starts, and
+  every report costs it a request. For a skill with `context: fork` and
+  `background: false` it waits, also where the model calls the skill, and the
+  agents that skill starts report to it alone; the skill has neither the
+  conversation nor what a hook gave the session, measured on 2.1.353.
 - In a cloud session a plugin added to the claude.ai account loads with its
   hooks. GitHub answers REST there and GraphQL with 403, and the person cannot
   type a command on that machine.

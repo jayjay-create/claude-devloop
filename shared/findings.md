@@ -93,8 +93,3 @@ close of the task as well, and never as mechanical, small or routine. None is le
 conversation, and none is explained away as it is named. What the build finds
 beside its task is a finding too: its report names it, and a reviewer says
 what it is.
-
-**A reviewer reads this text itself, before it reads the diff, by a command
-its prompt carries as it stands here:**
-
-    ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text findings
