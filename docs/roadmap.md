@@ -35,9 +35,6 @@ f2c4a58:docs/roadmap-archive-1.md`.
 - **A limit on passes over the check chain inside one task.** A number the run
   counts against itself holds nothing and looks like a safeguard.
   `hooks/stop-checks.sh` catches a run that fails on the same classes.
-- **Telling the build subagent to read the project's rules.** It works under
-  the greatest pressure on its context, and a breach costs one round of the
-  review, which reads them.
 - **Setting up devloop's own repository with devloop.** It is a plugin and no
   product, and the hooks would hold up the work on devloop itself.
 - **A program that takes a shell command apart for the guards.** It was two

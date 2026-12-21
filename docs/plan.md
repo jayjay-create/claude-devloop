@@ -108,7 +108,10 @@ skill, 25,000 in all, "Skill content lifecycle". The limits of
 `docs/size-limits.txt` sink with every branch that shortens. The count of
 skills changes with it.
 
-Ends as the third and the fourth sentence say.
+Ends as the third and the fourth sentence say. Its audit covers every change
+since `6075ef8`. Its runs also show whether a build that reads the project's
+rules before it writes code avoids the mistake a rule names; where it does not,
+no run writes rules any more, since nothing else speaks for them.
 
 Why here: before every other milestone that is open, since each of them adds to
 these texts, and a user pays for them in every session.
@@ -583,9 +586,7 @@ that answers it, or says that none does.
   `review-changes` take, each read first against the recorded runs for what it
   would have changed and what it would have broken. Source:
   `skills/ponytail/SKILL.md` of `github.com/DietrichGebert/ponytail` at
-  `4b36f09`, and the point "Telling the build subagent to read the project's
-  rules." under "## Decisions taken against" in `docs/roadmap.md`
-  (milestone 10).
+  `4b36f09` (milestone 10).
 - Whether `review-changes` gets a lens on the callers of a changed function
   outside the diff, a lens on behaviour under load and a method for the edge
   cases its standards lens looks for, each read first against the recorded

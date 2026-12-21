@@ -1,23 +1,24 @@
-**A finding that no written rule would have caught is a gap in the documents,
-not only a defect in this code.** For each finding that is repaired, made a
-task or handed to the check setup, read whether the rule it breaks is already
-written: in `docs/agents/standards.md`, in a command `docs/agents/checks.md`
-runs, or in the task's own issue, which is the case named above. Where one of
-them carries it, nothing is added to them: the documents are not what
-failed. Where none does, and a sentence can be written that names a situation
-this project's code will meet again and what is done in it, write it as one
-rule into `docs/agents/standards.md`, in the change in hand, so that the next
-review reads a breach of a written rule rather than judging it again. Two
-sentences fail that test and are not written: the fix restated — this file,
-this function, this line — which holds for nothing but this diff; and a
-sentence naming no situation of this project — handle every error, no dead
-code — which the standards lens reads for without being told. What is written
-is a sentence a later diff can be held against and answered yes or no. A
-reason the rule needs stands after it; the story of how it was found does
-not, it is in the change that carried the fix. A finding whose repair goes
-against a decision of the person writes no rule: the sentence would settle
-the question that is theirs. Nor does one handed to the check setup: its
-object is the check table, which that skill writes under rules of its own.
+**Harm that no written rule would have caught is a gap in the documents, not
+only a defect in this code; a finding of another kind writes no rule.** For
+each finding its reviewer named harm that is repaired or made a task, read
+whether the rule it breaks is already written: in `docs/agents/standards.md`,
+in a command `docs/agents/checks.md` runs, or in the task's own issue, which
+is the case named above. Where one of them carries it, nothing is added to
+them: the documents are not what failed. Where none does, and a sentence can
+be written that names a situation this project's code will meet again and
+what is done in it, write it as one rule into `docs/agents/standards.md`, in
+the change in hand. Two sentences fail that test and are not written: the fix
+restated — this file, this function, this line — which holds for nothing but
+this diff; and a sentence naming no situation of this project — handle every
+error, no dead code — which the standards lens reads for without being told.
+What is written is a sentence a later diff can be held against and answered
+yes or no: it holds from the next task on, whose build reads it before
+writing code, and the change in hand is not held against it. A reason the
+rule needs stands after it; the story of how it was found does not, it is in
+the change that carried the fix. A finding whose repair goes against a
+decision of the person writes no rule: the sentence would settle the question
+that is theirs. Nor does one handed to the check setup: its object is the
+check table, which that skill writes under rules of its own.
 
 **Unattended this does not fall away.** With nobody there it is the only way a
 rule ever reaches the file, and the judgement that a finding is too small to be
