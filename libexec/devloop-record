@@ -35,7 +35,7 @@
 # as context at the start of every session, formed off this program's own
 # reading under --language, so that a session takes the person's language
 # from the record where nothing they have written and no instructions file of
-# theirs shows it, the opening block of every skill saying where the record
+# theirs shows it, shared/every-skill.md saying where the record
 # stands in that order. One line, exit 0 in both forms:
 #   [Language] <the value> | recorded: <the date> | the language the setup of this project ran in with the person, read off origin/<default> as last fetched, not off the working tree
 #   [Language] none: <the cause> | no language is recorded for this project

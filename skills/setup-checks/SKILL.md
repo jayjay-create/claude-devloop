@@ -16,9 +16,7 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`
 
 Turn every class in `docs/agents/checks.md` that still says `empty` into either
 `filled` or `skipped`, in one of the two forms a skip has: `skipped (state):`
@@ -63,15 +61,9 @@ on, and lands nothing: that is its caller's.** Four ways lead here:
 
 Stay on the branch that is checked out; this skill cuts none.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
-
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
-
-## When a command does not answer
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## How to ask
 
@@ -423,7 +415,3 @@ pull request and its close. Called alone, say how many classes are `filled`
 and how many `skipped`, and why, in ordinary words, and that the checks stand
 on this branch and land with its pull request. A class this run could not decide is named
 either way, with what would settle it: `check` stays red over it.
-
----
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

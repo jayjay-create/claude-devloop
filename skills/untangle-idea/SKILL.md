@@ -16,9 +16,7 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`
 
 A loose idea has arrived — too big for one agent session, and wrapped in fog: the
 way from here to the **destination** isn't visible yet. Finding that way is the
@@ -33,10 +31,6 @@ to lock before planning starts, or a change made in place like a data-structure
 migration. The map is domain-agnostic — engineering work, course content,
 whatever fits the shape.
 
-## When a command does not answer
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
-
 ## How to ask
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
@@ -49,12 +43,6 @@ the thing. The pull to just do the work is usually the signal you've reached the
 edge of the map and it's time to hand off. An effort can override this in its
 **Notes** — carrying execution into the map itself — but absent that, produce
 decisions, not deliverables.
-
-## Refer by name
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
@@ -487,7 +475,3 @@ questions are settled, gist what the map decided, and carry straight on into
 planning and building the work. Do not ask permission for that: the map exists
 because they wanted the thing built, and it is now out of the way. No room to
 say stop is offered: it would reach them only once the planning has begun.
-
----
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

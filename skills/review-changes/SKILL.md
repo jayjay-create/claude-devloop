@@ -16,9 +16,7 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`
 
 Several reviewers run in parallel, each with exactly one lens. **Their findings
 are never merged, ranked against each other, or reduced to a single verdict.**
@@ -28,8 +26,6 @@ loudest kind bury the quietest. That is the first round; a later one is the
 single reviewer "Run them" names.
 
 Read `docs/agents/checks.md` and `docs/agents/standards.md` first.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
@@ -45,10 +41,6 @@ everything downstream counts — one section per lens in the report, which is th
 record of how many ran and is said to nobody, and the promise at setup that
 every angle the change touches gets read; no number of lenses is said, "Run
 them" below.
-
-## When a command does not answer
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## Pin the target
 
@@ -224,7 +216,3 @@ silently, it reaches the close as nothing at all.
 This is where it belongs — not in the build loop, where a rewrite makes it
 impossible to tell whether a test went green because of the fix or the rewrite.
 Propose it as a finding like any other.
-
----
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

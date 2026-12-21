@@ -319,7 +319,7 @@ has the user type it.
   the value is the English name in ASCII letters, spaces and hyphens, a letter
   first, at most 40 characters, and the program refuses any other value with a
   cause of its own, the line then reading none with that cause.** Every file
-  devloop writes in the project is English, `shared/project-language.md`,
+  devloop writes in the project is English, `shared/every-skill.md`,
   decision records, notes, tests and configuration files among them, and it
   marks none of them but the five under `docs/agents/`, so a run cannot tell its
   documents from the person's and no document of the project is a sign of the
@@ -786,20 +786,83 @@ has the user type it.
   stands word for word; whoever has a public project is harmed, and the harm is
   not surely taken back; with `&&` nothing is sent where the program fails.
 
-## `shared/closing.md`
+## `shared/cut-branch.md`
 
+- **The person's open changes stay in the tree and out of the branch's
+  commits.** Git carries them over the cut, and a commit built from everything
+  `git status --short` shows would take them along; in a folder the run made a
+  repository of nothing was committed before, and the files in it are the
+  project itself.
+- **A fresh cut is made from the main branch as the remote holds it: fetch, read
+  whether the main branch stands there, switch and fast-forward.** A setup that
+  lands by the person's hand may end its session before the fetch after the
+  merge, and `git switch main` alone then cuts from the state before it.
+
+## `shared/every-skill.md`
+
+- **The rules that hold in every skill stand once, and a hook gives them to the
+  session at its start, after `/clear` and after a compaction.** Inserted into
+  every skill they were read again with each one a run loads, and took the place
+  of the skill's own text in what a compaction keeps of it. A hook and not the
+  output style, since a style another plugin forces would take them away.
 - **Where nothing the user has written shows the language, it is taken from
   their instructions file in the context, otherwise from the language the setup
   recorded, on the line at the session start that opens `[Language]`; no
   document of the project is a sign of it, whoever wrote it; where none of these
-  shows it, `start-work` and `setup-project` ask it, first and in English; no
-  other skill asks; a language the answer names holds, where it names none, the
-  one it is written in, and an answer that shows neither is asked again.** No
-  other skill asks since a first question in the block every skill loads would
-  act in every skill.
-
-## `shared/command-does-not-answer.md`
-
+  shows it, `start-work` and `setup-project` ask it, and no other skill does.** A
+  question in a text every session has would come up in every skill.
+- **Nothing written on GitHub or into a committed file names the home directory,
+  the user name on the machine or the machine's name, also where a rule asks for
+  a call or a message as it was made, as it ran or word for word; the home
+  directory is written `~`.** The path of the home directory carries the user
+  name, and what a public repository showed once is not surely taken back: a
+  revision of a comment can be deleted by hand, a notification sent and a copy
+  taken cannot, and a commit message has no such way.
+- **A command meant to be run carries the `~` before its quotes.** Inside quotes
+  a shell does not open `~`, and `libexec/devloop-body` cannot tell the quotes
+  of a command from those of a sentence or of JSON, so it leaves them where they
+  are.
+- **A text that says the person has to do something at the computer says how,
+  step by step; a command the run is not sure of it reads first in the maker's
+  guide and gives with the source; what another program guides it does not
+  describe.** Nothing is assumed of them between the steps, and a description of
+  another's flow stops being true once its maker changes it. Approved wording of
+  the refused sign-in: „GitHub hat die Anmeldung abgelehnt. So meldest du dich
+  neu an:“ — „1. Öffne ein eigenes Terminalfenster, in dem Claude Code nicht
+  läuft.“, under Windows „1. Öffne Git Bash, das Terminal, das mit Git für
+  Windows kommt.“ — „2. Gib dort ein: `gh auth login --web --git-protocol
+  https`“ — „3. Folge den Anweisungen im Terminal und im Browser.“ — „4. Sag mir
+  hier Bescheid, sobald das erledigt ist.“
+- **Where the person types a command devloop hands them is a terminal window of
+  its own and not Claude Code, on every surface and whatever the command does,
+  under Windows Git Bash; the command stands in a code block of its own without
+  `!`, several commands as one line joined by `&&`, the noun where a pronoun
+  could point at two things; under it what it asks, and where it does not end
+  by itself that it runs until they end it and how; then the request to say
+  here once it is through and to send the error message along, which drops
+  with nobody there, and last what the run does then; what the command was to
+  bring about the run reads itself, never off their word, and where it is not
+  there it says so and asks what stood in the terminal after the command.** One
+  place on every surface and every system, the person's decision, needs no
+  program that reads where Claude Code runs and leaves a run no form to get
+  wrong, and since a command typed there reaches the run only through their
+  word, the run reads the result itself. Approved wordings, by the example of a
+  check's tool: „Gib den Befehl in einem eigenen Terminalfenster ein, nicht
+  hier in Claude Code:“ — „`brew install gitleaks`“ — „Sag mir hier Bescheid,
+  sobald der Befehl durchgelaufen ist, und schick mir die Fehlermeldung mit,
+  falls eine kommt. Dann prüfe ich, dass `gitleaks` da ist, und richte die
+  Prüfung ein.“; under Windows in place of the first sentence „Öffne Git Bash,
+  das Terminal, das mit Git für Windows kommt, und gib den Befehl dort ein:“,
+  and in every other wording that names the place inside a sentence „in Git Bash
+  (dem Terminal, das mit Git für Windows kommt)“ for „in einem eigenen
+  Terminalfenster“; under the command, where it asks something, „Er fragt nach
+  deinem Passwort.“, in doubt „Er kann etwas von dir abfragen, etwa dein
+  Passwort.“; for a command that does not end by itself „Der Befehl läuft, bis
+  du ihn mit Strg+C beendest.“, on a Mac „Ctrl+C“, and then „Sag mir hier
+  Bescheid, sobald er läuft, und schick mir die Fehlermeldung mit, falls eine
+  kommt.“;
+  where the tool is not there afterwards, „`yq` ist noch nicht da. Was stand im
+  Terminal, nachdem du den Befehl eingegeben hast?“
 - **A first attempt that was refused is said in one line where the second went
   through, and with nobody there a refused call gets no second attempt.** A
   check the person controls is not got around in silence. The example the person
@@ -813,9 +876,8 @@ has the user type it.
   still does what its message asks where it can do that alone.** A block stepped
   around leaves a run looking clean over an act nobody agreed to, and a message
   followed is the way through the guard itself names.
-- **With nobody there four cases part: a refusal, an install that does not go
-  through, a check chain or target that does not finish, and every other
-  command, which stops the run.** No run carries on past a step that did not
+- **With nobody there a command that did not answer stops the run, unless the
+  skill says otherwise for the case.** No run carries on past a step that did not
   answer; a refusal has answered, and the skill's own section says what follows
   it.
 - **A refusal is a tool call that did not run because a hook or Claude Code
@@ -834,18 +896,6 @@ has the user type it.
   the one that was, and one new call lets them run without the run trying the
   check part by part; the part left out is named with the refusal, since the run
   chooses it where the message names none.
-
-## `shared/cut-branch.md`
-
-- **The person's open changes stay in the tree and out of the branch's
-  commits.** Git carries them over the cut, and a commit built from everything
-  `git status --short` shows would take them along; in a folder the run made a
-  repository of nothing was committed before, and the files in it are the
-  project itself.
-- **A fresh cut is made from the main branch as the remote holds it: fetch, read
-  whether the main branch stands there, switch and fast-forward.** A setup that
-  lands by the person's hand may end its session before the fetch after the
-  merge, and `git switch main` alone then cuts from the state before it.
 
 ## `shared/fetch-three-times.md`
 
@@ -1161,22 +1211,6 @@ has the user type it.
   over.** Places that each say it in their own words lose what the handover
   needs.
 
-## `shared/project-language.md`
-
-- **Nothing written on GitHub or into a committed file names the home directory,
-  the user name on the machine or the machine's name, also where a rule asks for
-  a call or a message as it was made, as it ran or word for word; the home
-  directory is written `~`.** The path of the home directory carries the user
-  name, and what a public repository showed once is not surely taken back: a
-  revision of a comment can be deleted by hand, a notification sent and a copy
-  taken cannot, and a commit message has no such way; the rule stands in this
-  file because it names the same texts, titles, bodies, comments and files, and
-  more skills load it than the rule on a body.
-- **A command meant to be run carries the `~` before its quotes.** Inside quotes
-  a shell does not open `~`, and `libexec/devloop-body` cannot tell the quotes
-  of a command from those of a sentence or of JSON, so it leaves them where they
-  are.
-
 ## `shared/rule-not-written-down.md`
 
 - **Only a finding its reviewer named harm writes a rule, and the rule holds
@@ -1185,6 +1219,12 @@ has the user type it.
   against the change that wrote it, and a rule from a finding that did no
   harm, open further rounds of the review over code written before the rule
   was.
+
+## `shared/rules-in-context.md`
+
+- **A skill has the run fetch the rules where no line opening `[Rules]` stands in
+  the context.** The hook reaches no subagent and no session devloop was
+  installed in, and without the rules a run could make something private public.
 
 ## `shared/set-aside-at-start.md`
 
@@ -1204,50 +1244,6 @@ has the user type it.
   turn with text.** It comes back into their project after their yes, and text
   between two tool calls can land in a collapsed note. Approved wording: „Deine
   Änderung an `README.md` ist wieder da.“
-
-## `shared/skill-name.md`
-
-- **A text that says the person has to do something at the computer says how,
-  step by step; a command the run is not sure of it reads first in the maker's
-  guide and gives with the source; what another program guides it does not
-  describe.** Nothing is assumed of them between the steps, and a description of
-  another's flow stops being true once its maker changes it. Approved wording of
-  the refused sign-in: „GitHub hat die Anmeldung abgelehnt. So meldest du dich
-  neu an:“ — „1. Öffne ein eigenes Terminalfenster, in dem Claude Code nicht
-  läuft.“, under Windows „1. Öffne Git Bash, das Terminal, das mit Git für
-  Windows kommt.“ — „2. Gib dort ein: `gh auth login --web --git-protocol
-  https`“ — „3. Folge den Anweisungen im Terminal und im Browser.“ — „4. Sag mir
-  hier Bescheid, sobald das erledigt ist.“
-- **Where the person types a command devloop hands them is a terminal window of
-  its own and not Claude Code, on every surface and whatever the command does,
-  under Windows Git Bash; the command stands in a code block of its own without
-  `!`, several commands as one line joined by `&&`, the noun where a pronoun
-  could point at two things; under it what it asks, and where it does not end
-  by itself that it runs until they end it and how; then the request to say
-  here once it is through and to send the error message along, which drops
-  with nobody there, and last what the run does then; what the command was to
-  bring about the run reads itself, never off their word, and where it is not
-  there it says so and asks what stood in the terminal after the command.** One
-  place on every surface and every system, the person's decision, needs no
-  program that reads where Claude Code runs and leaves a run no form to get
-  wrong, and since a command typed there reaches the run only through their
-  word, the run reads the result itself. Approved wordings, by the example of a
-  check's tool: „Gib den Befehl in einem eigenen Terminalfenster ein, nicht
-  hier in Claude Code:“ — „`brew install gitleaks`“ — „Sag mir hier Bescheid,
-  sobald der Befehl durchgelaufen ist, und schick mir die Fehlermeldung mit,
-  falls eine kommt. Dann prüfe ich, dass `gitleaks` da ist, und richte die
-  Prüfung ein.“; under Windows in place of the first sentence „Öffne Git Bash,
-  das Terminal, das mit Git für Windows kommt, und gib den Befehl dort ein:“,
-  and in every other wording that names the place inside a sentence „in Git Bash
-  (dem Terminal, das mit Git für Windows kommt)“ for „in einem eigenen
-  Terminalfenster“; under the command, where it asks something, „Er fragt nach
-  deinem Passwort.“, in doubt „Er kann etwas von dir abfragen, etwa dein
-  Passwort.“; for a command that does not end by itself „Der Befehl läuft, bis
-  du ihn mit Strg+C beendest.“, on a Mac „Ctrl+C“, and then „Sag mir hier
-  Bescheid, sobald er läuft, und schick mir die Fehlermeldung mit, falls eine
-  kommt.“;
-  where the tool is not there afterwards, „`yq` ist noch nicht da. Was stand im
-  Terminal, nachdem du den Befehl eingegeben hast?“
 
 ## `shared/three-questions.md`
 

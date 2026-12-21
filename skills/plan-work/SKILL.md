@@ -16,9 +16,7 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`
 
 Four stages, each building on what the previous one established. Run them in one
 session where you can. The issue tracker carries the state between them, so an
@@ -44,15 +42,9 @@ step 0 says. There is nothing to decide: without a tracker there is nowhere
 to put a spec, so the only other answer is to abandon what the user just
 asked for. Do not improvise around it either.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
-
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
-
-## When a command does not answer
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## When the main branch cannot be fetched or fast-forwarded
 
@@ -126,8 +118,6 @@ it — the label sits on a planning issue, so an empty answer says only that no
 plan was left half-written, and says nothing whatever about work that is already
 built. Reporting "nothing open" off this query alone is how work that is
 already built gets planned a second time.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
 
 - **None** — start fresh.
 - **Exactly one** — name its title and ask whether this is the same work or
@@ -571,7 +561,3 @@ what the cut created reaches them where it is said. Do not ask permission
 first. The decision here is the split itself, and it follows from the spec
 rather than from anything only they know — so it gets presented and created,
 not put to them as a question.
-
----
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

@@ -16,9 +16,7 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`
 
 Input is a published spec. Output is one issue per task, in an order that can be
 queried. No code is written here.
@@ -26,17 +24,11 @@ queried. No code is written here.
 Read `docs/agents/issue-tracker.md` first — it holds the exact commands for
 creating, attaching and ordering issues in this project.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
-
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text seam-and-condition`
-
-## When a command does not answer
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## How to ask
 
@@ -149,14 +141,8 @@ issue too), and which one is ready first stand in the message the paragraph
 above names, with the split, and not before it: with them there the one after
 the first task is built, alone the tracker.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
-
 Then run `build-work`, and say nothing of it before, with them or alone: it
 takes one task at a time, each with tests, each reviewed before it lands. With
 them there they see the result before anything is merged, at the gate at the
 end of the build, and that gate is where the decision actually sits, so do not
 ask permission first.
-
----
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

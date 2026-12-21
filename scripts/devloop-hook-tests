@@ -59,6 +59,7 @@ inputs = {
     ("PreToolUse", "Edit|Write|MultiEdit"): dict(base, hook_event_name="PreToolUse", tool_name="Write", tool_input={"file_path": p + "/README.md", "content": "# project\n"}),
     ("PermissionRequest", ""): dict(base, hook_event_name="PermissionRequest", tool_name="Bash", tool_input={"command": "ls"}),
     ("SessionStart", ""): dict(base, hook_event_name="SessionStart", source="startup"),
+    ("SessionStart", "startup|clear|compact"): dict(base, hook_event_name="SessionStart", source="startup"),
     ("PostToolUse", "Edit|Write|MultiEdit"): dict(base, hook_event_name="PostToolUse", tool_name="Edit", tool_input={"file_path": p + "/README.md", "old_string": "a", "new_string": "b"}, tool_response={"filePath": p + "/README.md"}),
     ("Stop", ""): dict(base, hook_event_name="Stop", stop_hook_active=False),
 }
@@ -73,16 +74,21 @@ for event, groups in h.items():
 PYEOF
 )
 LIST=$("$PY" -c "$PROG" "$P") || exit 1
-n=0
+n=0; GIVEN=0
 while IFS=$'\t' read -r EVENT MATCHER CMD INPUT; do
   [ -n "$CMD" ] || continue
-  HOOK="${CMD/\$\{CLAUDE_PLUGIN_ROOT\}/$ROOT}"
-  RC=0; OUT=$(cd "$P" && printf '%s' "$INPUT" | "$HOOK" 2>&1) || RC=$?
+  # the program is the first word of the command, what follows it are its arguments
+  WORD="${CMD%% *}"; ARGS="${CMD#"$WORD"}"
+  HOOK="${WORD/\$\{CLAUDE_PLUGIN_ROOT\}/$ROOT}"
+  RC=0; OUT=$(cd "$P" && printf '%s' "$INPUT" | "$HOOK" $ARGS 2>&1) || RC=$?
   n=$((n + 1))
-  echo "$EVENT $MATCHER $(basename "$HOOK"): exit $RC"
+  echo "$EVENT $MATCHER $(basename "$HOOK")$ARGS: exit $RC"
+  # the one that gives the session the rules of every skill gives them whole, where the project is set up or not
+  case "$ARGS" in *every-skill) [ "$OUT" = "$(cat "$ROOT/shared/every-skill.md")" ] || RC=1; GIVEN=1 ;; esac
   [ "$RC" -eq 0 ] || { printf '%s\n' "$OUT" | sed 's/^/    /'; red=1; }
 done <<< "$LIST"
 echo "$n handlers started"
+[ "$GIVEN" -eq 1 ] || { echo "RED  no handler under SessionStart gives a session the rules of shared/every-skill.md"; red=1; }
 # a stand-in for gh that refuses every call at once, so that nothing reaches GitHub and no query waits on its bound
 mkdir "$T/gh"
 printf '#!/bin/sh\necho "stand-in for gh in devloop-hook-tests: GitHub is not reached here" >&2\nexit 1\n' > "$T/gh/gh"

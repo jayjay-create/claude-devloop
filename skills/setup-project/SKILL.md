@@ -16,9 +16,7 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`
 
 Produces five short files under `docs/agents/`, the task runner with its
 fixed targets and a pointer block in `CLAUDE.md`, and protects the main
@@ -29,13 +27,7 @@ stands. It fills no check class itself: in a project with code it calls
 `checks.md` leaves here with all nine `empty`, for the first task that
 brings code to decide.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
-
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
-
-## When a command does not answer
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## When the main branch cannot be fetched or fast-forwarded
 
@@ -73,20 +65,19 @@ Where some file is present and some missing, this is a refresh all the same, and
 a file missing there is written from its template in step 6 the way a first setup
 writes it; the two or three lines below name it.
 
-Where `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-record --language`, run after
-the fetch above, answers
-that no record of the language stands — `environment.md` carries no section
-`## Language`, or the file is not there — the refresh writes that section as
-step 6 writes it, from the language this refresh runs in: the one the
-opening block names where something shows it, and otherwise the answer to
-the question step 0 puts, asked here first, in the same form and saying the
-same three things, before anything else of the refresh, since the question
-comes wherever nothing shows the language and no record stands; an answer
-that names no language and is written in none the run can tell is asked
-again. Where the record stands, whatever it says, nothing is asked and
-nothing is written over it: the person's language changes with what they
-write, not with the record. The section written is named under what
-changed, below, and so stands in the pull request step 10 opens.
+Where `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-record --language`, run after the
+fetch above, answers that no record of the language stands — `environment.md`
+carries no section `## Language`, or the file is not there — the refresh
+writes that section as step 6 writes it, from the language this refresh runs
+in: the one something shows, and otherwise the answer to the question step 0
+puts, asked here first, in the same form and saying the same three things,
+before anything else of the refresh, since the question comes wherever nothing
+shows the language and no record stands; an answer that names no language and
+is written in none the run can tell is asked again. Where the record stands,
+whatever it says, nothing is asked and nothing is written over it: the
+person's language changes with what they write, not with the record. The
+section written is named under what changed, below, and so stands in the pull
+request step 10 opens.
 
 Where that program answers that the value is no name of a language, the record
 stands as well, so nothing is asked and nothing is written over it; the
@@ -773,17 +764,15 @@ answer to its question:
 Every later session takes it from there where nothing the person has written
 and no instructions file of theirs shows the language: the session-start hook
 gives the run its line, `[Language]`, read through
-`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-record --language` off the main
-branch as last fetched and never off the working tree, counting once the
-pull request carrying it has landed there and been fetched back; the opening block
-says where it stands in that order, and no document of the project counts,
-this file among them. A record whose value is no such name reads as none on
-that line, with the program's cause, and a session then asks as where none
-stands. The record is the language of the person who set
-the project up and does not change from session to session: a refresh leaves
-it as it stands and writes it where it is missing on the main branch, as
-"Refreshing an existing setup" says; the person's language changes with what
-they write, never with the record.
+`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-record --language` off the main branch
+as last fetched and never off the working tree, counting once the pull request
+carrying it has landed there and been fetched back. A record whose value is no
+such name reads as none on that line, with the program's cause, and a session
+then asks as where none stands. The record is the language of the person who
+set the project up and does not change from session to session: a refresh
+leaves it as it stands and writes it where it is missing on the main branch,
+as "Refreshing an existing setup" says; the person's language changes with
+what they write, never with the record.
 
 ## Step 7 — Pointer block in CLAUDE.md
 
@@ -930,7 +919,3 @@ one real question here, what to build. Either way the next stage is
 `plan-work` — never the entry point they came from, which would run this
 setup again. A refresh, and step 9 run alone, go back to where they were
 called from.
-
----
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

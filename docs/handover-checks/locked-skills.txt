@@ -6,5 +6,4 @@
 # prints no more.
 skills/build-work/SKILL.md:platform and outlives the session that set it — and `start-work` sends such a
 skills/setup-project/SKILL.md:question of `start-work` among it, it is not asked. Step 6 writes the language
-shared/closing.md:`start-work` and `setup-project` ask it first, in English, as each says, and
-shared/language-opening.md:`start-work` and `setup-project` ask it first, in English, as each says, and
+shared/every-skill.md:English. Where none of these shows it, `start-work` and `setup-project` ask, and
