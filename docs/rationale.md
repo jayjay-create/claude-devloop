@@ -579,6 +579,16 @@ has the user type it.
 
 ## `skills/build-work/SKILL.md`
 
+### With nobody there
+
+- **What this mode asks stands before the steps, with the mark and the
+  refusals.** After a compaction only the beginning of a skill comes back, and
+  with nobody there nobody loads the rest again.
+- **A question about the work that comes up inside a task and passes the test
+  is answered, with nobody there, by the solution most easily taken back, named
+  in the pull request and in the last message.** A task put down for a choice
+  that is cheap to take back leaves the person less than the choice taken and
+  named does.
 ### A guard's block, with nobody there
 
 - **After a refusal the first question is whether anything is missing without
@@ -614,13 +624,6 @@ has the user type it.
   on ends a run that could have built the next task: a merged branch that stays
   is read by no later step, a task issue left open over its merge is handed out
   again by step 2.
-### With nobody there
-
-- **A question about the work that comes up inside a task and passes the test
-  is answered, with nobody there, by the solution most easily taken back, named
-  in the pull request and in the last message.** A task put down for a choice
-  that is cheap to take back leaves the person less than the choice taken and
-  named does.
 ### Step 1 — Check the base
 
 - **Open changes on the branch of a task a session broke off on are that task's;
@@ -701,22 +704,14 @@ has the user type it.
 - **With nobody there the pull request carries every refusal the work went on
   past, one met once it is open as a comment.** The pull request outlives the
   session.
-- **Each required name is matched against the rollup by name.** A required name
-  in the protection is the name the check run carries in the rollup.
 - **Step 6 does not ask the person to switch auto-merge on.** Without a required
   check GitHub accepts no auto-merge and every merge goes to the person whatever
   they answered.
-- **Where no gate stands, the handover names that case and no other, whatever
-  `allow_auto_merge` reads.** A clause beside the handover says what the
-  handover excludes, and step 5 already says that its answer is the whole gate.
-- **Where the program printed no `gate:` line, the run asks both gate queries
-  itself.** The first case takes a gate too, and a case named without the gate
-  read is a guess.
-- **With nobody there, `past its gate:` with a `rerun:` line is no stop at
-  first: every run its `rerun:` lines name is restarted once, whole, and the
-  program called again.** A run without the person does not end because a check
-  was quick, and a run restarted whole stands on none of its old result.
-  Approved wordings for the stop where it does not go through, in the first
+- **`past its gate:` with a `rerun:` line is no handover at first, in either
+  mode: every run its `rerun:` lines name is restarted once, whole, and the
+  program called again.** Nobody has to merge by hand because a check was quick,
+  and a run restarted whole stands on none of its old result. Approved wordings
+  with nobody there for the stop where it does not go through, in the first
   group of the last message: „Bei Pull Request #<Nummer> war die Prüfung schon
   durchgelaufen, bevor GitHub das automatische Mergen annehmen konnte, auch nach
   einem Neustart. devloop mergt nie selbst, deshalb hört der Lauf hier auf.“,

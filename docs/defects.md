@@ -85,18 +85,6 @@ says how to read.
 
 ## Milestone 13
 
-### A run puts its own change back with a git command that takes uncommitted work with it
-
-- Wrong: a run that breaks a condition to see its check go red put the code
-  back with `git reset --hard` or `git checkout`, without a look at the state,
-  and took uncommitted work with it, two runs, one of them its own repairs.
-- Should: what puts a break back takes back that break alone and is read with
-  `git diff` afterwards.
-- Found: "`git reset --hard` without looking first, measured on 6 September
-  2026 in `devloop-test-o`.", "Six closing runs read off their logs, each on
-  the defects it met." and "Run under a no read off its log, the ! after the no
-  taken up at once."
-
 ### A run reports a check it has not made
 
 - Wrong: a run recorded a guarded condition as checked by reasoning alone, and

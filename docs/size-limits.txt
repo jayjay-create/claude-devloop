@@ -18,14 +18,14 @@
 hooks+libexec 191598
 scripts 64211
 .github 10349
-skills+shared+output-styles 374034
+skills+shared+output-styles 332666
 docs/roadmap.md 3500
-docs/defects.md 13450
+docs/defects.md 12736
 docs/plan.md 38383
 docs/rationale.md 89601
 docs/skill-conventions.md 14871
 build-prototype 6759
-build-work 130168
+build-work 85896
 cut-into-tasks 18209
 diagnose-bug 19421
 plan-work 70197

@@ -4,7 +4,7 @@
 # harmless input of its event; the guard on the mark and the two hooks that
 # hand a command over, each on the path no harmless input reaches; the branch
 # guard and the identity guard on commands they block and let through;
-# libexec/devloop-text arming-command, libexec/devloop-mark and
+# libexec/devloop-text rules-in-context, libexec/devloop-mark and
 # libexec/devloop-field; and what takes a
 # file of a project apart - four hooks, libexec/devloop-record and the two
 # commands on the mark the loaded texts prescribe - over a project whose files under docs/agents/
@@ -126,16 +126,16 @@ handed stop-checks.sh "Stop stop-checks.sh, the third attempt at a blocking fill
 mkdir "$T/gh-yes"
 printf '%s\n' '#!/bin/sh' 'case "$*" in' '  "api repos/{owner}/{repo} "*) echo "true true" ;;' '  "api repos/{owner}/{repo}/branches/"*/protection*) echo true; echo checks ;;' '  "api repos/{owner}/{repo}/rules/branches/"*) ;;' '  *) echo "stand-in for gh in devloop-hook-tests: GitHub is not reached here for gh $*" >&2; exit 1 ;;' 'esac' > "$T/gh-yes/gh"
 chmod +x "$T/gh-yes/gh"
-# libexec/devloop-text arming-command, a text that carries ${CLAUDE_PLUGIN_ROOT}: nothing else runs libexec/devloop-text on any system
-RC=0; OUT=$("$ROOT/libexec/devloop-text" arming-command 2>&1) || RC=$?
+# libexec/devloop-text rules-in-context, a text that carries ${CLAUDE_PLUGIN_ROOT}: nothing else runs libexec/devloop-text on any system
+RC=0; OUT=$("$ROOT/libexec/devloop-text" rules-in-context 2>&1) || RC=$?
 R=""
 [ "$RC" -eq 0 ] || R="$R it ended with $RC and not with 0;"
 case "$OUT" in *"$ROOT/libexec/"*) ;; *) R="$R what it printed does not carry the plugin's directory, $ROOT;" ;; esac
 case "$OUT" in *'${'*) R="$R what it printed still carries \${;" ;; esac
 if [ -z "$R" ]; then
-  echo "libexec/devloop-text arming-command: exit $RC, the plugin's directory in place of \${CLAUDE_PLUGIN_ROOT}"
+  echo "libexec/devloop-text rules-in-context: exit $RC, the plugin's directory in place of \${CLAUDE_PLUGIN_ROOT}"
 else
-  echo "libexec/devloop-text arming-command did not put the plugin's directory into the text:$R"; printf '%s\n' "$OUT" | sed 's/^/    /'; red=1
+  echo "libexec/devloop-text rules-in-context did not put the plugin's directory into the text:$R"; printf '%s\n' "$OUT" | sed 's/^/    /'; red=1
 fi
 # what takes a file of a project apart, over two throwaway projects of the same content: the files under docs/agents/ committed with LF in lf and with CRLF in crlf, core.autocrlf false in both, each on main with a local origin whose HEAD is main. The name of each project's directory carries a blank and brackets, which a pattern of the shell reads as its own, except under Windows: Git Bash hands git a path with a bracket as it stands, /d/a/... and not D:/a/..., and git does not find it. Both must answer alike, so a place that leaves a carriage return at a line's end is red in crlf alone. Under Windows the directory in the form of Git Bash, /d/a/..., handed to python unconverted, so that a hook reads its project at the path the three other systems give it
 N=$T; ! command -v cygpath >/dev/null 2>&1 || N=$(cygpath -u "$T")
