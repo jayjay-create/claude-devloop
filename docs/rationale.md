@@ -648,10 +648,9 @@ has the user type it.
   the main run's own words reaches it changed.
 - **The build subagent reads `docs/agents/standards.md` on the task's branch
   before it writes any code and keeps to its rules; where a rule contradicts
-  the task or its spec the task holds, and the subagent names the rule in its
-  report.** A decision of the person, since a rule only the review reads costs
-  a round of the review at every breach, and which of a rule and the task
-  gives way is settled by the rule on findings and not by the build.
+  the task or its spec it builds what the task says, and the rule on findings
+  settles which gives way.** A decision of the person, since a rule only the
+  review reads costs a round of the review at every breach.
 ### Step 4 — Review it
 
 - **Where the person is asked inside a task about the consequence of a

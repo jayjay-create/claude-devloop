@@ -109,7 +109,7 @@ skill, 25,000 in all, "Skill content lifecycle". The limits of
 skills changes with it.
 
 Ends as the third and the fourth sentence say. Its audit covers every change
-since `6075ef8`. Its runs also show whether a build that reads the project's
+since `0bd8f69`. Its runs also show whether a build that reads the project's
 rules before it writes code avoids the mistake a rule names; where it does not,
 no run writes rules any more, since nothing else speaks for them. And they show
 whether what the person corrected in one task comes back in a later one.

@@ -217,7 +217,7 @@ writes one:
   update, and the test project is a new one:
 
       P=~/.claude/plugins/cache/jayjay-create/devloop/$(python3 -c "import json,pathlib;print(json.load(open(pathlib.Path.home()/'.claude/plugins/installed_plugins.json'))['plugins']['devloop@jayjay-create'][0]['version'])")
-      for d in skills hooks shared libexec scripts output-styles; do diff -r "$P/$d" "$d"; done
+      for d in skills hooks shared libexec output-styles; do diff -r "$P/$d" "$d"; done
 
 - What a run did is read off its log under `~/.claude/projects/` and not off the
   window. A subagent has a log of its own, under `<session>/subagents/`.
