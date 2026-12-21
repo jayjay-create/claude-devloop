@@ -47,7 +47,7 @@ echo "[ProjectStatus] branch: $BRANCH | uncommitted changes: $DIRTY | devloop: $
 # --language --line, off the default branch as last fetched, so that a session
 # takes the person's language from the record where nothing they have written
 # and no instructions file of theirs shows it - no document of the project
-# counts, whoever wrote it -, as the opening block of every skill says; where
+# counts, whoever wrote it -, as shared/every-skill.md says; where
 # the project is not set up nothing of it is printed, the exit above. The line
 # reaches the run as context and not the person. Two forms, both the
 # program's: the line with the language and the date, and the none line with

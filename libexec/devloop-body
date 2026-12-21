@@ -37,7 +37,7 @@
 # awk reads a line without the carriage return before its end, so every
 # carriage return goes through awk as the byte 1, which no text carries.
 #
-# Not replaced, and left to the rule in shared/project-language.md: the user
+# Not replaced, and left to the rule in shared/every-skill.md: the user
 # name where it stands without the path, the machine's name, a home reached
 # by another path than those two, a home written in other upper and lower case
 # than HOME has it, and the short name Windows gives a long folder name. And

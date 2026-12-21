@@ -16,17 +16,9 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`
 
 A prototype is **throwaway code that answers a question**. The question decides the shape.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
-
-## When a command does not answer
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## With nobody there
 
@@ -91,7 +83,3 @@ Before handing over, check them against each other the way the user will: side b
 side, on screen, ignoring what you meant them to be. If two of them arrange the
 same things in the same order, one of them is not a variant. Fewer, genuinely
 different options beat three that converge.
-
----
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

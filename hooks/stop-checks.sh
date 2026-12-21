@@ -70,10 +70,10 @@ fi
 if [ "$COUNT" -eq "$MAX" ]; then
   # Where a command is typed is the same on every surface and every system, as
   # "Where the person types a command devloop hands them" in
-  # shared/skill-name.md has it, and the message carries every duty of that
+  # shared/every-skill.md has it, and the message carries every duty of that
   # rule itself, since this hook also fires in a session that has loaded no
   # skill. What the run says to the user there, it says in the wording
-  # docs/rationale.md holds under "## `shared/skill-name.md`", the point "Where
+  # docs/rationale.md holds under "## `shared/every-skill.md`", the point "Where
   # the person types a command devloop hands them".
   WHERE="in a terminal window of its own and not in Claude Code - under Windows in Git Bash, the terminal that comes with Git for Windows, which they open - in a code block of its own without a !, several commands as one line joined by &&, the noun where a pronoun could point at two things; under it what it asks where it asks something, in doubt what it can ask, and where it does not end by itself that it runs until they end it and how; then the request to say here once it is through and to send the error message along should one come, without that request where nobody is there; last what you do then. What the command was to bring about you read yourself and never off their word; where it is not there, say so and ask what stood in the terminal after the command"
   echo "Still failing after $MAX attempts. Stop trying. Do not run another variation of what already failed.

@@ -111,15 +111,10 @@ def nothing(root, got):
     return []
 
 
-def openings(root, got):
-    # one line per skill: the opening before any heading, in start-work under the heading on how to talk
-    return ["%s: opening %s" % (f, 'under "## How to talk while doing all this"' if f == "skills/start-work/SKILL.md" else "before any heading") for f in skills(root)]
-
-
 def one_notice(root, got):
-    # one line of cksum, whatever its number, and the count of the skills
+    # one line of cksum, whatever its number, and the count of the skills that insert a text
     one = len(got) == 2 and re.match(r"^[0-9]+ [0-9]+$", got[0])
-    return [got[0] if one else "one line of cksum", str(len(skills(root)))]
+    return [got[0] if one else "one line of cksum", str(sum(re.search(r"(?m)^!`", open(os.path.join(root, f), encoding="utf-8").read()) is not None for f in skills(root)))]
 
 
 def check(key, says, where, command, kind, green=None, want=nothing, read=None):
@@ -198,28 +193,26 @@ for f in skills/*/SKILL.md; do grep -q '^!`' "$f" && ! grep -qF 'allowed-tools: 
       "lines",
       "silence: the frontmatter of a skill that inserts carries the line allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text *)")
 
-check("language-block",
-      "The language block stands at its two places in every file",
-      "skills/*/SKILL.md",
+check("every-skill",
+      "The rules of every skill reach a session whole, and each skill that inserts a text says how to get them",
+      "shared/every-skill.md and skills/*/SKILL.md",
       r'''
-for f in skills/*/SKILL.md; do
-  [ "$(tail -n 1 "$f")" = '!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`' ] || echo "$f: does not end on the closing language block"
-  awk -v f="$f" '/^## /{h=$0} /devloop-text language-opening`$/{n++; o=NR; print f": opening " (h=="" ? "before any heading" : "under \"" h "\"")} /devloop-text skill-name`$/{m++; if(NR!=o+2) print f": skill-name line not two lines under the opening"} END{if(n!=1) print f": opening block inserted " n+0 " times"; if(m!=1) print f": skill-name line inserted " m+0 " times"}' "$f"
-done
+n=$(libexec/devloop-text every-skill | wc -c); [ "$n" -le 10000 ] || echo "shared/every-skill.md: $n bytes"
+[ "$(head -c 7 shared/every-skill.md)" = "[Rules]" ] || echo "shared/every-skill.md:1: does not open with [Rules]"
+for f in $(grep -l '^!`' skills/*/SKILL.md); do [ "$(grep '^!`' "$f" | head -n 1)" = '!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`' ] || echo "$f: its first insert line is not rules-in-context"; done
 ''',
       "lines",
-      'one line per skill saying where the opening stands, before any heading and in start-work under "## How to talk while doing all this", and nothing else: the closing block is the last line of the file, and the opening and the line on skill names are inserted once each, the second two lines under the first',
-      want=openings)
+      "silence: shared/every-skill.md has at most 10,000 bytes, since Claude Code gives a session of a hook's longer output a path and the first 2,000 characters alone, the hooks reference; it opens with [Rules], the word shared/rules-in-context.md has a run look for; and that text is the first a skill inserts")
 
 check("notice",
-      "The notice above the first insert line is the same paragraph in every skill",
+      "The notice above the first insert line is the same paragraph in every skill that inserts a text",
       "skills/*/SKILL.md",
       r'''
-for f in skills/*/SKILL.md; do sed -n '/^\*\*If `\[shell command execution disabled by policy\]`/,/^$/p' "$f" | cksum; done | sort -u
+for f in $(grep -l '^!`' skills/*/SKILL.md); do sed -n '/^\*\*If `\[shell command execution disabled by policy\]`/,/^$/p' "$f" | cksum; done | sort -u
 grep -l '^\*\*If `\[shell command execution disabled by policy\]`' skills/*/SKILL.md | wc -l
 ''',
       "answer",
-      "one line of cksum and the count of the skills: the paragraph from **If `[shell command execution disabled by policy]` to the next empty line stands in every skill and reads the same in all",
+      "one line of cksum and the count of the skills that insert a text: the paragraph from **If `[shell command execution disabled by policy]` to the next empty line stands in each of them, reads the same in all, and stands in no other",
       want=one_notice)
 
 check("size-limits",

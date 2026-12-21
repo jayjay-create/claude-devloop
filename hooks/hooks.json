@@ -1,5 +1,5 @@
 {
-  "description": "Session status with the language the setup recorded and what the person is there for. The checks of a file the editing tool wrote, and at the end of a turn every blocking check and the forms of the check table. Guards that look a pattern up in the text of a call: writing and committing on the main branch, a command that sets the identity of a commit itself, and the mark of a run with nobody there, written in auto mode alone. And a no to every permission prompt while that mark stands.",
+  "description": "The rules that hold in every skill, given to a session at its start, after /clear and after a compaction, and not at a resume, whose transcript carries them. Session status with the language the setup recorded and what the person is there for. The checks of a file the editing tool wrote, and at the end of a turn every blocking check and the forms of the check table. Guards that look a pattern up in the text of a call: writing and committing on the main branch, a command that sets the identity of a commit itself, and the mark of a run with nobody there, written in auto mode alone. And a no to every permission prompt while that mark stands.",
   "hooks": {
     "PreToolUse": [
       { "matcher": "Edit|Write|MultiEdit",
@@ -13,6 +13,8 @@
       { "hooks": [ { "type": "command", "onFailure": "block", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/permission-request-unattended.sh" } ] }
     ],
     "SessionStart": [
+      { "matcher": "startup|clear|compact",
+        "hooks": [ { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text every-skill" } ] },
       { "hooks": [ { "type": "command", "command": "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh" } ] }
     ],
     "PostToolUse": [

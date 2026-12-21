@@ -25,7 +25,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 # stderr at exit 2: it has the run commit with the identity git config gives
 # and, where git config gives none, hand the user the one line that sets both,
 # carrying every duty of "Where the person types a command devloop hands them"
-# in shared/skill-name.md itself, since this hook also fires in a session that
+# in shared/every-skill.md itself, since this hook also fires in a session that
 # has loaded no skill; what the run says with the line, it says in the wording
 # docs/rationale.md holds under "## `hooks/pre-tool-use-identity-guard.sh`".
 

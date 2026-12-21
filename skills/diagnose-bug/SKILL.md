@@ -16,9 +16,7 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`
 
 A discipline for a failure that does not name its own cause. The steps run in
 order.
@@ -30,13 +28,7 @@ am not cutting it down or ranking causes" is a fine thing to say. Saying nothing
 is not: it leaves nobody able to tell a discipline that was applied from one
 that was walked past, which is the only thing these steps are for.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
-
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
-
-## When a command does not answer
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## When this runs
 
@@ -301,7 +293,3 @@ named.
 **What this finds beside the bug is not left in the conversation**: it goes
 into the report to the build that called this, which hands it to its review,
 or, where no build called it, into the message that hands over.
-
----
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

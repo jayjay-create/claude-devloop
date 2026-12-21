@@ -17,6 +17,8 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`
+
 ## Step 1 — Look
 
 Run exactly one command and nothing else:
@@ -76,23 +78,22 @@ read as the paragraph after the introduction says. Where step 1 found a file
 missing while the line says `set up`, the line is the older reading and step 1
 wins.
 
-Where the idea did not come with the command and nothing shows their
-language — nothing the user has written, no instructions file of theirs in
-your context, and no language recorded for this project on the line at the
-session start that opens `[Language]`; no document of the project counts,
-whoever wrote it, as the opening block says —, ask it first, whatever the
-status line reads, before the introduction: one question, alone in the
-message that ends the turn, in English, asked as text and naming no
-languages, as step 0 of `setup-project` puts the same question, saying three
-things: that nothing in this folder shows which language they write in,
-which one to use, and that they can simply answer in it. A language the
-answer names holds, whatever language the word that names it stands in;
-where it names none, the language the answer is written in holds. The
-introduction and the question what they would like to build then come in
-that language, in the next turn. Where something shows the language, it is
-not asked, and the opening block says where it is taken from. The run never
-guesses, and on this route the question of `setup-project` is never
-reached: the answer on the idea comes before the setup begins.
+Where the idea did not come with the command and nothing shows their language
+— nothing the user has written, no instructions file of theirs in your
+context, and no language recorded for this project on the line at the session
+start that opens `[Language]`; no document of the project counts, whoever
+wrote it —, ask it first, whatever the status line reads, before the
+introduction: one question, alone in the message that ends the turn, in
+English, asked as text and naming no languages, as step 0 of `setup-project`
+puts the same question, saying three things: that nothing in this folder shows
+which language they write in, which one to use, and that they can simply
+answer in it. A language the answer names holds, whatever language the word
+that names it stands in; where it names none, the language the answer is
+written in holds. The introduction and the question what they would like to
+build then come in that language, in the next turn. Where something shows the
+language, it is not asked. The run never guesses, and on this route the
+question of `setup-project` is never reached: the answer on the idea comes
+before the setup begins.
 
 An answer that names no language and is written in none the run can tell —
 "Webshop" stands so in German, English and Dutch — decides nothing: the same
@@ -159,8 +160,6 @@ built. **Name the work; do not number it.** Someone back after a week remembers
 what they were building, not that it was issue nine. An open issue the query
 lists that carries the line `install-tool:` is one the text above left open;
 it is named as the list below names an issue that holds a task up.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
 
 - **An open pull request comes first**, ahead of every issue. It is work that is
   built and has not landed — closer to done than anything else on the list, and
@@ -323,10 +322,6 @@ and take it.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
 
-## When a command does not answer
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
-
 ## Step 3 — Judge what they asked for
 
 If it is too large to see the end of — where the questions are not "how do we
@@ -395,13 +390,3 @@ Each stage says what it is doing next and does it. None of them asks permission
 to reach the following one; the decisions sit inside the stages. Whether a
 stage runs with them or alone is what they chose for this project, and the
 stage reads it itself.
-
-## How to talk while doing all this
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
-
----
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

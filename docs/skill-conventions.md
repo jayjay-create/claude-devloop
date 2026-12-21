@@ -114,6 +114,9 @@ something differently for it.
   Claude Code runs that line wherever it stands, so no skill carries it as an
   example. It runs the program the frontmatter grants and no other: `cat` is
   refused.
+- **A rule that holds in every skill** stands in `shared/every-skill.md`, which a
+  hook gives the session once, and in no skill. A subagent does not have it: what
+  it needs of that text its prompt carries, or the skill it loads.
 - A shared file is a body: no frontmatter, no heading, one newline at its end.
 - What a run receives is what `scripts/devloop-expand skills/<skill>/SKILL.md`
   prints, and a change to a skill or a shared text is read there.
@@ -157,9 +160,8 @@ something differently for it.
 
 ## How a text to a person is written
 
-`shared/how-to-ask.md`, `shared/skill-name.md`, `shared/refer-by-name.md` and
-`output-styles/devloop.md` say what holds for every such text. For whoever
-writes one:
+`shared/every-skill.md`, `shared/how-to-ask.md` and `output-styles/devloop.md`
+say what holds for every such text. For whoever writes one:
 
 - A part stays only where they would decide or do something differently for it,
   do not meet it elsewhere in time, and it is true for everyone it reaches.
@@ -225,8 +227,7 @@ writes one:
   its merge.
 - A milestone, or a step before them, that changes what a run does gets one
   audit, over all its branches and before the last is pushed, in a session that
-  built none of it. A single branch gets one only where it changes what a guard
-  turns down, what merges or what can lose work. It searches the repository for
+  built none of it, and a single branch gets none. It searches the repository for
   every place the changes make wrong, repairs what has one right answer, and
   stops where there are several.
 - **Before a handover, run these**: `scripts/devloop-handover-checks`, after

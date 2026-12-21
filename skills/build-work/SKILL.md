@@ -16,9 +16,7 @@ that the cause is the setting `disableSkillShellExecution`, which switches off
 the commands in skills; and that it stops here rather than carrying on without
 those rules. Then do nothing else.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text language-opening`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text skill-name`
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`
 
 **One task at a time.** Never two. Two build agents share the same working
 directory and the same branch target — one will switch branches out from under
@@ -39,13 +37,7 @@ it. What to avoid between steps is the other thing: finishing a step, writing a
 status summary, and waiting for permission to continue with a step that asks
 for none.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text project-language`
-
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
-
-## When a command does not answer
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text command-does-not-answer`
 
 ## When the main branch cannot be fetched or fast-forwarded
 
@@ -55,7 +47,7 @@ for none.
 
 ## A guard's block, with nobody there
 
-**After a refusal, as the shared block above defines one, the first question
+**After a refusal, by "When a command does not answer", the first question
 is whether anything is missing without that call: from the change, its
 tests, its review or its merge.** It is asked with the user there and with
 nobody there, in the main run and in every subagent of the build and of the
@@ -86,7 +78,7 @@ what is missing after it.
   task by itself. This holds while a task is in hand, from step 3 to the
   proof of its merge in step 6. Where raising that issue or recording it as
   the blocker is itself refused, the run stops with the reason named and
-  the mark goes, by the text below: without the blocker step 2 hands the
+  the mark goes, as the next section says: without the blocker step 2 hands the
   same task out again. The last message names the issue among what is
   theirs to decide or do.
 
@@ -109,10 +101,12 @@ afterwards builds on the call**: in step 1, after a merge is proven in step
 where the run ends. Where something does — a task issue left open over its
 merge, which step 2 would hand out again — the run stops with the reason
 named, and with nobody there the mark goes as at every stop with a reason,
-by the text below, which every stop in this file with the reason named ends
+by the next section, which every stop in this file with the reason named ends
 on. Where nothing does — a merged branch that stays — the run goes on and
 names the call and the message in the last message, with the user there in
 the next that ends a turn.
+
+## How the mark goes
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
 
@@ -328,8 +322,6 @@ The query in `issue-tracker.md` filters on `state == "OPEN"`; a hand-written
 one that trusts the argument name counts every task ever built as still in
 flight and stops the build dead.
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text refer-by-name`
-
 - **Exactly one ready** — build it.
 - **Several ready** — take the one that unblocks the most other tasks, and on
   a tie the lowest issue number, and never start more than one. Neither the
@@ -378,11 +370,11 @@ not in the Makefile or whatever runs the targets, and names a needed change
 in its report, the call to `setup-checks` being the main run's and not its
 own; that a file whose content is text about commands is written with the
 editing tool, the rule above "Step 1", for `environment.md`, the workflow
-file and a body file alike; that nothing it writes on GitHub or commits
-names the home directory, the user name on this machine or the machine's
-name, the home directory standing as `~` also in a call or a message given
-word for word, and that a body it sends goes into a file and that file
-through the program before `gh` reads it, the rule on a body above "Step
+file and a body file alike; that what it writes on GitHub or commits is
+English and names neither the home directory, the user name on this machine
+nor the machine's name, the home directory standing as `~` also in a call or a
+message given word for word, and that a body it sends goes into a file and that
+file through the program before `gh` reads it, the rule on a body above "Step
 1", the prompt carrying the call as it stands here, in one line:
 the program `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-body <file>`, then `&&`,
 then the `gh` call with `--body-file <file>`; and the rule on installs,
@@ -1074,9 +1066,8 @@ its result:
 A red check whose signature differs from the last round is progress and goes into
 the next round. **Three rounds on the same signature is standstill**: end the run
 with a finding, say what stood still and what was tried against it, leave the
-pull request open and armed; the run is over, and the mark goes:
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
+pull request open and armed; the run is over, and the mark goes as "How the
+mark goes" above says.
 
 **That count lives in this answer, and it is not the hook's count.**
 `stop-checks.sh` builds `$FAILED` by running `$RUNNER "$target"` over the
@@ -1187,9 +1178,8 @@ session that simply ends deletes nothing; what meets the mark it leaves stands
 under "Going on alone".
 
 Emit the finishing sentence only when it is completely and unambiguously true —
-never to get out of the loop. Then the mark goes:
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
+never to get out of the loop. Then the mark goes as "How the mark goes" above
+says.
 
 **What the run found and could not ask goes into its last message, once.** A
 `skipped (user)` row whose reason step 4 found no longer holding was left as
@@ -1198,7 +1188,3 @@ ends — at the finishing sentence, or at whichever stop ended it — with its
 reason and what holds now, and not in every pull request. It goes into the
 second group of that message, with each change of theirs still set aside and
 the branch their commits went onto, as the text above says.
-
----
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text closing`

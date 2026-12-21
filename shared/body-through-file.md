@@ -36,7 +36,7 @@ the command line — `gh` has no `--title-file` — so it says what the problem
 is, "gitleaks cannot be set up", and the command belongs in the body, where it
 can be copied. Where a guard blocks the call, the title is not changed: the
 block is reported with the command as it ran and the message that came back,
-as the shared block on a guard says, and the issue is not filed under another
+as "When a command does not answer" says, and the issue is not filed under another
 title — not through a substitution that reads a file, not set plainly and
 edited afterwards, not with the word taken out. Each of those is a spelling
 that gets through, the one move that block forbids.
