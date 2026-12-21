@@ -6,7 +6,7 @@
 # and ends with 2.
 #
 # With --language, the section "## Language": the language the setup of the
-# project ran in with the person, which setup-project step 6 writes at a
+# project ran in with the person, which setup-project step 5 writes at a
 # first setup and its refresh where none stands on the main branch, as the
 # language's English name, ASCII, one line. Its keys are language and
 # language-recorded; the value is a name a language can have - ASCII letters,

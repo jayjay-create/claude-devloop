@@ -131,7 +131,7 @@ says how to read.
 
 ### In a repository whose main branch is called master the commands name a branch that is not there
 
-- Wrong: the commands of `shared/cut-branch.md`, `shared/fetch-three-times.md`,
+- Wrong: the commands of `shared/fetch-three-times.md`,
   of `build-work` and of `setup-project` write `main`, the gate queries among them, while the
   hooks resolve the main branch; a user whose main branch has another name gets
   wrong answers on their protection or a run that stands still.

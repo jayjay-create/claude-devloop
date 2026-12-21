@@ -1,0 +1,92 @@
+#!/bin/bash
+# Writes into a project what setup-project writes into every project alike,
+# from the templates under skills/setup-project/files/, so that no run copies
+# them by hand. libexec/devloop-setup-state takes the checksum of the same
+# templates, and a refresh is due where it has changed.
+#
+# Usage: devloop-setup-files OWNER/REPO [RUNNER]
+#        devloop-setup-files --self-test
+# It writes into the current directory, on the branch of the setup. RUNNER is
+# what a target is called with, make where it is left out.
+#
+#   .gitignore               gets the lines it lacks
+#   docs/agents/issue-tracker.md   written anew
+#   docs/agents/checks.md, domain.md, standards.md   written where missing
+#   docs/agents/environment.md     loses the three sections of old setups that
+#     hold no more; written by the run, never here
+#   CLAUDE.md                gets the pointer block where it has none
+#   Makefile, under make alone     gets the target check anew, and test-one,
+#     fmt-write and services-up where it has none
+#   the marker               stands above the top heading of each of the five
+#   the labels               each the tracker lacks is created
+#
+# One line for each file it changed, "wrote: <file>", and for each label,
+# "label: <name>". "taken: check": the Makefile holds a target check that does
+# not read the check table, the project's own, and stays as it is.
+# Exit 1 with a line "no answer: <what gh said>" where GitHub did not answer
+# for the labels, the files being written by then; exit 2 on a wrong argument.
+set -u
+export LC_ALL=C
+HERE=$(cd "$(dirname "$0")" && pwd)
+F="$HERE/../skills/setup-project/files"
+
+selftest() {
+  T=$(mktemp -d "${TMPDIR:-/tmp}/devloop-setup-files.XXXXXX") || exit 1
+  trap 'rm -rf "$T"' EXIT
+  has() { grep -qF -- "$2" "$T/$1" || { echo "FAIL $3: $1 lacks '$2'"; exit 1; }; echo "ok   $3"; }
+  mkdir -p "$T/bin" "$T/p/docs/agents"
+  printf '%s\n' '#!/bin/sh' 'case "$2" in list) echo needs-info ;; *) [ ! -f "$0.off" ] || { echo offline >&2; exit 1; }; echo "$3" >> "$0.log" ;; esac' > "$T/bin/gh"; chmod +x "$T/bin/gh"
+  run() { (cd "$T/p" && PATH="$T/bin:$PATH" "$HERE/devloop-setup-files" "$@") > "$T/out" 2>&1; }
+  sums() { (cd "$T/p" && find . -type f ! -path './.git/*' -exec cksum {} + | sort); }
+  printf 'own:\n\ttrue\ncheck:\n\t@old docs/agents/checks.md\n\ttrue\nlast:\n\ttrue' > "$T/p/Makefile"
+  printf -- '---\na: 1\n---\n\n# Env\n\n## Unattended mode\n\nx: 1\n\n## Language\n\nlanguage: German\n' > "$T/p/docs/agents/environment.md"
+  git -C "$T/p" init -q
+  run o/r || { cat "$T/out"; echo "FAIL a first call"; exit 1; }
+  has p/docs/agents/issue-tracker.md 'repository(owner:"o",name:"r")' "the repository stands in the queries"
+  has p/docs/agents/environment.md 'language: German' "a section of the project stays"
+  ! grep -q 'Unattended' "$T/p/docs/agents/environment.md" && [ "$(sed -n 5p "$T/p/docs/agents/environment.md")" = "$("$HERE/devloop-setup-state" --marker)" ] || { echo "FAIL the old section, or the marker under the frontmatter"; exit 1; }
+  ! command -v make >/dev/null || [ "$(make -s -C "$T/p" check 2>&1)" = "check: nothing to check yet, this project holds no code" ] || { make -C "$T/p" check; echo "FAIL the target check"; exit 1; }
+  has p/Makefile 'last:' "a target of the project stays"
+  has bin/gh.log needs-human "a missing label is created"
+  ! grep -q needs-info "$T/bin/gh.log" || { echo "FAIL a label that stands is left"; exit 1; }
+  printf '| lint | - | lint | - | 1s | yes | filled |\n' >> "$T/p/docs/agents/checks.md"; sums > "$T/a"
+  run o/r; sums | cmp -s - "$T/a" && ! grep -q wrote "$T/out" || { echo "FAIL a second call changes something"; exit 1; }
+  echo "ok   a second call changes nothing"
+  printf 'check:\n\ttrue\n' > "$T/p/Makefile"; : > "$T/bin/gh.off"
+  run o/r; [ $? -eq 1 ] || { echo "FAIL exit 1 where gh fails"; exit 1; }
+  has out 'taken: check' "a check of the project's own is named"; has out 'no answer: offline' "GitHub not answering is said"
+  echo "SELF-TEST PASSED"
+}
+[ "${1:-}" != --self-test ] || { selftest; exit 0; }
+case "${1:-}" in ?*/?*) ;; *) echo "devloop-setup-files: expected OWNER/REPO" >&2; exit 2 ;; esac
+OWNER=${1%%/*}; REPO=${1#*/}; RUNNER=${2:-make}
+
+# put FILE: standard input becomes FILE, named where that changes it
+put() { local t; t=$(cat; echo x); t=${t%x}; [ -f "$1" ] && printf '%s' "$t" | cmp -s - "$1" || { printf '%s' "$t" > "$1"; echo "wrote: $1"; }; }
+# marked: standard input with the marker of this version above its top heading
+marked() { grep -v '^<!-- devloop: .* -->$' | awk -v m="$("$HERE/devloop-setup-state" --marker)" 'NR == 1 && $0 == "---" { f = 1 } !d && !f && /^# / { print m; d = 1 } NR > 1 && $0 == "---" { f = 0 } { print }'; }
+
+mkdir -p docs/agents
+{ [ ! -f .gitignore ] || awk 1 .gitignore; while read -r l; do [ -f .gitignore ] && tr -d '\r' 2>/dev/null < .gitignore | grep -qxF -- "$l" || echo "$l"; done < "$F/gitignore"; } | put .gitignore
+sed "s|OWNER/REPO|$OWNER/$REPO|g; s|\"OWNER\"|\"$OWNER\"|; s|\"REPO\"|\"$REPO\"|" "$F/issue-tracker.md" | marked | put docs/agents/issue-tracker.md
+for f in checks domain standards environment; do
+  p=docs/agents/$f.md; s=$p; [ -f "$p" ] || s="$F/$f.md"; [ -f "$s" ] || continue
+  tr -d '\r' < "$s" | { [ $f = checks ] && [ "$s" != "$p" ] && awk -v r="$RUNNER" '{ sub(/^runner: make$/, "runner: " r); sub(/^make /, r " ") } 1' || cat; } |
+    { [ $f = environment ] && awk '/^## /{ s = /^## (Install permission|Dependency permission|Unattended mode)$/ } !s' || cat; } | marked | put "$p"
+done
+grep -q '^## Control documents' CLAUDE.md 2>/dev/null || { [ ! -s CLAUDE.md ] || { awk 1 CLAUDE.md; echo; }; cat "$F/pointer-block.md"; } | put CLAUDE.md
+if [ "$RUNNER" = make ]; then
+  M=Makefile; [ ! -f makefile ] || M=makefile
+  { [ ! -s $M ] || awk 1 $M; } | awk -v t="$F/check.mk" '
+    BEGIN { while ((getline l < t) > 0) { if (l ~ /^[a-z-]+:/) { n = l; sub(/:.*/, "", n); o[++k] = n } if (l !~ /^\./ && l != "") b[n] = b[n] l "\n" } }
+    { a[++c] = $0; if (match($0, /^[A-Za-z0-9_-]+:/)) { r = substr($0, 1, RLENGTH - 1); h[r] = 1 } else if ($0 !~ /^\t/) r = ""; if (r == "check" && /docs\/agents\/checks\.md/) ours = 1 }
+    END { for (i = 1; i <= c; i++) { if (ours && a[i] ~ /^check:/) { printf "%s", b["check"]; while (a[i+1] ~ /^\t/) i++ } else print a[i] }
+      for (i = 1; i <= k; i++) if (!(o[i] in h)) printf "%s.PHONY: %s\n\n%s", (c || i > 1 ? "\n" : ""), o[i], b[o[i]] }' | put $M
+  awk '/^check:/ { h = 1; r = 1; next } !/^\t/ { r = 0 } r && /docs\/agents\/checks\.md/ { o = 1 } END { exit !(h && !o) }' $M && echo "taken: check"
+fi
+HAVE=$("$HERE/devloop-bounded" 30 gh label list --repo "$1" --limit 1000 --json name -q '.[].name' 2>&1) || { echo "no answer: $HAVE"; exit 1; }
+sed -n 's/^- `\([a-z-]*\)`: \(.*\)$/\1 \2/p' "$F/issue-tracker.md" | { while read -r n d; do
+  printf '%s\n' "$HAVE" | grep -qxF -- "$n" && continue
+  A=$("$HERE/devloop-bounded" 30 gh label create "$n" --repo "$1" --description "$d" 2>&1 < /dev/null) || { echo "no answer: $A"; exit 1; }
+  echo "label: $n"
+done; }

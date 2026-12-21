@@ -1,21 +1,17 @@
 #!/bin/bash
 # Prints how far the setup of a project has got, read off the default branch
-# as last fetched, refs/remotes/origin/<default>, never off the working tree:
-# a run writes docs/agents/ itself, so the directory in the tree is no proof
-# that a setup landed: read off the tree, a setup broken off after the write
-# and before the merge would count as set up in the next session. The
-# session-start hook reads the state through this program without --fetch, so
-# that no network is reached at the start of a session; the skills that
-# act on the answer - start-work step 1, plan-work and untangle-idea before
-# their first write, setup-project before its refresh - read it with --fetch.
-# The shared texts on a change set aside read the set-aside lines.
+# as last fetched, refs/remotes/origin/<default>, and never off the working
+# tree: a run writes docs/agents/ itself, so a setup broken off after the write
+# and before the merge would count there as set up. The session-start hook reads
+# it without --fetch, so that no network is reached at the start of a session,
+# and the skills that act on the answer with it.
 #
 # Usage: devloop-setup-state [--fetch] [PROJECT_DIR]
 #        devloop-setup-state --marker
 #        devloop-setup-state --self-test
 # --marker prints the line a file of the setup carries when it is written now:
-# "<!-- devloop: X.Y.Z N -->", the running version and the checksum of what the
-# setup writes, steps 5 and 6 of skills/setup-project/SKILL.md.
+# "<!-- devloop: X.Y.Z N -->", the running version and the checksum of the
+# templates libexec/devloop-setup-files writes, skills/setup-project/files/.
 # The one directory argument is the project directory; without it,
 # CLAUDE_PROJECT_DIR, and without that the current directory.
 #
@@ -31,20 +27,16 @@
 #     "<!-- devloop: X.Y.Z N -->" line carries, the N missing before 0.232.0,
 #     or none where it carries no such line
 #   refresh: yes   where issue-tracker.md carries another checksum than the
-#     running plugin and no newer version, so that a version that changes
-#     nothing the setup writes opens no pull request in any project, and two
-#     people on two versions do not undo each other's refresh
+#     running plugin and no newer version, so that two people on two versions
+#     do not undo each other's refresh
 #     or   no
 #   set-aside: stash@{N} <session> <file>   one line per change a run of devloop
 #     set aside at a fetch and has not brought back: the stash entry, the
 #     session that set it aside as the mark names it or none, and the file;
 #     read off git stash list, where the run writes the message
-#     "devloop <session> set aside <file>" - the one thing here read off the
-#     working tree's repository and not off the ref, since the stash is where
-#     git keeps what was set aside and no branch holds it
-# The files of the setup are the five setup-project step 6 writes under fixed
-# names - checks.md, issue-tracker.md, domain.md, standards.md, environment.md,
-# in that order. Nothing is counted.
+#     "devloop <session> set aside <file>", and not off the ref
+# The files of the setup are checks.md, issue-tracker.md, domain.md,
+# standards.md and environment.md, in that order.
 # On exit 1 one line, "cause: <which of the causes it was>", and nothing else:
 # the project directory cannot be entered; not a git repository; no default
 # branch; the ref cannot be read, the default branch never fetched - where a
@@ -56,31 +48,21 @@
 # as last fetched is read.
 # Exit 2 on an argument it does not know.
 #
-# Every call computes afresh and writes nothing into the project. With
-# --fetch, git fetch is bounded through libexec/devloop-bounded beside this
-# program: DEVLOOP_FETCH_SECONDS, 30 where unset, after which the fetch and
-# everything it started are ended, as that program's head says, and the fetch
-# is said not to have answered; under Windows with Git Bash a process that a
-# process of Git Bash under git started and that the runtime's walk does not
-# look for is not ended at the bound, the limit that program's head states
-# and a block of docs/defects.md holds. Among such processes, read and not
-# measured: the ssh that a GIT_SSH which is a shell script calls without an
-# exec, git running the script through its interpreter, compat/mingw.c lines
-# 2437 to 2470 of git-for-windows/git at v2.56.0.windows.4, and the program
-# of a GIT_SSH_COMMAND that is itself a call of sh -c. A GIT_SSH_COMMAND with
-# quotes in it is no such transport: git runs a command with a quote or a
-# space through one shell, run-command.c lines 293 to 304 there, and one
-# shell exec'd into its program is ended, which the first of the self-test's
-# two fetches that do not answer holds under Windows with Git Bash as well.
-# --self-test builds repositories under a temporary directory outside the
-# project, produces every outcome above once, prints one line per case and
-# exits 1 on the first that does not come out as this header says. Its fetch
-# that does not answer runs over the two transports of that program's
-# self-test: one process under git on every system, and a shell that waits
-# for its sleep on macOS, Linux and Alpine, that case left out under Windows
-# with Git Bash with a line that says so and names the block and the place in
-# the runtime's source on which that hangs; that program's head says why each
-# is as it is. It needs uname beside what the program itself needs.
+# Every call computes afresh and writes nothing into the project. With --fetch,
+# git fetch is bounded through libexec/devloop-bounded: DEVLOOP_FETCH_SECONDS,
+# 30 where unset, after which the fetch and everything it started are ended and
+# the fetch is said not to have answered. Under Windows with Git Bash the ssh
+# that a GIT_SSH which is a shell script calls without an exec, and the program
+# of a GIT_SSH_COMMAND that is itself a call of sh -c, are not ended at the
+# bound, the limit that program's head states and a block of docs/defects.md
+# holds.
+# --self-test builds repositories under a temporary directory, produces every
+# outcome above once, prints one line per case and exits 1 on the first that
+# does not come out as this header says. Its fetch that does not answer runs over
+# the two transports of that program's self-test: one process under git on every
+# system, and a shell that waits for its sleep on macOS, Linux and Alpine, which
+# is left out under Windows with Git Bash with a line that says so. It needs uname
+# beside what the program itself needs.
 set -u
 FETCH=no
 MARKER=no
@@ -103,11 +85,9 @@ SECS="${DEVLOOP_FETCH_SECONDS:-30}"
 HERE=$(cd "$(dirname "$0")" && pwd)
 
 # What the running plugin writes into a marker: its version, and the checksum
-# of the two steps that write the files with the texts they insert, without the
-# carriage returns a checkout under Windows may add.
+# of the templates, without the carriage returns a checkout under Windows may add.
 VERSION=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' "$HERE/../.claude-plugin/plugin.json" | head -1)
-SUM=$(T=$(tr -d '\r' < "$HERE/../skills/setup-project/SKILL.md" | awk '/^## Step 5 /{p=1} /^## Step 7 /{p=0} p')
-  { printf '%s\n' "$T"; for n in $(printf '%s\n' "$T" | sed -n 's/^!.*devloop-text \([a-z0-9-]*\)`$/\1/p'); do tr -d '\r' < "$HERE/../shared/$n.md"; done; } | cksum | cut -d' ' -f1)
+SUM=$(export LC_ALL=C; cat "$HERE/../skills/setup-project/files/"* | tr -d '\r' | cksum | cut -d' ' -f1)
 [ "$MARKER" = no ] || { echo "<!-- devloop: $VERSION $SUM -->"; exit 0; }
 
 # refresh MARKER: yes or no, by the rule in the header

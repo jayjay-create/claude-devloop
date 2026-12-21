@@ -4,5 +4,4 @@
 # prints it with the line number taken out. The program is red on a line it
 # prints that does not stand here, and on a line that stands here and that it
 # prints no more.
-skills/setup-project/SKILL.md:question of `start-work` among it, it is not asked. Step 6 writes the language
 shared/every-skill.md:English. Where none of these shows it, `start-work` and `setup-project` ask, and
