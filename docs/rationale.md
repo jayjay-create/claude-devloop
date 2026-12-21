@@ -646,6 +646,12 @@ has the user type it.
   prompt carries, before it installs anything and as soon as a tool is
   missing.** The subagent never reads this skill, and a rule on installing in
   the main run's own words reaches it changed.
+- **The build subagent reads `docs/agents/standards.md` on the task's branch
+  before it writes any code and keeps to its rules; where a rule contradicts
+  the task or its spec the task holds, and the subagent names the rule in its
+  report.** A decision of the person, since a rule only the review reads costs
+  a round of the review at every breach, and which of a rule and the task
+  gives way is settled by the rule on findings and not by the build.
 ### Step 4 — Review it
 
 - **Where the person is asked inside a task about the consequence of a
@@ -1180,6 +1186,15 @@ has the user type it.
   a shell does not open `~`, and `libexec/devloop-body` cannot tell the quotes
   of a command from those of a sentence or of JSON, so it leaves them where they
   are.
+
+## `shared/rule-not-written-down.md`
+
+- **Only a finding its reviewer named harm writes a rule, and the rule holds
+  from the next task on: under d of `shared/findings.md` a rule the change
+  itself wrote does not count.** A decision of the person, since a rule held
+  against the change that wrote it, and a rule from a finding that did no
+  harm, open further rounds of the review over code written before the rule
+  was.
 
 ## `shared/set-aside-at-start.md`
 

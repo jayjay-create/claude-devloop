@@ -741,8 +741,8 @@ Coding rules of this project beyond what a tool already enforces. If you find
 none, write that down — empty is more honest than invented. Write it as the
 file's state and not the repository's — none recorded yet, rather than there
 is no code — because that line stands until the first rule replaces it: from
-here on the file is written at the close of every review, where a finding no
-written rule would have caught adds one.
+here on the file is written at the close of every review, where harm no
+written rule would have caught adds one, to hold from the next task on.
 
 ### `environment.md`
 

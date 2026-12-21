@@ -9,7 +9,8 @@ names the kind:
    c. a requirement of the person, or a condition the task had when its build
       began, that is not met; the reviewer quotes it;
    d. a rule of `docs/agents/standards.md`, or a sentence the run has added to
-      the spec or the task since, that the change breaks;
+      the spec or the task since, that the change breaks. A rule the change
+      itself wrote into that file does not count here;
    e. a test that stays green when the condition it is there for falls away,
       or that is skipped on GitHub. A test that only misses a variation of
       the condition, and goes red when the condition falls away, is harmless.
