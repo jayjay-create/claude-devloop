@@ -18,153 +18,53 @@ those rules. Then do nothing else.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rules-in-context`
 
-**One task at a time.** Never two. Two build agents share the same working
-directory and the same branch target — one will switch branches out from under
-the other mid-edit, and both will touch the same manifest. Parallel agents are
-for drafting and reviewing, which write nothing. Not for tasks.
+**One task at a time.** Two builds share the working directory, and one switches
+the branch under the other. Agents run side by side for drafting and reviewing
+alone.
 
 Read `docs/agents/checks.md` and `docs/agents/issue-tracker.md` first.
 
-**Steps 1 to 7 run in that order, per task, and none of them is optional.** Do
-not pick whichever looks pending, and do not skip ahead to the one that looks
-like the goal: the base has to be sound before a branch is cut, the review reads
-a diff that only exists after the build, and the merge waits on both the review
-and the user.
-
-Running in order is not the same as running without stopping. A step that ends
-by asking the user something is the step doing its job, not an interruption of
-it. What to avoid between steps is the other thing: finishing a step, writing a
-status summary, and waiting for permission to continue with a step that asks
-for none.
+**Steps 1 to 7 run in this order for every task, and none of them falls away**, but
+for step 5 where nobody is there. Between them the run stops only where a step asks
+something: no summary, and no waiting for a word to go on.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text missing-command`
 
-## When the main branch cannot be fetched or fast-forwarded
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-three-times`
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-back`
-
-## A guard's block, with nobody there
-
-**After a refusal, by "When a command does not answer", the first question
-is whether anything is missing without that call: from the change, its
-tests, its review or its merge.** It is asked with the user there and with
-nobody there, in the main run and in every subagent of the build and of the
-review. No refusal is this run's to overturn: with nobody there the call is
-tried no second time and its result reached no other way, whatever the
-answer, and with the user there only their word lifts it. Doing what a
-guard's message asks is neither and comes first; the question is asked of
-what is missing after it.
-
-- **Nothing is missing: the work goes on.** With nobody there the call as it
-  was made, the message and what the call was for stand in the pull request
-  of the task, as step 6 says, or in the issue that puts the task down
-  where it gets none, and not in the last message. With the user there one
-  sentence says it in the next message that ends a turn, and nothing is
-  asked.
-- **Something is missing, with the user there**: the message is the answer.
-  Hand the block over in the
-  form the message asks for: the command as it ran, the message that came back,
-  and, where the block is held to be a false positive, the reading that rests on.
-  The decision is theirs and it goes both ways. Where they lift it, performing the
-  act is theirs or their say-so is, and this picks up as soon as they say which;
-  where they let it stand, the run does what the message asked and says what that
-  costs the task — a step not taken, or a task that cannot be finished as cut.
-- **Something is missing, with nobody there**: raise an issue carrying the
-  command, the message and what is missing, label it `raised-here` and
-  `needs-human`, and record it as a blocker of the task. Then put the task
-  down and go back to step 2: the readiness query passes over a blocked
-  task by itself. This holds while a task is in hand, from step 3 to the
-  proof of its merge in step 6. Where raising that issue or recording it as
-  the blocker is itself refused, the run stops with the reason named and
-  the mark goes, as the next section says: without the blocker step 2 hands the
-  same task out again. The last message names the issue among what is
-  theirs to decide or do.
-
-**A subagent of the build goes on where nothing is missing and names the
-refusal in its report; where something is, it stops with the task.** With
-nobody there it raises the issue, records it as the blocker and names both
-in its report, and the main run raises no second and takes the next task in
-step 2. With the user there it raises none: its report gives the whole call
-word for word, the message and what is missing, and the main run asks. A
-subagent of the review raises no issue and tries no refused call again in
-either mode: it reports the same and whether it read its lens to the end without
-the call, as `review-changes` hands it, and the main run decides by the
-question above, once where several met one refusal. A check chain that does
-not finish inside its call in the subagent ends the task whatever would be
-missing, step 3 point 6 says how.
-
-**Where no task is in hand, the question is whether anything the run does
-afterwards builds on the call**: in step 1, after a merge is proven in step
-6, at the queries of step 2 and step 7, and at the deletion of the mark
-where the run ends. Where something does — a task issue left open over its
-merge, which step 2 would hand out again — the run stops with the reason
-named, and with nobody there the mark goes as at every stop with a reason,
-by the next section, which every stop in this file with the reason named ends
-on. Where nothing does — a merged branch that stays — the run goes on and
-names the call and the message in the last message, with the user there in
-the next that ends a turn.
-
-## How the mark goes
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
-
-## How to ask
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
-
 ## With nobody there
-
-The block above says that what a run does with a question the test lets through,
-when nobody is there, is written in each skill's own words. In this skill it is
-written in eight places already, and this section names them so they are read as
-one rule and not as eight:
-
-- **Which task next** — step 2. Not a question in either mode; the rule there
-  decides it and says why the same rule serves both.
-- **A refusal** — the section above "How to ask", which asks first what is
-  missing without the call: the issue and the next task where something is,
-  the work going on where nothing is.
-- **The turn-end hook handing the problem over** — step 3, its last section.
-  The same shape: an issue saying the task is not buildable as cut, the task put
-  down, the next one taken.
-- **An install that does not go through** — the rule on installs below the
-  list of step 3 says what follows, for the task and for a check class.
-- **A class `setup-checks` cannot set up** — `secrets` whose tool cannot be
-  installed: the rule on installs below the list of step 3 says what
-  follows.
-- **A check chain that does not finish inside its call** — step 1, step 3
-  point 6, and every run of a target in `setup-checks` step 4 and 5. The task
-  ends and not the run where a task is in hand: an issue carrying the
-  command, the message, the path of the output file where one is named, and
-  that the call did not finish inside its ten minutes, labelled `raised-here`
-  and `needs-human`, recorded as a blocker; the task put down; step 2 takes
-  the next; nothing closed from it, no second start; met by the build
-  subagent, the subagent raises it. In step 1 no task is in
-  hand, and the run stops with the reason named and the mark goes: without
-  the answer the state of `main` is not known, and no task begins on an
-  unknown base.
-- **A changed file or commits of their own in the way of the main branch** —
-  step 1, and step 6 after a merge. The run does with nobody there what it
-  asks about with them there, as "When the main branch cannot be fetched or
-  fast-forwarded" says: the change set aside under the name devloop knows it
-  by and brought back where the mark goes, their commits onto a branch of
-  their own and the main branch to GitHub's state, the last message naming
-  both. The connection and the sign-in stay theirs, and there the run stops.
-
-**A question about the work itself that comes up inside a task and passes the
-test** — a choice the task rests on that the spec did not make — is the eighth
-case, and the rule on findings in step 4 answers it as it answers a finding
-with several solutions: the run takes the solution most easily taken back and
-names it in the pull request and in the last message. The task is not put down
-for it.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark`
 
-Every place in this file that says "unattended" or "with nobody there" reads
-that file and not the conversation. The build subagent in step 3 works in the
-same directory and reads the same file.
+Every place in this skill that says "with nobody there" goes by the mark and not
+by the conversation. The build subagent works in the same directory and reads the
+same mark.
+
+The stages and the checks are the same as with them there. What differs:
+
+- **The green checks stand in for the answer to step 5.** The run builds the open
+  tasks of the spec until step 2 hands out none, and passes over a task an issue
+  of theirs blocks.
+- **A choice inside a task that the spec did not make** goes as the rule on
+  findings says of a finding with several solutions: the run takes the one that
+  is most easily taken back, and names it in the pull request and in the last
+  message.
+- **A task that cannot be finished without them is put down**: an issue says why,
+  carries `raised-here` and `needs-human` and is recorded as a blocker of the
+  task, and the run goes back to step 2, which passes over a blocked task. Where
+  the build subagent meets the reason, it raises the issue itself, and the main
+  run raises no second.
+- **A run of the checks that does not finish inside its ten minutes puts the task
+  down.** The issue carries the command, the message, the path of the output file
+  where one is named, and that the call did not finish in time. Nothing is
+  concluded from the run.
+- **A stop with the reason named ends the run, and the mark goes with it**, as
+  "How the mark goes" says. That holds for every such stop in this file. What
+  stops `setup-checks` on the branch of a task ends that task alone.
+
+The run ends at the finishing sentence, which stands only where it is wholly
+true, at a stop with the reason named, at the standstill of step 6, and where
+they take over or say to stop. The mark goes at each of them and at none before.
+The last message then names once every `skipped (user)` row whose reason step 4
+found no longer holding, with the reason and what holds now.
 
 ## Going on alone
 
@@ -176,29 +76,70 @@ own, and no question of theirs is left:
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text go-alone`
 
-## Never assert state — always query it
+## How the mark goes
 
-Which task is next, which blockers are open, whether something merged, whether a
-workflow exists, whether a branch is protected, whether auto-merge can be set:
-each is a query, never a memory of what was said earlier and never an impression
-from earlier in the session. Conversation goes stale, and so does a reading
-taken an hour ago — somebody else may have changed it, and this run may have
-changed it itself.
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text mark-deletion`
 
-**A statement about the repository or the platform rests on a command from this
-turn.** Not on how it was at the start, not on how it usually is. Where you have
-no such command, look, without announcing it.
+## A guard's block, with nobody there
 
-**Before telling the user something is missing, search for it.** A negative is
-the most expensive claim there is, because it sets them to work. Absence is a
-finding like any other, and it needs the command that came back empty.
+**After a refusal, by "When a command does not answer", the first question is
+whether anything is missing without that call: from the change, its tests, its
+review or its merge.** It is asked in either mode, in the main run and in every
+subagent, of what is still missing once the run has done what the message of a
+guard asks. The refusal itself stands: only a word of theirs lifts it.
+
+- **Nothing is missing**: the work goes on. With nobody there the call as it was
+  made, the message and what it was for stand in the pull request of the task,
+  or in the issue that puts the task down where it gets none, and not in the last
+  message. With them there one sentence says it in the next message that ends a
+  turn.
+- **Something is missing, with them there**: hand the refusal over, the call as it
+  ran, the message, and why you hold it to be wrong where you do. Where they lift
+  it, this goes on as soon as they say whether they do the act or the run does.
+  Where they let it stand, say what that costs the task.
+- **Something is missing, with nobody there**: put the task down, with the call,
+  the message and what is missing in the issue. Where raising the issue or
+  recording it as the blocker is itself refused, stop with the reason named, since
+  step 2 would hand the same task out again.
+
+**A subagent of the build** goes on where nothing is missing and names the refusal
+in its report. Where something is, it stops with the task. With nobody there it
+raises the issue, records it as the blocker and names both. With them there it
+raises none: its report gives the whole call word for word, the message and what
+is missing, and the main run asks. **An agent of the review** raises no issue in
+either mode: its report names the refusal and whether it read its lens to the end,
+and the main run decides, once where several met the same one.
+
+**Where no task is in hand** — in step 1, at the queries of steps 2 and 7, after a
+proven merge, at the deletion of the mark — the question is whether anything the
+run does afterwards builds on the call. Where something does, a task issue left
+open over its merge say, it stops with the reason named. Where nothing does, it
+goes on and names the call and the message in the last message, with them there
+in the next that ends a turn.
+
+## When the main branch cannot be fetched or fast-forwarded
+
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text fetch-three-times`
+
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text set-aside-back`
+
+## How to ask
+
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text how-to-ask`
+
+## What holds in every step
+
+**A statement about the repository or the platform rests on a command of this
+turn**: which task is next, which blockers are open, whether something merged,
+whether a branch is protected. What was read an hour ago may have changed since,
+by somebody else or by this run. Before something is called missing it is
+searched for, since that sets them to work.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text seam-and-condition`
 
 **The nine classes** are format, lint, types, unit, integration, end-to-end,
-secrets, dependencies, code-security. The set is fixed; what varies per project
-is which are `filled`, which are `skipped` with a reason, and which are still
-`empty`.
+secrets, dependencies, code-security. What varies per project is which are
+`filled`, which are `skipped` with a reason, and which are still `empty`.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text body-through-file`
 
@@ -207,232 +148,126 @@ is which are `filled`, which are `skipped` with a reason, and which are still
 ## Step 1 — Check the base
 
 **First read whose the open changes in the tree are**, `git branch
---show-current` and `git status --short`. On a branch cut for a task that has
-not landed, `task-N-…` — a session broke off, or the task was put down —, they
-are that task's unfinished work: commit them there as they stand. Where that
-task is built now, its branch is gone on with, rebased onto the main branch, and
-every condition is proven anew; otherwise it waits for its task. Anywhere else
-they are the person's: they stay in the tree as they are and go into no commit
-of a task.
+--show-current` and `git status --short`. On a branch `task-N-…` whose task has
+not landed they are the unfinished work of that task: commit them there as they
+stand. Where that task is built now, its branch is gone on with, rebased onto the
+main branch, and every condition is proven anew; otherwise it waits for its task.
+Anywhere else they are the person's: they stay in the tree as they are and go
+into no commit of a task.
 
-Fetch — three attempts, by the command under "When the main branch cannot
-be fetched or fast-forwarded" above — and compare the local main branch
-with the remote, `git rev-list --left-right --count origin/main...main`,
-which prints how far behind and how far ahead it is. If the local branch
-is only behind — the remote has commits it lacks, and it has none of its own —
-fast-forward it and go on, saying nothing of it: that is what a session leaves that ended after a
-merge before step 6 fast-forwarded, and the task is cut from the current main
-branch. If the local branch has commits of its own — git says it is ahead
-of the remote where the remote has nothing new, and that the two have
-diverged where it has — a task cut from it would land on a base the remote
-does not have, as one cut from a stale main lands on the wrong base. Where
-the two have diverged, that is the case "Commits of their own on the main
-branch" under "When the main branch cannot be fetched or fast-forwarded"
-above: ask as there, and on their yes put the commits on a branch of their
-own, bring the main branch to GitHub's state and go on; on their no, stop
-as there. Where the local branch is ahead alone, the remote having nothing
-new, say what would clear it and let the user decide: the local branch has
-commits the remote does not, and reconciling them is their call, not
-something to resolve by force — the question approved for the other case
-presupposes new commits on GitHub, so it is not put here. Nothing is lost
-meanwhile; the tasks are in the tracker and this picks up as soon as they
-say the branches agree. With nobody there both go the one way, as that
-section says of the diverged case: their commits onto `my-commits`, or that
-name with a number on the end where it stands already, the main branch to
-GitHub's state with `git reset --keep origin/main`, and the run goes on,
-its last message naming the branch and offering to open a pull request for
-the commits — the ahead-alone case too, which fast-forwards as `Already up
-to date.` and would otherwise cut the task from a base GitHub does not
-have. A changed file in the
-way of the fast-forward goes as that section says as well: asked about with
-them there, set aside without asking with nobody there and brought back
-where the mark goes. Where the
-fetch fails on its third attempt, or the fast-forward fails on what only
-they can clear, stop as that
-section says, opening with that the local main branch cannot be brought to
-the state GitHub holds and that nothing is begun here for that: this step
-is here so that no task is cut from a stale main, and a base that could not
-be read or brought up to date is one. With nobody there the mark goes with
-that stop, as at every stop with a reason.
+**Then bring the local main branch to GitHub's state.** Fetch, three attempts, and
+compare, `git rev-list --left-right --count origin/main...main`, which prints how
+far behind and how far ahead it is:
 
-**Then run the check suite on that base, before cutting anything.** It costs
-seconds and it buys the one thing no later step can recover: knowing whether the
-base was green when you started. Without it, a red check at the end of the build
-is ambiguous — your work or something you inherited — and that ambiguity is
-exactly where a run starts guessing. The call gets ten minutes, 600000
-milliseconds, the most a foreground call may have, as "When a command does
-not answer" says; a suite that does not finish inside it is not answered,
-and with nobody there the run stops here with the reason named — the
-command, the message, the path of the output file where one is named — and
-the mark goes, as at every stop with a reason under "A guard's block, with
-nobody there": without the answer the state of the base is not known,
-and no task begins on a base that could not be read, which is what this
-step is for.
+- Behind alone: fast-forward it and say nothing of it.
+- Behind and ahead: the case "Commits of their own on the main branch" of the
+  section above.
+- Ahead alone: with them there say that their main branch carries commits GitHub
+  does not have, and what would clear it, and stop until they say that the two
+  agree. With nobody there it goes as the case before: their commits onto
+  `my-commits`, the main branch to GitHub's state, and on.
+- Where the fetch fails three times, or the fast-forward on what only they can
+  clear, stop as that section says, opening with that the local main branch
+  cannot be brought to the state GitHub holds and that nothing is begun here for
+  that.
 
-**If the base is already red, do not start a task on it.** The cause is not in
-work you have not done yet, so do not read your own plan for it. Say which
-classes are red. Then, for a failure in the unit, integration or end-to-end
-class, run `diagnose-bug` on it; the other six print their own cause and are
-fixed directly. Either way you now have a cause, not a suspicion.
+**Then run the checks on that base, before anything is cut.** Without it a red
+check at the end does not say whether the task broke it. Where the run does not
+finish inside its ten minutes, stop with the reason named: no task begins on a
+base that could not be read.
 
-With nobody there the fix goes inside the task's own branch, where the review
-reads it and the check on GitHub holds it, and the pull request names it. With
-the user there, say what it is and let them choose how to clear it, with what
-each answer costs:
+**On a red base no task is begun.** Say which classes are red. A failure in the
+unit, integration or end-to-end class goes to `diagnose-bug`; the other six name
+their cause and are fixed directly. The commits since the last green run are the
+first suspects. With nobody there the repair goes inside the task's own branch,
+where the review reads it, and the pull request names it. With them there say
+what it is and let them choose, with what each answer costs:
 
-- **Undo the change that broke it**, with a revert commit rather than a rewrite,
-  so nothing is lost and the history still shows what happened. The base is
-  green again and the task starts clean.
-- **Fix it inside the task's own branch**, so the fix goes through review and
-  merge like anything else — but the base stays red until that lands, and the
-  task's diff now carries a change that has nothing to do with it.
+- **Undo the change that broke it**, with a revert commit: nothing is lost, and the
+  base is green again.
+- **Repair it inside the task's own branch**: it goes through review and merge like
+  anything else, but the base stays red until then, and the diff of the task
+  carries a change that has nothing to do with it.
 - **Leave it to them**, and pick the task up once they say it is done.
-
-A base that went red between two known-good states is the one case where the
-suspects are already enumerated: the commits that landed since the last green
-run. That is a ranked list, and reverting one of them is a falsifiable
-prediction — it belongs in the diagnosis, not instead of it.
 
 ## Step 2 — Pick the next task
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-issues-read`
 
-Run the readiness query from `docs/agents/issue-tracker.md`. Ready means: open,
-zero open blockers, **and no open pull request already closing it**.
+Run the readiness query from `docs/agents/issue-tracker.md`. Ready means open, no
+open blocker, **and no open pull request that closes it**: such a task is built
+and waits to land, which the query says per task. Where it was the only one, say
+that the spec waits for that merge, and which pull request it is. A query that did
+not answer has not said that nothing is ready.
 
-**A query that did not answer is not a query that found nothing.** "None ready"
-is a conclusion, and it needs a query that came back. Where the readiness query
-returns nothing because the command was refused or errored, say that with the
-command and the message, and do not report the tracker as having nothing ready —
-the two look identical in the reply and mean opposite things.
+**Take the task that unblocks the most others, and on a tie the lowest issue
+number**, in either mode, without asking and without saying which. Being wrong
+costs the wait of one build, and they cannot rank tasks whose code they have not
+seen. Where none is ready, say which task blocks which, and stop.
 
-**A task with an open pull request is not ready — it is built.** Its work is
-sitting in a pull request that has not landed, and the task issue stays open
-until that merges, so without the third condition the query hands the same task
-straight back and the build does it twice. That is not a rare shape: it is where
-every session that ends at the merge handover leaves the project. The query
-reports `open pull requests:` per task for exactly this. Say which pull request
-it is and that it is waiting to land, and take the next task — or, where it was
-the only one, say the spec is waiting on that merge rather than on a build.
-
-Read that off each pull request's own `state`, never off the argument that
-looks like it answers: `closedByPullRequestsReferences` defaults to
-`includeClosedPrs: false`, and merged pull requests come back all the same.
-The query in `issue-tracker.md` filters on `state == "OPEN"`; a hand-written
-one that trusts the argument name counts every task ever built as still in
-flight and stops the build dead.
-
-- **Exactly one ready** — build it.
-- **Several ready** — take the one that unblocks the most other tasks, and on
-  a tie the lowest issue number, and never start more than one. Neither the
-  list nor which you took and why is said: the room to name a different one
-  would reach them only once it is built, at its gate.
-  **Do not ask which.** That
-  rule is the same one this step has always used when nobody is there to ask,
-  and a rule good enough for an unattended run is good enough for a watched one
-  — the difference is whether somebody is present, not whether the answer can be
-  worked out. Being wrong costs one build's wait and no rework, and the user
-  cannot rank two tasks they have not seen the code for.
-- **None ready** — say which task blocks which, and stop.
-
-**A run builds the tasks of the spec and nothing else, with the person there
-as with nobody there, and ends when none is ready.** The readiness query
-returns the tasks under a spec, those a review of this run created under it
-among them. An issue under no spec is not taken: an issue for the person,
-which the next start asks them about; an issue from outside, which carries no
-`raised-here` and which the start offers; the issue of a change set aside at
-a fetch, labelled `needs-human` alone. Each stays as it stands, and nothing is
-said of it here.
+**A run builds the tasks of the spec and nothing else, and ends when none is
+ready.** Those a review of this run put under the spec are among them. An issue
+under no spec stays as it stands, and nothing is said of it here: the next start
+asks about it or offers it.
 
 **The one exception is an issue the person answered with changing it at the
-start**: it is built before every other task. It has no spec, so the issue
-stands in for the spec and the task in step 3 and in the review. Where it is
-recorded as the blocker of a task, that task is what is built, with the
-change in it, and its pull request closes both.
+start.** It is built before every other task, and stands in for the spec and the
+task in step 3 and in the review. Where it is the blocker of a task, that task is
+what is built, with the change in it, and its pull request closes both.
 
 ## Step 3 — Build it
 
-Hand the task to a subagent with a fresh context: the task issue, the spec it
-belongs to, the paths of the control documents, where the mark stands that
-says which mode this run is in — not this conversation — and six rules it
-reads nowhere else, since it reads this file nowhere: what a refusal is and
-what may still run of a call turned down whole, under "When a command does
-not answer" above, and what follows one in either mode, the question and
-the paragraph on a subagent of the build under "A guard's block, with
-nobody there" above; what a command that
-does not finish inside its call is, under "When a command does not answer"
-above, with the ten minutes every install and every run of the check chain
-is called with, and that a chain which does not finish ends the task, with
-nobody there by an issue the subagent raises; that the check
-targets belong to the check setup, the rule inserted below the list of this
-step — the subagent changes no check target itself, not in the table and
-not in the Makefile or whatever runs the targets, and names a needed change
-in its report, the call to `setup-checks` being the main run's and not its
-own; that a file whose content is text about commands is written with the
-editing tool, the rule above "Step 1", for `environment.md`, the workflow
-file and a body file alike; that what it writes on GitHub or commits is
-English and names neither the home directory, the user name on this machine
-nor the machine's name, the home directory standing as `~` also in a call or a
-message given word for word, and that a body it sends goes into a file and that
-file through the program before `gh` reads it, the rule on a body above "Step
-1", the prompt carrying the call as it stands here, in one line:
-the program `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-body <file>`, then `&&`,
-then the `gh` call with `--body-file <file>`; and the rule on installs,
-inserted below the list of this step, which the subagent reads itself, by
-the command the text below this paragraph gives.
+Hand the task to a subagent with a fresh context. It reads this file nowhere, so
+its prompt carries the task issue, the spec, the paths of the control documents,
+the branch where one stands for the task already, the open changes step 1 found to
+be the person's, where the mark stands, and these rules:
+
+- what a refusal is and what of the call may still run, by "When a command does
+  not answer", and what follows one, the question and the paragraph on a subagent
+  of the build under "A guard's block, with nobody there";
+- that every install and every run of the checks gets ten minutes, and what
+  follows where one does not finish, by "With nobody there";
+- that it changes no check target, neither in the table nor in what runs the
+  targets, and names a needed change in its report, by the rule below this list;
+- that a file whose content is text about commands is written with the editing
+  tool, by the rule above step 1;
+- that what it writes on GitHub or commits is English and names neither the home
+  directory, the user name on this machine nor the machine's name, the home
+  directory standing as `~` also in a call or a message given word for word; and
+  that a body goes into a file and that file through the program before `gh` reads
+  it, in one line: `${CLAUDE_PLUGIN_ROOT}/libexec/devloop-body <file>`, then `&&`,
+  then the `gh` call with `--body-file <file>`;
+- the rule on installs, which it reads itself:
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-tool-command`
 
 The subagent:
 
 1. Cuts a branch `task-N-…` from the current main branch, N the number of the
-   task, or goes on with the one that stands for it already, as its prompt says;
-   what its prompt names as the person's open changes goes into no commit.
-   On that branch, before it writes any code, it reads
-   `docs/agents/standards.md` and keeps to the rules in it. Where a rule
-   contradicts the task or its spec, it builds what the task says and names the
-   rule in its report; which of the two gives way, the review settles. Where the
-   file is missing, it builds without it.
-2. Works test-first at the seams the spec placed, and at no others: the
-   failing test, then just enough code to pass it, one slice at a time. Not every
-   test up front — that tests imagined behaviour.
-3. Proves every condition the task names, before reporting it done: the check
-   that guards it goes red when that condition is broken, the red is read for
-   its cause, and it is written down and handed up with the build's report. The
-   section at the end of this step says how, case by case. A condition whose red nobody has
-   seen is unproven, and reporting it as checked is the one defect in this loop
-   that looks exactly like success.
-4. Fixes causes, not symptoms. A red check in the unit, integration or
-   end-to-end class does not name its cause, so it goes to `diagnose-bug`
-   rather than to a guess — unless it is the deliberately failing test of the
-   loop in point 2, which is working as intended. The other six classes print
-   their cause in their own output and are fixed directly. If a second defect
-   remains after the fix, that is its own defect with its own effect, not a
-   leftover of the first.
-5. Commits behaviour changes separately from mechanical ones.
-6. Runs everything `checks.md` lists before reporting done, each call with
-   ten minutes, 600000 milliseconds, as "When a command does not answer"
-   says. A report a later gate rejects is not a report. A chain that does
-   not finish inside its call is not answered: the subagent reports the
-   command, the message and the path of the output file where one is named,
-   closes nothing from it and starts it no second time; with nobody there it
-   ends the task and raises the issue itself: an issue carrying those three
-   and that the call did not finish inside its ten minutes, labelled
-   `raised-here` and `needs-human`, recorded as a blocker of the task; the
-   task put down; the main run takes the next in step 2.
-7. Installs a tool the task needs and this machine does not have, as the rule
-   on installs below this list says.
-8. Writes down anything that changed about running this project locally — a new
-   dependency, a new command, a service that has to be up, a setting — into
-   `docs/agents/environment.md`, on this same branch. A command the user has to
-   type is a fact about the environment, and it
-   belongs in the file rather than in a sentence that scrolls away. That file is read after every merge to say
-   what to pull; it is only worth reading if something writes it.
-9. Names in its report what it found beside the task, harm in code already
-   there say, and repairs nothing outside the task; step 4 says what follows.
-   A choice the spec did not make it names there too: with nobody there with
-   the solution it took, the one most easily taken back, and with the user
-   there as the question the main run asks.
+   task, or goes on with the one that stands for it. What is the person's goes
+   into no commit. Before it writes any code it reads `docs/agents/standards.md`
+   there and keeps to its rules. Where one contradicts the task or its spec, it
+   builds what the task says and names the rule in its report; the review settles
+   which gives way. Where the file is missing, it builds without it.
+2. Works test-first at the seams the spec placed and at no others, one slice at a
+   time: the failing test, then just enough code to pass it.
+3. Proves every condition the task names, as the section below says: the check
+   that guards it is seen red with the condition broken. A condition whose red
+   nobody has seen is reported as unproven.
+4. Repairs causes and not symptoms. A red check in the unit, integration or
+   end-to-end class that is not the failing test of point 2 goes to
+   `diagnose-bug`; the other six name their cause and are repaired directly.
+5. Commits changes of behaviour apart from mechanical ones.
+6. Runs everything `checks.md` lists before it reports done.
+7. Installs a tool the task needs and this machine does not have, by the rule on
+   installs.
+8. Writes into `docs/agents/environment.md`, on this branch, what changed about
+   running the project here: a dependency, a command, a service that has to be up,
+   a setting. After the merge that file says what to pull.
+9. Names in its report what it found beside the task, harm in code already there
+   say, and repairs nothing outside it; and every choice the spec did not make,
+   with nobody there with the solution it took, the one most easily taken back,
+   with them there as the question the main run asks.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text install-tool`
 
@@ -440,119 +275,46 @@ Refactoring is not part of this loop. It belongs to the review.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text checks-owner`
 
-The subagent reads that rule in what this step hands it, and the call it
-names is the main run's: where the subagent's report names a check target
-that needs a change — a target to add, a command to change, a row the table
-should say differently — the main run calls `setup-checks` for that class on
-the task's branch, before step 4 reads the diff, so that the review reads
-what the check setup committed there with the rest.
-
-**Where the build has ended, a class in `docs/agents/checks.md` reads `empty`
-and the branch carries code** — `check` is red there and names the classes —
-the main run calls `setup-checks` for all of them, on the task's branch and
-before step 4, with the person there as with nobody. That is the first task
-that brings code into a project set up without any, and the review then reads
-the check suite with the rest. A class that is only needed later goes the way
-of `skipped (state)`, read at the end of step 4.
+**The call to `setup-checks` is the main run's**, on the branch of the task and
+before step 4 reads the diff: for the class whose target the report says needs a
+change, and, where the branch carries code while a class in
+`docs/agents/checks.md` reads `empty`, for all of those, in either mode. The second
+is the first task that brings code into a project set up without any.
 
 ### Proving a check guards its condition
 
-**Break the condition, watch the check go red, put it back.** That is the whole
-proof, and there is no cheaper one available. Reading the check and judging that
-it covers the condition is exactly the judgement that fails here — it is what a
-run does when it substitutes one check for another and reports done. Coverage
-answers a different question: it says a line ran, not that anything asserted on
-it, and a check with no assertion at all covers everything it touches.
-`setup-checks` step 5 already asks for this red once per target, to establish
-that the target can fail at all. This is the same idiom one level down, once per
-**condition**, to establish which condition it fails for.
+**Break the condition, see the check go red, take the break back.** Taken back are
+the broken lines alone, by an edit and not with `git reset` or `git checkout`,
+which take uncommitted work with them, and `git diff` then shows nothing of the
+break. Reading the check and judging that it covers the condition is no proof, and
+neither is coverage, which says that a line ran and not that anything was asserted
+on it. The proof is per condition: a check that guards two needs two reds, each
+with its own condition broken.
 
-Five shapes come up, and they cost different amounts:
+- **The check is written in this task**: its red is the failing test of point 2,
+  read for its cause. An import error, a missing fixture, a syntax error or a
+  refused command is no red of the condition. A check that is green before the
+  code exists is wrong itself.
+- **A check that stood before covers the condition**: break the condition in the
+  code, run that check alone, read the red, take the break back.
+- **The condition cannot be checked at all**: say so in the task issue and at the
+  gate, with the reason. Never fill it with a check that cannot fail.
+- **The task names no condition**: that is a fault of the cut. Take the condition
+  from the spec where its seams cover this ground, and say so; otherwise say that
+  nothing here is proven and file it against the cut.
 
-- **The check is written in this task.** The red already exists — it is the
-  failing test of point 2 — and all that costs anything is reading it instead of
-  passing through it. It has to be red *because the condition is not met yet*: an
-  import error, a missing fixture, a syntax error, and a command refused before
-  it ran all exit non-zero too, and none of them is evidence about the check.
-  **A check that is green the first time it runs, before the code that satisfies
-  the condition exists, is this defect caught at its cheapest moment.** Do not
-  write the code and look again — the check is the thing that is wrong.
-- **An existing check already covers the condition.** Then this task produces no
-  red anywhere: the check was green before it and is green after it, and nothing
-  in the run tells that apart from a condition nobody checks. Break the condition
-  in the code on purpose, run that check alone, read the red, put the code back —
-  and verify the restoration with `git diff` rather than from memory, because a
-  break left behind is worse than no proof. This is the expensive case: a whole
-  cycle per condition that the task's own work never produced.
-- **The condition cannot be captured as a check at all.** Say so — in the task
-  issue and at the gate, with the reason, the same shape `checks.md` uses for a
-  `skipped` class one level up. What guards it then is step 4's spec lens and the
-  person answering step 5, and unattended there is no person: an unchecked
-  condition is one the unattended gate cannot see, so it is named as that and
-  never filled in with a check that cannot fail. **Without this exit** a step
-  that expects a check meets a condition that will not take one, and the only
-  check writable is one that passes whatever the code does.
-- **The task names no condition.** The cut owes every task one, so a task without
-  one is a defect in the cut, and the build does not invent conditions in order
-  to have something to prove. Say the task carries no condition and that nothing
-  here is proven. Where the spec's placed seams cover this ground, take the
-  condition from there and say you did; where they do not, file it back against
-  the cut and carry on.
-- **One check guards two conditions.** Then it needs two reds. The proof is per
-  condition and never per check: a check that goes red for one and stays green
-  for the other guards one of them, and a single red reported for both is exactly
-  how a check comes to stand beside a condition instead of on it. Break each one
-  separately.
-
-**Write the proof down where something reads it again.** One line per condition:
-the condition, what was broken, which target was run, and what came back. A proof
-that stays in this subagent's context dies with it, and the run reports green
-either way. So the list travels twice, and neither trip is optional. It comes up
-with the build's report, because step 4's spec lens reads it against the task's
-conditions and there is no pull request yet at that point. Then step 6 writes it
-into the pull request body under the heading `Guarded conditions`, which is where
-it outlives the session — unattended that body is the only record of the proof
-there is.
-
-**What it costs.** One break, one narrow run and one restore, for every condition
-a task names. A condition whose check is written here costs the reading only; a
-condition covered by a check that already existed costs the whole cycle; a check
-guarding two conditions costs two. Where the project has no narrow target and
-only the whole suite can be run, the cycle is a whole suite — say that and pay
-it. Dropping the proof because the target is slow buys back seconds and hands the
-run back its ability to report done on evidence it does not have.
+**One line per condition goes up with the report**: the condition, what was broken,
+which target ran, what came back. The review reads it, and step 6 writes it into
+the pull request. Where the project has no narrow target the whole suite runs, and
+the proof is not dropped because that is slow.
 
 ### When the turn-end hook hands the problem over
 
-`hooks/stop-checks.sh` runs the whole chain at the end of every turn and counts
-the turn-ends whose set of failing classes has not changed. At three it exits 2
-once, with the failures written out and a request to hand the problem to a
-person, and then goes quiet. That is enforcement and not instruction — it runs
-the chain itself and nothing here has to co-operate with it — and it is the one
-thing bounding a build that goes round in circles.
-
-**It cannot tell whether anybody is there**, so its message at three asks for
-a handover and a wait and says that a run with nobody there does what this
-section says instead. Which of the two holds, the run reads off the mark.
-
-- **With the user there**, the message is the answer. Hand the problem over in
-  the form it asks for and wait.
-- **Unattended there is nobody to hand it to**, and waiting for them is not a
-  stop with a reason — it is a standstill in the middle of a task that still
-  looks like it is running. What is ruled out here is waiting on a person, not
-  waiting as such: the checks after arming are waited for inside the answer, and
-  step 6 says with what bound. This is the same shape as a refused arming in step
-  6 and not the same answer: that one ends the run and deletes the mark, this
-  one does not. Raise an issue saying the task is not buildable as cut, carrying
-  what the hook reported — the failing classes and their output — together with
-  whatever it asked to have handed over. Label it `raised-here` and
-  `needs-human` and record it as a blocker of the task. Then put the task down
-  and go back to step 2: the readiness query passes over a blocked task by
-  itself, so the run carries on with the rest instead of standing on one.
-
-**Which of the two happened**: with nobody there the last message names the
-issue, among what is theirs to decide or do, and with the user there the
-hook's handover has said it.
+`hooks/stop-checks.sh` runs the checks at the end of every turn, and where the same
+classes are red three times running it asks once to hand the problem to a person.
+With them there do that, in the form it asks for, and wait. With nobody there the
+task is not buildable as cut: put it down, with the failing classes, their output
+and what the hook asked to have handed over in the issue.
 
 ## Step 4 — Review it
 
@@ -560,9 +322,9 @@ hook's handover has said it.
 That it is too small, or carries comments only, is a claim of the run whose work
 is to be read. Which lenses apply, the review decides from the diff.
 
-Commit what belongs to the task first, as the end of step 6 says, since the
-review reads commits. Then write into a file, as the rule on a body above "Step
-1" says, what the reviewers cannot know:
+Commit what belongs to the task first, as step 6 says, since the review reads
+commits. Then write into a file, as the rule on a body above step 1 says, what
+the reviewers cannot know:
 
 - the round, and in a later one the commit the round before ended on and every
   harm found so far, each with its case;
@@ -621,54 +383,37 @@ person and closes it at once with the label `wont-do` and a comment carrying
 their answer, so that every later review is handed it. On the second it builds
 the change in this task and writes the changed decision into the spec.
 
-**A finding against something this task's own issue asked for is never
-repaired silently.** A condition the issue names, a test decision it records:
-where one of those is missing or unmet, it is harm of kind c and is repaired
-like any other, and it is named besides as a finding against the task's own
-terms at the close in step 5. Repaired among the rest, such a finding reaches
-the close as nothing at all.
+**A finding against something the task's own issue asked for**, a condition it names
+or a test decision it records, is harm of kind c, repaired like any other, and
+named besides at the close in step 5.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rule-not-written-down`
 
-**Then, before the task is released, read the check table against this
-branch.** After the findings have gone their ways, and at the state the cells
-have by then:
+**Then read the check table against this branch**, once the findings have gone
+their ways:
 
-- **Every cell reading `skipped (state)`.** Hold the state it names against
-  the branch of the task as it stands now — no third-party packages yet, no
-  entry point yet — and a state of this machine against the machine: that a
-  runtime is missing cannot be read off a branch. A state that has ended goes
-  to `setup-checks` for that class, on this branch, as a finding on the
-  check table does. It
-  has to have ended and not merely aged: an entry point that is a stub ends
-  nothing. Whether a tool the cell names as missing stands now is read as
-  the rule on installs below the list of step 3 reads it.
-- **Every cell reading `skipped (user)` whose reason says something about
-  the project that can be checked** — only two packages, no network code. A
-  reason with nothing in it to check is not read. Where such a reason no
-  longer holds, the class is still theirs to switch on, and no run switches
-  it on without them. With nobody there the row stays as it stands, and the
-  report this run writes where it ends names it, once, not every pull
-  request. With the user there, ask: a choice through the harness's choice
-  widget, alone in its call, every point in a field of its own and no
-  recommendation, put before the question of step 5 and never together with
-  it.
-  - **In the header**: a name for the subject, as telling as it can be, of
-    twelve characters at most.
-  - **In the question line**: the check they switched off, in ordinary
-    words; the reason they gave; what holds now; and whether the run should
-    switch it on.
+- **A cell that reads `skipped (state)`** names a state of the project or of this
+  machine: no third-party packages yet, no entry point yet, a tool that is
+  missing. Read whether it still holds, on the branch or on the machine, a tool as
+  the rule on installs reads it. Where it has ended, `setup-checks` fills that
+  class on this branch. An entry point that is a stub has ended nothing.
+- **A cell that reads `skipped (user)`** is theirs to switch on, and no run does it
+  without them. Where its reason says something about the project that can be read,
+  only two packages say, and that no longer holds, the row stays with nobody there
+  and the last message names it. With them there ask, before the question of step 5
+  and never together with it, through the harness's choice widget, alone in its
+  call, every point in a field of its own and no recommendation:
+  - **In the header**: a name for the subject, of twelve characters at most.
+  - **In the question line**: the check they switched off, in ordinary words; the
+    reason they gave; what holds now; and whether the run should switch it on.
   - **In the yes, label and line**: the run sets the check up now.
-  - **In the no, label and line**: it stays off, and the run does not ask
-    again.
+  - **In the no, label and line**: it stays off, and the run does not ask again.
 
-  On a yes `setup-checks` fills the class on this branch. On a no the row
-  stays `skipped (user)`, and `setup-checks` writes its reason so that it is
-  not asked again.
+  On a yes `setup-checks` fills the class on this branch, on a no it writes the
+  reason so that it is not asked again.
 
 Where the review and this reading find the same cell, that is one call of
-`setup-checks` and not two. Every call opens a second round of this step over
-what it committed, and after that round the table is read once more.
+`setup-checks`. After the round over what it commits the table is read once more.
 
 **What is committed after the review gets a round of its own**, over exactly
 those commits, after every round and before the pull request is opened: the
@@ -679,518 +424,170 @@ that finds no harm is not said.
 
 ## Step 5 — Hand it to the user
 
-**First what the change does, as the person meets it**, shown by a run of it
-on this branch: the command, with an input made for it where it needs one, and
-what came back, as it came back — not described and not made up. Where it
-shows on a page or a screen, what to open to see it. Where they see nothing
-change, a rebuild or tests alone, what stays the same and how that was
-checked. Then the command with which they try it themselves, ready to run from
-wherever they are, with a file of theirs named as what they put in. Then in
-one sentence what was checked, the checks and the review. Then what stays as
-it is, each with its kind: every harmless finding left; every condition this
-task left unchecked, with the reason, which the person at the gate guards in
-place of a check; every lens the diff calls for that did not run or was not
-read to its end, with the reason; what became a task or an issue; what went to
-the check setup and what it did. Then the command that shows the diff, and not
-the code: whoever wants to read the code reads it there. What was repaired,
-removed or fell with its test goes into the pull request body by step 6, and
-not here.
+With nobody there this step falls away, and what it would have said of a finding
+against the task's own terms goes into the pull request in the same words.
+
+**This is the gate**, the one place where they decide whether the work lands. That
+they said to build the task was no answer to it.
+
+What they read, in this order:
+
+1. **What the change does, as they meet it**, shown by a run of it on this branch:
+   the command, with an input made for it where it needs one, and what came back,
+   as it came back. Where it shows on a page, what to open. Where they see nothing
+   change, what stays the same and how that was checked.
+2. The command with which they try it themselves, a file of theirs named as what
+   they put in.
+3. In one sentence what was checked, the checks and the review.
+4. What stays as it is, each with its kind: every harmless finding left; every
+   condition left unchecked, with the reason, which they guard in place of a
+   check; every lens the diff calls for that did not run or was not read to its
+   end, with the reason; what became a task or an issue; what went to the check
+   setup and what it did.
+5. A line of its own for each finding against something the task's own issue asked
+   for: that the work came to the review without it, and that it was repaired.
+6. The command that shows the diff, and not the code.
+
+What else was repaired, removed or fell with its test stands in the pull request
+alone.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text restate`
 
-**A finding against something this task's own issue asked for gets its own
-line**, rather than disappearing into what was repaired: a condition the issue
-names or a test decision it records that the review found missing or unmet. It
-was repaired, and the person at the gate still needs to know the work arrived at
-review without it — that is a fact about how the build went, and "what was
-repaired" is a list long enough to hide it. **Then ask one closed question, as text, last in
-the message that ends the turn:** whether this should land. Before it in that
-message stand what it needs, the change shown and what stays as it is, and what else
-this turn owes them; beside it and after it nothing. Say what each answer
-means — yes lands it, no keeps the branch and takes revisions. Say how a
-yes lands it **here**, read off this repository rather than assumed: the platform
-merges it once a required check goes green, or, where no check is required,
-nothing on the platform looks at it at all and this answer is the whole gate. Not
-"merge or revise?": that is two questions in one and a reply to it answers
-neither. And nothing travels with it: no verdict on the work, no announcement of
-what comes after, no pull request opened first. A question that arrives after
-the outcome has already been named is not a gate, and this is the only one there
-is.
+**Then one closed question, as text, last in the message that ends the turn:**
+whether this should land. A yes lands it, and how it does so here: GitHub merges it
+once the required check is green, or, where no check is required, this answer is
+the whole gate. A no keeps the branch and takes what they want changed. Nothing
+travels with the question: no verdict on the work, no word on what comes after, and
+no pull request opened before the answer.
 
-**Not while a tool the task needs is missing.** A task is not offered for
-landing while a tool it needs is missing on this machine and the person has
-not said to go on without it: where the subagent's report, or a finding of
-the review,
-says that the real tool did not run — a stand-in, a stub, a test skipped
-for the tool — the question is not put, and what the rule on installs below
-the list of step 3 says stands in its place: the run installs the tool and
-the build goes on from there with the real tool; where the run cannot
-install it, what came back and the command, last in the message that ends
-the turn; once the tool stands, the build goes on with it, and where they
-say to go on without it, what the rule says of that holds.
-
-**This is the gate.** It is the one place in the loop where a human decides
-whether work lands, and it is the reason the loop is trustworthy. Reaching step 6
-without it means unreviewed code merged on nobody's authority. Being told to
-build a task is not that authority: it authorised the build, and this is the
-question the build exists to earn.
-
-In unattended mode the check suite is this gate instead — the gate is replaced,
-never removed. **What is not replaced is the line above.** With nobody at the
-gate to tell, a finding against something the task's own issue asked for goes
-into the pull request body, in the same words, and not into the last message.
-A check suite can stand in for the decision; it cannot stand in for somebody
-being told, and a fact with no reader is the one thing an unattended run drops
-most cheaply, so the body that outlives the session carries it.
+**Not while a tool the task needs is missing** and they have not said to go on
+without it. Where a report says that the real tool did not run, a stand-in, a stub
+or a skipped test, the rule on installs comes first: the run installs the tool and
+builds on with it, and where it cannot, what came back and the command stand last
+in the message instead of the question.
 
 ## Step 6 — Merge it
 
-**Only after steps 4 and 5.** If the review has not run, or the user has not
-answered, this step has not started yet. Go back rather than forward.
+**Only after steps 4 and 5.** With nobody there the green checks stand in for the
+answer to step 5. Nothing stands in for the review of step 4.
 
-**Unattended, one of those two is replaced and the other is not.** The check
-suite stands in for the user's answer at step 5. Nothing stands in for step 4:
-a green suite says the code does what its tests say, which is not what any lens
-reads for, and no lens reads a test result. So a run arriving here with a green
-suite and no review has met one of the two preconditions, not both.
+**The commit** is built from `git status --short`, less what step 1 found to be
+the person's, each path added by name and never with `-A`.
 
-**The pull request body carries the `Guarded conditions` list from step 3**, one
-line per condition, and beside it, where the build installed a tool, what
-was installed, each with its command; and, where
-`setup-checks` filled a class on this branch, the red proof it handed up for
-that class; and, with nobody there, every refusal the work went on past —
-the call as it was made, the message, what it was for, the part left out
-where one was — one met once the pull request is open as a comment on it.
-And what the rule on findings in step 4 sends there: under `Harmless
-findings` the lines of what was left; a finding that fell, with the test that
-stayed green; every finding of the report by its number, with its kind and what
-followed; every lens the diff calls for that did not run or was not read to its
-end, with the reason; and, with nobody there, each solution the run took without
-them.
-That is the trip that outlives the session; the
-one to the review has already happened, and the standing fact about running
-the project went into `environment.md` by point
-8, which is the other duty.
+**The body of the pull request** carries, each where there is something of it:
 
-**The pull request body names the task it closes**, with a closing keyword —
-`Closes #N` — on a line of its own. That is not decoration. It is the only
-queryable link between this work and its task, and three stages read it: the
-readiness query above uses it to know the task is built, and the entry point and
-the planning stage use it to say which work an open pull request belongs to. A
-branch named `task-N-…` is not that link — it is a string this workflow happens
-to write, and nothing outside it does. Without the keyword the task looks
-unbuilt and the pull request looks unattached, both silently.
+- `Closes #N` for the task, on a line of its own: the readiness query, the start
+  and the planning read off this link alone which work a pull request belongs to;
+- under the heading `Guarded conditions` the list of step 3, a line for each;
+- what the build installed, each with its command, and the red proof of every
+  class `setup-checks` filled on this branch;
+- every finding of the report by its number, with its kind and what followed, one
+  that fell with the test that stayed green; under the heading `Harmless
+  findings` the lines of what was left; and every lens the diff calls for that
+  did not run or was not read to its end, with the reason;
+- with nobody there, each solution the run took without them, and every refusal
+  the work went on past: the call as it was made, the message, what it was for
+  and the part left out. One met once the pull request is open goes on it as a
+  comment.
 
-**A pull request that is already armed is not armed again.** This step is entered
-on one whenever a previous run's wait ran out — the arming is a state on the
-platform and outlives the session that set it — and `start-work` sends such a
-pull request straight here. `gh pr view <number> --json autoMergeRequest` says
-so: anything but `null` there means the platform is already holding it, and what
-is left to do is the wait below, not the mutation.
+**Never merge yourself**, and not by `gh pr merge --auto` either, which merges on
+the spot where nothing holds the pull request. GitHub merges, and this step arms
+it. Where `gh pr view <number> --json autoMergeRequest` answers anything but
+`null`, an earlier run has armed it, and what is left is the wait below. Otherwise
+push the branch, and then open the pull request and arm it in one call. Where it
+stands open already, call the last of the three alone, with its number:
 
-**Never merge yourself.** Open the pull request, then arm the platform with a
-command that cannot merge:
+    ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-body <file> && gh pr create --title "<title>" --body-file <file> && ${CLAUDE_PLUGIN_ROOT}/libexec/devloop-arm "$(gh pr view --json number -q .number)"
 
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text arming-command`
+`devloop-arm` reads the pull request for sixty seconds, arms it as soon as GitHub
+accepts that, and cannot merge. Its last line says how it ended:
 
-The platform merges, not the agent. Arming and merging are two different
-mutations, and only the first is yours.
+- `armed:` — go on at the wait.
+- `not started:` — no required check has registered on this commit yet. Call the
+  program once more. A second one: hand the merge over, saying that a check is required
+  and none has appeared in two minutes, or, where the line says so, that the
+  required checks are not known. It is not a pull request whose checks are
+  through.
+- `behind:` — fetch, three attempts, rebase the branch onto the main branch,
+  force-push it and call the program again. That lands nothing and is no new
+  round of step 4. Where the fetch fails, stop as "When the main branch cannot be
+  fetched or fast-forwarded" says, opening with that the pull request has to be
+  brought up to the main branch before it can be merged. A second `behind:`: hand
+  the merge over, saying that the main branch moves faster than the check
+  finishes.
+- `past its gate:` — the required check was through before GitHub could accept
+  the arming. Where `gh api repos/OWNER/REPO -q .allow_auto_merge` reads `false`,
+  auto-merge is off: hand the merge over with that. Otherwise restart the check,
+  as the text below this list says; and where the program then ends the same way
+  again, or carried no `rerun:` line, hand the merge over, saying that the check
+  was through before GitHub could accept auto-merge, even after a restart or
+  because it comes from a service devloop cannot restart, and that devloop never
+  merges itself.
+- `no required check:` — nothing on the main branch holds a pull request: hand
+  the merge over with that.
+- `refused:` — GitHub refused. Where `allow_auto_merge` reads `false`, hand the
+  merge over with that, otherwise with GitHub's answer as it came.
+- `no answer:` — a reading did not happen: hand the merge over with the command
+  and the message of the line before it, and with no reason beside them.
 
-**The program reads the state and arms in one call.** A reading in one call
-and the arming in the next leave room for the state to move between them. It
-prints every reading and what GitHub answered, and its last line says how it
-ended: `armed:`, `refused:`, `past its gate:`, `no required check:`,
-`not started:`, `behind:` or `no answer:`, which the paragraphs below read.
-**It fetches the id first and passes it with `-f`, not `-F`.** A substitution
-inside `-F id=$(…)` does not go through: `-F` adds "a typed parameter",
-reading the value from a file where it starts with `@`, while `-f` adds "a
-string parameter" and passes what it was given.
-
-`gh pr merge --auto` is not a substitute and looks like one. The tool drops that
-flag whenever the pull request is already mergeable — including where checks
-exist and are red, as long as none of them is required — and then performs the
-merge itself. The command reads as authorised and the merge is the agent's.
-
-**The program reads `mergeStateStatus` once a second and arms in the pass
-that reads a value asking for it**, never in a call of its own: the value
-moves within seconds of the push, and it is the one thing that says whether
-arming can be accepted at all. Six values have a reading here, and the last two
-are neither a yes nor a no:
-
-- `BLOCKED` — something is still outstanding, and GitHub will arm. The program
-  arms in that pass.
-- `CLEAN`, `HAS_HOOKS`, `UNSTABLE` — nothing is outstanding, so the pull request
-  can already be merged and GitHub refuses to arm what it would merge on the
-  spot. These three say two different things and cannot separate them:
-  everything that had to run has run, or nothing has started yet. Every run that
-  builds and pushes goes through the second one. The program arms on none of
-  them and reads no case out of them before the paragraph after this list.
-- `UNKNOWN` — not computed rather than a state. GitHub works mergeability out
-  when it is asked for, so a first reading can return this and start the
-  computation instead of reporting it. The program asks again three seconds
-  later and uses the second value: that second reading is then the one taken
-  immediately before the mutation, so the rule above is kept by the wait
-  rather than broken by it. Never derive a case from `UNKNOWN` — it is the
-  absence of an answer, not one. A second `UNKNOWN` in a row is not read a
-  third time; it falls to the paragraph below, in the program as a mergeable
-  value does.
-- `BEHIND` — the branch is behind the base branch, and the required check ran
-  against a state that is not what would be merged. It appears only where the
-  base branch requires branches to be up to date, so a gate exists here by
-  definition and it is never evidence of a repository without one. The program
-  ends on it with `behind:` and arms nothing. Fetch —
-  three attempts, by the command under "When the main branch cannot be
-  fetched or fast-forwarded" above, and where the third fails too, stop as
-  that section says, opening with that the pull request has to be brought up
-  to the latest state of the main branch before it can be merged and that
-  this is not possible just now: nothing is armed and nothing is merged, and
-  with nobody there the mark goes with that stop, as at every stop with a
-  reason — then rebase
-  the branch onto the base, force-push it, and call the program again: it
-  reads `BLOCKED` and arming is accepted. That rebase is not the merge this stage
-  must not perform — it moves the base under this branch and lands nothing
-  anywhere — and it is no reason to hand the merge over. A rebase adds no
-  commits, so step 4 does not run again over it; the required check does run
-  again over the new base and can come back red, which is answered the way any
-  red check is. A second `BEHIND` means the base is moving faster than the check
-  finishes — say that and hand the merge over rather than going round again.
-
-**A mergeable value on a freshly pushed branch is the required check not having
-started, not a pull request past its gate.** The value cannot tell the two
-apart; the branch can. The program asks whether the required check has run on
-this head commit, off the commit's `statusCheckRollup`. One query answers it
-for both kinds of gate.
-`StatusCheckRollupContext` is a union of `CheckRun` and `StatusContext`, so the
-rollup sees Actions check runs and the older commit statuses alike, where
-`repos/OWNER/REPO/commits/SHA/check-runs` sees only the first. A `CheckRun`
-carries `name` and `status`; a `StatusContext` carries `context` and `state`.
-
-The required names come out of the two gate queries below, which the program
-runs on the pull request's base branch once a call and prints on its `gate:`
-lines: classic protection carries them in `required_status_checks.contexts`, a
-ruleset in `parameters.required_status_checks[].context` on its
-`required_status_checks` rule. The program matches each required name against
-the rollup:
-
-- **No entry for it, or an entry whose `status` is not `COMPLETED`** — the other
-  five are `REQUESTED`, `QUEUED`, `IN_PROGRESS`, `WAITING` and `PENDING` — or a
-  `StatusContext` whose `state` is `PENDING` or `EXPECTED`. The check has not
-  run yet. **This is not a refusal case and nothing here has gone wrong.** The
-  program reads on, once a second, and arms on the `BLOCKED` it moves to.
-- **Every required name `COMPLETED`**, or its status context in `SUCCESS`,
-  `FAILURE` or `ERROR` — the pull request really is past its gate, and that is
-  the third refusal case below where auto-merge is on and the first where it
-  is off, as the cases below have it, met without a refusal, since the program
-  arms on no mergeable value. It ends with `past its gate:`, a `required:` line
-  for each required check, a `rerun:` line for each run on GitHub Actions that
-  carries one and a `foreign:` line for each that none carries, read off each
-  check run's own link to its workflow run in the same query, and arms nothing.
-  Where GitHub refuses at `BLOCKED` because the check went green in between,
-  the program reads the state again, as it reads it above, and the rollup,
-  and ends the same way.
-
-**A rollup that did not answer is not a check that has not started.** The two
-look alike — nothing for the required name either way — and they are different
-things: a missing entry is an answer, a missing answer is not, and reading on
-only ever fixes the first. Where the rollup query itself comes back with
-nothing, the program asks once more and then ends with `no answer:` rather than
-spending the two minutes on it; say so with that command and that message.
-
-**The wait is bounded at two minutes, two calls of the program.** It reads for
-sixty seconds a call, every call to gh in it bounded to
-ten seconds and none started once fewer than ten of 95 are left, so that the
-call stays under the 100 seconds the wait on the checks below gives a call,
-for the reason given there. Where it ends with `not started:`, call it once
-more; a second `not started:` is the two minutes run out. Where that line says
-the required checks are not known, a gate query not having answered, the
-rights did not allow finding out, as below. The window between a push and the
-check registering is a matter of seconds, so two minutes is generous and short
-enough not to hold the session. If it runs out with the required check
-still not registered on this branch, that is what gets said: the gate is
-there, no check has appeared in two minutes, and this run does not know why.
-Hand the merge over with that named. Do not fall back on "a gate this pull
-request is already past" — that is the sentence this whole reading exists to
-prevent, and a run that says it after waiting is more confident than one that
-said it straight away and no better informed.
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text empty-read`
-
-Unattended it is a stop with the reason named.
-
-**A value in none of those groups is put in none of them.** The program names
-it on a `cannot be placed:` line and arms in that pass all the same — the
-mutation cannot merge, so the attempt costs nothing — and its `armed:` or
-`refused:` line names the value beside what came back. Name it as it read and
-say the stage cannot place it. What must not happen is that value being read
-as one of the three refusal cases below: an unplaceable state is not evidence
-about the repository, and picking a case off it names a cause nobody read.
-
-Arming can be refused for three different reasons, and they mean different
-things. The program arms on no mergeable value, so two of them come as its own
-answer rather than as GitHub's: `no required check:` where both gate queries
-answered and name none, and `past its gate:`; the first comes as `refused:`,
-and as `past its gate:` where a gate stands and auto-merge is off, the
-program reading no setting.
-`gh api repos/OWNER/REPO -q .allow_auto_merge` answers the first and no
-more: it says whether auto-merge is permitted on the repository, not whether
-there is a gate to wait on at this moment, so a run that tells the other two
-apart by that field is reading a field that cannot answer the question. None
-of the three is a fault, and none stops the stage:
-
-- **Auto-merge switched off at the repository** — `allow_auto_merge` is false
-  where a gate stands, whether the program ended on `refused:` or on
-  `past its gate:`, as the handover below has it. A setting, not something a
-  build step changes, and not something this step asks them to change: the
-  setup switches it on where it protects the main branch, and where a
-  protection stood already, only where they chose to have merges made for
-  them. The handover below names the case.
-- **No gate at all** — no required check, no required review, so the pull request
-  is already mergeable and there is no platform gate here. That is this case
-  whatever `allow_auto_merge` reads, since the program arms on no mergeable
-  value: it answers `no required check:`, and the handover below names this
-  case and no other.
-- **A gate this pull request is already past** — there is a required check, it
-  has gone green, nothing is outstanding any more, and auto-merge is on. The
-  refusal reads the same as the one above and means the opposite. Saying "no
-  platform gate here" in a repository that has one is a false statement about
-  the repository, and it is why this third branch exists.
-
-The last two are told apart by two readings, and both are needed; the program
-prints both. The state: `mergeStateStatus` as it read it last — a mergeable
-status with a gate present and auto-merge on is the third case. The gate: no
-single query sees every kind of gate, so it asks both. The first case takes
-the gate too: where the program printed no `gate:` line, as at a refusal with
-`BLOCKED` read after it, ask both here.
-
-- `gh api repos/OWNER/REPO/branches/main/protection` sees classic branch
-  protection. It does not see a gate set through a ruleset, and it needs admin on
-  the repository, so a 404 on its own is ambiguous. Read the message in the body:
-  only "Branch not protected", or that the repository has to be made public for
-  it, means there is really no protection. Any other message — a rights refusal
-  above all — means this query did not answer.
-- `gh api repos/OWNER/REPO/rules/branches/main` sees rulesets, at repository and
-  organisation level, and needs no special rights. It does not see classic
-  protection.
-
-A gate found by either one is a gate. Only both coming back negative — a body
-that really says "Branch not protected", and an empty ruleset list — means there
-is none. Where neither query answered because the rights were missing, say that:
-the run does not know which case this is, and naming one anyway claims what
-nobody read.
-
-In all three the merge itself is still not yours to perform. The handover, the
-same text the setup hands a merge over with:
-
-!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text merge-handover`
-
-What it guards against is the framing and the timing — a run stopping
-mid-task, over a change nobody asked for, as though it had hit an error.
-
-In unattended mode there is nobody to hand it to. A refusal by GitHub to arm,
-in the first case, is a stop with the reason named, the mark going with it as
-at every such stop, and so is `past its gate:` where `allow_auto_merge`, read
-before anything is restarted, is false: that is the first case. So is
-`no required check:`, the second case, which comes as the program's own
-answer and not as a refusal by GitHub. **The third is not, at first**: a run
-without them does not end because a check was quick.
+A line `cannot be placed:` names a state of GitHub's the program does not know,
+and is said as it read.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text rerun-once`
 
-A restart after which GitHub merges is said nowhere — not
-in the conversation, not in the last message, not in the pull request: it
-changes nothing of what they get. Where the program ends with
-`past its gate:` again after the restart, before GitHub accepted the arming,
-or with no `rerun:` line — every required check from a service outside
-GitHub Actions, which nothing here can restart — it is a stop with the
-reason named: the first group of the last message says that at that pull
-request, by its number, the check had already run through before GitHub
-could accept auto-merge — even after a restart, or coming from a foreign
-service devloop cannot restart — and that devloop never merges itself, so
-the run stops here; the merge goes into the second group, handed to them,
-without the handover's sentence on why GitHub does not merge it itself: the
-first group has said it already. A restart that does not answer, or answers with
-an error message, goes as "When a command does not answer" above says. A refusal
-of the arming or of the restart is not that: the task is in hand until its
-merge is proven, and its merge is what is missing, so it goes as "A guard's
-block, with nobody there" above says, the issue, the task put down, the next
-taken; whether the classifier lets
-`gh run rerun` through with nobody there is not measured. The first two were
-ruled out when the mark was written, so that auto-merge switched off or a gate
-taken away since is met here as above. A `behind:` is worked through there
-like anywhere else, since the rebase needs nobody, and so is the two-minute
-wait on a check that has not started; a second `behind:`, a wait that runs out,
-a value the enumeration cannot place and a `no answer:` are all stops with the
-reason named — the last of them with the command and the message that came back
-in place of a value, since there is nobody here to hand it to.
+A restart after which GitHub merges is said nowhere, in either mode.
 
-**Then the wait, in this answer, with them there as with nobody there.**
-Nothing wakes a run: the answer that ends here ends the run, whatever it promised
-about reporting back, and with them there it would leave them to say that a
-merge has landed which GitHub makes by itself. So block on the checks, which
-needs nobody:
+**Handing the merge over** is with them there the text below, and none of these
+endings is a fault. With nobody there it is a stop with the reason named: the
+mark goes, the reason stands in the first group of the last message, and the
+merge in the second. A call of this step that Claude Code or a hook turned down
+is no ending of the program: it goes as "A guard's block, with nobody there"
+says, and what is missing is the merge.
+
+!`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text merge-handover`
+
+**Then wait for the merge in this answer**, in either mode: nothing wakes a run
+whose answer has ended.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text wait-for-merge`
 
-Everything below this point
-depends on it — the fast-forward, the branch deletion, the issue check, step 7's
-query — and none of it may run on a green check alone.
+**Where the wait runs out, nothing has failed.** Say which check was still
+outstanding. The pull request stays open and armed and lands by itself. Go on at
+step 7, whose query leaves its task out.
 
-**A wait that runs out is a finding, not a failure.** Say what it was waiting on
-and which check was still outstanding, and not how long it waited. The pull
-request stays open and stays armed: arming is a state on the platform and does
-not expire with this answer, so it lands by itself when the check finishes and
-there is nothing to arm a second time. Do not call the task failed and do not
-call the pull request stuck. Then go to step 7 and query. The unlanded pull
-request keeps its own task out of the readiness answer, which is what that
-step already says to report.
-
-**This is not the two-minute wait above.** That one runs before arming, waits for
-a required check to register, and running out there is a stop with the reason
-named — nothing is armed and nothing will land on its own. This one runs after
-arming, and running out here leaves a pull request that lands without anybody.
-The same shape with the opposite answer, and the difference is whether the
-platform is already holding it.
-
-**A check coming back red is a finding like a review finding, not a reason to
-stop.** Resolve it, rebuild, and let step 4 run again on what changed — that rule
-is written there and it is the one that holds; do not answer this with a second
-review rule here. Push only what that round has read — with the user
-there, only what step 5 has shown them, since what they released has changed —
-then wait again. The pull request stays open and the arming stands through all
-of it. **There is no cap on the rounds.** Rework after a
-review finding has none either, short of the same harm coming back after the
-third repair, where the rule on findings in step 4 ends the task.
-
-**What ends it is standstill, not a number of tries.** That is the distinction
-`hooks/stop-checks.sh` makes locally: its count rises only while the failure
-signature is identical and resets the moment the picture changes. The same
-distinction here, over what `gh` gives back — the name of each failing check and
-its result:
+**A check that comes back red is a finding like one of the review.** Read the log
+of the run that failed, `gh run view <id> --log-failed`, and repair the cause.
+What is committed for it gets its round of step 4, and only what that round has
+read is pushed, with them there only what step 5 has shown them. Then wait again.
+The pull request stays armed through all of it, and the rounds have no cap as
+long as this answers something else than the round before:
 
     gh pr checks <number> --json name,bucket -q '[.[]|select(.bucket=="fail")|.name+":"+.bucket]|sort|join(",")'
 
-A red check whose signature differs from the last round is progress and goes into
-the next round. **Three rounds on the same signature is standstill**: end the run
-with a finding, say what stood still and what was tried against it, leave the
-pull request open and armed; the run is over, and the mark goes as "How the
-mark goes" above says.
+**The same answer in three rounds is standstill, and ends the run**, not the task
+alone, since every further task would be cut from a main branch without this one.
+Say what stood still and what was tried, and leave the pull request open and
+armed. The mark goes as "How the mark goes" above says.
 
-**That count lives in this answer, and it is not the hook's count.**
-`stop-checks.sh` builds `$FAILED` by running `$RUNNER "$target"` over the
-blocking rows itself, so a failure that exists only on the platform never enters
-its signature, and its count rises once per `Stop` event — a loop inside one
-answer reaches a `Stop` once, whatever it tried in between. The two counts
-measure different things and neither reads the other. Do not write this one to
-`.claude/check-attempts.local`, and do not write it to a file at all: nothing on
-disk reads such a file, for the reason under "Unattended mode".
+**Once it has landed:**
 
-**And this ends the run, where the local twin does not.** Three turn-ends on the
-same failing classes become an issue against the task and the next task is taken
-up; three rounds on the same red check on the platform stop the run. The
-difference is what is left standing: there the work is still in the tree and
-another task can be built on top of it, here a reviewed, armed pull request is
-sitting on a gate that will not go green, and every task after it would be cut
-from a main branch that does not carry it.
-
-Once it has landed:
-
-- Fetch — three attempts, by the command under "When the main branch cannot
-  be fetched or fast-forwarded" above — and fast-forward the local main
-  branch, saying nothing of it where it goes through. Where the fetch fails
-  on its third attempt, or the fast-forward fails, stop as that section
-  says, opening with that the merge has landed on GitHub and nothing is
-  lost, and that only the local main branch cannot be brought to that
-  state; nothing below is built on it, and with nobody there the mark
-  goes with that stop, as at every stop with a reason. What is in the way
-  goes as that section says — a changed file set aside and brought back on
-  their yes, commits of their own put on a branch of their own on their
-  yes, and with nobody there both without asking, the change brought back
-  where the mark goes and the branch named in the last message; the
-  connection and the sign-in theirs to clear. Do not force it.
-- Delete the merged branch locally and, by the rule below the list, on the
-  remote.
-- Confirm the task issue closed, and **close it by hand where the platform did
-  not**. `gh pr view <number> --json closingIssuesReferences` says which issues
-  the pull request claimed, so the check is over that list rather than over
-  memory. Each one checked stands as the tracker shows it, and is not named.
-  **The closing keyword is the right link and is not a guarantee.** An issue
-  left open over work that has landed reads to every later query as work not
-  done, step 2's readiness query among them, so this is checked after every
-  merge and not only when something looks wrong.
-- If every task under a spec is now closed, close the spec and say you did. Do
-  not ask: every task under it is done, so there is no second sensible answer,
-  and reopening an issue is one click if it turns out there was one.
-- Say what to pull locally: a new dependency means install, a schema change means
-  migrate, a new setting means check configuration, server code means restart,
-  frontend only means a hard reload. `environment.md` says which apply here.
+- Fetch, three attempts, and fast-forward the local main branch, saying nothing
+  of it. Where either fails, "When the main branch cannot be fetched or
+  fast-forwarded" says what follows, opening with that the merge has landed on
+  GitHub and nothing is lost. Nothing below is built on it then.
+- Delete the merged branch locally and, by the rule below this list, on GitHub.
+- Read which issues the pull request claimed, `gh pr view <number> --json
+  closingIssuesReferences`, and close by hand each that still stands open: the
+  keyword does not always close it, and step 2 would hand the task out again.
+  Where every task under a spec is closed, close the spec without asking, and say
+  so.
+- Say what to pull locally, by `environment.md`: a new dependency means install, a
+  schema change migrate, a new setting check the configuration, server code
+  restart, the page alone a hard reload.
 
 !`${CLAUDE_PLUGIN_ROOT}/libexec/devloop-text branch-deletion`
 
-Build the commit from `git status --short`, less what step 1 found to be the
-person's, never from a reported list of paths — a guessed list drops new files
-silently. Add paths explicitly, never with `-A`.
-
 ## Step 7 — Back to step 2
 
-Query again **before you say anything about what is left**. Whatever you knew
-before the merge is stale by definition — the merge is what changed it, and that
-is why this step exists at all.
-
-**Step 2 then decides, and this step decides nothing.** What to do with one ready
-task, with several, with none, and with an issue under no spec lying beside
-them is written there once and read from there. A second statement of a decision is not
-a summary of it. It is the version that gets followed, because it is the one
-being read at the moment of deciding.
-
-A pull request that has not landed keeps its own task out of that answer, which
-is the point rather than a gap: the task is built, and the query is what stops
-it being built again. If that leaves nothing ready, say the spec is waiting on
-that merge and say which pull request it is.
-
-## Unattended mode
-
-With nobody there a green check suite stands in the place of the user's
-approval. Same stages, same checks — only the gate differs.
-
-**The run builds the open tasks under the spec, those a review of this run adds
-under it among them, and before them an issue the person answered with changing
-it at the start. It ends where step 2's readiness query hands out no task.** A
-task blocked by an issue that is theirs to decide is passed over, and the rest
-is built. Nothing of it is said as the run opens: the message that opens the
-run ends no turn, and what of it they need — what was merged, what is open —
-stands in the last message. And no scope and no count goes into a file: the
-mark is the one file this mode writes, and it carries no limit, since a run
-may not be the reader of its own.
-
-Two things bound a single task. The turn-end hook runs the chain itself and
-hands the problem over after three turn-ends with the same classes failing —
-and with nobody there to hand it to, that becomes an issue against the task
-and the next task is taken up; step 3 says how. And the review: where the same
-harm comes back after the third repair, the task is not merged and the next is
-taken up, by the rule on findings in step 4.
-
-**A third bound ends the run rather than the task: the wait after arming in
-step 6.** The checks on the platform are waited for inside one answer, up to a
-bound taken from `Duration` and never under thirty minutes, and three rounds
-against the same failing checks there stop the run. Step 6 says why its answer
-differs from the hook's. A wait that merely runs out stops nothing — it is reported, the
-pull request stays armed, and step 7 queries with it still open.
-
-**The mark goes at every end of the run and at none before**: at the finishing
-sentence below, at the standstill in step 6, at every stop with the reason
-named, here as in the planning, and where they take over or say to stop. A halt
-of `setup-checks` on the branch of a task ends the task and not the run. A
-session that simply ends deletes nothing; what meets the mark it leaves stands
-under "Going on alone".
-
-Emit the finishing sentence only when it is completely and unambiguously true —
-never to get out of the loop. Then the mark goes as "How the mark goes" above
-says.
-
-**What the run found and could not ask goes into its last message, once.** A
-`skipped (user)` row whose reason step 4 found no longer holding was left as
-it stood, since nobody was there to ask. Name each such row where the run
-ends — at the finishing sentence, or at whichever stop ended it — with its
-reason and what holds now, and not in every pull request. It goes into the
-second group of that message, with each change of theirs still set aside and
-the branch their commits went onto, as the text above says.
+Query again before you say anything about what is left: the merge has changed it.
+Step 2 then decides what follows, and this step decides nothing.

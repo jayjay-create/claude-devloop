@@ -270,8 +270,8 @@ GH
   calls "after a refusal no value, then CLEAN: read once more, past its gate" pr state arm state state protection rules rollup
   expect "after a refusal no value, then CLEAN: read once more, past its gate" 3 "read after the refusal at 0s: no value: gh pr view 7 --json mergeStateStatus -q .mergeStateStatus: nothing came back" "read after the refusal at 1s: CLEAN" "past its gate: every required check has completed and nothing is outstanding at CLEAN, after GitHub refused the arming at BLOCKED; nothing armed"
   fresh; states BLOCKED - !; refused; run 7
-  calls "after a refusal no value twice: no answer, as shared/empty-read.md says" pr state arm state state
-  expect "after a refusal no value twice: no answer, as shared/empty-read.md says" 7 "no answer: GitHub refused auto-merge at BLOCKED, and mergeStateStatus came back with no value twice after it; nothing armed"
+  calls "after a refusal no value twice: no answer" pr state arm state state
+  expect "after a refusal no value twice: no answer" 7 "no answer: GitHub refused auto-merge at BLOCKED, and mergeStateStatus came back with no value twice after it; nothing armed"
   fresh; states BLOCKED CLEAN; refused; ans rollup 1 1 '' 'HTTP 502: Bad Gateway (https://api.github.com/graphql)'; ans rollup d 0 "$(cr checks COMPLETED 101 checks github-actions)"; run 7
   calls "after a refusal the rollup without an answer once: asked once more, past its gate" pr state arm state protection rules rollup rollup
   expect "after a refusal the rollup without an answer once: asked once more, past its gate" 3 "past its gate: every required check has completed and nothing is outstanding at CLEAN, after GitHub refused the arming at BLOCKED; nothing armed"
@@ -437,8 +437,9 @@ past() {
 # again STATE: after GitHub refused the arming at STATE, mergeStateStatus
 # read as the loop below reads it - an UNKNOWN once more three seconds later,
 # no value once more - into AFTER, the value that decides; a second UNKNOWN in
-# a row decides as a mergeable value does, and no value twice ends it, as
-# shared/empty-read.md says.
+# a row decides as a mergeable value does, and no value twice ends it: every
+# pull request has a mergeStateStatus, so no value is a query that failed and
+# no state to arm on.
 again() {
   local e=0 u=0
   while :; do
