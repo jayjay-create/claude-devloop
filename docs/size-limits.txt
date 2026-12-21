@@ -18,7 +18,7 @@
 hooks+libexec 191598
 scripts 64211
 .github 10349
-skills+shared+output-styles 332666
+skills+shared+output-styles 294704
 docs/roadmap.md 3500
 docs/defects.md 12736
 docs/plan.md 38383
@@ -31,7 +31,7 @@ diagnose-bug 19421
 plan-work 70197
 research 1235
 review-changes 9957
-setup-checks 40109
-setup-project 93496
+setup-checks 28306
+setup-project 55935
 start-work 29726
 untangle-idea 42928

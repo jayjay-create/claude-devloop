@@ -162,10 +162,10 @@ has the user type it.
   what the third recorded is stored with the person, by question 1 of step 4.
 - **A refresh reached from the entry point with nothing changed says nothing.**
   There is nothing for the person to decide or do.
-- **A refresh writes the `check` target anew in the form of step 5.** The form
+- **A refresh writes the `check` target anew in the form of step 6.** The form
   is the same in every project, and a target in an older form is red without
   code, which would hold every pull request once the main branch is protected.
-### Step 0 — Get on with it, and put what is about to happen into the first question
+### Step 0 — The language, and the first question
 
 - **Nothing is said before the setup's first question; what is about to happen
   stands in it, in one sentence by how the setup began, and nothing else of what
@@ -178,7 +178,7 @@ has the user type it.
   typed nothing but the command, and asked only where their instructions file
   does not show it, no document of the project counting, whoever wrote it:
   first, before anything of the setup begins, in the form the question has in
-  step 2 of `start-work`; step 6 writes the language the setup ran in into
+  step 2 of `start-work`; step 5 writes the language the setup ran in into
   `environment.md`.** A slash command is no language signal, at a first setup no
   record of the language stands, and a first setup that runs in the wrong
   language is the first thing a new user meets; step 4 asks about neither
@@ -274,44 +274,23 @@ has the user type it.
   Projekt nicht, weil dein GitHub-Konto `main` hier nicht schützen darf. Das
   kann nur jemand mit Admin-Rechten für dieses Repository. Es läuft deshalb
   alles mit dir zusammen.“
-### Step 5 — The task runner and its fixed targets
+### Cut the branch, after the last question and before the first write
 
-- **`check` has one form: red with a class `empty`, or a status in no allowed
-  form, and code, green with such a class and no code, and otherwise every class
-  that is `filled` and blocking, read off the table.** Red over nothing it would
-  hold the setup's own pull request and every change that brings no code, and
-  green over undecided classes it would let unchecked code through; read off the
-  table, it needs no edit when a class is filled.
-- **`.DS_Store` goes into `.gitignore`.** A Mac writes it into a folder the
-  Finder shows, and `check` would take it for code and be red in an empty
-  project.
-### Step 6 — The five files under `docs/agents/`
-
-- **A refresh is due where what the setup writes has changed, not at every new
-  version.** A refresh that changes nothing but the version costs the person a
-  pull request, its checks and a merge for nothing.
-- **The version marker is written at a first setup and at a refresh alike.** A
-  project set up without it reads `none` at its next start and is refreshed for
-  it.
-### `issue-tracker.md`
-
-- **That seven labels were created, with `needs-human` named as the example, is
-  said in one sentence in the message that ends the setup's turn, before the
-  merge handover.** Something created that the person did not initiate is said,
-  at the end of the turn. Approved wording: „Im Tracker habe ich sieben Labels
-  angelegt, mit denen der Stand der Arbeit markiert wird, zum Beispiel
-  `needs-human`, wenn du entscheiden musst.“
-- **A task is hung under its spec and its blockers are named by options of
-  `gh issue create` and `gh issue edit` that take issue numbers.** A link made
-  by a mutation needs the node ID of each issue queried first, and a run that
-  wraps that query in a function of its own can meet a rule of the person that
-  refuses the name.
-### `environment.md`
+- **The person's open changes stay in the tree and out of the branch's
+  commits.** Git carries them over the cut, and a commit built from everything
+  `git status --short` shows would take them along; in a folder the run made a
+  repository of nothing was committed before, and the files in it are the
+  project itself.
+- **A fresh cut is made from the main branch as the remote holds it: fetch, read
+  whether the main branch stands there, switch and fast-forward.** A setup that
+  lands by the person's hand may end its session before the fetch after the
+  merge, and `git switch main` alone then cuts from the state before it.
+### Step 5 — What only this project knows
 
 - **The language the setup ran in with the person stands in `environment.md` as
   a section of its own, `## Language`, one key and one value per line, the
   English name of the language under `language:` and the date under
-  `language-recorded:`, written in step 6 at a first setup and by the refresh
+  `language-recorded:`, written in step 5 at a first setup and by the refresh
   where none stands on the main branch; every later session takes it from there
   where nothing the person has written and no instructions file of theirs shows
   the language, through the line the session-start hook gives the run, read by
@@ -326,7 +305,41 @@ has the user type it.
   person's language; the language belongs to the person who set the project up
   and does not change from session to session, so a question in every session
   would be the error the question on the language prevents, in another form.
-### Step 9 — Protect the main branch
+### Step 6 — What every project gets alike
+
+- **What the setup writes into every project alike comes from templates and is
+  written by `libexec/devloop-setup-files`; a refresh is due where a template
+  has changed.** A run that copies the commands for the tracker by hand can
+  change them, and a change of the skill's words changes nothing in a project.
+- **A target `check` of the project's own gets another name.** The workflow file
+  calls `check`, and a form of its own could let undecided classes through.
+- **`check` has one form: red with a class `empty`, or a status in no allowed
+  form, and code, green with such a class and no code, and otherwise every class
+  that is `filled` and blocking, read off the table.** Red over nothing it would
+  hold the setup's own pull request and every change that brings no code, and
+  green over undecided classes it would let unchecked code through; read off the
+  table, it needs no edit when a class is filled.
+- **`.DS_Store` goes into `.gitignore`.** A Mac writes it into a folder the
+  Finder shows, and `check` would take it for code and be red in an empty
+  project.
+- **A refresh is due where what the setup writes has changed, not at every new
+  version.** A refresh that changes nothing but the version costs the person a
+  pull request, its checks and a merge for nothing.
+- **The version marker is written at a first setup and at a refresh alike.** A
+  project set up without it reads `none` at its next start and is refreshed for
+  it.
+- **That seven labels were created, with `needs-human` named as the example, is
+  said in one sentence in the message that ends the setup's turn, before the
+  merge handover.** Something created that the person did not initiate is said,
+  at the end of the turn. Approved wording: „Im Tracker habe ich sieben Labels
+  angelegt, mit denen der Stand der Arbeit markiert wird, zum Beispiel
+  `needs-human`, wenn du entscheiden musst.“
+- **A task is hung under its spec and its blockers are named by options of
+  `gh issue create` and `gh issue edit` that take issue numbers.** A link made
+  by a mutation needs the node ID of each issue queried first, and a run that
+  wraps that query in a function of its own can meet a rule of the person that
+  refuses the name.
+### Step 8 — Protect the main branch
 
 - **The setup protects the main branch itself, before its own pull request is
   opened, with a check that has never run.** The setup is one pull request that
@@ -361,7 +374,29 @@ has the user type it.
   <Prüfung und Ursache>. `main` ist deshalb noch nicht geschützt, und der Pull
   Request bleibt offen. Wenn die Ursache behoben ist, gib mir einfach Bescheid,
   dann geht es weiter.“
-### Step 11 — Close, and go on
+### Step 9 — Land it
+
+- **The commit carries what the run wrote and nothing of the person's open
+  changes.** They would be merged without the person having released them; why
+  they stay where they are stands under the cut of the branch above.
+- **A check that never starts is told from one that runs by `gh pr checks`
+  reporting none for five minutes, whatever the arming said.** With the
+  protection set GitHub can take the arming for a check that never comes.
+- **A branch of the setup lands through a pull request that is opened and armed
+  in one call, and the run waits for the merge inside its answer, by the bounds
+  a build waits by with nobody there.** With the main branch protected GitHub
+  merges without the person, nothing wakes a run once its answer has ended, and
+  a reading in one call with the arming in the next leaves room for a quick
+  check to get through.
+- **`refused:`, and `past its gate:` where `allow_auto_merge` reads `false`, are
+  auto-merge switched off; without a gate the case is that none stands, whatever
+  the field reads.** The field reads true with a required check and without one
+  alike.
+- **Once the merge is proven, fetch, fast-forward and switch before anything
+  follows, and delete the branch.** What follows cuts from the main branch, and
+  a branch a squash merge left standing keeps a commit of its own, so that a
+  cut under its name would switch back to it.
+### Step 10 — Close, and go on
 
 - **The close says that the project is set up and that the main branch is
   protected, and goes on at once with the idea or the question on it.**
@@ -412,7 +447,7 @@ has the user type it.
   class counting as such, and where nothing is the work goes on and the pull
   request names it.** The skill is reached with nobody there on a task's branch
   alone, and a class whose red nobody has seen is not proven.
-### Step 1 — Read the current state
+### Step 1 — Judge every class that is `empty`
 
 - **A row in none of the four status forms is decided again, its old text read
   as a hint, and a row whose text does not say whose decision it was is put to
@@ -803,18 +838,6 @@ has the user type it.
   stands word for word; whoever has a public project is harmed, and the harm is
   not surely taken back; with `&&` nothing is sent where the program fails.
 
-## `shared/cut-branch.md`
-
-- **The person's open changes stay in the tree and out of the branch's
-  commits.** Git carries them over the cut, and a commit built from everything
-  `git status --short` shows would take them along; in a folder the run made a
-  repository of nothing was committed before, and the files in it are the
-  project itself.
-- **A fresh cut is made from the main branch as the remote holds it: fetch, read
-  whether the main branch stands there, switch and fast-forward.** A setup that
-  lands by the person's hand may end its session before the fetch after the
-  merge, and `git switch main` alone then cuts from the state before it.
-
 ## `shared/every-skill.md`
 
 - **The rules that hold in every skill stand once, and a hook gives them to the
@@ -1123,29 +1146,6 @@ has the user type it.
   consequence, the possible solutions and the condition by which one sees it
   solved.** They answer it at a later start with nothing but the issue to go
   by, and after an answer to change it the build has nobody to ask.
-
-## `shared/land-setup.md`
-
-- **The commit carries what the run wrote and nothing of the person's open
-  changes.** They would be merged without the person having released them; why
-  they stay where they are stands under `shared/cut-branch.md`.
-- **A check that never starts is told from one that runs by `gh pr checks`
-  reporting none for five minutes, whatever the arming said.** With the
-  protection set GitHub can take the arming for a check that never comes.
-- **A branch of the setup lands through a pull request that is opened and armed
-  in one call, and the run waits for the merge inside its answer, by the bounds
-  a build waits by with nobody there.** With the main branch protected GitHub
-  merges without the person, nothing wakes a run once its answer has ended, and
-  a reading in one call with the arming in the next leaves room for a quick
-  check to get through.
-- **`refused:`, and `past its gate:` where `allow_auto_merge` reads `false`, are
-  auto-merge switched off; without a gate the case is that none stands, whatever
-  the field reads.** The field reads true with a required check and without one
-  alike.
-- **Once the merge is proven, fetch, fast-forward and switch before anything
-  follows, and delete the branch.** What follows cuts from the main branch, and
-  a branch a squash merge left standing keeps a commit of its own, so that a
-  cut under its name would switch back to it.
 
 ## `shared/mark-deletion.md`
 
